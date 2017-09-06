@@ -2,17 +2,30 @@ import { Route } from '@angular/router';
 import { PageMainComponent } from './component/page-main.component'
 import { ModuleMainComponent } from './component/module-main.component';
 import { CmdbModuleNavComponent } from '../business/component/cmdb-module-nav.component';
+import { RelaMainComponent } from './component/rela-main.component';
+import { IconMainComponent } from './component/icon-main.component';
+
 
 export const pageMainRoutes: Route[] = [{
     path: 'main/:id',
     component: PageMainComponent,
-    children: [
-        {
-            path: 'business',
-            component: ModuleMainComponent
-            //redirectTo: 'module-main/1/ji-zhong-jiao-yi-xi-tong',
-            //pathMatch: 'full'
-        }]
+    children: [{
+        path: '',
+        redirectTo: 'business',
+        pathMatch: 'full'
+    }, {
+        path: 'business',
+        component: ModuleMainComponent
+        //redirectTo: 'module-main/1/ji-zhong-jiao-yi-xi-tong',
+        //pathMatch: 'full'
+    }, {
+        path: 'rela-main',
+        component: RelaMainComponent
+    }, {
+        path: 'icon-main',
+        component: IconMainComponent
+    }
+    ]
     //     {
     //         path: 'page-all',
     //         component: PageAllComponent

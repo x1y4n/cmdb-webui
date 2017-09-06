@@ -7,7 +7,7 @@ import { CmdbService } from '../../service/cmdb-service.service';
     selector: 'cmdb-nav',
     templateUrl: './../view/cmdb-nav.component.html'
 })
-export class CmdbNavCompinent implements OnInit {
+export class CmdbNavComponent implements OnInit {
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) { }
 
     ngOnInit() {}
@@ -24,12 +24,12 @@ export class CmdbNavCompinent implements OnInit {
     },{
         name:'关系管理',
         // icon:'fa fa-tv',
-        link:'page-host'
+        link:'rela-main'
     },
     {
         name:'图标管理',
         // icon:'fa fa-tv',
-        link:'page-host'
+        link:'icon-main'
     },
     //{
     //     name:'告警',
