@@ -30,6 +30,8 @@ export class CmdbModuleNavComponent {
 
     //新建分组
     showNewCat: boolean = false
+    //新建分组btn
+    newCatBtn: boolean = true
 
     //新建修改模块信息
     modelInfo: object = {}
@@ -40,6 +42,12 @@ export class CmdbModuleNavComponent {
 
     //初始化moduleID
     moduleID: string;
+
+    //切换导航打开或关闭
+    navShowFlag: boolean = false
+
+
+
 
     //传递tab改变给父
     @Output()
@@ -59,8 +67,7 @@ export class CmdbModuleNavComponent {
     }
 
     //切换tab发送给父
-    tabClick(tabInfo: any, index: any) {
-        $(`#${index}>ul`).css('display', 'block')
+    tabClick(tabInfo: any) {
         this.tabChange.emit(tabInfo)
         console.log('nav' + tabInfo)
     }
@@ -84,7 +91,13 @@ export class CmdbModuleNavComponent {
 
     //tab收缩手撸方法
     toggleTab(index: any) {
-        $(`#${index}>ul`).toggle()
+        if (!this.navShowFlag) {
+            $(`#${index}>ul`).css('display', 'block')
+            this.navShowFlag = true
+        } else {
+            $(`#${index}>ul`).css('display', 'none')
+            this.navShowFlag = false
+        }
     }
 
     //获取模型分组列表
@@ -139,6 +152,11 @@ export class CmdbModuleNavComponent {
 
     //保存新建或编辑的model
     saveModel() {
+        // //字母数字
+        // let reg1 = /^[A-Za-z0-9]+$/
+        // //字母数字下划线
+        // let reg2 = /^\w+$/
+
         if (this.modelInfo['moduleName'] == '') {
             alert('请输入模型名称')
         } else if (this.modelInfo['moduleNum'] == '') {
@@ -195,6 +213,12 @@ export class CmdbModuleNavComponent {
     //显示新增分组input
     showNewCategory() {
         this.showNewCat = true
+        this.newCatBtn = false
+    }
+    //取消新建分组
+    cancelNewCategory() {
+        this.showNewCat = false
+        this.newCatBtn = true
     }
 
 
@@ -213,6 +237,7 @@ export class CmdbModuleNavComponent {
                     alert('新建分组成功')
                     this.getCategory()
                     this.showNewCat = false
+                    this.newCatBtn = true
                 } else {
                     console.log('接口不通啦')
                 }

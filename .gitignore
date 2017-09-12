@@ -4,6 +4,7 @@
 .settings
 aot
 e2e
+dist
 /.vscode
 jspm_packages
 /npm-debug.*
@@ -23,4 +24,3 @@ _temp
 src/app/**/*.shim.ts
 src/app/**/*.metadata.json
 src/config.js
-dist

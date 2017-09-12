@@ -73,7 +73,7 @@
         <!--关系定义-->
         <div *ngIf='show==2' class="portlet light bordered" id="tab_2">
             <div class="portlet-title">
-                <div class="caption" style="font-size:14px;">
+                <div class="caption" style="float:left;font-size:14px;">
                     <div class="actions">
                         <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newRelaModal" (click)='newRaleModal()'>
                     新建&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
@@ -89,8 +89,16 @@
                 </a>
                     </div>
                 </div>
+                <div style="float:right;font-size:14px;">
+                    <a *ngIf='relaTabFlag==2' class="btn btn-default btn-sm" (click)='relaTab(1)'>
+                    切换到表格界面&nbsp;<i class="fa fa-exchange" style="color:#8000ff"></i>
+                </a>
+                    <a *ngIf='relaTabFlag==1' class="btn btn-default btn-sm" (click)='relaTab(2)'>
+                    切换到图形界面&nbsp;<i class="fa fa-exchange" style="color:#8000ff"></i>
+                </a>
+                </div>
             </div>
-            <div class="portlet-body">
+            <div *ngIf='relaTabFlag==1' class="portlet-body">
                 <div class="table-scrollable">
                     <table class="table table-hover">
                         <thead>
@@ -115,6 +123,9 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+            <div *ngIf='relaTabFlag==2'>
+                <!--放图位置啊啊啊啊-->
             </div>
         </div>
 
@@ -203,7 +214,8 @@
                                 <i (click)='upRow(row)' style="cursor:pointer" class="glyphicon glyphicon-arrow-up"> </i>
                                 <i (click)='downRow(row)' style="cursor:pointer" class="glyphicon glyphicon-arrow-down"> </i>
                             </td>
-                            <td> <input type='text' name='attributesName' maxLength="8" [(ngModel)]='row.attributesName' required="required"/> </td>
+                            <td> <input type='text' name='attributesName' maxLength="8" [(ngModel)]='row.attributesName' required="required"
+                                /> </td>
                             <td>
                                 <select name="attributesType" [(ngModel)]='row.attributesType'>
                                     <option value="STRING">短文本</option>
@@ -303,16 +315,22 @@
             </div>
             <div class="modal-body">
                 <div><label> 模型实例名称 </label><input type="text" class="" name="InstanceName" /></div>
-                <label> 基本属性 </label>
-                <div class="table-scrollable">
-                    <table class="table table-hover">
-                        <tbody>
-                            <!--<tr *ngFor='let row of data['attributesName']'>-->
-                            <!--<td><span> {{row}} </span><input type="text" name="attr"/> </td>-->
-                            <!--</tr>-->
-                        </tbody>
-                    </table>
-                </div>
+                <form>
+                    <fieldset>
+                        <legend> 基本属性 </legend>
+                        属性1 <input type="text" type="text" placeholder="" /> 属性2 <input type="text" type="text" placeholder=""
+                        />
+                    </fieldset>
+                    <fieldset>
+                        <legend>关联模型 </legend>
+                        关联对象1 <select>
+                            <option></option>
+                            </select> 关联对象2 <select>
+                            <option></option>
+                            </select>
+                    </fieldset>
+                </form>
+
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>

@@ -24,6 +24,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //属性列表为空时将编辑显示新建
     onlyNew: number = 1
 
+
+    //关系列表展现方式 1为表格 2为图形
+    relaTabFlag: number = 1
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) { }
 
 
@@ -169,6 +173,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         }
     }
+
+
+
+
+
+
     //新建模型关系
     newRaleModal() {
 
@@ -176,4 +186,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取模型类型
     //获取模型关系
 
+    //切换模型关系展示方式
+    relaTab(ind: number) {
+        //ind为1是表格展示
+        ind == 1 ? this.relaTabFlag = 1 : this.relaTabFlag = 2
+    }
 }

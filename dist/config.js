@@ -1,10 +1,9 @@
 var config = {
     
-    bizpcServer: 'http://192.168.1.181/',
+    bizpcServer: 'http://localhost/',
     appServer: '1.222',
-    webServer: 'http://192.168.1.181/gtjaMonitor/',
-    grafanaServer: 'http://192.168.1.181/',
-	mockServer: 'http://192.168.1.158:9999/'
+    webServer: 'http://192.168.1.158:9999/webserver/',
+    grafanaServer: 'http://localhost/',
 };
 var sysCodeConfig = {
     '13040': 'JTY',
@@ -13,7 +12,7 @@ var sysCodeConfig = {
     '13165': 'TDX'
 }
 var grafana = {
-    'url': 'http://192.168.1.181',
+    'url': 'http://localhost',
     'zjzb': 'zhu-ji-zhi-biao',
     'variable': 'hostname'
 }
@@ -27,9 +26,9 @@ var hostIP = {
             "10.180.204.71:5044",
             "10.180.204.80:5044",
             "10.180.204.72:5044",
-            "10.181.17.71:5044",
-            "10.181.17.72:5044",
-            "10.181.17.73:5044",
+            "10.194.17.71:5044",
+            "10.194.17.72:5044",
+            "10.194.17.73:5044",
             "10.180.50.71:5044",
             "10.180.50.72:5044",
             "10.180.50.73:5044",

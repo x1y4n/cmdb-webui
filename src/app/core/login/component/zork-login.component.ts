@@ -70,7 +70,7 @@ export class ZorkLoginComponent implements OnInit {
         }
         let url = "user/login.do";
         url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password);
-        this.service.getloginInfo(url, false).subscribe(data => {
+        this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.data = data["data"];
                 new cookie().setCookie("roles", this.data["roles"], 30, "/");
