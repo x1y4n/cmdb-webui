@@ -67,7 +67,8 @@ export class CmdbModuleNavComponent {
     }
 
     //切换tab发送给父
-    tabClick(tabInfo: any) {
+    tabClick(tabInfo: any, index: any) {
+        $(`#${index}>ul`).css('display', 'block')
         this.tabChange.emit(tabInfo)
         console.log('nav' + tabInfo)
     }

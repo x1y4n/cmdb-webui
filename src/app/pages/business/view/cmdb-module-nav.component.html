@@ -16,7 +16,7 @@
                                     </a>
                         <div class="input-group">
                             <input #text type="text" class="form-control" placeholder="Search...">
-                            <span (click)='searchModel(text.value)' (keyup)='searchModel(text.value)' class="input-group-btn">
+                            <span (click)='searchModel(text.value)' (keyup.enter)='searchModel(text.value)' class="input-group-btn">
                                             <a  class="btn">
                                                 <i class="icon-magnifier"></i>
                                             </a>
@@ -33,7 +33,7 @@
                                 </a>
                     <ul class="nav-item active">
                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item active" style="padding:10px;margin-left:-20px">
-                            <a class=" " style="text-decoration:none;color:#ffffff;display:inline-block;width:74%" (click)='tabClick(tab2.moduleID)'>
+                            <a class=" " style="text-decoration:none;color:#ffffff;display:inline-block;width:74%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
                                             <i class="icon-bar-chart"></i>
                                             <span class="title">{{tab2.moduleName}}</span>
                                         </a>
