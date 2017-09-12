@@ -4,6 +4,10 @@ import { ModuleMainComponent } from './component/module-main.component';
 import { CmdbModuleNavComponent } from '../business/component/cmdb-module-nav.component';
 import { RelaMainComponent } from './component/rela-main.component';
 import { IconMainComponent } from './component/icon-main.component';
+import { TopoMainComponent } from './component/topo-main.component';
+import { ZorkPagingComponent } from '../../core/paging/component/zork-paging.component';
+import { ZorkTopoComponent } from '../../core/topology/component/zork-topo.component';
+import { TopoEditComponent } from '../topoedit/component/topo-edit.component';
 
 
 export const pageMainRoutes: Route[] = [{
@@ -24,6 +28,18 @@ export const pageMainRoutes: Route[] = [{
     }, {
         path: 'icon-main',
         component: IconMainComponent
+    }
+    , {
+        path: 'topo-main',
+        component: TopoMainComponent,
+        children:[{
+            path:'zork-paging',
+            component:ZorkPagingComponent
+        },
+        {
+            path:'zork-topo',
+            component:ZorkTopoComponent
+        }]
     }
     ]
     //     {
