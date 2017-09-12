@@ -23,9 +23,9 @@ export class CmdbService {
     }
 
     //登录方法
-    getloginInfo(url: string, appServer?: boolean): Observable<any> {
+    getloginInfo(url: string): Observable<any> {
         return this.http
-            .get(config.webServer + url + '' + (appServer ? "&recvAddress=" + config.appServer : ''))
+            .get(config.webServer + url + '')
             .map(response => response.json());
     }
 
@@ -55,10 +55,10 @@ export class CmdbService {
     //         .map(response => this.loginError(response));
     // }
 
-      getDataByFullUrl(url: string): Observable<any> {
+    getDataByFullUrl(url: string): Observable<any> {
         return this.http
             // .get(config.mockServer + url + '')
-            .get(url)            
+            .get(url)
             .map(response => this.loginError(response));
     }
 

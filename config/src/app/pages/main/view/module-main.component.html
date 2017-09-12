@@ -1,0 +1,9 @@
+<div class="page-content-wrapper">
+    <div class="page-content row" [ngStyle]='getStyles()'>
+        <cmdb-module-nav (tabChange)='tabClick($event)'></cmdb-module-nav>
+        <!--<router-outlet></router-outlet>-->
+        <cmdb-module [tabInfo]='tabInfo'></cmdb-module>
+
+        
+    </div>
+</div>

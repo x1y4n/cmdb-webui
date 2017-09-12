@@ -1,0 +1,149 @@
+<div class="col-md-2">
+    <div class="page-sidebar-wrapper">
+        <div class="page-sidebar navbar-collapse collapse" style="width:235px">
+            <ul class="page-sidebar-menu  page-header-fixed page-sidebar-menu-light " data-keep-expanded="false" data-auto-scroll="true"
+                data-slide-speed="200" style="padding-top: 20px">
+                <li class="sidebar-search-wrapper">
+                    <button (click)='newOrEditModal(1)' type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#newOrEditModal"> 新建模型 </button>
+
+                    <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
+                    <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
+                    <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
+                    <form class="sidebar-search  " action="page_general_search_3.html" method="POST">
+                        <a href="javascript:;" class="remove">
+                                        <i class="icon-close"></i>
+                                    </a>
+                        <div class="input-group">
+                            <input #text type="text" class="form-control" placeholder="Search...">
+                            <span (click)='searchModel(text.textContent)' class="input-group-btn">
+                                            <a  class="btn">
+                                                <i class="icon-magnifier"></i>
+                                            </a>
+                                        </span>
+                        </div>
+                    </form>
+                    <!-- END RESPONSIVE QUICK SEARCH FORM -->
+                </li>
+                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item active" (click)='toggleTab(tab1.CategoryID)' id={{tab1.CategoryID}}>
+                    <a href="javascript:;" class="nav-link nav-toggle">
+                                    <i class=" icon-wrench"></i>
+                                    <span class="title">{{tab1.CategoryName}}</span>
+                                    <span class="arrow"></span>
+                                </a>
+                    <ul *ngFor="let tab2 of tabss;let j=index">
+                        <li *ngIf='tab1.CategoryID == tab2.categoryID' class="nav-item active" class="sub-menu" (click)='tabCkick(tab2)'>
+                            <a href="" class=" ">
+                                            <i class="icon-bar-chart"></i>
+                                            <span class="title">{{tab2.moduleName}}</span>
+                                        </a>
+                            <i class="glyphicon glyphicon-pencil" style="color:aliceblue" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"></i>
+                            <i class="glyphicon glyphicon-remove" style="color:aliceblue" (click)='delModel(tab2)'></i>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!--新建或编辑模型-->
+    <div class="modal fade" id="newOrEditModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">{{modelTitle}}模型</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="table-scrollable">
+                        <table class="table table-hover">
+                            <tbody>
+                                <tr>
+                                    <td> 模型名称 </td>
+                                    <td colspan="3"> <input type="text" name='modelName' [(ngModel)]='modelInfo.modelName' /> </td>
+                                </tr>
+                                <tr>
+                                    <td> 所属模型分组 </td>
+                                    <td colspan="3">
+                                        <select [(ngModel)]='modelInfo.categoryName' name="categoryName" class="form-control input-inline">
+                                            <option *ngFor='let category of categorys' value="">{{category.categoryName}}</option>
+                                            <option> <a data-toggle="modal" data-target="#myModalCategory"> 新建分组 </a> </option>
+                                </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td> 模型编号 </td>
+                                    <td colspan="3"> <input  [(ngModel)]='modelInfo.modelNum' type="text" name='modelNum' /> </td>
+                                </tr>
+                                <tr>
+                                    <td> 图标 </td>
+                                    <td colspan="3">
+                                        <div (click)='chooseIcon()' class="" style="width:65px;height:65px"> 选择图标 </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
+                    <button type="button" class="btn btn-primary" (click)='saveModel()'> 保存 </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!--新增模型分组-->
+     <div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalCategory"> 新增模型分组 </h4>
+                </div>
+                <div class="modal-body">
+                   <label>分组名称： </label><input type="text" name="categoryName" [(ngModel)]='categoryName' required/>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
+                    <button type="button" class="btn btn-primary" (click)='newCategory()'> 保存 </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--编辑模型-->
+    <div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">修改模型</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="table-scrollable">
+                        <table class="table table-hover">
+                            <tbody>
+                                <tr>
+                                    <td> 模型名称 </td>
+                                    <td colspan="3"> <input type="text" name='modelName' /> </td>
+                                </tr>
+                                <tr>
+                                    <td> 模型编号 </td>
+                                    <td colspan="3"> <input type="text" name='modelNum' /> </td>
+                                </tr>
+                                <tr>
+                                    <td> 图标 </td>
+                                    <td colspan="3">
+                                        <div (click)='chooseIcon()' class="" style="width:65px;height:65px"> 选择图标 </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
+                    <button type="button" class="btn btn-primary"> 保存 </button>
+                </div>
+            </div>
+        </div>
+    </div>

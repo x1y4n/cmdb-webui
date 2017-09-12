@@ -1,0 +1,83 @@
+import { Injectable } from '@angular/core';
+import { Jsonp, Http, Headers, URLSearchParams } from '@angular/http';
+import { Observable } from 'rxjs/Observable';
+import { ActivatedRoute, Router } from '@angular/router';
+declare var config: any;
+declare let toastr: any;
+@Injectable()
+export class CmdbService {
+    constructor(private router: Router, private jsonp: Jsonp, private http: Http) { }
+    loginError(data: any) {
+        // if (data.headers.get('code') != null) {
+        //     if (data.headers.get('code') == '000107') {
+        //         toastr["warning"]("登录已过期", "提示：");
+        //         this.router.navigate(["/", "login"]);
+        //     }
+        // }
+        return data.json();
+    }
+    getData(url: string, appServer?: boolean): Observable<any> {
+        return this.http
+            .get(config.mockServer + url + '' + (appServer ? "&recvAddress=" + config.appServer : ''))
+            .map(response => this.loginError(response));
+    }
+
+    //登录方法
+    getloginInfo(url: string, appServer?: boolean): Observable<any> {
+        return this.http
+            .get(config.webServer + url + '' + (appServer ? "&recvAddress=" + config.appServer : ''))
+            .map(response => response.json());
+    }
+
+    getHttpData(url: string): Observable<any> {
+        return this.http.get(config.webServer + url).map(response => this.loginError(response)).catch(this.handleError);
+
+    }
+
+    getMoniterconfigData(url: string): Observable<any> {
+        return this.http.get(config.moniterServer + url).map(response => this.loginError(response)).catch(this.handleError);
+
+    }
+
+    private handleError(error: any): Promise<any> {
+        console.error('An error occurred', error);
+        return Promise.reject(error.message || error);
+    }
+
+    /**
+     * 传入全路径，进行接口访问
+     * @param url 
+     * @param appServer 
+     */
+    // getDataByFullUrl(url: string, appServer?: boolean): Observable<any> {
+    //     return this.http
+    //         .get(config.mockServer + url + '' + (appServer ? "&recvAddress=" + config.appServer : ''))
+    //         .map(response => this.loginError(response));
+    // }
+
+      getDataByFullUrl(url: string): Observable<any> {
+        return this.http
+            // .get(config.mockServer + url + '')
+            .get(url)            
+            .map(response => this.loginError(response));
+    }
+
+    /**
+     * 传入全路径，发送post请求
+     * @param url 
+     * @param param 
+     */
+    postDataByFullUrl(url: string, params?: any): Observable<any> {
+        var headers = new Headers();
+        headers.append("Content-Type", "application/x-www-form-urlencoded");
+        return this.http.post(url, params, { headers: headers })
+            .map(response => this.loginError(response));
+    }
+    postHttpData(url: string, paramsJSON: any): Observable<any> {
+        let params: URLSearchParams = new URLSearchParams();
+        for (let param in paramsJSON) {
+            params.append(param, paramsJSON[param]);
+        }
+        return this.http.post(encodeURI(config.webServer + url), params).map(response => response.json()).catch(this.handleError);
+    }
+}

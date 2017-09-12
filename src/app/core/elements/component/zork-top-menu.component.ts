@@ -30,9 +30,9 @@ export class ZorkTopMenuComponent implements OnInit {
         this.userName = new Base64().decode(new cookie().getCookieValue("userName"));
         this.trueName = new Base64().decode(new cookie().getCookieValue("trueName"));
         this.tokenID = new cookie().getCookieValue("tokenID");
-        if (this.userID == '' || this.userName == '') {
-            this.outlogin(this);
-        }
+        // if (this.userID == '' || this.userName == '') {
+        //     this.outlogin(this);
+        // }
     }
 
     checkoutlog() {

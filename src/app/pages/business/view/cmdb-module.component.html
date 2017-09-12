@@ -18,8 +18,11 @@
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;">
                     <div class="actions">
-                        <a class="btn btn-default btn-sm" (click)="showOrNot(4)">
+                        <a *ngIf='onlyNew==1' class="btn btn-default btn-sm" (click)="showOrNot(4)">
                     编辑&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
+                </a>
+                        <a *ngIf='onlyNew==2' class="btn btn-default btn-sm" (click)="showOrNot(4)">
+                    新建&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
                         <a class="btn btn-default btn-sm" (click)="confirmDelete()">
                     导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i>
@@ -35,34 +38,30 @@
             </div>
             <div class="portlet-body">
                 <div class="table-scrollable">
-                    <table class="table table-hover">
+                    <table style="text-align:center" class="table table-hover">
                         <thead>
                             <tr>
                                 <th> 序号 </th>
                                 <th> 属性名称 </th>
                                 <th> 属性类型 </th>
-                                <th> 大小 </th>
                                 <th> 属性排序 </th>
                                 <th> 是否必填 </th>
                                 <th> 有无标签 </th>
-                                <th> 是否主键 </th>
                                 <th> 是否可用 </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor='let i=index;let row of data'>
                                 <td> {{i+1}} </td>
-                                <td> {{row.AttributesName}} </td>
-                                <td> {{row.AttributesType}} </td>
-                                <td> {{row.Length}} </td>
-                                <td> {{row.Level}} </td>
-                                <td> <input type='checkbox' name='IsRequired' [(ngModel)]='row.IsRequired' checked='row.IsRequired==true'
+                                <td> {{row.attributesName}} </td>
+                                <td> {{row.attributesType=='STRING'?'短文本':row.attributesType=='LONGSTRING'?'长文本':row.attributesType=='INTEGER'?'整数':row.attributesType=='DECIMAL'?'小数':row.attributesType=='TEXT'?'文章':row.attributesType=='BOOLEAN'?'布尔':row.attributesType=='DATE'?'日期':''}}
+                                </td>
+                                <td> {{row.level}} </td>
+                                <td> <input type='checkbox' name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
                                     /> </td>
-                                <td> <input type='checkbox' name='Islabel' [(ngModel)]='row.Islabel' checked='row.Islabel==true'
+                                <td> <input type='checkbox' name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true'
                                     /> </td>
-                                <td> <input type='checkbox' name='IsCode' [(ngModel)]='row.IsCode' checked='row.IsCode==true'
-                                    /> </td>
-                                <td> <input type='checkbox' name='Issable' [(ngModel)]='row.Issable' checked='row.Issable==true'
+                                <td> <input type='checkbox' name='issable' [(ngModel)]='row.issable' checked='row.issable==true'
                                     /> </td>
                             </tr>
                         </tbody>
@@ -76,7 +75,7 @@
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;">
                     <div class="actions">
-                        <a class="btn btn-default btn-sm" type="button" data-toggle="modal" data-target="#newRelaModal">
+                        <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newRelaModal" (click)='newRaleModal()'>
                     新建&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
                         <a class="btn btn-default btn-sm" (click)="confirmDelete()">
@@ -107,27 +106,25 @@
                         <tbody>
                             <tr>
                                 <td> 1 </td>
-                                <td> Mark </td>
-                                <td> Otto </td>
-                                <td> makr124 </td>
-                                <td>
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-default">Left</button>
-                                    </div>
-                                </td>
+                                <td> lcp </td>
+                                <td> 部署 </td>
+                                <td> 上级 </td>
+                                <td> dsds </td>
+                                <td> dsd </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
-        <!--实例定义-->
+
+        <!--实例管理-->
         <div *ngIf='show==3' class="portlet light bordered" id="tab_3">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;">
                     <div class="actions">
-                        <a class="btn btn-default btn-sm" (click)="edit()">
-                    编辑&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
+                        <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newModalInstance" (click)="newModalInstance()">
+                    新增&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
                         <a class="btn btn-default btn-sm" (click)="confirmDelete()">
                     导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i>
@@ -147,14 +144,8 @@
                         <thead>
                             <tr>
                                 <th> 序号 </th>
-                                <th> 属性名称 </th>
-                                <th> 属性类型 </th>
-                                <th> 大小 </th>
-                                <th> 属性排序 </th>
-                                <th> 是否必填 </th>
-                                <th> 有无标签 </th>
-                                <th> 是否主键 </th>
-                                <th> 是否可用 </th>
+                                <th> 实例名称 </th>
+                                <!--<th *ngFor='let row of data['attributesName']'></th>-->
                             </tr>
                         </thead>
                         <tbody>
@@ -164,9 +155,7 @@
                                 <td> Otto </td>
                                 <td> makr124 </td>
                                 <td>
-                                    <div class="btn-group">
-                                        <button type="button" class="btn btn-default">Left</button>
-                                    </div>
+
                                 </td>
                             </tr>
                         </tbody>
@@ -184,10 +173,10 @@
                     <a class="btn btn-default btn-sm" (click)="addNewAttr()">
                     新增&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
-                    <a class="btn btn-default btn-sm" (click)="confirmDeActive()">
+                    <a class="btn btn-default btn-sm" (click)="saveModelAttr()">
                     保存&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
                 </a>
-                 <a class="btn btn-default btn-sm" (click)="history.go(-1)">
+                    <a class="btn btn-default btn-sm" (click)="cancelEdit()">
                     取消&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
                 </a>
                 </div>
@@ -197,36 +186,40 @@
             <div class="table-scrollable">
                 <table class="table table-hover" id="editAttrTab">
                     <thead>
-                        <tr>
-                            <th> 序号 </th>
+                        <tr style="text-align:center">
+                            <th> 操作 </th>
                             <th> 属性名称 </th>
                             <th> 属性类型 </th>
-                            <th> 大小 </th>
                             <th> 属性排序 </th>
                             <th> 是否必填 </th>
                             <th> 有无标签 </th>
-                            <th> 是否主键 </th>
                             <th> 是否可用 </th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor='let i=index;let row of data'>
-                            <td> {{i+1}} </td>
-                            <td> <input type='text' name='AttributesName' [(ngModel)]='row.AttributesName' /> </td>
+                        <tr *ngFor='let i=index;let row of data' style="text-align:center">
                             <td>
-                                <select name="AttributesType" [(ngModel)]='row.AttributesType'>
-                                    <option value="varchar">字符串</option>
-                                    <option value="int">整数</option>
-                                    <option value="">小数</option>
-                                    <option value="datetime">日期</option>
+                                <i (click)='removeModelRow(row)' style="cursor:pointer" class="glyphicon glyphicon-remove"> </i>
+                                <i (click)='upRow(row)' style="cursor:pointer" class="glyphicon glyphicon-arrow-up"> </i>
+                                <i (click)='downRow(row)' style="cursor:pointer" class="glyphicon glyphicon-arrow-down"> </i>
+                            </td>
+                            <td> <input type='text' name='attributesName' maxLength="8" [(ngModel)]='row.attributesName' required="required"/> </td>
+                            <td>
+                                <select name="attributesType" [(ngModel)]='row.attributesType'>
+                                    <option value="STRING">短文本</option>
+                                    <option value="LONGSTRING ">长文本</option>
+                                    <option value="INTEGER">整数</option>
+                                    <option value="DECIMAL">小数</option>
+                                    <option value="TEXT">文章</option>
+                                    <option value="BOOLEAN">布尔</option>
+                                    <option value="DATE">日期</option>                                    
                                 </select>
                             </td>
-                            <td> <input type='text' name='Length' [(ngModel)]='row.Length' /> </td>
-                            <td> <input type='text' name='Level' [(ngModel)]='row.Level' /> </td>
-                            <td> <input type='checkbox' name='IsRequired' [(ngModel)]='row.IsRequired' /> </td>
-                            <td> <input type='checkbox' name='Islabel' [(ngModel)]='row.Islabel' /> </td>
-                            <td> <input type='checkbox' name='IsCode' [(ngModel)]='row.IsCode' /> </td>
-                            <td> <input type='checkbox' name='Issable' [(ngModel)]='row.Issable' /> </td>                            
+                            <td> <input type='text' name='level' [(ngModel)]='row.level' disabled/> </td>
+                            <td> <input type='checkbox' name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
+                                /> </td>
+                            <td> <input type='checkbox' name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true' />                                </td>
+                            <td> <input type='checkbox' name='issable' [(ngModel)]='row.issable' checked='row.issable==true' />                                </td>
                         </tr>
                     </tbody>
                 </table>
@@ -234,6 +227,7 @@
         </div>
     </div>
 </div>
+
 
 <!--新建关系-->
 <div class="modal fade" id="newRelaModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
@@ -249,21 +243,75 @@
                         <tbody>
                             <tr>
                                 <td> 限制条件 </td>
-                                <td colspan="4"> </td>
+                                <td colspan="4">
+                                    <span style="display:block;width:80px"><input type="radio" name="LimitCodition" value=""/> 1->N </span>
+                                    <input type="radio" name="LimitCodition" /> 1->1
+                                    <input type="radio" name="LimitCodition" /> N->1
+                                    <input type="radio" name="LimitCodition" /> N->N
+                                </td>
                             </tr>
                             <tr>
                                 <td> 关系类型 </td>
-                                <td></td>
+                                <td>
+                                    <select class="form-control input-inline" style="width:200px" name="RalationshipType">
+                                        <option value=""> 上级模型 </option>
+                                        <option value=""> 下级模型 </option>
+                                    </select>
+                                </td>
                                 <td> 模型关系 </td>
-                                <td></td>
+                                <td>
+                                    <select class="form-control input-inline" style="width:200px" name="RalationshipType">
+                                        <option value=""> 上级模型 </option>
+                                        <option value=""> 下级模型 </option>
+                                    </select>
+                                </td>
                             </tr>
                             <tr>
                                 <td> 关系模型</td>
-                                <td colspan="4"></td>
+                                <td colspan="4">
+                                    <select class="form-control input-inline" style="width:350px" name="moduleRalaitionship">
+                                        <option value="">  </option>
+                                        <option value="">  </option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td> 备注 </td>
+                                <td colspan="4">
+                                    <input type="textarea" name='beizhu' style="width:450px;height:300px" />
+                                </td>
                             </tr>
                         </tbody>
                     </table>
-                    <input type="textarea" name='beizhu' />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
+                <button type="button" class="btn btn-primary"> 保存 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--新建模型实例-->
+<div class="modal fade" id="newModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel2">新建模型实例</h4>
+            </div>
+            <div class="modal-body">
+                <div><label> 模型实例名称 </label><input type="text" class="" name="InstanceName" /></div>
+                <label> 基本属性 </label>
+                <div class="table-scrollable">
+                    <table class="table table-hover">
+                        <tbody>
+                            <!--<tr *ngFor='let row of data['attributesName']'>-->
+                            <!--<td><span> {{row}} </span><input type="text" name="attr"/> </td>-->
+                            <!--</tr>-->
+                        </tbody>
+                    </table>
                 </div>
             </div>
             <div class="modal-footer">

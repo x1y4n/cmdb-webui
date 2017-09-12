@@ -1,8 +1,8 @@
-import { Component,OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-declare var cookie:any;
+declare var cookie: any;
 @Component({
-    
+
     selector: 'zork-app',
     templateUrl: `./app.component.html`,
     styles: ['.height100{height:100%}']
@@ -13,32 +13,34 @@ export class AppComponent implements OnInit {
     constructor(private router: Router) {
 
     }
-    
+
     getStyles() {
         let style = {
-            "display":this.display
+            "display": this.display
         }
         return style;
     }
 
-    onLogin(show:boolean){
-        if(show) {
+    onLogin(show: boolean) {
+        if (show) {
             this.display = ''
-        }else {
+        } else {
             this.display = 'none';
         }
     }
 
     ngOnInit() {
         let user = new cookie().getCookieValue("userName");
-        if(user != '') {
+        if (user != '') {
             this.display = '';
             this.showLogin = false;
-        }else {
+        } else {
             this.display = 'none';
             this.showLogin = true;
             this.router.navigate(['/login'])
+            // let link = ['/main', 160];
+            // this.router.navigate(link);
         }
-    }
 
-}
+
+    }
