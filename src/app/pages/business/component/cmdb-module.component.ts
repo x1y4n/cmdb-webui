@@ -2,7 +2,7 @@ import { Component, OnInit, Input, EventEmitter, Output, OnChanges, SimpleChange
 import { Jsonp } from '@angular/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
-// import { data } from '../data';
+import { data } from '../data';
 declare var $: any;
 @Component({
 
@@ -11,6 +11,8 @@ declare var $: any;
 })
 export class CmdbModuleComponent implements OnInit, OnChanges {
 
+    //初始化页面
+    // isOninit: number = 1;
     //切换tab页面
     show: number = 1;
 
@@ -28,23 +30,38 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //关系列表展现方式 1为表格 2为图形
     relaTabFlag: number = 1
 
+    //模型关系数据
+    relaData: Array<any>
+    //所有模型关系
+    allRelaData: Array<any>
+    //所有模型
+    allModule: Array<any>
+
+    //创建模型关系
+    newRelaData: object = {}
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) { }
 
 
     ngOnInit() {
-        this.showData()
+
 
     }
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges(changes: SimpleChanges) {
-        console.log('111111' + this.tabInfo)
-        this.showData()
+        if (changes.tabInfo && changes.tabInfo.currentValue) {
+            console.log('111111' + this.tabInfo)
+            this.showData()
+            this.getModuleRale()
+            this.getAllModule()
+            this.getAllRela()
+        }
     }
 
     //显示模型属性数据
     showData() {
-        let url = 'http://192.168.1.158:9999/webserver/moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfo
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfo
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.data = data['data'];
@@ -98,8 +115,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         console.log(this.data)
         let checkFlag = false
         for (let i in this.data) {
-            if (this.data[i]['attributesName'] == '' || this.data[i]['attributesName'] == undefined) {
-                alert('属性名不可为空')
+            if (this.data[i]['attributesName'] == '' || this.data[i]['attributesName'] == undefined || /^[a-zA-Z0-9_\\/u4e00-\\/u9fa5]+$/.test(this.data[i]['attributesName'])) {
+                alert('请输入正确的属性名')
                 return checkFlag = false
             } else if (this.data[i]['attributesType'] == '' || this.data[i]['attributesType'] == undefined) {
                 alert('属性类型不可为空')
@@ -109,7 +126,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         }
         if (checkFlag = true) {
-            let url = 'http://192.168.1.158:9999/webserver/moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfo
+            let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfo
             let params = '&attributes=' + JSON.stringify(this.data)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
@@ -176,15 +193,80 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
 
+    //获取模型关系
+    getModuleRale() {
+        let url = 'ralationship/getModuleRalationshipList.do?selectedModuleID=' + this.tabInfo
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.relaData = data['data']
+                console.log(this.relaData)
+            } else {
+
+            }
+        })
 
 
-
-    //新建模型关系
-    newRaleModal() {
 
     }
-    //获取模型类型
-    //获取模型关系
+
+    //获取所有模型关系类型
+    getAllRela() {
+        let url = 'ralationship/getRalationshipTypeList.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.allRelaData = data['data']
+            } else {
+
+            }
+        })
+    }
+
+    //获取所有模型
+    getAllModule() {
+        let url = 'module/getModules.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.allModule = data['data']
+            } else {
+
+            }
+        })
+    }
+
+
+    //新建模型建关系
+    newRela() {
+        this.newRelaData = {
+            "ralationshipTypeID": this.allRelaData[0].ralationshipTypeID,
+            "selectedModuleID": this.tabInfo,
+            "ralationshipModuleID": this.allModule[0].moduleID,
+            "ralationshipLevel": 0,
+            "limitCodition": 0,
+            "isSystemDefined": false
+        }
+    }
+
+
+    //保存新建模型间关系
+    saveRela() {
+        console.log(this.newRelaData)
+    }
+
+    //删除模型间关系
+    deleteMouRela(id: any) {
+        if (confirm('确定要删除该关系吗？')) {
+            let url = 'ralationship/deleteModuleRalaitionship.do?ralationshipID' + id
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data["code"] == "000000") {
+                    alert('删除成功')
+                } else {
+                    alert(data["massage"])
+                }
+            })
+        } else {
+            return false
+        }
+    }
 
     //切换模型关系展示方式
     relaTab(ind: number) {

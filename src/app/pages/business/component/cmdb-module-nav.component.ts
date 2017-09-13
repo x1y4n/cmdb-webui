@@ -3,8 +3,6 @@ import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
-import { data } from '../data2';
-import { cat } from '../data3';
 declare let config: any;
 declare var $: any
 declare var grafana: any
@@ -54,15 +52,23 @@ export class CmdbModuleNavComponent {
     tabChange: EventEmitter<any> = new EventEmitter<any>()
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
-        this.searchModel(this.keyword)
-        this.tabChange.emit(this.moduleID)
+
     }
     ngOnInit() {
+        let url = 'module/getModuleLsit.do?keyword='
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.tabs = data["data"];
+                this.moduleID = this.tabs[1]['Children'][0]['moduleID']
+                this.tabChange.emit(this.moduleID)
+                console.log('moduleID' + this.moduleID)
+            } else {
+                console.log('接口不通啦')
+            }
 
-        // this.tabs = cat['data'
-        // console.log(this.tabs)
-        // this.searchModel(this.keyword)
-        // this.tabChange.emit(this.moduleID)
+        });
+        console.log('在这里')
+
         this.getCategory()
     }
 
@@ -76,11 +82,12 @@ export class CmdbModuleNavComponent {
     //获取模型组列表/根据关键字搜索
     searchModel(keyword?: string) {
         (keyword == '' || keyword == undefined) ? this.keyword = '' : this.keyword = keyword;
-        let url = 'http://192.168.1.158:9999/webserver/module/getModuleLsit.do?keyword=' + this.keyword
+        let url = 'module/getModuleLsit.do?keyword=' + this.keyword
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
                 this.moduleID = this.tabs[1]['Children'][0]['moduleID']
+                this.tabChange.emit(this.moduleID)
                 console.log('moduleID' + this.moduleID)
                 this.keyword = ''
             } else {
@@ -103,7 +110,7 @@ export class CmdbModuleNavComponent {
 
     //获取模型分组列表
     getCategory() {
-        let url = 'http://192.168.1.158:9999/webserver/module/getModuleCategoryLsit.do?'
+        let url = 'module/getModuleCategoryLsit.do?'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.categorys = data["data"];
@@ -153,20 +160,17 @@ export class CmdbModuleNavComponent {
 
     //保存新建或编辑的model
     saveModel() {
-        // //字母数字
-        // let reg1 = /^[A-Za-z0-9]+$/
-        // //字母数字下划线
-        // let reg2 = /^\w+$/
-
-        if (this.modelInfo['moduleName'] == '') {
-            alert('请输入模型名称')
-        } else if (this.modelInfo['moduleNum'] == '') {
-            alert('请输入模型编号')
+        //字母数字汉字下划线/^[a-zA-Z0-9_\\/u4e00-\\/u9fa5]+$/
+        //字母数字下划线/^\w+$/
+        if (this.modelInfo['moduleName'] == '' || /^[a-zA-Z0-9_\\/u4e00-\\/u9fa5]+$/.test(this.modelInfo['moduleName'])) {
+            alert('请输入正确的模型名称')
+        } else if (this.modelInfo['moduleNum'] == '' || /^\w+$/.test(this.modelInfo['moduleName'])) {
+            alert('请输入正确的模型编号')
         } else {
             //有moduleID是编辑 反之是新建
             if (this.modelInfo.hasOwnProperty('moduleID')) {
                 //编辑
-                let url = ' http://192.168.1.158:9999/webserver/module/updateModule.do?'
+                let url = ' module/updateModule.do?'
                 let params = 'module=' + JSON.stringify(this.modelInfo)
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
@@ -189,7 +193,7 @@ export class CmdbModuleNavComponent {
                     console.log(this.categoryID)
                     this.modelInfo['categoryID'] = this.categoryID
                     console.log(this.modelInfo)
-                    let url = 'http://192.168.1.158:9999/webserver/module/createModule.do?'
+                    let url = 'module/createModule.do?'
                     let params = 'module=' + JSON.stringify(this.modelInfo)
                     this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                         if (data["code"] == "000000") {
@@ -231,7 +235,7 @@ export class CmdbModuleNavComponent {
         if (obj['categoryName'] == '' || obj['categoryName'] == undefined) {
             alert('组名不可为空')
         } else {
-            let url = 'http://192.168.1.158:9999/webserver/module/addModuleCategory.do?'
+            let url = 'module/addModuleCategory.do?'
             let params = 'category=' + JSON.stringify(obj)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
@@ -251,7 +255,7 @@ export class CmdbModuleNavComponent {
     delModel(params: any) {
         console.log(params)
         if (confirm('确定删除此模型吗？')) {
-            let url = 'http://192.168.1.158:9999/webserver/module/deleteModule.do?moduleID=' + params
+            let url = 'module/deleteModule.do?moduleID=' + params
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
                     alert('删除成功')
