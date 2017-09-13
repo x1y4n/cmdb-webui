@@ -34,7 +34,7 @@ export class CmdbModuleNavComponent {
     newCatBtn: boolean = true
 
     //新建修改模块信息
-    modelInfo: object = {}
+    modelInfo: any = {}
     modelTitle: string = ''
 
     //模型列表关键字

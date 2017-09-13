@@ -1,4 +1,4 @@
-﻿//Definition
+﻿﻿//Definition
 DataBox = twaver.DataBox;
 ElementBox = twaver.ElementBox;
 Data = twaver.Data;
@@ -26,7 +26,7 @@ demo.Util = {
         var imageName = demo.Util.getImageName(url);
         registeredImages.push(imageName);
         image.onload = function () {
-            twaver.Util.registerImage(imageName, image, image.width, image.height, svg === true);
+            twaver.Util.registerImage(imageName, image, image.width/3, image.height/3, svg === true);
             image.onload = null;
             for (var i = 1; i < views.length; i++) {
                 var view = views[i];
@@ -72,7 +72,7 @@ demo.Util = {
         demo.Util.addButton(toolbar, 'Zoom Out', 'zoomOut', function () { network.zoomOut(); });
         demo.Util.addButton(toolbar, 'Zoom Reset', 'zoomReset', function () { network.zoomReset(); });
         demo.Util.addButton(toolbar, 'Zoom Overview', 'zoomOverview', function () { network.zoomOverview(); });
-        //demo.Util.addInteractionComboBox(toolbar, network, interaction);
+        demo.Util.addInteractionComboBox(toolbar, network, interaction);
 
         if (demo.Util.isFullScreenSupported()) {
             demo.Util.addButton(toolbar, 'Full screen', 'fullscreen', function () {
@@ -91,7 +91,7 @@ demo.Util = {
         if (src) {
             button.style.padding = '4px 4px 4px 4px';
             if (src.indexOf('/') < 0) {
-                src = 'img/toolbar/' + src + '.png';
+                src = 'resource/img/toolbar/' + src + '.png';
             }
             button.setAttribute('src', src);
         } else {
@@ -112,7 +112,7 @@ demo.Util = {
         image.style.padding = '4px 4px 4px 4px';
 
         if (src.indexOf('/') < 0) {
-            src = 'img/toolbar/' + src + '.png';
+            src = 'resource/img/toolbar/' + src + '.png';
         }
 
         image.setAttribute('src', src);
@@ -441,7 +441,7 @@ demo.Util = {
         };
         addLabelProperty('label.alpha');
         addLabelProperty('label.color');
-        addLabelProperty('label.font');
+        addLabelProperty('label.font',true);
         addLabelProperty('label.position').setEnumInfo(EnumInfoFunction);
         addLabelProperty('label.direction').setEnumInfo(demo.ATTACHMENT_DIRECTION_TYPE);
         addLabelProperty('label.corner.radius');
@@ -673,6 +673,7 @@ demo.Util = {
             property.isVisible = isLinkVisible;
             return property;
         };
+        addLinkArrowProperty('fromArrow');        
         addLinkArrowProperty('arrow.from');
         addLinkArrowProperty('arrow.from.fill');
         addLinkArrowProperty('arrow.from.shape').setEnumInfo(demo.ARROW_SHAPE_TYPE);
@@ -685,6 +686,7 @@ demo.Util = {
         addLinkArrowProperty('arrow.from.outline.width');
         addLinkArrowProperty('arrow.from.at.edge');
 
+        addLinkArrowProperty('toArrow');
         addLinkArrowProperty('arrow.to');
         addLinkArrowProperty('arrow.to.fill');
         addLinkArrowProperty('arrow.to.shape').setEnumInfo(demo.ARROW_SHAPE_TYPE);
@@ -809,7 +811,6 @@ demo.Util = {
     },
     createDraggableNetwork: function (box) {
         var network = new Network(box);
-
         network.getView().addEventListener('dragover', function (e) {
             if (e.preventDefault) {
                 e.preventDefault();
@@ -999,7 +1000,7 @@ demo.LINK_ATTACHMENT_POSITION_TYPE = ['hotspot',
 demo.LINK_TYPE = ['arc', 'triangle', 'parallel', 'flexional', 'flexional.horizontal', 'flexional.vertical', 'orthogonal', , 'orthogonal.horizontal', 'orthogonal.vertical', 'orthogonal.H.V', 'orthogonal.V.H', 'extend.top', 'extend.left', 'extend.bottom', 'extend.right'];
 demo.LINK_LOOPED_TYPE = ['arc', 'rectangle'];
 demo.LINK_CORNER_TYPE = ['none', 'round', 'bevel'];
-demo.LAYOUT_TYPE = ['hierarchic', 'topbottom', 'round', 'bottomtop', 'symmetry', 'rightleft', 'leftright'];
+demo.LAYOUT_TYPE = ['round', 'topbottom', 'hierarchic', 'bottomtop', 'symmetry', 'rightleft', 'leftright',];
 demo.BUS_STYLE_TYPE = ['nearby', 'north', 'south', 'west', 'east'];
 demo.SHAPELINK_TYPE = ['lineto', 'quadto', 'cubicto'];
 demo.BODY_TYPE = ['none', 'default', 'vector', 'default.vector', 'vector.default'];
@@ -1014,19 +1015,18 @@ demo.Text = function (id) {
     demo.Text.superClass.constructor.call(this, id);
 
     this.setStyle('body.type', 'none');
-    this.setStyle('label.font', '30px Arail');
+    this.setStyle('label.font', '10px Arail');
     this.setStyle('label.color', '#0000FF');
     this.setSize(0, 0);
     this.setName('双击以编辑');
 };
 twaver.Util.ext('demo.Text', twaver.Follower);
-
 demo.Img = function (id) {
     demo.Img.superClass.constructor.call(this, id);
 
-    this.setImage('icon_server');
+    this.setImage('gw');
     this.setName('图片描述');
-    //this.setSize(30, 30);
+    this.setSize(30, 30);
 };
 twaver.Util.ext('demo.Img', twaver.Follower);
 
@@ -1042,11 +1042,38 @@ TopologyEditor = function () {
     this.isInit = false;
     this.viewModeBtns = new Array();
     this.editModeBtns = new Array();
+    this.logData = null;
 };
 twaver.Util.ext('TopologyEditor', Object, {
     init: function (params) {
         var self = this;
         this.params = params;
+
+        FlowLink = function () {
+            FlowLink.superClass.constructor.apply(this, arguments);
+            var self1 = this;
+            this.animate = new twaver.Animate({
+                from: 0,
+                to: 15,
+                repeat: Number.POSITIVE_INFINITY,
+                reverse: false,
+                onUpdate: function (value) {
+                    var network = self1.getClient('network');
+                    if(!network) return;
+                    self1._styleMap["link.flow.offset"] = 15* value;
+                    network.invalidateElementUI(self);
+                },
+                onDone: function () {
+
+                }
+            });
+        };
+        // twaver.Util.ext(FlowLink, twaver.Link, {
+        //     playAnimate:function(dur,speed){
+        //         this.animate.dur = dur || 1;
+        //         this.animate.play();
+        //     }
+        // });
 
         if (!this.isInit) {
             //Auto layout
@@ -1061,7 +1088,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
             this.toolbar.appendChild(this.autoLayouterType);
 
-            this.network.getView().style.backgroundColor = '#FDFDFD';
+            // this.network.getView().style.backgroundColor = '#FDFDFD';
             twaver.Defaults.PROPERTYSHEET_EXPAND_CATEGORY = false;
             this.registerImages();
 
@@ -1217,26 +1244,36 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         //Add mode
         //if (this.params.topoId <= 0) { this.bindEditModeToUI(); } else { this.bindViewModeToUI(); };
-        this.bindEditModeToUI();
+        
 
         this.isInit = true;
-        this.initData();
+        // this.initData();
+        if (this.params.viewType == 'edit'||this.params.viewType == 'new') { this.bindEditModeToUI(); } else { this.bindViewModeToUI(); };
     },
     bindViewModeToUI: function () {
-        //View Mode
-        var mainPane = new BorderPane(this.network, this.toolbar);
-        mainPane.setTopHeight(25);
+        new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
+        if("small"==this.params.viewType){
+            this.network.setZoom(7/32);
+        }
+        this.network.zoomOverview(true);
+        var mainPane = new BorderPane(this.network, null);
+        document.getElementById(this.params.divId).style.overflow="hidden";
+        mainPane.getView().style.overflow="hidden";
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
         window.onresize = function (e) { mainPane.invalidate(); };
-
         this.viewModeBtns.forEach(function (e) { e.removeAttribute('hidden', ''); });
         this.editModeBtns.forEach(function (e) { e.setAttribute('hidden', '') });
     },
     bindEditModeToUI: function () {
-        //var styleSplit = new SplitPane(this.tree, this.sheet, 'vertical', 0.5);
-        //var mainSplitPane = new SplitPane(this.network, styleSplit, 'horizontal', 0.85);
-        var mainPane = new BorderPane(this.network, this.toolbar);
-        mainPane.setTopHeight(25);
+        if (this.params.viewType == 'edit'){
+          new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));  
+        }
+        var rightPane = document.createElement("div")
+        rightPane.style.overflow="auto";
+        rightPane.innerHTML="rightPane";
+        var leftPane = new BorderPane(this.network, this.toolbar);
+        leftPane.setTopHeight(25);
+        var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.7);
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
         window.onresize = function (e) { mainPane.invalidate(); };
 
@@ -1246,61 +1283,52 @@ twaver.Util.ext('TopologyEditor', Object, {
         this.editModeBtns.forEach(function (e) { e.removeAttribute('hidden', '') });
     },
     registerImages: function () {
-        demo.Util.registerImage("img/biz/cloud.png", true, this.network);
-        demo.Util.registerImage("img/biz/icon_server.png", true, this.network);
-        demo.Util.registerImage("img/biz/router.png", true, this.network);
-        demo.Util.registerImage("img/biz/laptop.png", true, this.network);
+        demo.Util.registerImage("resource/img/biz/3rd.png", true, this.network);
+        demo.Util.registerImage("resource/img/biz/server.png", true, this.network);
+        demo.Util.registerImage("resource/img/biz/trade.png", true, this.network);
+        demo.Util.registerImage("resource/img/biz/gw.png", true, this.network);
     },
     initData: function () {
+        
         var self = this;
         //open topo
-        if (this.params.topoId > 0) {
-            var requestParam = {
-                recvAddress: this.params.appServer,
-                topologyID: this.params.topoId,
-            };
-            var endPoint = this.params.webserver + 'dyn/ITopologyService/GetTopologyByID';
-            $.getJSON(endPoint, requestParam,
-                function (json) {
-                    if (json.code == '000000') {
-                        //Rewrite values
-                        self.params.systemId = json.data.AppSystemID;
-                        self.params.sceneType = json.data.SceneType;
-                        self.params.topoName = json.data.TopologyDiagramName;
-                        self.params.topoComment = json.data.Comment;
-
-                        self.box.clear();
-                        new twaver.JsonSerializer(self.box).deserialize(json.data.JsonDefinition);
-                        //setTimeout(function () { self.network.zoomOverview(false); }, 700);
-                    }
-                    else
-                        alertMsg(json.message);
-                });
+        var slideToggleCallback=function(logData){
+            console.log("logData11="+logData)
+            var logDataHTML = '';
+            if(logData!='00'){
+                 console.log("logData22="+logData)
+                for(var i=0;i<logData.length;i++){
+                    var jsonTemp = JSON.parse(JSON.stringify(logData[i]).replace('dimensions.appprogramname','appprogramname').replace('normalFields.message','message'));
+                    logDataHTML += (i+1)+'.appprogramname='+jsonTemp.appprogramname+'<br/> message='+jsonTemp.message+'<br/>';
+                }
+            }
+            self.logData = logDataHTML;
         }
-        else {
-            //Add topo
-            var requestParam = {
-                recvAddress: this.params.appServer,
-                appSystemID: this.params.systemId,
-                sceneType: this.params.sceneType
-            };
-            var endPoint = this.params.webserver + 'dyn/ITopologyService/GetTopologyElementsByAppSystemID';
-            $.getJSON(endPoint, requestParam,
-                function (json) {
-                    if (json.code == '000000') {
-                        self.box.clear();
-                        //new twaver.JsonSerializer(self.box).deserialize(params);
-                        var items = eval(json.data);
-                        for (var i = 0; i < items.length; i++) {
-                            self.createTWaverElement(items[i]);
-                        }
-
-                        self.doLayout();
+        console.log("topoGraphSelected="+JSON.stringify(this.params.topoGraphSelected));
+        if(this.params.topoGraphSelected.code == '000000'){
+            console.log("1111111111=");
+            self.box.clear();
+             var items = this.params.topoGraphSelected.data.topo;
+             console.log("1111111122=");
+                if(items){
+                    console.log("1111111133=");
+                    slideToggleCallback(this.params.topoGraphSelected.data.log);
+                    for (var i = 0; i < items.length; i++) {
+                        self.createTWaverElement(items[i]);
                     }
-                    else alertMsg(json.message);
-                });
-
-        }
+                    self.doLayout();
+                }else{
+                    slideToggleCallback('00');
+                    items = this.params.topoGraphSelected.data;
+                    console.log("items="+items)
+                    for (var i = 0; i < this.params.topoGraphSelected.data.length; i++) {
+                        self.createTWaverElement(items[i]);
+                    }
+                    self.doLayout();
+                }
+                
+                }
+                else alertMsg(data.message);
     },
     createTWaverElement: function (item) {
         var box = this.box;
@@ -1308,19 +1336,29 @@ twaver.Util.ext('TopologyEditor', Object, {
         if (item.element == 'link') {
             var from = box.getDataById(item.from);
             var to = box.getDataById(item.to);
-            var link = new twaver.Link(from, to);
-
+            // var link = new twaver.Link(from, to);
+            var link = new FlowLink(from, to,item.id);
             if (item.bundleId) link.setStyle('link.bundle.id', item.bundleId);
             link.setStyle('shadow.blur', 10);
             link.setStyle('shadow.xoffset', 6);
             link.setStyle('shadow.yoffset', 6);
+            link.setStyle('label.yoffset', -10);
+            link.setStyle('label.color', 'blue');
             link.setStyle('link.width', 2);
-            link.setStyle('link.color', '#4DA492');
             link.setStyle('outer.width', 0);
             link.setStyle('arrow.from.color', '#4DA492');
             link.setStyle('arrow.to.color', '#4DA492');
+            link.setStyle('arrow.to.width', 14);
+            link.setStyle('arrow.to.height', 6);
             link.setStyle('curve_type', 'bundle');
-			link.setStyle('link.bundle.expanded', false);
+            link.setStyle('link.bundle.expanded', true);
+            link.setStyle('link.bundle.gap', 10);
+            link.setStyle('link.pattern', [6, 6]);
+            link.setStyle('link.flow', true);
+            link.setStyle('link.color', twaver.Util.randomColor());
+            link.setStyle('link.flow.color', 'white');
+            link.setClient('network',this.network);
+            link.playAnimate(3000,0);
             if (item.arrow) {
                 if (item.arrow == "10" || item.arrow == "11") link.setStyle('arrow.from', true);
                 if (item.arrow == "01" || item.arrow == "11") link.setStyle('arrow.to', true);
@@ -1330,7 +1368,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         if (item.element == 'node') {
             var node = new twaver.Node(item.id);
-            if (item.icon) {
+            if (item.icon) {console.log("111="+item.icon)
                 node.setImage(item.icon);
                 //node.setStyle('icons.names', [item.icon]);
                 //node.setStyle('icons.position', 'bottomright.topleft');
@@ -1390,8 +1428,9 @@ twaver.Util.ext('TopologyEditor', Object, {
             }
             element.setStyle('label.font', '11px "Microsoft Yahei"');
 
-            element.setName(" ");
-            if (item.element != 'link') element.setName(item.name ? item.name : " ");
+            // element.setName(" ");
+            // if (item.element != 'link')
+                element.setName(item.name ? item.name : " ");
 
             //if (item.id) element.setToolTip('<b>Type:' + item.id + '</b><br/><b>Metric:90</b><br/><b>Id:' + item.idInDB + '</b>');
             if (item.tip) {
@@ -1406,7 +1445,7 @@ twaver.Util.ext('TopologyEditor', Object, {
     doLayout: function () {
         var self = this;
         this.autoLayouter.doLayout(this.autoLayouterType.value, function () {
-            //self.network.zoomOverview(true);
+            self.network.zoomOverview(true);
         });
     },
     initEditModeToolbar: function () {
@@ -1416,13 +1455,13 @@ twaver.Util.ext('TopologyEditor', Object, {
         demo.Util.addDraggableButton(this.toolbar, 'Create Image', 'export', 'demo.Img');
 
         //Links
-        this.editModeBtns.push(this.addLinkButton('img/link/arc.png'));
-        this.editModeBtns.push(this.addLinkButton('img/link/flexional.png'));
-        this.editModeBtns.push(this.addLinkButton('img/link/extend.top.png'));
-        this.editModeBtns.push(this.addLinkButton('img/link/extend.right.png'));
-        this.editModeBtns.push(this.addLinkButton('img/link/extend.left.png'));
-        this.editModeBtns.push(this.addLinkButton('img/link/extend.bottom.png'));
-        this.editModeBtns.push(this.addLinkButton('img/link/orthogonal.png'));
+        this.editModeBtns.push(this.addLinkButton('resource/img/link/arc.png'));
+        this.editModeBtns.push(this.addLinkButton('resource/img/link/flexional.png'));
+        this.editModeBtns.push(this.addLinkButton('resource/img/link/extend.top.png'));
+        this.editModeBtns.push(this.addLinkButton('resource/img/link/extend.right.png'));
+        this.editModeBtns.push(this.addLinkButton('resource/img/link/extend.left.png'));
+        this.editModeBtns.push(this.addLinkButton('resource/img/link/extend.bottom.png'));
+        this.editModeBtns.push(this.addLinkButton('resource/img/link/orthogonal.png'));
 
         this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Left', 'align_left', function () { self.doAlign("left"); }));
         this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Horizontal Center', 'align_horizontalcenter', function () { self.doAlign("horizontalcenter"); }));
@@ -1473,7 +1512,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         if (src) {
             button.style.padding = '4px 4px 4px 4px';
             if (src.indexOf('/') < 0) {
-                src = 'img/toolbar/' + src + '.png';
+                src = 'resource/img/toolbar/' + src + '.png';
             }
             button.setAttribute('src', src);
         } else {
@@ -1625,7 +1664,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         }
 
         if ($('#infoDialog').length < 1) {
-            var temp = ' <div class="modal fade" id="infoDialog" tabindex="-1" role="dialog" aria-hidden="true">                                                                      '
+            var temp = ' <div class="modal fade" id="infoDialog" tabindex="-1" role="dialog" aria-hidden="true" >                                                                      '
                 + '     <div class="modal-dialog" style="width:450px;">                                                                                                          '
                 + '         <div class="modal-content">                                                                                                                          '
                 + '             <div class="modal-header">                                                                                                                       '
@@ -1695,7 +1734,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 + '     </div>                                                                                                                                                  '
                 + ' </div>                                                                                                                                                      ';
             document.body.appendChild($(temp)[0]);
-        }
+        };
     }
 });
 
