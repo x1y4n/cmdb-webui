@@ -82,28 +82,28 @@ export class ZorkTopMenuComponent implements OnInit {
             let new2pass = new md5().hex_md5(this.new2password);
             let url = "/user/judgePassword.do";
             url += "?username=" + this.userName + "&password=" + oldpass;
-            this.service.getloginInfo(url, true).subscribe(data => {
-                if (data["code"] == "000000") {
-                    let url = "/user/changePassword.do";
-                    url += "?id=" + this.userID + "&oldpassword=" + oldpass + "&password=" + newpass + "&confirmpassword=" + new2pass;
-                    this.service.getloginInfo(url, true).subscribe(data => {
-                        if (data["code"] == "000000") {
-                            //this.error = "密码修改成功!";
-                            alert("密码修改成功")
-                            $("#responsive").modal("hide")
-                            this.router.navigate(["/", "login"]);
-                        } else {
-                            this.error = "修改失败:" + data["message"];
-                        }
-                        this.openAlert();
-                    });
+            // this.service.getloginInfo(url, true).subscribe(data => {
+            //     if (data["code"] == "000000") {
+            //         let url = "/user/changePassword.do";
+            //         url += "?id=" + this.userID + "&oldpassword=" + oldpass + "&password=" + newpass + "&confirmpassword=" + new2pass;
+            //         this.service.getloginInfo(url, true).subscribe(data => {
+            //             if (data["code"] == "000000") {
+            //                 //this.error = "密码修改成功!";
+            //                 alert("密码修改成功")
+            //                 $("#responsive").modal("hide")
+            //                 this.router.navigate(["/", "login"]);
+            //             } else {
+            //                 this.error = "修改失败:" + data["message"];
+            //             }
+            //             this.openAlert();
+            //         });
 
-                } else {
-                    this.error = data["message"];
-                    this.openAlert();
+            //     } else {
+            //         this.error = data["message"];
+            //         this.openAlert();
 
-                }
-            });
+            //     }
+            // });
         }
     }
 

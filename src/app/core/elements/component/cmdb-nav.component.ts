@@ -31,6 +31,11 @@ export class CmdbNavComponent implements OnInit {
         // icon:'fa fa-tv',
         link:'icon-main'
     },
+    {
+        name:'拓扑管理',
+        // icon:'fa fa-tv',
+        link:'topo-main'
+    },
     //{
     //     name:'告警',
     //     icon:'fa fa-bell-o',
