@@ -237,9 +237,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //新建模型建关系
     newRela() {
         this.newRelaData = {
-            "ralationshipTypeID": this.allRelaData[0].ralationshipTypeID,
+            "ralationshipTypeID": this.allRelaData[0]['ralationshipTypeID'],
             "selectedModuleID": this.tabInfo,
-            "ralationshipModuleID": this.allModule[0].moduleID,
+            "ralationshipModuleID": this.allModule[0]['moduleID'],
             "ralationshipLevel": 0,
             "limitCodition": 0,
             "isSystemDefined": false

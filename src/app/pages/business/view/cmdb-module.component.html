@@ -267,7 +267,7 @@
                             </tr>
                             <tr>
                                 <td> <label for="isSystemDefined"> 是否系统内置</label>
-                                    <input type="radio" name="isSystemDefined" checked='isSystemDefined' [(ngModel)]='newRelaData.isSystemDefined' (value)='newRelaData.isSystemDefined' /></td>
+                                    <input type="radio" name="isSystemDefined" checked='isSystemDefined' [(ngModel)]='newRelaData.isSystemDefined' [value]='newRelaData.isSystemDefined' /></td>
                             </tr>
                             <tr>
                                 <td> 上下级关系 </td>
@@ -282,7 +282,7 @@
                                 <td> 关系类型 </td>
                                 <td>
                                     <select class="form-control input-inline" [(ngModel)]='newRelaData.ralationshipTypeID' style="width:200px" name="ralationshipType">
-                                        <option *ngFor='let rela of allRelaData' (value)="rela.ralationshipTypeID"> {{rela.ralationshipTypeName}} </option>
+                                        <option *ngFor='let rela of allRelaData' [value]="rela.ralationshipTypeID"> {{rela.ralationshipTypeName}} </option>
                                     </select>
                                 </td>
                             </tr>
@@ -290,7 +290,7 @@
                                 <td> 关系模型名称</td>
                                 <td>
                                     <select [(ngModel)]='newRelaData.ralationshipModuleID' class="form-control input-inline" style="width:350px" name="ralationshipModule">
-                                        <option *ngFor='let modu of allModule' (value)="modu.moduleID"> {{modu.moduleName}} </option>
+                                        <option *ngFor='let modu of allModule' [value]="modu.moduleID"> {{modu.moduleName}} </option>
                                     </select>
                                 </td>
                             </tr>
