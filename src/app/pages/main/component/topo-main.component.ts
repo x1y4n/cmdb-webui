@@ -1,6 +1,6 @@
 import { Component, OnInit, AfterViewInit, Input, OnChanges } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
-
+import { CmdbService } from '../../../core/service/cmdb-service.service';
 declare var $: any;
 @Component({
     
@@ -17,12 +17,15 @@ export class TopoMainComponent implements OnInit {
     endPage: number;
     pageLength: number;
     type: string;
+    //拓扑图列表搜索关键字
     keywords: string;
+    //搜索模型实例分组关键字
+    instanceKeyword:string;
     topoName: string;
     topoDiscription: string;
     isSubmit:number;
 
-    constructor(private activatedRoute: ActivatedRoute) { }
+    constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
     ngOnInit() {
         this.type = 'small';
@@ -30,26 +33,20 @@ export class TopoMainComponent implements OnInit {
         this.endPage = 10;
         this.pageLength = 5;
         let ngthis = this;
-        $.ajax({
-            type: 'POST',
-            url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/getConsumeGraphList',
-            data: '',
-            success: function (data:any) {
-                ngthis.topoGraphs = data.data;
-            },
-            dataType: 'json'
-        });
+        this.getConsumeGraphList();
     }
 
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
         this.topoGraphSelected = obj;
+        this.topoName = this.topoGraphSelected.ConsumeGraphName;
         this.type = 'view';
     }
 
     //根据关键字查询满足条件的拓扑图列表
     getConsumeGraphList(){
         console.log("keywords="+this.keywords);
+        this.topoGraphs = null;
         let ngthis = this;
         $.ajax({
             type: 'POST',
@@ -57,6 +54,7 @@ export class TopoMainComponent implements OnInit {
             data: '',
             success: function (data:any) {
                 ngthis.topoGraphs = data.data;
+                this.keywords = '';
             },
             dataType: 'json'
         });
@@ -64,6 +62,7 @@ export class TopoMainComponent implements OnInit {
 
     //新增一条拓扑图信息
     addConsumeGraph(){
+        let ngthis = this;
         //判断是否可提交
         if(!this.topoName&&this.topoDiscription){
             this.isSubmit = 1;
@@ -84,19 +83,12 @@ export class TopoMainComponent implements OnInit {
                 url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/addConsumeGraph',
                 data: '',
                 success: function (data:any) {
-                    if(data.code=='000000'){
-                        $.ajax({
-                        type: 'POST',
-                        url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/getConsumeGraphList',
-                        data: '',
-                        success: function (data:any) {
-                           
-                        },
-                        dataType: 'json'
-                        });
-                    }else{
-                        alert("保存失败，请检查！");
-                    }
+                    // if(data.code=='000000'){
+                        ngthis.type = 'new';
+                        ngthis.topoGraphSelected = {"code":"000000"};
+                    // }else{
+                    //     alert("保存失败，请检查！");
+                    // }
                 },
                 dataType: 'json'
             });
@@ -110,7 +102,21 @@ export class TopoMainComponent implements OnInit {
 
     //保存编辑、新增拓扑图
     saveTopology(){
+        console.log("type="+this.type);
+        if(this.type == 'edit'){
+             this.type = 'view';
+        }else if(this.type == 'new'){
+             this.topoGraphSelected = null;
+             this.type = 'small';
+             //重新获取拓扑图列表
+             this.getConsumeGraphList();
+        }
+    }
 
+    //取消保存
+    cancelSaveTopology(){
+        this.type = 'small';
+        this.topoGraphSelected = null;
     }
 
     //重置是否可提交标记
@@ -151,7 +157,7 @@ export class TopoMainComponent implements OnInit {
     }
     
     ngOnChanges(){
-console.log("aaaa=")
-    }
+        console.log("aaaa=")
+    }   
        
 }
