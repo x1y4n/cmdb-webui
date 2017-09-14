@@ -2,6 +2,7 @@ import { Component, OnInit, Input, EventEmitter, Output, OnChanges, SimpleChange
 import { Jsonp } from '@angular/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
 import { data } from '../data';
 declare var $: any;
 @Component({
@@ -12,7 +13,7 @@ declare var $: any;
 export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //初始化页面
-    // isOninit: number = 1;
+    isOninit: number = 1;
     //切换tab页面
     show: number = 1;
 
@@ -40,22 +41,31 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //创建模型关系
     newRelaData: object = {}
 
+    //模型实例数据
+    moduleInstance: object = {}
+
+    //模型实例分页
+    curPage: number = 1
+    totalPage: number = 1
+    pageLength: number = 1
+    selectPage: number = 1
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) { }
 
 
     ngOnInit() {
-
+        this.getAllModule()
+        this.getAllRela()
 
     }
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges(changes: SimpleChanges) {
+        console.log('111111' + this.tabInfo)
         if (changes.tabInfo && changes.tabInfo.currentValue) {
-            console.log('111111' + this.tabInfo)
             this.showData()
             this.getModuleRale()
-            this.getAllModule()
-            this.getAllRela()
+            this.getmoduleInstance()
         }
     }
 
@@ -67,10 +77,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.data = data['data'];
                 if (this.data.length == 0) {
                     this.onlyNew = 2
-                    console.log(this.onlyNew + 'lalalal')
                 } else {
                     this.onlyNew = 1
-                    console.log(this.onlyNew + 'lalalal')
 
                 }
             } else {
@@ -112,10 +120,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //保存属性
     saveModelAttr() {
-        console.log(this.data)
         let checkFlag = false
         for (let i in this.data) {
-            if (this.data[i]['attributesName'] == '' || this.data[i]['attributesName'] == undefined || /^[a-zA-Z0-9_\\/u4e00-\\/u9fa5]+$/.test(this.data[i]['attributesName'])) {
+            if (this.data[i]['attributesName'] == '' || this.data[i]['attributesName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.data[i]['attributesName']))) {
                 alert('请输入正确的属性名')
                 return checkFlag = false
             } else if (this.data[i]['attributesType'] == '' || this.data[i]['attributesType'] == undefined) {
@@ -199,7 +206,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.relaData = data['data']
-                console.log(this.relaData)
             } else {
 
             }
@@ -250,6 +256,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //保存新建模型间关系
     saveRela() {
         console.log(this.newRelaData)
+        let url = 'ralationship/addModuleRalaitionship.do'
+        let params = 'addJson' + JSON.stringify(this.newRelaData)
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data['code'] == '000000') {
+                alert('新建模型关系成功')
+                this.getModuleRale()
+            } else {
+                alert(data["massage"])
+            }
+        })
     }
 
     //删除模型间关系
@@ -259,8 +275,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
                     alert('删除成功')
+                    this.getModuleRale()
                 } else {
                     alert(data["massage"])
+
                 }
             })
         } else {
@@ -272,5 +290,30 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     relaTab(ind: number) {
         //ind为1是表格展示
         ind == 1 ? this.relaTabFlag = 1 : this.relaTabFlag = 2
+    }
+
+
+
+    //模型实例页分页
+    pageChange(selectPage: any) {
+        // alert(selectPage);
+        this.selectPage = Number(selectPage);
+        this.getmoduleInstance()
+    }
+    //获取模型实例数据表
+    getmoduleInstance() {
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfo + '&pageSize=10&pageNum=' + this.selectPage
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.moduleInstance = data['data']
+                console.log(this.moduleInstance)
+            }
+        })
+    }
+
+    //保存新建模型实例
+    saveInstance() {
+        let url = 'instance/addInstance.do?'
+        let params = 'instance='
     }
 }

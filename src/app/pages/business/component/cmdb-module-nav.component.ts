@@ -136,7 +136,7 @@ export class CmdbModuleNavComponent {
                 "moduleNum": '',
                 "moduleName": '',
                 "createUser": "admin",
-                "categoryID": '',
+                "categoryID": this.categorys[0].categoryID,
                 "parentID": 0
             }
 
@@ -160,11 +160,11 @@ export class CmdbModuleNavComponent {
 
     //保存新建或编辑的model
     saveModel() {
-        //字母数字汉字下划线/^[a-zA-Z0-9_\\/u4e00-\\/u9fa5]+$/
+        //字母数字汉字下划线^[a-zA-Z0-9_\u4e00-\u9fa5]+$
         //字母数字下划线/^\w+$/
-        if (this.modelInfo['moduleName'] == '' || /^[a-zA-Z0-9_\\/u4e00-\\/u9fa5]+$/.test(this.modelInfo['moduleName'])) {
+        if (this.modelInfo['moduleName'] == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.modelInfo['moduleName']))) {
             alert('请输入正确的模型名称')
-        } else if (this.modelInfo['moduleNum'] == '' || /^\w+$/.test(this.modelInfo['moduleName'])) {
+        } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleName']))) {
             alert('请输入正确的模型编号')
         } else {
             //有moduleID是编辑 反之是新建
@@ -174,8 +174,8 @@ export class CmdbModuleNavComponent {
                 let params = 'module=' + JSON.stringify(this.modelInfo)
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
-                        alert('新建模型成功')
-                        $('newOrEditModal').modal('hide')
+                        $('#newOrEditModal').modal('hide')
+                        alert('保存模型成功')
                         this.modelInfo = {}
                         this.searchModel('')
                     } else {
@@ -187,18 +187,16 @@ export class CmdbModuleNavComponent {
                 this.modelInfo = {}
             } else {
                 //新建
-                if (this.categoryID == '' || this.categoryID == undefined) {
+                if (this.modelInfo['categoryID'] == '' || this.modelInfo['categoryID'] == undefined) {
                     alert('请选择模型分组')
                 } else {
-                    console.log(this.categoryID)
-                    this.modelInfo['categoryID'] = this.categoryID
                     console.log(this.modelInfo)
                     let url = 'module/createModule.do?'
                     let params = 'module=' + JSON.stringify(this.modelInfo)
                     this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                            alert('保存模型成功')
                         if (data["code"] == "000000") {
-                            alert('新建模型成功')
-                            $('newOrEditModal').modal('hide')
+                            $('#newOrEditModal').modal('hide')
                             this.modelInfo = {}
                             this.searchModel('')
                         } else {

@@ -7,11 +7,14 @@ import { Component, Input, Output, OnInit, EventEmitter, OnChanges, SimpleChange
     styleUrls: ['./../view/style.css']
 })
 export class ZorkPagingComponent implements OnInit, OnChanges {
+
+    //起始页
     @Input()
     begin: number = 1;
-
+    //结束页
     @Input()
     end: number;
+    //当前页
     @Input()
     currPage: number;
 
@@ -22,6 +25,7 @@ export class ZorkPagingComponent implements OnInit, OnChanges {
 
     endNum: number;
 
+    //共多少页
     @Input()
     length: number;
 

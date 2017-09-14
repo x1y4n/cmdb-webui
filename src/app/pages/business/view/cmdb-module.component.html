@@ -156,24 +156,21 @@
                         <thead>
                             <tr>
                                 <th> 序号 </th>
-                                <th> 实例名称 </th>
+                                <th > </th>
                                 <!--<th *ngFor='let row of data['attributesName']'></th>-->
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td> 1 </td>
-                                <td> Mark </td>
-                                <td> Otto </td>
-                                <td> makr124 </td>
-                                <td>
-
-                                </td>
+                            <tr *ngFor='let i = index'>
+                                <td> {{i+1}} </td>
+                                <td></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+            <zork-paging [begin]='' [end]='moduleInstance.pageCount' [length]='moduleInstance.pageCount' [currPage]='moduleInstance.currPage'
+                (change)='pageChange($event)'></zork-paging>
         </div>
     </div>
 
@@ -347,7 +344,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                <button type="button" class="btn btn-primary"> 保存 </button>
+                <button type="button" class="btn btn-primary" (click)='saveInstance()'> 保存 </button>
             </div>
         </div>
     </div>
