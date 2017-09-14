@@ -257,17 +257,23 @@
                             <tr>
                                 <td> 限制条件 </td>
                                 <td>
-                                    <div style="width:80px">
-                                        <input type="radio" [(ngModel)]='newRelaData.limitCodition' name="limitCodition" value="1" checked='newRelaData.limitCodition==1' />                                        1 v N
-                                        <input type="radio" [(ngModel)]='newRelaData.limitCodition' name="limitCodition" value="0" checked='newRelaData.limitCodition==0' />                                        1 v 1
-                                        <input type="radio" [(ngModel)]='newRelaData.limitCodition' name="limitCodition" value="2" checked='newRelaData.limitCodition==2' />                                        N v 1
-                                        <input type="radio" [(ngModel)]='newRelaData.limitCodition' name="limitCodition" value="3" checked='newRelaData.limitCodition==3' />                                        N v N
+                                    <div style="width:350px">
+                                        <input type="radio" [(ngModel)]='newRelaData.limitCodition' name="limitCodition" value="1" checked='newRelaData.limitCodition==1'
+                                        /> 1 v N&times;&times;
+                                        <input type="radio" [(ngModel)]='newRelaData.limitCodition' name="limitCodition" value="0" checked='newRelaData.limitCodition==0'
+                                        /> 1 v 1&times;&times;
+                                        <input type="radio" [(ngModel)]='newRelaData.limitCodition' name="limitCodition" value="2" checked='newRelaData.limitCodition==2'
+                                        /> N v 1&times;&times;
+                                        <input type="radio" [(ngModel)]='newRelaData.limitCodition' name="limitCodition" value="3" checked='newRelaData.limitCodition==3'
+                                        /> N v N
                                     </div>
                                 </td>
                             </tr>
                             <tr>
                                 <td> <label for="isSystemDefined"> 是否系统内置</label>
-                                    <input type="radio" name="isSystemDefined" checked='isSystemDefined' [(ngModel)]='newRelaData.isSystemDefined' [value]='newRelaData.isSystemDefined' /></td>
+                                    <input type="radio" name="isSystemDefined" checked='isSystemDefined' [(ngModel)]='newRelaData.isSystemDefined' [value]='newRelaData.isSystemDefined'
+                                    /></td>
+                                <td></td>
                             </tr>
                             <tr>
                                 <td> 上下级关系 </td>
