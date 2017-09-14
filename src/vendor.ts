@@ -32,3 +32,5 @@ import "./assets/pages/css/login.min.css"
 import "./assets//pages/css/search.min.css"
 import "./assets/global/plugins/select2/css/select2.min.css"
 import "./assets/global/plugins/select2/css/select2-bootstrap.min.css"
+
+
