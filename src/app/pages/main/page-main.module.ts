@@ -9,13 +9,13 @@ import { ModuleMainComponent } from './component/module-main.component';
 import { RelaMainComponent } from './component/rela-main.component';
 import { IconMainComponent } from './component/icon-main.component';
 import { TopoMainComponent } from './component/topo-main.component';
-import { ZorkPagingComponent } from '../../core/paging/component/zork-paging.component';
+import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoComponent } from '../../core/topology/component/zork-topo.component';
 
 @NgModule({
-    imports: [PageMainRoutingModule, ZorkElementsModule, CommonModule, CmdbModuleModule,FormsModule ],
-    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent,TopoMainComponent,ZorkPagingComponent,ZorkTopoComponent],
-    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent,TopoMainComponent,ZorkPagingComponent,ZorkTopoComponent],
+    imports: [PageMainRoutingModule, ZorkElementsModule, CommonModule, CmdbModuleModule,FormsModule,ZorkPagingModule ],
+    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent,TopoMainComponent,ZorkTopoComponent],
+    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent,TopoMainComponent,ZorkTopoComponent],
     providers: []
 })
 export class PageMainModule { }

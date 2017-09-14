@@ -58,7 +58,7 @@ export class CmdbService {
     getDataByFullUrl(url: string): Observable<any> {
         return this.http
             // .get(config.mockServer + url + '')
-            .get(url)
+            .get(config.webServer + url)
             .map(response => this.loginError(response));
     }
 
@@ -70,7 +70,7 @@ export class CmdbService {
     postDataByFullUrl(url: string, params?: any): Observable<any> {
         var headers = new Headers();
         headers.append("Content-Type", "application/x-www-form-urlencoded");
-        return this.http.post(url, params, { headers: headers })
+        return this.http.post((config.webServer + url), params, { headers: headers })
             .map(response => this.loginError(response));
     }
     postHttpData(url: string, paramsJSON: any): Observable<any> {

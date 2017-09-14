@@ -65,7 +65,7 @@
                                 <tr>
                                     <td> 所属模型分组 </td>
                                     <td colspan="3">
-                                        <select *ngIf='newCatBtn' style="width:174px" [(ngModel)]='categoryID' name="categoryName" class="form-control input-inline">
+                                        <select *ngIf='newCatBtn' style="width:174px" [(ngModel)]='modelInfo.categoryID' name="categoryName" class="form-control input-inline">
                                             <option *ngFor='let category of categorys;let j of index' [value]="category.categoryID">{{category.categoryName}}</option>
                                              <!--selected="categoryID != ''?category.categoryID==categoryID:j==0?true:false"-->
                                 </select>
