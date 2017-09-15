@@ -58,10 +58,7 @@ export class CmdbModuleNavComponent {
         let url = 'module/getModuleLsit.do?keyword='
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-                this.tabs = data["data"];
-                this.moduleID = this.tabs[1]['Children'][0]['moduleID']
-                this.tabChange.emit(this.moduleID)
-                console.log('moduleID' + this.moduleID)
+                this.tabs = data["data"]
             } else {
                 console.log('接口不通啦')
             }
@@ -74,7 +71,6 @@ export class CmdbModuleNavComponent {
 
     //切换tab发送给父
     tabClick(tabInfo: any, index: any) {
-        $(`#${index}>ul`).css('display', 'block')
         this.tabChange.emit(tabInfo)
         console.log('nav' + tabInfo)
     }
@@ -86,9 +82,9 @@ export class CmdbModuleNavComponent {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-                this.moduleID = this.tabs[1]['Children'][0]['moduleID']
-                this.tabChange.emit(this.moduleID)
-                console.log('moduleID' + this.moduleID)
+                // this.moduleID = this.tabs[1]['Children'][0]['moduleID']
+                // this.tabChange.emit(this.moduleID)
+                // console.log('moduleID' + this.moduleID)
                 this.keyword = ''
             } else {
                 console.log('接口不通啦')
@@ -99,13 +95,15 @@ export class CmdbModuleNavComponent {
 
     //tab收缩手撸方法
     toggleTab(index: any) {
-        if (!this.navShowFlag) {
-            $(`#${index}>ul`).css('display', 'block')
-            this.navShowFlag = true
-        } else {
-            $(`#${index}>ul`).css('display', 'none')
-            this.navShowFlag = false
-        }
+        // $(`#${index}`).next("div.menu_body").slideToggle(300).siblings("div.menu_body").slideUp("slow");
+        // if (!this.navShowFlag) {
+        //     $(`#${index}>ul`).css('display', 'block')
+        //     this.navShowFlag = true
+        // } else {
+        //     $(`#${index}>ul`).css('display', 'none')
+        //     this.navShowFlag = false
+        // }
+        $(`#${index}>ul`).slideToggle()
     }
 
     //获取模型分组列表
@@ -179,7 +177,7 @@ export class CmdbModuleNavComponent {
                         this.modelInfo = {}
                         this.searchModel('')
                     } else {
-                        console.log('接口不通啦')
+                        alert('保存模型失败')
                         this.modelInfo = {}
                     }
 
@@ -194,7 +192,7 @@ export class CmdbModuleNavComponent {
                     let url = 'module/createModule.do?'
                     let params = 'module=' + JSON.stringify(this.modelInfo)
                     this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                            alert('保存模型成功')
+                        alert('保存模型成功')
                         if (data["code"] == "000000") {
                             $('#newOrEditModal').modal('hide')
                             this.modelInfo = {}

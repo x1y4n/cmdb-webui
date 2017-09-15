@@ -25,6 +25,22 @@
                     </form>
                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
                 </li>
+                <!--<li>-->
+                    <!--<div *ngFor="let tab1 of tabs;let i=index" class="nav-item active" >
+                        <p class="nav-item active" (click)='toggleTab(tab1.CategoryID)' id={{tab1.CategoryID}}> <span class="title">{{tab1.CategoryName}}</span>
+                            <span class="arrow"></span></p>
+                        <ul class="nav-item active"  *ngFor="let tab2 of tab1.Children;let j=index">
+                            <li class="nav-item active" style="padding:10px;margin-left:-20px">
+                                <a class=" " style="text-decoration:none;color:#ffffff;display:inline-block;width:74%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
+                                            <i class="icon-bar-chart"></i>
+                                            <span class="title">{{tab2.moduleName}}</span>
+                                        </a>
+                                <i class="glyphicon glyphicon-pencil" style="color:aliceblue" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"></i>
+                                <i class="glyphicon glyphicon-remove" style="color:aliceblue" (click)='delModel(tab2.moduleID)'></i>
+                            </li>
+                        </ul>
+                    </div>-->
+                <!--</li>-->
                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item active" (click)='toggleTab(tab1.CategoryID)' id={{tab1.CategoryID}}>
                     <a href="javascript:;" class="nav-link nav-toggle">
                                     <i class=" icon-wrench"></i>
