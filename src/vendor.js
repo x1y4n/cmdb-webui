@@ -30,4 +30,5 @@ require("./assets/pages/css/login.min.css");
 require("./assets//pages/css/search.min.css");
 require("./assets/global/plugins/select2/css/select2.min.css");
 require("./assets/global/plugins/select2/css/select2-bootstrap.min.css");
+require("./assets/global/plugins/bootstrap-multiselect/css/bootstrap-multiselect.css");
 //# sourceMappingURL=vendor.js.map

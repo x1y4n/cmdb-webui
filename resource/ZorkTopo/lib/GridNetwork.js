@@ -1,7 +1,7 @@
-twaver.Styles.setStyle('select.style', 'none');
-twaver.Styles.setStyle('link.type', 'orthogonal');
-twaver.Styles.setStyle('link.corner', 'none');
-twaver.Styles.setStyle('link.pattern', [8, 8]);
+// twaver.Styles.setStyle('select.style', 'none');
+// twaver.Styles.setStyle('link.type', 'orthogonal');
+// twaver.Styles.setStyle('link.corner', 'none');
+// twaver.Styles.setStyle('link.pattern', [8, 8]);
 
 editor.GridNetwork = function(box) {
   editor.GridNetwork.superClass.constructor.call(this, box);

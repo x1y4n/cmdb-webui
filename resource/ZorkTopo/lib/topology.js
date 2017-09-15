@@ -1068,12 +1068,12 @@ twaver.Util.ext('TopologyEditor', Object, {
                 }
             });
         };
-        // twaver.Util.ext(FlowLink, twaver.Link, {
-        //     playAnimate:function(dur,speed){
-        //         this.animate.dur = dur || 1;
-        //         this.animate.play();
-        //     }
-        // });
+        twaver.Util.ext(FlowLink, twaver.Link, {
+            playAnimate:function(dur,speed){
+                this.animate.dur = dur || 1;
+                this.animate.play();
+            }
+        });
 
         if (!this.isInit) {
             //Auto layout
@@ -1269,18 +1269,51 @@ twaver.Util.ext('TopologyEditor', Object, {
           new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));  
         }
         var rightPane = document.createElement("div")
+        var instanceKeyword = '';
+        console.log("datas111111="+this.searchModel(instanceKeyword));
+        var temp = '<select class="mt-multiselect btn btn-default" multiple="multiple" data-label="left" data-width="100%" data-filter="true" data-role="multiselect" data-height="300">'
+                       +'<optgroup label="Group 1" class="group-1">'
+                       +'<option value="1-1">Option 1.1</option>'
+                       +'<option value="1-2" selected="selected">Option 1.2</option>'
+                       +'<option value="1-3" selected="selected">Option 1.3</option>'
+                       +'</optgroup>'
+                       +'</select>';
+        rightPane.appendChild($(temp)[0]);
         rightPane.style.overflow="auto";
-        rightPane.innerHTML="rightPane";
+        
+    //     rightPane.innerHTML="rightPane";
         var leftPane = new BorderPane(this.network, this.toolbar);
         leftPane.setTopHeight(25);
         var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.7);
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
         window.onresize = function (e) { mainPane.invalidate(); };
-
+        ComponentsBootstrapMultiselect.init();
+        $("select[data-role=multiselect]").multiselect();
         demo.Util.initPropertySheet(this.sheet);
 
         this.viewModeBtns.forEach(function (e) { e.setAttribute('hidden', ''); });
         this.editModeBtns.forEach(function (e) { e.removeAttribute('hidden', '') });
+    },
+    //获取模型组列表/根据关键字搜索
+    searchModel:function(instanceKeyword) {
+        var tabs = null;
+        (instanceKeyword == '' || instanceKeyword == undefined) ? this.instanceKeyword = '' : this.instanceKeyword = instanceKeyword;
+        $.ajax({
+                type: 'POST',
+                url: 'http://192.168.1.158:9999/webserver/module/getModuleLsit.do',
+                data: {"keyword":instanceKeyword},
+                async:false,
+                success: function (data) {
+                   if (data["code"] == "000000") {
+                        tabs = data["data"];
+                        instanceKeyword = ''
+                    } else {
+                        console.log('接口不通啦')
+                    }
+                },
+                dataType: 'json'
+            });
+        return tabs;
     },
     registerImages: function () {
         demo.Util.registerImage("resource/img/biz/3rd.png", true, this.network);
@@ -1355,7 +1388,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             link.setStyle('link.bundle.gap', 10);
             link.setStyle('link.pattern', [6, 6]);
             link.setStyle('link.flow', true);
-            link.setStyle('link.color', twaver.Util.randomColor());
+            link.setStyle('link.color', 'twaver.Util.randomColor()');
             link.setStyle('link.flow.color', 'white');
             link.setClient('network',this.network);
             link.playAnimate(3000,0);

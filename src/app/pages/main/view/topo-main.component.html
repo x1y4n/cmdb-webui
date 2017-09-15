@@ -11,27 +11,28 @@
                 <zork-topo [topoGraphSelected]="topoGraph" [indicator]="indicator" [type]="type"></zork-topo>
             </div>
         </div>
-        <div  class="col-md-4"  style="margin-top:30px"
+        <div class="col-md-4"  style="margin-top:30px"
               data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding()">
             <div style="text-align:center; height:30%; background-color:#B7B7B7; ">
                 <div style="padding-top:20%;"><img src="../../../../../src/assets/img/4.png"/></div>
                 <div>新建拓扑图</div>
             </div>
         </div>
-        <div class="col-md-8">
+        <div *ngIf="topoGraphs" class="col-md-8">
         <zork-paging  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
         </div>  
     </div>        
 </div>
 <div *ngIf="topoGraphSelected" class="col-md-10" style="margin-left:255px;padding:0;">
     <div class="col-md-12" style="height:34px;background-color:#B7B7B7; padding:0; margin:0;">
-        <div style="float:left; text-align:left;">{{topoGraphSelected.ConsumeGraphName}}</div>
+        <div style="float:left; text-align:left;">{{topoName}}</div>
         <div *ngIf="type=='view'" style="float:right;">
         <button type="button" class="btn green uppercase" (click)="editTopology()">编 辑</button>
+        <button type="button" class="btn green uppercase" (click)="cancelSaveTopology()">返 回</button>
         </div>
         <div *ngIf="type=='edit'||type=='new'" style="float:right;">
         <button type="button" class="btn green uppercase" (click)="saveTopology()">保存</button>
-        <button type="button" class="btn green uppercase" >取消</button>
+        <button type="button" class="btn green uppercase" (click)="cancelSaveTopology()">取消</button>
         </div>
     </div> 
     <div class="col-md-12" style="background-color:#8DB6CD; padding:0; margin:0;">
