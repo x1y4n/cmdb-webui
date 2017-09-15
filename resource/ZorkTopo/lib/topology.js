@@ -1270,8 +1270,8 @@ twaver.Util.ext('TopologyEditor', Object, {
         }
         var rightPane = document.createElement("div")
         var instanceKeyword = '';
-        console.log("datas="+this.searchModel(instanceKeyword));
-        var temp = '<select class="mt-multiselect btn btn-default" multiple="multiple" data-label="left" data-width="100%" data-filter="true" data-height="300">'
+        console.log("datas111111="+this.searchModel(instanceKeyword));
+        var temp = '<select class="mt-multiselect btn btn-default" multiple="multiple" data-label="left" data-width="100%" data-filter="true" data-role="multiselect" data-height="300">'
                        +'<optgroup label="Group 1" class="group-1">'
                        +'<option value="1-1">Option 1.1</option>'
                        +'<option value="1-2" selected="selected">Option 1.2</option>'
@@ -1280,13 +1280,15 @@ twaver.Util.ext('TopologyEditor', Object, {
                        +'</select>';
         rightPane.appendChild($(temp)[0]);
         rightPane.style.overflow="auto";
+        
     //     rightPane.innerHTML="rightPane";
         var leftPane = new BorderPane(this.network, this.toolbar);
         leftPane.setTopHeight(25);
         var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.7);
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
         window.onresize = function (e) { mainPane.invalidate(); };
-
+        ComponentsBootstrapMultiselect.init();
+        $("select[data-role=multiselect]").multiselect();
         demo.Util.initPropertySheet(this.sheet);
 
         this.viewModeBtns.forEach(function (e) { e.setAttribute('hidden', ''); });
