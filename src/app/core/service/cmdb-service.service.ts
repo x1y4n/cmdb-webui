@@ -16,9 +16,9 @@ export class CmdbService {
         // }
         return data.json();
     }
-    getData(url: string, appServer?: boolean): Observable<any> {
+    getData(url: string): Observable<any> {
         return this.http
-            .get(config.mockServer + url + '' + (appServer ? "&recvAddress=" + config.appServer : ''))
+            .get(config.webServer + url + '')
             .map(response => this.loginError(response));
     }
 

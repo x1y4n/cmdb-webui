@@ -32,4 +32,6 @@ export class PageMainComponent implements OnInit {
     ngAfterViewInit() {
 
     }
+
+
 }

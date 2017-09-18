@@ -9,10 +9,10 @@ declare var $: any;
 declare let swal: any;
 @Component({
 
-    selector: 'zork-top-menu',
-    templateUrl: './../view/zork-top-menu.component.html'
+    selector: 'cmdb-top-menu',
+    templateUrl: './../view/cmdb-top-menu.component.html'
 })
-export class ZorkTopMenuComponent implements OnInit {
+export class CmdbTopMenuComponent implements OnInit {
     userID: string;
     userName: string;
     trueName: string;
@@ -36,13 +36,15 @@ export class ZorkTopMenuComponent implements OnInit {
     }
 
     checkoutlog() {
-        this.confirm('你确定要退出系统吗？', '', 'warning', true, this.outlogin, this);
+        if(confirm('确定要退出系统吗？')){
+            this.outlogin()
+        }
     }
 
-    outlogin(obj: any) {
+    outlogin() {
         let url = "auth/loginout";
-        url += "?tokenid=" + obj.tokenID;
-        obj.service.getData(url, false).subscribe((data: any) => {
+        url += "?tokenid=" + this.tokenID;
+        this.service.getData(url).subscribe((data: any) => {
             if (data["code"] == "000000") {
             } else {
             }
@@ -50,7 +52,7 @@ export class ZorkTopMenuComponent implements OnInit {
         new cookie().deleteCookie("userID", "/");
         new cookie().deleteCookie("userName", "/");
         new cookie().deleteCookie("trueName", "/");
-        obj.router.navigate(["/", "login"]);
+        this.router.navigate(["/", "login"]);
     }
     validationpassword() {
         if (this.oldpassword == '') {
@@ -115,29 +117,29 @@ export class ZorkTopMenuComponent implements OnInit {
         var alertInfo = document.getElementsByClassName("alert alert-danger");
         this.renderer.setElementStyle(alertInfo[0], "display", "");
     }
-    confirm(title: string, text: string, type: string = 'info', showCancelButton: boolean, afterConfirm?: any, params?: any, closeOnConfirm?: any, closeOnCancel?: any, confirmButtonClass: string = 'btn-danger') {
-        swal({
-            title: title,
-            text: text,
-            type: type,
-            allowOutsideClick: false,
-            showConfirmButton: true,
-            showCancelButton: showCancelButton,
-            confirmButtonClass: confirmButtonClass,
-            cancelButtonClass: '',
-            confirmButtonText: '确认',
-            cancelButtonText: '取消',
-            closeOnConfirm: closeOnConfirm,
-            closeOnCancel: closeOnCancel
-        }, (isConfirm: boolean) => {
-            if (isConfirm && showCancelButton) {
-                setTimeout(() => {
-                    afterConfirm(params);
-                }, 200)
+    // confirm(title: string, text: string, type: string = 'info', showCancelButton: boolean, afterConfirm?: any, params?: any, closeOnConfirm?: any, closeOnCancel?: any, confirmButtonClass: string = 'btn-danger') {
+    //     swal({
+    //         title: title,
+    //         text: text,
+    //         type: type,
+    //         allowOutsideClick: false,
+    //         showConfirmButton: true,
+    //         showCancelButton: showCancelButton,
+    //         confirmButtonClass: confirmButtonClass,
+    //         cancelButtonClass: '',
+    //         confirmButtonText: '确认',
+    //         cancelButtonText: '取消',
+    //         closeOnConfirm: closeOnConfirm,
+    //         closeOnCancel: closeOnCancel
+    //     }, (isConfirm: boolean) => {
+    //         if (isConfirm && showCancelButton) {
+    //             setTimeout(() => {
+    //                 afterConfirm(params);
+    //             }, 200)
 
-            }
-        })
-    }
+    //         }
+    //     })
+    // }
 
 
 

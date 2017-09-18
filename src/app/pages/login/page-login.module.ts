@@ -4,11 +4,11 @@ import { FormsModule } from '@angular/forms'
 import { CmdbService }  from '../../core/service/cmdb-service.service';
 import { PageLoginRoutingModule } from './page-login.routing.module';
 
-import { ZorkLoginModule } from '../../core/login/zork-login.module';
+import { CmdbLoginModule } from '../../core/login/cmdb-login.module';
 import { PageloginComponent } from './component/page-login.component';
 
 @NgModule({
-    imports: [ CommonModule, FormsModule, PageLoginRoutingModule, ZorkLoginModule ],
+    imports: [ CommonModule, FormsModule, PageLoginRoutingModule, CmdbLoginModule ],
     exports: [ PageloginComponent ],
     declarations: [ PageloginComponent ],
     providers: [ CmdbService ],

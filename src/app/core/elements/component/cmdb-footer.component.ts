@@ -3,10 +3,10 @@ declare var $:any
 
 @Component({
     
-    selector:'zork-footer',
-    templateUrl:'./../view/zork-footer.component.html'
+    selector:'cmdb-footer',
+    templateUrl:'./../view/cmdb-footer.component.html'
 })
-export class ZorkFooterComponent {
+export class CmdbFooterComponent {
     toTop(){ 
         $("html,body").animate({scrollTop:0}, 500);
     }

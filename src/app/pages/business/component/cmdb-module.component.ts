@@ -32,45 +32,52 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     relaTabFlag: number = 1
 
     //模型关系数据
-    relaData: Array<any>
+    relaData: Array<any> = []
     //所有模型关系
-    allRelaData: Array<any>
+    allRelaData: Array<any> = []
     //所有模型
-    allModule: Array<any>
+    allModule: Array<any> = []
 
     //创建模型关系
     newRelaData: object = {}
 
     //模型实例数据
-    moduleInstance: object = {}
+    moduleInstance: Array<any> = []
+    //模型实例Name
+    moduleInstanceName: Array<any> = []
 
     //模型实例分页
     curPage: number = 1
     totalPage: number = 1
-    pageLength: number = 1
+    pageLength: number = 10
     selectPage: number = 1
 
-    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) { }
+    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) {
+        this.isOninit = 1
+    }
 
 
     ngOnInit() {
-        this.getAllModule()
-        this.getAllRela()
+
 
     }
 
     //nav改变传递moduleID显示相应模型数据
-    ngOnChanges(changes: SimpleChanges) {
+    ngOnChanges() {
         console.log('111111' + this.tabInfo)
-        if (changes.tabInfo && changes.tabInfo.currentValue) {
+        if (this.tabInfo && this.tabInfo != undefined) {
+            this.isOninit = 2
             this.showData()
             this.getModuleRale()
             this.getmoduleInstance()
+            this.getAllModule()
+            this.getAllRela()
         }
     }
 
     //显示模型属性数据
     showData() {
+        this.moduleInstanceName = []
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfo
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
@@ -79,7 +86,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.onlyNew = 2
                 } else {
                     this.onlyNew = 1
-
+                    for (let i in this.data) {
+                        this.moduleInstanceName.push(this.data[i].attributesName)
+                    }
+                    console.log(this.moduleInstanceName)
                 }
             } else {
                 console.log('接口不通啦')
@@ -91,6 +101,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //切换tab
     showOrNot(state: number) {
+        state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : this.getmoduleInstance()
         this.show = state
     }
 
@@ -105,7 +116,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let obj = {
             "attributesName": '',
             "attributesType": '',
-            "createTime": '',
+            "createTime": new Date().valueOf(),
             "createUser": "admin",
             "isCode": false,
             "isRequired": false,
@@ -113,7 +124,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             "issable": true,
             "length": 0,
             "level": this.data.length + 1,
-            "moduleID": this.data['moduleId']
+            "moduleID": this.tabInfo
         }
         this.data.push(obj)
     }
@@ -137,9 +148,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let params = '&attributes=' + JSON.stringify(this.data)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
+                    alert('保存属性成功')
                     this.showData()
                     this.show = 1
                 } else {
+                    alert('保存模型失败')
 
                 }
             })
@@ -242,13 +255,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //新建模型建关系
     newRela() {
-        this.newRelaData = {
-            "ralationshipTypeID": this.allRelaData[0]['ralationshipTypeID'],
-            "selectedModuleID": this.tabInfo,
-            "ralationshipModuleID": this.allModule[0]['moduleID'],
-            "ralationshipLevel": 0,
-            "limitCodition": 0,
-            "isSystemDefined": false
+        if (this.allRelaData.length > 0 && this.allModule.length > 0 && this.tabInfo != undefined) {
+            this.newRelaData = {
+                "ralationshipTypeID": this.allRelaData[0]['ralationshipTypeID'],
+                "selectedModuleID": this.tabInfo,
+                "ralationshipModuleID": this.allModule[0]['moduleID'],
+                "ralationshipLevel": 0,
+                "limitCodition": 0,
+                "isSystemDefined": false
+            }
+        } else {
+            console.log('初始化不完全')
+            return false
         }
     }
 
@@ -257,9 +275,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     saveRela() {
         console.log(this.newRelaData)
         let url = 'ralationship/addModuleRalaitionship.do'
-        let params = 'addJson' + JSON.stringify(this.newRelaData)
+        let params = 'addJson=' + JSON.stringify(this.newRelaData)
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {
+                $('#newRelaModal').modal('hide')
                 alert('新建模型关系成功')
                 this.getModuleRale()
             } else {
@@ -271,11 +290,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //删除模型间关系
     deleteMouRela(id: any) {
         if (confirm('确定要删除该关系吗？')) {
-            let url = 'ralationship/deleteModuleRalaitionship.do?ralationshipID' + id
+            let url = 'ralationship/deleteModuleRalaitionship.do?ralationshipID=' + id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
-                    alert('删除成功')
                     this.getModuleRale()
+                    alert('删除成功')
                 } else {
                     alert(data["massage"])
 
@@ -300,13 +319,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.selectPage = Number(selectPage);
         this.getmoduleInstance()
     }
+
     //获取模型实例数据表
     getmoduleInstance() {
+        //清空数组
+        this.moduleInstance = []
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfo + '&pageSize=10&pageNum=' + this.selectPage
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.moduleInstance = data['data']
-                console.log(this.moduleInstance)
+                this.moduleInstance = data['data']['resultSet']
+                this.totalPage = data['data'].pageCount
+                this.curPage = data['data'].curPage
+                console.log('dddd' + this.moduleInstanceName)
             }
         })
     }
@@ -315,5 +339,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     saveInstance() {
         let url = 'instance/addInstance.do?'
         let params = 'instance='
+    }
+
+    //导出 1属性 2实例
+    upLoad(ind: number) {
+
+    }
+    //导入 1属性 2实例
+    downLoad(ind: number) {
+
+    }
+    //下载模板 1属性 2实例
+    downLoadSimple(ind: number) {
+
     }
 }

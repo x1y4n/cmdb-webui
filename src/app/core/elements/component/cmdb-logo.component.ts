@@ -2,10 +2,10 @@ import { Component, OnInit, Input, OnChanges } from '@angular/core';
 
 @Component({
     
-    selector: 'zork-logo',
-    templateUrl: './../view/zork-logo.component.html'
+    selector: 'cmdb-logo',
+    templateUrl: './../view/cmdb-logo.component.html'
 })
-export class ZorkLogoComponent implements OnInit, OnChanges {
+export class CmdbLogoComponent implements OnInit, OnChanges {
 
     @Input()
     width = '90px'

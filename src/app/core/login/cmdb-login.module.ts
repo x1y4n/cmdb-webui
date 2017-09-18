@@ -1,12 +1,12 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { ZorkLoginComponent }   from './component/zork-login.component';
+import { CmdbLoginComponent }   from './component/cmdb-login.component';
 
 @NgModule({
     imports: [ FormsModule, CommonModule ],
-    exports: [ ZorkLoginComponent ],
-    declarations: [ZorkLoginComponent],
+    exports: [ CmdbLoginComponent ],
+    declarations: [CmdbLoginComponent],
     providers: [],
 })
-export class ZorkLoginModule { }
+export class CmdbLoginModule { }
