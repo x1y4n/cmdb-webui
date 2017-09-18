@@ -4,10 +4,10 @@ declare var Base64: any;
 
 @Component({
     
-    selector: 'zork-head',
-    templateUrl:'./../view/zork-head.component.html'
+    selector: 'cmdb-head',
+    templateUrl:'./../view/cmdb-head.component.html'
 })
-export class ZorkHeadComponent implements OnInit {
+export class CmdbHeadComponent implements OnInit {
     @Input()
     logoWidth = '235px'
     id:any

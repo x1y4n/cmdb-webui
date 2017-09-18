@@ -5,22 +5,24 @@ import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { PageMainModule } from './pages/main/page-main.module';
-import { ZorkLoginModule } from './core/login/zork-login.module';
-import { ZorkElementsModule } from './core/elements/zork-elements.module';
+import { CmdbLoginModule } from './core/login/cmdb-login.module';
+import { CmdbElementsModule } from './core/elements/cmdb-elements.module';
 import { CmdbModuleModule } from './pages/business/cmdb-module.module';
+import { CmdbRelaModule } from './pages/relation/cmdb-rela.module'
 
 
 
 @NgModule({
     imports: [
         BrowserModule,
-        ZorkElementsModule,
+        CmdbElementsModule,
         HttpModule,
         JsonpModule,
         PageMainModule,
-        ZorkLoginModule,
+        CmdbLoginModule,
         CmdbModuleModule,
-        AppRoutingModule
+        AppRoutingModule,
+        CmdbRelaModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],

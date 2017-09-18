@@ -7,11 +7,11 @@ declare var Base64: any;
 declare var md5: any;
 @Component({
 
-    selector: 'zork-login',
-    templateUrl: './../view/zork-login.component.html',
+    selector: 'cmdb-login',
+    templateUrl: './../view/cmdb-login.component.html',
     host: { '(document:keyup)': 'onkey($event)' },   //监听页面的keyup事件
 })
-export class ZorkLoginComponent implements OnInit {
+export class CmdbLoginComponent implements OnInit {
     username: string = "";
     password: string = "";
     remember: any = false;

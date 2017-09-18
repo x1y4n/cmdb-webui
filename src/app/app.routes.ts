@@ -1,9 +1,9 @@
 import { Route } from '@angular/router';
 import { AppComponent } from './app.component';
-import { ZorkLoginComponent } from './core/login/component/zork-login.component';
+import { CmdbLoginComponent } from './core/login/component/cmdb-login.component';
 export const routes: Route[] = [
     {
     path: 'login',
-    component: ZorkLoginComponent
+    component: CmdbLoginComponent
 }
 ]

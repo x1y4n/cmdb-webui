@@ -30,13 +30,13 @@
                         <a *ngIf='onlyNew==2' class="btn btn-default btn-sm" (click)="showOrNot(4)">
                     新建&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="confirmDelete()">
+                        <a class="btn btn-default btn-sm" (click)="downLoad(1)">
                     导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i>
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="confirmActive()">
+                        <a class="btn btn-default btn-sm" (click)="upLoad(1)">
                     导出&nbsp;<i class="fa fa-share" style="color:blue"></i>
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="confirmDeActive()">
+                        <a class="btn btn-default btn-sm" (click)="downLoadSimple()">
                     下载模板&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
                 </a>
                     </div>
@@ -139,13 +139,13 @@
                         <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newModalInstance" (click)="newModalInstance()">
                     新增&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="confirmDelete()">
+                        <a class="btn btn-default btn-sm" (click)="downLoad(2)">
                     导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i>
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="confirmActive()">
+                        <a class="btn btn-default btn-sm" (click)="upLoad(2)">
                     导出&nbsp;<i class="fa fa-share" style="color:blue"></i>
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="confirmDeActive()">
+                        <a class="btn btn-default btn-sm" (click)="downLoadSimple(2)">
                     下载模板&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
                 </a>
                     </div>
@@ -268,9 +268,13 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td> <label for="isSystemDefined"> 是否系统内置</label>
-                                    <input type="radio" name="isSystemDefined" [(ngModel)]='newRelaData.isSystemDefined' [value]='newRelaData.isSystemDefined'
-                                    /></td>
+                                <td> <label for="isSystemDefined"> 系统内置</label>
+                                    <input type="radio" name="isSystemDefined" checked='newRelaData.isSystemDefined==1' [(ngModel)]='newRelaData.isSystemDefined'
+                                        [value]='newRelaData.isSystemDefined' />
+                                    <label for="isSystemDefined"> 非系统内置</label>
+                                    <input type="radio" name="isSystemDefined" checked='newRelaData.isSystemDefined==0' [(ngModel)]='newRelaData.isSystemDefined'
+                                        [value]='newRelaData.isSystemDefined' />
+                                </td>
                                 <td></td>
                             </tr>
                             <tr>

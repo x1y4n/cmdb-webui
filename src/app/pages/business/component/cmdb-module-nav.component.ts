@@ -5,7 +5,6 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 declare let config: any;
 declare var $: any
-declare var grafana: any
 @Component({
     selector: 'cmdb-module-nav',
     templateUrl: './../view/cmdb-module-nav.component.html',
@@ -162,7 +161,7 @@ export class CmdbModuleNavComponent {
         //字母数字下划线/^\w+$/
         if (this.modelInfo['moduleName'] == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.modelInfo['moduleName']))) {
             alert('请输入正确的模型名称')
-        } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleName']))) {
+        } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleNum']))) {
             alert('请输入正确的模型编号')
         } else {
             //有moduleID是编辑 反之是新建

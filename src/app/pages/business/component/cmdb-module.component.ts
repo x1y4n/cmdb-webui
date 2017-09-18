@@ -77,6 +77,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //显示模型属性数据
     showData() {
+        this.moduleInstanceName = []
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfo
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
@@ -321,6 +322,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //获取模型实例数据表
     getmoduleInstance() {
+        //清空数组
+        this.moduleInstance = []
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfo + '&pageSize=10&pageNum=' + this.selectPage
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
@@ -336,5 +339,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     saveInstance() {
         let url = 'instance/addInstance.do?'
         let params = 'instance='
+    }
+
+    //导出 1属性 2实例
+    upLoad(ind: number) {
+
+    }
+    //导入 1属性 2实例
+    downLoad(ind: number) {
+
+    }
+    //下载模板 1属性 2实例
+    downLoadSimple(ind: number) {
+
     }
 }
