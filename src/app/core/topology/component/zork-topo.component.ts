@@ -30,7 +30,7 @@ export class ZorkTopoComponent implements OnInit {
             //此id需要根据已有拓扑图最大ID顺序编号
             this.id = 111111111;
         }
-        console.log("this.id="+this.id);
+        console.log("this.id ="+this.id);
     }
 
     ngAfterViewInit() {
