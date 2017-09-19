@@ -33,4 +33,8 @@ import "./assets//pages/css/search.min.css"
 import "./assets/global/plugins/select2/css/select2.min.css"
 import "./assets/global/plugins/select2/css/select2-bootstrap.min.css"
 import "./assets/global/plugins/bootstrap-multiselect/css/bootstrap-multiselect.css"
+import "./assets/global/plugins/fancybox/source/jquery.fancybox.css"
+// import "./assets/global/plugins/jquery-file-upload/blueimp-gallery/blueimp-gallery.min.css"
+import "./assets/global/plugins/jquery-file-upload/css/jquery.fileupload.css"
+import "./assets/global/plugins/jquery-file-upload/css/jquery.fileupload-ui.css"
 

@@ -4,9 +4,24 @@ import { Observable } from 'rxjs/Observable';
 import { ActivatedRoute, Router } from '@angular/router';
 declare var config: any;
 declare let toastr: any;
+declare let cookie: any;
 @Injectable()
 export class CmdbService {
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) { }
+
+    //取得cookie中username
+    getUserName() {
+        let arrCookie = document.cookie.split("; ")
+        for (let i in arrCookie) {
+            let arr = arrCookie[i].split('=')
+            if (arr[0] == 'userName') {
+                return arr[1]
+            }
+        }
+    }
+
+
+
     loginError(data: any) {
         // if (data.headers.get('code') != null) {
         //     if (data.headers.get('code') == '000107') {
@@ -34,10 +49,6 @@ export class CmdbService {
 
     }
 
-    getMoniterconfigData(url: string): Observable<any> {
-        return this.http.get(config.moniterServer + url).map(response => this.loginError(response)).catch(this.handleError);
-
-    }
 
     private handleError(error: any): Promise<any> {
         console.error('An error occurred', error);

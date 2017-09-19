@@ -19,7 +19,7 @@ export class CmdbRelaNavComponent implements OnInit {
     }
 
     ngOnInit() {
-
+        this.getAllRela()
     }
 
     //获取所有关系类型
@@ -30,6 +30,23 @@ export class CmdbRelaNavComponent implements OnInit {
                 this.allRela = data['data']
             }
         })
+    }
+
+    //删除关系
+    delRela(id: any) {
+        if (confirm('确定要删除该关系吗？')) {
+            let url = 'ralationship/deleteRalationshipType.do?'
+            let param = 'ralationshipTypeID=' + id
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                if (data['code'] == '000000') {
+                    alert('删除关系成功')
+                } else {
+                    alert(data['massage'])
+                }
+            })
+        } else {
+            return false
+        }
     }
 
 

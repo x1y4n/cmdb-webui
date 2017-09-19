@@ -24,8 +24,13 @@
                     </form>
                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
                 </li>
-                <li *ngFor='let rela of this.allRela' [value]='rela.ralationshipTypeID'>
-                    {{rela.ralationshipTypeName}}
+                <li *ngFor='let rela of this.allRela' class="nav-item" [value]='rela.ralationshipTypeID' style='list-style:circle'>
+                    <a class=" " style="text-decoration:none;color:#ffffff;display:inline-block;width:74%">
+                                            <i class="fa fa-bullseye"></i>
+                                            <span class="title">{{rela.ralationshipTypeName}}</span>
+                                        </a>
+                    <i class="glyphicon glyphicon-pencil" style="color:aliceblue"></i>
+                    <i class="glyphicon glyphicon-remove" style="color:aliceblue" (click)='delRela(rela.ralationshipTypeID)'></i>
                 </li>
             </ul>
         </div>

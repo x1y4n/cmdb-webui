@@ -8,6 +8,7 @@ declare var $: any
 @Component({
     selector: 'cmdb-module-nav',
     templateUrl: './../view/cmdb-module-nav.component.html',
+    host: { '(document:keyup)': 'onkey($event)' },
     styles: [`
     
     `]
@@ -46,6 +47,8 @@ export class CmdbModuleNavComponent {
 
 
 
+
+
     //传递tab改变给父
     @Output()
     tabChange: EventEmitter<any> = new EventEmitter<any>()
@@ -63,7 +66,6 @@ export class CmdbModuleNavComponent {
             }
 
         });
-        console.log('在这里')
 
         this.getCategory()
     }
@@ -71,7 +73,6 @@ export class CmdbModuleNavComponent {
     //切换tab发送给父
     tabClick(tabInfo: any, index: any) {
         this.tabChange.emit(tabInfo)
-        console.log('nav' + tabInfo)
     }
 
     //获取模型组列表/根据关键字搜索
@@ -81,9 +82,7 @@ export class CmdbModuleNavComponent {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-                // this.moduleID = this.tabs[1]['Children'][0]['moduleID']
-                // this.tabChange.emit(this.moduleID)
-                // console.log('moduleID' + this.moduleID)
+
                 this.keyword = ''
             } else {
                 console.log('接口不通啦')
@@ -161,8 +160,12 @@ export class CmdbModuleNavComponent {
         //字母数字下划线/^\w+$/
         if (this.modelInfo['moduleName'] == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.modelInfo['moduleName']))) {
             alert('请输入正确的模型名称')
+            document.getElementsByName("moduleName")[0].focus();
+            return false;
         } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleNum']))) {
             alert('请输入正确的模型编号')
+            document.getElementsByName("moduleNum")[0].focus();
+            return false;
         } else {
             //有moduleID是编辑 反之是新建
             if (this.modelInfo.hasOwnProperty('moduleID')) {
@@ -186,8 +189,9 @@ export class CmdbModuleNavComponent {
                 //新建
                 if (this.modelInfo['categoryID'] == '' || this.modelInfo['categoryID'] == undefined) {
                     alert('请选择模型分组')
+                    document.getElementsByName("categoryName")[0].focus();
+                    return false;
                 } else {
-                    console.log(this.modelInfo)
                     let url = 'module/createModule.do?'
                     let params = 'module=' + JSON.stringify(this.modelInfo)
                     this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -248,7 +252,6 @@ export class CmdbModuleNavComponent {
 
     //删除model
     delModel(params: any) {
-        console.log(params)
         if (confirm('确定删除此模型吗？')) {
             let url = 'module/deleteModule.do?moduleID=' + params
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {

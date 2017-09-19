@@ -1,7 +1,7 @@
 <!--初始化-->
-<div *ngIf='isOninit==1' class="jumbotron col-md-10" style="height:800px">
-    <h1 style="padding-left:100px;margin-bottom:50px;margin-top:80px"> CMDB模型管理 </h1>
-    <p style="padding-left:200px"> 请选择模型 </p>
+<div *ngIf='isOninit==1' class="jumbotron col-md-9" style="height:900px;margin-left:20px">
+    <h1 style="padding-left:130px;margin-bottom:50px;margin-top:80px"> CMDB模型管理 </h1>
+    <p style="padding-left:230px"> 请选择模型 </p>
 </div>
 
 <div *ngIf='isOninit==2' class="portlet-body col-md-10">
@@ -136,18 +136,30 @@
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;">
                     <div class="actions">
-                        <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newModalInstance" (click)="newModalInstance()">
+                        <form id="fileupload" action="../../../../assets/global/plugins/jquery-file-upload/server/php/" method="POST" enctype="multipart/form-data">
+                            <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newModalInstance" (click)="newModalInstance()">
                     新增&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="downLoad(2)">
+                            <!--<a class="btn btn-default btn-sm" (click)="downLoad(2)">
                     导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i>
-                </a>
-                        <a class="btn btn-default btn-sm" (click)="upLoad(2)">
+                </a>-->
+                            <a class="btn btn-default btn-sm fileinput-button">
+                    导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i>
+                        <input type="file" name="files[]"> </a>
+                            <!--<span class="btn green fileinput-button" (click)=initUpLoad() (change)="inData(2)">
+                                                <span>导入&nbsp;</span>
+                        <i class="fa fa-plus"></i>
+                        <input type="file" name="files[]" multiple=""> </span>-->
+                            <a class="btn btn-default btn-sm" (click)="tansData(2)">
                     导出&nbsp;<i class="fa fa-share" style="color:blue"></i>
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="downLoadSimple(2)">
+                            <a class="btn btn-default btn-sm" (click)="downLoadSimple(2)">
                     下载模板&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
                 </a>
+                            <table role="presentation" class="table table-striped clearfix">
+                                <tbody class="files"> </tbody>
+                            </table>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -269,11 +281,11 @@
                             </tr>
                             <tr>
                                 <td> <label for="isSystemDefined"> 系统内置</label>
-                                    <input type="radio" name="isSystemDefined" checked='newRelaData.isSystemDefined==1' [(ngModel)]='newRelaData.isSystemDefined'
-                                        [value]='newRelaData.isSystemDefined' />
+                                    <input type="radio" name="isSystemDefined" [(ngModel)]='newRelaData.isSystemDefined' [value]='newRelaData.isSystemDefined'
+                                    />
                                     <label for="isSystemDefined"> 非系统内置</label>
-                                    <input type="radio" name="isSystemDefined" checked='newRelaData.isSystemDefined==0' [(ngModel)]='newRelaData.isSystemDefined'
-                                        [value]='newRelaData.isSystemDefined' />
+                                    <input type="radio" name="isSystemDefined" [(ngModel)]='newRelaData.isSystemDefined' [value]='newRelaData.isSystemDefined'
+                                    />
                                 </td>
                                 <td></td>
                             </tr>
@@ -333,8 +345,9 @@
                 <form>
                     <fieldset>
                         <legend> 基本属性 </legend>
-                        属性1 <input type="text" type="text" placeholder="" /> 属性2 <input type="text" type="text" placeholder=""
-                        />
+                        <p *ngFor='let row of this.data'> {{row.attributesName}} <input [(ngModel)]='newModuleIns[row.attributesName]' name='newModuleIns'
+                                [type]="(row.attributesType=='STRING'||row.attributesType=='INTEGER'||row.attributesType=='DECIMAL'||row.attributesType=='DATE')?'text':row.attributesType=='LONGSTRING'||row.attributesType=='TEXT'?'textarea':'radio'"
+                            /> </p>
                     </fieldset>
                     <fieldset>
                         <legend>关联模型 </legend>

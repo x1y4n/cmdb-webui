@@ -3,7 +3,6 @@ import { Jsonp } from '@angular/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
-import { data } from '../data';
 declare var $: any;
 @Component({
 
@@ -45,6 +44,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     moduleInstance: Array<any> = []
     //模型实例Name
     moduleInstanceName: Array<any> = []
+    //新建模型实例
+    newModuleIns: object = {}
 
     //模型实例分页
     curPage: number = 1
@@ -58,13 +59,34 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     ngOnInit() {
+        $('#fileupload').fileupload({
+            autoUpload: false,
+            acceptFileTypes: 'xlsx',
+            maxNumberOfFiles: 1
+        })
+        $("#fileupload").fileupload("option", "redirect", window.location.href.replace(/\/[^\/]*$/, "/cors/result.html?%s")),
+            $.support.cors && $.ajax({
+                type: "HEAD"
+            }).fail(function () {
+                $('<div class="alert alert-danger"/>').text("Upload server currently unavailable - " + new Date).appendTo("#fileupload")
+            }),
+            $("#fileupload").addClass("fileupload-processing"),
+            $.ajax({
+                url: $("#fileupload").attr("action"),
+                dataType: "json",
+                context: $("#fileupload")[0]
+            }).always(function () {
+                $(this).removeClass("fileupload-processing")
+            }).done(function () {
+                $(this).fileupload("option", "done").call(this, $.Event("done"), {
 
-
+                })
+            })
+        console.log('已初始化')
     }
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
-        console.log('111111' + this.tabInfo)
         if (this.tabInfo && this.tabInfo != undefined) {
             this.isOninit = 2
             this.showData()
@@ -89,10 +111,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     for (let i in this.data) {
                         this.moduleInstanceName.push(this.data[i].attributesName)
                     }
-                    console.log(this.moduleInstanceName)
                 }
             } else {
-                console.log('接口不通啦')
             }
 
         });
@@ -101,7 +121,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //切换tab
     showOrNot(state: number) {
-        state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : this.getmoduleInstance()
+        state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : (this.curPage = 1, this.getmoduleInstance())
         this.show = state
     }
 
@@ -135,9 +155,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         for (let i in this.data) {
             if (this.data[i]['attributesName'] == '' || this.data[i]['attributesName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.data[i]['attributesName']))) {
                 alert('请输入正确的属性名')
+                document.getElementsByName("attributesName")[0].focus();
                 return checkFlag = false
             } else if (this.data[i]['attributesType'] == '' || this.data[i]['attributesType'] == undefined) {
                 alert('属性类型不可为空')
+                document.getElementsByName("attributesType")[0].focus();
                 return checkFlag = false
             } else {
                 checkFlag = true
@@ -265,7 +287,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 "isSystemDefined": false
             }
         } else {
-            console.log('初始化不完全')
             return false
         }
     }
@@ -273,7 +294,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //保存新建模型间关系
     saveRela() {
-        console.log(this.newRelaData)
         let url = 'ralationship/addModuleRalaitionship.do'
         let params = 'addJson=' + JSON.stringify(this.newRelaData)
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -330,9 +350,21 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.moduleInstance = data['data']['resultSet']
                 this.totalPage = data['data'].pageCount
                 this.curPage = data['data'].curPage
-                console.log('dddd' + this.moduleInstanceName)
             }
         })
+    }
+
+    //新建模型实例
+    newModalInstance() {
+        this.newModuleIns = {
+            "moduleID": this.tabInfo,
+            "createTime": new Date().valueOf(),
+            "createUser": "admin"
+        }
+        for (let i in this.data) {
+            this.newModuleIns[this.data[i]['attributesName']] = ''
+        }
+        console.log('新建模型实例' + this.newModuleIns)
     }
 
     //保存新建模型实例
@@ -341,12 +373,41 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let params = 'instance='
     }
 
-    //导出 1属性 2实例
-    upLoad(ind: number) {
 
-    }
+
     //导入 1属性 2实例
-    downLoad(ind: number) {
+    // inData(ind: number) {
+    //     console.log('监听变化')
+    //     $("#fileupload").fileupload("option", "redirect", window.location.href.replace(/\/[^\/]*$/, "/cors/result.html?%s")),
+    //         $.support.cors && $.ajax({
+    //             type: "HEAD"
+    //         }).fail(function () {
+    //             $('<div class="alert alert-danger"/>').text("Upload server currently unavailable - " + new Date).appendTo("#fileupload")
+    //         }),
+    //         $("#fileupload").addClass("fileupload-processing"),
+    //         $.ajax({
+    //             url: $("#fileupload").attr("action"),
+    //             dataType: "json",
+    //             context: $("#fileupload")[0]
+    //         }).always(function () {
+    //             $(this).removeClass("fileupload-processing")
+    //         }).done(function () {
+    //             $(this).fileupload("option", "done").call(this, $.Event("done"), {
+
+    //             })
+    //         })
+    // }
+    // done: function (data: any) {
+    //     data.context.text('Upload finished.');
+    // },
+    // fail: function (data: any) {
+    //     //错误提示  
+    //     alert('Fail!');
+    // }
+
+
+    //导出 1属性 2实例
+    tansData(ind: number) {
 
     }
     //下载模板 1属性 2实例

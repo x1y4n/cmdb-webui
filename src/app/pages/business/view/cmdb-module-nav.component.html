@@ -1,8 +1,8 @@
 <div class="col-md-2">
     <div class="page-sidebar-wrapper">
-        <div class="page-sidebar navbar-collapse collapse" style="width:235px">
-            <ul class="page-sidebar-menu  page-header-fixed page-sidebar-menu-light " data-keep-expanded="false" data-auto-scroll="true"
-                data-slide-speed="200" style="padding-top: 20px;height:720px">
+        <div class="page-sidebar navbar-collapse collapse" style="width:235px;height:800px">
+            <ul class="page-sidebar-menu  page-header-fixed page-sidebar-menu-light " data-keep-expanded="false" data-auto-scroll="false"
+                data-slide-speed="200" style="padding-top: 20px">
                 <li class="sidebar-search-wrapper">
                     <button (click)='newOrEditModal(1)' type="button" class="btn btn-primary btn-sm" data-toggle="modal" style="margin-left:10px;margin-top:10px"
                         data-target="#newOrEditModal"> 新建模型 </button>
@@ -49,7 +49,7 @@
                                 </a>
                     <ul class="nav-item active">
                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item active" style="padding:10px;margin-left:-20px">
-                            <a class=" " style="text-decoration:none;color:#ffffff;display:inline-block;width:74%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
+                            <a class=" " style="text-decoration:none;color:#ffffff;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
                                             <i class="icon-bar-chart"></i>
                                             <span class="title">{{tab2.moduleName}}</span>
                                         </a>
@@ -75,7 +75,7 @@
                             <tbody>
                                 <tr>
                                     <td> 模型名称 </td>
-                                    <td colspan="3"> <input style="height:34px" type="text" name='moduleName' placeholder="只能输入字母数字和下划线" maxLength="8"
+                                    <td colspan="3"> <input style="height:34px;text-indent:15px" type="text" name='moduleName' placeholder="只能输入字母数字和下划线" maxLength="8"
                                             [(ngModel)]='modelInfo.moduleName' required="required" /> </td>
                                 </tr>
                                 <tr>
@@ -95,7 +95,7 @@
                                 </tr>
                                 <tr>
                                     <td> 模型编号 </td>
-                                    <td colspan="3"> <input style="height:34px" placeholder="只能输入字母和数字" [(ngModel)]='modelInfo.moduleNum'
+                                    <td colspan="3"> <input style="height:34px;text-indent:15px" placeholder="只能输入字母和数字" [(ngModel)]='modelInfo.moduleNum'
                                             maxLength="16" type="text" name='moduleNum' required="required" /> </td>
                                 </tr>
                                 <tr>
