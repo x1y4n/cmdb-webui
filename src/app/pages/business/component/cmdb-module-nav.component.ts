@@ -179,7 +179,7 @@ export class CmdbModuleNavComponent {
                         this.modelInfo = {}
                         this.searchModel('')
                     } else {
-                        alert('保存模型失败')
+                        alert(data['massage'])
                         this.modelInfo = {}
                     }
 
@@ -201,7 +201,7 @@ export class CmdbModuleNavComponent {
                             this.modelInfo = {}
                             this.searchModel('')
                         } else {
-                            console.log('接口不通啦')
+                            alert(data['massage'])
                             this.modelInfo = {}
                         }
 
@@ -243,7 +243,7 @@ export class CmdbModuleNavComponent {
                     this.showNewCat = false
                     this.newCatBtn = true
                 } else {
-                    console.log('接口不通啦')
+                    alert(data['massage'])
                 }
 
             });
@@ -259,7 +259,7 @@ export class CmdbModuleNavComponent {
                     alert('删除成功')
                     this.searchModel('')
                 } else {
-                    console.log('接口不通啦')
+                    alert(data['massage'])
                 }
 
             });

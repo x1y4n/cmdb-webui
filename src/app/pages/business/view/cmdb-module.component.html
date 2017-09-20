@@ -1,5 +1,5 @@
 <!--初始化-->
-<div *ngIf='isOninit==1' class="jumbotron col-md-9" style="height:900px;margin-left:20px">
+<div *ngIf='isOninit==1' class="jumbotron col-md-9" style="height:860px;margin-left:20px;margin-bottom:0px;padding-bottom:0px">
     <h1 style="padding-left:130px;margin-bottom:50px;margin-top:80px"> CMDB模型管理 </h1>
     <p style="padding-left:230px"> 请选择模型 </p>
 </div>
@@ -136,33 +136,59 @@
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;">
                     <div class="actions">
-                        <form id="fileupload" action="../../../../assets/global/plugins/jquery-file-upload/server/php/" method="POST" enctype="multipart/form-data">
-                            <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newModalInstance" (click)="newModalInstance()">
+                        <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newModalInstance" (click)="newModalInstance()">
                     新增&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
-                            <!--<a class="btn btn-default btn-sm" (click)="downLoad(2)">
-                    导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i>
-                </a>-->
-                            <a class="btn btn-default btn-sm fileinput-button">
-                    导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i>
-                        <input type="file" name="files[]"> </a>
-                            <!--<span class="btn green fileinput-button" (click)=initUpLoad() (change)="inData(2)">
-                                                <span>导入&nbsp;</span>
-                        <i class="fa fa-plus"></i>
-                        <input type="file" name="files[]" multiple=""> </span>-->
-                            <a class="btn btn-default btn-sm" (click)="tansData(2)">
+                        <a class="btn btn-default btn-sm" (click)="tansData(2)">
                     导出&nbsp;<i class="fa fa-share" style="color:blue"></i>
                 </a>
-                            <a class="btn btn-default btn-sm" (click)="downLoadSimple(2)">
+                        <a class="btn btn-default btn-sm" (click)="downLoadSimple(2)">
                     下载模板&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
                 </a>
-                            <table role="presentation" class="table table-striped clearfix">
-                                <tbody class="files"> </tbody>
-                            </table>
-                        </form>
+                        <!--<a class="btn btn-default btn-sm" (click)="showUpload(true)">
+                    导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i></a>-->
+                        <a class="fileinput fileinput-new btn btn-default btn-sm" style="padding:0px;margin-bottom:0px" data-provides="fileinput">
+                                                            <span class="btn btn-file btn-xs">
+                                                                <span class="fileinput-new"> 导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i></span>
+                                                                <span class="fileinput-exists"> 修改&nbsp; <i class="fa fa-trash-o" style="color:red"></i></span>
+                                                                <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="inData(2,true,$event)"> </span>
+                                                            <span class="fileinput-filename"> </span> &nbsp;
+                                                            <a href="javascript:;" class="close fileinput-exists" (click)='disUploadBtn(false)' data-dismiss="fileinput"> </a>
+                        </a>
+                        <span *ngIf='upFile'>
+                        <button type="button" class="btn btn-success btn-sm" (click)="uploadfile()">                             
+                                <span class="glyphicon glyphicon-upload"></span> 上传
+                        </button>
+                        </span>
                     </div>
                 </div>
             </div>
+            <!--<table class="table" *ngIf='showXlsx'>
+                <thead>
+                    <tr>
+                        <th width="50%">Name</th>
+                        <th>Size</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of this.uploader.queue">
+                        <td><strong>{{ item.file.name }}</strong></td>
+                        <td>{{ item.file.size/1024/1024 | number:'.2' }} MB</td>
+                        <td class="text-center"> <span *ngIf="item.isSuccess"><i class="glyphicon glyphicon-ok"></i></span> <span *ngIf="item.isCancel"><i class="glyphicon glyphicon-ban-circle"></i></span>
+                            <span *ngIf="item.isError"><i class="glyphicon glyphicon-remove"></i></span> </td>
+                        <td nowrap>
+                            <button type="button" class="btn btn-success btn-xs" (click)="item.upload()" [disabled]="item.isReady || item.isUploading || item.isSuccess">                             
+                                <span class="glyphicon glyphicon-upload"></span> 上传                         
+                            </button>
+                            <button type="button" class="btn btn-warning btn-xs" (click)="item.cancel()" [disabled]="!item.isUploading">                             
+                                <span class="glyphicon glyphicon-ban-circle"></span> 取消                         
+                                </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>-->
             <div class="portlet-body">
                 <div class="table-scrollable">
                     <table style="text-align:center" class="table table-hover">
@@ -175,7 +201,7 @@
                         <tbody>
                             <ng-container *ngFor='let i = index;let name of this.moduleInstanceName'>
                                 <tr *ngFor='let cont of this.moduleInstance'>
-                                    <!--<td> {{i+1}} </td>-->
+                                    <!--<td> {{i + i*moduleInstance['currPage']}} </td>-->
                                     <td> {{cont[name]}} </td>
                                 </tr>
                             </ng-container>

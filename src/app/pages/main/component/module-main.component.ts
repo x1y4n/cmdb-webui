@@ -31,10 +31,10 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
     }
 
 
-    getStyles() {
-        let styles: any = {
-            'min-height': window.innerHeight - 119 + 'px'
-        }
-        return styles;
-    }
+    // getStyles() {
+    //     let styles: any = {
+    //         'min-height': window.innerHeight - 119 + 'px'
+    //     }
+    //     return styles;
+    // }
 }

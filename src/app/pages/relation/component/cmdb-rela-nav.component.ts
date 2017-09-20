@@ -49,5 +49,10 @@ export class CmdbRelaNavComponent implements OnInit {
         }
     }
 
+    //新建关系
+    newRela(){
+
+    }
+
 
 }

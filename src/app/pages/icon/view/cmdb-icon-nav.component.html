@@ -1,0 +1,60 @@
+<div class="col-md-2">
+    <div class="page-sidebar-wrapper">
+        <div class="page-sidebar navbar-collapse collapse" style="width:235px;height:800px">
+            <ul class="page-sidebar-menu  page-header-fixed page-sidebar-menu-light " data-keep-expanded="false" data-auto-scroll="false"
+                data-slide-speed="200" style="padding-top: 20px;height:800px">
+                <li class="sidebar-search-wrapper">
+                    <button (click)='newIcon()'  data-toggle="modal" data-target="#newIconGounp" type="button" style="margin-left:10px;margin-top:10px" class="btn btn-primary btn-sm"> 新建组 </button>
+                    <button (click)='inIcon()' type="button" class="btn btn-primary btn-sm" data-toggle="modal" style="margin-left:10px;margin-top:10px"> 导入 </button>
+                    <button (click)='outIcon()' type="button" class="btn btn-primary btn-sm" data-toggle="modal" style="margin-left:10px;margin-top:10px"> 导出 </button>
+                    <div class="cleanfix"></div>
+                    <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
+                    <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
+                    <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
+                    <form class="sidebar-search">
+                        <a href="javascript:;" class="remove">
+                                        <i class="icon-close"></i>
+                                    </a>
+                        <div class="input-group">
+                            <input #text type="text" class="form-control" placeholder="Search...">
+                            <span (click)='searchIcon(text.value)' (keyup.enter)='searchIcon(text.value)' class="input-group-btn">
+                                            <a  class="btn">
+                                                <i class="icon-magnifier"></i>
+                                            </a>
+                                        </span>
+                        </div>
+                    </form>
+                    <!-- END RESPONSIVE QUICK SEARCH FORM -->
+                </li>
+                <li *ngFor='let rela of this.allRela' class="nav-item" [value]='rela.ralationshipTypeID' style='list-style:circle'>
+                    <a class=" " style="text-decoration:none;color:#ffffff;display:inline-block;width:74%">
+                                            <i class="fa fa-bullseye"></i>
+                                            <span class="title">{{rela.ralationshipTypeName}}</span>
+                                        </a>
+                    <i class="glyphicon glyphicon-pencil" style="color:aliceblue"></i>
+                    <i class="glyphicon glyphicon-remove" style="color:aliceblue" (click)='delRela(rela.ralationshipTypeID)'></i>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!--新建图标组-->
+    <div class="modal fade" id="newIconGounp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">新建图标组</h4>
+                </div>
+                <div class="modal-body">
+                   <label> 图标组名称：
+                       <input #text type="text"  class="form-control" name="newIconGounp"  />
+                   </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
+                    <button type="button" class="btn btn-primary" (click)='saveIconGounp(text.value)'> 保存 </button>
+                </div>
+            </div>
+        </div>
+    </div>

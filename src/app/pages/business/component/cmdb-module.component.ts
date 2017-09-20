@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, EventEmitter, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { Jsonp } from '@angular/http';
+import { FileUploader } from 'ng2-file-upload';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
@@ -10,6 +11,15 @@ declare var $: any;
     templateUrl: '../view/cmdb-module.component.html'
 })
 export class CmdbModuleComponent implements OnInit, OnChanges {
+
+
+
+    uploader: FileUploader = new FileUploader({
+        url: "",
+        method: "POST",
+        itemAlias: "uploadedfile",
+        allowedFileType: ['xlsx']
+    });
 
     //初始化页面
     isOninit: number = 1;
@@ -37,6 +47,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //所有模型
     allModule: Array<any> = []
 
+    //显示文件选择
+    upFile: boolean = false
+
+
     //创建模型关系
     newRelaData: object = {}
 
@@ -59,30 +73,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     ngOnInit() {
-        $('#fileupload').fileupload({
-            autoUpload: false,
-            acceptFileTypes: 'xlsx',
-            maxNumberOfFiles: 1
-        })
-        $("#fileupload").fileupload("option", "redirect", window.location.href.replace(/\/[^\/]*$/, "/cors/result.html?%s")),
-            $.support.cors && $.ajax({
-                type: "HEAD"
-            }).fail(function () {
-                $('<div class="alert alert-danger"/>').text("Upload server currently unavailable - " + new Date).appendTo("#fileupload")
-            }),
-            $("#fileupload").addClass("fileupload-processing"),
-            $.ajax({
-                url: $("#fileupload").attr("action"),
-                dataType: "json",
-                context: $("#fileupload")[0]
-            }).always(function () {
-                $(this).removeClass("fileupload-processing")
-            }).done(function () {
-                $(this).fileupload("option", "done").call(this, $.Event("done"), {
 
-                })
-            })
-        console.log('已初始化')
     }
 
     //nav改变传递moduleID显示相应模型数据
@@ -174,7 +165,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.showData()
                     this.show = 1
                 } else {
-                    alert('保存模型失败')
+                    alert(data['massage'])
 
                 }
             })
@@ -302,7 +293,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 alert('新建模型关系成功')
                 this.getModuleRale()
             } else {
-                alert(data["massage"])
+                alert(data['massage'])
             }
         })
     }
@@ -316,7 +307,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.getModuleRale()
                     alert('删除成功')
                 } else {
-                    alert(data["massage"])
+                    alert(data['massage'])
 
                 }
             })
@@ -374,36 +365,25 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
 
-
     //导入 1属性 2实例
-    // inData(ind: number) {
-    //     console.log('监听变化')
-    //     $("#fileupload").fileupload("option", "redirect", window.location.href.replace(/\/[^\/]*$/, "/cors/result.html?%s")),
-    //         $.support.cors && $.ajax({
-    //             type: "HEAD"
-    //         }).fail(function () {
-    //             $('<div class="alert alert-danger"/>').text("Upload server currently unavailable - " + new Date).appendTo("#fileupload")
-    //         }),
-    //         $("#fileupload").addClass("fileupload-processing"),
-    //         $.ajax({
-    //             url: $("#fileupload").attr("action"),
-    //             dataType: "json",
-    //             context: $("#fileupload")[0]
-    //         }).always(function () {
-    //             $(this).removeClass("fileupload-processing")
-    //         }).done(function () {
-    //             $(this).fileupload("option", "done").call(this, $.Event("done"), {
+    inData(ind: number, flag: boolean, event: any) {
+        this.upFile = flag
+        console.log(event.target.value);
+        console.log(event.target.files[0]);
+    }
+    //隐藏上传btn
+    disUploadBtn(flag: boolean) {
+        this.upFile = flag
+    }
+    // 定义事件，上传文件     
+    uploadfile() {
+        // 开始上传     
+    }
+    //取消上传
+    cancelload() {
 
-    //             })
-    //         })
-    // }
-    // done: function (data: any) {
-    //     data.context.text('Upload finished.');
-    // },
-    // fail: function (data: any) {
-    //     //错误提示  
-    //     alert('Fail!');
-    // }
+    }
+
 
 
     //导出 1属性 2实例
