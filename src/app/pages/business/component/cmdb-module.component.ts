@@ -15,10 +15,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     uploader: FileUploader = new FileUploader({
-        url: "",
+        url: "moduleAttributes/importAttribute.do",
         method: "POST",
         itemAlias: "uploadedfile",
-        allowedFileType: ['xlsx']
+        allowedFileType: ['xlsx'],
+        removeAfterUpload: true
     });
 
     //初始化页面
@@ -47,8 +48,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //所有模型
     allModule: Array<any> = []
 
-    //显示文件选择
-    upFile: boolean = false
+    //显示文件选择 1属性 2实例
+    upFile1: boolean = false
+    upFile2: boolean = false
 
 
     //创建模型关系
@@ -366,19 +368,46 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //导入 1属性 2实例
-    inData(ind: number, flag: boolean, event: any) {
-        this.upFile = flag
-        console.log(event.target.value);
-        console.log(event.target.files[0]);
+    importModule(ind: number, flag: boolean, event: any) {
+        if (ind = 1) {
+            this.upFile1 = flag
+            console.log(event.target.value);
+            console.log(event.target.files[0]);
+            console.log(this.uploader)
+        } else {
+            //实例
+            this.upFile2 = flag
+        }
     }
     //隐藏上传btn
-    disUploadBtn(flag: boolean) {
-        this.upFile = flag
+    disUploadBtn(ind: number, flag: boolean) {
+        if (ind == 1) {
+            this.upFile1 = flag
+        } else {
+            this.upFile2 = flag
+        }
     }
     // 定义事件，上传文件     
-    uploadfile() {
+    uploadfile(ind: number) {
+        console.log(this.uploader.queue[0])
         // 开始上传     
+        if (ind == 1) {
+            this.uploader.queue[0].upload(); // 开始上传
+            this.uploader.queue[0].onSuccess = (response, status, headers) => {
+                // 上传文件成功 
+                if (status == 200) {
+                    // 上传文件后获取服务器返回的数据
+                    let tempRes = JSON.parse(response);
+                } else {
+                    // 上传文件后获取服务器返回的数据错误 
+                }
+            }
+        } else {
+            //实例
+        }
+
     }
+
     //取消上传
     cancelload() {
 
@@ -387,11 +416,34 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //导出 1属性 2实例
-    tansData(ind: number) {
+    exportModule(ind: number) {
+        if (ind == 1) {
+            let url = 'moduleAttributes/exportAttribute.do?' + this.tabInfo
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
 
+                } else {
+                    alert(data['message'])
+                }
+            })
+        } else {
+            //实例
+        }
     }
+
     //下载模板 1属性 2实例
     downLoadSimple(ind: number) {
+        if (ind == 1) {
+            let url = 'moduleAttributes/downloadAttribute.do'
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
 
+                } else {
+                    alert(data['message'])
+                }
+            })
+        } else {
+            //实例
+        }
     }
 }

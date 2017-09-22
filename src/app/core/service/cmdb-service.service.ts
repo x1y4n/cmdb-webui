@@ -84,6 +84,15 @@ export class CmdbService {
         return this.http.post((config.webServer + url), params, { headers: headers })
             .map(response => this.loginError(response));
     }
+
+    postFileByFullUrl(url: string, params?: any): Observable<any> {
+        var headers = new Headers();
+        headers.append("Content-Type", "multipart/form-data");
+        return this.http.post((config.webServer + url), params, { headers: headers })
+            .map(response => this.loginError(response));
+    }
+
+
     postHttpData(url: string, paramsJSON: any): Observable<any> {
         let params: URLSearchParams = new URLSearchParams();
         for (let param in paramsJSON) {
