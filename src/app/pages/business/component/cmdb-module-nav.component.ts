@@ -10,7 +10,12 @@ declare var $: any
     templateUrl: './../view/cmdb-module-nav.component.html',
     host: { '(document:keyup)': 'onkey($event)' },
     styles: [`
-    
+       .selectLi{
+           background-color:#3e4b5c;
+       }
+       form.sidebar-search input placeholder{
+           color:#ffffff
+       }
     `]
 })
 export class CmdbModuleNavComponent {
@@ -45,6 +50,11 @@ export class CmdbModuleNavComponent {
     navShowFlag: boolean = false
 
 
+    //输入字段提醒
+    flag1: boolean = false
+    flag2: boolean = false
+
+
 
 
 
@@ -70,9 +80,22 @@ export class CmdbModuleNavComponent {
         this.getCategory()
     }
 
-    //切换tab发送给父
+    //切换tab发送给父 改变选中样式
     tabClick(tabInfo: any, index: any) {
         this.tabChange.emit(tabInfo)
+        for (let i in this.tabs) {
+            if (this.tabs[i].CategoryID == index) {
+                $(`#${this.tabs[i].CategoryID}`).addClass('active')
+                for (let j in this.tabs[i]['Children']) {
+                    this.tabs[i]['Children'][j]['moduleID'] == tabInfo ? ($(`#${tabInfo * 1000}`).addClass('selectLi')) : $(`#${this.tabs[i]['Children'][j]['moduleID'] * 1000}`).removeClass('selectLi')
+                }
+            } else {
+                $(`#${this.tabs[i].CategoryID}`).removeClass('active')
+                for (let j in this.tabs[i]['Children']) {
+                    $(`#${this.tabs[i]['Children'][j]['moduleID'] * 1000}`).removeClass('selectLi')
+                }
+            }
+        }
     }
 
     //获取模型组列表/根据关键字搜索
@@ -91,17 +114,12 @@ export class CmdbModuleNavComponent {
         });
     }
 
-    //tab收缩手撸方法
+    //tab收缩手撸方法 改变选中样式
     toggleTab(index: any) {
-        // $(`#${index}`).next("div.menu_body").slideToggle(300).siblings("div.menu_body").slideUp("slow");
-        // if (!this.navShowFlag) {
-        //     $(`#${index}>ul`).css('display', 'block')
-        //     this.navShowFlag = true
-        // } else {
-        //     $(`#${index}>ul`).css('display', 'none')
-        //     this.navShowFlag = false
-        // }
         $(`#${index}>ul`).slideToggle()
+        for (let i in this.tabs) {
+            this.tabs[i].CategoryID == index ? ($(`#${this.tabs[i].CategoryID}`).addClass('active')) : ($(`#${this.tabs[i].CategoryID}`).removeClass('active'))
+        }
     }
 
     //获取模型分组列表
@@ -117,9 +135,16 @@ export class CmdbModuleNavComponent {
         });
     }
 
+    //显示隐藏tip
+    tip(ind: number) {
+        ind == 1 ? (this.flag1 = true, this.flag2 = false) : (this.flag2 = true, this.flag1 = false)
+    }
+
     //新建或者编辑model
     newOrEditModal(ind: number, tab?: any) {
         this.showNewCat = false
+        this.flag1 = false
+        this.flag2 = false
         if (ind == 1) {
             //新建
             this.modelTitle = '新建'
