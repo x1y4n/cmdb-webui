@@ -37,8 +37,8 @@
                                             <i class="icon-doc"></i>
                                             <span class="title">{{tab2.moduleName}}</span>
                                         </a>
-                            <i class="icon-note" style="color:aliceblue" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"></i>
-                            <i class="icon-trash" style="color:aliceblue" (click)='delModel(tab2.moduleID)'></i>
+                            <i class="icon-note" style="color:aliceblue;cursor:pointer" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"></i>
+                            <i class="icon-trash" style="color:aliceblue;cursor:pointer" (click)='delModel(tab2.moduleID)'></i>
                         </li>
                     </ul>
                 </li>
@@ -73,7 +73,7 @@
                                 </select>
                                         <button *ngIf='newCatBtn' type="button" (click)='showNewCategory()' class='btn btn-primary btn-sm' style="margin-left:8px">新建分组</button>
                                         <span *ngIf='showNewCat'>
-                                        <input type="text" style="height:34px" placeholder="请输入分组名称" name="categoryName" [(ngModel)]='categoryName' required="required"/>
+                                        <input type="text" style="height:34px;text-indent:10px" placeholder="请输入分组名称" name="categoryName" [(ngModel)]='categoryName' required="required"/>
                                         <i class="glyphicon glyphicon-ok" style="cursor:pointer;margin-left:4px" (click)='newCategory()'></i>
                                         <i class="glyphicon glyphicon-remove" style="cursor:pointer;margin-left:4px" (click)='cancelNewCategory()'></i>
                                         </span>

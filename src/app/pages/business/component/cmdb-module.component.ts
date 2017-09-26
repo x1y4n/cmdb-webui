@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, EventEmitter, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { Jsonp } from '@angular/http';
-import { FileUploader } from 'ng2-file-upload';
+import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
@@ -17,9 +17,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     uploader: FileUploader = new FileUploader({
         url: "moduleAttributes/importAttribute.do",
         method: "POST",
-        itemAlias: "uploadedfile",
-        allowedFileType: ['xlsx'],
-        removeAfterUpload: true
+        allowedFileType: ['xls'],
+        allowedMimeType: ['xls/xlsx'],
+        removeAfterUpload: true,
+        isHTML5: false,
+        autoUpload: false
     });
 
     //初始化页面
@@ -51,7 +53,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //显示文件选择 1属性 2实例
     upFile1: boolean = false
     upFile2: boolean = false
-
 
     //创建模型关系
     newRelaData: object = {}
@@ -371,9 +372,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     importModule(ind: number, flag: boolean, event: any) {
         if (ind = 1) {
             this.upFile1 = flag
-            console.log(event.target.value);
-            console.log(event.target.files[0]);
-            console.log(this.uploader)
+            console.log(this.uploader.queue)
+            let files: FileList = event.target.files
+            console.log(files)
+            // let files = event.target.files
+            // // fileItem: FileItem
+            // console.log(event.target.value);
+            // console.log(event.target.files[0]);
+            this.uploader.addToQueue(event.target.files)
+            // this.uploader.addToQueue(files[0])
+            // // this.uploader.addToQueue(fileItem: FileItem)
+            // // console.log(fileItem)
+            // console.log(this.uploader)
         } else {
             //实例
             this.upFile2 = flag
@@ -392,15 +402,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         console.log(this.uploader.queue[0])
         // 开始上传     
         if (ind == 1) {
-            this.uploader.queue[0].upload(); // 开始上传
             this.uploader.queue[0].onSuccess = (response, status, headers) => {
                 // 上传文件成功 
                 if (status == 200) {
                     // 上传文件后获取服务器返回的数据
                     let tempRes = JSON.parse(response);
+                    alert('上传成功')
                 } else {
                     // 上传文件后获取服务器返回的数据错误 
                 }
+                // this.uploader.queue[0].upload(); // 开始上传
+                this.uploader.uploadAll()
             }
         } else {
             //实例
@@ -410,7 +422,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //取消上传
     cancelload() {
-
+        this.uploader.clearQueue()
     }
 
 
@@ -418,14 +430,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //导出 1属性 2实例
     exportModule(ind: number) {
         if (ind == 1) {
-            let url = 'moduleAttributes/exportAttribute.do?' + this.tabInfo
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-
-                } else {
-                    alert(data['message'])
-                }
-            })
+            let url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfo
+            this.CmdbService.getFileByFullUrl(url)
+                .subscribe(Response => {
+                    console.log(Response)
+                    if (Response._body.type == 'application/x-msdownload') {
+                        var blob = new Blob([Response], { type: "application/vnd.ms-excel" });
+                        var objectUrl = URL.createObjectURL(blob);
+                        window.open(objectUrl)
+                    } else {
+                        alert(Response['message'])
+                    }
+                })
         } else {
             //实例
         }
@@ -435,13 +451,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     downLoadSimple(ind: number) {
         if (ind == 1) {
             let url = 'moduleAttributes/downloadAttribute.do'
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-
-                } else {
-                    alert(data['message'])
-                }
-            })
+            this.CmdbService.getFileByFullUrl(url)
+                .subscribe(Response => {
+                    if (Response._body.type == 'application/x-msdownload') {
+                        var blob = new Blob([Response], { type: "application/vnd.ms-excel" });
+                        var objectUrl = URL.createObjectURL(blob);
+                        window.open(objectUrl)
+                    } else {
+                        alert(Response['message'])
+                    }
+                })
         } else {
             //实例
         }

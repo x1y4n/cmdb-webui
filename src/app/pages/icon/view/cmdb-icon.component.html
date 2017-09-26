@@ -1,4 +1,4 @@
-<div *ngIf='isOninit==2' class="portlet-body col-md-10">
+<div class="portlet-body col-md-10">
     <div class="tabbable-line">
         <ul class="nav nav-tabs ">
             <li class="active">
@@ -6,29 +6,11 @@
             </li>
         </ul>
     </div>
-    <div class="tab-content">
-        <div class="portlet light bordered">
-            <div class="portlet-title">
-                <form class="search-form">
-                    <a href="javascript:;" class="remove">
-                                        <i class="icon-close"></i>
-                                    </a>
-                    <div class="input-group">
-                        <input #text type="text" class="form-control" placeholder="Search...">
-                        <span (click)='searchIcon(text.value)' (keyup.enter)='searchIcon(text.value)' class="input-group-btn">
-                                            <a  class="btn">
-                                                <i class="icon-magnifier"></i>
-                                            </a>
-                                        </span>
-                    </div>
-                </form>
-            </div>
-            <div class="portlet-body">
-                <div class="table-scrollable">
-                    <table style="text-align:center" class="table table-hover">
-
-                    </table>
-                </div>
+    <div class="tab-content" style="margin-top:30px">
+        <div class="portlet-body">
+            <div *ngFor='let icon of this.iconInUnit' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
+                style="text-align:center"><img />
+                <p>{{icon['imageName']}}</p>
             </div>
         </div>
     </div>

@@ -1,12 +1,16 @@
 import { Injectable } from '@angular/core';
-import { Jsonp, Http, Headers, URLSearchParams } from '@angular/http';
+import { Jsonp, Http, Headers, URLSearchParams, ResponseContentType, RequestOptions, } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { ActivatedRoute, Router } from '@angular/router';
 declare var config: any;
 declare let toastr: any;
 declare let cookie: any;
 @Injectable()
+
 export class CmdbService {
+
+    option: any
+
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) { }
 
     //取得cookie中username
@@ -60,17 +64,25 @@ export class CmdbService {
      * @param url 
      * @param appServer 
      */
-    // getDataByFullUrl(url: string, appServer?: boolean): Observable<any> {
-    //     return this.http
-    //         .get(config.mockServer + url + '' + (appServer ? "&recvAddress=" + config.appServer : ''))
-    //         .map(response => this.loginError(response));
-    // }
-
     getDataByFullUrl(url: string): Observable<any> {
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url)
             .map(response => this.loginError(response));
+    }
+
+    //下载文件
+    getFileByFullUrl(url: string): Observable<any> {
+        var headers = new Headers();
+        // headers.append('Access-Control-Allow-Headers', 'Content-Type');
+        // headers.append('Access-Control-Allow-Methods', 'GET');
+        // headers.append('Access-Control-Allow-Origin', '*');
+        // headers.append("Content-Type", false);
+        this.option = new RequestOptions({ headers: headers, responseType: 3 });
+        return this.http
+            // .get(config.mockServer + url + '')
+            .get(config.webServer + url, this.option)
+
     }
 
     /**
@@ -81,13 +93,6 @@ export class CmdbService {
     postDataByFullUrl(url: string, params?: any): Observable<any> {
         var headers = new Headers();
         headers.append("Content-Type", "application/x-www-form-urlencoded");
-        return this.http.post((config.webServer + url), params, { headers: headers })
-            .map(response => this.loginError(response));
-    }
-
-    postFileByFullUrl(url: string, params?: any): Observable<any> {
-        var headers = new Headers();
-        headers.append("Content-Type", "multipart/form-data");
         return this.http.post((config.webServer + url), params, { headers: headers })
             .map(response => this.loginError(response));
     }

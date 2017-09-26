@@ -4,35 +4,42 @@
             <ul class="page-sidebar-menu  page-header-fixed page-sidebar-menu-light " data-keep-expanded="false" data-auto-scroll="false"
                 data-slide-speed="200" style="padding-top: 20px;height:800px">
                 <li class="sidebar-search-wrapper">
-                    <button (click)='newRela()' type="button" class="btn btn-primary btn-sm" data-toggle="modal" style="margin-left:10px;margin-top:10px;margin-bottom:15px"> 新建关系 </button>
+                    <button (click)='addRela()' type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#newRela" style="margin-left:10px;margin-top:10px;margin-bottom:15px"> 新建关系 </button>
                     <div class="cleanfix"></div>
-                    <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
-                    <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
-                    <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
-                    <!--<form class="sidebar-search">
-                        <a href="javascript:;" class="remove">
-                                        <i class="icon-close"></i>
-                                    </a>
-                        <div class="input-group">
-                            <input #text type="text" class="form-control" placeholder="Search...">
-                            <span (click)='searchModel(text.value)' (keyup.enter)='searchModel(text.value)' class="input-group-btn">
-                                            <a  class="btn">
-                                                <i class="icon-magnifier"></i>
-                                            </a>
-                                        </span>
-                        </div>
-                    </form>-->
-                    <!-- END RESPONSIVE QUICK SEARCH FORM -->
                 </li>
                 <li *ngFor='let rela of this.allRela' class="nav-item" [value]='rela.ralationshipTypeID' style='list-style:circle'>
                     <a class=" " style="text-decoration:none;color:#ffffff;display:inline-block;width:74%">
                                             <i class="fa fa-bullseye"></i>
                                             <span class="title">{{rela.ralationshipTypeName}}</span>
                                         </a>
-                    <i class="glyphicon glyphicon-pencil" style="color:aliceblue"></i>
-                    <i class="glyphicon glyphicon-remove" style="color:aliceblue" (click)='delRela(rela.ralationshipTypeID)'></i>
+                    <i class="icon-note" style="color:aliceblue;cursor:pointer"></i>
+                    <i class="icon-trash" style="color:aliceblue;cursor:pointer" (click)='delRela(rela.ralationshipTypeID)'></i>
                 </li>
             </ul>
+        </div>
+    </div>
+</div>
+
+<!--新建关系-->
+<div class="modal fade" id="newRela" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">新建关系</h4>
+            </div>
+            <div class="modal-body">
+                <p>关系名称 <input type="text" maxLength="4" style="height:30px" name="newRela" (focus)='tip()' (blur)='hideTip()'
+                        [(ngModel)]='newRela.ralationshipTypeName' /><span *ngIf='flag'>只能输入汉字</span></p>
+                <p><label for="isSystemDefined"> 系统内置</label>
+                    <input type="radio" name="isSystemDefined" [(ngModel)]='newRela.isSystemDefined' value='1' />
+                    <label for="isSystemDefined"> 非系统内置</label>
+                    <input type="radio" name="isSystemDefined" [(ngModel)]='newRela.isSystemDefined' value='0' /></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
+                <button type="button" class="btn btn-primary" (click)='saveRela()'> 保存 </button>
+            </div>
         </div>
     </div>
 </div>
