@@ -12,10 +12,5 @@ export class RelaMainComponent implements OnInit {
 
     ngOnInit() { }
 
-    getStyles() {
-        let styles: any = {
-            'min-height': window.innerHeight - 119 + 'px'
-        }
-        return styles;
-    }
+    
 }

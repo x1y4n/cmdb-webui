@@ -1,12 +1,31 @@
 import { Injectable } from '@angular/core';
-import { Jsonp, Http, Headers, URLSearchParams } from '@angular/http';
+import { Jsonp, Http, Headers, URLSearchParams, ResponseContentType, RequestOptions, } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { ActivatedRoute, Router } from '@angular/router';
 declare var config: any;
 declare let toastr: any;
+declare let cookie: any;
 @Injectable()
+
 export class CmdbService {
+
+    option: any
+
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) { }
+
+    //取得cookie中username
+    getUserName() {
+        let arrCookie = document.cookie.split("; ")
+        for (let i in arrCookie) {
+            let arr = arrCookie[i].split('=')
+            if (arr[0] == 'userName') {
+                return arr[1]
+            }
+        }
+    }
+
+
+
     loginError(data: any) {
         // if (data.headers.get('code') != null) {
         //     if (data.headers.get('code') == '000107') {
@@ -34,10 +53,6 @@ export class CmdbService {
 
     }
 
-    getMoniterconfigData(url: string): Observable<any> {
-        return this.http.get(config.moniterServer + url).map(response => this.loginError(response)).catch(this.handleError);
-
-    }
 
     private handleError(error: any): Promise<any> {
         console.error('An error occurred', error);
@@ -49,17 +64,25 @@ export class CmdbService {
      * @param url 
      * @param appServer 
      */
-    // getDataByFullUrl(url: string, appServer?: boolean): Observable<any> {
-    //     return this.http
-    //         .get(config.mockServer + url + '' + (appServer ? "&recvAddress=" + config.appServer : ''))
-    //         .map(response => this.loginError(response));
-    // }
-
     getDataByFullUrl(url: string): Observable<any> {
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url)
             .map(response => this.loginError(response));
+    }
+
+    //下载文件
+    getFileByFullUrl(url: string): Observable<any> {
+        var headers = new Headers();
+        // headers.append('Access-Control-Allow-Headers', 'Content-Type');
+        // headers.append('Access-Control-Allow-Methods', 'GET');
+        // headers.append('Access-Control-Allow-Origin', '*');
+        // headers.append("Content-Type", false);
+        this.option = new RequestOptions({ headers: headers, responseType: 3 });
+        return this.http
+            // .get(config.mockServer + url + '')
+            .get(config.webServer + url, this.option)
+
     }
 
     /**
@@ -73,6 +96,8 @@ export class CmdbService {
         return this.http.post((config.webServer + url), params, { headers: headers })
             .map(response => this.loginError(response));
     }
+
+
     postHttpData(url: string, paramsJSON: any): Observable<any> {
         let params: URLSearchParams = new URLSearchParams();
         for (let param in paramsJSON) {

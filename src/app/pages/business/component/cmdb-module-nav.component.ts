@@ -8,8 +8,14 @@ declare var $: any
 @Component({
     selector: 'cmdb-module-nav',
     templateUrl: './../view/cmdb-module-nav.component.html',
+    host: { '(document:keyup)': 'onkey($event)' },
     styles: [`
-    
+       .selectLi{
+           background-color:#3e4b5c;
+       }
+       form.sidebar-search input placeholder{
+           color:#ffffff
+       }
     `]
 })
 export class CmdbModuleNavComponent {
@@ -44,6 +50,13 @@ export class CmdbModuleNavComponent {
     navShowFlag: boolean = false
 
 
+    //输入字段提醒
+    flag1: boolean = false
+    flag2: boolean = false
+
+
+
+
 
 
     //传递tab改变给父
@@ -63,15 +76,26 @@ export class CmdbModuleNavComponent {
             }
 
         });
-        console.log('在这里')
 
         this.getCategory()
     }
 
-    //切换tab发送给父
+    //切换tab发送给父 改变选中样式
     tabClick(tabInfo: any, index: any) {
         this.tabChange.emit(tabInfo)
-        console.log('nav' + tabInfo)
+        for (let i in this.tabs) {
+            if (this.tabs[i].CategoryID == index) {
+                $(`#${this.tabs[i].CategoryID}`).addClass('active')
+                for (let j in this.tabs[i]['Children']) {
+                    this.tabs[i]['Children'][j]['moduleID'] == tabInfo ? ($(`#${tabInfo * 1000}`).addClass('selectLi')) : $(`#${this.tabs[i]['Children'][j]['moduleID'] * 1000}`).removeClass('selectLi')
+                }
+            } else {
+                $(`#${this.tabs[i].CategoryID}`).removeClass('active')
+                for (let j in this.tabs[i]['Children']) {
+                    $(`#${this.tabs[i]['Children'][j]['moduleID'] * 1000}`).removeClass('selectLi')
+                }
+            }
+        }
     }
 
     //获取模型组列表/根据关键字搜索
@@ -81,9 +105,7 @@ export class CmdbModuleNavComponent {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-                // this.moduleID = this.tabs[1]['Children'][0]['moduleID']
-                // this.tabChange.emit(this.moduleID)
-                // console.log('moduleID' + this.moduleID)
+
                 this.keyword = ''
             } else {
                 console.log('接口不通啦')
@@ -92,17 +114,12 @@ export class CmdbModuleNavComponent {
         });
     }
 
-    //tab收缩手撸方法
+    //tab收缩手撸方法 改变选中样式
     toggleTab(index: any) {
-        // $(`#${index}`).next("div.menu_body").slideToggle(300).siblings("div.menu_body").slideUp("slow");
-        // if (!this.navShowFlag) {
-        //     $(`#${index}>ul`).css('display', 'block')
-        //     this.navShowFlag = true
-        // } else {
-        //     $(`#${index}>ul`).css('display', 'none')
-        //     this.navShowFlag = false
-        // }
         $(`#${index}>ul`).slideToggle()
+        for (let i in this.tabs) {
+            this.tabs[i].CategoryID == index ? ($(`#${this.tabs[i].CategoryID}`).addClass('active')) : ($(`#${this.tabs[i].CategoryID}`).removeClass('active'))
+        }
     }
 
     //获取模型分组列表
@@ -118,9 +135,16 @@ export class CmdbModuleNavComponent {
         });
     }
 
+    //显示隐藏tip
+    tip(ind: number) {
+        ind == 1 ? (this.flag1 = true, this.flag2 = false) : (this.flag2 = true, this.flag1 = false)
+    }
+
     //新建或者编辑model
     newOrEditModal(ind: number, tab?: any) {
         this.showNewCat = false
+        this.flag1 = false
+        this.flag2 = false
         if (ind == 1) {
             //新建
             this.modelTitle = '新建'
@@ -161,8 +185,12 @@ export class CmdbModuleNavComponent {
         //字母数字下划线/^\w+$/
         if (this.modelInfo['moduleName'] == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.modelInfo['moduleName']))) {
             alert('请输入正确的模型名称')
+            document.getElementsByName("moduleName")[0].focus();
+            return false;
         } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleNum']))) {
             alert('请输入正确的模型编号')
+            document.getElementsByName("moduleNum")[0].focus();
+            return false;
         } else {
             //有moduleID是编辑 反之是新建
             if (this.modelInfo.hasOwnProperty('moduleID')) {
@@ -176,7 +204,7 @@ export class CmdbModuleNavComponent {
                         this.modelInfo = {}
                         this.searchModel('')
                     } else {
-                        alert('保存模型失败')
+                        alert(data['massage'])
                         this.modelInfo = {}
                     }
 
@@ -186,8 +214,9 @@ export class CmdbModuleNavComponent {
                 //新建
                 if (this.modelInfo['categoryID'] == '' || this.modelInfo['categoryID'] == undefined) {
                     alert('请选择模型分组')
+                    document.getElementsByName("categoryName")[0].focus();
+                    return false;
                 } else {
-                    console.log(this.modelInfo)
                     let url = 'module/createModule.do?'
                     let params = 'module=' + JSON.stringify(this.modelInfo)
                     this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -197,7 +226,7 @@ export class CmdbModuleNavComponent {
                             this.modelInfo = {}
                             this.searchModel('')
                         } else {
-                            console.log('接口不通啦')
+                            alert(data['massage'])
                             this.modelInfo = {}
                         }
 
@@ -239,7 +268,7 @@ export class CmdbModuleNavComponent {
                     this.showNewCat = false
                     this.newCatBtn = true
                 } else {
-                    console.log('接口不通啦')
+                    alert(data['massage'])
                 }
 
             });
@@ -248,7 +277,6 @@ export class CmdbModuleNavComponent {
 
     //删除model
     delModel(params: any) {
-        console.log(params)
         if (confirm('确定删除此模型吗？')) {
             let url = 'module/deleteModule.do?moduleID=' + params
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -256,7 +284,7 @@ export class CmdbModuleNavComponent {
                     alert('删除成功')
                     this.searchModel('')
                 } else {
-                    console.log('接口不通啦')
+                    alert(data['massage'])
                 }
 
             });
