@@ -415,7 +415,7 @@
             filterBehavior: 'text',
             includeFilterClearBtn: true,
             preventInputChangeEvent: false,
-            nonSelectedText: 'None selected',
+            nonSelectedText: '点击展开模型列表',
             nSelectedText: 'selected',
             allSelectedText: 'All selected',
             numberDisplayed: 3,

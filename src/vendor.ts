@@ -33,4 +33,5 @@ import "./assets//pages/css/search.min.css"
 import "./assets/global/plugins/select2/css/select2.min.css"
 import "./assets/global/plugins/select2/css/select2-bootstrap.min.css"
 import "./assets/global/plugins/bootstrap-multiselect/css/bootstrap-multiselect.css"
-
+import "./assets/global/plugins/bootstrap-multiselect/css/z-pager.css"
+import "./assets/global/plugins/bootstrap-multiselect/css/jquery.contextmenu.css"
