@@ -7,7 +7,7 @@ Node = twaver.Node;
 Property = twaver.Property;
 Column = twaver.Column;
 Tab = twaver.Tab;
-Network = twaver.network.Network;
+Network = twaver.vector.Network;
 Accordion = twaver.controls.Accordion;
 BorderPane = twaver.controls.BorderPane;
 List = twaver.controls.List;
@@ -893,38 +893,8 @@ demo.Util = {
             e.dataTransfer.effectAllowed = 'copy';
             e.dataTransfer.setData('Text', new twaver.XmlSerializer(network.getElementBox()).serialize());
         }, false);
-        demo.Util._createView('true','true');
         return network;
     },
-
-    _createView: function (overflow, keepDefault) {
-                var e = document.createElement('div');
-                e.style.position = twaver.Defaults.VIEW_POSITION;
-                e.style.fontSize = twaver.Defaults.VIEW_FONT_SIZE;
-                e.style.fontFamily = twaver.Defaults.VIEW_FONT_FAMILY;
-                e.style.cursor = 'default';
-                e.style.outline = 'none';
-                e.style.textAlign = "left";
-                e.style.msTouchAction = "none";
-                e.tabIndex = 0;
-
-                if (keepDefault) {
-                    // do nothing
-                } else {
-                   // e.onmousedown = $html.preventDefault;
-                }
-                if (e.style.setProperty) {
-                    e.style.setProperty("-khtml-user-select", "none", null);
-                    e.style.setProperty("-webkit-user-select", "none", null);
-                    e.style.setProperty("-moz-user-select", "none", null);
-                    e.style.setProperty("-webkit-tap-highlight-color", "rgba(0, 0, 0, 0)", null);
-
-                }
-                if (overflow) {
-                    e.style.overflow = overflow;
-                }
-                return e;
-            },
 
     _createElement: function (network, className, centerLocation, imageSrc, vectorShape, data) {
         var element = null;
@@ -1174,8 +1144,9 @@ twaver.Util.ext('TopologyEditor', Object, {
             };
             this.network.getView().addEventListener('mousedown', function (e) {
                     var target = self.network.hitTest(e);
+                    console.log(self.network.getElementBox().getSelectionModel().getSelection());
                     if (target) {
-                        if (target instanceof twaver.network.ElementUI) {
+                        if (target instanceof twaver.vector.ElementUI) {
                             var currentNodeId = self.network.getElementBox().getSelectionModel().getLastData()._id;
                             var currentNodeName = self.network.getElementBox().getSelectionModel().getLastData()._name;
                             //定制右键菜单
@@ -1340,8 +1311,9 @@ twaver.Util.ext('TopologyEditor', Object, {
         }
         this.network.zoomOverview(true);
         var mainPane = new BorderPane(this.network, null);
-        document.getElementById(this.params.divId).style.overflow="hidden";
-        mainPane.getView().style.overflow="hidden";
+        document.getElementById(this.params.divId).style.overflow = "hidden";
+        mainPane.getView().style.overflow = "hidden";
+        mainPane.getView().style.height = "100%";
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
         window.onresize = function (e) { mainPane.invalidate(); };
         this.viewModeBtns.forEach(function (e) { e.removeAttribute('hidden', ''); });
@@ -1351,7 +1323,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         if (this.params.viewType == 'edit'){
           new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));  
         }
-        var rightPane = document.createElement("div")
+        var rightPane = document.createElement("div");
         var instanceKeyword = '';
         var moduleList = this.searchModel(instanceKeyword);
         var selectHtml = '<div><select class="mt-multiselect btn btn-default" onchange="getInstanceListByModules(this)" multiple="multiple" data-label="left" data-width="100%" data-filter="true" data-role="multiselect" data-height="300">';
