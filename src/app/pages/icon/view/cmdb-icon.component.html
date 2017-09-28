@@ -6,10 +6,21 @@
             </li>
         </ul>
     </div>
+    <div class="row">
+        <form class="sidebar-search">
+            <div class="input-group col-md-4 col-sm-6" style="padding:6px;border:1px solid #ffffff">
+                <input #text type="text" class="form-control searBar" placeholder="请输入图片名称">
+                <span (click)='getAllIcon(text.value)' (keyup.enter)='searchIcon(text.value)' class="input-group-btn">
+                                            <a  class="btn">
+                                                <i class="icon-magnifier"></i>
+                                            </a>
+                                        </span>
+            </div>
+        </form>
+    </div>
     <div class="tab-content" style="margin-top:30px">
         <div class="portlet-body">
-            <div *ngFor='let icon of this.iconInUnit' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
-                style="text-align:center"><img />
+            <div *ngFor='let icon of this.iconInUnit' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6" style="text-align:center"><img [src]='icon.imagePath' />
                 <p>{{icon['imageName']}}</p>
             </div>
         </div>

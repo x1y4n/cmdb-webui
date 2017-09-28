@@ -9,15 +9,17 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 })
 export class IconMainComponent implements OnInit {
 
-    //tab名字
+    //tab id
     tabInfo: string
-    
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) { }
 
     ngOnInit() { }
 
+
+
     //子给父
-    tabClick(tabInfo: string) {
+    tabChange(tabInfo: string) {
         this.tabInfo = tabInfo
     }
 }
