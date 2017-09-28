@@ -7,7 +7,7 @@ Node = twaver.Node;
 Property = twaver.Property;
 Column = twaver.Column;
 Tab = twaver.Tab;
-Network = twaver.vector.Network;
+Network = twaver.network.Network;
 Accordion = twaver.controls.Accordion;
 BorderPane = twaver.controls.BorderPane;
 List = twaver.controls.List;
@@ -31,8 +31,20 @@ function getInstanceListByModules(obj) {
         }        
     }
     console.log("moduleIDs= "+moduleIDs);
+    searchInstanceList();
 }
 
+//分页查询
+function searchInstanceList(moduleIDs,pageNum){
+    if(undefined==pageNum){
+        pageNum = 1;
+    }
+    $("#pager").zPager({
+    url:'http://192.168.1.158:9999/webserver/instance/queryInstance.do?moduleID=3&pageSize=10',
+    htmlBox: $('#wraper')
+    });
+    
+}
 
 demo.Util = {
     registerImage: function (url, svg) {
@@ -118,6 +130,7 @@ demo.Util = {
         return button;
     },
     addDraggableButton: function (div, name, src, className) {
+        var id = src;
         var image = new Image();
         image.setAttribute('width', '25px');
         image.setAttribute('height', '25px');
@@ -130,12 +143,15 @@ demo.Util = {
         if (src.indexOf('/') < 0) {
             src = '../../../../../src/assets/img/toolbar/' + src + '.png';
         }
-
+        demo.Util.registerImage(src, true);
         image.setAttribute('src', src);
         image.addEventListener('dragstart', function (e) {
             e.dataTransfer.effectAllowed = 'copy';
-            e.dataTransfer.setData('Text', 'className:' + className);
+            e.dataTransfer.setData('Text', 'className:twaver.Node');
             e.dataTransfer.setData('Image', 'image:' + src);
+            e.dataTransfer.setData('nodeName',name);
+            e.dataTransfer.setData('id',id);
+            console.log("111="+e.dataTransfer.getData('Image'))
         }, false);
         div.appendChild(image);
         return image;
@@ -877,11 +893,41 @@ demo.Util = {
             e.dataTransfer.effectAllowed = 'copy';
             e.dataTransfer.setData('Text', new twaver.XmlSerializer(network.getElementBox()).serialize());
         }, false);
-
+        demo.Util._createView('true','true');
         return network;
     },
+
+    _createView: function (overflow, keepDefault) {
+                var e = document.createElement('div');
+                e.style.position = twaver.Defaults.VIEW_POSITION;
+                e.style.fontSize = twaver.Defaults.VIEW_FONT_SIZE;
+                e.style.fontFamily = twaver.Defaults.VIEW_FONT_FAMILY;
+                e.style.cursor = 'default';
+                e.style.outline = 'none';
+                e.style.textAlign = "left";
+                e.style.msTouchAction = "none";
+                e.tabIndex = 0;
+
+                if (keepDefault) {
+                    // do nothing
+                } else {
+                   // e.onmousedown = $html.preventDefault;
+                }
+                if (e.style.setProperty) {
+                    e.style.setProperty("-khtml-user-select", "none", null);
+                    e.style.setProperty("-webkit-user-select", "none", null);
+                    e.style.setProperty("-moz-user-select", "none", null);
+                    e.style.setProperty("-webkit-tap-highlight-color", "rgba(0, 0, 0, 0)", null);
+
+                }
+                if (overflow) {
+                    e.style.overflow = overflow;
+                }
+                return e;
+            },
+
     _createElement: function (network, className, centerLocation, imageSrc, vectorShape, data) {
-        var element = twaver.Util.newInstance(className);
+        var element = null;
 
         //Set custom data
         if (data) {
@@ -889,9 +935,10 @@ demo.Util = {
             var id = data.getData('id');
             if (id == '-1') return;
             var type = data.getData('type');
-
+            if (id) element = twaver.Util.newInstance(className,id);
             if (nodeName) element.setName(nodeName);
-            if (id) element.setClient('id', id);
+           
+            // if (id) element.setClient('id', id);
             if (type) element.setClient('type', type);
         }
 
@@ -906,7 +953,7 @@ demo.Util = {
             element.setStyle('body.type', 'vector');
             element.setStyle('vector.shape', vectorShape);
         }
-
+        console.log("id="+element.getId())
         network.getElementBox().add(element);
         network.getElementBox().getSelectionModel().setSelection(element);
     },
@@ -919,7 +966,7 @@ demo.Util = {
             var fullscreen = document.fullscreen || document.mozFullScreen || document.webkitIsFullScreen;
             if (!fullscreen) {
                 var docElm = document.documentElement;
-                if (docElm.requestFullscreen) {
+                if (docElm.requestFullscreen) { 
                     docElm.requestFullscreen();
                 } else if (docElm.webkitRequestFullScreen) {
                     docElm.webkitRequestFullScreen(Element.ALLOW_KEYBOARD_INPUT);
@@ -1039,7 +1086,7 @@ demo.Text = function (id) {
 twaver.Util.ext('demo.Text', twaver.Follower);
 demo.Img = function (id) {
     demo.Img.superClass.constructor.call(this, id);
-
+    console.log("this="+id);
     this.setImage('gw');
     this.setName('图片描述');
     this.setSize(30, 30);
@@ -1126,15 +1173,34 @@ twaver.Util.ext('TopologyEditor', Object, {
                 return data.getName();
             };
             this.network.getView().addEventListener('mousedown', function (e) {
-                var target = self.network.hitTest(e);
-                if (target) {
-                    if (target instanceof twaver.vector.ElementUI) {
-                        console.log('clicked ElementUI');
+                    var target = self.network.hitTest(e);
+                    if (target) {
+                        if (target instanceof twaver.network.ElementUI) {
+                            var currentNodeId = self.network.getElementBox().getSelectionModel().getLastData()._id;
+                            var currentNodeName = self.network.getElementBox().getSelectionModel().getLastData()._name;
+                            //定制右键菜单
+                            $(e.target).contextPopup({
+                                    title: '扩展功能菜单',
+                                    items: [
+                                        {label:'属性', action:function() { console.log("name="+currentNodeName) } },
+                                        {label:'Another Thing', action:function() { alert('clicked 2') } },
+                                        {label:'Blah Blah', action:function() { alert('clicked 3') } },
+                                        null, // divider
+                                        {label:'Sheep', action:function() { alert('clicked 4') } },
+                                        {label:'Cheese', action:function() { alert('clicked 5') } },
+                                        {label:'Bacon', action:function() { alert('clicked 6') } },
+                                        null, // divider
+                                        {label:'Onwards', action:function() { alert('clicked 7') } },
+                                        {label:'Flutters', action:function() { alert('clicked 8') } }
+                                    ]
+                                    });
+                            console.log('clicked ElementUI'+self.network.getElementBox().getSelectionModel().getLastData()._location.x);
+                        }
+                        if (target instanceof twaver.vector.LabelAttachment) {
+                            console.log('clicked LabelAttachment');
+                        }
                     }
-                    if (target instanceof twaver.vector.LabelAttachment) {
-                        console.log('clicked LabelAttachment');
-                    }
-                }
+                
             });
             var timer = 0, doubleClickInterval = 300;
             this.network.addInteractionListener(function (e) {
@@ -1266,6 +1332,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         // this.initData();
         if (this.params.viewType == 'edit'||this.params.viewType == 'new') { this.bindEditModeToUI(); } else { this.bindViewModeToUI(); };
     },
+
     bindViewModeToUI: function () {
         new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         if("small"==this.params.viewType){
@@ -1286,9 +1353,8 @@ twaver.Util.ext('TopologyEditor', Object, {
         }
         var rightPane = document.createElement("div")
         var instanceKeyword = '';
-        console.log("datas111111="+JSON.stringify(this.searchModel(instanceKeyword)));
         var moduleList = this.searchModel(instanceKeyword);
-        var selectHtml = '<select class="mt-multiselect btn btn-default" onchange="getInstanceListByModules(this)" multiple="multiple" data-label="left" data-width="100%" data-filter="true" data-role="multiselect" data-height="300">';
+        var selectHtml = '<div><select class="mt-multiselect btn btn-default" onchange="getInstanceListByModules(this)" multiple="multiple" data-label="left" data-width="100%" data-filter="true" data-role="multiselect" data-height="300">';
         for(var i in moduleList){
             var moduleListInGroup = moduleList[i].Children;
             selectHtml += '<optgroup label='+moduleList[i].CategoryName+' class="group-1">'
@@ -1298,15 +1364,16 @@ twaver.Util.ext('TopologyEditor', Object, {
             }
             selectHtml += '</optgroup>';
         }
-        selectHtml += '</select>';
+        selectHtml += '</select></div>';
         rightPane.appendChild($(selectHtml)[0]);
-        var instanceListDiv = '<div id="wraper" class="pagerHtmlWrap"></div>'
+        var pager = '<div><div id="wraper" class="pagerHtmlWrap"></div>'
                             +'<div style="text-align: center;">'
-                            +'<div id="instanceListDiv" class="pager clearfix"></div></div>'
-        rightPane.appendChild($(instanceListDiv)[0]);
+                            +'<div id="pager" class="pager clearfix"></div></div></div>'
+        rightPane.appendChild($(pager)[0]);
         rightPane.style.overflow="auto";
-        
-    //     rightPane.innerHTML="rightPane";
+
+
+        //     rightPane.innerHTML="rightPane";
         var leftPane = new BorderPane(this.network, this.toolbar);
         leftPane.setTopHeight(25);
         var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.7);
@@ -1314,27 +1381,13 @@ twaver.Util.ext('TopologyEditor', Object, {
         window.onresize = function (e) { mainPane.invalidate(); };
         ComponentsBootstrapMultiselect.init();
         $("select[data-role=multiselect]").multiselect();
-        this.searchInstanceList();
+        searchInstanceList();
         demo.Util.initPropertySheet(this.sheet);
-
+        // demo.Util.addDraggableButton(document.getElementById("1"), 'Create Image', 'export', 'demo.Img');
         this.viewModeBtns.forEach(function (e) { e.setAttribute('hidden', ''); });
         this.editModeBtns.forEach(function (e) { e.removeAttribute('hidden', '') });
     },
 
-    //分页查询
-    searchInstanceList: function(pageNum){
-        if(pageNum){
-            pageNum = 1;
-        }
-        $("#instanceListDiv").zPager({
-        url:'http://192.168.1.158:9999/webserver/instance/queryInstance.do?moduleID=3&pageSize=10&pageNum=1',
-        htmlBox: $('#wraper')
-        // ,
-        // dataRender: function(data){
-        // 	console.log(data+'---data-2');
-        // }
-    });
-    },
     //获取模型组列表/根据关键字搜索
     searchModel:function(instanceKeyword) {
         var tabs = null;
