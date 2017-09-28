@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Jsonp, Http, Headers, URLSearchParams, ResponseContentType, RequestOptions, } from '@angular/http';
+import { Jsonp, Http, Headers, URLSearchParams, ResponseContentType, RequestOptions } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { ActivatedRoute, Router } from '@angular/router';
 declare var config: any;
@@ -67,7 +67,7 @@ export class CmdbService {
     getDataByFullUrl(url: string): Observable<any> {
         return this.http
             // .get(config.mockServer + url + '')
-            .get(config.webServer + url)
+            .get(config.webServer + url, { withCredentials: true })
             .map(response => this.loginError(response));
     }
 
@@ -78,7 +78,7 @@ export class CmdbService {
         // headers.append('Access-Control-Allow-Methods', 'GET');
         // headers.append('Access-Control-Allow-Origin', '*');
         // headers.append("Content-Type", false);
-        this.option = new RequestOptions({ headers: headers, responseType: 3 });
+        this.option = new RequestOptions({ headers: headers, responseType: 3, withCredentials: true });
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, this.option)
@@ -93,7 +93,16 @@ export class CmdbService {
     postDataByFullUrl(url: string, params?: any): Observable<any> {
         var headers = new Headers();
         headers.append("Content-Type", "application/x-www-form-urlencoded");
-        return this.http.post((config.webServer + url), params, { headers: headers })
+        return this.http.post((config.webServer + url), params, { headers: headers, withCredentials: true })
+            .map(response => this.loginError(response));
+    }
+
+    //上传文件
+    postFileByFullUrl(url: string, params: any): Observable<any> {
+        var headers = new Headers();
+        headers["Content-Type"] = undefined;
+        this.option = new RequestOptions({ headers: headers, withCredentials: true });
+        return this.http.post((config.webServer + url), params, this.option)
             .map(response => this.loginError(response));
     }
 

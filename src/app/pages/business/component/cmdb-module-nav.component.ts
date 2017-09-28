@@ -8,7 +8,6 @@ declare var $: any
 @Component({
     selector: 'cmdb-module-nav',
     templateUrl: './../view/cmdb-module-nav.component.html',
-    host: { '(document:keyup)': 'onkey($event)' },
     styles: [`
        .selectLi{
            background-color:#3e4b5c;

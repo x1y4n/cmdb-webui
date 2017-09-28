@@ -23,6 +23,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         isHTML5: false,
         autoUpload: false
     });
+    fileList: FileList
 
     //初始化页面
     isOninit: number = 1;
@@ -73,7 +74,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) {
         this.isOninit = 1
     }
-
 
     ngOnInit() {
 
@@ -372,18 +372,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     importModule(ind: number, flag: boolean, event: any) {
         if (ind = 1) {
             this.upFile1 = flag
-            console.log(this.uploader.queue)
-            let files: FileList = event.target.files
-            console.log(files)
-            // let files = event.target.files
-            // // fileItem: FileItem
-            // console.log(event.target.value);
-            // console.log(event.target.files[0]);
-            this.uploader.addToQueue(event.target.files)
-            // this.uploader.addToQueue(files[0])
-            // // this.uploader.addToQueue(fileItem: FileItem)
-            // // console.log(fileItem)
-            // console.log(this.uploader)
+            this.fileList = event.target.files
+            console.log(this.fileList)
         } else {
             //实例
             this.upFile2 = flag
@@ -399,30 +389,27 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     // 定义事件，上传文件     
     uploadfile(ind: number) {
-        console.log(this.uploader.queue[0])
+        let file: File = this.fileList[0];
+        let formData = new FormData();
+        formData.append('file', file, file.name);
+
+
         // 开始上传     
         if (ind == 1) {
-            this.uploader.queue[0].onSuccess = (response, status, headers) => {
-                // 上传文件成功 
-                if (status == 200) {
-                    // 上传文件后获取服务器返回的数据
-                    let tempRes = JSON.parse(response);
+            let url = 'moduleAttributes/importAttribute.do?moduleID=' + this.tabInfos
+            this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
+                if (data['code'] == '000000') {
                     alert('上传成功')
+                    this.showData()
                 } else {
-                    // 上传文件后获取服务器返回的数据错误 
+                    alert(data['message'])
+                    this.upFile1 = false
                 }
-                // this.uploader.queue[0].upload(); // 开始上传
-                this.uploader.uploadAll()
-            }
+            })
         } else {
             //实例
         }
 
-    }
-
-    //取消上传
-    cancelload() {
-        this.uploader.clearQueue()
     }
 
 
@@ -435,7 +422,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 .subscribe(Response => {
                     console.log(Response)
                     if (Response._body.type == 'application/x-msdownload') {
-                        var blob = new Blob([Response], { type: "application/vnd.ms-excel" });
+                        var blob = new Blob([Response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
                         var objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl)
                     } else {
@@ -454,7 +441,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.getFileByFullUrl(url)
                 .subscribe(Response => {
                     if (Response._body.type == 'application/x-msdownload') {
-                        var blob = new Blob([Response], { type: "application/vnd.ms-excel" });
+                        var blob = new Blob([Response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
                         var objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl)
                     } else {
