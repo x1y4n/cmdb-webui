@@ -34,7 +34,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //接父组件传来的tabid
     @Input()
-    tabInfo: any;
+    tabInfos: any;
 
     //属性列表为空时将编辑显示新建
     onlyNew: number = 1
@@ -81,7 +81,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
-        if (this.tabInfo && this.tabInfo != undefined) {
+        if (this.tabInfos && this.tabInfos != undefined) {
             this.isOninit = 2
             this.showData()
             this.getModuleRale()
@@ -94,7 +94,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //显示模型属性数据
     showData() {
         this.moduleInstanceName = []
-        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfo
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.data = data['data'];
@@ -138,7 +138,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             "issable": true,
             "length": 0,
             "level": this.data.length + 1,
-            "moduleID": this.tabInfo
+            "moduleID": this.tabInfos
         }
         this.data.push(obj)
     }
@@ -160,7 +160,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         }
         if (checkFlag = true) {
-            let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfo
+            let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos
             let params = '&attributes=' + JSON.stringify(this.data)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
@@ -231,7 +231,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //获取模型关系
     getModuleRale() {
-        let url = 'ralationship/getModuleRalationshipList.do?selectedModuleID=' + this.tabInfo
+        let url = 'ralationship/getModuleRalationshipList.do?selectedModuleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.relaData = data['data']
@@ -271,10 +271,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //新建模型建关系
     newRela() {
-        if (this.allRelaData.length > 0 && this.allModule.length > 0 && this.tabInfo != undefined) {
+        if (this.allRelaData.length > 0 && this.allModule.length > 0 && this.tabInfos != undefined) {
             this.newRelaData = {
                 "ralationshipTypeID": this.allRelaData[0]['ralationshipTypeID'],
-                "selectedModuleID": this.tabInfo,
+                "selectedModuleID": this.tabInfos,
                 "ralationshipModuleID": this.allModule[0]['moduleID'],
                 "ralationshipLevel": 0,
                 "limitCodition": 0,
@@ -338,7 +338,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     getmoduleInstance() {
         //清空数组
         this.moduleInstance = []
-        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfo + '&pageSize=10&pageNum=' + this.selectPage
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.moduleInstance = data['data']['resultSet']
@@ -351,7 +351,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //新建模型实例
     newModalInstance() {
         this.newModuleIns = {
-            "moduleID": this.tabInfo,
+            "moduleID": this.tabInfos,
             "createTime": new Date().valueOf(),
             "createUser": "admin"
         }
@@ -430,7 +430,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //导出 1属性 2实例
     exportModule(ind: number) {
         if (ind == 1) {
-            let url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfo
+            let url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfos
             this.CmdbService.getFileByFullUrl(url)
                 .subscribe(Response => {
                     console.log(Response)

@@ -10,7 +10,7 @@ declare var $: any;
 export class ModuleMainComponent implements OnInit, AfterViewInit {
 
     //子组件传递的tab信息
-    tabInfo: any
+    tabInfos: any
 
     constructor(private activatedRoute: ActivatedRoute) { }
 
@@ -22,8 +22,8 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
     }
 
     //子给父
-    tabClick(tabInfo: any) {
-        this.tabInfo = tabInfo
+    tabClick(tabInfos: any) {
+        this.tabInfos = tabInfos
     }
 
 
