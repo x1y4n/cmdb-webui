@@ -7,12 +7,12 @@ twaver.Util.ext('editor.AccordionPane', Object, {
     this.view = this.createView();
   },
   initView: function() {
-    $("#accordion").accordion({
-      heightStyle: "fill"
-    });
+    // $("#accordion").accordion({
+    //   heightStyle: "fill"
+    // });
   },
   refresh: function() {
-    $("#accordion").accordion("refresh");
+    // $("#accordion").accordion("refresh");
   },
   createView: function() {
     var rootView = $('<div id="accordion-resizer" class="ui-widget-content"></div>');

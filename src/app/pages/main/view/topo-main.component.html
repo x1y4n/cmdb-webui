@@ -5,15 +5,15 @@
           placeholder="请输入拓扑图名称、实例名称、创建人关键字" [(ngModel)]="keywords" name="keywords" style="width:60%;height:34px;"/> 
         <button type="button" class="btn green uppercase" (click)="getConsumeGraphList()">查 询</button>
         </div> 
-        <div class="col-md-4" *ngFor="let topoGraph of topoGraphs" (click)="showTopoDetail(topoGraph)"  style="margin-top:30px">
-            <div style="text-align:center; height:5%; background-color:#8DB6CD; ">{{topoGraph.ConsumeGraphName}}</div>
-            <div style=" height:25%; background-color:#B7B7B7; ">
+        <div class="col-md-4" *ngFor="let topoGraph of topoGraphs" (click)="showTopoDetail(topoGraph)"  style="margin-top:30px; height:160px;">
+            <div style="text-align:center; height:20%; background-color:#8DB6CD; ">{{topoGraph.ConsumeGraphName}}</div>
+            <div style=" height:80%; background-color:#B7B7B7; ">
                 <zork-topo [topoGraphSelected]="topoGraph" [indicator]="indicator" [type]="type"></zork-topo>
             </div>
         </div>
-        <div class="col-md-4"  style="margin-top:30px"
+        <div class="col-md-4"  style="margin-top:30px; height:160px;"
               data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding()">
-            <div style="text-align:center; height:30%; background-color:#B7B7B7; ">
+            <div style="text-align:center; height:100%; background-color:#B7B7B7; ">
                 <div style="padding-top:20%;"><img src="../../../../../src/assets/img/4.png"/></div>
                 <div>新建拓扑图</div>
             </div>
@@ -23,7 +23,7 @@
         </div>  
     </div>        
 </div>
-<div *ngIf="topoGraphSelected" class="col-md-10" style="margin-left:255px;padding:0;">
+<div *ngIf="topoGraphSelected" class="col-md-10" style="margin-left:255px;padding:0; height:600px;">
     <div class="col-md-12" style="height:34px;background-color:#B7B7B7; padding:0; margin:0;">
         <div style="float:left; text-align:left;">{{topoName}}</div>
         <div *ngIf="type=='view'" style="float:right;">
@@ -35,11 +35,11 @@
         <button type="button" class="btn green uppercase" (click)="cancelSaveTopology()">取消</button>
         </div>
     </div> 
-    <div class="col-md-12" style="background-color:#8DB6CD; padding:0; margin:0;">
-        <div class="col-md-12"  *ngIf="type=='edit'||type=='new'">
+    <div class="col-md-12" style="background-color:#8DB6CD; padding:0; margin:0; height:566px;">
+        <div class="col-md-12"  *ngIf="type=='edit'||type=='new'" style="height:100%;">
             <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type"></zork-topo>
         </div>
-        <div class="col-md-12"  *ngIf="type!='edit'&&type!='new'">
+        <div class="col-md-12"  *ngIf="type!='edit'&&type!='new'" style="height:100%;">
             <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type"></zork-topo>
         </div>
     </div>  
