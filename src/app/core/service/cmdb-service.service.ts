@@ -79,7 +79,7 @@ export class CmdbService {
     getDataByFullUrl(url: string): Observable<any> {
         var headers = new Headers()
         let session = this.getSessionID()
-        headers.append("JSESSIONID", session);
+        headers.append("Cookie", 'JSESSIONID=' + session);
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, { withCredentials: true })
@@ -93,7 +93,7 @@ export class CmdbService {
         // headers.append('Access-Control-Allow-Methods', 'GET');
         // headers.append('Access-Control-Allow-Origin', '*');
         let session = this.getSessionID()
-        headers.append("JSESSIONID", session);
+        headers.append("Cookie", 'JSESSIONID=' + session);
         this.option = new RequestOptions({ headers: headers, responseType: 3, withCredentials: true });
         return this.http
             // .get(config.mockServer + url + '')
@@ -110,7 +110,7 @@ export class CmdbService {
         var headers = new Headers();
         headers.append("Content-Type", "application/x-www-form-urlencoded");
         let session = this.getSessionID()
-        headers.append("JSESSIONID", session);
+        headers.append("Cookie", 'JSESSIONID=' + session);
         return this.http.post((config.webServer + url), params, { headers: headers, withCredentials: true })
             .map(response => this.loginError(response));
     }
@@ -120,7 +120,7 @@ export class CmdbService {
         var headers = new Headers();
         headers["Content-Type"] = undefined;
         let session = this.getSessionID()
-        headers.append("JSESSIONID", session);
+        headers.append("Cookie", 'JSESSIONID=' + session);
         this.option = new RequestOptions({ headers: headers, withCredentials: true });
         return this.http.post((config.webServer + url), params, this.option)
             .map(response => this.loginError(response));
