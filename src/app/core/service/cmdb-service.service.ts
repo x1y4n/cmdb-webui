@@ -23,6 +23,16 @@ export class CmdbService {
             }
         }
     }
+    //取得cookie中session
+    getSessionID() {
+        let arrCookie = document.cookie.split("; ")
+        for (let i in arrCookie) {
+            let arr = arrCookie[i].split('=')
+            if (arr[0] == 'sessionID') {
+                return arr[1]
+            }
+        }
+    }
 
 
 
@@ -48,6 +58,8 @@ export class CmdbService {
             .map(response => response.json());
     }
 
+
+
     getHttpData(url: string): Observable<any> {
         return this.http.get(config.webServer + url).map(response => this.loginError(response)).catch(this.handleError);
 
@@ -65,6 +77,9 @@ export class CmdbService {
      * @param appServer 
      */
     getDataByFullUrl(url: string): Observable<any> {
+        var headers = new Headers()
+        let session = this.getSessionID()
+        headers.append("JSESSIONID", session);
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, { withCredentials: true })
@@ -77,7 +92,8 @@ export class CmdbService {
         // headers.append('Access-Control-Allow-Headers', 'Content-Type');
         // headers.append('Access-Control-Allow-Methods', 'GET');
         // headers.append('Access-Control-Allow-Origin', '*');
-        // headers.append("Content-Type", false);
+        let session = this.getSessionID()
+        headers.append("JSESSIONID", session);
         this.option = new RequestOptions({ headers: headers, responseType: 3, withCredentials: true });
         return this.http
             // .get(config.mockServer + url + '')
@@ -93,6 +109,8 @@ export class CmdbService {
     postDataByFullUrl(url: string, params?: any): Observable<any> {
         var headers = new Headers();
         headers.append("Content-Type", "application/x-www-form-urlencoded");
+        let session = this.getSessionID()
+        headers.append("JSESSIONID", session);
         return this.http.post((config.webServer + url), params, { headers: headers, withCredentials: true })
             .map(response => this.loginError(response));
     }
@@ -101,17 +119,19 @@ export class CmdbService {
     postFileByFullUrl(url: string, params: any): Observable<any> {
         var headers = new Headers();
         headers["Content-Type"] = undefined;
+        let session = this.getSessionID()
+        headers.append("JSESSIONID", session);
         this.option = new RequestOptions({ headers: headers, withCredentials: true });
         return this.http.post((config.webServer + url), params, this.option)
             .map(response => this.loginError(response));
     }
 
 
-    postHttpData(url: string, paramsJSON: any): Observable<any> {
-        let params: URLSearchParams = new URLSearchParams();
-        for (let param in paramsJSON) {
-            params.append(param, paramsJSON[param]);
-        }
-        return this.http.post(encodeURI(config.webServer + url), params).map(response => response.json()).catch(this.handleError);
-    }
-}
+//     postHttpData(url: string, paramsJSON: any): Observable<any> {
+//         let params: URLSearchParams = new URLSearchParams();
+//         for (let param in paramsJSON) {
+//             params.append(param, paramsJSON[param]);
+//         }
+//         return this.http.post(encodeURI(config.webServer + url), params).map(response => response.json()).catch(this.handleError);
+//     }
+// }

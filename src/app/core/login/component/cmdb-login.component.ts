@@ -77,6 +77,7 @@ export class CmdbLoginComponent implements OnInit {
                 new cookie().setCookie("userID", new Base64().encode((String)(this.data["id"])), 30, "/");
                 new cookie().setCookie("userName", this.data["loginname"], 30, "/");
                 new cookie().setCookie("trueName", new Base64().encode(this.data["username"]), 30, "/");
+                new cookie().setCookie("sessionID", this.data["sessionID"], 30, "/");
 
                 //向routing 路由配置中/index传参UserID，并跳转
                 let link = ['/main', this.data["id"]];
