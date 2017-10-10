@@ -29,21 +29,19 @@ export class CmdbTopMenuComponent implements OnInit {
         this.userID = new Base64().decode(new cookie().getCookieValue("userID"));
         this.userName = new Base64().decode(new cookie().getCookieValue("userName"));
         this.trueName = new Base64().decode(new cookie().getCookieValue("trueName"));
-        this.tokenID = new cookie().getCookieValue("tokenID");
         // if (this.userID == '' || this.userName == '') {
         //     this.outlogin(this);
         // }
     }
 
     checkoutlog() {
-        if(confirm('确定要退出系统吗？')){
+        if (confirm('确定要退出系统吗？')) {
             this.outlogin()
         }
     }
 
     outlogin() {
         let url = "auth/loginout";
-        url += "?tokenid=" + this.tokenID;
         this.service.getData(url).subscribe((data: any) => {
             if (data["code"] == "000000") {
             } else {
@@ -52,6 +50,7 @@ export class CmdbTopMenuComponent implements OnInit {
         new cookie().deleteCookie("userID", "/");
         new cookie().deleteCookie("userName", "/");
         new cookie().deleteCookie("trueName", "/");
+        new cookie().deleteCookie("sessionID", "/");
         this.router.navigate(["/", "login"]);
     }
     validationpassword() {

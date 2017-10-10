@@ -8,7 +8,9 @@ declare var $: any;
     selector: 'cmdb-icon-nav',
     templateUrl: './../view/cmdb-icon-nav.component.html',
     styles: [`
-    
+        .selectLi{
+           background-color:#3e4b5c;
+       }
     `]
 })
 export class CmdbIconNavComponent implements OnInit {
@@ -20,8 +22,14 @@ export class CmdbIconNavComponent implements OnInit {
     //新建组名
     name: string = ''
 
+    //修改组名
+    newName: string = ''
+
     //第一个id
     firstGroupID: any;
+
+    //选中组id
+    selectID: string = ''
 
     //tab信息发送给父
     @Output()
@@ -42,6 +50,7 @@ export class CmdbIconNavComponent implements OnInit {
                 this.allIcon = data['data']
                 this.firstGroupID = this.allIcon[0]['imageGroupID']
                 this.tabClick(this.firstGroupID)
+                this.selectID = this.firstGroupID
             }
         })
     }
@@ -51,18 +60,10 @@ export class CmdbIconNavComponent implements OnInit {
     //点击切换tab发送给父
     tabClick(tabInfo: string) {
         this.tabChange.emit(tabInfo)
+        this.selectID = tabInfo
     }
 
 
-    //导入图标
-    inIcon() {
-
-    }
-
-    //导出图标
-    outIcon() {
-
-    }
 
 
     //保存新icon组
@@ -70,17 +71,52 @@ export class CmdbIconNavComponent implements OnInit {
         if (this.name == '' || this.name == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.name))) {
             alert('请输入正确的图标组名')
         } else {
-            let url = 'moduleImage/addModuleImageUnit.do?unitName=' + this.name
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            let url = 'moduleImage/addModuleImageGroup.do'
+            let param = 'imageGroupName=' + this.name
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     $('#newIconGounp').modal('hide')
                     alert('新建图标组成功')
                     this.getAllIcon()
                     this.name = ''
                 } else {
+                    $('#newIconGounp').modal('hide')
                     alert(data['message'])
+                    this.name = ''
                 }
             })
         }
+    }
+
+    //删除icon组
+    delIconName(id: string) {
+        if (confirm('确定要删除该图标组')) {
+            let url = 'moduleImage/delModuleImageGroup.do?imageGroupID=' + id
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    alert('删除组成功')
+                    this.getAllIcon()
+                } else {
+                    alert(data['message'])
+                }
+            })
+        } else {
+            return false
+        }
+    }
+
+    //编辑组名
+    editIconName(id: string) {
+        let url = 'moduleImage/updateModuleImageGroupName.do ? imageGroupID = ' + id + '&imageGroupName=' + this.newName
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                $('#editIconGounp').modal('hide')
+                alert('修改组名成功')
+                this.getAllIcon()
+            } else {
+                $('#editIconGounp').modal('hide')
+                alert(data['message'])
+            }
+        })
     }
 }

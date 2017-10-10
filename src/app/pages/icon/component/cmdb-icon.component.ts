@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 declare var config: any;
@@ -13,6 +14,21 @@ declare var $: any;
     `]
 })
 export class CmdbIconComponent implements OnInit {
+
+    uploader: FileUploader = new FileUploader({
+        url: "moduleImage/addModuleImage.do",
+        method: "POST",
+        allowedFileType: ['png', 'svg', 'gif', 'jpeg', 'jpg', 'bmp'],
+        removeAfterUpload: true,
+        isHTML5: false,
+        autoUpload: false
+    });
+    fileList: FileList
+    //显示图标上传btn
+    upIcon: boolean = false
+
+    //新建图标名
+    iconName: string
 
     //接收父传递的tab和关键字结果
     @Input()
@@ -62,6 +78,63 @@ export class CmdbIconComponent implements OnInit {
                 if (data['code'] == '000000') {
                     this.allIcon = data['data']
                     this.iconInUnit = this.allIcon[0]['Children']
+                }
+            })
+        }
+    }
+
+    //上传icon
+    importModule(flag: boolean, event: any) {
+
+        this.upIcon = flag
+        this.fileList = event.target.files
+        console.log(this.fileList)
+    }
+    //隐藏上传btn
+    disUploadBtn(flag: boolean) {
+
+        this.upIcon = flag
+    }
+
+    // 定义事件，上传图标     
+    uploadIcon() {
+        let file: File = this.fileList[0];
+        let formData = new FormData();
+        formData.append('imageFile', file, file.name);
+        formData.append('imageName', this.iconName)
+        formData.append('imageGroupID', this.tabInfo)
+
+
+
+        // 开始上传     
+
+        let url = 'moduleImage/addModuleImage.do'
+        this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
+            if (data['code'] == '000000') {
+                $('#newIconUpload').modal('hide')
+                alert('上传成功')
+                this.getAllIcon()
+                this.iconName = ''
+            } else {
+                $('#newIconUpload').modal('hide')
+                alert(data['message'])
+                this.upIcon = false
+                this.iconName = ''
+            }
+        })
+    }
+
+    //删除单个图标
+    delIcon(id: string) {
+        if (confirm('确定要删除该图标吗？')) {
+            let url = 'moduleImage/delModuleImage.do?imageID=' + id
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    alert('图标删除成功')
+                    this.getAllIcon()
+                } else {
+                    alert(data['message'])
+                    return false
                 }
             })
         }

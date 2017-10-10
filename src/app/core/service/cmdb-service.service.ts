@@ -11,9 +11,14 @@ export class CmdbService {
 
     option: any
 
-    constructor(private router: Router, private jsonp: Jsonp, private http: Http) { }
+    session: string
 
-    //取得cookie中username
+    constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
+
+
+    }
+
+
     getUserName() {
         let arrCookie = document.cookie.split("; ")
         for (let i in arrCookie) {
@@ -23,17 +28,20 @@ export class CmdbService {
             }
         }
     }
-    //取得cookie中session
+
+    // //取得cookie中session
     getSessionID() {
+        // return new Promise(function (resolve, reject) {
         let arrCookie = document.cookie.split("; ")
         for (let i in arrCookie) {
             let arr = arrCookie[i].split('=')
             if (arr[0] == 'sessionID') {
-                return arr[1]
+                return this.session = arr[1]
+                // resolve(arr[1])
             }
         }
+        // })
     }
-
 
 
     loginError(data: any) {
@@ -45,7 +53,11 @@ export class CmdbService {
         // }
         return data.json();
     }
+
+    //登出时调用
     getData(url: string): Observable<any> {
+        var headers = new Headers()
+        headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http
             .get(config.webServer + url + '')
             .map(response => this.loginError(response));
@@ -76,10 +88,27 @@ export class CmdbService {
      * @param url 
      * @param appServer 
      */
+
+
+
+    // getDataByFullUrl(url: string): Observable<any> {
+    //     this.getSessionID().then(function (data) {
+    //         this.session = data
+    //         var headers = new Headers()
+    //         // this.session = this.getSessionID()
+    //         headers.append("Cookie", 'JSESSIONID=' + this.session);
+    //     })
+    //     return this.http
+    //         // .get(config.mockServer + url + '')
+    //         .get(config.webServer + url, { withCredentials: true })
+    //         .map(response => this.loginError(response));
+
+    // }
     getDataByFullUrl(url: string): Observable<any> {
+
         var headers = new Headers()
-        let session = this.getSessionID()
-        headers.append("Cookie", 'JSESSIONID=' + session);
+        this.session = this.getSessionID()
+        headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, { withCredentials: true })
@@ -89,11 +118,10 @@ export class CmdbService {
     //下载文件
     getFileByFullUrl(url: string): Observable<any> {
         var headers = new Headers();
-        // headers.append('Access-Control-Allow-Headers', 'Content-Type');
+        headers.append('Content-Type', 'application/vnd.ms-excel;charset=utf-8');
         // headers.append('Access-Control-Allow-Methods', 'GET');
         // headers.append('Access-Control-Allow-Origin', '*');
-        let session = this.getSessionID()
-        headers.append("Cookie", 'JSESSIONID=' + session);
+        headers.append("Cookie", 'JSESSIONID=' + this.session);
         this.option = new RequestOptions({ headers: headers, responseType: 3, withCredentials: true });
         return this.http
             // .get(config.mockServer + url + '')
@@ -107,10 +135,11 @@ export class CmdbService {
      * @param param 
      */
     postDataByFullUrl(url: string, params?: any): Observable<any> {
+        // this.getSessionID()
+
         var headers = new Headers();
         headers.append("Content-Type", "application/x-www-form-urlencoded");
-        let session = this.getSessionID()
-        headers.append("Cookie", 'JSESSIONID=' + session);
+        headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http.post((config.webServer + url), params, { headers: headers, withCredentials: true })
             .map(response => this.loginError(response));
     }
@@ -119,19 +148,18 @@ export class CmdbService {
     postFileByFullUrl(url: string, params: any): Observable<any> {
         var headers = new Headers();
         headers["Content-Type"] = undefined;
-        let session = this.getSessionID()
-        headers.append("Cookie", 'JSESSIONID=' + session);
+        headers.append("Cookie", 'JSESSIONID=' + this.session);
         this.option = new RequestOptions({ headers: headers, withCredentials: true });
         return this.http.post((config.webServer + url), params, this.option)
             .map(response => this.loginError(response));
     }
 
 
-//     postHttpData(url: string, paramsJSON: any): Observable<any> {
-//         let params: URLSearchParams = new URLSearchParams();
-//         for (let param in paramsJSON) {
-//             params.append(param, paramsJSON[param]);
-//         }
-//         return this.http.post(encodeURI(config.webServer + url), params).map(response => response.json()).catch(this.handleError);
-//     }
-// }
+    //     postHttpData(url: string, paramsJSON: any): Observable<any> {
+    //         let params: URLSearchParams = new URLSearchParams();
+    //         for (let param in paramsJSON) {
+    //             params.append(param, paramsJSON[param]);
+    //         }
+    //         return this.http.post(encodeURI(config.webServer + url), params).map(response => response.json()).catch(this.handleError);
+    //     }
+}

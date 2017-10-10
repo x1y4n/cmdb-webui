@@ -8,7 +8,12 @@ declare var $: any;
 @Component({
 
     selector: 'cmdb-module',
-    templateUrl: '../view/cmdb-module.component.html'
+    templateUrl: '../view/cmdb-module.component.html',
+    styles:[`
+        .selIcon{
+            border:2px #262626 solid;
+        }
+    `]
 })
 export class CmdbModuleComponent implements OnInit, OnChanges {
 
@@ -168,7 +173,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.showData()
                     this.show = 1
                 } else {
-                    alert(data['massage'])
+                    alert(data['message'])
 
                 }
             })
@@ -296,7 +301,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 alert('新建模型关系成功')
                 this.getModuleRale()
             } else {
-                alert(data['massage'])
+                alert(data['message'])
             }
         })
     }
@@ -310,7 +315,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.getModuleRale()
                     alert('删除成功')
                 } else {
-                    alert(data['massage'])
+                    alert(data['message'])
 
                 }
             })
@@ -441,7 +446,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.getFileByFullUrl(url)
                 .subscribe(Response => {
                     if (Response._body.type == 'application/x-msdownload') {
-                        var blob = new Blob([Response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+                        var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
                         var objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl)
                     } else {

@@ -25,14 +25,14 @@
                     </form>
                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
                 </li>
-                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item" id={{tab1.CategoryID}}>
+                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item" id={{tab1.CategoryID}} [ngClass]="{'active':selectICateID == tab1.CategoryID}">
                     <a href="javascript:;" class="nav-link nav-toggle" (click)='toggleTab(tab1.CategoryID)'>
                                     <i class="icon-folder"></i>
                                     <span class="title">{{tab1.CategoryName}}</span>
                                     <span class="arrow"></span>
                                 </a>
                     <ul class="nav-item">
-                        <li *ngFor="let tab2 of tab1.Children;let j=index" id={{tab2.moduleID*1000}} class="nav-item" style="padding:10px">
+                        <li *ngFor="let tab2 of tab1.Children;let j=index" id={{tab2.moduleID*1000}} class="nav-item" style="padding:10px" [ngClass]="{'selectLi':selectModelID == tab2.moduleID}">
                             <a style="text-decoration:none;color:#ffffff;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
                                             <i class="icon-doc"></i>
                                             <span class="title">{{tab2.moduleName}}</span>
@@ -92,13 +92,13 @@
                                         <select style="width:174px" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName" class="form-control input-inline">
                                                 <option *ngFor="let groupInfo of iconGroupInfo" [value]="groupInfo['imageGroupID']"> {{groupInfo['imageGroupName']}} </option>
                                             </select>
-                                        <span> {{this.iconName}} </span>
+                                        <span style="display:inline-block;width:200px"> {{this.iconName}} </span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td colspan="4">
                                         <div class="row" style="height:500px;overflow-y:auto;overflow-x:hidden;padding-left:15px;padding-right:15px">
-                                            <div *ngFor="let icon of iconInGroup" (click)='chooseIcon(icon.imageID,icon.imageName)' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
+                                            <div *ngFor="let icon of iconInGroup" (click)='chooseIcon(icon.imageID,icon.imageName)' [id]='icon.imageID' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
                                                 style="width:100px;height:100px;border:1px solid #b3b3b3;text-align:center;cursor:pointer">
                                                 <img style="height:98px" [src]="icon.imagePath" />
                                                 <p> {{icon['imageName']}} </p>

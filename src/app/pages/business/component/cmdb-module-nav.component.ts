@@ -26,6 +26,11 @@ export class CmdbModuleNavComponent {
     //分组列表
     categorys: any;
 
+    //选中模型分组id
+    selectCateID: string = ''
+    //选中模型id
+    selectModelID: string = ''
+
     //分组名称
     categoryName: string;
     categoryID: string;
@@ -69,6 +74,8 @@ export class CmdbModuleNavComponent {
 
     //被选图标id
     iconSelID: string;
+    //上一只图标
+    preIconID: string = ''
 
 
 
@@ -100,14 +107,9 @@ export class CmdbModuleNavComponent {
         this.tabChange.emit(tabInfos)
         for (let i in this.tabs) {
             if (this.tabs[i].CategoryID == index) {
-                $(`#${this.tabs[i].CategoryID}`).addClass('active')
+                this.selectCateID = index
                 for (let j in this.tabs[i]['Children']) {
-                    this.tabs[i]['Children'][j]['moduleID'] == tabInfos ? ($(`#${tabInfos * 1000}`).addClass('selectLi')) : $(`#${this.tabs[i]['Children'][j]['moduleID'] * 1000}`).removeClass('selectLi')
-                }
-            } else {
-                $(`#${this.tabs[i].CategoryID}`).removeClass('active')
-                for (let j in this.tabs[i]['Children']) {
-                    $(`#${this.tabs[i]['Children'][j]['moduleID'] * 1000}`).removeClass('selectLi')
+                    if (this.tabs[i]['Children'][j]['moduleID'] == tabInfos) { this.selectModelID = tabInfos }
                 }
             }
         }
@@ -133,7 +135,8 @@ export class CmdbModuleNavComponent {
     toggleTab(index: any) {
         $(`#${index}>ul`).slideToggle()
         for (let i in this.tabs) {
-            this.tabs[i].CategoryID == index ? ($(`#${this.tabs[i].CategoryID}`).addClass('active')) : ($(`#${this.tabs[i].CategoryID}`).removeClass('active'))
+            this.selectCateID = index
+            // this.tabs[i].CategoryID == index ? ($(`#${this.tabs[i].CategoryID}`).addClass('active')) : ($(`#${this.tabs[i].CategoryID}`).removeClass('active'))
         }
     }
 
@@ -230,7 +233,7 @@ export class CmdbModuleNavComponent {
                         this.modelInfo = {}
                         this.searchModel('')
                     } else {
-                        alert(data['massage'])
+                        alert(data['message'])
                         this.modelInfo = {}
                     }
 
@@ -252,7 +255,7 @@ export class CmdbModuleNavComponent {
                             this.modelInfo = {}
                             this.searchModel('')
                         } else {
-                            alert(data['massage'])
+                            alert(data['message'])
                             this.modelInfo = {}
                         }
 
@@ -291,10 +294,11 @@ export class CmdbModuleNavComponent {
                 if (data["code"] == "000000") {
                     alert('新建分组成功')
                     this.getCategory()
+                    this.searchModel()
                     this.showNewCat = false
                     this.newCatBtn = true
                 } else {
-                    alert(data['massage'])
+                    alert(data['message'])
                 }
 
             });
@@ -310,7 +314,7 @@ export class CmdbModuleNavComponent {
                     alert('删除成功')
                     this.searchModel('')
                 } else {
-                    alert(data['massage'])
+                    alert(data['message'])
                 }
 
             });
@@ -331,6 +335,7 @@ export class CmdbModuleNavComponent {
 
     //获取所有icon
     getIcons() {
+        this.iconInGroup = []
         let url = 'moduleImage/getModuleImageList.do?imageGroupID=' + this.iconGroupID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
@@ -343,6 +348,11 @@ export class CmdbModuleNavComponent {
     chooseIcon(id: string, param: string) {
         this.iconSelID = id
         this.iconName = '已选择图标：' + param
+        $(`#${id}`).addClass('selIcon')
+        if (this.preIconID != '') {
+            $(`#${this.preIconID}`).removeClass('selIcon')
+        }
+        this.preIconID = id
         console.log(this.iconSelID)
     }
 
