@@ -21,9 +21,9 @@
         </div>
     </div>
     <div class="tab-content" style="margin-top:30px;text-align:center;">
-        <div class="portlet-body">
-            <div *ngFor='let icon of this.iconInUnit' style="width:220px;height:210px">
-                <div class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6" style="width:220px;height:180px;line-height:180px;text-align:center"><img [src]='icon.imagePath' />
+        <div class="portlet-body" class="row">
+            <div *ngFor='let icon of this.iconInUnit' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6">
+                <div><img [src]='icon.imagePath' />
                 </div>
                 <p>{{icon['imageName']}}<i *ngIf='tabInfo!=0' class="icon-trash" style="color:black;cursor:pointer" (click)='delIcon(icon.imageID)'></i></p>
             </div>

@@ -35,10 +35,19 @@ export class CmdbIconNavComponent implements OnInit {
     @Output()
     tabChange: EventEmitter<any> = new EventEmitter<any>()
 
+    //接收父变动icon标志
+    @Input()
+    iconInfo: number = 1
+
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
     }
     ngOnInit() {
+    }
+
+
+    //icon变动刷新nav
+    ngOnChanges() {
         this.getAllIcon()
     }
 
@@ -107,16 +116,20 @@ export class CmdbIconNavComponent implements OnInit {
 
     //编辑组名
     editIconName(id: string) {
-        let url = 'moduleImage/updateModuleImageGroupName.do ? imageGroupID = ' + id + '&imageGroupName=' + this.newName
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                $('#editIconGounp').modal('hide')
-                alert('修改组名成功')
-                this.getAllIcon()
-            } else {
-                $('#editIconGounp').modal('hide')
-                alert(data['message'])
-            }
-        })
+        if (this.newName == '' || this.newName == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.newName))) {
+            alert('请输入正确的图标组名')
+        } else {
+            let url = 'moduleImage/updateModuleImageGroupName.do ? imageGroupID = ' + id + '&imageGroupName=' + this.newName
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    $('#editIconGounp').modal('hide')
+                    alert('修改组名成功')
+                    this.getAllIcon()
+                } else {
+                    $('#editIconGounp').modal('hide')
+                    alert(data['message'])
+                }
+            })
+        }
     }
 }

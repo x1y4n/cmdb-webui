@@ -40,6 +40,10 @@ export class CmdbIconComponent implements OnInit {
     //为了方便组内信息单独拎出来
     iconInUnit: Array<any>
 
+    //图片改动后发送给父
+    @Output()
+    iconChange: EventEmitter<any> = new EventEmitter<any>()
+
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
         this.getAllIcon()
 
@@ -66,8 +70,9 @@ export class CmdbIconComponent implements OnInit {
     //获取所有图标组及图标
     getAllIcon(keyword?: string) {
         if (keyword && keyword != undefined) {
-            let url = 'moduleImage/getModuleImageList.do?imageName=' + keyword + '&imageGroupID=' + this.tabInfo
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            let url = 'moduleImage/getModuleImageList.do?imageGroupID=' + this.tabInfo
+            let param = 'imageName=' + keyword
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.iconInUnit = data['data'][0]['Children']
                 }
@@ -98,30 +103,35 @@ export class CmdbIconComponent implements OnInit {
 
     // 定义事件，上传图标     
     uploadIcon() {
-        let file: File = this.fileList[0];
-        let formData = new FormData();
-        formData.append('imageFile', file, file.name);
-        formData.append('imageName', this.iconName)
-        formData.append('imageGroupID', this.tabInfo)
+        if (this.iconName == '' || this.iconName == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.iconName))) {
+            alert('请输入正确的图标组名')
+        } else {
+            let file: File = this.fileList[0];
+            let formData = new FormData();
+            formData.append('imageFile', file, file.name);
+            formData.append('imageName', this.iconName)
+            formData.append('imageGroupID', this.tabInfo)
 
 
 
-        // 开始上传     
+            // 开始上传     
 
-        let url = 'moduleImage/addModuleImage.do'
-        this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
-            if (data['code'] == '000000') {
-                $('#newIconUpload').modal('hide')
-                alert('上传成功')
-                this.getAllIcon()
-                this.iconName = ''
-            } else {
-                $('#newIconUpload').modal('hide')
-                alert(data['message'])
-                this.upIcon = false
-                this.iconName = ''
-            }
-        })
+            let url = 'moduleImage/addModuleImage.do'
+            this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
+                if (data['code'] == '000000') {
+                    $('#newIconUpload').modal('hide')
+                    alert('上传成功')
+                    this.getAllIcon()
+                    this.iconName = ''
+                    this.upIcon = false
+                    this.iconChange.emit(Math.random())
+                } else {
+                    $('#newIconUpload').modal('hide')
+                    alert(data['message'])
+                    this.iconName = ''
+                }
+            })
+        }
     }
 
     //删除单个图标
@@ -132,9 +142,9 @@ export class CmdbIconComponent implements OnInit {
                 if (data['code'] == '000000') {
                     alert('图标删除成功')
                     this.getAllIcon()
+                    this.iconChange.emit(Math.random())
                 } else {
                     alert(data['message'])
-                    return false
                 }
             })
         }
