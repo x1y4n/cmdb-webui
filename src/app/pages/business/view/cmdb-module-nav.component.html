@@ -1,6 +1,6 @@
-<div class="col-md-2" style="float:left;width:20%">
+<div class="col-md-2" style="float:left;width:20%;padding-right:0">
     <div class="page-sidebar-wrapper">
-        <div class="page-sidebar navbar-collapse collapse" style="width:235px;height:800px">
+        <div class="page-sidebar navbar-collapse collapse" style="margin-right:0;height:800px;margin-left:-20px;width:100%">
             <ul class="page-sidebar-menu  page-header-fixed page-sidebar-menu-light " data-keep-expanded="false" data-auto-scroll="false"
                 data-slide-speed="200" style="padding-top: 20px;height:800px">
                 <li class="sidebar-search-wrapper">
@@ -25,7 +25,7 @@
                     </form>
                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
                 </li>
-                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item" id={{tab1.CategoryID}} [ngClass]="{'active':selectICateID == tab1.CategoryID}">
+                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item" [ngClass]="{'active':selectICateID == tab1.CategoryID}">
                     <a href="javascript:;" class="nav-link nav-toggle" (click)='toggleTab(tab1.CategoryID)'>
                                     <i class="icon-folder"></i>
                                     <span class="title">{{tab1.CategoryName}}</span>

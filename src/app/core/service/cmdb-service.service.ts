@@ -57,7 +57,7 @@ export class CmdbService {
     //登出时调用
     getData(url: string): Observable<any> {
         var headers = new Headers()
-        headers.append("Cookie", 'JSESSIONID=' + this.session);
+        // headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http
             .get(config.webServer + url + '')
             .map(response => this.loginError(response));
@@ -108,7 +108,7 @@ export class CmdbService {
 
         var headers = new Headers()
         this.session = this.getSessionID()
-        headers.append("Cookie", 'JSESSIONID=' + this.session);
+        // headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, { withCredentials: true })
@@ -119,9 +119,10 @@ export class CmdbService {
     getFileByFullUrl(url: string): Observable<any> {
         var headers = new Headers();
         headers.append('Content-Type', 'application/vnd.ms-excel;charset=utf-8');
+        // headers.append('Accept-Encoding', 'chunked');
         // headers.append('Access-Control-Allow-Methods', 'GET');
         // headers.append('Access-Control-Allow-Origin', '*');
-        headers.append("Cookie", 'JSESSIONID=' + this.session);
+        // headers.append("Cookie", 'JSESSIONID=' + this.session);
         this.option = new RequestOptions({ headers: headers, responseType: 3, withCredentials: true });
         return this.http
             // .get(config.mockServer + url + '')
@@ -139,7 +140,7 @@ export class CmdbService {
 
         var headers = new Headers();
         headers.append("Content-Type", "application/x-www-form-urlencoded");
-        headers.append("Cookie", 'JSESSIONID=' + this.session);
+        // headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http.post((config.webServer + url), params, { headers: headers, withCredentials: true })
             .map(response => this.loginError(response));
     }
@@ -148,7 +149,7 @@ export class CmdbService {
     postFileByFullUrl(url: string, params: any): Observable<any> {
         var headers = new Headers();
         headers["Content-Type"] = undefined;
-        headers.append("Cookie", 'JSESSIONID=' + this.session);
+        // headers.append("Cookie", 'JSESSIONID=' + this.session);
         this.option = new RequestOptions({ headers: headers, withCredentials: true });
         return this.http.post((config.webServer + url), params, this.option)
             .map(response => this.loginError(response));

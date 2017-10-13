@@ -41,7 +41,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }
 
     outlogin() {
-        let url = "auth/loginout";
+        let url = "auth/logout";
         this.service.getData(url).subscribe((data: any) => {
             if (data["code"] == "000000") {
             } else {

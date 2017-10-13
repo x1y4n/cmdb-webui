@@ -15,6 +15,9 @@ declare var $: any;
         .selIcon{
             border:2px #262626 solid;
         }
+        .selRelaIns{
+            border-bottom:1px #0000ff solid;
+        }
     `]
 })
 export class CmdbModuleComponent implements OnInit, OnChanges {
@@ -72,6 +75,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     moduleInstanceName: Array<any> = []
     //新建模型实例
     newModuleIns: object = {}
+    //新建模型实例tab页
+    newModInsFlag: number = 1
 
     //模型实例分页
     curPage: number = 1
@@ -79,8 +84,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     pageLength: number = 10
     selectPage: number = 1
 
-    //1对多 多对多 添加按钮flag
-    addFlag: boolean = false
+    //关联模型实例
+    relaIns: object = []
 
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) {
         this.isOninit = 1
@@ -94,7 +99,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     ngOnChanges() {
         if (this.tabInfos && this.tabInfos != undefined) {
             this.moduleInstance = []
+            this.show = 1
             this.isOninit = 2
+            this.newModInsFlag = 1
             this.cancelEdit()
             this.getModuleRale()
             this.getmoduleInstance()
@@ -127,8 +134,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //切换tab
     showOrNot(state: number) {
+
         state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : (this.curPage = 1, this.getmoduleInstance())
         this.show = state
+
     }
 
     //退出编辑属性定义
@@ -379,24 +388,42 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //新建模型实例
     newModalInstance() {
+        this.newModInsFlag = 1
         this.newModuleIns = {
             "moduleID": this.tabInfos,
             "createTime": new Date().valueOf(),
             "createUser": "admin"
         }
+        this.relaIns = []
         for (let i in this.data) {
             this.newModuleIns[this.data[i]['attributesName']] = ''
         }
         //遍历出所有关联模型的id和模型的1对V等关系。拿着id去查关联模型下所有实例,拿到实例的名字
         for (let i in this.relaData) {
-            (this.relaData[i]['limitCoditionName'] == "1 v N" || this.relaData[i]['limitCoditionName'] == "N v N") ? this.addFlag = true : this.addFlag = false
+            // (this.relaData[i]['limitCoditionName'] == "1 v N" || this.relaData[i]['limitCoditionName'] == "N v N")
             let url = 'instance/queryInstance.do?moduleID=' + this.relaData[i]['ralationshipModuleID'] + '&pageSize=99999&pageNum=1'
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
-
+                    let arr: Array<any>
+                    for (let j in data['data']['resultSet']) {
+                        let obj: object = []
+                        obj['name'] = data['data']['resultSet'][j]['名称']
+                        obj['id'] = data['data']['resultSet'][j]['ID']
+                        arr.push(obj)
+                        obj = []
+                    }
+                    this.relaIns[data.data.moduleName] = arr
+                } else {
+                    alert(data['result'])
                 }
             })
         }
+        console.log(this.relaIns)
+    }
+
+    //新增模型实例tab切换
+    changeInsTab(num: number) {
+        num == 1 ? this.newModInsFlag = 1 : this.newModInsFlag = 2
     }
 
     //保存新建模型实例
