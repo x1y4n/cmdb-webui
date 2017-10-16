@@ -1,6 +1,6 @@
 <div class="page-content-wrapper">
     <div class="page-content row">
-        <cmdb-icon-nav (tabChange)='tabChange($event)'></cmdb-icon-nav>
-        <cmdb-icon [tabInfo]='tabInfo'></cmdb-icon>
+        <cmdb-icon-nav (tabChange)='tabChange($event)' [iconInfo]='iconInfo' ></cmdb-icon-nav>
+        <cmdb-icon [tabInfo]='tabInfo' (iconChange)='iconChange($event)' ></cmdb-icon>
     </div>
 </div>

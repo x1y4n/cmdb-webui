@@ -55,6 +55,7 @@ export class CmdbRelaNavComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     alert('删除关系成功')
+                    this.getAllRela()
                 } else {
                     alert(data['message'])
                 }

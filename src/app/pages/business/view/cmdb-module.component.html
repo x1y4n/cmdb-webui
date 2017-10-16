@@ -4,17 +4,17 @@
     <p style="padding-left:230px"> 请选择模型 </p>
 </div>
 
-<div *ngIf='isOninit==2' class="portlet-body col-md-10">
+<div *ngIf='isOninit==2' class="portlet-body col-md-10" style="float:right;width:80%">
     <div class="tabbable-line">
         <ul class="nav nav-tabs ">
-            <li class="active">
-                <a href="#tab_15_1" data-toggle="tab" (click)=showOrNot(1)> 属性定义 </a>
+            <li [ngClass]="{'active':show==1}">
+                <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 属性定义 </a>
             </li>
-            <li>
-                <a href="#tab_15_2" data-toggle="tab" (click)=showOrNot(2)> 关系定义 </a>
+            <li [ngClass]="{'active':show==2}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==2}" (click)=showOrNot(2)> 关系定义 </a>
             </li>
-            <li>
-                <a href="#tab_15_3" data-toggle="tab" (click)=showOrNot(3)> 实例管理 </a>
+            <li [ngClass]="{'active':show==3}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(3)> 实例管理 </a>
             </li>
         </ul>
     </div>
@@ -95,9 +95,6 @@
                         <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newRelaModal" (click)='newRela()'>
                     新建&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="confirmActive()">
-                    导出&nbsp;<i class="fa fa-share" style="color:blue"></i>
-                </a>
                     </div>
                 </div>
                 <div style="float:right;font-size:14px;">
@@ -177,20 +174,20 @@
             </div>
             <div class="portlet-body">
                 <div class="table-scrollable">
-                    <table style="text-align:center" class="table table-hover">
+                    <table style="text-align:center;overflow-x:auto" class="table table-hover">
                         <thead>
                             <tr>
-                                <!--<th style="text-align:center"> 序号 </th>-->
-                                <th style="text-align:center" *ngFor='let mIName of this.data'> {{mIName.attributesName}} </th>
+                                <th style="text-align:center"> 序号 </th>
+                                <th *ngFor='let mIName of this.data' style="text-align:center"> {{mIName.attributesName}} </th>
                             </tr>
                         </thead>
                         <tbody>
-                            <ng-container *ngFor='let i = index;let name of this.moduleInstanceName'>
-                                <tr *ngFor='let cont of this.moduleInstance'>
-                                    <!--<td> {{i + i*moduleInstance['currPage']}} </td>-->
-                                    <td> {{cont[name]}} </td>
-                                </tr>
-                            </ng-container>
+                            <!--<ng-container *ngFor='let name of this.moduleInstanceName'>-->
+                            <tr *ngFor='let i = index;let cont of this.moduleInstance'>
+                                <td> {{(moduleInst['currPage']-1)*10+i+1}} </td>
+                                <td *ngFor='let name of this.moduleInstanceName'> {{cont[name]}} </td>
+                            </tr>
+                            <!--</ng-container>-->
                         </tbody>
                     </table>
                 </div>
@@ -208,7 +205,7 @@
                     新增&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
                 </a>
                     <a class="btn btn-default btn-sm" (click)="saveModelAttr()">
-                    保存&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
+                    保存&nbsp;<i class="fa fa-reply" style="color:#0000ff"></i>
                 </a>
                     <a class="btn btn-default btn-sm" (click)="cancelEdit()">
                     取消&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
@@ -233,12 +230,12 @@
                     <tbody>
                         <tr *ngFor='let i=index;let row of data' style="text-align:center">
                             <td>
-                                <i (click)='removeModelRow(row)' style="cursor:pointer" class="glyphicon glyphicon-remove"> </i>
-                                <i (click)='upRow(row)' style="cursor:pointer" class="glyphicon glyphicon-arrow-up"> </i>
-                                <i (click)='downRow(row)' style="cursor:pointer" class="glyphicon glyphicon-arrow-down"> </i>
+                                <i *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' style="cursor:pointer" class="glyphicon glyphicon-remove"> </i>
+                                <i *ngIf="row.attributesName!='名称'" (click)='upRow(row)' style="cursor:pointer" class="glyphicon glyphicon-arrow-up"> </i>
+                                <i *ngIf="row.attributesName!='名称'" (click)='downRow(row)' style="cursor:pointer" class="glyphicon glyphicon-arrow-down"> </i>
                             </td>
-                            <td> <input type='text' name='attributesName' maxLength="8" [(ngModel)]='row.attributesName' required="required"
-                                /> </td>
+                            <td> <input [disabled]="row.attributesName=='名称'" type='text' name='attributesName' maxLength="8"
+                                    [(ngModel)]='row.attributesName' required="required" /> </td>
                             <td>
                                 <select name="attributesType" [(ngModel)]='row.attributesType'>
                                     <option value="STRING">短文本</option>
@@ -345,34 +342,43 @@
 <!--新建模型实例-->
 <div class="modal fade" id="newModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content">
+        <div class="modal-content" style="width:600px;height:700px">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title" id="myModalLabel2">新建模型实例</h4>
+                <h4 class="modal-title">新建模型实例</h4>
             </div>
-            <div class="modal-body">
-                <div><label> 模型实例名称 </label><input type="text" class="" name="InstanceName" /></div>
-                <form>
-                    <fieldset>
-                        <legend> 基本属性 </legend>
-                        <p *ngFor='let row of this.data'> {{row.attributesName}} <input [(ngModel)]='newModuleIns[row.attributesName]' name='newModuleIns'
-                                [type]="(row.attributesType=='STRING'||row.attributesType=='INTEGER'||row.attributesType=='DECIMAL'||row.attributesType=='DATE')?'text':row.attributesType=='LONGSTRING'||row.attributesType=='TEXT'?'textarea':'radio'"
-                            /> </p>
-                    </fieldset>
-                    <fieldset>
-                        <legend>关联模型 </legend>
-                        关联对象1 <select>
-                            <option></option>
-                            </select> 关联对象2 <select>
-                            <option></option>
-                            </select>
-                    </fieldset>
+            <div class="modal-body" style="height:570px;width:100%">
+                <form action="instance/addInstance.do?instance=" method="POST">
+                    <span (click)='changeInsTab(1)' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
+                    <span (click)='changeInsTab(2)' [ngClass]="{'selRelaIns':newModInsFlag==2}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 关联模型 </span>
+                    <ng-container *ngIf='newModInsFlag==1'>
+                        <ng-container *ngFor='let row of this.data'>
+                            <p [ngSwitch]="row.attributesType"><span style="display:inline-block;width:14%;text-align:center"> {{row.attributesName}}</span>
+                                <span><input style="width:30%" *ngSwitchCase="'STRING'" type='text' name="newModuleIns" /></span>
+                                <span><input style="width:30%" *ngSwitchCase="'INTEGER'" type='text' name="newModuleIns" /></span>
+                                <span><input style="width:30%" *ngSwitchCase="'DECIMAL'" type='text' name="newModuleIns" /></span>
+                                <span><input style="width:30%" *ngSwitchCase="'DATE'" type='date' name="newModuleIns" /></span>
+                                <span><input style="width:70%" *ngSwitchCase="'LONGSTRING'" style="width:450px" type='text' name="newModuleIns"/></span>
+                                <span><textarea *ngSwitchCase="'TEXT'" cols="77" rows="6" name="newModuleIns"></textarea></span>
+                                <span *ngSwitchCase="'BOOLEAN'">
+                                    是<input value="1" style="width:30%" type='radio' name="newModuleBoolean" /> 否<input type='radio' style="width:30%" value="0"
+                                        name="newModuleBoolean" /></span>
+                            </p>
+                        </ng-container>
+                    </ng-container>
+                    <ng-container *ngIf='newModInsFlag==2'>
+                        <p *ngFor='let rela of relaData'>
+                            {{rela.ralationshipTypeName}}
+                            <select class="form-control input-inline">
+                                    <option *ngFor="let insName of relaIns[rela.ralationshipModule]" [value]='insName.id' >{{insName.name}}</option>
+                                </select>
+                        </p>
+                    </ng-container>
                 </form>
-
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                <button type="button" class="btn btn-primary" (click)='saveInstance()'> 保存 </button>
+                <button type="submit" value="Submit" class="btn btn-primary" (click)='saveInstance()'> 保存 </button>
             </div>
         </div>
     </div>

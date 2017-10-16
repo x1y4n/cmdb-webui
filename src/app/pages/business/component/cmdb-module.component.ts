@@ -1,14 +1,24 @@
 import { Component, OnInit, Input, EventEmitter, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { Jsonp } from '@angular/http';
+import { NgSwitch } from '@angular/common';
 import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
 declare var $: any;
+
 @Component({
 
     selector: 'cmdb-module',
-    templateUrl: '../view/cmdb-module.component.html'
+    templateUrl: '../view/cmdb-module.component.html',
+    styles: [`
+        .selIcon{
+            border:2px #262626 solid;
+        }
+        .selRelaIns{
+            border-bottom:1px #0000ff solid;
+        }
+    `]
 })
 export class CmdbModuleComponent implements OnInit, OnChanges {
 
@@ -59,17 +69,23 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     newRelaData: object = {}
 
     //模型实例数据
+    moduleInst: Array<any> = []
     moduleInstance: Array<any> = []
     //模型实例Name
     moduleInstanceName: Array<any> = []
     //新建模型实例
     newModuleIns: object = {}
+    //新建模型实例tab页
+    newModInsFlag: number = 1
 
     //模型实例分页
     curPage: number = 1
     totalPage: number = 1
     pageLength: number = 10
     selectPage: number = 1
+
+    //关联模型实例
+    relaIns: object = []
 
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) {
         this.isOninit = 1
@@ -82,8 +98,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
         if (this.tabInfos && this.tabInfos != undefined) {
+            this.moduleInstance = []
+            this.show = 1
             this.isOninit = 2
-            this.showData()
+            this.newModInsFlag = 1
+            this.cancelEdit()
             this.getModuleRale()
             this.getmoduleInstance()
             this.getAllModule()
@@ -115,8 +134,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //切换tab
     showOrNot(state: number) {
+
         state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : (this.curPage = 1, this.getmoduleInstance())
         this.show = state
+
     }
 
     //退出编辑属性定义
@@ -160,16 +181,32 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         }
         if (checkFlag = true) {
-            let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos
+            let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 0
             let params = '&attributes=' + JSON.stringify(this.data)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     alert('保存属性成功')
                     this.showData()
                     this.show = 1
+                } else if (data['code'] == '000002') {
+                    //判断是否改动类型，确认修改类型后再发一次请求
+                    if (confirm(data['message'])) {
+                        let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 1
+                        let params = '&attributes=' + JSON.stringify(this.data)
+                        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                            if (data['code'] == '000000') {
+                                alert('保存属性成功')
+                                this.showData()
+                                this.show = 1
+                            } else {
+                                alert(data['message'])
+                            }
+                        })
+                    } else {
+                        return false
+                    }
                 } else {
-                    alert(data['massage'])
-
+                    alert(data['message'])
                 }
             })
         } else {
@@ -229,7 +266,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
 
-    //获取模型关系
+    //获取当前模型关系
     getModuleRale() {
         let url = 'ralationship/getModuleRalationshipList.do?selectedModuleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -296,7 +333,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 alert('新建模型关系成功')
                 this.getModuleRale()
             } else {
-                alert(data['massage'])
+                alert(data['message'])
             }
         })
     }
@@ -310,7 +347,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.getModuleRale()
                     alert('删除成功')
                 } else {
-                    alert(data['massage'])
+                    alert(data['message'])
 
                 }
             })
@@ -341,6 +378,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
+                this.moduleInst = data['data']
                 this.moduleInstance = data['data']['resultSet']
                 this.totalPage = data['data'].pageCount
                 this.curPage = data['data'].curPage
@@ -350,15 +388,42 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //新建模型实例
     newModalInstance() {
+        this.newModInsFlag = 1
         this.newModuleIns = {
             "moduleID": this.tabInfos,
             "createTime": new Date().valueOf(),
             "createUser": "admin"
         }
+        this.relaIns = []
         for (let i in this.data) {
             this.newModuleIns[this.data[i]['attributesName']] = ''
         }
-        console.log('新建模型实例' + this.newModuleIns)
+        //遍历出所有关联模型的id和模型的1对V等关系。拿着id去查关联模型下所有实例,拿到实例的名字
+        for (let i in this.relaData) {
+            // (this.relaData[i]['limitCoditionName'] == "1 v N" || this.relaData[i]['limitCoditionName'] == "N v N")
+            let url = 'instance/queryInstance.do?moduleID=' + this.relaData[i]['ralationshipModuleID'] + '&pageSize=99999&pageNum=1'
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    let arr: Array<any>
+                    for (let j in data['data']['resultSet']) {
+                        let obj: object = []
+                        obj['name'] = data['data']['resultSet'][j]['名称']
+                        obj['id'] = data['data']['resultSet'][j]['ID']
+                        arr.push(obj)
+                        obj = []
+                    }
+                    this.relaIns[data.data.moduleName] = arr
+                } else {
+                    alert(data['result'])
+                }
+            })
+        }
+        console.log(this.relaIns)
+    }
+
+    //新增模型实例tab切换
+    changeInsTab(num: number) {
+        num == 1 ? this.newModInsFlag = 1 : this.newModInsFlag = 2
     }
 
     //保存新建模型实例
@@ -441,7 +506,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.getFileByFullUrl(url)
                 .subscribe(Response => {
                     if (Response._body.type == 'application/x-msdownload') {
-                        var blob = new Blob([Response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+                        var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
                         var objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl)
                     } else {
