@@ -64,7 +64,7 @@
 			}
 			//为每个实例添加可以拖动的图标
 			for(var i=0;i<_data.length;i++){
-				demo.Util.addDraggableButton(document.getElementById(_data[i].ID), 'Create Image', _data[i].参数1, 'demo.Img');	
+				demo.Util.addDraggableButton(document.getElementById(_data[i].ID), _data[i].名称, _data[i].imagePath, 'demo.Img');	
 			}
 		},
 		pageRender: function(_v, _current){

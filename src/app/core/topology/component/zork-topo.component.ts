@@ -24,13 +24,10 @@ export class ZorkTopoComponent implements OnInit {
     indicator:any
 
     ngOnInit() {
-        if(this.topoGraphSelected.ConsumeGraphID){
-            this.id = this.topoGraphSelected.ConsumeGraphID;
-        }else{
-            //此id需要根据已有拓扑图最大ID顺序编号
-            this.id = 111111111;
+        console.log("this.topoGraphSelected.consumeGraphID")
+        if(this.topoGraphSelected.consumeGraphID){
+            this.id = this.topoGraphSelected.consumeGraphID;
         }
-        console.log("this.id ="+this.id);
     }
 
     ngAfterViewInit() {
@@ -43,7 +40,7 @@ export class ZorkTopoComponent implements OnInit {
                 var params = {
                     divId: this.id,  //承载页面的Div id
                     viewType:this.type,//显示页面的类型，small，view，edit,new
-                    topoGraphSelected: this.topoGraphSelected.TopologyJson,//拓扑图信息
+                    topoGraphSelected: this.topoGraphSelected.topologyJson,//拓扑图信息
                     
                 };
                 this.topologyEditor.init(params);
