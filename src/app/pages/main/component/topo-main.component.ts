@@ -39,7 +39,7 @@ export class TopoMainComponent implements OnInit {
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
         this.topoGraphSelected = obj;
-        this.topoName = this.topoGraphSelected.ConsumeGraphName;
+        this.topoName = this.topoGraphSelected.consumeGraphName;
         this.type = 'view';
     }
 
@@ -50,10 +50,12 @@ export class TopoMainComponent implements OnInit {
         let ngthis = this;
         $.ajax({
             type: 'POST',
-            url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/getConsumeGraphList',
+            url: 'http://192.168.1.158:9999/webserver/consumeGraph/queryConsumeGraph.do',
             data: '',
             success: function (data:any) {
-                ngthis.topoGraphs = data.data;
+                if(data.data.code="000000"){
+                ngthis.topoGraphs = data.data.resultSet;
+                }
                 this.keywords = '';
             },
             dataType: 'json'
@@ -73,19 +75,25 @@ export class TopoMainComponent implements OnInit {
         }else{
             this.isSubmit = 0;
         }
-
         //可提交
         if(this.isSubmit == 0){
             document.getElementById("top_close").click();
-            //提交数据，保存成后请求模型树用于展示
+            //提交数据，保存成功后将生成的拓扑图信息返回（与编辑时获取的拓扑图信息相比只有拓扑JSON是空的）
             $.ajax({
                 type: 'POST',
-                url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/addConsumeGraph',
-                data: '',
+                url: 'http://192.168.1.158:9999/webserver/consumeGraph/addConsumeGraph.do',
+                data: {"consumeGraphName":this.topoName,"description":this.topoDiscription},
                 success: function (data:any) {
+                    console.log(data);
                     // if(data.code=='000000'){
                         ngthis.type = 'new';
-                        ngthis.topoGraphSelected = {"code":"000000"};
+                        ngthis.topoGraphSelected = {
+                                                    "Description": "aaa",
+                                                    "TopologyJson": "",
+                                                    "ConsumeGraphID": 120000003,
+                                                    "ConsumeGraphLink": "cc",
+                                                    "consumeGraphName": "120000003name"
+                                                    };
                     // }else{
                     //     alert("保存失败，请检查！");
                     // }
@@ -102,15 +110,10 @@ export class TopoMainComponent implements OnInit {
 
     //保存编辑、新增拓扑图
     saveTopology(){
-        console.log("type="+this.type);
-        if(this.type == 'edit'){
-             this.type = 'view';
-        }else if(this.type == 'new'){
-             this.topoGraphSelected = null;
-             this.type = 'small';
-             //重新获取拓扑图列表
-             this.getConsumeGraphList();
-        }
+        this.topoGraphSelected = null;
+        this.type = 'small';
+        //重新获取拓扑图列表
+        this.getConsumeGraphList();
     }
 
     //取消保存
@@ -157,7 +160,7 @@ export class TopoMainComponent implements OnInit {
     }
     
     ngOnChanges(){
-        console.log("aaaa=")
+        
     }   
        
 }

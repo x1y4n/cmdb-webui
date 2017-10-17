@@ -6,7 +6,7 @@
         <button type="button" class="btn green uppercase" (click)="getConsumeGraphList()">查 询</button>
         </div> 
         <div class="col-md-4" *ngFor="let topoGraph of topoGraphs" (click)="showTopoDetail(topoGraph)"  style="margin-top:30px; height:160px;">
-            <div style="text-align:center; height:20%; background-color:#8DB6CD; ">{{topoGraph.ConsumeGraphName}}</div>
+            <div style="text-align:center; height:20%; background-color:#8DB6CD; ">{{topoGraph.consumeGraphName}}</div>
             <div style=" height:80%; background-color:#B7B7B7; ">
                 <zork-topo [topoGraphSelected]="topoGraph" [indicator]="indicator" [type]="type"></zork-topo>
             </div>
@@ -31,7 +31,7 @@
         <button type="button" class="btn green uppercase" (click)="cancelSaveTopology()">返 回</button>
         </div>
         <div *ngIf="type=='edit'||type=='new'" style="float:right;">
-        <button type="button" class="btn green uppercase" (click)="saveTopology()">保存</button>
+        <button type="button" id="saveTopology" class="btn green uppercase" (click)="saveTopology()">保存</button>
         <button type="button" class="btn green uppercase" (click)="cancelSaveTopology()">取消</button>
         </div>
     </div> 
