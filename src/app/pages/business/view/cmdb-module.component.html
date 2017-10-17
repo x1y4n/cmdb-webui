@@ -177,6 +177,7 @@
                     <table style="text-align:center;overflow-x:auto" class="table table-hover">
                         <thead>
                             <tr>
+                                <th style="text-align:center"> 操作 </th>
                                 <th style="text-align:center"> 序号 </th>
                                 <th *ngFor='let mIName of this.data' style="text-align:center"> {{mIName.attributesName}} </th>
                             </tr>
@@ -184,6 +185,9 @@
                         <tbody>
                             <!--<ng-container *ngFor='let name of this.moduleInstanceName'>-->
                             <tr *ngFor='let i = index;let cont of this.moduleInstance'>
+                                <td> <i style="cursor:pointer" (click)="editInstance(cont['ID'])" data-toggle="modal" data-target="#editModalInstance"
+                                        class="glyphicon glyphicon-edit"> </i>
+                                    <i style="cursor:pointer" (click)="delInstance(cont['ID'])" class="glyphicon glyphicon-remove"> </i></td>
                                 <td> {{(moduleInst['currPage']-1)*10+i+1}} </td>
                                 <td *ngFor='let name of this.moduleInstanceName'> {{cont[name]}} </td>
                             </tr>
@@ -348,30 +352,35 @@
                 <h4 class="modal-title">新建模型实例</h4>
             </div>
             <div class="modal-body" style="height:570px;width:100%">
-                <form action="instance/addInstance.do?instance=" method="POST">
-                    <span (click)='changeInsTab(1)' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
-                    <span (click)='changeInsTab(2)' [ngClass]="{'selRelaIns':newModInsFlag==2}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 关联模型 </span>
+                <form>
+                    <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
+                    <span (click)='newModInsFlag=2' [ngClass]="{'selRelaIns':newModInsFlag==2}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 关联模型 </span>
                     <ng-container *ngIf='newModInsFlag==1'>
                         <ng-container *ngFor='let row of this.data'>
                             <p [ngSwitch]="row.attributesType"><span style="display:inline-block;width:14%;text-align:center"> {{row.attributesName}}</span>
-                                <span><input style="width:30%" *ngSwitchCase="'STRING'" type='text' name="newModuleIns" /></span>
-                                <span><input style="width:30%" *ngSwitchCase="'INTEGER'" type='text' name="newModuleIns" /></span>
-                                <span><input style="width:30%" *ngSwitchCase="'DECIMAL'" type='text' name="newModuleIns" /></span>
-                                <span><input style="width:30%" *ngSwitchCase="'DATE'" type='date' name="newModuleIns" /></span>
-                                <span><input style="width:70%" *ngSwitchCase="'LONGSTRING'" style="width:450px" type='text' name="newModuleIns"/></span>
-                                <span><textarea *ngSwitchCase="'TEXT'" cols="77" rows="6" name="newModuleIns"></textarea></span>
+                                <span><input style="width:30%" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="12" *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" /></span>
+                                <span><input style="width:30%" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="12" *ngSwitchCase="'INTEGER'" type='text' [name]="row.instanceColumnName" /></span>
+                                <span><input style="width:30%" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="18" *ngSwitchCase="'DECIMAL'" type='text' [name]="row.instanceColumnName" /></span>
+                                <span><input style="width:30%" [(ngModel)]='newModuleIns[row.instanceColumnName]' *ngSwitchCase="'DATE'" type='date' [name]="row.instanceColumnName" /></span>
+                                <span><input style="width:70%" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'" style="width:450px" type='text' [name]="row.instanceColumnName"/></span>
+                                <span><textarea *ngSwitchCase="'TEXT'" [(ngModel)]='newModuleIns[row.instanceColumnName]' cols="77" rows="6" [name]="row.instanceColumnName"></textarea></span>
                                 <span *ngSwitchCase="'BOOLEAN'">
-                                    是<input value="1" style="width:30%" type='radio' name="newModuleBoolean" /> 否<input type='radio' style="width:30%" value="0"
-                                        name="newModuleBoolean" /></span>
+                                    是<input value="1" style="width:30%" [(ngModel)]='newModuleIns[row.instanceColumnName]' type='radio' [name]="row.instanceColumnName" /> 否<input type='radio' style="width:30%" value="0"
+                                        [name]="row.instanceColumnName" [(ngModel)]='newModuleIns[row.instanceColumnName]' /></span>
                             </p>
                         </ng-container>
                     </ng-container>
                     <ng-container *ngIf='newModInsFlag==2'>
-                        <p *ngFor='let rela of relaData'>
+                        <p *ngFor='let rela of relaData;let i=index' [id]='rela.ralationshipID'>
                             {{rela.ralationshipTypeName}}
-                            <select class="form-control input-inline">
-                                    <option *ngFor="let insName of relaIns[rela.ralationshipModule]" [value]='insName.id' >{{insName.name}}</option>
-                                </select>
+                            <input class="form-control input-inline" placeholder="请输入或选择模型" [attr.list]="randomId[i]" name="newModuleInsRela" />
+                            <datalist [id]="randomId[i]">
+                                <!--<option *ngFor="let insName of relaIns[rela.ralationshipModule]" [value]='insName.id'>{{insName.name}}</option>-->
+                                <option *ngFor="let insName of relaIns[rela.ralationshipModule]" [value]='insName.name'>
+                            </datalist>
+                            <a *ngIf="rela.limitCoditionName=='1 v N'||rela.limitCoditionName=='N v N'" class="btn btn-danger mt-repeater-add">
+                                <i class="fa fa-plus" (click)='addRelaSelect(rela.ralationshipID)'></i>
+                            </a>
                         </p>
                     </ng-container>
                 </form>
@@ -379,6 +388,40 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
                 <button type="submit" value="Submit" class="btn btn-primary" (click)='saveInstance()'> 保存 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--编辑模型实例-->
+<div class="modal fade" id="editModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="width:600px;height:700px">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">编辑模型实例</h4>
+            </div>
+            <div class="modal-body" style="height:570px;width:100%">
+                <form>
+                    <span class="selRelaIns" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
+                    <ng-container *ngFor='let row of this.data'>
+                        <p [ngSwitch]="row.attributesType"><span style="display:inline-block;width:14%;text-align:center"> {{row.attributesName}}</span>
+                            <span><input style="width:30%" [(ngModel)]='editModIns[row.attributesName]' maxlength="12" *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" /></span>
+                            <span><input style="width:30%" [(ngModel)]='editModIns[row.attributesName]' maxlength="12" *ngSwitchCase="'INTEGER'" type='text' [name]="row.instanceColumnName" /></span>
+                            <span><input style="width:30%" [(ngModel)]='editModIns[row.attributesName]' maxlength="18" *ngSwitchCase="'DECIMAL'" type='text' [name]="row.instanceColumnName" /></span>
+                            <span><input style="width:30%" [(ngModel)]='editModIns[row.attributesName]' *ngSwitchCase="'DATE'" type='date' [name]="row.instanceColumnName" /></span>
+                            <span><input style="width:70%" [(ngModel)]='editModIns[row.attributesName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'" style="width:450px" type='text' [name]="row.instanceColumnName"/></span>
+                            <span><textarea *ngSwitchCase="'TEXT'" [(ngModel)]='editModIns[row.attributesName]' cols="77" rows="6" [name]="row.instanceColumnName"></textarea></span>
+                            <span *ngSwitchCase="'BOOLEAN'">
+                                    是<input value="1" style="width:30%" [(ngModel)]='editModIns[row.attributesName]' type='radio' [name]="row.instanceColumnName" /> 否<input type='radio' style="width:30%" value="0"
+                                        [name]="row.instanceColumnName" [(ngModel)]='editModIns[row.attributesName]' /></span>
+                        </p>
+                    </ng-container>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
+                <button type="submit" value="Submit" class="btn btn-primary" (click)='updateInstance()'> 保存 </button>
             </div>
         </div>
     </div>
