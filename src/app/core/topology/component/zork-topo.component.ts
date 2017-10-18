@@ -24,7 +24,6 @@ export class ZorkTopoComponent implements OnInit {
     indicator:any
 
     ngOnInit() {
-        console.log("this.topoGraphSelected.consumeGraphID")
         if(this.topoGraphSelected.consumeGraphID){
             this.id = this.topoGraphSelected.consumeGraphID;
         }

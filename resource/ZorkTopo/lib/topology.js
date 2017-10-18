@@ -52,14 +52,14 @@ function getRelationshipNum(curInstanceID){
     var relationshipNums = null;
     $.ajax({
                 type: 'POST',
-                url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/getRelationshipNum',
-                data: {"curInstanceID":curInstanceID},
+                url: 'http://192.168.1.158:9999/webserver/instance/getRelationshipLevel.do',
+                data: {"instanceID":curInstanceID},
                 async:false,
                 success: function (data) {
-                   if (data["code"] == "000000") {
-                        relationshipNums = data["data"];
+                   if (data.code == "000000") {
+                        relationshipNums = data.data;
                     } else {
-                        console.log('接口不通啦');
+                        alertMsg(data.message);
                     }
                 },
                 dataType: 'json'
@@ -959,16 +959,17 @@ demo.Util = {
         if (data) {
             var nodeName = data.getData('nodeName');
             var id = data.getData('id');
+            
             if(network.getElementBox().containsById (id)){
-                alert("当前实例已存在，请选择其他节点！");
+                alertMsg("当前实例已存在，请选择其他节点！");
                 return;
-            };
+            }
             if (id == '-1') return;
             var type = data.getData('type');
             if (id) element = twaver.Util.newInstance(className,id);
             if (nodeName) element.setName(nodeName);
            
-            // if (id) element.setClient('id', id);
+            if (id) element.setClient('id', id);
             if (type) element.setClient('type', type);
         }
 
@@ -1141,6 +1142,7 @@ TopologyEditor = function () {
 };
 twaver.Util.ext('TopologyEditor', Object, {
     init: function (params) {
+        
         var self = this;
         this.params = params;
 
@@ -1311,65 +1313,8 @@ twaver.Util.ext('TopologyEditor', Object, {
 
             this.initEditModeToolbar();
             this.intDialogs();
-
-            //var animation = demo.Util.addCheckBox(this.toolbar, true, "IsEditable", function () {
-            //    if (animation.checked) self.toolbar.removeAttribute('hidden', '');
-            //    else self.toolbar.setAttribute('hidden', '');
-            //});
-
-            // this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Save', 'save', function () {
-            //     var json = new twaver.JsonSerializer(self.box).serialize();
-            //     var links = '';
-            //     self.box.getDatas().forEach(function (node) {
-            //         if (node instanceof Link) {
-            //             links += node.getFromNode().getId() + ':' + node.getToNode().getId() + ';';
-            //         }
-            //     });
-            //     //add
-            //     //update
-            //     var endPoint = self.params.webserver + (self.params.topoId > 0 ? 'dyn/ITopologyService/UpdateTopology' : 'dyn/ITopologyService/AddTopology');
-            //     var requestData = '';
-            //     if (self.params.topoId > 0) {
-            //         requestData = 'recvAddress=' + self.params.appServer
-            //             + '&topologyID=' + self.params.topoId
-            //             + '&appSystemID=' + self.params.systemId
-            //             + '&topologyDiagramName=' + self.params.topoName
-            //             + '&jsonDefinition=' + json
-            //             + '&comment=' + self.params.topoComment
-            //             + '&actionList=' + links
-            //             + '&sceneType=' + self.params.sceneType;
-            //     } else {
-            //         requestData = 'recvAddress=' + self.params.appServer
-            //             + '&appSystemID=' + self.params.systemId
-            //             + '&topologyDiagramName=' + self.params.topoName
-            //             + '&jsonDefinition=' + json
-            //             + '&comment=' + self.params.topoComment
-            //             + '&actionList=' + links
-            //             + '&sceneType=' + self.params.sceneType;
-            //     }
-            //     //temp data
-            //     window.topo = self;
-            //     $.ajax({
-            //         type: 'POST',
-            //         url: endPoint,
-            //         data: requestData,
-            //         success: function (e) {
-            //             if (e.code == '000000') {
-            //                 alertMsg('保存成功！');
-            //                 if (window.topo.params.topoId <= 0) window.topo.params.topoId = e.data;
-            //                 window.topo.init(window.topo.params);
-            //             }
-            //             else alertMsg(e.message);
-            //         },
-            //         dataType: 'json'
-            //     });
-            // }));
             this.viewModeBtns.push(demo.Util.addButton(this.toolbar, 'Refresh', 'refresh', function () { self.refreshTopo(self); }));
         }
-
-        //Add mode
-        //if (this.params.topoId <= 0) { this.bindEditModeToUI(); } else { this.bindViewModeToUI(); };
-        
 
         this.isInit = true;
         // this.initData();
@@ -1377,7 +1322,8 @@ twaver.Util.ext('TopologyEditor', Object, {
     },
 
     bindViewModeToUI: function () {
-        if(this.params.topoGraphSelected){
+        
+        if(this.isJSON(this.params.topoGraphSelected)){
              new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         }       
         if("small"==this.params.viewType){
@@ -1397,11 +1343,10 @@ twaver.Util.ext('TopologyEditor', Object, {
         var self =this;
         //保存按钮绑定编辑后的拓扑图
         document.getElementById("saveTopology").addEventListener('click',function(){
-            var json = new twaver.JsonSerializer(self.box).serialize();
-            console.log(json);
+            self.saveTopology();
         });
         if (this.params.viewType == 'edit'){
-            if(this.params.topoGraphSelected){
+            if(this.isJSON(this.params.topoGraphSelected)){
                 new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));  
             }
         }
@@ -1426,8 +1371,6 @@ twaver.Util.ext('TopologyEditor', Object, {
         rightPane.appendChild($(pager)[0]);
         rightPane.style.overflow="auto";
 
-
-        //     rightPane.innerHTML="rightPane";
         var leftPane = new BorderPane(this.network, this.toolbar);
         leftPane.setTopHeight(25);
         var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.7);
@@ -1437,7 +1380,6 @@ twaver.Util.ext('TopologyEditor', Object, {
         $("select[data-role=multiselect]").multiselect();
         searchInstanceList();
         demo.Util.initPropertySheet(this.sheet);
-        // demo.Util.addDraggableButton(document.getElementById("1"), 'Create Image', 'export', 'demo.Img');
         this.viewModeBtns.forEach(function (e) { e.setAttribute('hidden', ''); });
         this.editModeBtns.forEach(function (e) { e.removeAttribute('hidden', '') });
     },
@@ -1456,7 +1398,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                         tabs = data["data"];
                         instanceKeyword = ''
                     } else {
-                        console.log('接口不通啦')
+                        alertMsg(data.message);
                     }
                 },
                 dataType: 'json'
@@ -1468,23 +1410,24 @@ twaver.Util.ext('TopologyEditor', Object, {
     saveTopology: function (){
         var json = new twaver.JsonSerializer(this.box).serialize();
         console.log(json);
-        // var ConsumeGraphID = this.params.divId;
-        //  $.ajax({
-        //     type: 'POST',
-        //     url: 'http://192.168.1.158:9999/webserver/consumeGraph/updateConsumeGraph.do',
-        //     data: {"consumeGraphID":consumeGraphID,"TopologyJson":json},
-        //     success: function (e) {
-        //         if (e.code == '000000') {
-        //             alertMsg('保存成功！');
-        //         }
-        //         else alertMsg(e.message);
-        //     },
-        //     dataType: 'json'
-        // });
+        var consumeGraphID = this.params.divId;
+         $.ajax({
+            type: 'POST',
+            xhrFields:{withCredentials:true},
+            url: 'http://192.168.1.158:9999/webserver/consumeGraph/modifyConsumeGraph.do',
+            data: {"consumeGraphID":consumeGraphID,"topologyJson":json},
+            success: function (e) {
+                if (e.code == '000000') {
+                    alertMsg('保存成功！');
+                }
+                else alertMsg(e.message);
+            },
+            dataType: 'json'
+        });
     },  
 
     registerImages: function () {
-        if(this.params.topoGraphSelected){
+        if(this.isJSON(this.params.topoGraphSelected)){
             var elementDatas = JSON.parse(this.params.topoGraphSelected).datas;
             var imageNameString = "",imageName = "";
             for(var i=0;i<elementDatas.length;i++){
@@ -1492,7 +1435,6 @@ twaver.Util.ext('TopologyEditor', Object, {
                 if(elementData.class=='twaver.Node'){
                     imageName = elementData.p.image;
                     if(imageNameString.indexOf(imageName)<0){
-                        // console.log("imageName="+imageName);
                         demo.Util.registerImage("../../../../../src/assets/img/icons/"+imageName+".png", true, this.network);
                     }
                     imageNameString += elementData.p.image;
@@ -1501,6 +1443,25 @@ twaver.Util.ext('TopologyEditor', Object, {
             }
         }
     },
+
+    isJSON: function (str) {
+        if (typeof str == 'string') {
+            try {
+                if(str.indexOf('{')>-1){
+                    var obj=JSON.parse(str);
+                    return true;
+                }else{
+                    return false;
+                }
+
+            } catch(e) {
+                console.log(e);
+                return false;
+            }
+        }
+        return false;
+    },
+
     initData: function () {
         
         var self = this;

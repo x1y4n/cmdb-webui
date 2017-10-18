@@ -46,7 +46,7 @@
 			var opts = _v.data("options");
 			var cells = '';
 				for(var i=0;i<_data.length;i++){
-					cells += '<div class="cc_cells"><div class="imgDiv" id=\"'+_data[i].ID+'\" style="width:15%; "></div>';
+					cells += '<div class="cc_cells"><div class="imgDiv" id=\"imgDiv'+_data[i].ID+'\" style="width:15%; "></div>';
 					cells += '<div style="width:15%; ">'+_data[i].ID+'</div>';
 					cells += '<div style="width:35%; ">'+_data[i].CreateTime+'</div>';
 					cells += '<div style="width:35%; ">'+_data[i].CreateUser+'</div>';
@@ -64,7 +64,7 @@
 			}
 			//为每个实例添加可以拖动的图标
 			for(var i=0;i<_data.length;i++){
-				demo.Util.addDraggableButton(document.getElementById(_data[i].ID), _data[i].名称, _data[i].imagePath, 'demo.Img');	
+				demo.Util.addDraggableButton(document.getElementById('imgDiv'+_data[i].ID), _data[i].名称, _data[i].imagePath, 'demo.Img');	
 			}
 		},
 		pageRender: function(_v, _current){
