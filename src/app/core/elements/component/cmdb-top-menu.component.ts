@@ -34,25 +34,25 @@ export class CmdbTopMenuComponent implements OnInit {
         // }
     }
 
-    checkoutlog() {
-        if (confirm('确定要退出系统吗？')) {
-            this.outlogin()
-        }
-    }
+    // checkoutlog() {
+    //     if (confirm('确定要退出系统吗？')) {
+    //         this.outlogin()
+    //     }
+    // }
 
-    outlogin() {
-        let url = "user/logout.do";
-        this.service.getData(url).subscribe((data: any) => {
-            if (data["code"] == "000000") {
-            } else {
-            }
-        });
-        new cookie().deleteCookie("userID", "/");
-        new cookie().deleteCookie("userName", "/");
-        new cookie().deleteCookie("trueName", "/");
-        new cookie().deleteCookie("sessionID", "/");
-        this.router.navigate(["/", "login"]);
-    }
+    // outlogin() {
+    //     let url = "user/logout.do";
+    //     this.service.getData(url).subscribe((data: any) => {
+    //         if (data["code"] == "000000") {
+    //         } else {
+    //         }
+    //     });
+    //     new cookie().deleteCookie("userID", "/");
+    //     new cookie().deleteCookie("userName", "/");
+    //     new cookie().deleteCookie("trueName", "/");
+    //     new cookie().deleteCookie("sessionID", "/");
+    //     this.router.navigate(["/", "login"]);
+    // }
     validationpassword() {
         if (this.oldpassword == '') {
             this.error = "原密码不能为空!";

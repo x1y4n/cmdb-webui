@@ -1,59 +1,58 @@
 <!--初始化-->
-<div *ngIf='isOninit==1' class="jumbotron col-md-9" style="height:860px;margin-left:20px;margin-bottom:0px;padding-bottom:0px">
+<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="float:right;width:79%;box-shadow:2px 2px 8px">
     <h1 style="padding-left:130px;margin-bottom:50px;margin-top:80px"> CMDB模型管理 </h1>
     <p style="padding-left:230px"> 请选择模型 </p>
 </div>
 
-<div *ngIf='isOninit==2' class="portlet-body col-md-10" style="float:right;width:80%">
-    <div class="tabbable-line">
-        <ul class="nav nav-tabs ">
+<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float:right;width:79%">
+    <div class="tabbable-line" style="box-shadow:2px 2px 8px;margin-bottom:10px">
+        <ul class="nav nav-tabs">
             <li [ngClass]="{'active':show==1}">
-                <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 属性定义 </a>
+                <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 模型属性定义 </a>
             </li>
             <li [ngClass]="{'active':show==2}">
-                <a href="#" data-toggle="tab" [ngClass]="{'active':show==2}" (click)=showOrNot(2)> 关系定义 </a>
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==2}" (click)=showOrNot(2)> 模型关系定义 </a>
             </li>
             <li [ngClass]="{'active':show==3}">
                 <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(3)> 实例管理 </a>
             </li>
         </ul>
     </div>
-    <div class="tab-content">
+    <div class="tab-content" [style.height.px]="tabHeight">
         <!--属性定义-->
-        <div *ngIf='show==1' class="portlet light bordered" id="tab_1">
+        <div *ngIf='show==1' class="portlet light bordered" id="tab_1" style="height:99%;box-shadow:2px 2px 8px">
             <div class="portlet-title">
-                <div class="caption" style="font-size:14px;">
+                <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
-                        <a *ngIf='onlyNew==1' class="btn btn-default btn-sm" (click)="showOrNot(4)">
-                    编辑&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
+                        <a *ngIf='onlyNew==1' class="btn btn-default btn-sm blue-btn" (click)="showOrNot(4)">
+                    编辑
                 </a>
-                        <a *ngIf='onlyNew==2' class="btn btn-default btn-sm" (click)="showOrNot(4)">
-                    新建&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
+                        <a *ngIf='onlyNew==2' class="btn btn-default btn-sm blue-btn" (click)="showOrNot(4)">
+                    新建
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="exportModule(1)">
-                    导出&nbsp;<i class="fa fa-share" style="color:blue"></i>
+                        <a class="btn btn-default btn-sm blue-btn" (click)="exportModule(1)">
+                    导出
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="downLoadSimple(1)">
-                    下载模板&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
+                        <a class="btn btn-default btn-sm blue-btn" (click)="downLoadSimple(1)">
+                    下载模板
                 </a>
-                        <a class="fileinput fileinput-new btn btn-default btn-sm" style="padding-left:4px;padding-top:5px;padding-bottom:2px;padding-right:4px;margin-bottom:0px"
-                            data-provides="fileinput">
+                        <a class="fileinput fileinput-new btn btn-default btn-sm blue-btn file-in-btn" data-provides="fileinput">
                                                             <span class="btn btn-file btn-xs">
-                                                                <span class="fileinput-new"> 导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i></span>
-                                                                <span class="fileinput-exists"> 修改&nbsp; <i class="fa fa-trash-o" style="color:red"></i></span>
+                                                                <span class="fileinput-new blue-btn" style="padding:0px"> 导入</span>
+                                                                <span class="fileinput-exists blue-btn"> 修改</span>
                                                                 <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(1,true,$event)"> </span>
                                                             <span class="fileinput-filename"> </span> &nbsp;
                                                             <a href="javascript:;" class="close fileinput-exists" (click)='disUploadBtn(1,false)' data-dismiss="fileinput"> </a>
                         </a>
                         <span *ngIf='upFile1'>
-                        <button type="button" class="btn btn-success btn-sm" (click)="uploadfile(1)">                             
+                        <button type="button" class="btn btn-success btn-sm blue-btn" (click)="uploadfile(1)">                             
                                 <span class="glyphicon glyphicon-upload"></span> 上传
                         </button>
                         </span>
                     </div>
                 </div>
             </div>
-            <div class="portlet-body">
+            <div class="portlet-body" style="padding:0px">
                 <div class="table-scrollable">
                     <table style="text-align:center" class="table table-hover">
                         <thead>
@@ -88,25 +87,25 @@
         </div>
 
         <!--关系定义-->
-        <div *ngIf='show==2' class="portlet light bordered" id="tab_2">
+        <div *ngIf='show==2' class="portlet light bordered" id="tab_2" style="height:99%;box-shadow:2px 2px 8px">
             <div class="portlet-title">
                 <div class="caption" style="float:left;font-size:14px;">
                     <div class="actions">
-                        <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newRelaModal" (click)='newRela()'>
-                    新建&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
+                        <a class="btn btn-default btn-sm blue-btn" data-toggle="modal" data-target="#newRelaModal" (click)='newRela()'>
+                    新建
                 </a>
                     </div>
                 </div>
                 <div style="float:right;font-size:14px;">
-                    <a *ngIf='relaTabFlag==2' class="btn btn-default btn-sm" (click)='relaTab(1)'>
-                    切换到表格界面&nbsp;<i class="fa fa-exchange" style="color:#8000ff"></i>
+                    <a *ngIf='relaTabFlag==2' class="btn btn-default btn-sm blue-btn" (click)='relaTab(1)'>
+                    切换到表格界面
                 </a>
-                    <a *ngIf='relaTabFlag==1' class="btn btn-default btn-sm" (click)='relaTab(2)'>
-                    切换到图形界面&nbsp;<i class="fa fa-exchange" style="color:#8000ff"></i>
+                    <a *ngIf='relaTabFlag==1' class="btn btn-default btn-sm blue-btn" (click)='relaTab(2)'>
+                    切换到图形界面
                 </a>
                 </div>
             </div>
-            <div *ngIf='relaTabFlag==1' class="portlet-body">
+            <div *ngIf='relaTabFlag==1' class="portlet-body" style="padding:0px">
                 <div class="table-scrollable">
                     <table class="table table-hover" style="text-align:center">
                         <thead>
@@ -134,45 +133,44 @@
                     </table>
                 </div>
             </div>
-            <div *ngIf='relaTabFlag==2'>
+            <div *ngIf='relaTabFlag==2' class="portlet-body" style="padding:0px">
                 <!--放图位置啊啊啊啊-->
             </div>
         </div>
 
         <!--实例管理-->
-        <div *ngIf='show==3' class="portlet light bordered" id="tab_3">
+        <div *ngIf='show==3' class="portlet light bordered" id="tab_3" style="height:99%;box-shadow:2px 2px 8px">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;">
                     <div class="actions">
-                        <a class="btn btn-default btn-sm" data-toggle="modal" data-target="#newModalInstance" (click)="newModalInstance()">
-                    新增&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
+                        <a class="btn btn-default btn-sm blue-btn" data-toggle="modal" data-target="#newModalInstance" (click)="newModalInstance()">
+                    新增
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="exportModule(2)">
-                    导出&nbsp;<i class="fa fa-share" style="color:blue"></i>
+                        <a class="btn btn-default btn-sm blue-btn" (click)="exportModule(2)">
+                    导出
                 </a>
-                        <a class="btn btn-default btn-sm" (click)="downLoadSimple(2)">
-                    下载模板&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
+                        <a class="btn btn-default btn-sm blue-btn" (click)="downLoadSimple(2)">
+                    下载模板
                 </a>
                         <!--<a class="btn btn-default btn-sm" (click)="showUpload(true)">
                     导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i></a>-->
-                        <a class="fileinput fileinput-new btn btn-default btn-sm" style="padding-left:4px;padding-top:5px;padding-bottom:2px;padding-right:0px;margin-bottom:0px"
-                            data-provides="fileinput">
+                        <a class="fileinput fileinput-new btn btn-default btn-sm blue-btn file-in-btn" data-provides="fileinput">
                                                             <span class="btn btn-file btn-xs">
-                                                                <span class="fileinput-new"> 导入&nbsp;<i class="fa fa-trash-o" style="color:red"></i></span>
-                                                                <span class="fileinput-exists"> 修改&nbsp; <i class="fa fa-trash-o" style="color:red"></i></span>
+                                                                <span class="fileinput-new blue-btn" style="padding:0px"> 导入</span>
+                                                                <span class="fileinput-exists blue-btn"> 修改</span>
                                                                 <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(2,true,$event)"> </span>
                                                             <span class="fileinput-filename"> </span> &nbsp;
                                                             <a href="javascript:;" class="close fileinput-exists" (click)='disUploadBtn(2,false)' data-dismiss="fileinput"> </a>
                         </a>
                         <span *ngIf='upFile2'>
-                        <button type="button" class="btn btn-success btn-sm" (click)="uploadfile(2)">                             
+                        <button type="button" class="btn btn-success btn-sm blue-btn" (click)="uploadfile(2)">                             
                                 <span class="glyphicon glyphicon-upload"></span> 上传
                         </button>
                         </span>
                     </div>
                 </div>
             </div>
-            <div class="portlet-body">
+            <div class="portlet-body" style="padding:0px">
                 <div class="table-scrollable">
                     <table style="text-align:center;overflow-x:auto" class="table table-hover">
                         <thead>
@@ -185,7 +183,7 @@
                         <tbody>
                             <!--<ng-container *ngFor='let name of this.moduleInstanceName'>-->
                             <tr *ngFor='let i = index;let cont of this.moduleInstance'>
-                                <td> <i style="cursor:pointer" (click)="editInstance(cont['ID'])" data-toggle="modal" data-target="#editModalInstance"
+                                <td> <i style="cursor:pointer" (click)="editInstance(cont)" data-toggle="modal" data-target="#editModalInstance"
                                         class="glyphicon glyphicon-edit"> </i>
                                     <i style="cursor:pointer" (click)="delInstance(cont['ID'])" class="glyphicon glyphicon-remove"> </i></td>
                                 <td> {{(moduleInst['currPage']-1)*10+i+1}} </td>
@@ -201,23 +199,23 @@
     </div>
 
     <!--编辑属性-->
-    <div *ngIf='show==4' class="portlet light bordered" id="tab_4">
+    <div *ngIf='show==4' class="portlet light bordered" id="tab_4" style="height:99%;box-shadow:2px 2px 8px">
         <div class="portlet-title">
-            <div class="caption" style="font-size:14px;">
+            <div class="caption" style="font-size:14px;float:right">
                 <div class="actions">
-                    <a class="btn btn-default btn-sm" (click)="addNewAttr()">
-                    新增&nbsp;<i class="fa fa-pencil" style="color:brown"></i>
+                    <a class="btn btn-default btn-sm blue-btn" (click)="addNewAttr()">
+                    新增
                 </a>
-                    <a class="btn btn-default btn-sm" (click)="saveModelAttr()">
-                    保存&nbsp;<i class="fa fa-reply" style="color:#0000ff"></i>
+                    <a class="btn btn-default btn-sm blue-btn" (click)="saveModelAttr()">
+                    保存
                 </a>
-                    <a class="btn btn-default btn-sm" (click)="cancelEdit()">
-                    取消&nbsp;<i class="fa fa-reply" style="color:#f4d03f"></i>
+                    <a class="btn btn-default btn-sm blue-btn" (click)="cancelEdit()">
+                    取消
                 </a>
                 </div>
             </div>
         </div>
-        <div class="portlet-body">
+        <div class="portlet-body" style="padding:0px">
             <div class="table-scrollable">
                 <table class="table table-hover" id="editAttrTab">
                     <thead>
@@ -387,7 +385,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                <button type="submit" value="Submit" class="btn btn-primary" (click)='saveInstance()'> 保存 </button>
+                <button type="submit" value="Submit" class="btn btn-primary" (click)='saveInstance(1)'> 保存 </button>
             </div>
         </div>
     </div>
@@ -406,22 +404,22 @@
                     <span class="selRelaIns" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
                     <ng-container *ngFor='let row of this.data'>
                         <p [ngSwitch]="row.attributesType"><span style="display:inline-block;width:14%;text-align:center"> {{row.attributesName}}</span>
-                            <span><input style="width:30%" [(ngModel)]='editModIns[row.attributesName]' maxlength="12" *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" /></span>
-                            <span><input style="width:30%" [(ngModel)]='editModIns[row.attributesName]' maxlength="12" *ngSwitchCase="'INTEGER'" type='text' [name]="row.instanceColumnName" /></span>
-                            <span><input style="width:30%" [(ngModel)]='editModIns[row.attributesName]' maxlength="18" *ngSwitchCase="'DECIMAL'" type='text' [name]="row.instanceColumnName" /></span>
-                            <span><input style="width:30%" [(ngModel)]='editModIns[row.attributesName]' *ngSwitchCase="'DATE'" type='date' [name]="row.instanceColumnName" /></span>
-                            <span><input style="width:70%" [(ngModel)]='editModIns[row.attributesName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'" style="width:450px" type='text' [name]="row.instanceColumnName"/></span>
-                            <span><textarea *ngSwitchCase="'TEXT'" [(ngModel)]='editModIns[row.attributesName]' cols="77" rows="6" [name]="row.instanceColumnName"></textarea></span>
+                            <span><input style="width:30%" [disabled]="row.attributesName =='名称'" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="12" *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" /></span>
+                            <span><input style="width:30%" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="12" *ngSwitchCase="'INTEGER'" type='text' [name]="row.instanceColumnName" /></span>
+                            <span><input style="width:30%" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="18" *ngSwitchCase="'DECIMAL'" type='text' [name]="row.instanceColumnName" /></span>
+                            <span><input style="width:30%" [(ngModel)]='editModuleIns[row.instanceColumnName]' *ngSwitchCase="'DATE'" type='date' [name]="row.instanceColumnName" /></span>
+                            <span><input style="width:70%" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'" style="width:450px" type='text' [name]="row.instanceColumnName"/></span>
+                            <span><textarea *ngSwitchCase="'TEXT'" [(ngModel)]='editModuleIns[row.instanceColumnName]' cols="77" rows="6" [name]="row.instanceColumnName"></textarea></span>
                             <span *ngSwitchCase="'BOOLEAN'">
-                                    是<input value="1" style="width:30%" [(ngModel)]='editModIns[row.attributesName]' type='radio' [name]="row.instanceColumnName" /> 否<input type='radio' style="width:30%" value="0"
-                                        [name]="row.instanceColumnName" [(ngModel)]='editModIns[row.attributesName]' /></span>
+                                    是<input value="1" style="width:30%" [(ngModel)]='editModuleIns[row.instanceColumnName]' type='radio' [name]="row.instanceColumnName" /> 否<input type='radio' style="width:30%" value="0"
+                                        [name]="row.instanceColumnName" [(ngModel)]='editModuleIns[row.instanceColumnName]' /></span>
                         </p>
                     </ng-container>
                 </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                <button type="submit" value="Submit" class="btn btn-primary" (click)='updateInstance()'> 保存 </button>
+                <button type="submit" value="Submit" class="btn btn-primary" (click)='saveInstance(2)'> 保存 </button>
             </div>
         </div>
     </div>

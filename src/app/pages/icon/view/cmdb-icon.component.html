@@ -1,31 +1,27 @@
-<div class="portlet-body col-md-10" style="float:right;width:80%">
-    <div class="tabbable-line">
-        <ul class="nav nav-tabs ">
-            <li class="active">
-                <a href="#"> 图标管理 </a>
-            </li>
-        </ul>
+<div class="portlet-body" [style.height.px]="pageHeight" style="float:right;width:79%">
+    <div class="tabbable-line" style="box-shadow:2px 2px 8px;margin-bottom:10px">
+        <div class="nav-top-font2"> 图标管理</div>
     </div>
-    <div class="row">
-        <div class="input-group col-md-4 col-sm-6" style="float:left;padding:6px;border:1px solid #ffffff">
-            <input #text type="text" class="form-control searBar" placeholder="请输入图片名称">
-            <span (click)='getAllIcon(text.value)' (keyup.enter)='searchIcon(text.value)' class="input-group-btn">
-                                            <a  class="btn">
-                                                <i class="icon-magnifier"></i>
-                                            </a>
+    <div [style.height.px]="tabHeight" style="box-shadow:2px 2px 8px">
+        <form>
+            <div class="input-group input-group-sm" style="border:none;float:right;margin-top: 5px;margin-left: 10px;width:40%;margin-right: 20px">
+                <input #text type="text" placeholder="请输入图片名称" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2">
+                <span (click)='getAllIcon(text.value)' class="input-group-addon input-circle-right">
+                                                <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
-        </div>
-        <div class="col-md-4 col-sm-6" style="float:right">
+            </div>
+        </form>
+        <div style="float:right">
             <button *ngIf='tabInfo!=0' data-toggle="modal" data-target="#newIconUpload" type="button" style="margin-left:10px;margin-top:10px"
-                class="btn btn-primary btn-sm"> 上传图标 </button>
+                class="btn btn-primary btn-sm blue-btn"> 上传图标 </button>
         </div>
-    </div>
-    <div class="tab-content" style="margin-top:30px;text-align:center;">
-        <div class="portlet-body" class="row">
-            <div *ngFor='let icon of this.iconInUnit' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6">
-                <div><img [src]='icon.imagePath' />
+        <div class="tab-content" style="text-align:center;">
+            <div class="portlet-body" class="row" style="margin:0px">
+                <div *ngFor='let icon of this.iconInUnit' style="margin-top:56px;margin-bottom:0px" class="portlet col-lg-2 col-md-2 col-sm-4 col-xs-6">
+                    <div><img [src]='icon.imagePath' />
+                    </div>
+                    <p>{{icon['imageName']}}<i *ngIf='tabInfo!=0' class="icon-trash" style="color:black;cursor:pointer" (click)='delIcon(icon.imageID)'></i></p>
                 </div>
-                <p>{{icon['imageName']}}<i *ngIf='tabInfo!=0' class="icon-trash" style="color:black;cursor:pointer" (click)='delIcon(icon.imageID)'></i></p>
             </div>
         </div>
     </div>

@@ -1,15 +1,32 @@
 import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { Observable } from 'rxjs/Observable';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 @Component({
     selector: 'cmdb-rela',
     templateUrl: './../view/cmdb-rela.component.html',
-    styles: [`
-    
-    `]
+    styleUrls: ['./style.css']
 })
 export class CmdbRelaComponent {
+    //页面的高度自适应
+    pageHeight: number
+    tabHeight: number
+
+    ngOnInit() {
+        this.pageHeight = document.documentElement.clientHeight - 100
+        this.tabHeight = document.documentElement.clientHeight - 145
+
+        // 页面监听
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                this.pageHeight = document.documentElement.clientHeight - 100
+                this.tabHeight = document.documentElement.clientHeight - 145
+                // console.log(this.pageHeight);
+            });
+    }
 
 }

@@ -1,6 +1,7 @@
 import { Component, OnInit, Input, EventEmitter, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { Jsonp } from '@angular/http';
 import { NgSwitch } from '@angular/common';
+import { Observable } from 'rxjs/Observable';
 import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
@@ -11,14 +12,7 @@ declare var $: any;
 
     selector: 'cmdb-module',
     templateUrl: '../view/cmdb-module.component.html',
-    styles: [`
-        .selIcon{
-            border:2px #262626 solid;
-        }
-        .selRelaIns{
-            border-bottom:1px #0000ff solid;
-        }
-    `]
+    styleUrls: ['./style.css']
 })
 export class CmdbModuleComponent implements OnInit, OnChanges {
 
@@ -83,9 +77,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     randomId: Array<number> = []
     //与之关联关系id arr
     relaShipID: Array<any> = []
-    //编辑模型实例
-    // editModuleIns: object = {}
-    editModIns: Array<any> = []
+    //实例编辑模型
+    editModuleIns: object = {}
 
     //模型实例分页
     curPage: number = 1
@@ -93,14 +86,34 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     pageLength: number = 10
     selectPage: number = 1
 
+
+    //页面的高度自适应
+    pageHeight: string
+    tabHeight: number
+
+
     //关联模型实例
     relaIns: object = []
 
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) {
         this.isOninit = 1
+
     }
 
     ngOnInit() {
+        this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+        this.tabHeight = document.documentElement.clientHeight - 145
+
+        // 页面监听
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+                this.tabHeight = document.documentElement.clientHeight - 145
+                console.log(this.pageHeight);
+            });
+
     }
 
     //nav改变传递moduleID显示相应模型数据
@@ -116,6 +129,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAllModule()
             this.getAllRela()
         }
+
     }
 
     //显示模型属性数据
@@ -452,64 +466,88 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //保存新建模型实例
-    saveInstance() {
-        let resArr: Array<any> = []
-        for (let i in this.relaShipID) {
-            let res: Array<any> = []
-            res = $('#' + this.relaShipID[i]['id']).children('input')
-            for (let j = 0; j < res.length; j++) {
-                let obj: object = {}
-                obj['ralationshipID'] = this.relaShipID[i]['id']
-                for (let k in this.relaIns[this.relaShipID[i]['name']]) {
-                    if (res[j].value == this.relaIns[this.relaShipID[i]['name']][k]['name']) {
-                        obj['instanceID'] = this.relaIns[this.relaShipID[i]['name']][k]['id']
+    saveInstance(ind: number) {
+        if (ind == 1) {
+            //新建实例
+            let resArr: Array<any> = []
+            //判断重复选择关系实例
+            for (let i in this.relaShipID) {
+                let res: Array<any> = []
+                res = $('#' + this.relaShipID[i]['id']).children('input')
+                for (let j = 0; j < res.length; j++) {
+                    let obj: object = {}
+                    obj['ralationshipID'] = this.relaShipID[i]['id']
+                    for (let k in this.relaIns[this.relaShipID[i]['name']]) {
+                        if (res[j].value == this.relaIns[this.relaShipID[i]['name']][k]['name']) {
+                            obj['instanceID'] = this.relaIns[this.relaShipID[i]['name']][k]['id']
+                        }
+                    }
+                    resArr.push(obj)
+                }
+                for (let m in resArr) {
+                    for (let n in resArr) {
+                        if (m != n) {
+                            if (resArr[m]['instanceID'] == resArr[n]['instanceID']) {
+                                alert('不可选择重复实例')
+                                return false
+                            }
+                        }
                     }
                 }
-                resArr.push(obj)
             }
+            //发送请求保存新建的实例
+            let url = 'instance/addInstance.do?'
+            let params = 'instance=' + JSON.stringify(this.newModuleIns) + '&relationship=' + JSON.stringify(resArr)
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.relaShipID = []
+                    this.relaIns = []
+                    alert('新增实例成功')
+                    $('#newModalInstance').modal('hide')
+                    this.getmoduleInstance()
+                } else {
+                    alert(data['message'])
+                    return false
+                }
+            })
+        } else {
+            //编辑实例
+            console.log(this.editModuleIns)
+            let url = 'instance/modifyInstance.do?moduleID=' + this.tabInfos
+            this.CmdbService.postDataByFullUrl(url, this.editModuleIns).subscribe(data => {
+                if (data['code'] == '000000') {
+                    alert('修改实例成功')
+                    $('#editModalInstance').modal('hide')
+                    this.getmoduleInstance()
+                    this.editModuleIns = []
+                }
+            })
         }
-        // console.log(resArr)
-        // console.log(JSON.stringify(resArr))
-        // console.log(this.newModuleInsRela)
-        let url = 'instance/addInstance.do?'
-        let params = 'instance=' + JSON.stringify(this.newModuleIns) + '&relationship=' + JSON.stringify(resArr)
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.relaShipID = []
-                this.relaIns = []
-                alert('新增实例成功')
-                $('#newModalInstance').modal('hide')
-                this.getmoduleInstance()
-            } else {
-                alert(data['message'])
-                return false
-            }
-        })
     }
 
     //编辑实例
-    editInstance(id: number) {
-        for (let i in this.moduleInstance) {
-            if (this.moduleInstance[i]['ID'] == id) {
-                this.editModIns = this.moduleInstance[i]
-                console.log(this.editModIns)
-            }
-        }
-    }
-    //保存编辑实例
-    updateInstance() {
-        console.log(this.editModIns)
-        let editModIns: object = {}
+    editInstance(ins: any) {
         for (let i in this.data) {
-            editModIns[this.data[i]['instanceColumnName']] = this.editModIns[this.data[i]['attributesName']]
+            this.editModuleIns[this.data[i]['instanceColumnName']] = ins[this.data[i]['attributesName']]
         }
-        editModIns['ID'] = this.editModIns['ID']
-        console.log(editModIns)
-        let url = ''
+        this.editModuleIns['instanceID'] = ins.ID
+        console.log(this.editModuleIns)
     }
+
     //删除实例
     delInstance(id: number) {
-        console.log(id)
+        if (confirm('确定删除该实例？')) {
+            let url = 'instance/deleteInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + id
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    alert('删除实例成功')
+                    this.getmoduleInstance()
+                } else {
+                    alert(data['message'])
+                    return false
+                }
+            })
+        }
     }
 
 

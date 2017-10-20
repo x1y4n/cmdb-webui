@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output } 
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
+import { Observable } from 'rxjs/Observable';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 declare var config: any;
@@ -9,9 +10,7 @@ declare var $: any;
 @Component({
     selector: 'cmdb-icon',
     templateUrl: './../view/cmdb-icon.component.html',
-    styles: [`
-    
-    `]
+    styleUrls: ['./style.css']
 })
 export class CmdbIconComponent implements OnInit {
 
@@ -35,6 +34,11 @@ export class CmdbIconComponent implements OnInit {
     tabInfo: string
 
 
+    //页面的高度自适应
+    pageHeight: number
+    tabHeight: number
+
+
     //图片信息
     allIcon: Array<any>
     //为了方便组内信息单独拎出来
@@ -50,6 +54,18 @@ export class CmdbIconComponent implements OnInit {
     }
 
     ngOnInit() {
+        this.pageHeight = document.documentElement.clientHeight - 100
+        this.tabHeight = document.documentElement.clientHeight - 145
+
+        // 页面监听
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                this.pageHeight = document.documentElement.clientHeight - 100
+                this.tabHeight = document.documentElement.clientHeight - 145
+                // console.log(this.pageHeight);
+            });
     }
 
     //nav改变传递moduleID显示相应模型数据

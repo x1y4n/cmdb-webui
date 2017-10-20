@@ -5,7 +5,8 @@ declare var $: any;
 @Component({
 
     selector: 'module-main',
-    templateUrl: './../view/module-main.component.html'
+    templateUrl: './../view/module-main.component.html',
+    styleUrls: ['./style.css']
 })
 export class ModuleMainComponent implements OnInit, AfterViewInit {
 

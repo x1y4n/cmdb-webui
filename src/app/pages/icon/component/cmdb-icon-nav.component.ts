@@ -3,15 +3,13 @@ import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
+import { Observable } from 'rxjs/Observable';
+
 declare var $: any;
 @Component({
     selector: 'cmdb-icon-nav',
     templateUrl: './../view/cmdb-icon-nav.component.html',
-    styles: [`
-        .selectLi{
-           background-color:#3e4b5c;
-       }
-    `]
+    styleUrls: ['./style.css']
 })
 export class CmdbIconNavComponent implements OnInit {
 
@@ -39,10 +37,24 @@ export class CmdbIconNavComponent implements OnInit {
     @Input()
     iconInfo: number = 1
 
+    //自适应页面高度
+    pageHeight: number
+
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
     }
     ngOnInit() {
+        this.pageHeight = document.documentElement.clientHeight - 100
+
+        // 页面监听
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                // console.log('ddd' + document.documentElement.clientHeight );
+                this.pageHeight = document.documentElement.clientHeight
+                // console.log(this.pageHeight);
+            });
     }
 
 

@@ -1,44 +1,39 @@
-<div class="col-md-2" style="float:left;width:20%;padding-right:0">
+<div class="" style="width:20%">
     <div class="page-sidebar-wrapper">
-        <div class="page-sidebar navbar-collapse collapse" style="margin-right:0;height:800px;margin-left:-20px;width:100%">
-            <ul class="page-sidebar-menu  page-header-fixed page-sidebar-menu-light " data-keep-expanded="false" data-auto-scroll="false"
-                data-slide-speed="200" style="padding-top: 20px;height:800px">
+        <div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px;background-color:#ffffff">
+            <div class="nav-top-font"> 模型管理</div>
+            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;height:800px">
                 <li class="sidebar-search-wrapper">
-                    <button (click)='newOrEditModal(1)' type="button" class="btn btn-primary btn-sm" data-toggle="modal" style="margin-left:10px;margin-top:10px"
-                        data-target="#newOrEditModal"> 新建模型 </button>
-                    <div class="cleanfix"></div>
                     <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
                     <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
                     <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
-                    <form class="sidebar-search">
-                        <a href="javascript:;" class="remove">
-                                        <i class="icon-close"></i>
-                                    </a>
-                        <div class="input-group" style="padding:6px;border:1px solid #ffffff">
-                            <input #text type="text" class="form-control" style="color:#ffffff" placeholder="Search...">
-                            <span (click)='searchModel(text.value)' class="input-group-btn">
-                                            <a  class="btn">
-                                                <i class="icon-magnifier" style="color:#ffffff"></i>
-                                            </a>
+                    <form>
+                        <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                            <input #text type="text" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
+                            <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
+                                                <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
                         </div>
                     </form>
                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
+                    <button (click)='newOrEditModal(1)' type="button" class="btn btn-primary btn-sm blue-btn" data-toggle="modal" style="margin-left:10px;margin-top:15px;margin-bottom:10px"
+                        data-target="#newOrEditModal"> 新建模型 </button>
+                    <div class="cleanfix"></div>
                 </li>
                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item" [ngClass]="{'active':selectICateID == tab1.CategoryID}">
-                    <a href="javascript:;" class="nav-link nav-toggle" (click)='toggleTab(tab1.CategoryID)'>
+                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" (click)='toggleTab(tab1.CategoryID)'>
                                     <i class="icon-folder"></i>
                                     <span class="title">{{tab1.CategoryName}}</span>
                                     <span class="arrow"></span>
                                 </a>
-                    <ul class="nav-item">
-                        <li *ngFor="let tab2 of tab1.Children;let j=index" id={{tab2.moduleID*1000}} class="nav-item" style="padding:10px" [ngClass]="{'selectLi':selectModelID == tab2.moduleID}">
-                            <a style="text-decoration:none;color:#ffffff;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
+                    <ul *ngIf='ulShowFlag == tab1.CategoryID' class="nav-item" style="list-style: none">
+                        <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item" style="padding:10px" [ngClass]="{'selectLi':selectModelID == tab2.moduleID}">
+                            <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
                                             <i class="icon-doc"></i>
                                             <span class="title">{{tab2.moduleName}}</span>
                                         </a>
-                            <i class="icon-note" style="color:aliceblue;cursor:pointer" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"></i>
-                            <i class="icon-trash" style="color:aliceblue;cursor:pointer" (click)='delModel(tab2.moduleID)'></i>
+                            <i class="icon-note" style="color:#637185;cursor:pointer" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"></i>
+                            <i class="icon-trash" style="color:#637185;cursor:pointer" (click)='delModel(tab2.moduleID)'></i>
                         </li>
                     </ul>
                 </li>
@@ -92,7 +87,7 @@
                                         <select style="width:174px" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName" class="form-control input-inline">
                                                 <option *ngFor="let groupInfo of iconGroupInfo" [value]="groupInfo['imageGroupID']"> {{groupInfo['imageGroupName']}} </option>
                                             </select>
-                                        <span style="display:inline-block;width:200px"> {{this.iconName}} </span>
+                                        <span style="display:inline-block;width:200px"> 已选择图标：{{this.iconName}} </span>
                                     </td>
                                 </tr>
                                 <tr>

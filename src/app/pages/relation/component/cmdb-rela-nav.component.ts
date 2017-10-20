@@ -3,13 +3,13 @@ import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
+import { Observable } from 'rxjs/Observable';
+
 declare var $: any;
 @Component({
     selector: 'cmdb-rela-nav',
     templateUrl: './../view/cmdb-rela-nav.component.html',
-    styles: [`
-    
-    `]
+    styleUrls: ['./style.css']
 })
 export class CmdbRelaNavComponent implements OnInit {
 
@@ -21,12 +21,26 @@ export class CmdbRelaNavComponent implements OnInit {
     //tip
     flag: number = 0
 
+    //页面监听
+    pageHeight: number
+
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
 
     ngOnInit() {
         this.getAllRela()
+        this.pageHeight = document.documentElement.clientHeight - 80
+
+        // 页面监听
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                // console.log('ddd' + document.documentElement.clientHeight );
+                this.pageHeight = document.documentElement.clientHeight - 80
+                // console.log(this.pageHeight);
+            });
     }
 
     //获取所有关系类型

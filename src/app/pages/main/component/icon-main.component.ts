@@ -5,7 +5,8 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 @Component({
 
     selector: 'icon-main',
-    templateUrl: './../view/icon-main.component.html'
+    templateUrl: './../view/icon-main.component.html',
+    styleUrls: ['./style.css']
 })
 export class IconMainComponent implements OnInit {
 

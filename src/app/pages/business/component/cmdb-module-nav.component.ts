@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
+import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
@@ -8,14 +9,7 @@ declare var $: any
 @Component({
     selector: 'cmdb-module-nav',
     templateUrl: './../view/cmdb-module-nav.component.html',
-    styles: [`
-       .selectLi{
-           background-color:#3e4b5c;
-       }
-       form.sidebar-search input placeholder{
-           color:#ffffff
-       }
-    `]
+    styleUrls: ['./style.css']
 })
 export class CmdbModuleNavComponent {
 
@@ -30,6 +24,8 @@ export class CmdbModuleNavComponent {
     selectCateID: string = ''
     //选中模型id
     selectModelID: string = ''
+    //收缩nav flag
+    ulShowFlag: number
 
     //分组名称
     categoryName: string;
@@ -77,6 +73,9 @@ export class CmdbModuleNavComponent {
     //上一只图标
     preIconID: string = ''
 
+    //页面的高度自适应
+    pageHeight: string
+
 
 
 
@@ -89,6 +88,7 @@ export class CmdbModuleNavComponent {
 
     }
     ngOnInit() {
+        this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
         let url = 'module/getModuleLsit.do?keyword='
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
@@ -100,6 +100,16 @@ export class CmdbModuleNavComponent {
         });
 
         this.getCategory()
+        // 页面监听
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                // console.log('ddd' + document.documentElement.clientHeight );
+                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+                console.log(this.pageHeight);
+            });
+
     }
 
     //切换tab发送给父 改变选中样式
@@ -133,7 +143,8 @@ export class CmdbModuleNavComponent {
 
     //tab收缩手撸方法 改变选中样式
     toggleTab(index: any) {
-        $(`#${index}>ul`).slideToggle()
+        this.ulShowFlag = index
+        // $(`#${index}>ul`).slideToggle()
         for (let i in this.tabs) {
             this.selectCateID = index
             // this.tabs[i].CategoryID == index ? ($(`#${this.tabs[i].CategoryID}`).addClass('active')) : ($(`#${this.tabs[i].CategoryID}`).removeClass('active'))
@@ -347,7 +358,7 @@ export class CmdbModuleNavComponent {
     //选择图标
     chooseIcon(id: string, param: string) {
         this.iconSelID = id
-        this.iconName = '已选择图标：' + param
+        this.iconName = param
         $(`#${id}`).addClass('selIcon')
         if (this.preIconID != '') {
             $(`#${this.preIconID}`).removeClass('selIcon')

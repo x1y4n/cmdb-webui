@@ -1,1 +1,17 @@
-.liactive{background: #36c6d3;}
+.user-name{
+    font-size: medium;
+    color: #797979
+}
+.user-logout{
+    font-size: medium;
+    text-decoration:none;
+    color: #797979
+}
+.page-sidebar .page-sidebar-menu>li:hover>a{
+    background-color:#e7e7e7;
+    color:#7e8ca0;
+}
+.page-sidebar .page-sidebar-menu>li.active>a{
+    background-color:#d0d0d0;
+    color:#637185;
+}
