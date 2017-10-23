@@ -560,6 +560,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             //实例
             this.upFile2 = flag
+            this.fileList = event.target.files
         }
     }
     //隐藏上传btn
@@ -591,6 +592,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             })
         } else {
             //实例
+            let url = 'instance/importInstance.do?moduleID=' + this.tabInfos
+            this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
+                if (data['code'] == '000000') {
+                    alert('上传成功')
+                    this.getmoduleInstance()
+                } else {
+                    alert(data['message'])
+                    this.upFile2 = false
+                }
+            })
         }
 
     }
@@ -604,26 +615,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.getFileByFullUrl(url)
                 .subscribe(Response => {
                     console.log(Response)
-                    if (Response._body.type == 'application/x-msdownload') {
-                        var blob = new Blob([Response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-                        var objectUrl = URL.createObjectURL(blob);
-                        window.open(objectUrl)
-                    } else {
-                        alert(Response['message'])
-                    }
-                })
-        } else {
-            //实例
-        }
-    }
-
-    //下载模板 1属性 2实例
-    downLoadSimple(ind: number) {
-        if (ind == 1) {
-            let url = 'moduleAttributes/downloadAttribute.do'
-            this.CmdbService.getFileByFullUrl(url)
-                .subscribe(Response => {
-                    if (Response._body.type == 'application/x-msdownload') {
+                    if (Response['code'] == undefined) {
                         var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
                         var objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl)
@@ -633,6 +625,48 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 })
         } else {
             //实例
+            let url = 'instance/exportInstance.do?moduleID=' + this.tabInfos
+            this.CmdbService.getFileByFullUrl(url)
+                .subscribe(Response => {
+                    console.log(Response)
+                    if (Response['code'] == undefined) {
+                        var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
+                        var objectUrl = URL.createObjectURL(blob);
+                        window.open(objectUrl)
+                    } else {
+                        alert(Response['message'])
+                    }
+                })
+        }
+    }
+
+    //下载模板 1属性 2实例
+    downLoadSimple(ind: number) {
+        if (ind == 1) {
+            let url = 'moduleAttributes/downloadAttribute.do'
+            this.CmdbService.getFileByFullUrl(url)
+                .subscribe(Response => {
+                    if (Response['code'] == undefined) {
+                        var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
+                        var objectUrl = URL.createObjectURL(blob);
+                        window.open(objectUrl)
+                    } else {
+                        alert(Response['message'])
+                    }
+                })
+        } else {
+            //实例
+            let url = 'instance/downloadInstanceTemplate.do?moduleID=' + this.tabInfos
+            this.CmdbService.getFileByFullUrl(url)
+                .subscribe(Response => {
+                    if (Response['code'] == undefined) {
+                        var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
+                        var objectUrl = URL.createObjectURL(blob);
+                        window.open(objectUrl)
+                    } else {
+                        alert(Response['message'])
+                    }
+                })
         }
     }
 }

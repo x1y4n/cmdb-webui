@@ -22,14 +22,14 @@
                 </li>
                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item" [ngClass]="{'active':selectICateID == tab1.CategoryID}">
                     <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" (click)='toggleTab(tab1.CategoryID)'>
-                                    <i class="icon-folder"></i>
+                                    <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
                                     <span class="title">{{tab1.CategoryName}}</span>
                                     <span class="arrow"></span>
                                 </a>
                     <ul *ngIf='ulShowFlag == tab1.CategoryID' class="nav-item" style="list-style: none">
                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item" style="padding:10px" [ngClass]="{'selectLi':selectModelID == tab2.moduleID}">
                             <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
-                                            <i class="icon-doc"></i>
+                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
                                             <span class="title">{{tab2.moduleName}}</span>
                                         </a>
                             <i class="icon-note" style="color:#637185;cursor:pointer" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"></i>
@@ -44,7 +44,7 @@
     <div class="modal fade" id="newOrEditModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="width:800px">
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title" id="myModalLabel">{{modelTitle}}模型</h4>
                 </div>

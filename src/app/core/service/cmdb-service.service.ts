@@ -118,16 +118,14 @@ export class CmdbService {
     //下载文件
     getFileByFullUrl(url: string): Observable<any> {
         var headers = new Headers();
-        headers.append('Content-Type', 'application/vnd.ms-excel;charset=utf-8');
-        // headers.append('Accept-Encoding', 'chunked');
-        // headers.append('Access-Control-Allow-Methods', 'GET');
-        // headers.append('Access-Control-Allow-Origin', '*');
-        // headers.append("Cookie", 'JSESSIONID=' + this.session);
-        this.option = new RequestOptions({ headers: headers, responseType: 3, withCredentials: true });
+        // headers.append('Content-Type', 'application/vnd.ms-excel;charset=utf-8');
+        // headers.append("Content-Type", "application/x-www-form-urlencoded");
+        this.option = new RequestOptions({ headers: headers, responseType: 3});
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, this.option)
-
+            .map(res => res.json())
+            .catch(this.handleError);
     }
 
     /**

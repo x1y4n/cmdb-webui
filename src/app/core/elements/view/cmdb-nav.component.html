@@ -3,7 +3,7 @@
         <li>
             <!-- SIDEBAR USERPIC -->
             <div style="margin:30px 0" class="profile-userpic">
-                <img style="width:100px;height:100px" src="../../../../../src/assets/img/profile_user.jpg" class="img-responsive" alt="">                </div>
+                <img style="width:100px;height:100px" src="../../../../../src/assets/img/lm/profile_user.jpg" class="img-responsive" alt="">                </div>
             <!-- END SIDEBAR USERPIC -->
             <!-- SIDEBAR USER TITLE -->
             <div class="profile-usertitle" style="margin-top:50px">
@@ -13,15 +13,63 @@
         </li>
         <li *ngFor="let tab of tabs" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
-                <div></div>
-                <div class="title">{{tab.name}}</div>
+                <div [ngSwitch]="tab.name">
+                    <img style="zoom:60%" *ngSwitchCase="'资源总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">                    &nbsp; &nbsp;{{tab.name}}
+                </div>
             </a>
         </li>
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
-                <div></div>
-                <div class="title">{{tab.name}}</div>
+                <div [ngSwitch]="tab.name">
+                    <img style="zoom:60%" *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">&nbsp;&nbsp;{{tab.name}}
+                </div>
             </a>
+        </li>
+        <li>
+            <a class="nav-item" style="border:none" href="#responsive" data-toggle="modal">
+                        <img style="zoom:60%" src="../../../../../src/assets/img/lm/settings.png">
+                    </a>
         </li>
     </ul>
 </div>
+
+<!--修改密码模态框-->
+<!--<div class="modal fade" id="responsive1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="width:800px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h4 class="modal-title">修改密码</h4>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger" style="display:none;">
+                    <button type="button" class="close" data-close="alert" (click)="closeAlert()"></button>
+                    <span> {{error}}. </span>
+                </div>
+                <div class="row">
+                    <div class="col-md-1">
+                    </div>
+                    <div class="col-md-10">
+                        <h4>修改密码 </h4>
+                        <p>
+                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="原密码..." [(ngModel)]="oldpassword" name="oldpassword"></p>
+                        <p>
+                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="新密码..." [(ngModel)]="newpassword" name="newpassword"></p>
+                        <p>
+                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="确认密码..." [(ngModel)]="new2password" name="new2password"></p>
+                    </div>
+                    <div class="col-md-1">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn green" (click)="modifypassword()">确认修改</button>
+            </div>
+        </div>
+    </div>
+</div>-->
