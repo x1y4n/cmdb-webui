@@ -26,6 +26,7 @@ export class TopoMainComponent implements OnInit {
     consumeGraphID: number;
     isSubmit:number;
     editType:string;
+    moduleOrInstance:string;
 
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
@@ -34,6 +35,7 @@ export class TopoMainComponent implements OnInit {
         this.currentPage = 1;
         this.endPage = 10;
         this.pageLength = 5;
+        this.moduleOrInstance = 'instance';
         let ngthis = this;
         this.getConsumeGraphList();
     }
@@ -85,7 +87,7 @@ export class TopoMainComponent implements OnInit {
             //提交数据，保存成功后将生成的拓扑图信息返回（与编辑时获取的拓扑图信息相比只有拓扑JSON是空的）
             if(this.consumeGraphID){
                 url = 'http://192.168.1.158:9999/webserver/consumeGraph/modifyConsumeGraph.do';
-                data = {"consumeGraphID":this.consumeGraphID,"topologyJson":"","consumeGraphName":this.topoName,"description":this.topoDiscription};
+                data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription};
                 this.consumeGraphID = null;
             }else{
                 url = 'http://192.168.1.158:9999/webserver/consumeGraph/addConsumeGraph.do';
@@ -102,6 +104,7 @@ export class TopoMainComponent implements OnInit {
                             ngthis.type = 'new';
                             ngthis.topoGraphSelected = data.data;
                         }
+                        ngthis.getConsumeGraphList();
                         alert("保存成功！")                        
                     }else{
                         alert(data.message);

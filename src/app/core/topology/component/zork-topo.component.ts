@@ -21,11 +21,18 @@ export class ZorkTopoComponent implements OnInit {
     topoGraphSelected: any;
 
     @Input()
+    moduleOrInstance:string;
+
+    @Input()
     indicator:any
 
     ngOnInit() {
-        if(this.topoGraphSelected.consumeGraphID){
+        console.log("22222")
+        if('instance'==this.moduleOrInstance&&this.topoGraphSelected.consumeGraphID){
             this.id = this.topoGraphSelected.consumeGraphID;
+        }
+        if('module'==this.moduleOrInstance && null != this.topoGraphSelected){
+            this.id = 'moduleRelationshipDiv';
         }
     }
 
@@ -40,6 +47,7 @@ export class ZorkTopoComponent implements OnInit {
                     divId: this.id,  //承载页面的Div id
                     viewType:this.type,//显示页面的类型，small，view，edit,new
                     topoGraphSelected: this.topoGraphSelected.topologyJson,//拓扑图信息
+                    moduleOrInstance:this.moduleOrInstance,
                     
                 };
                 this.topologyEditor.init(params);

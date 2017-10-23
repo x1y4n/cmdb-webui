@@ -134,8 +134,8 @@
                     </table>
                 </div>
             </div>
-            <div *ngIf='relaTabFlag==2'>
-                <!--放图位置啊啊啊啊-->
+            <div *ngIf='relaTabFlag==2' style="height:500px;  background-color:white;">
+                <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
             </div>
         </div>
 
