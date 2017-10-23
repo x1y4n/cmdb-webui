@@ -23,7 +23,10 @@ export class TopoMainComponent implements OnInit {
     instanceKeyword:string;
     topoName: string;
     topoDiscription: string;
+    consumeGraphID: number;
     isSubmit:number;
+    editType:string;
+    moduleOrInstance:string;
 
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
@@ -32,6 +35,7 @@ export class TopoMainComponent implements OnInit {
         this.currentPage = 1;
         this.endPage = 10;
         this.pageLength = 5;
+        this.moduleOrInstance = 'instance';
         let ngthis = this;
         this.getConsumeGraphList();
     }
@@ -51,10 +55,11 @@ export class TopoMainComponent implements OnInit {
         $.ajax({
             type: 'POST',
             url: 'http://192.168.1.158:9999/webserver/consumeGraph/queryConsumeGraph.do',
-            data: '',
+            data: {"pageNum":ngthis.currentPage,"consumeGraphName":ngthis.keywords},
             success: function (data:any) {
                 if(data.data.code="000000"){
                 ngthis.topoGraphs = data.data.resultSet;
+                ngthis.endPage=ngthis.pageLength = ngthis.topoGraphs.length;
                 }
                 this.keywords = '';
             },
@@ -78,25 +83,32 @@ export class TopoMainComponent implements OnInit {
         //可提交
         if(this.isSubmit == 0){
             document.getElementById("top_close").click();
+            let url:string, data:any;
             //提交数据，保存成功后将生成的拓扑图信息返回（与编辑时获取的拓扑图信息相比只有拓扑JSON是空的）
+            if(this.consumeGraphID){
+                url = 'http://192.168.1.158:9999/webserver/consumeGraph/modifyConsumeGraph.do';
+                data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription};
+                this.consumeGraphID = null;
+            }else{
+                url = 'http://192.168.1.158:9999/webserver/consumeGraph/addConsumeGraph.do';
+                data = {"consumeGraphName":this.topoName,"description":this.topoDiscription};
+            }
             $.ajax({
                 type: 'POST',
-                url: 'http://192.168.1.158:9999/webserver/consumeGraph/addConsumeGraph.do',
-                data: {"consumeGraphName":this.topoName,"description":this.topoDiscription},
+                xhrFields:{withCredentials:true},
+                url: url,
+                data: data,
                 success: function (data:any) {
-                    console.log(data);
-                    // if(data.code=='000000'){
-                        ngthis.type = 'new';
-                        ngthis.topoGraphSelected = {
-                                                    "Description": "aaa",
-                                                    "TopologyJson": "",
-                                                    "ConsumeGraphID": 120000003,
-                                                    "ConsumeGraphLink": "cc",
-                                                    "consumeGraphName": "120000003name"
-                                                    };
-                    // }else{
-                    //     alert("保存失败，请检查！");
-                    // }
+                    if(data.code=='000000'){
+                        if(this.consumeGraphID){
+                            ngthis.type = 'new';
+                            ngthis.topoGraphSelected = data.data;
+                        }
+                        ngthis.getConsumeGraphList();
+                        alert("保存成功！")                        
+                    }else{
+                        alert(data.message);
+                    }
                 },
                 dataType: 'json'
             });
@@ -110,53 +122,65 @@ export class TopoMainComponent implements OnInit {
 
     //保存编辑、新增拓扑图
     saveTopology(){
-        this.topoGraphSelected = null;
-        this.type = 'small';
-        //重新获取拓扑图列表
-        this.getConsumeGraphList();
+        // this.topoGraphSelected = null;
+        // this.type = 'small';
+        // //重新获取拓扑图列表
+        // this.getConsumeGraphList();
     }
 
     //取消保存
     cancelSaveTopology(){
         this.type = 'small';
+        this.currentPage = 1;
         this.topoGraphSelected = null;
+        this.getConsumeGraphList();
     }
 
     //重置是否可提交标记
-    resertAdding(){
+    resertAdding(editType:string,topoInfo:any){
         this.isSubmit = 0;
         this.topoName = null;
         this.topoDiscription = null;
+        this.editType = editType;
+        if(editType=='2'&&null!=topoInfo){
+            this.topoName = topoInfo.consumeGraphName;
+            this.topoDiscription = topoInfo.description;
+            this.consumeGraphID = topoInfo.consumeGraphID;
+        }
+    }
+
+    //鼠标放置在标题上显示编辑和删除拓扑图按钮
+    showDeleteTopoDiv(event:any){
+        if(event.type=="mouseover") $(event.target).find(".deleteTopoDiv").show();
+        else $(event.target).find(".deleteTopoDiv").css("display","none");
     }
 
     pageChange(event:any){
         if(this.currentPage!=event){
             this.currentPage = event;
             console.log("currentPage="+this.currentPage);
-            let ngthis = this;
-            if(this.currentPage==1){
-                    $.ajax({
-                    type: 'POST',
-                    url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/getConsumeGraphList',
-                    data: '',
-                    success: function (data:any) {
-                        ngthis.topoGraphs = data.data;
-                    },
-                    dataType: 'json'
-                });
-            }else{
-                    $.ajax({
-                    type: 'POST',
-                    url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/getConsumeGraphListPage',
-                    data: '',
-                    success: function (data:any) {
-                        ngthis.topoGraphs = data.data;
-                    },
-                    dataType: 'json'
-                });
-            }
+            this.getConsumeGraphList();
         }
         
+    }
+
+    //删除拓扑图
+    deleteConsumeGraph(consumeGraphID:number){
+        let ngthis = this;
+        $.ajax({
+            type: 'POST',
+            xhrFields:{withCredentials:true},
+            url:'http://192.168.1.158:9999/webserver/consumeGraph/deleteConsumeGraph.do',
+            data:{"consumeGraphID":consumeGraphID},
+            dataType:'json',
+            success:function(data:any){
+                if(data.code=='000000'){
+                    ngthis.getConsumeGraphList();
+                    alert('删除成功！');
+                }
+                else alert(data.message);
+            }
+        })
     }
     
     ngOnChanges(){

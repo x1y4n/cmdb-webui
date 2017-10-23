@@ -5,7 +5,8 @@ import { Observable } from 'rxjs/Observable';
 import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
-import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
+import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'; 
+import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.component'
 declare var $: any;
 
 @Component({
@@ -95,6 +96,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //关联模型实例
     relaIns: object = []
 
+    //实例拓扑/模型拓扑区分字段
+    moduleOrInstance: string;
+    topoGraphSelected: any;
+    indicator: string;
+    type: string;
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) {
         this.isOninit = 1
 
@@ -123,6 +130,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.show = 1
             this.isOninit = 2
             this.newModInsFlag = 1
+            this.moduleOrInstance = 'module'
+            this.type = 'view'
             this.cancelEdit()
             this.getModuleRale()
             this.getmoduleInstance()
@@ -292,10 +301,42 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     getModuleRale() {
         let url = 'ralationship/getModuleRalationshipList.do?selectedModuleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.relaData = data['data']
+            console.log("data="+JSON.stringify(data));
+            this.relaData = data['data'];
+            if (data["code"] == "000000" && this.relaData.length>0) {
+                console.log(JSON.stringify(this.relaData))
+                this.topoGraphSelected = {"topologyJson":[{
+                            "id": "module_"+this.relaData[0].selectedModuleID,
+                            "parent": null,
+                            "image": "Router",
+                            "state": "0",
+                            "element": "node",
+                            "name": this.relaData[0].selectedModule
+                        }]}
+                for(let i=0;i<this.relaData.length;i++){
+                    let element: any;
+                    element = {"id": "module_"+this.relaData[i].ralationshipModuleID,
+                            "parent": null,
+                            "image": "Router",
+                            "state": "0",
+                            "element": "node",
+                            "name": this.relaData[i].ralationshipModule};
+                    this.topoGraphSelected.topologyJson.push(element);
+                    element = {
+                            "id": "link"+this.relaData[i].ralationshipID,
+                            "name":this.relaData[i].ralationshipTypeName,
+                            "arrow": this.relaData[i].ralationshipLevelName=="上级关系"?"10":"01",
+                            "style":null,
+                            "from": "module_"+this.relaData[i].selectedModuleID,
+                            "to": "module_"+this.relaData[i].ralationshipModuleID,
+                            "element": "link",
+                        };
+                    this.topoGraphSelected.topologyJson.push(element);
+                }
+                console.log(JSON.stringify(this.topoGraphSelected));
+                this.relaTabFlag==0||this.relaTabFlag==2?this.relaTabFlag = 2:this.relaTabFlag = 1;
             } else {
-
+                alert("获取当前模型关系出现异常！");
             }
         })
 
@@ -353,6 +394,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             if (data['code'] == '000000') {
                 $('#newRelaModal').modal('hide')
                 alert('新建模型关系成功')
+                this.relaTabFlag = 0;
                 this.getModuleRale()
             } else {
                 alert(data['message'])
@@ -381,6 +423,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //切换模型关系展示方式
     relaTab(ind: number) {
         //ind为1是表格展示
+        this.getModuleRale();
         ind == 1 ? this.relaTabFlag = 1 : this.relaTabFlag = 2
     }
 

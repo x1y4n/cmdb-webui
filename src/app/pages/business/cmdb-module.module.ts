@@ -7,11 +7,12 @@ import { FileUploadModule } from "ng2-file-upload";
 import { CmdbModuleComponent } from './component/cmdb-module.component';
 import { CmdbModuleNavComponent } from './component/cmdb-module-nav.component';
 import { CmdbService } from '../../core/service/cmdb-service.service';
-import { ZorkPagingModule } from '../../core/paging/zork-paging.module'
+import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
+import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule],
     exports: [CmdbModuleNavComponent, CmdbModuleComponent],
     declarations: [CmdbModuleNavComponent, CmdbModuleComponent],
     providers: [CmdbService],
