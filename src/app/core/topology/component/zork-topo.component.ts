@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, AfterViewInit, OnInit, Input,Output,EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 // import { GUIDGenerator } from '../../common/guid.generator'
 declare var config:any;
 declare var TopologyEditor: any;
@@ -9,6 +9,8 @@ declare var TopologyEditor: any;
 })
 
 export class ZorkTopoComponent implements OnInit {
+    @Output() event = new EventEmitter();
+    private selectedModuleID:any;
     @Input()
     type: string;
     id: any;
@@ -27,7 +29,6 @@ export class ZorkTopoComponent implements OnInit {
     indicator:any
 
     ngOnInit() {
-        console.log("22222")
         if('instance'==this.moduleOrInstance&&this.topoGraphSelected.consumeGraphID){
             this.id = this.topoGraphSelected.consumeGraphID;
         }
@@ -52,5 +53,13 @@ export class ZorkTopoComponent implements OnInit {
                 };
                 this.topologyEditor.init(params);
             }
+    }
+
+    changeSelectedModule(){
+        if(null != this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()){
+            this.selectedModuleID = this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()._id;
+            this.event.emit(this.selectedModuleID);
+            console.log("this.selectedModuleID="+this.selectedModuleID);
+        }       
     }
 }
