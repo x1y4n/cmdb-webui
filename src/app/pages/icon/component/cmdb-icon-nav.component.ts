@@ -20,9 +20,6 @@ export class CmdbIconNavComponent implements OnInit {
     //新建组名
     name: string = ''
 
-    //修改组名
-    newName: string = ''
-
     //第一个id
     firstGroupID: any;
 
@@ -39,6 +36,9 @@ export class CmdbIconNavComponent implements OnInit {
 
     //自适应页面高度
     pageHeight: number
+
+    //编辑组id
+    editID: string = ''
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -88,10 +88,11 @@ export class CmdbIconNavComponent implements OnInit {
 
 
     //保存新icon组
-    saveIconGounp() {
+    saveIconGounp(ind: number) {
         if (this.name == '' || this.name == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.name))) {
             alert('请输入正确的图标组名')
-        } else {
+        } else if (ind == 1) {
+            //新建组
             let url = 'moduleImage/addModuleImageGroup.do'
             let param = 'imageGroupName=' + this.name
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
@@ -104,6 +105,23 @@ export class CmdbIconNavComponent implements OnInit {
                     $('#newIconGounp').modal('hide')
                     alert(data['message'])
                     this.name = ''
+                }
+            })
+        } else {
+            //更新组名
+            let url = 'moduleImage/updateModuleImageGroupName.do?imageGroupID=' + this.editID + '&imageGroupName=' + this.name
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    $('#editIconGounp').modal('hide')
+                    alert('修改组名成功')
+                    this.getAllIcon()
+                    this.name = ''
+                    this.editID = ''
+                } else {
+                    $('#editIconGounp').modal('hide')
+                    alert(data['message'])
+                    this.name = ''
+                    this.editID = ''
                 }
             })
         }
@@ -126,22 +144,15 @@ export class CmdbIconNavComponent implements OnInit {
         }
     }
 
+    //新建组
+    newIconName() {
+        this.name = ''
+        this.editID = ''
+    }
+
     //编辑组名
-    editIconName(id: string) {
-        if (this.newName == '' || this.newName == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.newName))) {
-            alert('请输入正确的图标组名')
-        } else {
-            let url = 'moduleImage/updateModuleImageGroupName.do ? imageGroupID = ' + id + '&imageGroupName=' + this.newName
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    $('#editIconGounp').modal('hide')
-                    alert('修改组名成功')
-                    this.getAllIcon()
-                } else {
-                    $('#editIconGounp').modal('hide')
-                    alert(data['message'])
-                }
-            })
-        }
+    editIconName(id: string, name: string) {
+        this.editID = id
+        this.name = name
     }
 }

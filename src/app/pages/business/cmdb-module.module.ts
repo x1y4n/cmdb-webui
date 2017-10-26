@@ -9,12 +9,16 @@ import { CmdbModuleNavComponent } from './component/cmdb-module-nav.component';
 import { CmdbService } from '../../core/service/cmdb-service.service';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
-
+import { dynSelComponent } from './component/dyn-sel.component'
+import { CmdbTabselectorModule } from '../../core/tabselector/cmdb-tabselector.module'
+// import { cmdbDynSelComponent } from './component/cmdb-dyn-sel.component'
+// import { DynamicModule } from '../../core/dynamic/dynamic.module'
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule],
     exports: [CmdbModuleNavComponent, CmdbModuleComponent],
-    declarations: [CmdbModuleNavComponent, CmdbModuleComponent],
+    entryComponents: [dynSelComponent],
+    declarations: [CmdbModuleNavComponent, CmdbModuleComponent, dynSelComponent],
     providers: [CmdbService],
 })
 export class CmdbModuleModule { }

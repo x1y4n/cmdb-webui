@@ -1,0 +1,9 @@
+<div class="portlet-body">
+    <span *ngFor='let seltab of tabss'>{{seltab.RoleName}}<i class="glyphicon glyphicon-remove" (click)='delSelTab(seltab.RoleID)'></i></span>
+</div>
+<div>
+    <select class="bs-select form-control" [(ngModel)]='selRole' (change)='addOption()'>
+        <option value=""> 请选择用户角色</option>
+        <option *ngFor='let opns of allOption' [value]="opns">{{opns.RoleName}}</option>
+    </select>
+</div>

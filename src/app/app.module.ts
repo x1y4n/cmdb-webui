@@ -10,7 +10,9 @@ import { CmdbLoginModule } from './core/login/cmdb-login.module';
 import { CmdbElementsModule } from './core/elements/cmdb-elements.module';
 import { CmdbModuleModule } from './pages/business/cmdb-module.module';
 import { CmdbRelaModule } from './pages/relation/cmdb-rela.module'
-import { CmdbIconModule } from './pages/icon/cmdb-icon.module'
+import { CmdbIconModule } from './pages/icon/cmdb-icon.module';
+import { DynamicModule } from './core/dynamic/dynamic.module'
+import { CmdbTabselectorModule } from './core/tabselector/cmdb-tabselector.module'
 
 
 
@@ -26,7 +28,9 @@ import { CmdbIconModule } from './pages/icon/cmdb-icon.module'
         CmdbModuleModule,
         AppRoutingModule,
         CmdbRelaModule,
-        CmdbIconModule
+        CmdbIconModule,
+        DynamicModule,
+        CmdbTabselectorModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],
