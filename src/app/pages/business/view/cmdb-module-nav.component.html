@@ -26,7 +26,7 @@
                                     <span class="title">{{tab1.CategoryName}}</span>
                                     <span class="arrow"></span>
                                 </a>
-                    <ul *ngIf='ulShowFlag == tab1.CategoryID' class="nav-item" style="list-style: none">
+                    <ul *ngIf='ulShowFlag == tab1.CategoryID && ulShowFlagtype==0' class="nav-item" style="list-style: none">
                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item" style="padding:10px" [ngClass]="{'selectLi':selectModelID == tab2.moduleID}">
                             <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
                                             <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">

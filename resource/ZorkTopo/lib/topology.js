@@ -189,9 +189,9 @@ demo.Util = {
         demo.Util.registerImage(src, true);
         image.setAttribute('src', src);
         var isSelected = true;
-        image.addEventListener('mousedown', function (e) {
+        image.addEventListener('click', function (e) {
             if(e.which==1&&e.ctrlKey==true&&isSelected){
-                image.style.border = '2px solid red';
+                image.style.border = '1px solid #226DDD';
                 isSelected = false;
                 image.setAttribute("class","selectedImg");
             }else{
@@ -206,7 +206,7 @@ demo.Util = {
             e.dataTransfer.setData('Image', 'image:' + src);
             e.dataTransfer.setData('nodeName',name);
             e.dataTransfer.setData('id',id);
-            console.log("111="+name)
+            console.log(e.dataTransfer)
         }, false);
         div.appendChild(image);
         return image;
@@ -1319,7 +1319,6 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         this.isInit = true;
         // this.initData();
-        console.log('11112='+this.params.viewType)
         if (this.params.viewType == 'edit'||this.params.viewType == 'new') { this.bindEditModeToUI(); } else { this.bindViewModeToUI(); };
     },
 
@@ -1381,24 +1380,19 @@ twaver.Util.ext('TopologyEditor', Object, {
     },
 
     bindViewModeToUI: function () {
-        console.log('11112='+this.params.viewType)
         if('instance'==this.params.moduleOrInstance&&this.isJSON(this.params.topoGraphSelected)){
-            console.log('1111')
              new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         }else{ 
-            var imageNameString = "",imageName = "";
+            var imagePathString = "",imagePath = "";
             for(var i=0;i<this.params.topoGraphSelected.length;i++){
                     if(this.params.topoGraphSelected[i].element=='node'){
-                        imageName = this.params.topoGraphSelected[i].image;
-                        console.log("imageName="+imageName)
-                        if(imageNameString.indexOf(imageName)<0){
-                            console.log("imageName="+imageName)
-                            demo.Util.registerImage("http://192.168.1.158:9999/webserver/icons/"+imageName+".png", true, this.network);
+                        imagePath = this.params.topoGraphSelected[i].image;
+                        if(imagePathString.indexOf(imagePath)<0){
+                            demo.Util.registerImage("http://192.168.1.158:9999/webserver"+imagePath, true, this.network);
                         }
-                        imageNameString += imageName;
-                        imageName = "";
+                        imagePathString += imagePath;
+                        imagePath = "";
                     }
-                console.log("aaaaaa"+JSON.stringify(this.params.topoGraphSelected))
                 this.createTWaverElement(this.params.topoGraphSelected[i]);
             }
             this.autoLayouterType.value = 'round';

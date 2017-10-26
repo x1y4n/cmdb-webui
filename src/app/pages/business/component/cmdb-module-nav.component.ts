@@ -11,7 +11,7 @@ declare var $: any
     templateUrl: './../view/cmdb-module-nav.component.html',
     styleUrls: ['./style.css']
 })
-export class CmdbModuleNavComponent {
+export class CmdbModuleNavComponent implements OnChanges {
 
     //导航内容
     tabs: Array<any>
@@ -26,7 +26,7 @@ export class CmdbModuleNavComponent {
     selectModelID: string = ''
     //收缩nav flag
     ulShowFlag: number
-
+    ulShowFlagtype: number = 1;
     //分组名称
     categoryName: string;
     categoryID: string;
@@ -79,7 +79,9 @@ export class CmdbModuleNavComponent {
 
 
 
-
+    @Input()
+    //接收父组件的值
+    tabInfos: any;
     //传递tab改变给父
     @Output()
     tabChange: EventEmitter<any> = new EventEmitter<any>()
@@ -110,6 +112,18 @@ export class CmdbModuleNavComponent {
                 console.log(this.pageHeight);
             });
 
+    }
+
+    ngOnChanges(){
+        for (let i in this.tabs) {
+            for (let j in this.tabs[i]['Children']) {
+                if (this.tabs[i]['Children'][j]['moduleID'] == this.tabInfos) {
+                    this.ulShowFlagtype =0;
+                    this.ulShowFlag = this.tabs[i]['CategoryID'];
+                }
+            }
+        }
+        this.selectModelID = this.tabInfos; 
     }
 
     //切换tab发送给父 改变选中样式
@@ -143,12 +157,17 @@ export class CmdbModuleNavComponent {
 
     //tab收缩手撸方法 改变选中样式
     toggleTab(index: any) {
-        this.ulShowFlag = index
-        // $(`#${index}>ul`).slideToggle()
-        for (let i in this.tabs) {
-            this.selectCateID = index
-            // this.tabs[i].CategoryID == index ? ($(`#${this.tabs[i].CategoryID}`).addClass('active')) : ($(`#${this.tabs[i].CategoryID}`).removeClass('active'))
+        if(this.ulShowFlag == index){
+            if(this.ulShowFlagtype == 0){
+                this.ulShowFlagtype =1;
+            }else{
+                this.ulShowFlagtype =0;
+            }
+        }else{
+            this.ulShowFlag = index
+            this.ulShowFlagtype =0;
         }
+            this.selectCateID = index
     }
 
     //获取模型分组列表

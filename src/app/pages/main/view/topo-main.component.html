@@ -16,13 +16,13 @@
                     <span><img style="width:20px; height:20px;" src="../../../../../src/assets/img/delete.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
                 </div>
             </div>
-            <div style=" height:80%;  background-color:white;" (click)="showTopoDetail(topoGraph)" >
+            <div style=" height:80%;  background-color:white;border:1px solid #226DDD;" (click)="showTopoDetail(topoGraph)" >
                 <zork-topo [topoGraphSelected]="topoGraph" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
             </div>
         </div>
         <div class="col-md-4"  style="margin-top:30px; height:160px;"
               data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('1')">
-            <div style="text-align:center; height:100%; background-color:white; ">
+            <div style="text-align:center; height:100%; background-color:white; border:1px solid #226DDD;">
                 <div style="padding-top:20%;"><img src="../../../../../src/assets/img/4.png"/></div>
                 <div>新建拓扑图</div>
             </div>
@@ -32,7 +32,7 @@
         </div>  
     </div>        
 </div>
-<div *ngIf="topoGraphSelected" class="col-md-10" style="margin-left:255px;padding:0; height:600px;">
+<div *ngIf="topoGraphSelected" class="col-md-10" style="margin:30px 0 0 255px;padding:0; height:600px;">
     <div class="col-md-12" style="height:41px;background-color:white; padding:0; margin:0;">
         <div style="float:left; font-size:18px; font-weight:bold; color:#226DDD; height:41px; width:100%; text-align:left; padding:5px 5% 0 5%;  border-bottom:2px solid #226DDD;;">当前拓扑图:{{topoName}}
             <div *ngIf="type=='view'" style="float:right;">
@@ -45,7 +45,7 @@
             </div>
         </div>
     </div> 
-    <div class="col-md-12" style="background-color:white; padding:0; margin:0; height:566px;">
+    <div class="col-md-12" style="background-color:white; padding:0; margin:0; height:566px;border:1px solid #226DDD;">
         <div class="col-md-12"  *ngIf="type=='edit'||type=='new'" style="height:100%;  background-color:white;">
             <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
         </div>

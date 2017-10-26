@@ -9,7 +9,7 @@ declare var md5: any;
 
     selector: 'cmdb-login',
     templateUrl: './../view/cmdb-login.component.html',
-    // host: { '(document:keyup)': 'onkey($event)' },   //监听页面的keyup事件
+    host: { '(document:keyup)': 'onkey($event)' },   //监听页面的keyup事件
 })
 export class CmdbLoginComponent implements OnInit {
     username: string = "";
@@ -33,11 +33,11 @@ export class CmdbLoginComponent implements OnInit {
         this.password = new Base64().decode(new cookie().getCookieValue("loginpass"));
     }
 
-    // onkey(event: any) {
-    //     if (event.keyCode == 13) {
-    //         this.validationlogin();
-    //     }
-    // }
+    onkey(event: any) {
+        if (event.keyCode == 13) {
+            this.validationlogin();
+        }
+    }
 
     validationlogin() {
         if (this.username == '') {

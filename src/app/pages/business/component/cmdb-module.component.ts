@@ -21,11 +21,9 @@ declare var $: any;
 })
 export class CmdbModuleComponent implements OnInit, OnChanges {
 
-    @ViewChild('dynSel', { read: ViewContainerRef })
+    @Output() event = new EventEmitter();
+  @ViewChild('dynSel', { read: ViewContainerRef })
     protected dynSel: ViewContainerRef;
-    // protected componentRef: ComponentRef<IHaveDynamicData>;
-    // protected wasViewInitialized = false;
-
 
     uploader: FileUploader = new FileUploader({
         url: "moduleAttributes/importAttribute.do",
@@ -149,9 +147,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     ngOnChanges() {
         if (this.tabInfos && this.tabInfos != undefined) {
             this.moduleInstance = []
-            this.show = 1
+            this.show = 2
             this.isOninit = 2
             this.newModInsFlag = 1
+            this.relaTabFlag = 0
+            this.topoGraphSelected = null
             this.moduleOrInstance = 'module'
             this.type = 'view'
             this.cancelEdit()
@@ -378,44 +378,42 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     getModuleRale() {
         let url = 'ralationship/getModuleRalationshipList.do?selectedModuleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            console.log("data=" + JSON.stringify(data));
             this.relaData = data['data'];
-            if (data["code"] == "000000" && this.relaData.length > 0) {
-                console.log(JSON.stringify(this.relaData))
-                this.topoGraphSelected = {
-                    "topologyJson": [{
-                        "id": "module_" + this.relaData[0].selectedModuleID,
-                        "parent": null,
-                        "image": "Router",
-                        "state": "0",
-                        "element": "node",
-                        "name": this.relaData[0].selectedModule
-                    }]
+
+            if (data["code"] == "000000") {
+                if(this.relaData.length>0){
+                    console.log(JSON.stringify(this.relaData))
+                    this.topoGraphSelected = {"topologyJson":[{
+                                "id": "module_"+this.relaData[0].selectedModuleID,
+                                "parent": null,
+                                "image": this.relaData[0].selectedModuleImagePath,
+                                "state": "0",
+                                "element": "node",
+                                "name": this.relaData[0].selectedModule
+                        }]}
+                    for(let i=0;i<this.relaData.length;i++){
+                        let element: any;
+                        element = {"id": "module_"+(this.relaData[i].ralationshipModuleID==this.relaData[i].selectedModuleID?this.relaData[i].ralationshipModuleID+"_self":this.relaData[i].ralationshipModuleID),
+                                "parent": null,
+                                "image": this.relaData[i].ralationshipModuleImagePath,
+                                "state": "0",
+                                "element": "node",
+                                "name": this.relaData[i].ralationshipModule};
+                        this.topoGraphSelected.topologyJson.push(element);
+                        element = {
+                                "id": "link"+this.relaData[i].ralationshipID,
+                                "name":this.relaData[i].ralationshipTypeName,
+                                "arrow": this.relaData[i].ralationshipLevelName=="上级关系"?"10":"01",
+                                "style":null,
+                                "from": "module_"+this.relaData[i].selectedModuleID,
+                                "to": "module_"+(this.relaData[i].ralationshipModuleID==this.relaData[i].selectedModuleID?this.relaData[i].ralationshipModuleID+"_self":this.relaData[i].ralationshipModuleID),
+                                "element": "link",
+                            };
+                        this.topoGraphSelected.topologyJson.push(element);
+                    }
+                    console.log(JSON.stringify(this.topoGraphSelected));
+                    this.relaTabFlag==0||this.relaTabFlag==2?this.relaTabFlag = 2:this.relaTabFlag = 1;
                 }
-                for (let i = 0; i < this.relaData.length; i++) {
-                    let element: any;
-                    element = {
-                        "id": "module_" + this.relaData[i].ralationshipModuleID,
-                        "parent": null,
-                        "image": "Router",
-                        "state": "0",
-                        "element": "node",
-                        "name": this.relaData[i].ralationshipModule
-                    };
-                    this.topoGraphSelected.topologyJson.push(element);
-                    element = {
-                        "id": "link" + this.relaData[i].ralationshipID,
-                        "name": this.relaData[i].ralationshipTypeName,
-                        "arrow": this.relaData[i].ralationshipLevelName == "上级关系" ? "10" : "01",
-                        "style": null,
-                        "from": "module_" + this.relaData[i].selectedModuleID,
-                        "to": "module_" + this.relaData[i].ralationshipModuleID,
-                        "element": "link",
-                    };
-                    this.topoGraphSelected.topologyJson.push(element);
-                }
-                console.log(JSON.stringify(this.topoGraphSelected));
-                this.relaTabFlag == 0 || this.relaTabFlag == 2 ? this.relaTabFlag = 2 : this.relaTabFlag = 1;
             } else {
                 alert("获取当前模型关系出现异常！");
             }
@@ -437,7 +435,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
     }
 
-    //获取过滤过的模型
+ 
+    //更新当前选择的模型ID，切换拓扑显示内容，同时改变模型选择数及对应的属性和关系等内容
+    getSelectedModuleID(selectedModuleID:any){
+        if(selectedModuleID.indexOf("module_")>=0){
+            this.tabInfos = selectedModuleID.substring(7,selectedModuleID.length);
+            this.event.emit(this.tabInfos);
+        }
+    }
+
+    //获取所有模型
     getAllModule() {
         let url = 'module/getModuleCandidate.do?moduleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {

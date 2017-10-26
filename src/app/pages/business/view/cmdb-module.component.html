@@ -130,7 +130,7 @@
                 </div>
             </div>
             <div *ngIf='relaTabFlag==2' style="height:500px;  background-color:white;padding:0px">
-                <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
+                <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance" (event)="getSelectedModuleID($event)"></zork-topo>
             </div>
         </div>
 
