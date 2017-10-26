@@ -1362,7 +1362,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 } else {
                     demo.Util._createElement(network, text.substr(10, text.length), network.getLogicalPoint(e),null,null,e.dataTransfer);
                 }
-                self.getAddInstanceRalations("");
+                self.getAddInstanceRalations(e.dataTransfer.getData('id'));
             }
             if (text && text.indexOf('<twaver') == 0) {
                 network.getElementBox().clear();
@@ -1583,29 +1583,35 @@ twaver.Util.ext('TopologyEditor', Object, {
 
     //拖拽实例后释放鼠标触发访问该节点，获取新增实例与已存在实例间关系以及所有新增实例之间关系，用于拓扑图连线绘制。
     getAddInstanceRalations: function(addInstanceIDs){
+        var self = this;
         var topologyJson = new twaver.JsonSerializer(this.box).serialize();
-        var returnJson = [{
-                            "id": 1,
-                            "name":"关系名称",
-                            "arrow": "10",
-                            "style":"连线样式",
-                            "from": "48_2",
-                            "to": "48_1",
-                            "element": "link",
-                        }]
-        for(var i=0;i<returnJson.length&&JSON.stringify(topologyJson).indexOf('48_2')>=0&&JSON.stringify(topologyJson).indexOf('48_1')>=0;i++){
-            this.createTWaverElement(returnJson[i]);
-        }
-        // $.ajax({
-        //     type: 'POST',
-        //     xhrFields:{withCredentials:true},
-        //     url:'http://192.168.1.158:9999/webserver/consumeGraph/getAddInstanceRalations.do',
-        //     data:{"addInstanceIDs":addInstanceIDs,"topologyJson":topologyJson},
-        //     success:function(data){
-
-        //     },
-        //     dataType:'json'
-        // }) 
+        // var returnJson = [{
+        //                     "id": 1,
+        //                     "name":"关系名称",
+        //                     "arrow": "10",
+        //                     "style":"连线样式",
+        //                     "from": "48_2",
+        //                     "to": "48_1",
+        //                     "element": "link",
+        //                 }]
+        // for(var i=0;i<returnJson.length&&JSON.stringify(topologyJson).indexOf('48_2')>=0&&JSON.stringify(topologyJson).indexOf('48_1')>=0;i++){
+        //     this.createTWaverElement(returnJson[i]);
+        // }
+        console.log("addInstanceIDs="+addInstanceIDs+"　　　　topologyJson="+topologyJson)
+        $.ajax({
+            type: 'POST',
+            xhrFields:{withCredentials:true},
+            url:'http://192.168.1.158:9999/webserver/consumeGraph/getAddInstanceRalations.do',
+            data:{"addInstanceIDs":addInstanceIDs,"topologyJson":topologyJson},
+            success:function(data){
+                // var data0 = {"code":"000000","data":"[{\"name\":\"应用\",\"from\":1_46,\"style\":\"\",\"to\":48_2,\"ralationshipid\":48,\"element\":\"link\"}]","message":""}
+                console.log(JSON.stringify(data));
+                for(var i=0;i<JSON.parse(data.data).length;i++){
+                    self.createTWaverElement(JSON.parse(data.data)[i]);
+                }
+            },
+            dataType:'json'
+        }) 
     },
 
     //刷新当前拓扑图，清除其中已被删除的实例及关系，同时更新实例名称有修改的实例名称，返回修改后的JSON.
@@ -1674,6 +1680,7 @@ twaver.Util.ext('TopologyEditor', Object, {
     createTWaverElement: function (item) {
         var box = this.box;
         var element;
+        console.log(item)
         if (item.element == 'link') {
             var from = box.getDataById(item.from);
             var to = box.getDataById(item.to);
@@ -1764,7 +1771,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 element.setParent(group);
             }
             if (item.image) {
-                element.setImage(item.image);
+                element.setImage(item.image.substring(item.image.lastIndexOf('/')+1,item.image.indexOf('.png')));
                 if (item.image == 'group') element.setImage(twaver.Defaults.IMAGE_GROUP);
                 if (item.image == 'subnetwork') element.setImage(twaver.Defaults.IMAGE_SUBNETWORK);
             }
