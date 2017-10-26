@@ -3,7 +3,7 @@
         <div class="nav-top-font"> 图标管理</div>
         <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;height:800px;list-style: none">
             <li class="sidebar-search-wrapper">
-                <button data-toggle="modal" data-target="#newIconGounp" type="button" style="margin:15px" class="btn btn-primary btn-sm blue-btn"> 新建组 </button>
+                <button data-toggle="modal" data-target="#newIconGounp" (click)="newIconName()" type="button" style="margin:15px" class="btn btn-primary btn-sm blue-btn"> 新建组 </button>
                 <div class="cleanfix"></div>
                 <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
                 <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
@@ -14,8 +14,8 @@
                 <a style="text-decoration:none;color:#637185;border-top:none;display:inline-block;width:75%" (click)='tabClick(icon.imageGroupID)'>
                                             <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
                                         </a>
-                <i *ngIf='icon.imageGroupID!=0' class="icon-note" style="color:#637185;cursor:pointer;display:inline-block" data-toggle="modal" data-target="#editIconGounp"
-                    (click)='editIconName(icon.imageGroupID)'></i>
+                <i *ngIf='icon.imageGroupID!=0' class="icon-note" style="color:#637185;cursor:pointer;display:inline-block" data-toggle="modal"
+                    data-target="#editIconGounp" (click)='editIconName(icon.imageGroupID,icon.imageGroupName)'></i>
                 <i *ngIf='icon.imageGroupID!=0' class="icon-trash" style="color:#637185;cursor:pointer;display:inline-block" (click)='delIconName(icon.imageGroupID)'></i>
             </li>
         </ul>
@@ -38,7 +38,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                <button type="button" class="btn btn-primary" (click)='saveIconGounp()'> 保存 </button>
+                <button type="button" class="btn btn-primary" (click)='saveIconGounp(1)'> 保存 </button>
             </div>
         </div>
     </div>
@@ -54,12 +54,12 @@
             </div>
             <div class="modal-body">
                 <label style="display:inline"> 图标组名称：
-                       <input [(ngModel)]='NewName' type="text"  class="form-control" name="updateIconGounp"/>
+                       <input [(ngModel)]='name' type="text"  class="form-control" name="updateIconGounp"/>
                    </label>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                <button type="button" class="btn btn-primary" (click)='editIconName()'> 保存 </button>
+                <button type="button" class="btn btn-primary" (click)='saveIconGounp(2)'> 保存 </button>
             </div>
         </div>
     </div>

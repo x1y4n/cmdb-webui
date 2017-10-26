@@ -1,12 +1,16 @@
-import { Component, OnInit, Input, EventEmitter, Output, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Input, ComponentFactory, ComponentFactoryResolver, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
 import { Jsonp } from '@angular/http';
 import { NgSwitch } from '@angular/common';
 import { Observable } from 'rxjs/Observable';
 import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
-import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'; 
+import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.component'
+import 'rxjs/Observable';
+import { dynSelComponent } from './dyn-sel.component'
+import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
+
 declare var $: any;
 
 @Component({
@@ -18,6 +22,8 @@ declare var $: any;
 export class CmdbModuleComponent implements OnInit, OnChanges {
 
     @Output() event = new EventEmitter();
+  @ViewChild('dynSel', { read: ViewContainerRef })
+    protected dynSel: ViewContainerRef;
 
     uploader: FileUploader = new FileUploader({
         url: "moduleAttributes/importAttribute.do",
@@ -44,6 +50,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //属性列表为空时将编辑显示新建
     onlyNew: number = 1
+
+    //模型属性分组
+    attrGroup: Array<any> = []
 
 
     //关系列表展现方式 1为表格 2为图形
@@ -102,7 +111,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     indicator: string;
     type: string;
 
-    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private jsonp: Jsonp) {
+    //获取role
+    allRole: Array<any> = []
+
+    //新增属性分组showornot
+    newAttrGroup: boolean = false
+    //编辑属性分组showornot
+    upAttrGroup: boolean = true
+    //编辑属性组名
+    editAGName: object = {}
+    //选择编辑的组
+    selEditGp: string = ''
+    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private cfr: ComponentFactoryResolver) {
         this.isOninit = 1
 
     }
@@ -139,7 +159,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getmoduleInstance()
             this.getAllModule()
             this.getAllRela()
-            this.show = 2
+            this.getAttrGroup()
+            this.upFile1 = false
+            this.upFile2 = false
         }
 
     }
@@ -171,9 +193,54 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : (this.curPage = 1, this.getmoduleInstance())
         this.show = state
+        this.upFile1 = false
+        this.upFile2 = false
 
     }
 
+    //获取模型属性分组
+    getAttrGroup() {
+        let url = 'attributesGroup/getAttributesGroup.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.attrGroup = data['data']
+            }
+        })
+    }
+
+    //编辑属性分组
+    editAttrGroup() {
+        this.getAttrGroup()
+        this.getAllRole()
+    }
+
+    //新增属性分组
+    addAttrGroup() {
+        this.newAttrGroup = true
+    }
+    //保存属性分组
+    saveNewAG(name?: string) {
+        console.log(name)
+        let newName = ''
+        if (name == undefined || name == '') {
+            //编辑保存
+            newName = name
+        } else {
+            newName = this.editAGName['attributesGroupName']
+        }
+    }
+    //编辑属性分组名
+    editAGN(params: any) {
+        this.upAttrGroup = false
+        this.editAGName = params
+        this.selEditGp = params
+    }
+    //退出编辑属性分组名
+    cancelEditAGN() {
+        this.editAGName = {}
+        this.upAttrGroup = true
+        this.selEditGp = ''
+    }
     //退出编辑属性定义
     cancelEdit() {
         this.show = 1
@@ -262,38 +329,45 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //上移row
-    upRow(sel: any) {
-        for (let i = 0; i < this.data.length; i++) {
-            if (this.data[i]['attributesID'] == sel.attributesID) {
-                if (i == 0) {
+    upRow(sel: any, ind: number) {
+        if (ind == 1) {
+            return false
+        } else {
+            for (let i = 0; i < this.data.length; i++) {
+                if (this.data[i]['attributesID'] == sel.attributesID) {
+                    if (i == 0) {
+                        break;
+                    }
+                    let reRow = this.data.splice(i - 1, 2)
+                    reRow.reverse()
+                    reRow[0]['level'] = (reRow[0]['level'] - 1)
+                    reRow[1]['level'] = (reRow[1]['level'] + 1)
+                    this.data.splice(i - 1, 0, reRow[0])
+                    this.data.splice(i, 0, reRow[1])
                     break;
                 }
-                let reRow = this.data.splice(i - 1, 2)
-                reRow.reverse()
-                reRow[0]['level'] = (reRow[0]['level'] - 1)
-                reRow[1]['level'] = (reRow[1]['level'] + 1)
-                this.data.splice(i - 1, 0, reRow[0])
-                this.data.splice(i, 0, reRow[1])
-                break;
             }
-
         }
     }
 
     //下移row
-    downRow(sel: any) {
-        for (let i = 0; i < this.data.length; i++) {
-            if (this.data[i]['attributesID'] == sel.attributesID) {
-                if (i == this.data.length - 1) {
+    downRow(sel: any, ind: number) {
+        if (ind == this.data.length) {
+            return false
+        } else {
+            for (let i = 0; i < this.data.length; i++) {
+                if (this.data[i]['attributesID'] == sel.attributesID) {
+                    if (i == this.data.length - 1) {
+                        break;
+                    }
+                    let reRow = this.data.splice(i, 2)
+                    reRow.reverse()
+                    reRow[0]['level'] = (reRow[0]['level'] - 1)
+                    reRow[1]['level'] = (reRow[1]['level'] + 1)
+                    this.data.splice(i, 0, reRow[0])
+                    this.data.splice(i + 1, 0, reRow[1])
                     break;
                 }
-                let reRow = this.data.splice(i, 2)
-                reRow.reverse()
-                reRow[0]['level'] = (reRow[0]['level'] - 1)
-                reRow[1]['level'] = (reRow[1]['level'] + 1)
-                this.data.splice(i, 0, reRow[0])
-                this.data.splice(i + 1, 0, reRow[1])
-                break;
             }
         }
     }
@@ -305,6 +379,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let url = 'ralationship/getModuleRalationshipList.do?selectedModuleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             this.relaData = data['data'];
+
             if (data["code"] == "000000") {
                 if(this.relaData.length>0){
                     console.log(JSON.stringify(this.relaData))
@@ -360,6 +435,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
     }
 
+ 
     //更新当前选择的模型ID，切换拓扑显示内容，同时改变模型选择数及对应的属性和关系等内容
     getSelectedModuleID(selectedModuleID:any){
         if(selectedModuleID.indexOf("module_")>=0){
@@ -370,7 +446,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //获取所有模型
     getAllModule() {
-        let url = 'module/getModules.do'
+        let url = 'module/getModuleCandidate.do?moduleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.allModule = data['data']
@@ -471,6 +547,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
         this.relaShipID = []
         this.relaIns = []
+        //此随机数用于第一次页面显示的selectID
         for (let j = 0; j < this.relaData.length; j++) {
             this.randomId[j] = Math.random()
         }
@@ -506,20 +583,30 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //当1vN或NvN时 add实例list
-    addRelaSelect(id: number) {
+    addRelaSelect(id: string) {
+        //随机数用于新建的selectid
         let randomID = Math.random()
-        let htm: any = []
-        let htm1 = ''
-        let htm2 = ''
-        // let htm3 = ''
-        htm = $('#' + id + ' input').clone()
-        htm[0].value = ''
-        htm1 = htm.attr('list', randomID)
-        htm2 = $('#' + id + ' datalist').clone().attr('id', randomID)
-        // htm3 = '<a class="btn btn-danger mt-repeater-add"><i class="fa fa-plus" onClick= 'addRelaSelect()'></i></a>'
-        $('#' + id).append('</br>').append(htm1[0]).append(htm2[0])
+
+        // let htm: any = []
+        // let htm1 = ''
+        // let htm2 = ''
+        // // let htm3 = ''
+        // htm = $('#' + id + ' input').clone()
+        // htm[0].value = ''
+        // htm1 = htm.attr('list', randomID)
+        // htm2 = $('#' + id + ' datalist').clone().attr('id', randomID)
+        // var htm3 = "<a #selRomBtn class='btn btn-danger mt-repeater-remove' (click)='delIns(randomID)'><i class='fa fa-plus'></i></a>"
+        // htm3 = '<a class="btn btn-danger mt-repeater-add"><i class="fa fa-plus"></i></a>'
+        let com = this.cfr.resolveComponentFactory(dynSelComponent)
+        this.dynSel.createComponent(com)
+        console.log(this.dynSel.createComponent(com))
     }
 
+
+    //删除模型实例关系list
+    delIns(id: number) {
+        console.log(id)
+    }
     //保存新建模型实例
     saveInstance(ind: number) {
         if (ind == 1) {
@@ -608,11 +695,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //导入 1属性 2实例
     importModule(ind: number, flag: boolean, event: any) {
-        if (ind = 1) {
+        if (ind == 1) {
             this.upFile1 = flag
             this.fileList = event.target.files
             console.log(this.fileList)
-        } else {
+        } else if (ind == 2) {
             //实例
             this.upFile2 = flag
             this.fileList = event.target.files
@@ -643,6 +730,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 } else {
                     alert(data['message'])
                     this.upFile1 = false
+                    $('#closeUpload1').click()
                 }
             })
         } else {
@@ -655,6 +743,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 } else {
                     alert(data['message'])
                     this.upFile2 = false
+                    $('#closeUpload2').click()
                 }
             })
         }
@@ -723,5 +812,26 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     }
                 })
         }
+    }
+
+    //获取所有role
+    getAllRole(id?: string) {
+        let ID = ''
+        if (id == undefined) {
+            ID = ''
+        } else {
+            ID = id
+        }
+        let url = 'attributesGroup/getRole.do?attributesGroupID=' + ID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.allRole = data['data']
+            }
+        })
+    }
+
+    //接受子组件的选中role
+    getSelOpn(event: any) {
+        console.log(event)
     }
 }

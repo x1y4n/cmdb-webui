@@ -53,41 +53,51 @@
                         <table class="table table-hover" style="width:600px">
                             <tbody>
                                 <tr>
-                                    <td> 模型名称 </td>
-                                    <td colspan="3"> <input style="height:34px;text-indent:15px" type="text" name='moduleName' (focus)='tip(1)'
-                                            maxLength="8" [(ngModel)]='modelInfo.moduleName' required="required" />
-                                        <span *ngIf='flag1'>只能输入字母数字和下划线</span>
+                                    <td>
+                                        <div class="input-group">
+                                            <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型名称</span>
+                                            <input class="form-control input-inline input-right2" type="text" name='moduleName' (focus)='tip(1)' maxLength="8" [(ngModel)]='modelInfo.moduleName'
+                                                required="required" />
+                                            <span class="span-input" *ngIf='flag1'>只能输入字母数字和下划线</span>
+                                        </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td> 所属模型分组 </td>
-                                    <td colspan="3">
-                                        <select *ngIf='newCatBtn' style="width:174px" [(ngModel)]='modelInfo.categoryID' name="categoryName" class="form-control input-inline">
+                                    <td>
+                                        <div class="input-group">
+                                            <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">所属模型分组</span>
+                                            <select *ngIf='newCatBtn' class="form-control input-inline input-right2" [(ngModel)]='modelInfo.categoryID' name="categoryName">
                                             <option *ngFor='let category of categorys;let j of index' [value]="category.categoryID">{{category.categoryName}}</option>
                                              <!--selected="categoryID != ''?category.categoryID==categoryID:j==0?true:false"-->
                                 </select>
-                                        <button *ngIf='newCatBtn' type="button" (click)='showNewCategory()' class='btn btn-primary btn-sm' style="margin-left:8px">新建分组</button>
-                                        <span *ngIf='showNewCat'>
-                                        <input type="text" style="height:34px;text-indent:10px" placeholder="请输入分组名称" name="categoryName" [(ngModel)]='categoryName' required="required"/>
+                                            <button *ngIf='newCatBtn' type="button" (click)='showNewCategory()' class='btn btn-sm blue-btn' style="margin-left:8px;margin-top: 6px">新建分组</button>
+                                            <span *ngIf='showNewCat'>
+                                        <input type="text" class="form-control input-inline input-right2" placeholder="请输入分组名称" name="categoryName" [(ngModel)]='categoryName' required="required"/>
                                         <i class="glyphicon glyphicon-ok" style="cursor:pointer;margin-left:4px" (click)='newCategory()'></i>
                                         <i class="glyphicon glyphicon-remove" style="cursor:pointer;margin-left:4px" (click)='cancelNewCategory()'></i>
                                         </span>
+                                        </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td> 模型编号 </td>
-                                    <td colspan="3"> <input style="height:34px;text-indent:15px" [(ngModel)]='modelInfo.moduleNum' maxLength="16"
-                                            (focus)='tip(2)' type="text" name='moduleNum' required="required" />
-                                        <span *ngIf='flag2'>只能输入字母和数字</span>
+                                    <td>
+                                        <div class="input-group">
+                                            <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型编号</span>
+                                            <input class="form-control input-inline input-right2" [(ngModel)]='modelInfo.moduleNum' maxLength="16" (focus)='tip(2)' type="text"
+                                                name='moduleNum' required="required" />
+                                            <span class="span-input" *ngIf='flag2'>只能输入字母和数字</span>
+                                        </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td> 模型图标 </td>
-                                    <td colspan="3">
-                                        <select style="width:174px" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName" class="form-control input-inline">
+                                    <td>
+                                        <div class="input-group">
+                                            <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型图标</span>
+                                            <select class="form-control input-inline input-right2" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName">
                                                 <option *ngFor="let groupInfo of iconGroupInfo" [value]="groupInfo['imageGroupID']"> {{groupInfo['imageGroupName']}} </option>
                                             </select>
-                                        <span style="display:inline-block;width:200px"> 已选择图标：{{this.iconName}} </span>
+                                            <span class="span-input" style="display:inline-block;width:200px"> 已选择图标：{{this.iconName}} </span>
+                                        </div>
                                     </td>
                                 </tr>
                                 <tr>

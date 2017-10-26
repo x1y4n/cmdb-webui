@@ -30,18 +30,18 @@ export class CmdbService {
     }
 
     // //取得cookie中session
-    getSessionID() {
-        // return new Promise(function (resolve, reject) {
-        let arrCookie = document.cookie.split("; ")
-        for (let i in arrCookie) {
-            let arr = arrCookie[i].split('=')
-            if (arr[0] == 'sessionID') {
-                return this.session = arr[1]
-                // resolve(arr[1])
-            }
-        }
-        // })
-    }
+    // getSessionID() {
+    //     // return new Promise(function (resolve, reject) {
+    //     let arrCookie = document.cookie.split("; ")
+    //     for (let i in arrCookie) {
+    //         let arr = arrCookie[i].split('=')
+    //         if (arr[0] == 'sessionID') {
+    //             return this.session = arr[1]
+    //             // resolve(arr[1])
+    //         }
+    //     }
+    //     // })
+    // }
 
 
     loginError(data: any) {
@@ -107,7 +107,7 @@ export class CmdbService {
     getDataByFullUrl(url: string): Observable<any> {
 
         var headers = new Headers()
-        this.session = this.getSessionID()
+        // this.session = this.getSessionID()
         // headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http
             // .get(config.mockServer + url + '')
@@ -120,7 +120,7 @@ export class CmdbService {
         var headers = new Headers();
         // headers.append('Content-Type', 'application/vnd.ms-excel;charset=utf-8');
         // headers.append("Content-Type", "application/x-www-form-urlencoded");
-        this.option = new RequestOptions({ headers: headers, responseType: 3});
+        this.option = new RequestOptions({ headers: headers, responseType: 3 });
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, this.option)
