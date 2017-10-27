@@ -1,14 +1,14 @@
 <div class="portlet-body" style="padding:10px">
     <div class="input-group">
-        <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> 用户角色</span>
+        <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> {{title}}</span>
         <select class="bs-select form-control" [(ngModel)]='selRole' (change)='addOption()'>
-        <option value=""> 请选择用户角色</option>
-        <option *ngFor='let opns of allRole' [value]="opns.RoleID">{{opns.RoleName}}</option>
+        <option value=""> 请选择{{selTitle}}</option>
+        <option *ngFor='let opns of all' [value]="opns[param2]">{{opns[param1]}}</option>
     </select>
     </div>
 
 
 </div>
 <div>
-    <span class="tag label label-info" *ngFor='let seltab of tabss'>{{seltab.RoleName}} <i class="glyphicon glyphicon-remove" (click)='delSelTab(seltab)'></i></span>
+    <span class="tag label label-info span-tab" *ngFor='let seltab of seled'>{{seltab[param1]}} <i class="glyphicon glyphicon-remove" (click)='delSelTab(seltab)'></i></span>
 </div>

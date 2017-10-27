@@ -159,8 +159,8 @@
                     </div>
                 </div>
             </div>
-            <div class="portlet-body" style="padding:0px">
-                <div class="table-scrollable">
+            <div class="portlet-body" style="padding:0px;height: 85%">
+                <div class="table-scrollable" style="overflow-y: auto;height: 96%;">
                     <table style="text-align:center;overflow-x:auto" class="table table-hover">
                         <thead>
                             <tr>
@@ -273,7 +273,8 @@
                     <div class="mt-element-list" style="width:34%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
                         <div class="mt-list-container list-simple ext-1">
                             <ul>
-                                <li *ngFor='let group of attrGroup' class="mt-list-item list-items" (click)='getAllRole(group.attributesGroupID)' [value]='group.attributesGroupID'>
+                                <li *ngFor='let group of attrGroup' style="border-left: none" [ngClass]="{'selectLi':selGp == group.attributesGroupID}" class="mt-list-item"
+                                    (click)='getAllRole(group.attributesGroupID)' [value]='group.attributesGroupID'>
                                     <span *ngIf='upAttrGroup'> {{group.attributesGroupName}} 
                                     <i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group)' ></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group)'></i></span>
@@ -281,7 +282,7 @@
                                     <i style="cursor:pointer" class="glyphicon glyphicon-ok" (click)='saveAGN(2,group.attributesGroupID,text.value)'></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-remove" (click)='cancelEditAGN()'></i></span>
                                 </li>
-                                <li class="mt-list-item list-items">
+                                <li class="mt-list-item" style="border-left: none">
                                     <i style="cursor:pointer" class="icon-plus"></i>
                                     <span>
                                                 <a  style="text-decoration: none;font-size: small;" (click)='addAttrGroup()'>添加属性分组</a>
@@ -297,7 +298,8 @@
                     </div>
                     <!--role选择-->
                     <div style="width:64%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden">
-                        <cmdb-tabselector [tabss]='allRole' (selOption)='getSelOpn($event)'></cmdb-tabselector>
+                        <cmdb-tabselector [param1]="'RoleName'" [param2]="'RoleID'" [title]="'用户角色'" [seled]='selRole' [all]='allRole' [selTitle]="'用户角色'"
+                            (selOption)='getSelOpn($event)'></cmdb-tabselector>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -401,13 +403,13 @@
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">新建模型实例</h4>
                 </div>
-                <div class="modal-body" style="height:570px;width:100%">
+                <div class="modal-body" style="height:570px;width:100%;overflow: auto">
                     <form>
                         <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
                         <span (click)='newModInsFlag=2' [ngClass]="{'selRelaIns':newModInsFlag==2}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 关联模型 </span>
                         <ng-container *ngIf='newModInsFlag==1'>
                             <ng-container *ngFor='let row of this.data'>
-                                <div class="input-group" style="margin:6px" [ngSwitch]="row.attributesType"><span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> {{row.attributesName}}</span>
+                                <div class="input-group" style="margin:6px" [ngSwitch]="row.attributesType"><span class="input-group-addon input-left" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2"> {{row.attributesName}}</span>
                                     <input class="form-control input-inline input-right2" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="12" *ngSwitchCase="'STRING'"
                                         type='text' [name]="row.instanceColumnName" />
                                     <input class="form-control input-inline input-right2" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="12" *ngSwitchCase="'INTEGER'"
@@ -433,7 +435,7 @@
                         </ng-container>
                         <!--模型实例关系定义-->
                         <ng-container *ngIf='newModInsFlag==2'>
-                            <p *ngFor='let rela of relaData;let i=index' [id]='rela.ralationshipID'>
+                            <!--<p *ngFor='let rela of relaData;let i=index' [id]='rela.ralationshipID'>
                                 {{rela.ralationshipTypeName}}
                                 <input class="form-control input-inline" placeholder="请输入或选择模型" [attr.list]="randomId[i]" name="newModuleInsRela" />
                                 <datalist [id]="randomId[i]">
@@ -442,8 +444,12 @@
                                 <a *ngIf="rela.limitCoditionName=='1 v N'||rela.limitCoditionName=='N v N'" class="btn btn-danger mt-repeater-add">
                                 <i class="fa fa-plus" (click)='addRelaSelect(rela.ralationshipID)'></i>
                             </a>
-                            </p>
-                            <div #dynSel></div>
+                            </p>-->
+                            <!--<div #dynSel></div>-->
+                            <div *ngFor='let rela of relaData;let i=index'>
+                                <cmdb-tabselector [param1]="'name'" [title]="rela.ralationshipTypeName" [param2]="'id'" [seled]='' [all]='relaIns[rela.ralationshipModule]'
+                                    (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></cmdb-tabselector>
+                            </div>
                         </ng-container>
                     </form>
                 </div>

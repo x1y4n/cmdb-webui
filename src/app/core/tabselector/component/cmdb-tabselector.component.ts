@@ -11,62 +11,67 @@ import { Subscription } from 'rxjs/Subscription';
 })
 export class CmdbTabselectorComponent implements OnInit {
 
-    @Input()
-    tabss: Array<any> = []
 
     @Output()
     selOption: EventEmitter<any> = new EventEmitter<any>()
 
 
-    //全部角色
-    allRole: Array<any> = []
+    //全部下拉数据
+    @Input()
+    all: Array<any> = []
+    //初始化带过来的已经选中
+    @Input()
+    seled: Array<any> = []
 
     //选中role
     selRole: any = []
+
+    @Input()
+    selTitle: string = ''
+    @Input()
+    title: string = ''
+
+    @Input()
+    param1: string = ''
+    @Input()
+    param2: string = ''
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
     ngOnInit() {
-        this.getAllRole()
+
     }
 
 
     //选中option
     addOption() {
         console.log(this.selRole)
-        for (let j = 0; j < this.tabss.length; j++) {
-            if (this.selRole == this.tabss[j]['RoleID']) {
-                //有重复贴纸
+        for (let tab of this.seled) {
+            if (tab[this.param2] == this.selRole) {
                 return false
-            } else {
-                for (let i = 0; i < this.allRole.length; i++) {
-                    if (this.allRole[i]['RoleID'] == this.selRole) {
-                        this.tabss.push(this.allRole[i])
-                        this.selOption.emit(this.tabss)
-                    }
-                }
             }
         }
+
+        for (let role of this.all) {
+            if (role[this.param2] == this.selRole) {
+                this.seled.push(role)
+                console.log(this.seled)
+                this.selOption.emit(this.seled)
+                console.log(this.seled)
+            }
+        }
+
     }
 
     delSelTab(params: any) {
-        for (let i = 0; i < this.tabss.length; i++) {
-            if (this.tabss[i].RoleID == params['RoleID']) {
-                this.tabss.splice(i, 1)
-                this.selOption.emit(this.tabss)
+        for (let i = 0; i < this.seled.length; i++) {
+            if (this.seled[i][this.param2] == params[this.param2]) {
+                this.seled.splice(i, 1)
+                this.selOption.emit(this.seled)
             }
         }
     }
 
-    //获取所有role
-    getAllRole() {
-        let url = 'attributesGroup/getRole.do?attributesGroupID=' + ''
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.allRole = data['data']
-            }
-        })
-    }
 
 }  
