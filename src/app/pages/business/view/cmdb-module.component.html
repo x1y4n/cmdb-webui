@@ -130,7 +130,8 @@
                 </div>
             </div>
             <div *ngIf='relaTabFlag==2' style="height:500px;  background-color:white;padding:0px">
-                <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance" (event)="getSelectedModuleID($event)"></zork-topo>
+                <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"
+                    (event)="getSelectedModuleID($event)"></zork-topo>
             </div>
         </div>
 
@@ -263,31 +264,31 @@
     <div class="modal fade" id="editAttrGroup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="width:600px;height:700px">
-                <div class="modal-header">
+                <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">编辑属性分组</h4>
                 </div>
                 <div class="modal-body" style="height:570px;width:100%">
                     <!--分组列表-->
-                    <div class="mt-element-list" style="width:40%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
+                    <div class="mt-element-list" style="width:34%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
                         <div class="mt-list-container list-simple ext-1">
                             <ul>
-                                <li *ngFor='let group of attrGroup' class="mt-list-item" (click)='getAllRole(group.attributesGroupID)' [value]='group.attributesGroupID'>
+                                <li *ngFor='let group of attrGroup' class="mt-list-item list-items" (click)='getAllRole(group.attributesGroupID)' [value]='group.attributesGroupID'>
                                     <span *ngIf='upAttrGroup'> {{group.attributesGroupName}} 
                                     <i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group)' ></i>
-                                    <i style="cursor:pointer" class="glyphicon glyphicon-trash"></i></span>
-                                    <span *ngIf='selEditGp==group.attributesGroupID'> <input [(ngModel)]='editAGName' class="form-control input-inline" maxlength="12" type='text' />
-                                    <i style="cursor:pointer" class="glyphicon glyphicon-ok" (click)='saveNewAG()'></i>
+                                    <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group)'></i></span>
+                                    <span *ngIf='selEditGp==group.attributesGroupID'> <input #text class="form-control input-inline" maxlength="12" type='text' />
+                                    <i style="cursor:pointer" class="glyphicon glyphicon-ok" (click)='saveAGN(2,group.attributesGroupID,text.value)'></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-remove" (click)='cancelEditAGN()'></i></span>
                                 </li>
-                                <li class="mt-list-item">
+                                <li class="mt-list-item list-items">
                                     <i style="cursor:pointer" class="icon-plus"></i>
                                     <span>
-                                                <a (click)='addAttrGroup()'>添加属性分组</a>
+                                                <a  style="text-decoration: none;font-size: small;" (click)='addAttrGroup()'>添加属性分组</a>
                                             </span>
                                     <span *ngIf='newAttrGroup'>
                                         <input #text class="form-control input-inline" maxlength="12" type='text' />
-                                        <i style="cursor:pointer" class="glyphicon glyphicon-ok" (click)='saveNewAG(text.value)' ></i>
+                                        <i style="cursor:pointer" class="glyphicon glyphicon-ok" (click)='saveAGN(1,text.value)' ></i>
                                         <i style="cursor:pointer" class="glyphicon glyphicon-remove" (click)='newAttrGroup=false' ></i>                                        
                                         </span>
                                 </li>
@@ -295,8 +296,8 @@
                         </div>
                     </div>
                     <!--role选择-->
-                    <div style="width:50%;border:#0077D2 1px solid;height:400px;float:right;overflow:auto">
-                        <cmdb-tabselector [allOption]='allRole' (selOption)='getSelOpn($event)'></cmdb-tabselector>
+                    <div style="width:64%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden">
+                        <cmdb-tabselector [tabss]='allRole' (selOption)='getSelOpn($event)'></cmdb-tabselector>
                     </div>
                 </div>
                 <div class="modal-footer">

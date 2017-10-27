@@ -22,7 +22,7 @@ declare var $: any;
 export class CmdbModuleComponent implements OnInit, OnChanges {
 
     @Output() event = new EventEmitter();
-  @ViewChild('dynSel', { read: ViewContainerRef })
+    @ViewChild('dynSel', { read: ViewContainerRef })
     protected dynSel: ViewContainerRef;
 
     uploader: FileUploader = new FileUploader({
@@ -121,7 +121,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //编辑属性组名
     editAGName: object = {}
     //选择编辑的组
-    selEditGp: string = ''
+    selEditGp: string = '999'
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private cfr: ComponentFactoryResolver) {
         this.isOninit = 1
 
@@ -210,41 +210,60 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //编辑属性分组
     editAttrGroup() {
+        this.selEditGp = '999'
         this.getAttrGroup()
-        this.getAllRole()
     }
 
     //新增属性分组
     addAttrGroup() {
         this.newAttrGroup = true
     }
-    //保存属性分组
-    saveNewAG(name?: string) {
-        console.log(name)
-        let newName = ''
-        if (name == undefined || name == '') {
+    //保存属性组名
+    saveAGN(ind: number, parm: any, parm2?: any) {
+        let url = ''
+        if (ind == 2) {
             //编辑保存
-            newName = name
+            url = 'attributesGroup/modifyAttributesGroupName.do?attributesGroupID=' + parm + '&attributesGroupName=' + parm2
         } else {
-            newName = this.editAGName['attributesGroupName']
+            url = 'attributesGroup/attributesGroup/addAttributesGroup.do?attributesGroupName=' + parm
         }
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                alert('保存属性组名成功')
+                this.getAttrGroup()
+            } else {
+                alert(data['message'])
+            }
+        })
     }
     //编辑属性分组名
     editAGN(params: any) {
         this.upAttrGroup = false
-        this.editAGName = params
-        this.selEditGp = params
+        this.editAGName = params.attributesGroupName
+        this.selEditGp = params.attributesGroupID
     }
     //退出编辑属性分组名
     cancelEditAGN() {
         this.editAGName = {}
         this.upAttrGroup = true
-        this.selEditGp = ''
+        this.selEditGp = '999'
     }
     //退出编辑属性定义
     cancelEdit() {
         this.show = 1
         this.showData()
+    }
+    //删除属性分组
+    delAGN(params: any) {
+        let url = 'attributesGroup/deleteAttributesGroup.do?attributesGroupID=' + params['attributesGroupID']
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                alert('删除属性分组成功')
+                this.getAttrGroup()
+            } else {
+                alert(data['message'])
+            }
+        })
     }
 
     //新建属性定义
@@ -381,38 +400,42 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.relaData = data['data'];
 
             if (data["code"] == "000000") {
-                if(this.relaData.length>0){
+                if (this.relaData.length > 0) {
                     console.log(JSON.stringify(this.relaData))
-                    this.topoGraphSelected = {"topologyJson":[{
-                                "id": "module_"+this.relaData[0].selectedModuleID,
-                                "parent": null,
-                                "image": this.relaData[0].selectedModuleImagePath,
-                                "state": "0",
-                                "element": "node",
-                                "name": this.relaData[0].selectedModule
-                        }]}
-                    for(let i=0;i<this.relaData.length;i++){
+                    this.topoGraphSelected = {
+                        "topologyJson": [{
+                            "id": "module_" + this.relaData[0].selectedModuleID,
+                            "parent": null,
+                            "image": this.relaData[0].selectedModuleImagePath,
+                            "state": "0",
+                            "element": "node",
+                            "name": this.relaData[0].selectedModule
+                        }]
+                    }
+                    for (let i = 0; i < this.relaData.length; i++) {
                         let element: any;
-                        element = {"id": "module_"+(this.relaData[i].ralationshipModuleID==this.relaData[i].selectedModuleID?this.relaData[i].ralationshipModuleID+"_self":this.relaData[i].ralationshipModuleID),
-                                "parent": null,
-                                "image": this.relaData[i].ralationshipModuleImagePath,
-                                "state": "0",
-                                "element": "node",
-                                "name": this.relaData[i].ralationshipModule};
+                        element = {
+                            "id": "module_" + (this.relaData[i].ralationshipModuleID == this.relaData[i].selectedModuleID ? this.relaData[i].ralationshipModuleID + "_self" : this.relaData[i].ralationshipModuleID),
+                            "parent": null,
+                            "image": this.relaData[i].ralationshipModuleImagePath,
+                            "state": "0",
+                            "element": "node",
+                            "name": this.relaData[i].ralationshipModule
+                        };
                         this.topoGraphSelected.topologyJson.push(element);
                         element = {
-                                "id": "link"+this.relaData[i].ralationshipID,
-                                "name":this.relaData[i].ralationshipTypeName,
-                                "arrow": this.relaData[i].ralationshipLevelName=="上级关系"?"10":"01",
-                                "style":null,
-                                "from": "module_"+this.relaData[i].selectedModuleID,
-                                "to": "module_"+(this.relaData[i].ralationshipModuleID==this.relaData[i].selectedModuleID?this.relaData[i].ralationshipModuleID+"_self":this.relaData[i].ralationshipModuleID),
-                                "element": "link",
-                            };
+                            "id": "link" + this.relaData[i].ralationshipID,
+                            "name": this.relaData[i].ralationshipTypeName,
+                            "arrow": this.relaData[i].ralationshipLevelName == "上级关系" ? "10" : "01",
+                            "style": null,
+                            "from": "module_" + this.relaData[i].selectedModuleID,
+                            "to": "module_" + (this.relaData[i].ralationshipModuleID == this.relaData[i].selectedModuleID ? this.relaData[i].ralationshipModuleID + "_self" : this.relaData[i].ralationshipModuleID),
+                            "element": "link",
+                        };
                         this.topoGraphSelected.topologyJson.push(element);
                     }
                     console.log(JSON.stringify(this.topoGraphSelected));
-                    this.relaTabFlag==0||this.relaTabFlag==2?this.relaTabFlag = 2:this.relaTabFlag = 1;
+                    this.relaTabFlag == 0 || this.relaTabFlag == 2 ? this.relaTabFlag = 2 : this.relaTabFlag = 1;
                 }
             } else {
                 alert("获取当前模型关系出现异常！");
@@ -435,11 +458,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
     }
 
- 
+
     //更新当前选择的模型ID，切换拓扑显示内容，同时改变模型选择数及对应的属性和关系等内容
-    getSelectedModuleID(selectedModuleID:any){
-        if(selectedModuleID.indexOf("module_")>=0){
-            this.tabInfos = selectedModuleID.substring(7,selectedModuleID.length);
+    getSelectedModuleID(selectedModuleID: any) {
+        if (selectedModuleID.indexOf("module_") >= 0) {
+            this.tabInfos = selectedModuleID.substring(7, selectedModuleID.length);
             this.event.emit(this.tabInfos);
         }
     }
@@ -815,14 +838,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //获取所有role
-    getAllRole(id?: string) {
-        let ID = ''
-        if (id == undefined) {
-            ID = ''
-        } else {
-            ID = id
-        }
-        let url = 'attributesGroup/getRole.do?attributesGroupID=' + ID
+    getAllRole(id: string) {
+        let url = 'attributesGroup/getRole.do?attributesGroupID=' + id
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.allRole = data['data']
@@ -832,6 +849,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //接受子组件的选中role
     getSelOpn(event: any) {
-        console.log(event)
+        console.log('in' + event)
     }
 }
