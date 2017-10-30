@@ -1,4 +1,4 @@
-<div class="page-sidebar" [style.height.px]='pageHeight' style="background-color:#ffffff;width:225px;box-shadow:2px 2px 8px">
+<div *ngIf='navShowOrNot==true' class="page-sidebar" [style.height.px]='pageHeight' style="background-color:#ffffff;width:225px;box-shadow:2px 2px 8px">
     <ul class="page-sidebar-menu" data-keep-expanded="false" style="padding-top: 20px">
         <li>
             <!-- SIDEBAR USERPIC -->
@@ -9,6 +9,9 @@
             <div class="profile-usertitle" style="margin-top:50px">
                 <span class="user-name"> {{this.userName}} </span>
                 <span (click)='checkoutlog()'><a  class="user-logout"> 退出</a></span>
+            </div>
+            <div style="text-align: center">
+                <span (click)='navToggle(false)'> <img style="zoom:50%" src="../../../../../src/assets/img/lm/left btn.png"></span>
             </div>
         </li>
         <li *ngFor="let tab of tabs" class="nav-item" name="Foot" routerLinkActive="active">
@@ -27,6 +30,46 @@
                     <img style="zoom:60%" *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
                     <img style="zoom:60%" *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
                     <img style="zoom:60%" *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">&nbsp;&nbsp;{{tab.name}}
+                </div>
+            </a>
+        </li>
+        <li>
+            <a class="nav-item" style="border:none" href="#responsive" data-toggle="modal">
+                        <img style="zoom:60%" src="../../../../../src/assets/img/lm/settings.png">
+                    </a>
+        </li>
+    </ul>
+</div>
+
+<!--收缩后-->
+<div *ngIf='navShowOrNot==false' class="page-sidebar" [style.height.px]='pageHeight' style="background-color:#ffffff;width:60px;box-shadow:2px 2px 8px">
+    <ul class="page-sidebar-menu" data-keep-expanded="false" style="padding-top: 20px">
+        <li>
+            <!-- SIDEBAR USERPIC -->
+            <div style="margin:30px 0" class="profile-userpic">
+                <img style="width:40px;height:40px" src="../../../../../src/assets/img/lm/profile_user.jpg" class="img-responsive" alt="">                </div>
+            <!-- END SIDEBAR USERPIC -->
+            <!-- SIDEBAR USER TITLE -->
+            <div class="profile-usertitle" style="margin-top:50px">
+                <span (click)='navToggle(true)'> <img style="zoom:50%" src="../../../../../src/assets/img/lm/right btn.png"></span>
+            </div>
+        </li>
+        <li *ngFor="let tab of tabs" class="nav-item" name="Foot" routerLinkActive="active">
+            <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
+                <div [ngSwitch]="tab.name">
+                    <img style="zoom:60%" *ngSwitchCase="'资源总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
+                </div>
+            </a>
+        </li>
+        <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
+            <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
+                <div [ngSwitch]="tab.name">
+                    <img style="zoom:60%" *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
+                    <img style="zoom:60%" *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
                 </div>
             </a>
         </li>

@@ -83,10 +83,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     newModuleInsRela: object = {}
     //新建模型实例tab页
     newModInsFlag: number = 1
-    //随机数做dataList的id
-    randomId: Array<number> = []
-    //与之关联关系id arr
-    relaShipID: Array<any> = []
     //实例编辑模型
     editModuleIns: object = {}
 
@@ -105,7 +101,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     //关联模型实例
     relaIns: object = []
     //保存新建编辑实例
-    saveInsArr: Array<any> = []
+    saveInsArr: object = {}
+
+    //保存属性分组对应role
+    saveRole: Array<any> = []
 
     //实例拓扑/模型拓扑区分字段
     moduleOrInstance: string;
@@ -225,6 +224,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     //编辑属性分组
     editAttrGroup() {
         this.selEditGp = '999'
+        this.saveRole = []
         this.getAttrGroup()
     }
 
@@ -245,6 +245,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
             if (data['code'] == '000000') {
                 alert('保存属性组名成功')
                 this.getAttrGroup()
+                this.newAttrGroup = false
             } else {
                 alert(data['message'])
             }
@@ -262,6 +263,28 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
         this.upAttrGroup = true
         this.selEditGp = '999'
     }
+    //保存属性分组
+    saveAttrGp() {
+        //当前属性id
+        if (this.saveRole == []) {
+            alert('请选择相应用户')
+        } else {
+            let url = 'attributesGroup/modifyAttributesGroup.do?attributesGroupID=' + this.selGp
+            let param = 'roleIDArray=' + this.saveRole.toString()
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                if (data['code'] == '000000') {
+                    alert('属性分组修改成功')
+                    $('#editAttrGroup').modal('hide')
+                    this.getAttrGroup()
+                    this.saveRole = []
+                } else {
+                    alert(data['message'])
+                }
+            })
+        }
+    }
+
+
     //退出编辑属性定义
     cancelEdit() {
         this.show = 1
@@ -285,6 +308,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
         let obj = {
             "attributesName": '',
             "attributesType": '',
+            'attributesGroupID': 0,
             "createTime": new Date().valueOf(),
             "createUser": "admin",
             "isCode": false,
@@ -582,25 +606,19 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
         this.newModuleIns = {
             "moduleID": this.tabInfos
         }
-        this.relaShipID = []
         this.relaIns = []
-        //此随机数用于第一次页面显示的selectID
-        for (let j = 0; j < this.relaData.length; j++) {
-            this.randomId[j] = Math.random()
-        }
         //遍历出所有关联模型的id和模型的1对V等关系。拿着id去查关联模型下所有实例,拿到实例的名字
         for (let i in this.relaData) {
             let obj: object = {}
             obj['id'] = this.relaData[i]['ralationshipID']
             obj['name'] = this.relaData[i]['ralationshipModule']
-            this.relaShipID.push(obj)
-            this.findInsById(this.relaData[i]['ralationshipModuleID'], this.relaData[i]['ralationshipModule'])
+            this.findInsById(this.relaData[i]['ralationshipModuleID'], this.relaData[i]['ralationshipModule'], this.relaData[i]['ralationshipID'])
         }
 
     }
 
     //根据模型id查实例
-    findInsById(id: any, name: any) {
+    findInsById(id: any, name: any, ralashipID: any) {
         let url = 'instance/queryInstance.do?moduleID=' + id + '&pageSize=99999&pageNum=1'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
@@ -609,6 +627,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
                     let obj: object = []
                     obj['name'] = data['data']['resultSet'][j]['名称']
                     obj['id'] = data['data']['resultSet'][j]['ID']
+                    obj['ralationshipID'] = ralashipID
                     arr[j] = obj
                     obj = []
                 }
@@ -617,26 +636,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
 
             }
         })
-    }
-
-    //当1vN或NvN时 add实例list
-    addRelaSelect(id: string) {
-        //随机数用于新建的selectid
-        let randomID = Math.random()
-
-        // let htm: any = []
-        // let htm1 = ''
-        // let htm2 = ''
-        // // let htm3 = ''
-        // htm = $('#' + id + ' input').clone()
-        // htm[0].value = ''
-        // htm1 = htm.attr('list', randomID)
-        // htm2 = $('#' + id + ' datalist').clone().attr('id', randomID)
-        // var htm3 = "<a #selRomBtn class='btn btn-danger mt-repeater-remove' (click)='delIns(randomID)'><i class='fa fa-plus'></i></a>"
-        // htm3 = '<a class="btn btn-danger mt-repeater-add"><i class="fa fa-plus"></i></a>'
-        let com = this.cfr.resolveComponentFactory(dynSelComponent)
-        this.dynSel.createComponent(com)
-        console.log(this.dynSel.createComponent(com))
+        // console.log(this.relaIns)
     }
 
 
@@ -646,41 +646,21 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     }
     //保存新建模型实例
     saveInstance(ind: number) {
+        for (let rela of this.relaData) {
+            if (rela['limitCoditionName'] == "N v 1" || rela['limitCoditionName'] == "1 v 1") {
+                if (this.saveInsArr[rela['ralationshipID']].length > 1) {
+                    alert('该模型只能有一个实例与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系')
+                    return false
+                }
+            }
+        }
         if (ind == 1) {
             //新建实例
-
-            // let resArr: Array<any> = []
-            // //判断重复选择关系实例
-            // for (let i in this.relaShipID) {
-            //     let res: Array<any> = []
-            //     res = $('#' + this.relaShipID[i]['id']).children('input')
-            //     for (let j = 0; j < res.length; j++) {
-            //         let obj: object = {}
-            //         obj['ralationshipID'] = this.relaShipID[i]['id']
-            //         for (let k in this.relaIns[this.relaShipID[i]['name']]) {
-            //             if (res[j].value == this.relaIns[this.relaShipID[i]['name']][k]['name']) {
-            //                 obj['instanceID'] = this.relaIns[this.relaShipID[i]['name']][k]['id']
-            //             }
-            //         }
-            //         resArr.push(obj)
-            //     }
-            //     for (let m in resArr) {
-            //         for (let n in resArr) {
-            //             if (m != n) {
-            //                 if (resArr[m]['instanceID'] == resArr[n]['instanceID']) {
-            //                     alert('不可选择重复实例')
-            //                     return false
-            //                 }
-            //             }
-            //         }
-            //     }
-            // }
             //发送请求保存新建的实例
             let url = 'instance/addInstance.do?'
-            let params = 'instance=' + JSON.stringify(this.newModuleIns) + '&relationship=' + JSON.stringify(resArr)
+            let params = 'instance=' + JSON.stringify(this.newModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
-                    this.relaShipID = []
                     this.relaIns = []
                     alert('新增实例成功')
                     $('#newModalInstance').modal('hide')
@@ -707,6 +687,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
 
     //编辑实例
     editInstance(ins: any) {
+        this.newModInsFlag = 1
         for (let i in this.data) {
             this.editModuleIns[this.data[i]['instanceColumnName']] = ins[this.data[i]['attributesName']]
         }
@@ -856,7 +837,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     getAllRole(id?: string) {
         let url = ''
         if (id == undefined) {
-            url = 'attributesGroup/getRole.do?attributesGroupID=' + ''
+            url = 'attributesGroup/getRole.do?'
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.allRole = data['data']
@@ -875,11 +856,25 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
 
     //接受子组件的选中role
     getSelOpn(event: any) {
+        if (event.length > 0) {
+            this.saveRole = []
+            for (let eve of event) {
+                this.saveRole.push(eve['RoleID'])
+            }
+        } else {
+            this.saveRole = []
+        }
         // console.log('in' + event)
     }
-    //接受子组件的选中rale
+    //接受子组件的选中raletionship
     getSelRale(event: any) {
-        console.log('inin' + event)
-        this.saveInsArr = event
+        let arr = []
+        if (event.length > 0) {
+            for (let eve of event) {
+                arr.push(eve['id'])
+            }
+            this.saveInsArr[event[0]['ralationshipID']] = arr
+            // console.log(this.saveInsArr)
+        }
     }
 }
