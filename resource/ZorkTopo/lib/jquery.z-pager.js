@@ -46,11 +46,12 @@
 			var opts = _v.data("options");
 			var cells = '';
 				for(var i=0;i<_data.length;i++){
-					cells += '<div class="cc_cells"><div class="imgDiv" id=\"'+_data[i].moduleID+'_'+_data[i].ID+'\" style="width:15%; "></div>';
-					cells += '<div style="width:15%; ">'+_data[i].ID+'</div>';
-					cells += '<div style="width:35%; ">'+_data[i].CreateTime+'</div>';
-					cells += '<div style="width:35%; ">'+_data[i].CreateUser+'</div>';
-					cells += '</div>';
+					var createTime = ""==_data[i].CreateTime?"":new Date(parseInt(_data[i].CreateTime)).toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
+					cells += '<tr style="border-bottom:1px solid blue"><td><div class="imgDiv" id=\"'+_data[i].moduleID+'_'+_data[i].ID+'\" style="width:15%; margin-left:5%;"></td>';
+					cells += '<td style="width:20%; ">'+_data[i].名称+'</td>';
+					cells += '<td style="width:15%; ">'+_data[i].CreateUser+'</td>';
+					cells += '<td style="width:50%; ">'+createTime+'</td>';
+					cells += '</tr>';
 				}
 			if(opts.htmlBox===''||(typeof(opts.htmlBox)!=='Obeject')){
 				var abx = _v.prev();
@@ -58,9 +59,9 @@
 					var d = '<div class="pagerHtmlWrap"></div>';
 					_v.before(d);
 				}
-				_v.prev().html(cells);
+				_v.prev().html('<table style="width:100%;">'+cells+'</table>');
 			}else{
-				opts.htmlBox.html(cells);
+				opts.htmlBox.html('<table style="width:100%;">'+cells+'</table>');
 			}
 			//为每个实例添加可以拖动的图标
 			for(var i=0;i<_data.length;i++){

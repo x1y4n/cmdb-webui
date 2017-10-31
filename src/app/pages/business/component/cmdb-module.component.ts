@@ -162,6 +162,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAttrGroup()
             this.upFile1 = false
             this.upFile2 = false
+            this.show = 2
         }
 
     }
