@@ -29,6 +29,9 @@ export class CmdbNavComponent implements OnInit {
     new2password: string = "";
     error: string;
 
+    //nav收缩
+    navShowOrNot: boolean = true
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private renderer: Renderer) { }
 
     ngOnInit() {
@@ -92,7 +95,10 @@ export class CmdbNavComponent implements OnInit {
     }
     ]
 
-
+    //nav  show or not
+    navToggle(flag: boolean) {
+        this.navShowOrNot = flag
+    }
 
     //登出
     checkoutlog() {

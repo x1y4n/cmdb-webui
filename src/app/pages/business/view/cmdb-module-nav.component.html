@@ -65,7 +65,7 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">所属模型分组</span>
+                                            <span class="input-group-addon input-left" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2">所属模型分组</span>
                                             <select *ngIf='newCatBtn' class="form-control input-inline input-right2" [(ngModel)]='modelInfo.categoryID' name="categoryName">
                                             <option *ngFor='let category of categorys;let j of index' [value]="category.categoryID">{{category.categoryName}}</option>
                                              <!--selected="categoryID != ''?category.categoryID==categoryID:j==0?true:false"-->
