@@ -24,7 +24,7 @@ export class CmdbTabselectorComponent implements OnInit {
     seled: Array<any> = []
 
     //选中role
-    selRole: any = []
+    selRole: string = '000'
 
     @Input()
     selTitle: string = ''
@@ -40,7 +40,7 @@ export class CmdbTabselectorComponent implements OnInit {
 
     }
     ngOnInit() {
-        this.selRole = ''
+        this.selRole = '000'
     }
 
 
@@ -49,7 +49,7 @@ export class CmdbTabselectorComponent implements OnInit {
         console.log(this.selRole)
         for (let tab of this.seled) {
             if (tab[this.param2] == this.selRole) {
-                this.selRole = ''
+                this.selRole = '000'
                 return false
             }
         }
@@ -60,11 +60,11 @@ export class CmdbTabselectorComponent implements OnInit {
                 console.log(this.seled)
                 this.selOption.emit(this.seled)
                 console.log(this.seled)
-                this.selRole = ''
+                this.selRole = '000'
                 return false
             }
         }
-        this.selRole = ''
+        this.selRole = '000'
 
     }
 
@@ -73,10 +73,11 @@ export class CmdbTabselectorComponent implements OnInit {
             if (this.seled[i][this.param2] == params[this.param2]) {
                 this.seled.splice(i, 1)
                 this.selOption.emit(this.seled)
-                this.selRole = ''
+                this.selRole = '000'
                 return
             }
         }
+        this.selRole = '000'
     }
 
 

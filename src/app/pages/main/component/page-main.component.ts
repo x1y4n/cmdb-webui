@@ -2,7 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 @Component({
 
-    templateUrl: './../view/page-main.component.html'
+    templateUrl: './../view/page-main.component.html',
+    styles: [`
+        .navTogg{
+            margin-left:-170px
+        }
+    `]
 })
 export class PageMainComponent implements OnInit {
 
@@ -14,8 +19,14 @@ export class PageMainComponent implements OnInit {
 
     userid: string;
 
+    //传递navstyle
+    navChange: boolean = true
     constructor(private route: ActivatedRoute) {
 
+    }
+
+    changeStyle(navChange: boolean) {
+        this.navChange = navChange
     }
 
     ngOnInit() {
