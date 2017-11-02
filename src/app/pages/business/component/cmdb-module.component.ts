@@ -643,6 +643,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     newModalInstance() {
         this.saveInsArr = {}
         this.newModInsFlag = 1
+        this.newModuleIns={}
         this.newModuleIns = {
             "moduleID": this.tabInfos
         }
@@ -798,9 +799,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         console.log(param, val)
         //验证数字
         if (param.attributesType == 'INTEGER') {
-            (/^[0-9]*$/.test(val)) ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+            ((/^[0-9]*$/.test(val)) && val != '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
         } else {
-            (/^-?\d+\.\d+$/.test(val)) ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+            ((/^-?\d+\.\d+$/.test(val)) && val != '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
         }
     }
 
