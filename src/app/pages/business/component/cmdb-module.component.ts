@@ -206,7 +206,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAttrGroup()
             this.upFile1 = false
             this.upFile2 = false
-			this.show = 2			this.selectPage = 1        }
+            this.show = 2
+            this.selectPage = 1
+        }
 
     }
 
@@ -235,7 +237,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //切换tab
     showOrNot(state: number) {
 
-        state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : (this.curPage = 1, this.getmoduleInstance())
+        state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : (this.curPage = 1, this.showData(), this.getmoduleInstance())
         this.show = state
         this.upFile1 = false
         this.upFile2 = false
@@ -642,7 +644,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     newModalInstance() {
         this.saveInsArr = {}
         this.newModInsFlag = 1
-        this.newModuleIns={}
+        this.newModuleIns = {}
+        this.validInsFlag = ''
         this.newModuleIns = {
             "moduleID": this.tabInfos
         }
@@ -747,7 +750,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //编辑实例
     editInstance(ins: any) {
         this.saveInsArr = {}
+        this.editModuleIns = {}
         this.newModInsFlag = 1
+        this.validInsFlag = ''
         let url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + ins['ID']
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
@@ -798,9 +803,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         console.log(param, val)
         //验证数字
         if (param.attributesType == 'INTEGER') {
-            ((/^[0-9]*$/.test(val)) && val != '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+            ((/^[0-9]*$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
         } else {
-            ((/^-?\d+\.\d+$/.test(val)) && val != '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+            ((/^-?\d+\.\d+$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
         }
     }
 
@@ -962,12 +967,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //接受子组件的选中raletionship
     getSelRale(event: any) {
         let arr = []
-        if (event.length > 0) {
+        if (event.length == 0) {
+            this.saveInsArr = {}
+        } else {
             for (let eve of event) {
                 arr.push(eve['id'])
             }
             this.saveInsArr[event[0]['ralationshipID']] = arr
-            // console.log(this.saveInsArr)
+
         }
+
     }
 }
