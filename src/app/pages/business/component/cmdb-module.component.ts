@@ -170,7 +170,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
             this.getAttrGroup()
             this.upFile1 = false
             this.upFile2 = false
-			this.show = 2			this.selectPage = 1        }
+			this.show = 2			
+            this.selectPage = 1        }
 
     }
 

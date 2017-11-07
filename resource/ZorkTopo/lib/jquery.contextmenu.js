@@ -54,7 +54,8 @@ jQuery.fn.contextPopup = function(menuData) {
         }
         row.find('span').text(item.label);
         if (item.action) {
-          row.find('span').click(function(){ item.action(e); });
+          var i = item.label.replace(/[^0-9]/ig,""); 
+          row.find('span').click(function(){ item.action(i); });
         }
       } else {
         $('<li class="' + settings.seperatorClass + '"></li>').appendTo(menu);
