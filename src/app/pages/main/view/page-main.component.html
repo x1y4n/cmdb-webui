@@ -4,9 +4,11 @@
     <div class="clearfix"></div>
     <div class="page-container page-sidebar-fixed" style="margin-top:0">
         <div style="position:fixed">
-            <cmdb-nav></cmdb-nav>
+            <cmdb-nav (navTog)='changeStyle($event)'></cmdb-nav>
         </div>
     </div>
-    <router-outlet></router-outlet>
+    <div [ngClass]="{'navTogg':navChange==false}">
+        <router-outlet></router-outlet>
+    </div>
     <cmdb-footer></cmdb-footer>
 </div>

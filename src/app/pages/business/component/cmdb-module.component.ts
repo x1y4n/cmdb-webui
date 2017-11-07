@@ -19,7 +19,7 @@ declare var $: any;
     templateUrl: '../view/cmdb-module.component.html',
     styleUrls: ['./style.css']
 })
-export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
+export class CmdbModuleComponent implements OnInit, OnChanges {
 
     @Output() event = new EventEmitter();
     @ViewChild('dynSel', { read: ViewContainerRef })
@@ -42,7 +42,23 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     show: number = 1;
 
     //模型数据
-    data: Array<any>;
+    data: Array<any> = [{
+        "attributesGroupID": 0,
+        "attributesGroupName": '',
+        "attributesID": 0,
+        "attributesName": '',
+        "attributesType": '',
+        "createTime": 0,
+        "createUser": '',
+        "instanceColumnName": '',
+        "isCode": false,
+        "isRequired": false,
+        "islabel": false,
+        "issable": true,
+        "length": '',
+        "level": '',
+        "moduleID": ''
+    }]
 
     //接父组件传来的tabid
     @Input()
@@ -74,7 +90,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
 
     //模型实例数据
     moduleInst: Array<any> = []
-    moduleInstance: Array<any> = []
+    moduleInstance: object = { "pageCount": 1, "currPage": 1, "rowCount": 0, "resultSet": [] }
     //模型实例Name
     moduleInstanceName: Array<any> = []
     //新建模型实例
@@ -85,6 +101,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     newModInsFlag: number = 1
     //实例编辑模型
     editModuleIns: object = {}
+    //验证实例输入
+    validInsFlag: string = ''
 
     //模型实例分页
     curPage: number = 1
@@ -102,6 +120,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     relaIns: object = []
     //保存新建编辑实例
     saveInsArr: object = {}
+    //编辑属性实例关系
+    editAttrInsRela: Array<any> = []
 
     //保存属性分组对应role
     saveRole: Array<any> = []
@@ -147,13 +167,28 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
             });
 
     }
-    ngAfterViewInit() {
-        $('#my_multi_select1').multiSelect()
-    }
+
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
         if (this.tabInfos && this.tabInfos != undefined) {
+            this.data = [{
+                "attributesGroupID": 0,
+                "attributesGroupName": '',
+                "attributesID": 0,
+                "attributesName": '',
+                "attributesType": '',
+                "createTime": 0,
+                "createUser": '',
+                "instanceColumnName": '',
+                "isCode": false,
+                "isRequired": false,
+                "islabel": false,
+                "issable": true,
+                "length": '',
+                "level": '',
+                "moduleID": ''
+            }]
             this.moduleInstance = []
             this.show = 2
             this.isOninit = 2
@@ -162,6 +197,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
             this.topoGraphSelected = null
             this.moduleOrInstance = 'module'
             this.type = 'view'
+            this.showData()
             this.cancelEdit()
             this.getModuleRale()
             this.getmoduleInstance()
@@ -171,8 +207,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
             this.upFile1 = false
             this.upFile2 = false
 			this.show = 2			
-            this.selectPage = 1        }
-
+			this.selectPage = 1
+        }
     }
 
     //显示模型属性数据
@@ -200,7 +236,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     //切换tab
     showOrNot(state: number) {
 
-        state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : (this.curPage = 1, this.getmoduleInstance())
+        state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : (this.curPage = 1, this.showData(), this.getmoduleInstance())
         this.show = state
         this.upFile1 = false
         this.upFile2 = false
@@ -307,10 +343,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     addNewAttr() {
         let obj = {
             "attributesName": '',
+            "instanceColumnName": ' ',
             "attributesType": '',
             'attributesGroupID': 0,
+            "attributesGroupName": "公共属性",
             "createTime": new Date().valueOf(),
             "createUser": "admin",
+            "attributesID": '',
             "isCode": false,
             "isRequired": false,
             "islabel": false,
@@ -602,7 +641,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
 
     //新建模型实例
     newModalInstance() {
+        this.saveInsArr = {}
         this.newModInsFlag = 1
+        this.newModuleIns = {}
+        this.validInsFlag = ''
         this.newModuleIns = {
             "moduleID": this.tabInfos
         }
@@ -642,13 +684,26 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
 
     //删除模型实例关系list
     delIns(id: number) {
+        if (confirm('确定删除此实例吗?')) {
+            let url = 'instance/deleteInstance.do?moduleID' + this.tabInfos + '&instanceID=' + id
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    alert('删除实例成功')
+                    this.getmoduleInstance()
+                } else {
+                    alert(data['message'])
+                }
+            })
+
+        }
+
         console.log(id)
     }
     //保存新建模型实例
     saveInstance(ind: number) {
         for (let rela of this.relaData) {
             if (rela['limitCoditionName'] == "N v 1" || rela['limitCoditionName'] == "1 v 1") {
-                if (this.saveInsArr[rela['ralationshipID']].length > 1) {
+                if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
                     alert('该模型只能有一个实例与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系')
                     return false
                 }
@@ -664,6 +719,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
                     this.relaIns = []
                     alert('新增实例成功')
                     $('#newModalInstance').modal('hide')
+                    this.showData()
                     this.getmoduleInstance()
                 } else {
                     alert(data['message'])
@@ -674,12 +730,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
             //编辑实例
             console.log(this.editModuleIns)
             let url = 'instance/modifyInstance.do?moduleID=' + this.tabInfos
-            this.CmdbService.postDataByFullUrl(url, this.editModuleIns).subscribe(data => {
+            let params = 'instance=' + JSON.stringify(this.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr)
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     alert('修改实例成功')
                     $('#editModalInstance').modal('hide')
+                    this.showData()
                     this.getmoduleInstance()
-                    this.editModuleIns = []
+                    this.editModuleIns = {}
+                } else {
+                    alert(data['message'])
+                    // this.saveInsArr = {}
                 }
             })
         }
@@ -687,7 +748,32 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
 
     //编辑实例
     editInstance(ins: any) {
+        this.saveInsArr = {}
+        this.editModuleIns = {}
         this.newModInsFlag = 1
+        this.validInsFlag = ''
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + ins['ID']
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.editAttrInsRela = data['data']
+                let arr = []
+                for (let attIns of this.editAttrInsRela) {
+                    for (let i = 0; i < attIns['instance'].length; i++) {
+                        arr[i] = attIns['instance'][i]['id']
+                    }
+                    this.saveInsArr[attIns['ralationshipID']] = arr
+                }
+            }
+        })
+        //遍历出对应id下所有实例
+        for (let i in this.relaData) {
+            let obj: object = {}
+            obj['id'] = this.relaData[i]['ralationshipID']
+            obj['name'] = this.relaData[i]['ralationshipModule']
+            this.findInsById(this.relaData[i]['ralationshipModuleID'], this.relaData[i]['ralationshipModule'], this.relaData[i]['ralationshipID'])
+        }
+
+
         for (let i in this.data) {
             this.editModuleIns[this.data[i]['instanceColumnName']] = ins[this.data[i]['attributesName']]
         }
@@ -708,6 +794,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
                     return false
                 }
             })
+        }
+    }
+
+    //实例验证
+    validateIns(param: any, val: string) {
+        console.log(param, val)
+        //验证数字
+        if (param.attributesType == 'INTEGER') {
+            ((/^[0-9]*$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+        } else {
+            ((/^-?\d+\.\d+$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
         }
     }
 
@@ -869,12 +966,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges, AfterViewInit {
     //接受子组件的选中raletionship
     getSelRale(event: any) {
         let arr = []
-        if (event.length > 0) {
+        if (event.length == 0) {
+            this.saveInsArr = {}
+        } else {
             for (let eve of event) {
                 arr.push(eve['id'])
             }
             this.saveInsArr[event[0]['ralationshipID']] = arr
-            // console.log(this.saveInsArr)
+
         }
+
     }
 }

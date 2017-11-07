@@ -53,6 +53,11 @@ export class CmdbNavComponent implements OnInit {
 
 
     }
+
+    //nav收缩展开
+    @Output()
+    navTog: EventEmitter<any> = new EventEmitter<any>()
+
     @Input()
     url: string
     @Input()
@@ -98,6 +103,7 @@ export class CmdbNavComponent implements OnInit {
     //nav  show or not
     navToggle(flag: boolean) {
         this.navShowOrNot = flag
+        this.navTog.emit(flag)
     }
 
     //登出

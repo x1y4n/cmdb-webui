@@ -31,7 +31,7 @@
     border:2px #262626 solid;
 }
 .selRelaIns{
-    border-bottom:1px #0000ff solid;
+    border-bottom:2px #0077D2 solid;
 }
 .selectLi{
     background-color:#d0d0d0;
@@ -52,7 +52,20 @@
 .input-right2{
     width: 200px;margin-left: -2px
 }
+.input-ins-right{
+    width: 164px;margin-bottom:5px; 
+    top: -2px
+}
 .span-input{
     margin: 8px
+}
+.legends{
+    font-size: medium;
+    background-color: #0077D2;
+    margin-bottom: 24px;
+    padding: 6px;
+    color: white;
+    position: relative;
+    top: 16px;
 }
 
