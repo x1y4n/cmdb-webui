@@ -220,10 +220,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAttrGroup()
             this.upFile1 = false
             this.upFile2 = false
-            this.show = 2
-            this.selectPage = 1
+			this.show = 2			
+			this.selectPage = 1
         }
-
     }
 
     //显示模型属性数据

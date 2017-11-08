@@ -31,7 +31,6 @@ function getInstanceListByModules(obj) {
             moduleIDs += $(obj).parent().parent().find("li[class='active']").eq(i).find("input").val()+",";
         }        
     }
-    console.log("moduleIDs= "+moduleIDs);
     searchInstanceList(moduleIDs);
 }
 
@@ -48,12 +47,14 @@ function searchInstanceList(moduleIDs,pageNum){
 }
 
 //获取当前实例最多可选层级
-function getRelationshipNum(curInstanceID){
+function getRelationshipNum(curInstanceID,topologyJson){
     var relationshipNums = null;
+    var moduleID = parseInt(curInstanceID.split("_")[0]);
+    var instanceID = parseInt(curInstanceID.split("_")[1]);
     $.ajax({
-                type: 'POST',
-                url: 'http://192.168.1.158:9999/webserver/instance/getRelationshipLevel.do',
-                data: {"instanceID":curInstanceID},
+                type: 'post',
+                url: 'http://192.168.1.158:9999/webserver/consumeGraph/getRelationshipLevel.do',
+                data: {"instanceID":instanceID,"moduleID":moduleID,"topologyJson":topologyJson},
                 async:false,
                 success: function (data) {
                    if (data.code == "000000") {
@@ -85,11 +86,6 @@ function getRelationshipList(curInstanceID,num,derection){
                 dataType: 'json'
             });
     return relationshipList;
-}
-
-//Ctrl+左键单击选择多个可拖曳图标
-function multiSelectImg(image){
-        
 }
 
 demo.Util = {
@@ -911,7 +907,6 @@ demo.Util = {
 
     _createElement: function (network, className, centerLocation, imageSrc, vectorShape, data) {
         var element = null;
-        //Set custom data
         if (data) {
             var nodeNames = data.getData('nodeName').split("%%");
             var ids = data.getData('id').split(",");
@@ -947,11 +942,8 @@ demo.Util = {
                 element.setParent(network.getCurrentSubNetwork());
                 network.getElementBox().add(element);
                 network.getElementBox().getSelectionModel().setSelection(element);
-            })
-            
-        }
-
-        
+            })          
+        }       
     },
     isFullScreenSupported: function () {
         var docElm = document.documentElement;
@@ -1072,7 +1064,6 @@ demo.ARROW_SHAPE_TYPE = ['arrow.standard', 'arrow.delta', 'arrow.diamond', 'arro
 
 demo.Text = function (id) {
     demo.Text.superClass.constructor.call(this, id);
-
     this.setStyle('body.type', 'none');
     this.setStyle('label.font', '10px Arail');
     this.setStyle('label.color', '#0000FF');
@@ -1106,7 +1097,6 @@ TopologyEditor = function () {
 };
 twaver.Util.ext('TopologyEditor', Object, {
     init: function (params) {
-        
         var self = this;
         this.params = params;
 
@@ -1174,40 +1164,50 @@ twaver.Util.ext('TopologyEditor', Object, {
                 //点击右键首先恢复默认鼠标点击事件，避免创建连线的点击事件与右键菜单冲突
                 if(e.which==3){
                     self.network.setDefaultInteractions();
-                }
-                if (self.params.viewType == 'edit'||self.params.viewType == 'new'){
-                    $(e.target).unbind('contextmenu');
-                    var target = self.network.hitTest(e);
-                    if (self.network.getElementBox().getSelectionModel().getLastData()) {
-                        if (target instanceof twaver.vector.ElementUI) {
-                            var currentNodeId = self.network.getElementBox().getSelectionModel().getLastData()._id;
-                            var currentNodeName = self.network.getElementBox().getSelectionModel().getLastData()._name;
-                            //定制右键菜单
-                            var relationshipNums = getRelationshipNum("111");
-                            var upRelationshipNum = parseInt(relationshipNums.upRelationshipNum);
-                            var downRelationshipNum = parseInt(relationshipNums.downRelationshipNum);
-                            var rightKeyItems = new Array();
-                            var curItem = "";
-                            for(var i=1;i<=1;i++){
-                                // for(var i=1;i<=upRelationshipNum;i++){
-                                curItem = '{"label":"向上'+i+'级","action":'+function(){self.getCurInstanceRelation(currentNodeId,i,"up")}+'}';
-                                rightKeyItems.push(eval('('+curItem+')'));
+                    if (self.params.viewType == 'edit'||self.params.viewType == 'new'){
+                        $(e.target).unbind('contextmenu');
+                        var target = self.network.hitTest(e);
+                        if (self.network.getElementBox().getSelectionModel().getLastData()) {
+                            if (target instanceof twaver.vector.ElementUI) {
+                                var currentNodeId = self.network.getElementBox().getSelectionModel().getLastData()._id;
+                                var currentNodeName = self.network.getElementBox().getSelectionModel().getLastData()._name;
+                                //定制右键菜单
+                                var topologyJson = new twaver.JsonSerializer(self.box).serialize();
+                                var relationshipNums = getRelationshipNum(currentNodeId,topologyJson);
+                                var upRelationshipNum = parseInt(relationshipNums.upRelationshipNum==null?0:relationshipNums.upRelationshipNum);
+                                var downRelationshipNum = parseInt(relationshipNums.downRelationshipNum==null?0:relationshipNums.downRelationshipNum);
+                                var rightKeyItems = new Array();
+                                var curItem = "";
+                                if(upRelationshipNum<=0&&downRelationshipNum<=0){
+                                    curItem = '{"label":"当前实例未发现其他关系！"}';
+                                    rightKeyItems.push(eval('('+curItem+')'));
+                                }else{
+                                    if(upRelationshipNum>0){
+                                        for(var i=1;i<=upRelationshipNum;i++){
+                                            curItem = '{"label":"向上'+i+'级","action":'+function(j){self.getCurInstanceRelation(currentNodeId,j,"up")}+'}';
+                                            rightKeyItems.push(eval('('+curItem+')'));
+                                        }
+                                        rightKeyItems.push(null);
+                                    }
+                                    if(downRelationshipNum>0){
+                                        for(var i=1;i<=downRelationshipNum;i++){
+                                            curItem = '{"label":"向下'+i+'级","action":'+function(j){self.getCurInstanceRelation(currentNodeId,j,"down")}+'}';
+                                            rightKeyItems.push(eval('('+curItem+')'));
+                                        }
+                                        rightKeyItems.push(null);
+                                    }
+                                    curItem = '{"label":"获取全部关系","action":'+function(){self.getCurInstanceRelation(currentNodeId,"all","all")}+'}';
+                                    rightKeyItems.push(eval('('+curItem+')'));
+                                }
+                                console.log(rightKeyItems)
+                                $(e.target).contextPopup({
+                                        title: '探索关系层级菜单',
+                                        items: rightKeyItems
+                                        });
                             }
-                            rightKeyItems.push(null);
-                            for(var i=1;i<=downRelationshipNum;i++){
-                                curItem = '{"label":"向下'+i+'级","action":function(){getRelationshipList("'+currentNodeId+'",'+i+',"down")}}';
-                                rightKeyItems.push(eval('('+curItem+')'));
+                            if (target instanceof twaver.vector.LabelAttachment) {
+                                console.log('clicked LabelAttachment');
                             }
-                            rightKeyItems.push(null);
-                            curItem = '{"label":"获取全部关系","action":function(){getRelationshipList("'+currentNodeId+'","all","all")}}';
-                            rightKeyItems.push(eval('('+curItem+')'));
-                            $(e.target).contextPopup({
-                                    title: '探索关系层级菜单',
-                                    items: rightKeyItems
-                                    });
-                        }
-                        if (target instanceof twaver.vector.LabelAttachment) {
-                            console.log('clicked LabelAttachment');
                         }
                     }
                 }
@@ -1380,7 +1380,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                     if(this.params.topoGraphSelected[i].element=='node'){
                         imagePath = this.params.topoGraphSelected[i].image;
                         if(imagePathString.indexOf(imagePath)<0){
-                            demo.Util.registerImage("http://192.168.1.158:9999/webserver"+imagePath, true, this.network);
+                            demo.Util.registerImage("http://192.168.1.158:9999/webserver"+imagePath, true,this.network);
                         }
                         imagePathString += imagePath;
                         imagePath = "";
@@ -1615,52 +1615,49 @@ twaver.Util.ext('TopologyEditor', Object, {
 
     //获取所选实例对应层级对应方向的实例及其关系，num和derection同时为all时表示搜索全部，derection可取值up/down/all。注意：获取的关联实例及其关系需要过滤原始topologyJSON中已存在的实例和关系
     getCurInstanceRelation: function(curInstanceID,num,derection){
+        var self = this;
         var topologyJson = new twaver.JsonSerializer(this.box).serialize();
-        var returnJson = [{
-                            "id": "48_5",
-                            "parent": null,
-                            "image": "Router",
-                            "state": "0",
-                            "element": "node",
-                            "name": "关联实例1"
-                        },{
-                            "id": "48_6",
-                            "parent": null,
-                            "image": "Router",
-                            "state": "0",
-                            "element": "node",
-                            "name": "关联实例2"
-                        },{
-                            "id": "48_7",
-                            "parent": null,
-                            "image": "Router",
-                            "state": "0",
-                            "element": "node",
-                            "name": "关联实例3"
-                        },{
-                            "id": "link1",
-                            "name":"关系名称",
-                            "arrow": "10",
-                            "style":"连线样式",
-                            "from": "48_6",
-                            "to": "48_1",
-                            "element": "link",
-                        }]
-        for(var i=0;i<returnJson.length&&JSON.stringify(topologyJson).indexOf('link1')>=0&&JSON.stringify(topologyJson).indexOf('48_1')>=0;i++){
-            this.createTWaverElement(returnJson[i]);
-        }
-        
-        // $.ajax({
-        //     type: 'POST',
-        //     xhrFields:{withCredentials:true},
-        //     url:'http://192.168.1.158:9999/webserver/consumeGraph/getCurInstanceRelation.do',
-        //     data:{"curInstanceID":curInstanceID,"num":num,"derection":derection,"topologyJson":topologyJson},
-        //     success:function(data){
-
-        //     },
-        //     dataType:'json'
-        // }) 
-        this.doLayout();
+        var moduleID = parseInt(curInstanceID.split("_")[0]);
+        var instanceID = parseInt(curInstanceID.split("_")[1]);
+        $.ajax({
+            type: 'POST',
+            xhrFields:{withCredentials:true},
+            url:'http://192.168.1.158:9999/webserver/consumeGraph/getCurInstanceRelation.do',
+            data:{"moduleID":moduleID,"instanceID":instanceID,"num":num,"derection":derection,"topologyJson":topologyJson},
+            success:function(data){
+                if(data.code=="000000"){
+                    console.log(JSON.stringify(topologyJson))
+                    var returnJson = data.data;
+                    var addingElements = new twaver.List();
+                    var imageString = JSON.stringify(topologyJson);
+                    for(var i=0;i<returnJson.length;i++){
+                        if(returnJson[i].element!='link'){
+                            if(returnJson[i].image&&imageString.indexOf(returnJson[i].image)<0){
+                                demo.Util.registerImage("http://192.168.1.158:9999/webserver/icons/"+returnJson[i].image+".png", true, self.network);
+                            }
+                            var element = self.createTWaverElement(returnJson[i]);
+                            imageString += returnJson[i].image;
+                            addingElements.add(element);
+                        }
+                    }
+                    for(var i=0;i<returnJson.length;i++){
+                        if(returnJson[i].element=='link'){
+                            self.createTWaverElement(returnJson[i]);
+                        }
+                    }
+                    var autoLayouterTemp = new twaver.layout.AutoLayouter(self.box); 
+                    autoLayouterTemp.getElements = function(){return addingElements;}
+                    autoLayouterTemp.doLayout("round", function () {
+                        self.network.zoomOverview(true);
+                    });
+                }else{
+                    alertMsg(data.message);
+                }
+                
+            },
+            dataType:'json'
+        }) 
+        // this.doLayout();
     },
     createTWaverElement: function (item) {
         var box = this.box;
@@ -1669,7 +1666,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         if (item.element == 'link') {
             var from = box.getDataById(item.from);
             var to = box.getDataById(item.to);
-            var link = new twaver.Link('link'+item.id,from, to);
+            var link = new twaver.Link(item.id.indexOf('link')<0?('link'+item.id):item.id,from, to);
             // var link = new FlowLink(from, to,item.id);
             if (item.bundleId) link.setStyle('link.bundle.id', item.bundleId);
             link.setStyle('shadow.blur', 10);
@@ -1720,18 +1717,18 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         if (item.element == 'group') {
             var group = new twaver.Group(item.id);
-            group.s('group.fill.color', '#eaf6fd');
+            group.s('group.fill.color', 'white');
             group.s('group.outline.width', 1);
-            group.s('group.outline.color', '#99caea');
+            group.s('group.outline.color', '#226DDD');
             group.s('group.shape', 'roundrect');
             group.s('select.style', 'none');
             group.s('vector.outline.pattern', [1, 0]);
-            group.s('whole.alpha', 0.8);
+            group.s('whole.alpha', 0.5);
             group.s('group.padding', -10);
             group.s('label.position', 'topright.topleft');
 
             group.setExpanded(false);
-            if (item.parent) {
+            if (item.parent&&item.parent.split("_").length==3) {
                 var group_parent = box.getDataById(item.parent);
                 group.setParent(group_parent);
             }
@@ -1740,7 +1737,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         if (item.element == 'subnetwork') {
             var subnetwork = new twaver.SubNetwork(item.id);
-            if (item.parent) {
+            if (item.parent&&item.parent.split("_").length==3) {
                 var group = box.getDataById(item.parent);
                 subnetwork.setParent(group);
             }
@@ -1756,13 +1753,14 @@ twaver.Util.ext('TopologyEditor', Object, {
                 element.setParent(group);
             }
             if (item.image) {
-                element.setImage(item.image.substring(item.image.lastIndexOf('/')+1,item.image.indexOf('.png')));
-                if (item.image == 'group') element.setImage(twaver.Defaults.IMAGE_GROUP);
-                if (item.image == 'subnetwork') element.setImage(twaver.Defaults.IMAGE_SUBNETWORK);
+                element.setImage(demo.Util.getImageName(item.image));
             }
             element.setStyle('font', '3px red "Microsoft Yahei"');
             element.setName(item.name ? item.name : " ");
             box.add(element);
+        }
+        if(item.element!='link'){
+            return element;
         }
     },
     doLayout: function () {

@@ -6,11 +6,9 @@
 			 * @type {Obeject}
 			 */
 			var opts = $.extend({},$.fn.zPager.defaults,options);
-			console.log(JSON.stringify(opts))
 			return $(this).each(function(k,v){
 				var _v = $(v);
 				_v.data("options",opts);
-				console.log(JSON.stringify(_v+"111"+opts.current));
 				methods.pageData(_v, opts.current);
 			})
 		},
@@ -20,12 +18,12 @@
 			 * @type {Obeject}
 			 */
 			var opts = _v.data("options");
-			console.log(JSON.stringify(opts))
 			var t = opts.totalData, p = opts.pageData, ajaxOpts = null;
 			if(opts.ajaxSetData&&(typeof(opts.ajaxSetData)==='boolean')){
 				if(opts.url!=='' && typeof(opts.url)==='string'){
 					ajaxOpts = methods.ajaxData(opts.url, _current);
 					t = opts.totalData = ajaxOpts.total;
+					opts.pageCount = ajaxOpts.pageCount;
 					if(ajaxOpts.rows.length>0){
 						var ishasDataRender = (opts.dataRender && typeof(opts.dataRender)==='function');
 							ishasDataRender ? opts.dataRender(ajaxOpts.rows) : methods.dataRender(_v, ajaxOpts.rows);
@@ -34,11 +32,11 @@
 					$.pageError(2);
 				}
 			}
-			if(t%p === 0){
-                opts.pageCount = parseInt(t/p);
-            }else{
-                opts.pageCount = parseInt(t/p)+1;
-            }
+			// if(t%p === 0){
+            //     opts.pageCount = parseInt(t/p);
+            // }else{
+            //     opts.pageCount = parseInt(t/p)+1;
+            // }
             if(opts.pageCount>0){
             	_v.data("options",opts);
             	methods.pageRender(_v, _current);
@@ -48,11 +46,12 @@
 			var opts = _v.data("options");
 			var cells = '';
 				for(var i=0;i<_data.length;i++){
-					cells += '<div class="cc_cells"><a href=""><span>'+_data[i].id+'-'+Math.random()+'</span>';
-					cells += '<span>'+_data[i].title+'</span>';
-					cells += '<span>'+_data[i].starttime+'</span>';
-					cells += '<span>'+_data[i].endtime+'</span>';
-					cells += '</a></div>';
+					var createTime = ""==_data[i].CreateTime?"":new Date(parseInt(_data[i].CreateTime)).toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
+					cells += '<tr style="border-bottom:1px solid blue"><td><div class="imgDiv" id=\"'+_data[i].moduleID+'_'+_data[i].ID+'\" style="width:15%; margin-left:5%;"></td>';
+					cells += '<td style="width:20%; ">'+_data[i].名称+'</td>';
+					cells += '<td style="width:15%; ">'+_data[i].CreateUser+'</td>';
+					cells += '<td style="width:50%; ">'+createTime+'</td>';
+					cells += '</tr>';
 				}
 			if(opts.htmlBox===''||(typeof(opts.htmlBox)!=='Obeject')){
 				var abx = _v.prev();
@@ -60,9 +59,13 @@
 					var d = '<div class="pagerHtmlWrap"></div>';
 					_v.before(d);
 				}
-				_v.prev().html(cells);
+				_v.prev().html('<table style="width:100%;">'+cells+'</table>');
 			}else{
-				opts.htmlBox.html(cells);
+				opts.htmlBox.html('<table style="width:100%;">'+cells+'</table>');
+			}
+			//为每个实例添加可以拖动的图标
+			for(var i=0;i<_data.length;i++){
+				demo.Util.addDraggableButton(document.getElementById(_data[i].moduleID+'_'+_data[i].ID), _data[i].名称, _data[i].imagePath, 'demo.Img');	
 			}
 		},
 		pageRender: function(_v, _current){
@@ -206,18 +209,19 @@
 			 */
 			var _total = $.fn.zPager.defaults.totalData;
 			return (function(){
-				var parms = {'total':_total,'rows':[]};
+				var parms = {'total':_total,'pageCount':'','rows':[]};
 				$.ajax({
-					url: _url,
-					type: 'get',
-					data: {"page":_current},
+					url: _url+'&pageNum='+_current,
+					type: 'post',
+					data: {},
 	                dataType: 'json',
 	                cache : false,  
         			async : false,
 	                success: function(data) {
-	                	if(data.total && (data.total!==0)){
-	                        parms['total'] = data.total;
-	                        parms['rows'] = data.rows;
+	                	if(data.code=="000000" && (data.data!=null)){
+							parms['total'] = data.data.rowCount;
+	                        parms['pageCount'] = data.data.pageCount;
+	                        parms['rows'] = data.data.resultSet;
 	                	}else{
 	                		$.pageError(3);
 	                	}
@@ -279,7 +283,7 @@
 			 * @param  {[type]} methods[method] [apply this method]
 			 * @return {[type]}                 [return property]
 			 */
-			console.log(JSON.stringify(method))
+			console.log(JSON.stringify(methods[method]))
 			if(methods[method]){
 				return methods[method].apply(this, Array.prototype.slice.call(arguments, 1));
 			}else if(typeof method === 'object' || !method){
@@ -292,11 +296,11 @@
 
 	$.fn.zPager.defaults = {
 		totalData: 10, //数据总条数
-		pageData: 4, //每页数据条数
-		pageCount: 0, //总页数
+		pageData: 2, //每页数据条数
+		pageCount: 2, //总页数
 		current: 1, //当前页码数
-		pageStep: 10, //当前可见最多页码个数
-		minPage: 5, //最小页码数，页码小于此数值则不显示上下分页按钮
+		pageStep: 5, //当前可见最多页码个数
+		minPage: 1, //最小页码数，页码小于此数值则不显示上下分页按钮
 		active: 'current', //当前页码样式
 		prevBtn: 'pg-prev', //上一页按钮
 		nextBtn: 'pg-next', //下一页按钮
