@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
 
 declare var $: any;
+declare var toastr: any;
 @Component({
     selector: 'cmdb-rela-nav',
     templateUrl: './../view/cmdb-rela-nav.component.html',
@@ -30,7 +31,7 @@ export class CmdbRelaNavComponent implements OnInit {
 
     ngOnInit() {
         this.getAllRela()
-        this.pageHeight = document.documentElement.clientHeight - 80
+        this.pageHeight = document.documentElement.clientHeight - 100
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -38,9 +39,24 @@ export class CmdbRelaNavComponent implements OnInit {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = document.documentElement.clientHeight - 80
+                this.pageHeight = document.documentElement.clientHeight - 100
                 // console.log(this.pageHeight);
             });
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+
     }
 
     //获取所有关系类型
@@ -68,10 +84,11 @@ export class CmdbRelaNavComponent implements OnInit {
             let param = 'ralationshipTypeID=' + id
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('删除关系成功')
+                    toastr["success"]("删除关系成功", "模型关系");
                     this.getAllRela()
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "模型关系");
+
                 }
             })
         } else {
@@ -91,14 +108,15 @@ export class CmdbRelaNavComponent implements OnInit {
     saveRela() {
         console.log(this.newRela)
         if (this.newRela['ralationshipTypeName'] == '' || !(/^[\u4e00-\u9fa5]+$/.test(this.newRela['ralationshipTypeName']))) {
-            alert('请输入正确的关系名称')
+            toastr["warning"]("请输入正确的关系名称", "模型关系");
+
         } else {
             let url = 'ralationship/addRalationshipType.do'
             let param = '&addJson=' + JSON.stringify(this.newRela)
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     $("#newRela").modal('hide')
-                    alert('新建关系成功')
+                    toastr["success"]("新建关系成功", "模型关系");
                     this.getAllRela()
                 }
             })

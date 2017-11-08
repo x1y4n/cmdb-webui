@@ -13,11 +13,15 @@ import { IconMainComponent } from './component/icon-main.component';
 import { TopoMainComponent } from './component/topo-main.component';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module';
+import { StoreMainComponent } from './component/store-main.component';
+import { CmdbStoreModule } from '../storehouse/cmdb-store.module';
+
+
 
 @NgModule({
-    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule, FormsModule, ZorkPagingModule,ZorkTopoModule, CmdbRelaModule, CmdbIconModule],
-    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent],
-    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent],
+    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule],
+    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent, StoreMainComponent],
+    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent, StoreMainComponent],
     providers: []
 })
 export class PageMainModule { }

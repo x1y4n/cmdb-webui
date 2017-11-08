@@ -5,6 +5,7 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 declare let config: any;
+declare var toastr: any;
 declare var $: any
 @Component({
     selector: 'cmdb-module-nav',
@@ -90,7 +91,8 @@ export class CmdbModuleNavComponent implements OnChanges {
 
     }
     ngOnInit() {
-        this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+
+        this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
         let url = 'module/getModuleLsit.do?keyword='
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
@@ -100,6 +102,21 @@ export class CmdbModuleNavComponent implements OnChanges {
             }
 
         });
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+
 
         this.getCategory()
         // 页面监听
@@ -108,22 +125,22 @@ export class CmdbModuleNavComponent implements OnChanges {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+                this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
                 console.log(this.pageHeight);
             });
 
     }
 
-    ngOnChanges(){
+    ngOnChanges() {
         for (let i in this.tabs) {
             for (let j in this.tabs[i]['Children']) {
                 if (this.tabs[i]['Children'][j]['moduleID'] == this.tabInfos) {
-                    this.ulShowFlagtype =0;
+                    this.ulShowFlagtype = 0;
                     this.ulShowFlag = this.tabs[i]['CategoryID'];
                 }
             }
         }
-        this.selectModelID = this.tabInfos; 
+        this.selectModelID = this.tabInfos;
     }
 
     //切换tab发送给父 改变选中样式
@@ -157,17 +174,17 @@ export class CmdbModuleNavComponent implements OnChanges {
 
     //tab收缩手撸方法 改变选中样式
     toggleTab(index: any) {
-        if(this.ulShowFlag == index){
-            if(this.ulShowFlagtype == 0){
-                this.ulShowFlagtype =1;
-            }else{
-                this.ulShowFlagtype =0;
+        if (this.ulShowFlag == index) {
+            if (this.ulShowFlagtype == 0) {
+                this.ulShowFlagtype = 1;
+            } else {
+                this.ulShowFlagtype = 0;
             }
-        }else{
+        } else {
             this.ulShowFlag = index
-            this.ulShowFlagtype =0;
+            this.ulShowFlagtype = 0;
         }
-            this.selectCateID = index
+        this.selectCateID = index
     }
 
     //获取模型分组列表
@@ -183,10 +200,6 @@ export class CmdbModuleNavComponent implements OnChanges {
         });
     }
 
-    //显示隐藏tip
-    tip(ind: number) {
-        ind == 1 ? (this.flag1 = true, this.flag2 = false) : (this.flag2 = true, this.flag1 = false)
-    }
 
     //新建或者编辑model
     newOrEditModal(ind: number, tab?: any) {
@@ -239,15 +252,15 @@ export class CmdbModuleNavComponent implements OnChanges {
         //字母数字下划线/^\w+$/
         this.modelInfo['imageID'] = this.iconSelID
         if (this.modelInfo['moduleName'] == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.modelInfo['moduleName']))) {
-            alert('请输入正确的模型名称')
+            toastr["warning"]("请输入正确的模型名称", "新建模型");
             document.getElementsByName("moduleName")[0].focus();
             return false;
         } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleNum']))) {
-            alert('请输入正确的模型编号')
+            toastr["warning"]("请输入正确的模型编号", "新建模型");
             document.getElementsByName("moduleNum")[0].focus();
             return false;
         } else if (this.modelInfo['imageID'] == '') {
-            alert('请选择模型图标')
+            toastr["warning"]("请选择模型图标", "新建模型");
             document.getElementsByName('iconGroupName')[0].focus()
             return false;
         } else {
@@ -259,11 +272,11 @@ export class CmdbModuleNavComponent implements OnChanges {
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
                         $('#newOrEditModal').modal('hide')
-                        alert('保存模型成功')
+                        toastr["success"]("保存模型成功", "新建模型");
                         this.modelInfo = {}
                         this.searchModel('')
                     } else {
-                        alert(data['message'])
+                        toastr["error"](data['message'], "新建模型");
                         this.modelInfo = {}
                     }
 
@@ -272,20 +285,20 @@ export class CmdbModuleNavComponent implements OnChanges {
             } else {
                 //新建
                 if (this.modelInfo['categoryID'] == '' || this.modelInfo['categoryID'] == undefined) {
-                    alert('请选择模型分组')
+                    toastr["warning"]("请选择模型分组", "新建模型");
                     document.getElementsByName("categoryName")[0].focus();
                     return false;
                 } else {
                     let url = 'module/createModule.do?'
                     let params = 'module=' + JSON.stringify(this.modelInfo)
                     this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                        alert('保存模型成功')
+                        toastr["success"]("保存模型成功", "新建模型");
                         if (data["code"] == "000000") {
                             $('#newOrEditModal').modal('hide')
                             this.modelInfo = {}
                             this.searchModel('')
                         } else {
-                            alert(data['message'])
+                            toastr["error"](data['message'], "新建模型");
                             this.modelInfo = {}
                         }
 
@@ -300,6 +313,7 @@ export class CmdbModuleNavComponent implements OnChanges {
 
     //显示新增分组input
     showNewCategory() {
+        this.categoryName = ''
         this.showNewCat = true
         this.newCatBtn = false
     }
@@ -316,19 +330,19 @@ export class CmdbModuleNavComponent implements OnChanges {
             "categoryName": this.categoryName
         }
         if (obj['categoryName'] == '' || obj['categoryName'] == undefined) {
-            alert('组名不可为空')
+            toastr["warning"]("组名不可为空", "模型分组");
         } else {
             let url = 'module/addModuleCategory.do?'
             let params = 'category=' + JSON.stringify(obj)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
-                    alert('新建分组成功')
+                    toastr["success"]("组名不可新建分组成功为空", "模型分组");
                     this.getCategory()
                     this.searchModel()
                     this.showNewCat = false
                     this.newCatBtn = true
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "模型分组");
                 }
 
             });
@@ -341,10 +355,10 @@ export class CmdbModuleNavComponent implements OnChanges {
             let url = 'module/deleteModule.do?moduleID=' + params
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
-                    alert('删除成功')
+                    toastr["success"]("删除成功", "模型分组");
                     this.searchModel('')
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "模型分组");
                 }
 
             });

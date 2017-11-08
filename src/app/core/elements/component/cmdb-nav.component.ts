@@ -67,7 +67,7 @@ export class CmdbNavComponent implements OnInit {
     tabs: any[] = [{
         name: '资源总览',
         // icon:'fa fa-area-chart',
-        link: 'business'
+        link: 'store-main'
     }, {
         name: '维护管理',
         // icon:'fa fa-area-chart',

@@ -7,6 +7,8 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 declare var config: any;
 declare var $: any;
+declare var toastr: any;
+
 @Component({
     selector: 'cmdb-icon',
     templateUrl: './../view/cmdb-icon.component.html',
@@ -66,6 +68,20 @@ export class CmdbIconComponent implements OnInit {
                 this.tabHeight = document.documentElement.clientHeight - 145
                 // console.log(this.pageHeight);
             });
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
     }
 
     //nav改变传递moduleID显示相应模型数据
@@ -120,7 +136,8 @@ export class CmdbIconComponent implements OnInit {
     // 定义事件，上传图标     
     uploadIcon() {
         if (this.iconName == '' || this.iconName == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.iconName))) {
-            alert('请输入正确的图标组名')
+            toastr["warning"]("请输入正确的图标名", "图标");
+
         } else {
             let file: File = this.fileList[0];
             let formData = new FormData();
@@ -136,14 +153,14 @@ export class CmdbIconComponent implements OnInit {
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 if (data['code'] == '000000') {
                     $('#newIconUpload').modal('hide')
-                    alert('上传成功')
+                    toastr["success"]("上传成功", "图标");
                     this.getAllIcon()
                     this.iconName = ''
                     this.upIcon = false
                     this.iconChange.emit(Math.random())
                 } else {
                     $('#newIconUpload').modal('hide')
-                    alert(data['message'])
+                    toastr["error"](data['message'], "图标");
                     this.iconName = ''
                 }
             })
@@ -156,11 +173,11 @@ export class CmdbIconComponent implements OnInit {
             let url = 'moduleImage/delModuleImage.do?imageID=' + id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('图标删除成功')
+                    toastr["success"]("图标删除成功", "图标");
                     this.getAllIcon()
                     this.iconChange.emit(Math.random())
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "图标");
                 }
             })
         }

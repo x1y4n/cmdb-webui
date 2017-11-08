@@ -4,6 +4,8 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Observable } from 'rxjs/Observable';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
+declare var toastr: any;
+
 @Component({
     selector: 'cmdb-rela',
     templateUrl: './../view/cmdb-rela.component.html',
@@ -27,6 +29,20 @@ export class CmdbRelaComponent {
                 this.tabHeight = document.documentElement.clientHeight - 145
                 // console.log(this.pageHeight);
             });
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
     }
 
 }

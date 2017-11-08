@@ -20,7 +20,7 @@
     </div>
     <div class="tab-content" [style.height.px]="tabHeight">
         <!--属性定义-->
-        <div *ngIf='show==1' class="portlet light bordered" id="tab_1" style="height:99%;box-shadow:2px 2px 8px">
+        <div *ngIf='show==1' class="portlet light bordered" id="tab_1" style="height:102%;box-shadow:2px 2px 8px;overflow:auto">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
@@ -83,7 +83,7 @@
         </div>
 
         <!--关系定义-->
-        <div *ngIf='show==2' class="portlet light bordered" id="tab_2" style="height:99%;box-shadow:2px 2px 8px">
+        <div *ngIf='show==2' class="portlet light bordered" id="tab_2" style="height:102%;box-shadow:2px 2px 8px;overflow:auto">
             <div class="portlet-title">
                 <div class="caption" style="float:right;font-size:14px;">
                     <div class="actions">
@@ -375,10 +375,15 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">关系模型名称</span>
-                                            <select [(ngModel)]='newRelaData.ralationshipModuleID' class="form-control input-inline input-right" name="ralationshipModule">
+                                            <span class="input-group-addon input-left" style="padding:0px;background-color:#0077D2;border: 1px solid #0077D2">关系模型名称</span>
+                                            <input [(ngModel)]='newRelaData.ralationshipModuleID' class="form-control input-inline input-right" name="ralationshipModule"
+                                                list="moduleS" />
+                                            <datalist id="moduleS">
+                                                <option *ngFor='let modu of allModule' [value]="modu.moduleName">
+                                            </datalist>
+                                            <!--<select [(ngModel)]='newRelaData.ralationshipModuleID' class="form-control input-inline input-right" name="ralationshipModule">
                                         <option *ngFor='let modu of allModule' [value]="modu.moduleID"> {{modu.moduleName}} </option>
-                                    </select>
+                                    </select>-->
                                         </div>
                                     </td>
                                 </tr>
@@ -403,7 +408,7 @@
     <!--新建模型实例-->
     <div class="modal fade" id="newModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
-            <div class="modal-content" style="width:600px;height:700px">
+            <div class="modal-content" style="width: 800px;height:700px;position: relative;left: -100px;">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">新建模型实例</h4>
@@ -417,12 +422,12 @@
                                 <legend class="legends">{{gp.attributesGroupName}}</legend>
                                 <ng-container *ngFor='let row of this.data'>
                                     <ng-container [ngSwitch]="row.attributesGroupName">
-                                        <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '550px' :row.attributesType === 'TEXT' ? '530px':'274px' }"
+                                        <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                             style="float:left">
                                         <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                             <span *ngIf='row.isRequired' style="float: left;color:red">*</span>
                                         <span *ngIf='!row.isRequired' style="float: left;float:left;visibility:hidden">*</span>
-                                        <span class="input-group-addon input-inline" style="float:left;padding-left: 0px;padding-right: 0px;background-color:#0077D2;border: 1px solid #0077D2;height: 34px;color: white;position: relative;top: -2px;left: 4px;padding-top: 9px;width: 90px;"> {{row.attributesName}}</span>
+                                        <span class="input-group-addon input-inline" style="float:left;padding-left: 0px;padding-right: 0px;background-color:#0077D2;border: 1px solid #0077D2;height: 34px;color: white;position: relative;top: -2px;left: 4px;padding-top: 9px;width: 120px;"> {{row.attributesName}}</span>
                                         <input class="form-control input-inline input-ins-right" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="12"
                                             *ngSwitchCase="'STRING'" type='text' [name]='row.instanceColumnName' />
                                         <input #text class="form-control input-inline input-ins-right" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="12"
@@ -434,9 +439,9 @@
                                         <input class="form-control input-inline input-ins-right" [(ngModel)]='newModuleIns[row.instanceColumnName]' *ngSwitchCase="'DATE'"
                                             type='date' [name]='row.instanceColumnName' />
                                         <input class="form-control input-inline" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
-                                            style="width: 438px;position: relative;top: -2px;float: left;" type='text' [name]='row.instanceColumnName'
+                                            style="width: 585px;position: relative;top: -2px;float: left;" type='text' [name]='row.instanceColumnName'
                                         />
-                                        <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 522px;margin-left: 9px;position: relative;top: -2px;"
+                                        <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;"
                                             [(ngModel)]='newModuleIns[row.instanceColumnName]' cols="50" rows="6" [name]='row.instanceColumnName'></textarea>
                                         <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
                                     是<input value="1" style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
@@ -472,7 +477,7 @@
     <!--编辑模型实例-->
     <div class="modal fade" id="editModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
-            <div class="modal-content" style="width:600px;height:700px">
+            <div class="modal-content" style="width: 800px;height:700px;position: relative;left: -100px;">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">编辑模型实例</h4>
@@ -486,12 +491,12 @@
                                 <legend class="legends">{{gp.attributesGroupName}}</legend>
                                 <ng-container *ngFor='let row of this.data'>
                                     <ng-container [ngSwitch]="row.attributesGroupName">
-                                        <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '550px' :row.attributesType === 'TEXT' ? '530px':'274px' }"
+                                        <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                             style="float:left">
                                         <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                             <span *ngIf='row.isRequired' style="float: left;color:red">*</span>
                                         <span *ngIf='!row.isRequired' style="float: left; float:left;visibility:hidden">*</span>
-                                        <span class="input-group-addon input-inline" style="float:left;padding-left: 0px;padding-right: 0px;background-color:#0077D2;border: 1px solid #0077D2;height: 34px;color: white;position: relative;top: -2px;left: 4px;padding-top: 9px;width: 90px"> {{row.attributesName}}</span>
+                                        <span class="input-group-addon input-inline" style="float:left;padding-left: 0px;padding-right: 0px;background-color:#0077D2;border: 1px solid #0077D2;height: 34px;color: white;position: relative;top: -2px;left: 4px;padding-top: 9px;width: 120px"> {{row.attributesName}}</span>
                                         <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="12"
                                             *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" />
                                         <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="12"
@@ -503,16 +508,16 @@
                                         <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' *ngSwitchCase="'DATE'"
                                             type='date' [name]="row.instanceColumnName" />
                                         <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
-                                            style="width: 438px;position: relative;top: -2px;float: left;" type='text' [name]="row.instanceColumnName"
+                                            style="width: 585px;position: relative;top: -2px;float: left;" type='text' [name]="row.instanceColumnName"
                                         />
-                                        <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 522px;margin-left: 9px;position: relative;top: -2px;"
+                                        <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;"
                                             [(ngModel)]='editModuleIns[row.instanceColumnName]' cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
                                         <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
                                     是<input value="1" style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                            [(ngModel)]='editModuleIns[row.instanceColumnName]' checked='editModuleIns[row.attributesName]==true' type='radio' [name]="row.instanceColumnName"
+                                            [(ngModel)]='editModuleIns[row.instanceColumnName]' checked="editModuleIns[row.attributesName]==true" type='radio' [name]="row.instanceColumnName"
                                         /> 否<input
                                             type='radio'  style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                            value="0" [name]="row.instanceColumnName"  checked='editModuleIns[row.attributesName]==false' [(ngModel)]='editModuleIns[row.instanceColumnName]'
+                                            value="0" [name]="row.instanceColumnName"  checked="editModuleIns[row.attributesName]==false" [(ngModel)]='editModuleIns[row.instanceColumnName]'
                                         /></span>
                                         </span>
                                         <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>

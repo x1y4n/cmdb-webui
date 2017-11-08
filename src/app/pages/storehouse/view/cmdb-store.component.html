@@ -1,0 +1,59 @@
+<div class="portlet-body" style="height:100%">
+    <div style="height:100%">
+        <div class="divShadow" style="float:left;width:16%;height:30%">
+            <Cmdb-fullpie-chart></Cmdb-fullpie-chart>
+        </div>
+        <div class="divShadow" style="float:left;width:17%;height:30%">
+            <Cmdb-pie-chart></Cmdb-pie-chart>
+        </div>
+        <div class="divShadow" style="float:left;width:64%;height:30%;overflow-x:auto">
+            <Cmdb-guage></Cmdb-guage>
+        </div>
+        <div class="divShadow" style="float:left;width:22%;height:69%">
+            <div style="overflow-y:auto;height:100%;overflow-x:hidden">
+                <div class="page-sidebar-wrapper" style="height:100%">
+                    <div class="page-sidebar" style="width: 100%;background-color:#ffffff;overflow-y: auto;">
+                        <div class="nav-top-font"> 资源管理</div>
+                        <div style="height:auto">
+                            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="list-style:none;margin-top:-5px;height:100%">
+                                <li class="sidebar-search-wrapper liPosition" style="margin-bottom: 5px;">
+                                    <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
+                                    <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
+                                    <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
+                                    <form>
+                                        <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                                            <input #text type="text" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
+                                            <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
+                                                <i class="icon-magnifier" style="color:#a2a2a2"></i>
+                                        </span>
+                                        </div>
+                                    </form>
+                                    <!-- END RESPONSIVE QUICK SEARCH FORM -->
+                                    <div class="cleanfix"></div>
+                                </li>
+                                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item liPosition" [ngClass]="{'active':selectICateID == tab1.CategoryID}">
+                                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" (click)='toggleTab(tab1.CategoryID)'>
+                                    <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
+                                    <span class="title">{{tab1.CategoryName}}</span>
+                                    <span class="arrow"></span>
+                                </a>
+                                    <ul *ngIf='ulShowFlag == tab1.CategoryID && ulShowFlagtype==0' class="nav-item" style="list-style: none">
+                                        <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item" style="padding:10px" [ngClass]="{'selectLi':selectModelID == tab2.moduleID}">
+                                            <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
+                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                            <span class="title">{{tab2.moduleName}}</span>
+                                        </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="divShadow" style="float:left;width:76%;height:69%">
+            <cmdb-table></cmdb-table>
+        </div>
+    </div>
+</div>

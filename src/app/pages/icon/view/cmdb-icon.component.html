@@ -18,7 +18,7 @@
         <div class="tab-content" style="text-align:center;">
             <div class="portlet-body" class="row" style="margin:0px">
                 <div *ngFor='let icon of this.iconInUnit' style="margin-top:56px;margin-bottom:0px" class="portlet col-lg-2 col-md-2 col-sm-4 col-xs-6">
-                    <div><img [src]='icon.imagePath' />
+                    <div><img [src]='icon.imagePath' style="height:120px" />
                     </div>
                     <p>{{icon['imageName']}}<i *ngIf='tabInfo!=0' class="icon-trash" style="color:black;cursor:pointer" (click)='delIcon(icon.imageID)'></i></p>
                 </div>
@@ -30,34 +30,34 @@
 <!--上传图标-->
 <div class="modal fade" id="newIconUpload" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
+        <div class="modal-content" style="width:65%">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">上传图标</h4>
             </div>
             <div class="modal-body">
-                <label style="display:inline"> 图标名称：
-                       <input [(ngModel)]='iconName' type="text"  class="form-control" name="newIconName"/>
-                   </label>
+                <div class="input-group">
+                    <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">图标名称：</span>
+                    <input type="text" maxLength="4" style="height:33px" [(ngModel)]='iconName' name="newIconName" />
+                </div>
             </div>
             <div>
-                <a class="fileinput fileinput-new btn btn-default btn-sm" style="padding-left:4px;padding-top:5px;padding-bottom:2px;padding-right:4px;margin-bottom:0px"
+                <a class="fileinput fileinput-new btn btn-default btn-sm" style="border:none;padding-left:4px;padding-top:5px;padding-bottom:2px;padding-right:4px;margin-bottom:0px"
                     data-provides="fileinput">
                                                             <span class="btn btn-file btn-xs">
-                                                                <span class="fileinput-new"> 选择图标&nbsp;<i class="fa fa-trash-o" style="color:red"></i></span>
-                                                                <span class="fileinput-exists"> 修改&nbsp; <i class="fa fa-trash-o" style="color:red"></i></span>
+                                                                <span class="btn btn-sm fileinput-new blue-btn"> 选择图标&nbsp;</span>
+                                                                <span class="fileinput-exists btn btn-sm blue-btn"> 修改&nbsp; </span>
                                                                 <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)"> </span>
                                                             <span class="fileinput-filename"> </span> &nbsp;
                                                             <a href="javascript:;" class="close fileinput-exists" (click)='disUploadBtn(false)' data-dismiss="fileinput"> </a>
                 </a>
                 <span *ngIf='upIcon'>
-                        <button type="button" class="btn btn-success btn-sm" (click)="uploadIcon()">                             
-                                <span class="glyphicon glyphicon-upload"></span> 上传
+                        <button type="button" class="btn btn-sm blue-btn" (click)="uploadIcon()">上传
                 </button>
                 </span>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
             </div>
         </div>
     </div>

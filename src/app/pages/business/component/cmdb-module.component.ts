@@ -8,11 +8,10 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.component'
 import 'rxjs/Observable';
-import { dynSelComponent } from './dyn-sel.component'
 import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
 
 declare var $: any;
-
+declare var toastr: any;
 @Component({
 
     selector: 'cmdb-module',
@@ -22,8 +21,8 @@ declare var $: any;
 export class CmdbModuleComponent implements OnInit, OnChanges {
 
     @Output() event = new EventEmitter();
-    @ViewChild('dynSel', { read: ViewContainerRef })
-    protected dynSel: ViewContainerRef;
+    // @ViewChild('dynSel', { read: ViewContainerRef })
+    // protected dynSel: ViewContainerRef;
 
     uploader: FileUploader = new FileUploader({
         url: "moduleAttributes/importAttribute.do",
@@ -147,24 +146,39 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     selEditGp: string = '999'
     //选中属性组
     selGp: string = ''
-    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private cfr: ComponentFactoryResolver) {
+    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
     }
 
     ngOnInit() {
-        this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
-        this.tabHeight = document.documentElement.clientHeight - 145
+        this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
+        this.tabHeight = document.documentElement.clientHeight - 165
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
             .debounceTime(100) // 以免频繁处理
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
-                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
-                this.tabHeight = document.documentElement.clientHeight - 145
+                this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
+                this.tabHeight = document.documentElement.clientHeight - 165
                 console.log(this.pageHeight);
             });
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+
 
     }
 
@@ -280,11 +294,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                alert('保存属性组名成功')
+                toastr["success"]("保存属性组名成功", "属性分组");
                 this.getAttrGroup()
                 this.newAttrGroup = false
             } else {
-                alert(data['message'])
+                toastr["error"](data['message'], "属性分组");
             }
         })
     }
@@ -304,18 +318,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     saveAttrGp() {
         //当前属性id
         if (this.saveRole == []) {
-            alert('请选择相应用户')
+            toastr["warning"]("请选择相应用户", "属性分组");
         } else {
             let url = 'attributesGroup/modifyAttributesGroup.do?attributesGroupID=' + this.selGp
             let param = 'roleIDArray=' + this.saveRole.toString()
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('属性分组修改成功')
+                    toastr["success"]("属性分组修改成功", "属性分组");
                     $('#editAttrGroup').modal('hide')
                     this.getAttrGroup()
                     this.saveRole = []
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "属性分组")
                 }
             })
         }
@@ -332,10 +346,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let url = 'attributesGroup/deleteAttributesGroup.do?attributesGroupID=' + params['attributesGroupID']
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                alert('删除属性分组成功')
+                toastr["success"]("删除属性分组成功", "属性分组");
                 this.getAttrGroup()
             } else {
-                alert(data['message'])
+                toastr["error"](data['message'], "属性分组");
             }
         })
     }
@@ -367,11 +381,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let checkFlag = false
         for (let i in this.data) {
             if (this.data[i]['attributesName'] == '' || this.data[i]['attributesName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.data[i]['attributesName']))) {
-                alert('请输入正确的属性名')
+                toastr["warning"]("请输入正确的属性名", "新增属性");
                 document.getElementsByName("attributesName")[0].focus();
                 return checkFlag = false
             } else if (this.data[i]['attributesType'] == '' || this.data[i]['attributesType'] == undefined) {
-                alert('属性类型不可为空')
+                toastr["warning"]("属性类型不可为空", "新增属性");
                 document.getElementsByName("attributesType")[0].focus();
                 return checkFlag = false
             } else {
@@ -383,7 +397,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let params = '&attributes=' + JSON.stringify(this.data)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
-                    alert('保存属性成功')
+                    toastr["success"]("保存属性成功", "新增属性");
                     this.showData()
                     this.show = 1
                 } else if (data['code'] == '000002') {
@@ -393,18 +407,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         let params = '&attributes=' + JSON.stringify(this.data)
                         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                             if (data['code'] == '000000') {
-                                alert('保存属性成功')
+                                toastr["success"]("保存属性成功", "新增属性");
                                 this.showData()
                                 this.show = 1
                             } else {
-                                alert(data['message'])
+                                toastr["error"](data['message'], "新增属性");
                             }
                         })
                     } else {
                         return false
                     }
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "新增属性");
                 }
             })
         } else {
@@ -516,7 +530,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.relaTabFlag == 0 || this.relaTabFlag == 2 ? this.relaTabFlag = 2 : this.relaTabFlag = 1;
                 }
             } else {
-                alert("获取当前模型关系出现异常！");
+                toastr["warning"]("获取当前模型关系出现异常！", "获取模型关系");
             }
         })
 
@@ -564,7 +578,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.newRelaData = {
                 "ralationshipTypeID": this.allRelaData[0]['ralationshipTypeID'],
                 "selectedModuleID": this.tabInfos,
-                "ralationshipModuleID": this.allModule[0]['moduleID'],
+                "ralationshipModuleID": this.allModule[0]['moduleName'],
                 "ralationshipLevel": 0,
                 "limitCodition": 0,
                 "isSystemDefined": false
@@ -577,16 +591,21 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //保存新建模型间关系
     saveRela() {
+        for (let modData of this.allModule) {
+            if (modData.moduleName == this.newRelaData['ralationshipModuleID']) {
+                this.newRelaData['ralationshipModuleID'] = modData.moduleID
+            }
+        }
         let url = 'ralationship/addModuleRalaitionship.do'
         let params = 'addJson=' + JSON.stringify(this.newRelaData)
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {
                 $('#newRelaModal').modal('hide')
-                alert('新建模型关系成功')
+                toastr["success"]("新建模型关系成功", "模型关系");
                 this.relaTabFlag = 0;
                 this.getModuleRale()
             } else {
-                alert(data['message'])
+                toastr["error"](data['message'], "模型关系");
             }
         })
     }
@@ -598,10 +617,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
                     this.getModuleRale()
-                    alert('删除成功')
+                    toastr["success"]("删除成功", "模型关系");
                 } else {
-                    alert(data['message'])
-
+                    toastr["error"](data['message'], "模型关系");
                 }
             })
         } else {
@@ -620,7 +638,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //模型实例页分页
     pageChange(selectPage: any) {
-        // alert(selectPage);
         this.selectPage = Number(selectPage);
         this.getmoduleInstance()
     }
@@ -689,10 +706,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let url = 'instance/deleteInstance.do?moduleID' + this.tabInfos + '&instanceID=' + id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('删除实例成功')
+                    toastr["success"]("删除实例成功", "模型实例");
                     this.getmoduleInstance()
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "模型实例");
                 }
             })
 
@@ -705,7 +722,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         for (let rela of this.relaData) {
             if (rela['limitCoditionName'] == "N v 1" || rela['limitCoditionName'] == "1 v 1") {
                 if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
-                    alert('该模型只能有一个实例与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系')
+                    toastr["warning"]('该模型只能有一个实例与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型实例");
                     return false
                 }
             }
@@ -718,12 +735,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.relaIns = []
-                    alert('新增实例成功')
+                    toastr["success"]("新增实例成功", "模型实例");
                     $('#newModalInstance').modal('hide')
                     this.showData()
                     this.getmoduleInstance()
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "模型实例");
                     return false
                 }
             })
@@ -734,14 +751,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let params = 'instance=' + JSON.stringify(this.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('修改实例成功')
+                    toastr["success"]("修改实例成功", "模型实例");
                     $('#editModalInstance').modal('hide')
                     this.showData()
                     this.getmoduleInstance()
                     this.editModuleIns = {}
                 } else {
-                    alert(data['message'])
-                    // this.saveInsArr = {}
+                    toastr["error"](data['message'], "模型实例");
                 }
             })
         }
@@ -757,8 +773,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.editAttrInsRela = data['data']
-                let arr = []
                 for (let attIns of this.editAttrInsRela) {
+                    let arr = []
                     for (let i = 0; i < attIns['instance'].length; i++) {
                         arr[i] = attIns['instance'][i]['id']
                     }
@@ -788,10 +804,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let url = 'instance/deleteInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('删除实例成功')
+                    toastr["success"]("删除实例成功", "模型实例");
                     this.getmoduleInstance()
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "模型实例");
                     return false
                 }
             })
@@ -842,10 +858,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let url = 'moduleAttributes/importAttribute.do?moduleID=' + this.tabInfos
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('上传成功')
+                    toastr["success"]("上传成功", "提示：");
                     this.showData()
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "提示：");
+
                     this.upFile1 = false
                     $('#closeUpload1').click()
                 }
@@ -855,10 +872,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let url = 'instance/importInstance.do?moduleID=' + this.tabInfos
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('上传成功')
+                    toastr["success"]("上传成功", "导入提示：");
                     this.getmoduleInstance()
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "导入提示：");
                     this.upFile2 = false
                     $('#closeUpload2').click()
                 }
@@ -881,7 +898,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         var objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl)
                     } else {
-                        alert(Response['message'])
+                        toastr["error"](Response['message'], "导出提示：");
                     }
                 })
         } else {
@@ -895,7 +912,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         var objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl)
                     } else {
-                        alert(Response['message'])
+                        toastr["error"](Response['message'], "导出提示：");
                     }
                 })
         }
@@ -912,7 +929,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         var objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl)
                     } else {
-                        alert(Response['message'])
+                        toastr["error"](Response['message'], "下载模板提示：");
                     }
                 })
         } else {
@@ -925,7 +942,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         var objectUrl = URL.createObjectURL(blob);
                         window.open(objectUrl)
                     } else {
-                        alert(Response['message'])
+                        toastr["error"](Response['message'], "下载模板提示：");
                     }
                 })
         }
