@@ -87,8 +87,9 @@ export class CmdbIconComponent implements OnInit {
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
         $('.searBar').innerHTML = ''
+        this.getAllIcon()
         if (this.tabInfo == '' || this.tabInfo == undefined) {
-            this.getAllIcon()
+            return
         } else {
             for (let i in this.allIcon) {
                 if (this.allIcon[i]['imageGroupID'] == this.tabInfo) {
@@ -99,7 +100,7 @@ export class CmdbIconComponent implements OnInit {
     }
 
 
-    //获取所有图标组及图标
+    //获取所有图标组及图标 
     getAllIcon(keyword?: string) {
         if (keyword && keyword != undefined) {
             let url = 'moduleImage/getModuleImageList.do?imageGroupID=' + this.tabInfo
@@ -110,7 +111,7 @@ export class CmdbIconComponent implements OnInit {
                 }
             })
         } else {
-            let url = 'moduleImage/getModuleImageList.do?imageName=' + ''
+            let url = 'moduleImage/getModuleImageList.do?imageName=' + '' + '&imageGroupID=' + this.tabInfo
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.allIcon = data['data']
@@ -157,11 +158,14 @@ export class CmdbIconComponent implements OnInit {
                     this.getAllIcon()
                     this.iconName = ''
                     this.upIcon = false
-                    this.iconChange.emit(Math.random())
+                    $('#closeUpIcon').click()
+                    this.iconChange.emit(this.tabInfo)
                 } else {
                     $('#newIconUpload').modal('hide')
                     toastr["error"](data['message'], "图标");
                     this.iconName = ''
+                    $('#closeUpIcon').click()
+                    this.upIcon = false
                 }
             })
         }
@@ -175,7 +179,7 @@ export class CmdbIconComponent implements OnInit {
                 if (data['code'] == '000000') {
                     toastr["success"]("图标删除成功", "图标");
                     this.getAllIcon()
-                    this.iconChange.emit(Math.random())
+                    this.iconChange.emit(this.tabInfo)
                 } else {
                     toastr["error"](data['message'], "图标");
                 }

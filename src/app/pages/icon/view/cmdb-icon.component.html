@@ -2,25 +2,29 @@
     <div class="tabbable-line" style="box-shadow:2px 2px 8px;margin-bottom:10px">
         <div class="nav-top-font2"> 图标管理</div>
     </div>
-    <div [style.height.px]="tabHeight" style="box-shadow:2px 2px 8px">
-        <form>
-            <div class="input-group input-group-sm" style="border:none;float:right;margin-top: 5px;margin-left: 10px;width:40%;margin-right: 20px">
-                <input #text type="text" placeholder="请输入图片名称" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2">
-                <span (click)='getAllIcon(text.value)' class="input-group-addon input-circle-right">
+    <div style="box-shadow: 2px 2px 8px;height: 96%;">
+        <div style='height:55px'>
+            <form>
+                <div class="input-group input-group-sm" style="border:none;float:right;margin-top: 5px;margin-left: 10px;width:40%;margin-right: 20px">
+                    <input #text type="text" placeholder="请输入图片名称" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2">
+                    <span (click)='getAllIcon(text.value)' class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
+                </div>
+            </form>
+            <div style="float:right">
+                <button *ngIf='tabInfo!=0' data-toggle="modal" data-target="#newIconUpload" type="button" style="margin-left:10px;margin:0px"
+                    class="btn btn-primary btn-sm blue-btn"> 上传图标 </button>
             </div>
-        </form>
-        <div style="float:right">
-            <button *ngIf='tabInfo!=0' data-toggle="modal" data-target="#newIconUpload" type="button" style="margin-left:10px;margin-top:10px"
-                class="btn btn-primary btn-sm blue-btn"> 上传图标 </button>
         </div>
         <div class="tab-content" style="text-align:center;">
             <div class="portlet-body" class="row" style="margin:0px">
-                <div *ngFor='let icon of this.iconInUnit' style="margin-top:56px;margin-bottom:0px" class="portlet col-lg-2 col-md-2 col-sm-4 col-xs-6">
-                    <div><img [src]='icon.imagePath' style="height:120px" />
+                <div *ngFor='let icon of this.iconInUnit' style="margin-bottom:40px;width: 145px;height: 120px;float: left;">
+                    <div style="height: 120px;width: 145px">
+                        <img [src]='icon.imagePath' style="height:120px" />
                     </div>
-                    <p>{{icon['imageName']}}<i *ngIf='tabInfo!=0' class="icon-trash" style="color:black;cursor:pointer" (click)='delIcon(icon.imageID)'></i></p>
+                    <p>{{icon['imageName']}}<i *ngIf='tabInfo!=0' class="icon-trash" style="color:black;cursor:pointer;margin-top:8px"
+                            (click)='delIcon(icon.imageID)'></i></p>
                 </div>
             </div>
         </div>
@@ -49,7 +53,7 @@
                                                                 <span class="fileinput-exists btn btn-sm blue-btn"> 修改&nbsp; </span>
                                                                 <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)"> </span>
                                                             <span class="fileinput-filename"> </span> &nbsp;
-                                                            <a href="javascript:;" class="close fileinput-exists" (click)='disUploadBtn(false)' data-dismiss="fileinput"> </a>
+                                                            <a href="javascript:;" id="closeUpIcon" class="close fileinput-exists" (click)='disUploadBtn(false)' data-dismiss="fileinput"> </a>
                 </a>
                 <span *ngIf='upIcon'>
                         <button type="button" class="btn btn-sm blue-btn" (click)="uploadIcon()">上传

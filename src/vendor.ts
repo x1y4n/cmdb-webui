@@ -41,3 +41,4 @@ import "./assets/global/plugins/jquery-multi-select/css/multi-select.css"
 import "./assets/global/plugins/select2/css/select2-bootstrap.min.css"
 import "./assets/global/plugins/bootstrap-toastr/toastr.min.css"
 
+

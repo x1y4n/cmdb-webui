@@ -11,8 +11,10 @@
                 <a class=" " style="text-decoration:none;display:inline-block;width:74%;color:#637185;border-top:none;">
                                             <span class="title">{{rela.ralationshipTypeName}}</span>
                                         </a>
-                <i class="icon-note" style="color:#637185;cursor:pointer"></i>
-                <i class="icon-trash" style="color:#637185;cursor:pointer" (click)='delRela(rela.ralationshipTypeID)'></i>
+                <img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                <img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" (click)='delRela(rela.ralationshipTypeID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                <!--<i *ngIf='rela.isSystemDefined==0' class="icon-note" style="color:#637185;cursor:pointer"></i>
+                <i *ngIf='rela.isSystemDefined==0' class="icon-trash" style="color:#637185;cursor:pointer" (click)='delRela(rela.ralationshipTypeID)'></i>-->
             </li>
         </ul>
     </div>
@@ -41,7 +43,7 @@
                         [(ngModel)]='newRela.isSystemDefined' value='1' />
                     <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">非系统内置</span>
                     <input type="radio" style="width: 50px;display: inline-block;margin-left: -2px;margin-top: 10px;" name="isSystemDefined"
-                        [(ngModel)]='newRela.isSystemDefined' value='0' />
+                        [(ngModel)]='newRela.isSystemDefined' value='0' [checked]="checked" />
                 </div>
                 <!--<p><label for="isSystemDefined"> 系统内置</label>
                     <input type="radio" name="isSystemDefined" [(ngModel)]='newRela.isSystemDefined' value='1' />

@@ -8,7 +8,7 @@ import { CmdbTableComponent } from '../../../core/table/component/cmdb-table.com
 import { CmdbGuageComponent } from '../../../core/chart/component/cmdb-guage.component'
 import { CmdbPieChartComponent } from '../../../core/chart/component/cmdb-pie-chart.component'
 import { CmdbFullPieChartComponent } from '../../../core/chart/component/cmdb-fullpie-chart.component'
-
+import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
 
 declare var $: any;
 @Component({
@@ -32,9 +32,8 @@ export class CmdbStoreComponent implements OnInit {
     ulShowFlag: number
     ulShowFlagtype: number = 1;
 
-    //传递tab改变给父
-    @Output()
-    tabChange: EventEmitter<any> = new EventEmitter<any>()
+    //传选中模型id给子
+    tabInfos: string = ''
 
     ngOnInit() {
         this.getTree()
@@ -56,7 +55,7 @@ export class CmdbStoreComponent implements OnInit {
     }
     //切换tab发送给父 改变选中样式
     tabClick(tabInfos: any, index: any) {
-        this.tabChange.emit(tabInfos)
+        this.tabInfos = tabInfos
         for (let i in this.tabs) {
             if (this.tabs[i].CategoryID == index) {
                 this.selectCateID = index

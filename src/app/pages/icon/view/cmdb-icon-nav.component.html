@@ -10,13 +10,17 @@
                 <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
                 <!-- END RESPONSIVE QUICK SEARCH FORM -->
             </li>
-            <li *ngFor='let icon of this.allIcon' class="nav-item" [ngClass]="{'selectLi':selectID == icon.imageGroupID}" style='list-style:circle'>
+            <li *ngFor='let icon of this.allIcon' class="nav-item" [ngClass]="{'selectLi':selectID == icon.imageGroupID}" style='list-style:circle;padding-right: 15px'>
                 <a style="text-decoration:none;color:#637185;border-top:none;display:inline-block;width:75%" (click)='tabClick(icon.imageGroupID)'>
                                             <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
                                         </a>
-                <i *ngIf='icon.imageGroupID!=0' class="icon-note" style="color:#637185;cursor:pointer;display:inline-block" data-toggle="modal"
+                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" (click)='delIconName(icon.imageGroupID)'
+                    src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" data-toggle="modal" data-target="#editIconGounp"
+                    (click)='editIconName(icon.imageGroupID,icon.imageGroupName)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                <!--<i *ngIf='icon.imageGroupID!=0' class="icon-note" style="color:#637185;cursor:pointer;display:inline-block" data-toggle="modal"
                     data-target="#editIconGounp" (click)='editIconName(icon.imageGroupID,icon.imageGroupName)'></i>
-                <i *ngIf='icon.imageGroupID!=0' class="icon-trash" style="color:#637185;cursor:pointer;display:inline-block" (click)='delIconName(icon.imageGroupID)'></i>
+                <i *ngIf='icon.imageGroupID!=0' class="icon-trash" style="color:#637185;cursor:pointer;display:inline-block" (click)='delIconName(icon.imageGroupID)'></i>-->
             </li>
         </ul>
     </div>

@@ -45,15 +45,17 @@ export class CmdbPieChartComponent implements OnInit, AfterViewInit, OnChanges {
             return;
         }
         this.option = {
-             title: {
+            title: {
                 text: '配置自动化覆盖率',
                 x: 'center'
             },
+            color: ['#037FD6', '#03A9F4'],
             series: [
                 {
                     name: '访问来源',
                     type: 'pie',
                     radius: ['50%', '70%'],
+                    center: ['50%', '40%'],
                     avoidLabelOverlap: false,
                     label: {
                         normal: {

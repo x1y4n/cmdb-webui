@@ -1,5 +1,7 @@
 import { Component, OnInit, AfterViewInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 declare var echarts: any;
+declare var $: any;
+
 @Component({
 
     selector: 'Cmdb-fullpie-chart',
@@ -53,6 +55,7 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
                 trigger: 'item',
                 formatter: "{a} <br/>{b} : {c} ({d}%)"
             },
+            color: ['#037FD6', '#03A9F4'],
             series: [
                 {
                     name: '配置总数',
@@ -86,6 +89,7 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
         };
 
         this.chart.setOption(this.option);
+        $('canvas:parent').attr('margin', '0 auto')
     }
 
     // judge(data: any) {

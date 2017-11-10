@@ -9,6 +9,7 @@ import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.
 import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.component'
 import 'rxjs/Observable';
 import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
+import { SelectInputComponent } from '../../../core/selectInput/component/select-input.component'
 
 declare var $: any;
 declare var toastr: any;
@@ -139,11 +140,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //新增属性分组showornot
     newAttrGroup: boolean = false
     //编辑属性分组showornot
-    upAttrGroup: boolean = true
+    editAttrG: boolean = false
     //编辑属性组名
     editAGName: object = {}
-    //选择编辑的组
-    selEditGp: string = '999'
     //选中属性组
     selGp: string = ''
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
@@ -152,16 +151,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     ngOnInit() {
-        this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
-        this.tabHeight = document.documentElement.clientHeight - 165
+        this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+        this.tabHeight = document.documentElement.clientHeight - 135
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
             .debounceTime(100) // 以免频繁处理
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
-                this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
-                this.tabHeight = document.documentElement.clientHeight - 165
+                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+                this.tabHeight = document.documentElement.clientHeight - 135
                 console.log(this.pageHeight);
             });
         toastr.options = {
@@ -220,8 +219,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAttrGroup()
             this.upFile1 = false
             this.upFile2 = false
-			this.show = 2			
-			this.selectPage = 1
+            this.show = 2
+            this.selectPage = 1
         }
     }
 
@@ -273,7 +272,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //编辑属性分组
     editAttrGroup() {
-        this.selEditGp = '999'
         this.saveRole = []
         this.getAttrGroup()
     }
@@ -283,19 +281,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.newAttrGroup = true
     }
     //保存属性组名
-    saveAGN(ind: number, parm: any, parm2?: any) {
+    saveAGN(ind: number, parm?: any) {
         let url = ''
         if (ind == 2) {
             //编辑保存
-            url = 'attributesGroup/modifyAttributesGroupName.do?attributesGroupID=' + parm + '&attributesGroupName=' + parm2
+            url = 'attributesGroup/modifyAttributesGroupName.do?attributesGroupID=' + this.editAGName['attributesGroupID'] + '&attributesGroupName=' + this.editAGName['attributesGroupName']
         } else {
             url = 'attributesGroup/addAttributesGroup.do?attributesGroupName=' + parm
         }
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 toastr["success"]("保存属性组名成功", "属性分组");
+                this.editAttrG = false
                 this.getAttrGroup()
-                this.newAttrGroup = false
+                this.editAGName = {}
             } else {
                 toastr["error"](data['message'], "属性分组");
             }
@@ -303,15 +302,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //编辑属性分组名
     editAGN(params: any) {
-        this.upAttrGroup = false
-        this.editAGName = params.attributesGroupName
-        this.selEditGp = params.attributesGroupID
+        this.editAttrG = true
+        this.editAGName = {
+            attributesGroupID: params.attributesGroupID,
+            attributesGroupName: params.attributesGroupName
+        }
+
     }
     //退出编辑属性分组名
     cancelEditAGN() {
         this.editAGName = {}
-        this.upAttrGroup = true
-        this.selEditGp = '999'
+        this.editAttrG = false
     }
     //保存属性分组
     saveAttrGp() {
@@ -580,7 +581,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 "ralationshipModuleID": this.allModule[0]['moduleName'],
                 "ralationshipLevel": 0,
                 "limitCodition": 0,
-                "isSystemDefined": false
+                "isSystemDefined": 'false'
             }
         } else {
             return false
@@ -644,16 +645,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取模型实例数据表
     getmoduleInstance() {
         //清空数组
-        this.moduleInstance = []
-        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.moduleInst = data['data']
-                this.moduleInstance = data['data']['resultSet']
-                this.totalPage = data['data'].pageCount
-                this.curPage = data['data'].curPage
-            }
-        })
+        if (isNaN(this.selectPage)) {
+            return
+        } else {
+            this.moduleInstance = []
+            let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.moduleInst = data['data']
+                    this.moduleInstance = data['data']['resultSet']
+                    this.totalPage = data['data'].pageCount
+                    this.curPage = data['data'].curPage
+                }
+            })
+        }
     }
 
     //新建模型实例

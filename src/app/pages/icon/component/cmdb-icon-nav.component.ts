@@ -33,7 +33,7 @@ export class CmdbIconNavComponent implements OnInit {
 
     //接收父变动icon标志
     @Input()
-    iconInfo: number = 1
+    iconInfo: string
 
     //自适应页面高度
     pageHeight: number
@@ -45,7 +45,7 @@ export class CmdbIconNavComponent implements OnInit {
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
     }
     ngOnInit() {
-        this.pageHeight = document.documentElement.clientHeight - 100
+        this.pageHeight = document.documentElement.clientHeight - 80
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -53,7 +53,7 @@ export class CmdbIconNavComponent implements OnInit {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = document.documentElement.clientHeight - 100
+                this.pageHeight = document.documentElement.clientHeight - 80
                 // console.log(this.pageHeight);
             });
 
@@ -82,15 +82,25 @@ export class CmdbIconNavComponent implements OnInit {
 
     //获取所有图标组及图标
     getAllIcon() {
-        let url = 'moduleImage/getModuleImageList.do?imageName=' + ''
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.allIcon = data['data']
-                this.firstGroupID = this.allIcon[0]['imageGroupID']
-                this.tabClick(this.firstGroupID)
-                this.selectID = this.firstGroupID
-            }
-        })
+        if (this.selectID == '') {
+            let url = 'moduleImage/getModuleImageList.do?imageName=' + ''
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.allIcon = data['data']
+                    this.firstGroupID = this.allIcon[0]['imageGroupID']
+                    this.tabClick(this.firstGroupID)
+                    this.selectID = this.firstGroupID
+                }
+            })
+        } else {
+            let url = 'moduleImage/getModuleImageList.do?'
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.allIcon = data['data']
+                    this.tabClick(this.iconInfo)
+                }
+            })
+        }
     }
 
 

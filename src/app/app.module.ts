@@ -15,6 +15,8 @@ import { DynamicModule } from './core/dynamic/dynamic.module'
 import { CmdbTabselectorModule } from './core/tabselector/cmdb-tabselector.module'
 import { CmdbTableModule } from './core/table/cmdb-table.module'
 import { CmdbChartModule } from './core/chart/cmdb-chart.module'
+import { MultiselectModule } from './core/multiselect/multiselect.module'
+import { SelectInputModule } from './core/selectInput/select-input.module'
 
 
 
@@ -35,7 +37,9 @@ import { CmdbChartModule } from './core/chart/cmdb-chart.module'
         DynamicModule,
         CmdbTabselectorModule,
         CmdbTableModule,
-        CmdbChartModule
+        CmdbChartModule,
+        MultiselectModule,
+        SelectInputModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],
