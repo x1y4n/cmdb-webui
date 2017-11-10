@@ -13,18 +13,21 @@
                 </div>
             </form>
             <div style="float:right">
-                <button *ngIf='tabInfo!=0' data-toggle="modal" data-target="#newIconUpload" type="button" style="margin-left:10px;margin:0px"
+                <button *ngIf='tabInfo!=0' data-toggle="modal" data-target="#newIconUpload" type="button" style="margin-left:10px;margin-top:10px"
                     class="btn btn-primary btn-sm blue-btn"> 上传图标 </button>
             </div>
         </div>
         <div class="tab-content" style="text-align:center;">
             <div class="portlet-body" class="row" style="margin:0px">
-                <div *ngFor='let icon of this.iconInUnit' style="margin-bottom:40px;width: 145px;height: 120px;float: left;">
+                <div *ngFor='let icon of this.iconInUnit' style="margin-bottom:40px;width: 145px;height: 120px;float: left;margin-top:8px">
                     <div style="height: 120px;width: 145px">
                         <img [src]='icon.imagePath' style="height:120px" />
                     </div>
-                    <p>{{icon['imageName']}}<i *ngIf='tabInfo!=0' class="icon-trash" style="color:black;cursor:pointer;margin-top:8px"
-                            (click)='delIcon(icon.imageID)'></i></p>
+                    <p>{{icon['imageName']}}
+                        <img *ngIf='tabInfo!=0' style="cursor:pointer;zoom: 42%" (click)='delIcon(icon.imageID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                        <!--<i *ngIf='tabInfo!=0' class="icon-trash" style="color:black;cursor:pointer"
+                            (click)='delIcon(icon.imageID)'></i>-->
+                    </p>
                 </div>
             </div>
         </div>

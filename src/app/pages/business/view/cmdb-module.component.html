@@ -283,8 +283,8 @@
                                     <span> {{group.attributesGroupName}} 
                                     <!--<i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group)' ></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group)'></i></span>-->
-                                    <img *ngIf='systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delAGN(group)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                                    <img *ngIf='systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editAGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delAGN(group)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editAGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
                                     </span>
                                 </li>
                                 <li class="mt-list-item" style="border-left: none">
@@ -410,8 +410,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                    <button type="button" class="btn btn-primary" (click)='saveRela()'> 保存 </button>
+                    <button type="button" class="btn btn-default btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
+                    <button type="button" class="btn btn-default btn-sm blue-btn" (click)='saveRela()'> 保存 </button>
                 </div>
             </div>
         </div>
@@ -480,8 +480,8 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                    <button type="submit" value="Submit" class="btn btn-primary" (click)='saveInstance(1)'> 保存 </button>
+                    <button type="button" class="btn btn-default btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
+                    <button type="submit" value="Submit" class="btn btn-default btn-sm blue-btn" (click)='saveInstance(1)'> 保存 </button>
                 </div>
             </div>
         </div>
@@ -526,10 +526,10 @@
                                         <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.instanceColumnName]'
                                             cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
                                         <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
-                                        是<input value="1" style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                            [(ngModel)]='editModuleIns[row.instanceColumnName]' [checked]="editModuleIns[row.instanceColumnName]==true?ture:false"  type='radio' [name]="row.instanceColumnName"/> 
+                                        是<input  style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
+                                            [(ngModel)]='editModuleIns[row.instanceColumnName]' checked='editModuleIns[row.instanceColumnName]==true'  type='radio' [name]="row.instanceColumnName"/> 
                                         否<input type='radio'  style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                            value="0" [name]="row.instanceColumnName" [checked]="editModuleIns[row.instanceColumnName]==false?ture:false" [(ngModel)]='editModuleIns[row.instanceColumnName]'/>
+                                             [name]="row.instanceColumnName" checked='editModuleIns[row.instanceColumnName]==false' [(ngModel)]='editModuleIns[row.instanceColumnName]'/>
                                             </span>
                                         </span>
                                         <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
@@ -548,8 +548,8 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                    <button type="submit" value="Submit" class="btn btn-primary" (click)='saveInstance(2)'> 保存 </button>
+                    <button type="button" class="btn btn-default btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
+                    <button type="submit" value="Submit" class="btn btn-default btn-sm blue-btn" (click)='saveInstance(2)'> 保存 </button>
                 </div>
             </div>
         </div>
