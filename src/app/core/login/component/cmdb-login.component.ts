@@ -10,6 +10,37 @@ declare var md5: any;
     selector: 'cmdb-login',
     templateUrl: './../view/cmdb-login.component.html',
     host: { '(document:keyup)': 'onkey($event)' },   //监听页面的keyup事件
+    styles: [`
+  .toothbg{width: 370px;
+      height: 380px;
+      background: #ffffff;
+      background-image: -webkit-gradient(linear, 50% 0, 0 100%, from(transparent), color-stop(.5, transparent), color-stop(.5, #0385d8), to(#0385d8)),
+      -webkit-gradient(linear, 50% 0, 100% 100%, from(transparent), color-stop(.5, transparent), color-stop(.5, #0385d8), to(#0385d8));
+      background-size: 30px 15px;
+      background-repeat: repeat-x;
+      background-position: 0 100%;                   
+}
+.log-input{
+    display: inline-block;
+    border: none;
+    width: 220px;
+    height: 40px;
+    font-size:large;
+    text-indent:10px
+
+}
+.log-input:focus{
+  border:none
+}
+.log-span{
+    font-size: 21px;
+    color: gray;
+    font-weight: 600;
+    text-indent: 16px;
+    display: inline-block;
+    width:80px
+}
+  `]
 })
 export class CmdbLoginComponent implements OnInit {
     username: string = "";
