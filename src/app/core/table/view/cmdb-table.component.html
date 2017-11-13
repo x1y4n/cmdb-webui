@@ -1,6 +1,7 @@
 <div class="portlet light portlet-fit portlet-datatable bordered">
     <div class="portlet-title" style="margin-bottom:0px">
         <div class="actions">
+            <button type="button" class="blue-btn" (click)='multiSelect()'> 高级搜索 </button>
             <a class="btn btn-circle btn-icon-only btn-default" href="javascript:;">
                                                 <i class="icon-cloud-upload"></i>
                                             </a>
@@ -41,6 +42,12 @@
                 </tr>
             </thead>
             <tbody>
+                <tr *ngIf='showSel'>
+                    <td><button type="button" class="blue-btn" (click)='select()'> 查询 </button></td>
+                    <td *ngFor='let name of selName'>
+                        <input class="form-control" type="text" name="selData" [(ngModel)]='selData[name]' />
+                        </td>
+                </tr>
                 <tr class="odd gradeX">
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">

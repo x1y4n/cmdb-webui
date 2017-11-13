@@ -21,6 +21,12 @@ export class CmdbTableComponent implements OnInit {
     @Input()
     tabInfo: string
 
+    //高级搜索input
+    showSel: boolean = false
+
+    //高级搜索数据
+    selData: object = {}
+
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
@@ -37,6 +43,26 @@ export class CmdbTableComponent implements OnInit {
     getSelData(event: any) {
         console.log(event)
         this.selName = event
+    }
+
+    //高级搜索
+    multiSelect() {
+        if (this.showSel == false) {
+            this.showSel = true
+            for (let name of this.selName) {
+                this.selData[name] = ''
+            }
+
+        } else {
+            this.showSel = false
+            for (let name of this.selName) {
+                this.selData[name] = ''
+            }
+        }
+    }
+    //查询
+    select() {
+        console.log(this.selData)
     }
 
 }
