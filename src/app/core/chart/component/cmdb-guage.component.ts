@@ -25,7 +25,16 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
 
     initFinished: boolean = false;
 
+    //x数据名
+    @Input()
+    xData: Array<any> = []
 
+    //series1数据
+    @Input()
+    series1: Array<any> = []
+    //series2数据
+    @Input()
+    series2: Array<any> = []
 
     constructor() {
 
@@ -37,13 +46,13 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
 
         this.initChart();
         let _this = this;
+        _this.initChart();
         window.addEventListener('resize', () => {
-            // _this.setOption();
         })
 
     }
     initChart() {
-        if (this.initFinished) {
+        if (this.myChart == null) {
             // this.setOption();
             return;
         }
@@ -66,7 +75,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
             },
             xAxis: {
                 type: 'category',
-                data: ['应用', '服务器', '联盟广告', '视频广告', '搜索引擎', '百度', '谷歌', '必应']
+                data: this.xData
             },
             yAxis: {
                 type: 'value'
@@ -77,7 +86,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 type: 'bar',
                 legendHoverLink: true,
                 stack: '1',
-                data: [150, 232, 201, 154, 190, 330, 410],
+                data: this.series1,
                 itemStyle: {
                     normal: {
                         color: '#037FD6'
@@ -88,13 +97,13 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 type: 'bar',
                 legendHoverLink: true,
                 stack: '1',
-                data: [60, 72, 71, 74, 190, 130, 110],
+                data: this.series2,
                 itemStyle: {
                     normal: {
                         color: '#03A9F4'
                     }
                 }
-            }];
+            }]
         }
 
         // if (this.dataMax != null) {
@@ -137,16 +146,16 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
 
     }
     ngOnChanges(changes: SimpleChanges) {
-
+        this.initChart()
     }
 
     // Changes(changes: SimpleChanges) {
-    // if (changes['value'].currentValue != changes['value'].previousValue) {
-    //     if (this.option) {
-    //         this.option.series[0].data[0].value = this.value;
-    //         this.myChart.setOption(this.option);
-    //     }
-    // }
+    //     // if (changes['value'].currentValue != changes['value'].previousValue) {
+    //     //     if (this.option) {
+    //     this.myChart.setOption(this.option);
+    //     //         this.option.series[0].data[0].value = this.value;
+    //     //     }
+    //     // }
     // }
 
 }

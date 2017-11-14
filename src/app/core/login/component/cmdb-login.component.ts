@@ -40,7 +40,7 @@ declare var md5: any;
     display: inline-block;
     width:80px
 }
-  `]
+`]
 })
 export class CmdbLoginComponent implements OnInit {
     username: string = "";

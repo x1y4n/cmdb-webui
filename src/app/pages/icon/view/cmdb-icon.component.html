@@ -7,7 +7,7 @@
             <form>
                 <div class="input-group input-group-sm" style="border:none;float:right;margin-top: 5px;margin-left: 10px;width:40%;margin-right: 20px">
                     <input #text type="text" placeholder="请输入图片名称" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2">
-                    <span (click)='getAllIcon(text.value)' class="input-group-addon input-circle-right">
+                    <span (click)='getAllIcon(text.value)' (keyup.enter)='getAllIcon(text.value)' class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
                 </div>

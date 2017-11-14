@@ -27,6 +27,9 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
     @Input()
     title: string
 
+    @Input()
+    mainDatas: Array<any> = []
+
     jduge: boolean = false
 
     constructor() {
@@ -53,7 +56,11 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
             },
             tooltip: {
                 trigger: 'item',
-                formatter: "{a} <br/>{b} : {c} ({d}%)"
+                formatter: "{a} <br/>{b} : {c} ({d}%)",
+                position: function (point: any, params: any, dom: any, rectv: any, size: any) {
+                    // 固定在顶部
+                    return [point[0], '50%'];
+                }
             },
             color: ['#037FD6', '#03A9F4'],
             series: [
@@ -62,14 +69,11 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
                     type: 'pie',
                     radius: '55%',
                     center: ['50%', '40%'],
-
-                    data: [
-                        { value: 20, name: '已认领' },
-                        { value: 8, name: '未认领' },
-                    ],
+                    data: this.mainDatas,
                     label: {
                         normal: {
                             show: false
+
                         }
                     },
                     labelLine: {
@@ -103,8 +107,8 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
     // }
     ngOnChanges(changes: SimpleChanges) {
         // if (changes['data'].currentValue != changes['data'].previousValue) {
-        //     this.judge(changes['data'].currentValue)
-        //     this.setOption();
+        // this.judge(changes['data'].currentValue)
+        this.setOption();
         // }
     }
 }

@@ -12,7 +12,7 @@
                     <form>
                         <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                             <input #text type="text" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
-                            <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
+                            <span (click)='searchModel(text.value)' (keyup.enter)='searchModel(text.value)' class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
                         </div>

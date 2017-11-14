@@ -27,6 +27,11 @@ export class CmdbTableComponent implements OnInit {
     //高级搜索数据
     selData: object = {}
 
+    //选中row发给父id
+    @Output()
+    showDetail: EventEmitter<any> = new EventEmitter<any>()
+
+
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
@@ -45,6 +50,13 @@ export class CmdbTableComponent implements OnInit {
         this.selName = event
     }
 
+    showDetails(id: string) {
+        this.showDetail.emit(id)
+        console.log('ddd')
+    }
+    sinSelect() {
+        console.log('select')
+    }
     //高级搜索
     multiSelect() {
         if (this.showSel == false) {

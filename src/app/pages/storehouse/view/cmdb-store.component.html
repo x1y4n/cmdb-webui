@@ -1,13 +1,13 @@
 <div class="portlet-body" style="height:100%">
     <div style="height:105%">
         <div class="divShadow" style="float:left;width:16%;height:30%">
-            <Cmdb-fullpie-chart></Cmdb-fullpie-chart>
+            <Cmdb-fullpie-chart [mainDatas]='mainData'></Cmdb-fullpie-chart>
         </div>
         <div class="divShadow" style="float:left;width:17%;height:30%">
             <Cmdb-pie-chart></Cmdb-pie-chart>
         </div>
         <div class="divShadow" style="float:left;width:64%;height:30%;overflow-x:auto">
-            <Cmdb-guage></Cmdb-guage>
+            <Cmdb-guage [xData]='xData' [series1]=' series1 ' [series2]='series2 '></Cmdb-guage>
         </div>
         <div class="divShadow" style="float:left;width:22%;height:69%">
             <div style="overflow-y:auto;height:100%;overflow-x:hidden">
@@ -23,7 +23,7 @@
                                     <form>
                                         <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                                             <input #text type="text" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
-                                            <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
+                                            <span (click)='searchModel(text.value) ' (keyup.enter)='searchModel(text.value) ' class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
                                         </div>
@@ -31,15 +31,18 @@
                                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
                                     <div class="cleanfix"></div>
                                 </li>
-                                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item liPosition" [ngClass]="{'active':selectICateID == tab1.CategoryID}">
-                                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" (click)='toggleTab(tab1.CategoryID)'>
+                                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item liPosition" [ngClass]="{'active
+                ':selectICateID == tab1.CategoryID}">
+                                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" (click)='toggleTab(tab1.CategoryID) '>
                                     <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
                                     <span class="title">{{tab1.CategoryName}}</span>
                                     <span class="arrow"></span>
                                 </a>
-                                    <ul *ngIf='ulShowFlag == tab1.CategoryID && ulShowFlagtype==0' class="nav-item" style="list-style: none">
-                                        <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item" style="padding:10px" [ngClass]="{'selectLi':selectModelID == tab2.moduleID}">
-                                            <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
+                                    <ul *ngIf='ulShowFlag==tab1.CategoryID && ulShowFlagtype==0
+                ' class="nav-item" style="list-style: none">
+                                        <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item" style="padding:10px" [ngClass]="{'selectLi
+                ':selectModelID == tab2.moduleID}">
+                                            <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID) '>
                                             <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
                                             <span class="title">{{tab2.moduleName}}</span>
                                         </a>
@@ -53,7 +56,33 @@
             </div>
         </div>
         <div class="divShadow" style="float:left;width:76%;height:69%">
-            <cmdb-table [tabInfo]='tabInfos'></cmdb-table>
+            <cmdb-table (showDetail)='showDetail($event) ' [tabInfo]='tabInfos '></cmdb-table>
         </div>
     </div>
 </div>
+
+<!--展示row细节-->
+<div class="modal fade" id="rowDetail" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="width:800px;height:700px">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">名字</h4>
+            </div>
+            <div class="modal-body" style="height: 640px;width:100%;">
+                <div style="float:left;width:70%;overflow-y:auto">
+                    <div class="modal-div"></div>
+                    <div class="modal-div"></div>
+                    <div class="modal-div"></div>
+                </div>
+                <div style="float:right;width:30%;overflow-y:hidden">
+                    <div style="box-shadow:2px 2px 8px;border:1px solid grey;height:24px;margin-bottom:10px"> 动态</div>
+                    <div style="box-shadow:2px 2px 8px;min-height:586px;width:100%;border:1px solid grey;overflow-y:auto">
+
+                      
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>

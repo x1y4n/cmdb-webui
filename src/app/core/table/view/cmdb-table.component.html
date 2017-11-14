@@ -2,15 +2,11 @@
     <div class="portlet-title" style="margin-bottom:0px">
         <div class="actions">
             <button type="button" class="blue-btn" (click)='multiSelect()'> 高级搜索 </button>
-            <a class="btn btn-circle btn-icon-only btn-default" href="javascript:;">
-                                                <i class="icon-cloud-upload"></i>
-                                            </a>
-            <a class="btn btn-circle btn-icon-only btn-default" href="javascript:;">
-                                                <i class="icon-wrench"></i>
-                                            </a>
-            <a class="btn btn-circle btn-icon-only btn-default" href="javascript:;">
-                                                <i class="icon-trash"></i>
-                                            </a>
+            <img style="zoom:50%" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
+            <img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
+            <img style="zoom:50%" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
+            <img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+
             <button type="button" class="blue-btn"> 认领 </button>
         </div>
     </div>
@@ -18,7 +14,8 @@
         <div style="float:left;width:30%">
             <form>
                 <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                    <input #text type="text" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
+                    <input #text type="text" class="form-control input-circle-left" (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2"
+                        placeholder="Search...">
                     <span class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
@@ -46,9 +43,9 @@
                     <td><button type="button" class="blue-btn" (click)='select()'> 查询 </button></td>
                     <td *ngFor='let name of selName'>
                         <input class="form-control" type="text" name="selData" [(ngModel)]='selData[name]' />
-                        </td>
+                    </td>
                 </tr>
-                <tr class="odd gradeX">
+                <tr class="odd gradeX" (dblclick)="showDetails('33')">
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                                                             <input type="checkbox" class="checkboxes" value="1" />

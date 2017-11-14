@@ -16,7 +16,7 @@ declare var $: any;
     templateUrl: './../view/cmdb-store.component.html',
     styleUrls: ['./style.css']
 })
-export class CmdbStoreComponent implements OnInit {
+export class CmdbStoreComponent implements OnInit, OnChanges {
     constructor(private CmdbService: CmdbService, private router: Router) { }
 
     //导航内容
@@ -35,9 +35,52 @@ export class CmdbStoreComponent implements OnInit {
     //传选中模型id给子
     tabInfos: string = ''
 
+    //配置资源占比饼数据
+    mainData: Array<any> = []
+
+    //lineCharts图数据
+    xData: Array<any> = []
+    series1: Array<any> = []
+    series2: Array<any> = []
+    //选中rowid
+    selRowID: string = ''
+
     ngOnInit() {
         this.getTree()
+        this.getMaintainPie()
+        this.getLineCharts()
     }
+
+    //取配置资源占比饼数据
+    getMaintainPie() {
+        let url = 'warehouse/countWarehouseInstance.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.mainData = [
+                    { name: '已配置', value: data["data"]['maintain'] },
+                    { name: '未配置', value: data["data"]['notMaintain'] }
+                ]
+            } else {
+            }
+        });
+    }
+
+    //取第三个图linecharts数据
+    getLineCharts() {
+        let url = 'warehouse/analyzeObject.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                for (let datas of JSON.parse(data['data'])) {
+                    this.xData.push(datas['moduleName'])
+                    this.series1.push(datas['instance']['maintain'])
+                    this.series2.push(datas['instance']['notMaintain'])
+                }
+                console.log(this.xData)
+            } else {
+            }
+        });
+    }
+
 
     //取得资源管理树数据
     getTree(keyword?: string) {
@@ -46,10 +89,9 @@ export class CmdbStoreComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-
                 this.keyword = ''
             } else {
-                console.log('接口不通啦')
+
             }
         });
     }
@@ -80,5 +122,17 @@ export class CmdbStoreComponent implements OnInit {
         }
         this.selectCateID = index
     }
+
+    //子发送来的双击row的id
+    showDetail(id: string) {
+        this.selRowID = id
+        console.log(this.selRowID)
+        $('#rowDetail').modal('show')
+    }
+
+    ngOnChanges() {
+
+    }
+
 }
 
