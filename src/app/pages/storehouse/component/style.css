@@ -76,6 +76,13 @@
     top: 16px;
 }
 .modal-div{
-    box-shadow:2px 2px 8px;height:200px;width:95%;border:1px solid grey;
+    box-shadow:2px 2px 8px;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);
     margin-bottom:10px
+}
+.modal-div-title{
+    box-shadow:2px 2px 8px;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: 20px;font-weight: 600;
+}
+.modal-title-span{
+    display: inline-block;text-indent: 10px;border-left: 1px solid #0077D2
+
 }

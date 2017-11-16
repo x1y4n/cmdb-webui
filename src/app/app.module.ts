@@ -17,6 +17,7 @@ import { CmdbTableModule } from './core/table/cmdb-table.module'
 import { CmdbChartModule } from './core/chart/cmdb-chart.module'
 import { MultiselectModule } from './core/multiselect/multiselect.module'
 import { SelectInputModule } from './core/selectInput/select-input.module'
+import { TimelineModule } from './core/timeline/timeline.module'
 
 
 
@@ -39,7 +40,8 @@ import { SelectInputModule } from './core/selectInput/select-input.module'
         CmdbTableModule,
         CmdbChartModule,
         MultiselectModule,
-        SelectInputModule
+        SelectInputModule,
+        TimelineModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],

@@ -55,7 +55,7 @@ export class CmdbPieChartComponent implements OnInit, AfterViewInit, OnChanges {
                     name: '访问来源',
                     type: 'pie',
                     radius: ['50%', '70%'],
-                    center: ['50%', '40%'],
+                    center: ['50%', '50%'],
                     avoidLabelOverlap: false,
                     label: {
                         normal: {

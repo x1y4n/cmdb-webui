@@ -9,6 +9,7 @@ import { CmdbGuageComponent } from '../../../core/chart/component/cmdb-guage.com
 import { CmdbPieChartComponent } from '../../../core/chart/component/cmdb-pie-chart.component'
 import { CmdbFullPieChartComponent } from '../../../core/chart/component/cmdb-fullpie-chart.component'
 import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
+import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 
 declare var $: any;
 @Component({
@@ -39,16 +40,28 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     mainData: Array<any> = []
 
     //lineCharts图数据
-    xData: Array<any> = []
-    series1: Array<any> = []
-    series2: Array<any> = []
+    xDatas: Array<any> = []
+    series1s: Array<any> = []
+    series2s: Array<any> = []
     //选中rowid
     selRowID: string = ''
+
+    //所有表头字段
+    allRow: Array<any> = []
+
+    //认领flag
+    maintian: string = '0'
+    //table关键字搜索
+    keywords: string = ''
+    //高级搜索
+    advancedSearch: any = {}
 
     ngOnInit() {
         this.getTree()
         this.getMaintainPie()
         this.getLineCharts()
+        this.getData()
+
     }
 
     //取配置资源占比饼数据
@@ -71,11 +84,38 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 for (let datas of JSON.parse(data['data'])) {
-                    this.xData.push(datas['moduleName'])
-                    this.series1.push(datas['instance']['maintain'])
-                    this.series2.push(datas['instance']['notMaintain'])
+                    this.xDatas.push(datas['moduleName'])
+                    this.series1s.push(datas['instance']['maintain'])
+                    this.series2s.push(datas['instance']['notMaintain'])
                 }
-                console.log(this.xData)
+                console.log(this.xDatas)
+                console.log(this.series1s)
+                console.log(this.series2s)
+            } else {
+            }
+        });
+    }
+
+    //取得表格数据 params:moduleID maintain  keyword advancedSearch
+    getData() {
+        let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.tabInfos + '&maintain=' + this.maintian
+        let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.keywords = ''
+
+            } else {
+            }
+        });
+    }
+
+    //取得所有表头给子组件
+    getAllRow() {
+        let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfos
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.allRow = data['data']
+
             } else {
             }
         });
@@ -95,9 +135,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             }
         });
     }
-    //切换tab发送给父 改变选中样式
+    //切换tab
     tabClick(tabInfos: any, index: any) {
         this.tabInfos = tabInfos
+        this.getAllRow()
         for (let i in this.tabs) {
             if (this.tabs[i].CategoryID == index) {
                 this.selectCateID = index
@@ -106,6 +147,22 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 }
             }
         }
+    }
+
+    //获取模型组列表/根据关键字搜索
+    searchModel(keyword?: string) {
+        (keyword == '' || keyword == undefined) ? this.keyword = '' : this.keyword = keyword;
+        let url = 'module/getModuleLsit.do?keyword=' + this.keyword
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.tabs = data["data"];
+
+                this.keyword = ''
+            } else {
+
+            }
+
+        });
     }
 
     //tab收缩手撸方法 改变选中样式
@@ -129,9 +186,33 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         console.log(this.selRowID)
         $('#rowDetail').modal('show')
     }
+    //搜索关键字
+    keyChange(keyChange: string) {
+        this.keywords = keyChange
+        this.getData()
+    }
+    //获取table选中表头
+    selTitChange(params: any) {
+        if (params.flag == 0) {
+            let obj = {}
+            for (let tit of params.data) {
+                obj[tit] = ''
+            }
+            this.advancedSearch = JSON.stringify(obj)
+        } else {
+            this.advancedSearch = JSON.stringify(params.data)
+        }
+        this.getData()
+    }
+
+    //获取认领过滤选择
+    maintChange(maintain: string) {
+        this.maintian = maintain
+        this.getData()
+    }
 
     ngOnChanges() {
-
+        // this.getAllRow()
     }
 
 }

@@ -41,17 +41,17 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
     }
 
     ngAfterViewInit() {
-        this.myChart = echarts.init(document.getElementById(this.id));
+        var curThis = this
+        curThis.myChart = echarts.init(document.getElementById(this.id));
         //指定图表的配置项和数据
 
-        this.initChart();
-        let _this = this;
-        _this.initChart();
+        curThis.initChart();
         window.addEventListener('resize', () => {
         })
 
     }
     initChart() {
+        var curThis = this
         if (this.myChart == null) {
             // this.setOption();
             return;
@@ -113,7 +113,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
         //     this.option.grid['top'] = 'top';
         // }
         // this.setDataZoom();
-        this.myChart.setOption(this.option);
+        curThis.myChart.setOption(this.option);
         this.initFinished = true;
 
     }

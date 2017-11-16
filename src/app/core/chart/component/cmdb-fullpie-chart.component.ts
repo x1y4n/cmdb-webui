@@ -1,4 +1,5 @@
 import { Component, OnInit, AfterViewInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Observable } from 'rxjs/Observable';
 declare var echarts: any;
 declare var $: any;
 
@@ -37,12 +38,22 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
     }
 
     ngOnInit() {
-
+        let dom = $('#' + this.id).parent()
+        Observable.fromEvent(dom, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                console.log(dom.width())
+                this.setOption()
+            });
     }
 
     ngAfterViewInit() {
         this.chart = echarts.init(document.getElementById(this.id));
         this.setOption();
+        window.addEventListener('resize', () => {
+            this.setOption()
+        })
     }
 
     setOption() {
@@ -56,7 +67,7 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
             },
             tooltip: {
                 trigger: 'item',
-                formatter: "{a} <br/>{b} : {c} ({d}%)",
+                formatter: "{b} <br/> {c} ({d}%)",
                 position: function (point: any, params: any, dom: any, rectv: any, size: any) {
                     // 固定在顶部
                     return [point[0], '50%'];
@@ -68,7 +79,7 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
                     name: '配置总数',
                     type: 'pie',
                     radius: '55%',
-                    center: ['50%', '40%'],
+                    center: ['50%', '50%'],
                     data: this.mainDatas,
                     label: {
                         normal: {

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, AfterViewInit, ChangeDetectorRef, SimpleChanges } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -13,34 +13,24 @@ declare var $: any;
 })
 
 
-export class MultiselectComponent implements OnInit, AfterViewInit {
+export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
 
     //选中option
     selOption: Array<any> = []
+
+    //所有表头
+    @Input()
+    allRow: Array<any> = []
 
     //向父组件发送每次改变
     @Output()
     selected: EventEmitter<any> = new EventEmitter<any>();
 
-    constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
-
+    constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService, private cdr: ChangeDetectorRef) {
     }
 
 
     ngOnInit() {
-        $(document).ready(function () {
-            $('.mt-multiselect').multiselect();
-
-        });
-        $('.mt-multiselect').multiselect({
-            templates: {
-                button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown"> 请选择查询条件 <img style="zoom:40%" src="../../../../../src/assets/img/lm/down btn.png"> </span>'
-            },
-            enableClickableOptGroups: true,
-        })
-
-
-
         // onChange: function (option: any, checked: any, select: any) {
         //         if (checked === true) {
         //             //action taken here if true
@@ -51,7 +41,27 @@ export class MultiselectComponent implements OnInit, AfterViewInit {
         //         }
         //     };
     }
+    initData() {
+        $(document).ready(function () {
+            $('.mt-multiselect').multiselect();
+
+        });
+        $('.mt-multiselect').multiselect({
+            templates: {
+                button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown"> 请选择查询条件 </span>'
+            },
+            enableClickableOptGroups: true,
+
+        })
+    }
+
     ngAfterViewInit() {
+        this.initData()
+        this.getData()
+        // this.cdr.detectChanges();
+
+    }
+    getData() {
         var curThis = this
         $('.mt-multiselect').multiselect().on('change', function (option: any) {
             // this.changeSel()
@@ -67,12 +77,16 @@ export class MultiselectComponent implements OnInit, AfterViewInit {
             // }else{
 
             // }
-
         })
     }
 
-    changeSel() {
 
-        this.selected.emit()
+    ngOnChanges() {
+        setTimeout(() => {
+            $('.mt-multiselect').multiselect('rebuild');
+        }, 1000);
+
+
+        console.log(this.allRow)
     }
 }

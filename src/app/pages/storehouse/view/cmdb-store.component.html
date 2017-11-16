@@ -7,7 +7,7 @@
             <Cmdb-pie-chart></Cmdb-pie-chart>
         </div>
         <div class="divShadow" style="float:left;width:64%;height:30%;overflow-x:auto">
-            <Cmdb-guage [xData]='xData' [series1]=' series1 ' [series2]='series2 '></Cmdb-guage>
+            <Cmdb-guage [xData]='xDatas' [series1]='series1s' [series2]='series2s'></Cmdb-guage>
         </div>
         <div class="divShadow" style="float:left;width:22%;height:69%">
             <div style="overflow-y:auto;height:100%;overflow-x:hidden">
@@ -56,7 +56,8 @@
             </div>
         </div>
         <div class="divShadow" style="float:left;width:76%;height:69%">
-            <cmdb-table (showDetail)='showDetail($event) ' [tabInfo]='tabInfos '></cmdb-table>
+            <cmdb-table (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)'
+                [allRow]='allRow' [tabInfo]='tabInfos'></cmdb-table>
         </div>
     </div>
 </div>
@@ -64,22 +65,25 @@
 <!--展示row细节-->
 <div class="modal fade" id="rowDetail" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content" style="width:800px;height:700px">
+        <div class="modal-content" style="width:900px;height:700px">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">名字</h4>
             </div>
             <div class="modal-body" style="height: 640px;width:100%;">
-                <div style="float:left;width:70%;overflow-y:auto">
+                <div style="float:left;width:63%;overflow-y:auto;height:620px">
+                    <div class="modal-div">
+                        <div style="padding-left:10px;height:34px;background-color:#d9d9d9"><span style="line-height:34px">基础信息</span> <span style="line-height:34px;text-indent:15px">关系</span></div>
+                    </div>
                     <div class="modal-div"></div>
                     <div class="modal-div"></div>
                     <div class="modal-div"></div>
                 </div>
-                <div style="float:right;width:30%;overflow-y:hidden">
-                    <div style="box-shadow:2px 2px 8px;border:1px solid grey;height:24px;margin-bottom:10px"> 动态</div>
-                    <div style="box-shadow:2px 2px 8px;min-height:586px;width:100%;border:1px solid grey;overflow-y:auto">
+                <div style="float:right;width:35%;overflow-y:hidden">
+                    <div class="modal-div-title"><span class="modal-title-span"> 动态</span></div>
+                    <div style="box-shadow:2px 2px 8px;height: 572px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
 
-                      
+                        <time-line></time-line>
                     </div>
 
                 </div>
