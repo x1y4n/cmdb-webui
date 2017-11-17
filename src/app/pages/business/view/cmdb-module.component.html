@@ -527,9 +527,9 @@
                                             cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
                                         <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
                                         是<input  style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                            [(ngModel)]='editModuleIns[row.instanceColumnName]' [value]='1' [checked]='editModuleIns[row.instanceColumnName]==true'  type='radio' [name]="row.instanceColumnName"/> 
+                                            [(ngModel)]='editModuleIns[row.instanceColumnName]' value='1' [checked]='editModuleIns[row.instanceColumnName]'  type='radio' [name]="row.instanceColumnName"/> 
                                         否<input type='radio'  style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                             [name]="row.instanceColumnName" [value]='0' [checked]='editModuleIns[row.instanceColumnName]==false' [(ngModel)]='editModuleIns[row.instanceColumnName]'/>
+                                             [name]="row.instanceColumnName" value='0' [checked]='editModuleIns[row.instanceColumnName]' [(ngModel)]='editModuleIns[row.instanceColumnName]'/>
                                             </span>
                                         </span>
                                         <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>

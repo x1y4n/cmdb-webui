@@ -38,21 +38,25 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
     }
 
     ngOnInit() {
-        let dom = $('#' + this.id).parent()
-        Observable.fromEvent(dom, 'resize')
-            .debounceTime(100) // 以免频繁处理
-            .subscribe((event) => {
-                // 这里处理页面变化时的操作
-                console.log(dom.width())
-                this.setOption()
-            });
+
     }
 
     ngAfterViewInit() {
         this.chart = echarts.init(document.getElementById(this.id));
         this.setOption();
+        let curThis = this
+        // setTimeout(function () {
+
+        //     window.onresize = function () {
+
+        //         curThis.setOption()
+
+        //     }
+
+        // }, 200)
         window.addEventListener('resize', () => {
             this.setOption()
+            //curThis.setOption()
         })
     }
 

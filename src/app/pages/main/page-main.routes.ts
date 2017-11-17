@@ -8,6 +8,8 @@ import { StoreMainComponent } from './component/store-main.component';
 import { TopoMainComponent } from './component/topo-main.component';
 import { ZorkPagingComponent } from '../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../core/topology/component/zork-topo.component';
+import { AuthorityMainComponent } from './component/authority-main.component'
+
 
 
 export const pageMainRoutes: Route[] = [{
@@ -31,6 +33,9 @@ export const pageMainRoutes: Route[] = [{
     }, {
         path: 'icon-main',
         component: IconMainComponent
+    }, {
+        path: 'authority-main',
+        component: AuthorityMainComponent
     }
         , {
         path: 'topo-main',

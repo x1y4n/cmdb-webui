@@ -1,3 +1,3 @@
 <select class="mt-multiselect btn btn-default" name="multiselect" multiple="multiple" data-width="100%">
-                                            <option *ngFor='let row of allRow' [value]='row.attributesName'>{{row.attributesName}}</option>
+                                            <option *ngFor='let row of allRow' (selected)="row.attributesName=='name'" [value]='row.attributesName'>{{row.attributesName}}</option>
                                         </select>

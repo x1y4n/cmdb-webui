@@ -40,6 +40,9 @@ declare var md5: any;
     display: inline-block;
     width:80px
 }
+.log-border:focus{
+    outline: none
+}
 `]
 })
 export class CmdbLoginComponent implements OnInit {

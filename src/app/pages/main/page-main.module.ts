@@ -15,13 +15,15 @@ import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module';
 import { StoreMainComponent } from './component/store-main.component';
 import { CmdbStoreModule } from '../storehouse/cmdb-store.module';
+import { CmdbAuthoritytModule } from '../authority/cmdb-authority.module'
+import { AuthorityMainComponent } from './component/authority-main.component'
 
 
 
 @NgModule({
-    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule],
-    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent, StoreMainComponent],
-    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent, StoreMainComponent],
+    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule],
+    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent, StoreMainComponent, AuthorityMainComponent],
+    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent, StoreMainComponent, AuthorityMainComponent],
     providers: []
 })
 export class PageMainModule { }

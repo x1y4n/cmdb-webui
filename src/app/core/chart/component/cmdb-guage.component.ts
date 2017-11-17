@@ -45,7 +45,9 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
         curThis.myChart = echarts.init(document.getElementById(this.id));
         //指定图表的配置项和数据
 
-        curThis.initChart();
+        setTimeout(() => {
+            this.initChart()
+        }, 1000);
         window.addEventListener('resize', () => {
         })
 
@@ -69,8 +71,9 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
             grid: {
                 left: '1%',
                 right: '1%',
-                bottom: '15%',
+                bottom: '0',
                 top: this.title == '' ? '5%' : '20%',
+                // top: '8%',
                 containLabel: true
             },
             xAxis: {
@@ -86,6 +89,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 type: 'bar',
                 legendHoverLink: true,
                 stack: '1',
+                barMaxWidth: 60,//最大宽度
                 data: this.series1,
                 itemStyle: {
                     normal: {
@@ -97,6 +101,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 type: 'bar',
                 legendHoverLink: true,
                 stack: '1',
+                barMaxWidth: 60,//最大宽度                
                 data: this.series2,
                 itemStyle: {
                     normal: {
@@ -146,7 +151,10 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
 
     }
     ngOnChanges(changes: SimpleChanges) {
-        this.initChart()
+        setTimeout(() => {
+            this.initChart()
+        }, 1000);
+
     }
 
     // Changes(changes: SimpleChanges) {

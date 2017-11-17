@@ -15,7 +15,7 @@ export class CmdbTableComponent implements OnInit {
 
 
     //表头
-    selName: Array<any> = ['名称']
+    selName: Array<any> = []
 
     //接受传递来的id
     @Input()
@@ -30,6 +30,8 @@ export class CmdbTableComponent implements OnInit {
     keywords: string = ''
     //认领1 未认领0
     maintain: string = '0'
+    //认领选中的表格行id
+    instanceID: any
 
     //选中row发给父id
     @Output()
@@ -47,6 +49,9 @@ export class CmdbTableComponent implements OnInit {
     //表头
     @Input()
     allRow: Array<any> = []
+    //表格数据
+    @Input()
+    data: any = []
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -64,6 +69,7 @@ export class CmdbTableComponent implements OnInit {
             this.selData = {}
             this.maintain = '0'
             this.selName = []
+            this.data = []
         }
     }
 
@@ -82,7 +88,7 @@ export class CmdbTableComponent implements OnInit {
 
     showDetails(id: string) {
         this.showDetail.emit(id)
-        console.log('ddd')
+
     }
 
     //关键字搜索
@@ -101,6 +107,12 @@ export class CmdbTableComponent implements OnInit {
             this.showSel = false
             for (let name of this.selName) {
                 this.selData[name] = ''
+                let params = {
+                    flag: 1,
+                    data: this.selData
+                }
+                this.selTitChange.emit(params)
+                // console.log(this.selData + '3333333333333333333333333333')
             }
         }
     }
@@ -116,6 +128,11 @@ export class CmdbTableComponent implements OnInit {
     //认领过滤
     maintainChange() {
         this.maintChange.emit(this.maintain)
+    }
+
+    //认领选中的row
+    checkRow(instanceID: any) {
+        console.log(instanceID)
     }
 
 }

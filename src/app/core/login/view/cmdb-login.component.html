@@ -49,13 +49,14 @@
                     </div>
                     <div class="form-group" style="margin-top:30px;border-bottom: 2px grey dotted">
                         <span class="log-span">用户名</span>
-                        <input class="log-input" type="text" autocomplete="off" name="username" [(ngModel)]="username" placeholder="请输入您的账号" />                        </div>
+                        <input class="log-input log-border" type="text" autocomplete="off" name="username" [(ngModel)]="username" placeholder="请输入您的账号"
+                        /> </div>
                     <div class="form-group" style="margin-top:30px;border-bottom: 2px grey dotted">
                         <span class="log-span">密码</span>
-                        <input class="log-input" type="password" autocomplete="off" name="password" [(ngModel)]="password" placeholder="请输入您的密码"
+                        <input class="log-input log-border" type="password" autocomplete="off" name="password" [(ngModel)]="password" placeholder="请输入您的密码"
                         /> </div>
                     <div style="width: 100%;margin-top: 20px;">
-                        <button style="background-image:url(resource/login/denglubtn.png);width: 100%;height: 60px;background-size: cover;background-color: white;border: none;"
+                        <button class="log-border" style="background-image:url(resource/login/denglubtn.png);width: 100%;height: 60px;background-size: cover;background-color: white;border: none;"
                             type="button" (click)="validationlogin()"></button>
                         <label class="rememberme check mt-checkbox " style="margin-top: 15px;">
                         <input type="checkbox" name="remember" [(ngModel)]="remember"/> 记住密码

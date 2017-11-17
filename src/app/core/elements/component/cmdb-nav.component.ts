@@ -96,7 +96,7 @@ export class CmdbNavComponent implements OnInit {
     {
         name: '权限管理',
         // icon:'fa fa-tv',
-        link: 'icon-main'
+        link: 'authority-main'
     }
     ]
 

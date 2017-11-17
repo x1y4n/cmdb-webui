@@ -27,42 +27,43 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
     selected: EventEmitter<any> = new EventEmitter<any>();
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService, private cdr: ChangeDetectorRef) {
+
     }
 
 
     ngOnInit() {
-        // onChange: function (option: any, checked: any, select: any) {
-        //         if (checked === true) {
-        //             //action taken here if true
-        //             console.log('Changed option ' + $(option).val() + '.');
-        //         }
-        //         else if (checked === false) {
-        //             console.log('deselect')
-        //         }
-        //     };
+        this.initData()
+        this.getData()
+
     }
     initData() {
         $(document).ready(function () {
-            $('.mt-multiselect').multiselect();
+            $('.mt-multiselect').multiselect({
+                templates: {
+                    button: '<span class="multiselect dropdown-toggle" style="opacity:0" data-toggle="dropdown"></span>'
+                    // button: "<img src='resource/login/bg.png' data-toggle='dropdown'/>"
+                },
+                enableClickableOptGroups: true,
+
+            })
 
         });
-        $('.mt-multiselect').multiselect({
-            templates: {
-                button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown"> 请选择查询条件 </span>'
-            },
-            enableClickableOptGroups: true,
 
-        })
     }
 
     ngAfterViewInit() {
-        this.initData()
-        this.getData()
+        // this.initData()
+        // this.getData()
+        // setTimeout(() => {
+        //     $('.mt-multiselect').multiselect('rebuild');
+        // }, 1000);
+
         // this.cdr.detectChanges();
 
     }
     getData() {
         var curThis = this
+        $('.mt-multiselect').multiselect('select', '名称', true);
         $('.mt-multiselect').multiselect().on('change', function (option: any) {
             // this.changeSel()
             let curSel: Array<any> = []
@@ -71,12 +72,6 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
                 curSel.push(sel.value)
             }
             curThis.selected.emit(curSel)
-            // if (curSel.length > 4){
-            //     alert('超过')
-
-            // }else{
-
-            // }
         })
     }
 

@@ -32,6 +32,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //收缩nav flag
     ulShowFlag: number
     ulShowFlagtype: number = 1;
+    //获取第一个moduleID
+    firstMID: string = ''
 
     //传选中模型id给子
     tabInfos: string = ''
@@ -43,6 +45,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     xDatas: Array<any> = []
     series1s: Array<any> = []
     series2s: Array<any> = []
+    title: string = '配置统计'
+
+    //表格数据
+    data: any = []
     //选中rowid
     selRowID: string = ''
 
@@ -103,7 +109,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data["code"] == "000000") {
                 this.keywords = ''
-
+                this.data = data['data']
             } else {
             }
         });
@@ -129,6 +135,15 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
+                for (let group of this.tabs) {
+                    if (group['Children'] != []) {
+                        //获取第一个组下的第一个模型id 第一组下没就找第二组
+                        this.tabInfos = group['Children'][0]['moduleID']
+                        this.selectModelID = this.tabInfos
+                        this.getAllRow()
+                        break
+                    } 
+                }
                 this.keyword = ''
             } else {
 
