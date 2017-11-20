@@ -7,7 +7,6 @@ import { IconMainComponent } from './component/icon-main.component';
 
 import { StoreMainComponent } from './component/store-main.component';
 import { ConsumeMainComponent } from './component/consume-main.component';
-import { TopoMainComponent } from './component/topo-main.component';
 import { ZorkPagingComponent } from '../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../core/topology/component/zork-topo.component';
 import { AuthorityMainComponent } from './component/authority-main.component'

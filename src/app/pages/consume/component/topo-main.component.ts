@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, AfterViewInit, ComponentFactory, ComponentFactoryResolver, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
+import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
 declare var $: any;
@@ -32,6 +33,8 @@ export class TopoMainComponent implements OnInit {
     moduleOrInstance:string;
     //控制拓扑图tab页
     selected :number;
+    //页面高度自适应
+    pageHeight: number;
 
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
@@ -44,6 +47,15 @@ export class TopoMainComponent implements OnInit {
         let ngthis = this;
         this.selected = 1;
         this.getConsumeGraphList();
+        this.pageHeight = document.documentElement.clientHeight - 80
+
+        // 页面监听
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                this.pageHeight = document.documentElement.clientHeight - 80
+            });
     }
 
     //点击小拓扑图展示拓扑图明细

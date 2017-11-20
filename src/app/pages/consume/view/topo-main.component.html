@@ -1,5 +1,5 @@
-<div *ngIf="null==topoGraphSelected" class="col-md-12" style="min-height: 637px;width:1348px; background-color:#F6F6F6; padding-right:0;">
-    <div class="col-md-12" style="margin:10px 0 0 0 ; width:1301px; height:20%; background-color:white;padding:0;">
+<div *ngIf="null==topoGraphSelected" class="col-md-12" [style.height.px]="pageHeight" style="width:1358px; background-color:#F6F6F6; padding-right:0; overflow:auto !important;">
+    <div class="col-md-12" style="margin:10px 0 0 0 ; width:1292px; height:88px; background-color:white;padding:0;">
         <div style="margin:10px 0 0 465px; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 400px;height: 32px; padding:0;">
             <input placeholder="请输入拓扑图名称、实例名称、创建人关键字" [(ngModel)]="keywords" name="keywords" 
             style="width: 362px;height: 28px;border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
@@ -62,7 +62,7 @@
         </div>  
     </div>        
 </div>
-<div *ngIf="topoGraphSelected" class="col-md-12"  style="min-height: 659px;width:1348px; background-color:#F6F6F6; padding:0 15px 0 0;">
+<div *ngIf="topoGraphSelected" class="col-md-12"  [style.height.px]="pageHeight" style="width:1358px; background-color:#F6F6F6; padding:0 15px 0 0; overflow:auto !important;">
     <div class="col-md-12" style="height:50px; width:99.5%; background-color:white; padding:0; margin:10px;">
         <div style="font-family: PingFangSC-Medium; font-size: 24px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;">
             <div _ngcontent-c4="" style="float:left;height:33px; width:4px; margin:0 5px 0 10px; background:#007BD4;"></div>
@@ -77,7 +77,7 @@
             </div>
         </div>
     </div> 
-    <div class="col-md-12" style="padding:0; margin:0 10px 10px 10px; height:612px; width:99.5%">
+    <div class="col-md-12" [style.height.px]="pageHeight-80" style="padding:0; margin:0 10px 10px 10px; width:99.5%">
         <div class="col-md-12"  *ngIf="type=='edit'||type=='new'" style="height:100%; padding:0; margin:0;">
             <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
         </div>

@@ -12,7 +12,6 @@ import { ModuleMainComponent } from './component/module-main.component';
 import { RelaMainComponent } from './component/rela-main.component';
 import { IconMainComponent } from './component/icon-main.component';
 import { ConsumeMainComponent } from './component/consume-main.component';
-// import { TopoMainComponent } from './component/topo-main.component';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module';
 import { StoreMainComponent } from './component/store-main.component';
@@ -23,10 +22,9 @@ import { AuthorityMainComponent } from './component/authority-main.component'
 
 
 @NgModule({
-    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent],
     imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule,CmdbConsumeModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule],
-    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, TopoMainComponent, StoreMainComponent, AuthorityMainComponent],
-    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, TopoMainComponent, StoreMainComponent, AuthorityMainComponent],
+    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, StoreMainComponent, AuthorityMainComponent],
+    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, StoreMainComponent, AuthorityMainComponent],
     providers: []
 })
 export class PageMainModule { }

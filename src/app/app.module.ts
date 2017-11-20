@@ -42,7 +42,7 @@ import { TimelineModule } from './core/timeline/timeline.module'
         CmdbChartModule,
         MultiselectModule,
         SelectInputModule,
-        TimelineModule
+        TimelineModule,
         CmdbTabselectorModule,
         CmdbConsumeModule
 ],
