@@ -41,3 +41,28 @@
     background-color:#e7e7e7;
     color:#637185;
 }
+.input-left{
+    min-width:98px;height: 34px;color: white;padding-top: 10px
+}
+.input-right{
+    width: 420px;margin-left: -2px
+}
+.input-right2{
+    width: 200px;margin-left: -2px
+}
+.input-ins-right{
+    width: 220px;margin-bottom:5px; 
+    top: -2px
+}
+.span-input{
+    margin: 8px
+}
+.legends{
+    font-size: medium;
+    background-color: #0077D2;
+    margin-bottom: 24px;
+    padding: 6px;
+    color: white;
+    position: relative;
+    top: 16px;
+}

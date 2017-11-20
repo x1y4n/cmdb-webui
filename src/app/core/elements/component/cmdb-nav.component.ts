@@ -38,7 +38,7 @@ export class CmdbNavComponent implements OnInit {
         this.userName = this.CmdbService.getUserName()
         console.log('this.userNAm' + this.userName)
 
-        this.pageHeight = document.documentElement.clientHeight - 65
+        this.pageHeight = document.documentElement.clientHeight - 45
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -46,7 +46,7 @@ export class CmdbNavComponent implements OnInit {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = document.documentElement.clientHeight - 65
+                this.pageHeight = document.documentElement.clientHeight - 45
                 // console.log(this.pageHeight);
             });
 
@@ -67,7 +67,7 @@ export class CmdbNavComponent implements OnInit {
     tabs: any[] = [{
         name: '资源总览',
         // icon:'fa fa-area-chart',
-        link: 'business'
+        link: 'store-main'
     }, {
         name: '维护管理',
         // icon:'fa fa-area-chart',
@@ -96,7 +96,7 @@ export class CmdbNavComponent implements OnInit {
     {
         name: '权限管理',
         // icon:'fa fa-tv',
-        link: 'icon-main'
+        link: 'authority-main'
     }
     ]
 

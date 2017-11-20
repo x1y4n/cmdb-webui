@@ -59,7 +59,7 @@ export class CmdbService {
         var headers = new Headers()
         // headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http
-            .get(config.webServer + url ,{ headers: headers, withCredentials: true })
+            .get(config.webServer + url + '', { headers: headers, withCredentials: true })
             .map(response => this.loginError(response));
     }
 
@@ -115,6 +115,55 @@ export class CmdbService {
             // .get(config.mockServer + url + '')
             .get(config.webServer + url,  { headers: headers, withCredentials: true })
             .map(response => this.loginError(response));
+    }
+
+    //下载文件
+    getFileByFullUrl(url: string): Observable<any> {
+        var headers = new Headers();
+        // headers.append('Content-Type', 'application/vnd.ms-excel;charset=utf-8');
+        // headers.append("Content-Type", "application/x-www-form-urlencoded");
+        this.option = new RequestOptions({ headers: headers, responseType: 3 });
+        return this.http
+            // .get(config.mockServer + url + '')
+            .get(config.webServer + url, this.option)
+            .map(res => res.json())
+            .catch(this.handleError);
+    }
+
+    /**
+     * 传入全路径，发送post请求
+     * @param url 
+     * @param param 
+     */
+    postDataByFullUrl(url: string, params?: any): Observable<any> {
+        // this.getSessionID()
+
+        var headers = new Headers();
+        headers.append("Content-Type", "application/x-www-form-urlencoded");
+        // headers.append("Cookie", 'JSESSIONID=' + this.session);
+        return this.http.post((config.webServer + url), params, { headers: headers, withCredentials: true })
+            .map(response => this.loginError(response));
+    }
+
+    //上传文件
+    postFileByFullUrl(url: string, params: any): Observable<any> {
+        var headers = new Headers();
+        headers["Content-Type"] = undefined;
+        // headers.append("Cookie", 'JSESSIONID=' + this.session);
+        this.option = new RequestOptions({ headers: headers, withCredentials: true });
+        return this.http.post((config.webServer + url), params, this.option)
+            .map(response => this.loginError(response));
+    }
+
+
+    //     postHttpData(url: string, paramsJSON: any): Observable<any> {
+    //         let params: URLSearchParams = new URLSearchParams();
+    //         for (let param in paramsJSON) {
+    //             params.append(param, paramsJSON[param]);
+    //         }
+    //         return this.http.post(encodeURI(config.webServer + url), params).map(response => response.json()).catch(this.handleError);
+    //     }
+}            .map(response => this.loginError(response));
     }
 
     //下载文件

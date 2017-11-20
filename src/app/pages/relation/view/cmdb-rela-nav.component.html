@@ -3,15 +3,18 @@
         <div class="nav-top-font"> 关系管理</div>
         <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;list-style: none">
             <li class="sidebar-search-wrapper">
-                <button (click)='addRela()' type="button" class="btn btn-default btn-sm blue-btn" data-toggle="modal" data-target="#newRela" style="margin-left:10px;margin-top:10px;margin-bottom:15px"> 新建关系 </button>
+                <button (click)='addRela()' type="button" class="btn btn-default btn-sm blue-btn" data-toggle="modal" data-target="#newRela"
+                    style="margin-left:10px;margin-top:10px;margin-bottom:15px"> 新建关系 </button>
                 <div class="cleanfix"></div>
             </li>
             <li *ngFor='let rela of this.allRela' class="nav-item" [value]='rela.ralationshipTypeID' style='list-style:circle'>
                 <a class=" " style="text-decoration:none;display:inline-block;width:74%;color:#637185;border-top:none;">
                                             <span class="title">{{rela.ralationshipTypeName}}</span>
                                         </a>
-                <i class="icon-note" style="color:#637185;cursor:pointer"></i>
-                <i class="icon-trash" style="color:#637185;cursor:pointer" (click)='delRela(rela.ralationshipTypeID)'></i>
+                <img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                <img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" (click)='delRela(rela.ralationshipTypeID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                <!--<i *ngIf='rela.isSystemDefined==0' class="icon-note" style="color:#637185;cursor:pointer"></i>
+                <i *ngIf='rela.isSystemDefined==0' class="icon-trash" style="color:#637185;cursor:pointer" (click)='delRela(rela.ralationshipTypeID)'></i>-->
             </li>
         </ul>
     </div>
@@ -21,21 +24,35 @@
 <div class="modal fade" id="newRela" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">新建关系</h4>
             </div>
             <div class="modal-body">
-                <p>关系名称 <input type="text" maxLength="4" style="height:30px" name="newRela" (focus)='tip()' (blur)='hideTip()'
-                        [(ngModel)]='newRela.ralationshipTypeName' /><span *ngIf='flag'>只能输入汉字</span></p>
-                <p><label for="isSystemDefined"> 系统内置</label>
+                <div class="input-group" style="margin-bottom:14px">
+                    <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">关系名称</span>
+                    <input type="text" maxLength="4" style="height:33px;width:330px" name="newRela" (focus)='tip()' (blur)='hideTip()' [(ngModel)]='newRela.ralationshipTypeName'
+                    />
+                    <span *ngIf='flag'>只能输入汉字</span>
+                </div>
+                <!--<p>关系名称 <input type="text" maxLength="4" style="height:30px" name="newRela" (focus)='tip()' (blur)='hideTip()'
+                        [(ngModel)]='newRela.ralationshipTypeName' /><span *ngIf='flag'>只能输入汉字</span></p>-->
+                <div class="input-group">
+                    <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">系统内置</span>
+                    <input type="radio" style="width: 50px;display: inline-block;margin-left: -2px;margin-top: 10px;" name="isSystemDefined"
+                        [(ngModel)]='newRela.isSystemDefined' value='1' />
+                    <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">非系统内置</span>
+                    <input type="radio" style="width: 50px;display: inline-block;margin-left: -2px;margin-top: 10px;" name="isSystemDefined"
+                        [(ngModel)]='newRela.isSystemDefined' value='0' [checked]="checked" />
+                </div>
+                <!--<p><label for="isSystemDefined"> 系统内置</label>
                     <input type="radio" name="isSystemDefined" [(ngModel)]='newRela.isSystemDefined' value='1' />
                     <label for="isSystemDefined"> 非系统内置</label>
-                    <input type="radio" name="isSystemDefined" [(ngModel)]='newRela.isSystemDefined' value='0' /></p>
+                    <input type="radio" name="isSystemDefined" [(ngModel)]='newRela.isSystemDefined' value='0' /></p>-->
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                <button type="button" class="btn btn-primary" (click)='saveRela()'> 保存 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveRela()'> 保存 </button>
             </div>
         </div>
     </div>

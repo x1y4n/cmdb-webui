@@ -14,6 +14,12 @@ import { CmdbIconModule } from './pages/icon/cmdb-icon.module';
 import { DynamicModule } from './core/dynamic/dynamic.module'
 import { CmdbTabselectorModule } from './core/tabselector/cmdb-tabselector.module';
 import { CmdbConsumeModule} from './pages/consume/topo-main.module';
+import { CmdbTableModule } from './core/table/cmdb-table.module'
+import { CmdbChartModule } from './core/chart/cmdb-chart.module'
+import { MultiselectModule } from './core/multiselect/multiselect.module'
+import { SelectInputModule } from './core/selectInput/select-input.module'
+import { TimelineModule } from './core/timeline/timeline.module'
+
 
 
 
@@ -32,8 +38,14 @@ import { CmdbConsumeModule} from './pages/consume/topo-main.module';
         CmdbIconModule,
         DynamicModule,
         CmdbTabselectorModule,
+        CmdbTableModule,
+        CmdbChartModule,
+        MultiselectModule,
+        SelectInputModule,
+        TimelineModule
+        CmdbTabselectorModule,
         CmdbConsumeModule
-    ],
+],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],
     bootstrap: [AppComponent]

@@ -10,13 +10,17 @@
                 <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
                 <!-- END RESPONSIVE QUICK SEARCH FORM -->
             </li>
-            <li *ngFor='let icon of this.allIcon' class="nav-item" [ngClass]="{'selectLi':selectID == icon.imageGroupID}" style='list-style:circle'>
+            <li *ngFor='let icon of this.allIcon' class="nav-item" [ngClass]="{'selectLi':selectID == icon.imageGroupID}" style='list-style:circle;padding-right: 15px'>
                 <a style="text-decoration:none;color:#637185;border-top:none;display:inline-block;width:75%" (click)='tabClick(icon.imageGroupID)'>
                                             <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
                                         </a>
-                <i *ngIf='icon.imageGroupID!=0' class="icon-note" style="color:#637185;cursor:pointer;display:inline-block" data-toggle="modal"
+                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" (click)='delIconName(icon.imageGroupID)'
+                    src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" data-toggle="modal" data-target="#editIconGounp"
+                    (click)='editIconName(icon.imageGroupID,icon.imageGroupName)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                <!--<i *ngIf='icon.imageGroupID!=0' class="icon-note" style="color:#637185;cursor:pointer;display:inline-block" data-toggle="modal"
                     data-target="#editIconGounp" (click)='editIconName(icon.imageGroupID,icon.imageGroupName)'></i>
-                <i *ngIf='icon.imageGroupID!=0' class="icon-trash" style="color:#637185;cursor:pointer;display:inline-block" (click)='delIconName(icon.imageGroupID)'></i>
+                <i *ngIf='icon.imageGroupID!=0' class="icon-trash" style="color:#637185;cursor:pointer;display:inline-block" (click)='delIconName(icon.imageGroupID)'></i>-->
             </li>
         </ul>
     </div>
@@ -26,40 +30,49 @@
 <!--新建图标组-->
 <div class="modal fade" id="newIconGounp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
+        <div class="modal-content" style="width:60%">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">新建图标组</h4>
             </div>
             <div class="modal-body">
-                <label style="display:inline"> 图标组名称：
-                       <input [(ngModel)]='name' type="text"  class="form-control" name="newIconGounp"/>
-                   </label>
+                <div class="input-group">
+                    <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">图标组名称：</span>
+                    <input type="text" maxLength="4" style="height:33px" [(ngModel)]='name' name="newIconGounp" />
+                </div>
+                <!--<label style="display:inline"> 图标组名称：</label>
+                <input [(ngModel)]='name' type="text" class="form-control" name="newIconGounp" />-->
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                <button type="button" class="btn btn-primary" (click)='saveIconGounp(1)'> 保存 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveIconGounp(1)'> 保存 </button>
             </div>
         </div>
     </div>
 </div>
 
+
+
 <!--编辑图标组-->
 <div class="modal fade" id="editIconGounp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
+        <div class="modal-content" style="width:60%">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title"> 修改组名</h4>
             </div>
             <div class="modal-body">
-                <label style="display:inline"> 图标组名称：
+                <div class="input-group">
+                    <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">图标组名称：</span>
+                    <input type="text" maxLength="4" [(ngModel)]='name' style="height:33px" [(ngModel)]='name' name="updateIconGounp" />
+                </div>
+                <!--<label style="display:inline"> 图标组名称：
                        <input [(ngModel)]='name' type="text"  class="form-control" name="updateIconGounp"/>
-                   </label>
+                   </label>-->
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                <button type="button" class="btn btn-primary" (click)='saveIconGounp(2)'> 保存 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveIconGounp(2)'> 保存 </button>
             </div>
         </div>
     </div>

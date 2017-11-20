@@ -13,8 +13,8 @@ export class IconMainComponent implements OnInit {
     //tab id
     tabInfo: string
 
-    //icon是否变动
-    iconInfo: number
+    //icon是否变动 传组id
+    iconInfo: string
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) { }
 
     ngOnInit() { }
@@ -26,7 +26,7 @@ export class IconMainComponent implements OnInit {
         this.tabInfo = tabInfo
     }
 
-    iconChange(iconInfo: number) {
+    iconChange(iconInfo: string) {
         this.iconInfo = iconInfo
     }
 }

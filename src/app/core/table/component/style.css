@@ -1,0 +1,19 @@
+.blue-btn{
+    background-color: #0077D2;
+    color: white;
+    padding: 2px 5px;
+    border: 1px solid #0077D2;
+}
+.input-left{
+    min-width:98px;height: 34px;color: white;padding-top: 10px
+}
+.input-right{
+    width: 420px;margin-left: -2px
+}
+.input-right2{
+    width: 200px;margin-left: -2px
+}
+.input-ins-right{
+    width: 220px;margin-bottom:5px; 
+    top: -2px
+}

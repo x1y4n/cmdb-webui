@@ -1,0 +1,67 @@
+<div class="portlet light portlet-fit portlet-datatable bordered" style="height:100%">
+    <div class="portlet-title" style="margin-bottom:0px;border:none">
+        <div class="actions">
+            <div style="position: relative;top: 18px">
+                <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
+            </div>
+            <img style="zoom:50%" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
+            <img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
+            <img style="zoom:50%" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
+            <img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+
+            <button type="button" class="blue-btn" (click)='multiSelect()'> 高级搜索 </button>
+            <button type="button" class="blue-btn"> 认领 </button>
+        </div>
+    </div>
+    <div class="portlet-body" style="padding-top:0px;overflow:auto">
+        <div style="float:left;width:30%;margin-bottom:10px">
+            <form>
+                <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                    <input name="keywords" [(ngModel)]='keywords' type="text" class="form-control input-circle-left" (keyup.enter)='sinSelect()'
+                        style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
+                    <span class="input-group-addon input-circle-right">
+                                                <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
+                                        </span>
+                </div>
+            </form>
+        </div>
+        <div style="float:right;margin-bottom:10px">
+            <select class="form-control input-inline" [(ngModel)]='maintain' (change)='maintainChange()' name="maintain">
+                                            <option value="0">未认领配置数据</option>
+                                            <option value="1">已认领配置数据</option>
+                                </select>
+            <!--<multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>-->
+        </div>
+        <table class="table table-striped table-bordered table-hover">
+            <thead>
+                <tr style="background-color:#eaeaea">
+                    <!--<th class="table-checkbox">
+                        <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                                                            <input type="checkbox" class="group-checkable" data-set="#sample_2 .checkboxes" />
+                                                            <span></span>
+                                                        </label>
+                    </th>-->
+                    <th></th>
+                    <th *ngFor='let sel of selName'>{{sel}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngIf='showSel'>
+                    <td style="min-width:64px"><button type="button" class="blue-btn" (click)='select()'> 查询 </button></td>
+                    <td *ngFor='let name of selName'>
+                        <input class="form-control" type="text" name="selData" [(ngModel)]='selData[name]' />
+                    </td>
+                </tr>
+                <tr class="odd gradeX" (dblclick)="showDetails('33')" *ngFor='let row of data'>
+                    <td>
+                        <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                                                            <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value)'  [value]="row.InstanceID" />
+                                                            <span></span>
+                                                        </label>
+                    </td>
+                    <td *ngFor='let name of selName'>{{row[name]}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

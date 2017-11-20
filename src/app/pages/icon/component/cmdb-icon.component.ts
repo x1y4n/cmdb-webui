@@ -7,6 +7,8 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 declare var config: any;
 declare var $: any;
+declare var toastr: any;
+
 @Component({
     selector: 'cmdb-icon',
     templateUrl: './../view/cmdb-icon.component.html',
@@ -66,13 +68,28 @@ export class CmdbIconComponent implements OnInit {
                 this.tabHeight = document.documentElement.clientHeight - 145
                 // console.log(this.pageHeight);
             });
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
     }
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
         $('.searBar').innerHTML = ''
+        this.getAllIcon()
         if (this.tabInfo == '' || this.tabInfo == undefined) {
-            this.getAllIcon()
+            return
         } else {
             for (let i in this.allIcon) {
                 if (this.allIcon[i]['imageGroupID'] == this.tabInfo) {
@@ -83,7 +100,7 @@ export class CmdbIconComponent implements OnInit {
     }
 
 
-    //获取所有图标组及图标
+    //获取所有图标组及图标 
     getAllIcon(keyword?: string) {
         if (keyword && keyword != undefined) {
             let url = 'moduleImage/getModuleImageList.do?imageGroupID=' + this.tabInfo
@@ -94,7 +111,7 @@ export class CmdbIconComponent implements OnInit {
                 }
             })
         } else {
-            let url = 'moduleImage/getModuleImageList.do?imageName=' + ''
+            let url = 'moduleImage/getModuleImageList.do?imageName=' + '' + '&imageGroupID=' + this.tabInfo
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.allIcon = data['data']
@@ -120,7 +137,8 @@ export class CmdbIconComponent implements OnInit {
     // 定义事件，上传图标     
     uploadIcon() {
         if (this.iconName == '' || this.iconName == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.iconName))) {
-            alert('请输入正确的图标组名')
+            toastr["warning"]("请输入正确的图标名", "图标");
+
         } else {
             let file: File = this.fileList[0];
             let formData = new FormData();
@@ -136,15 +154,18 @@ export class CmdbIconComponent implements OnInit {
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 if (data['code'] == '000000') {
                     $('#newIconUpload').modal('hide')
-                    alert('上传成功')
+                    toastr["success"]("上传成功", "图标");
                     this.getAllIcon()
                     this.iconName = ''
                     this.upIcon = false
-                    this.iconChange.emit(Math.random())
+                    $('#closeUpIcon').click()
+                    this.iconChange.emit(this.tabInfo)
                 } else {
                     $('#newIconUpload').modal('hide')
-                    alert(data['message'])
+                    toastr["error"](data['message'], "图标");
                     this.iconName = ''
+                    $('#closeUpIcon').click()
+                    this.upIcon = false
                 }
             })
         }
@@ -156,11 +177,11 @@ export class CmdbIconComponent implements OnInit {
             let url = 'moduleImage/delModuleImage.do?imageID=' + id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('图标删除成功')
+                    toastr["success"]("图标删除成功", "图标");
                     this.getAllIcon()
-                    this.iconChange.emit(Math.random())
+                    this.iconChange.emit(this.tabInfo)
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "图标");
                 }
             })
         }

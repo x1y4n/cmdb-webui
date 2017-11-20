@@ -39,5 +39,7 @@ import "./assets/global/plugins/bootstrap-multiselect/css/jquery.contextmenu.css
 import "./assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css"
 import "./assets/global/plugins/jquery-multi-select/css/multi-select.css"
 import "./assets/global/plugins/select2/css/select2-bootstrap.min.css"
+import "./assets/global/plugins/bootstrap-toastr/toastr.min.css"
 import "./assets/ZorkTopo/css/base.css"
+
 

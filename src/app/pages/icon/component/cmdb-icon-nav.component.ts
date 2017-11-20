@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
 
 declare var $: any;
+declare var toastr: any;
 @Component({
     selector: 'cmdb-icon-nav',
     templateUrl: './../view/cmdb-icon-nav.component.html',
@@ -32,7 +33,7 @@ export class CmdbIconNavComponent implements OnInit {
 
     //接收父变动icon标志
     @Input()
-    iconInfo: number = 1
+    iconInfo: string
 
     //自适应页面高度
     pageHeight: number
@@ -44,7 +45,7 @@ export class CmdbIconNavComponent implements OnInit {
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
     }
     ngOnInit() {
-        this.pageHeight = document.documentElement.clientHeight - 100
+        this.pageHeight = document.documentElement.clientHeight - 80
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -52,9 +53,25 @@ export class CmdbIconNavComponent implements OnInit {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = document.documentElement.clientHeight
+                this.pageHeight = document.documentElement.clientHeight - 80
                 // console.log(this.pageHeight);
             });
+
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+
     }
 
 
@@ -65,15 +82,25 @@ export class CmdbIconNavComponent implements OnInit {
 
     //获取所有图标组及图标
     getAllIcon() {
-        let url = 'moduleImage/getModuleImageList.do?imageName=' + ''
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.allIcon = data['data']
-                this.firstGroupID = this.allIcon[0]['imageGroupID']
-                this.tabClick(this.firstGroupID)
-                this.selectID = this.firstGroupID
-            }
-        })
+        if (this.selectID == '') {
+            let url = 'moduleImage/getModuleImageList.do?imageName=' + ''
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.allIcon = data['data']
+                    this.firstGroupID = this.allIcon[0]['imageGroupID']
+                    this.tabClick(this.firstGroupID)
+                    this.selectID = this.firstGroupID
+                }
+            })
+        } else {
+            let url = 'moduleImage/getModuleImageList.do?'
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.allIcon = data['data']
+                    this.tabClick(this.iconInfo)
+                }
+            })
+        }
     }
 
 
@@ -90,7 +117,8 @@ export class CmdbIconNavComponent implements OnInit {
     //保存新icon组
     saveIconGounp(ind: number) {
         if (this.name == '' || this.name == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.name))) {
-            alert('请输入正确的图标组名')
+            toastr["warning"]("请输入正确的图标组名", "图标组");
+
         } else if (ind == 1) {
             //新建组
             let url = 'moduleImage/addModuleImageGroup.do'
@@ -98,12 +126,12 @@ export class CmdbIconNavComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     $('#newIconGounp').modal('hide')
-                    alert('新建图标组成功')
+                    toastr["success"]("新建图标组成功", "图标组");
                     this.getAllIcon()
                     this.name = ''
                 } else {
                     $('#newIconGounp').modal('hide')
-                    alert(data['message'])
+                    toastr["error"](data['message'], "图标组");
                     this.name = ''
                 }
             })
@@ -113,13 +141,13 @@ export class CmdbIconNavComponent implements OnInit {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     $('#editIconGounp').modal('hide')
-                    alert('修改组名成功')
+                    toastr["success"]("修改组名成功", "图标组");
                     this.getAllIcon()
                     this.name = ''
                     this.editID = ''
                 } else {
                     $('#editIconGounp').modal('hide')
-                    alert(data['message'])
+                    toastr["error"](data['message'], "图标组");
                     this.name = ''
                     this.editID = ''
                 }
@@ -133,10 +161,10 @@ export class CmdbIconNavComponent implements OnInit {
             let url = 'moduleImage/delModuleImageGroup.do?imageGroupID=' + id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
-                    alert('删除组成功')
+                    toastr["success"]("删除组成功", "图标组");
                     this.getAllIcon()
                 } else {
-                    alert(data['message'])
+                    toastr["error"](data['message'], "图标组");
                 }
             })
         } else {

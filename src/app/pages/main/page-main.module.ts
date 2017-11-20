@@ -15,11 +15,18 @@ import { ConsumeMainComponent } from './component/consume-main.component';
 // import { TopoMainComponent } from './component/topo-main.component';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module';
+import { StoreMainComponent } from './component/store-main.component';
+import { CmdbStoreModule } from '../storehouse/cmdb-store.module';
+import { CmdbAuthoritytModule } from '../authority/cmdb-authority.module'
+import { AuthorityMainComponent } from './component/authority-main.component'
+
+
 
 @NgModule({
-    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule,CmdbConsumeModule, FormsModule, ZorkPagingModule,ZorkTopoModule, CmdbRelaModule, CmdbIconModule],
-    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent],
-    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent],
+    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent],
+    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule,CmdbConsumeModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule],
+    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, TopoMainComponent, StoreMainComponent, AuthorityMainComponent],
+    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, TopoMainComponent, StoreMainComponent, AuthorityMainComponent],
     providers: []
 })
 export class PageMainModule { }

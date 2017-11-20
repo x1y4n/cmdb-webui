@@ -1,6 +1,8 @@
 <div class="" style="width:20%">
     <div class="page-sidebar-wrapper">
-        <div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px;background-color:#ffffff">
+        <div class="page-sidebar" style="margin-right:0;box-shadow:2px 2px 8px;background-color:#ffffff">
+
+            <!--<div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px;background-color:#ffffff">-->
             <div class="nav-top-font"> 模型管理</div>
             <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;height:800px">
                 <li class="sidebar-search-wrapper">
@@ -10,7 +12,7 @@
                     <form>
                         <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                             <input #text type="text" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
-                            <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
+                            <span (click)='searchModel(text.value)' (keyup.enter)='searchModel(text.value)' class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
                         </div>
@@ -32,9 +34,9 @@
                                             <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
                                             <span class="title">{{tab2.moduleName}}</span>
                                         </a>
-                            <img style="cursor:pointer;zoom: 48%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"
+                            <img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"
                                 src="../../../../../src/assets/img/lm/ic_create_48px.png">
-                            <img style="cursor:pointer;zoom: 48%" (click)='delModel(tab2.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                            <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab2.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                         </li>
                     </ul>
                 </li>
@@ -42,7 +44,7 @@
         </div>
     </div>
     <!--新建或编辑模型-->
-    <div class="modal fade" id="newOrEditModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade" style="overflow:hidden!important" id="newOrEditModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="width:800px">
             <div class="modal-content">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -50,15 +52,15 @@
                     <h4 class="modal-title" id="myModalLabel">{{modelTitle}}模型</h4>
                 </div>
                 <div class="modal-body">
-                    <div class="table-scrollable">
+                    <div class="table-scrollable" style="height:600px;overflow:hidden">
                         <table class="table table-hover" style="width:600px">
                             <tbody>
                                 <tr>
                                     <td>
                                         <div class="input-group">
                                             <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型名称</span>
-                                            <input class="form-control input-inline input-right2" type="text" name='moduleName' (focus)='tip(1)' maxLength="8" [(ngModel)]='modelInfo.moduleName'
-                                                required="required" />
+                                            <input class="form-control input-inline input-right2" type="text" name='moduleName' (focus)='flag1=true' (blur)='flag1=false'
+                                                maxLength="8" [(ngModel)]='modelInfo.moduleName' required="required" />
                                             <span class="span-input" *ngIf='flag1'>只能输入字母数字和下划线</span>
                                         </div>
                                     </td>
@@ -84,8 +86,8 @@
                                     <td>
                                         <div class="input-group">
                                             <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型编号</span>
-                                            <input class="form-control input-inline input-right2" [(ngModel)]='modelInfo.moduleNum' maxLength="16" (focus)='tip(2)' type="text"
-                                                name='moduleNum' required="required" />
+                                            <input class="form-control input-inline input-right2" [(ngModel)]='modelInfo.moduleNum' maxLength="16" (focus)='flag2=true'
+                                                (blur)='flag2=false' type="text" name='moduleNum' required="required" />
                                             <span class="span-input" *ngIf='flag2'>只能输入字母和数字</span>
                                         </div>
                                     </td>
@@ -103,11 +105,11 @@
                                 </tr>
                                 <tr>
                                     <td colspan="4">
-                                        <div class="row" style="height:500px;overflow-y:auto;overflow-x:hidden;padding-left:15px;padding-right:15px">
+                                        <div class="row" style="height:380px;overflow-y:auto;overflow-x:hidden;padding-left:15px;padding-right:15px">
                                             <div *ngFor="let icon of iconInGroup" (click)='chooseIcon(icon.imageID,icon.imageName)' [id]='icon.imageID' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
-                                                style="width:100px;height:100px;border:1px solid #b3b3b3;text-align:center;cursor:pointer">
+                                                style="margin-left:3px;width:100px;height:100px;border:1px solid #b3b3b3;text-align:center;cursor:pointer">
                                                 <img style="height:98px" [src]="icon.imagePath" />
-                                                <p> {{icon['imageName']}} </p>
+                                                <p style="margin:5px auto"> {{icon['imageName']}} </p>
                                             </div>
                                         </div>
                                     </td>
@@ -117,8 +119,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal"> 取消 </button>
-                    <button type="button" class="btn btn-primary" (click)='saveModel()'> 保存 </button>
+                    <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
+                    <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveModel()'> 保存 </button>
                 </div>
             </div>
         </div>
