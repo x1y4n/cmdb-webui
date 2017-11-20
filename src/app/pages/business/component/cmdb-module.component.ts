@@ -196,7 +196,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.relaTabFlag = 0
             this.topoGraphSelected = null
             this.moduleOrInstance = 'module'
-            this.type = 'view'
+            this.type = 'viewModule'
             this.showData()
             this.cancelEdit()
             this.getModuleRale()

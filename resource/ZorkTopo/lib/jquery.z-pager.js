@@ -47,7 +47,7 @@
 			var cells = '';
 				for(var i=0;i<_data.length;i++){
 					var createTime = ""==_data[i].CreateTime?"":new Date(parseInt(_data[i].CreateTime)).toLocaleString().replace(/年|月/g, "-").replace(/日/g, " ");
-					cells += '<tr style="border-bottom:1px solid blue"><td><div class="imgDiv" id=\"'+_data[i].moduleID+'_'+_data[i].ID+'\" style="width:15%; margin-left:5%;"></td>';
+					cells += '<tr style="border-bottom:1px solid blue"><td><div class="imgDiv" id=\"'+_data[i].moduleID+'_'+_data[i].ID+'\" style="width:15%; margin-left:5%;"></div></td>';
 					cells += '<td style="width:20%; ">'+_data[i].名称+'</td>';
 					cells += '<td style="width:15%; ">'+_data[i].CreateUser+'</td>';
 					cells += '<td style="width:50%; ">'+createTime+'</td>';
