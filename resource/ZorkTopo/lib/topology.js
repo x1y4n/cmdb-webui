@@ -116,6 +116,19 @@ function navToggle(obj) {
     }
 }
 
+//图标组展开
+function imgListtoggle(i,length) {
+    for(var j=0;j<length;j++){
+        $(".imgListInGroup").each(function(index,element){
+            if(index == i && "none" == element.style.display){
+                element.style.display = "block";
+            }else{
+                element.style.display = "none";
+            }
+        })
+    } 
+}
+
 //分页查询
 function searchInstanceList(moduleID,pageNum,pageSize){
     var instanceList = null;
@@ -293,7 +306,6 @@ demo.Util = {
             var srcs = "", names = "", ids = "";
             //拖动模型
             if("moduleImgDiv" == image.parentElement.getAttribute("class")){
-                console.log($(".moduleImgDiv").parent().parent().find("span[class='instanceImgDiv']").length)
                 if(0<$(".moduleImgDiv").parent().parent().find("span[class='instanceImgDiv']").length){
                     $(".moduleImgDiv").parent().parent().find("span[class='instanceImgDiv']").find('img').attr("class","selectedImg");
                 }else{
@@ -1485,14 +1497,14 @@ twaver.Util.ext('TopologyEditor', Object, {
         }else{ 
             var imagePathString = "",imagePath = "";
             for(var i=0;i<this.params.topoGraphSelected.length;i++){
-                    if(this.params.topoGraphSelected[i].element=='node'){
-                        imagePath = this.params.topoGraphSelected[i].image;
-                        if(imagePathString.indexOf(imagePath)<0){
-                            demo.Util.registerImage("http://192.168.1.158:9999/webserver"+imagePath, true,this.network);
-                        }
-                        imagePathString += imagePath;
-                        imagePath = "";
+                if(this.params.topoGraphSelected[i].element=='node'){
+                    imagePath = this.params.topoGraphSelected[i].image;
+                    if(imagePathString.indexOf(imagePath)<0){
+                        demo.Util.registerImage("http://192.168.1.158:9999/webserver"+imagePath, true,this.network);
                     }
+                    imagePathString += imagePath;
+                    imagePath = "";
+                }
                 this.createTWaverElement(this.params.topoGraphSelected[i]);
             }
             this.autoLayouterType.value = 'round';
@@ -1533,37 +1545,19 @@ twaver.Util.ext('TopologyEditor', Object, {
                 new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));  
             }
         }
-        this.network.zoomOverview();    
+        this.network.setZoom(0.8);   
         this.network.setZoomVisibilityThresholds({ 
             label : 0.6, 
         });
 
         var leftPane = document.createElement("div");
-        // var instanceKeyword = '';
-        // var moduleList = this.searchModel(instanceKeyword);
-        // var selectHtml = '<div><select class="mt-multiselect btn btn-default" onchange="getInstanceListByModules(this)" multiple="multiple" data-label="left" data-width="100%" data-filter="true" data-role="multiselect" data-height="300">';
-        // for(var i in moduleList){
-        //     var moduleListInGroup = moduleList[i].Children;
-        //     selectHtml += '<optgroup label='+moduleList[i].CategoryName+' class="group-1">'
-        //     for (var j in moduleListInGroup){
-        //         var moduleName = moduleListInGroup[j].moduleName
-        //         selectHtml += '<option value='+moduleListInGroup[j].moduleID+'>'+moduleName+'</option>'
-        //     }
-        //     selectHtml += '</optgroup>';
-        // }
-        // selectHtml += '</select></div>';
-        // leftPane.appendChild($(selectHtml)[0]);
-        // var pager = '<div><div id="wraper" class="pagerHtmlWrap"></div>'
-        //             +'<div style="text-align: center;">'
-        //             +'<div id="pager" class="pager clearfix"></div></div></div>'
-        // leftPane.appendChild($(pager)[0]);
         leftPane.style.overflow="auto";
         leftPane.setAttribute("id","leftPane");
         setTimeout(function(){self.initTree();},100)       
 
         var rightPane = new BorderPane(this.network, this.toolbar);
         rightPane.setTopHeight(25);
-        var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.2);
+        var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.21);
         mainPane.getView().style.backgroundColor = "white";
         mainPane.setDividerBackground("#F6F6F6");
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
@@ -2062,10 +2056,12 @@ twaver.Util.ext('TopologyEditor', Object, {
     initTree: function () {
         var instanceKeyword = '';
         var moduleList = this.searchModel(instanceKeyword);
-        var html = "<div class=\"navMenubox\">\n" +
-                "<div style=\"margin:0; height:50px;\">\n" +
-                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 24px; letter-spacing: 0.34px; \">模型实例</div>\n" +
-                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 24px; letter-spacing: 0.34px;\">图标</div>\n" +
+        var imgMenuHtml = '';
+        var imgList = this.getImgList();
+        var html = "<div class=\"navMenubox\" style=\"width:279px; \">\n" +
+                "<div style=\"margin:0; height:50px; \">\n" +
+                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 20px; letter-spacing: 0.34px; \">模型实例</div>\n" +
+                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 20px; letter-spacing: 0.34px;\">图标</div>\n" +
                 "</div>\n" +
                 "<div style=\"margin:20px 0 10px 10px; border: 1px solid rgba(48,59,66,0.6); border-radius:16px !important; width: 250px;height: 32px; padding:0;\">\n" +
                 "\t<input placeholder=\"请输入关键字搜索\" name=\"keywords\" \n" +
@@ -2073,6 +2069,8 @@ twaver.Util.ext('TopologyEditor', Object, {
                 "\t<span> <img src=\"../../../../../src/assets/img/ic_search_black_24px.png\"style=\"width: 28px; height: 28px; border: none\" onclick=\"getConsumeGraphList()\"></span>\n" +
                 "</div>\n"+
 				"  <div id=\"slimtest1\">\n" +
+                "  <div class=\"imgMenu\">\n" +
+                "  </div>\n" +
 				"    <ul class=\"navMenu\">\n" ;
         var tempHtml = '';
             for(var i=0;i<moduleList.length;i++){
@@ -2085,6 +2083,21 @@ twaver.Util.ext('TopologyEditor', Object, {
             }
             html += tempHtml + "  </ul>\n</div>\n</div>";
         $("#leftPane").append(html);
+
+        imgMenuHtml += '<div class=\"imgListDiv\"  style=\"display:none; width:279px; \">';
+        for(var i=0;i<imgList.length;i++){
+            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+','+imgList.length+')\" class=\"imageGroupName\" style=\"width:279px; border: none; outline:none; font-family: PingFangSC-Medium; font-size: 20px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
+                + '          <div style=\"float:left; width: 0;height: 0; margin:10px; border-top: 5px solid transparent;border-left: 10px solid red;border-bottom: 5px rgba(0,0,0,0.5) transparent;\"></div><div>'
+                + imgList[i].imageGroupName
+                + '         </div></div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';
+            var imgListInGroup = imgList[i].Children;
+            for(var j=0;j<imgListInGroup.length;j++){
+                imgMenuHtml += '<span style=\"width:50px; height:50px; margin:0px; padding:0; \"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+imgListInGroup[j].imagePath+'\"/></span>'
+            }
+            imgMenuHtml += '</div>';
+        }
+        imgMenuHtml += '<div>';
+        $(".imgMenu").append(imgMenuHtml);
         //为每个模型添加可以拖动的图标
         for(var i=0;i<moduleList.length;i++){
             for(var j=0;j<moduleList[i].Children.length;j++){
@@ -2099,17 +2112,40 @@ twaver.Util.ext('TopologyEditor', Object, {
             $('#moduleInstance').css("color","#007BD4");
             $('#moduleImg').css("color","rgba(0,0,0,0.60)");
             $('#moduleInstance').on('click',function(){
+                $(".imgListDiv").css("display","none");
+                $(".navMenu").show();
                 $('#moduleImg').css("color","rgba(0,0,0,0.60)");
                 $('#moduleInstance').css("color","#007BD4");
                 $('#moduleImg').css("border-bottom","none");
                 $('#moduleInstance').css("border-bottom","2px solid #007BD4");
             })
             $('#moduleImg').on('click',function(){
+                $(".imgListDiv").css("display","block");
+                $(".navMenu").hide();
                 $('#moduleInstance').css("color","rgba(0,0,0,0.60)");
                 $('#moduleImg').css("color","#007BD4");
                 $('#moduleInstance').css("border-bottom","none");
                 $('#moduleImg').css("border-bottom","2px solid #007BD4");
             })
+    },
+    getImgList: function () {
+        var imgList = null;
+        $.ajax({
+            type: 'POST',
+            async: false,
+            xhrFields: {withCredentials:true},
+            url: 'http://192.168.1.158:9999/webserver/moduleImage/getModuleImageList.do',
+            data: {},
+            success: function (data) {
+                if('000000'==data.code){
+                    imgList = data.data;
+                }else{
+                    alertMsg(data.message);
+                }
+            },
+            dataType: 'json'
+        })
+        return imgList;
     },
     intDialogs: function () {
         if ($('#setTextPropertyDialog').length < 1) {

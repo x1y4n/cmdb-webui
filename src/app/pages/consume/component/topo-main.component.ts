@@ -22,6 +22,8 @@ export class TopoMainComponent implements OnInit {
     type: string;
     //拓扑图列表搜索关键字
     keywords: string;
+    level: number;
+    deleted:boolean;
     //搜索模型实例分组关键字
     instanceKeyword:string;
     topoName: string;
@@ -46,6 +48,8 @@ export class TopoMainComponent implements OnInit {
         this.moduleOrInstance = 'instance';
         let ngthis = this;
         this.selected = 1;
+        this.level = 1;
+        this.deleted = false;
         this.getConsumeGraphList();
         this.pageHeight = document.documentElement.clientHeight - 80
 
@@ -72,13 +76,13 @@ export class TopoMainComponent implements OnInit {
         $.ajax({
             type: 'POST',
             url: 'http://192.168.1.158:9999/webserver/consumeGraph/queryConsumeGraph.do',
-            data: {"pageNum":ngthis.currentPage,"consumeGraphName":ngthis.keywords},
+            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted},
             success: function (data:any) {
                 if(data.data.code="000000"){
                 ngthis.topoGraphs = data.data.resultSet;
                 ngthis.endPage=ngthis.pageLength = ngthis.topoGraphs.length;
                 }
-                this.keywords = '';
+                ngthis.keywords = '';
             },
             dataType: 'json'
         });
@@ -134,7 +138,9 @@ export class TopoMainComponent implements OnInit {
 
     //切换tab
     showOrNot(state: number) {
-        this.selected = state
+        this.selected = state;
+        this.level = state;
+        this.getConsumeGraphList();
     }
 
     //点击编辑按钮
