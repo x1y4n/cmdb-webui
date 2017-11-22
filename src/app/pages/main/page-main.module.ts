@@ -7,10 +7,11 @@ import { CmdbElementsModule } from '../../core/elements/cmdb-elements.module';
 import { CmdbModuleModule } from '../business/cmdb-module.module';
 import { CmdbRelaModule } from '../relation/cmdb-rela.module';
 import { CmdbIconModule } from '../icon/cmdb-icon.module'
+import { CmdbConsumeModule } from '../consume/topo-main.module'
 import { ModuleMainComponent } from './component/module-main.component';
 import { RelaMainComponent } from './component/rela-main.component';
 import { IconMainComponent } from './component/icon-main.component';
-import { TopoMainComponent } from './component/topo-main.component';
+import { ConsumeMainComponent } from './component/consume-main.component';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module';
 import { StoreMainComponent } from './component/store-main.component';
@@ -21,9 +22,9 @@ import { AuthorityMainComponent } from './component/authority-main.component'
 
 
 @NgModule({
-    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule],
-    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent, StoreMainComponent, AuthorityMainComponent],
-    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, TopoMainComponent, StoreMainComponent, AuthorityMainComponent],
+    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule,CmdbConsumeModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule],
+    exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, StoreMainComponent, AuthorityMainComponent],
+    declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, StoreMainComponent, AuthorityMainComponent],
     providers: []
 })
 export class PageMainModule { }

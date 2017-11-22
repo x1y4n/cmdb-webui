@@ -75,7 +75,7 @@ export class CmdbNavComponent implements OnInit {
     }, {
         name: '消费管理',
         // icon:'fa fa-area-chart',
-        link: 'topo-main'
+        link: 'consume'
     }, {
         name: '模型管理',
         // icon:'fa fa-area-chart',

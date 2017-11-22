@@ -65,16 +65,17 @@ export class CmdbService {
 
     //登录方法
     getloginInfo(url: string): Observable<any> {
-        var headers = new Headers()
+        var headers = new Headers();
         return this.http
-            .get(config.webServer + url + '', { headers: headers, withCredentials: true })
+            .get(config.webServer + url, { headers: headers, withCredentials: true })
             .map(response => response.json());
     }
 
 
 
     getHttpData(url: string): Observable<any> {
-        return this.http.get(config.webServer + url).map(response => this.loginError(response)).catch(this.handleError);
+        var headers = new Headers();
+        return this.http.get(config.webServer + url, { headers: headers, withCredentials: true }).map(response => this.loginError(response)).catch(this.handleError);
 
     }
 
@@ -112,7 +113,7 @@ export class CmdbService {
         // headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http
             // .get(config.mockServer + url + '')
-            .get(config.webServer + url, { headers: headers, withCredentials: true })
+            .get(config.webServer + url,  { headers: headers, withCredentials: true })
             .map(response => this.loginError(response));
     }
 
@@ -162,4 +163,4 @@ export class CmdbService {
     //         }
     //         return this.http.post(encodeURI(config.webServer + url), params).map(response => response.json()).catch(this.handleError);
     //     }
-}
+}           

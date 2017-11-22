@@ -1,11 +1,14 @@
-import { Component, OnInit, AfterViewInit, Input, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, AfterViewInit, ComponentFactory, ComponentFactoryResolver, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
+import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
 declare var $: any;
 @Component({
     
     selector: 'topo-main',
-    templateUrl: './../view/topo-main.component.html'
+    templateUrl: './../view/topo-main.component.html',
+    styleUrls: ['./style.css']
 })
 export class TopoMainComponent implements OnInit {
     @Input()
@@ -19,14 +22,21 @@ export class TopoMainComponent implements OnInit {
     type: string;
     //拓扑图列表搜索关键字
     keywords: string;
+    level: number;
+    deleted:boolean;
     //搜索模型实例分组关键字
     instanceKeyword:string;
     topoName: string;
+    topoLable:string;
     topoDiscription: string;
     consumeGraphID: number;
     isSubmit:number;
     editType:string;
     moduleOrInstance:string;
+    //控制拓扑图tab页
+    selected :number;
+    //页面高度自适应
+    pageHeight: number;
 
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
@@ -37,7 +47,19 @@ export class TopoMainComponent implements OnInit {
         this.pageLength = 5;
         this.moduleOrInstance = 'instance';
         let ngthis = this;
+        this.selected = 1;
+        this.level = 1;
+        this.deleted = false;
         this.getConsumeGraphList();
+        this.pageHeight = document.documentElement.clientHeight - 80
+
+        // 页面监听
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                this.pageHeight = document.documentElement.clientHeight - 80
+            });
     }
 
     //点击小拓扑图展示拓扑图明细
@@ -49,19 +71,18 @@ export class TopoMainComponent implements OnInit {
 
     //根据关键字查询满足条件的拓扑图列表
     getConsumeGraphList(){
-        console.log("keywords="+this.keywords);
         this.topoGraphs = null;
         let ngthis = this;
         $.ajax({
             type: 'POST',
             url: 'http://192.168.1.158:9999/webserver/consumeGraph/queryConsumeGraph.do',
-            data: {"pageNum":ngthis.currentPage,"consumeGraphName":ngthis.keywords},
+            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted},
             success: function (data:any) {
                 if(data.data.code="000000"){
                 ngthis.topoGraphs = data.data.resultSet;
                 ngthis.endPage=ngthis.pageLength = ngthis.topoGraphs.length;
                 }
-                this.keywords = '';
+                ngthis.keywords = '';
             },
             dataType: 'json'
         });
@@ -87,11 +108,11 @@ export class TopoMainComponent implements OnInit {
             //提交数据，保存成功后将生成的拓扑图信息返回（与编辑时获取的拓扑图信息相比只有拓扑JSON是空的）
             if(this.consumeGraphID){
                 url = 'http://192.168.1.158:9999/webserver/consumeGraph/modifyConsumeGraph.do';
-                data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription};
+                data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription,"topoLable":this.topoLable};
                 this.consumeGraphID = null;
             }else{
                 url = 'http://192.168.1.158:9999/webserver/consumeGraph/addConsumeGraph.do';
-                data = {"consumeGraphName":this.topoName,"description":this.topoDiscription};
+                data = {"consumeGraphName":this.topoName,"description":this.topoDiscription,"topoLable":this.topoLable};
             }
             $.ajax({
                 type: 'POST',
@@ -113,6 +134,13 @@ export class TopoMainComponent implements OnInit {
                 dataType: 'json'
             });
         }
+    }
+
+    //切换tab
+    showOrNot(state: number) {
+        this.selected = state;
+        this.level = state;
+        this.getConsumeGraphList();
     }
 
     //点击编辑按钮
@@ -144,6 +172,7 @@ export class TopoMainComponent implements OnInit {
         this.editType = editType;
         if(editType=='2'&&null!=topoInfo){
             this.topoName = topoInfo.consumeGraphName;
+            // this.topoLable = topoInfo.Lable;
             this.topoDiscription = topoInfo.description;
             this.consumeGraphID = topoInfo.consumeGraphID;
         }
@@ -151,8 +180,13 @@ export class TopoMainComponent implements OnInit {
 
     //鼠标放置在标题上显示编辑和删除拓扑图按钮
     showDeleteTopoDiv(event:any){
-        if(event.type=="mouseover") $(event.target).find(".deleteTopoDiv").show();
-        else $(event.target).find(".deleteTopoDiv").css("display","none");
+        if(event.type=="mouseover"){
+            $(event.target).find(".topoLableDiv").css("display","none");
+            $(event.target).find(".deleteTopoDiv").show();
+        }else{
+            $(event.target).find(".deleteTopoDiv").css("display","none");
+            $(event.target).find(".topoLableDiv").show();
+        }
     }
 
     pageChange(event:any){

@@ -209,7 +209,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.relaTabFlag = 0
             this.topoGraphSelected = null
             this.moduleOrInstance = 'module'
-            this.type = 'view'
+            this.type = 'viewModule'
             this.showData()
             this.cancelEdit()
             this.getModuleRale()
@@ -504,19 +504,31 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             "name": this.relaData[0].selectedModule
                         }]
                     }
+                    var nodeString = '';
+                    var linkString = '';
                     for (let i = 0; i < this.relaData.length; i++) {
                         let element: any;
-                        element = {
-                            "id": "module_" + (this.relaData[i].ralationshipModuleID == this.relaData[i].selectedModuleID ? this.relaData[i].ralationshipModuleID + "_self" : this.relaData[i].ralationshipModuleID),
+                        var nodeId = "module_" + (this.relaData[i].ralationshipModuleID == this.relaData[i].selectedModuleID ? this.relaData[i].ralationshipModuleID + "_self" : this.relaData[i].ralationshipModuleID);
+                        if(nodeString.indexOf(nodeId)<0){
+                            element = {
+                            "id": nodeId,
                             "parent": null,
                             "image": this.relaData[i].ralationshipModuleImagePath,
                             "state": "0",
                             "element": "node",
                             "name": this.relaData[i].ralationshipModule
-                        };
+                            };
                         this.topoGraphSelected.topologyJson.push(element);
+                        }
+                        nodeString += nodeId;
+                        
+                        var linkID = "link%%" + this.relaData[i].ralationshipID;
+                        if(linkString.indexOf(linkID)>=0){
+                            linkID += "_self"; 
+                        }
+                        linkString += linkID;
                         element = {
-                            "id": "link" + this.relaData[i].ralationshipID,
+                            "id": linkID,
                             "name": this.relaData[i].ralationshipTypeName,
                             "arrow": this.relaData[i].ralationshipLevelName == "上级关系" ? "10" : "01",
                             "style": null,
@@ -526,6 +538,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         };
                         this.topoGraphSelected.topologyJson.push(element);
                     }
+                    linkString = null;
                     console.log(JSON.stringify(this.topoGraphSelected));
                     this.relaTabFlag == 0 || this.relaTabFlag == 2 ? this.relaTabFlag = 2 : this.relaTabFlag = 1;
                 }
