@@ -18,9 +18,9 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
 
     @Input()
     value: number = 65
-
+    //页面变化时候宽度
     @Input()
-    height: number = 300
+    width: number
 
     @Input()
     data: any

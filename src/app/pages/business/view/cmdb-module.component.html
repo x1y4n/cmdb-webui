@@ -295,15 +295,15 @@
                                 <li *ngIf='newAttrGroup'>
                                     <span>
                                         <input #text class="form-control input-inline" style="width: 65%;margin-left: 6px;border:#0077D2 1px solid" maxlength="12" type='text' />
-                                        <i style="cursor:pointer" class="glyphicon glyphicon-ok" (click)='saveAGN(1,text.value)' ></i>
-                                        <i style="cursor:pointer" class="glyphicon glyphicon-remove" (click)='newAttrGroup=false' ></i>                                        
+                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-ok" (click)='saveAGN(1,text.value)' ></i>
+                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-remove" (click)='newAttrGroup=false' ></i>                                        
                                         </span>
                                 </li>
                                 <li *ngIf='editAttrG'>
                                     <span> 
                                         <input [(ngModel)]='editAGName.attributesGroupName' style="width:65%;margin-left:6px;border:1px solid #0077D2" class="form-control input-inline" maxlength="12" type='text'/>
-                                        <i style="cursor:pointer" class="glyphicon glyphicon-ok" (click)='saveAGN(2)'></i>
-                                        <i style="cursor:pointer" class="glyphicon glyphicon-remove" (click)='cancelEditAGN()'></i>
+                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-ok" (click)='saveAGN(2)'></i>
+                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-remove" (click)='cancelEditAGN()'></i>
                                     </span>
                                 </li>
                             </ul>

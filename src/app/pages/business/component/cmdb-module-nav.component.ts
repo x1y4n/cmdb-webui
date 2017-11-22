@@ -92,7 +92,7 @@ export class CmdbModuleNavComponent implements OnChanges {
     }
     ngOnInit() {
 
-        this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
+        this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
         let url = 'module/getModuleLsit.do?keyword='
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
@@ -125,7 +125,7 @@ export class CmdbModuleNavComponent implements OnChanges {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
+                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
                 console.log(this.pageHeight);
             });
 
