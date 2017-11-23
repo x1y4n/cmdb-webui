@@ -1,7 +1,7 @@
 <div class="portlet-body" style="height:100%">
     <div style="height:105%">
         <div class="divShadow" style="float:left;width:16%;height:30%">
-            <Cmdb-fullpie-chart [mainDatas]='mainData'></Cmdb-fullpie-chart>
+            <Cmdb-fullpie-chart [width]='width' [mainDatas]='mainData'></Cmdb-fullpie-chart>
         </div>
         <div class="divShadow" style="float:left;width:17%;height:30%">
             <Cmdb-pie-chart></Cmdb-pie-chart>
@@ -32,7 +32,7 @@
                                     <div class="cleanfix"></div>
                                 </li>
                                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item liPosition" [ngClass]="{'active
-                ':selectICateID == tab1.CategoryID}">
+                ':selectCateID == tab1.CategoryID}">
                                     <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" (click)='toggleTab(tab1.CategoryID) '>
                                     <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
                                     <span class="title">{{tab1.CategoryName}}</span>
@@ -56,8 +56,9 @@
             </div>
         </div>
         <div class="divShadow" style="float:left;width:76%;height:69%">
-            <cmdb-table (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)'
-                [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
+            <cmdb-table (uploadFlag)='uploadFlag($event)' (showDetail)='showDetail($event)' (maintChange)='maintChange($event)'
+                (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
+            <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
         </div>
     </div>
 </div>
@@ -65,23 +66,42 @@
 <!--展示row细节-->
 <div class="modal fade" id="rowDetail" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content" style="width:900px;height:700px">
+        <div class="modal-content" style="width:900px;height:650px">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">名字</h4>
+                <h4 class="modal-title">{{selRowName}}</h4>
             </div>
-            <div class="modal-body" style="height: 640px;width:100%;">
-                <div style="float:left;width:63%;overflow-y:auto;height:620px">
-                    <div class="modal-div">
-                        <div style="padding-left:10px;height:34px;background-color:#d9d9d9"><span style="line-height:34px">基础信息</span> <span style="line-height:34px;text-indent:15px">关系</span></div>
-                    </div>
-                    <div class="modal-div"></div>
-                    <div class="modal-div"></div>
-                    <div class="modal-div"></div>
+            <div class="modal-body" style="height: 590px;width:100%;">
+                <div style="float:left;width:63%">
+                    <span class="span-title" [ngClass]="{'active-title':attrOrRela==0}" (click)='attrOrRela=0'>属性</span>
+                    <span class="span-title" [ngClass]="{'active-title':attrOrRela==1}" (click)='attrOrRela=1'>关系</span>
+                    <ng-container *ngIf='attrOrRela==0'>
+                        <div style="overflow-y:auto;height:530px">
+                            <div *ngFor='let group of attrGroup' class="modal-div">
+                                <div style="padding-left:10px;height:34px;background-color:#d9d9d9"><span style="line-height:34px;font-size: medium;">{{group.attributesGroupName}}</span></div>
+                                <ng-container *ngFor='let row of attrData'>
+                                    <ng-container [ngSwitch]="row.attributesGroupName">
+                                        <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
+                                            <span>{{row.attributesName}}:</span>
+                                            <span>{{insAttrData[row.attributesName]}}</span>
+                                        </div>
+                                    </ng-container>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf='attrOrRela==1'>
+                        <div style="overflow-y:auto;height:530px;border: 1px solid rgba(193, 187, 187, 0.31)">
+                            <div style="text-align: center;margin: 30px auto;font-size: large;" *ngFor='let rela of InsRela'>
+                                <span class="rela-span">{{selRowName}}{{rela.direction=='上级'?'<--':'-->'}}{{rela.ralationshipTypeName}}{{rela.direction=='上级'?'<--':'-->'}}{{rela.ralationshipedRelaModule}}</span><br/>
+                                <span class="tag label label-info span-tab" *ngFor="let ins of rela['instance']">{{ins.name}}</span>
+                            </div>
+                        </div>
+                    </ng-container>
                 </div>
                 <div style="float:right;width:35%;overflow-y:hidden">
                     <div class="modal-div-title"><span class="modal-title-span"> 动态</span></div>
-                    <div style="box-shadow:2px 2px 8px;height: 572px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
+                    <div style="box-shadow:2px 2px 8px;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
 
                         <time-line></time-line>
                     </div>

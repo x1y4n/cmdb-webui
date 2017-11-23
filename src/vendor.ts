@@ -12,7 +12,7 @@ import 'rxjs';
 // Other vendors for example jQuery, Lodash or Bootstrap
 // You canimport   js, ts, css, sass, ...
 import "./assets/global/css/plugins.min.css"
-
+import "./styles.css"
 import "./assets/global/plugins/font-awesome/css/font-awesome.min.css"
 import "./assets/global/plugins/simple-line-icons/simple-line-icons.min.css"
 import "./assets/global/plugins/bootstrap/css/bootstrap.min.css"
@@ -25,7 +25,7 @@ import "./assets/global/plugins/icheck/skins/all.css"
 import "./assets/pages/css/profile.min.css"
 import "./assets/apps/css/ticket.min.css"
 import "./assets/layouts/layout/css/layout.min.css"
-import "./assets/layouts/layout/css/themes/darkblue.min.css"
+import "./assets/layouts/layout/css/themes/light.min.css"
 import "./assets/layouts/layout/css/custom.min.css"
 import "./assets/global/plugins/jstree/dist/themes/default/style.min.css"
 import "./assets/pages/css/login.min.css"

@@ -153,7 +153,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
     ngOnChanges(changes: SimpleChanges) {
         setTimeout(() => {
             this.initChart()
-        }, 1000);
+        }, 2000);
 
     }
 

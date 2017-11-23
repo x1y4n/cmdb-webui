@@ -2,7 +2,7 @@
     <div class="tabbable-line" style="box-shadow:2px 2px 8px;margin-bottom:10px">
         <div class="nav-top-font2"> 图标管理</div>
     </div>
-    <div style="box-shadow: 2px 2px 8px;height: 96%;">
+    <div style="box-shadow: 2px 2px 8px;height: 96%;overflow-y: auto;">
         <div style='height:55px'>
             <form>
                 <div class="input-group input-group-sm" style="border:none;float:right;margin-top: 5px;margin-left: 10px;width:40%;margin-right: 20px">
@@ -18,10 +18,10 @@
             </div>
         </div>
         <div class="tab-content" style="text-align:center;">
-            <div class="portlet-body" class="row" style="margin:0px">
-                <div *ngFor='let icon of this.iconInUnit' style="margin-bottom:40px;width: 145px;height: 120px;float: left;margin-top:8px">
-                    <div style="height: 120px;width: 145px">
-                        <img [src]='icon.imagePath' style="height:120px" />
+            <div class="portlet-body" style="margin:0px;width:100%">
+                <div *ngFor='let icon of this.iconInUnit' style="margin-bottom:40px;width: 16%;height: 120px;float: left;margin-top:8px">
+                    <div style="height: 100%;width: 100%">
+                        <img [src]='icon.imagePath' style="height:100%;width:100%" />
                     </div>
                     <p>{{icon['imageName']}}
                         <img *ngIf='tabInfo!=0' style="cursor:pointer;zoom: 42%" (click)='delIcon(icon.imageID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
@@ -45,7 +45,7 @@
             <div class="modal-body">
                 <div class="input-group">
                     <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">图标名称：</span>
-                    <input type="text" maxLength="4" style="height:33px" [(ngModel)]='iconName' name="newIconName" />
+                    <input type="text" placeholder="图标名不超过4个字" maxLength="4" style="height:33px" [(ngModel)]='iconName' name="newIconName" />
                 </div>
             </div>
             <div>

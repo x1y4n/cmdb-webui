@@ -40,7 +40,7 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
         $(document).ready(function () {
             $('.mt-multiselect').multiselect({
                 templates: {
-                    button: '<span class="multiselect dropdown-toggle" style="opacity:0" data-toggle="dropdown"></span>'
+                    button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown"></span>',
                     // button: "<img src='resource/login/bg.png' data-toggle='dropdown'/>"
                 },
                 enableClickableOptGroups: true,
@@ -64,6 +64,10 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
     getData() {
         var curThis = this
         $('.mt-multiselect').multiselect('select', '名称', true);
+        $('.mt-multiselect').multiselect('select', '标签', true);
+        $('.mt-multiselect').multiselect('select', '配置类型', true);
+        $('.mt-multiselect').multiselect('select', '所属维护组', true);
+        $('.mt-multiselect').multiselect('select', '更新时间', true);
         $('.mt-multiselect').multiselect().on('change', function (option: any) {
             // this.changeSel()
             let curSel: Array<any> = []
@@ -77,10 +81,18 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
 
 
     ngOnChanges() {
-        setTimeout(() => {
-            $('.mt-multiselect').multiselect('rebuild');
-        }, 1000);
+        var curThis = this
 
+        setTimeout(() => {
+            $('.multiselect').css('width', '5px');
+            $('.multiselect').css('opacity', '0');
+            $('.multiselect').css('overflow', 'hidden');
+            $('.mt-multiselect').multiselect('rebuild');
+            this.initData()
+            this.getData()
+        }, 1000);
+        let curSel: Array<any> = ['名称', '标签', '配置类型', '所属维护组', '更新时间']
+        curThis.selected.emit(curSel)
 
         console.log(this.allRow)
     }

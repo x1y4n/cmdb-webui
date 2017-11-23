@@ -1,5 +1,5 @@
 <div class="page-sidebar-wrapper" style="width:20%;float:left">
-    <div class="page-sidebar" [style.height.px]='pageHeight' style="margin-right:0;box-shadow:2px 2px 8px;background-color:#ffffff;width:100%">
+    <div class="page-sidebar" [style.height.px]='pageHeight' style="margin-right:0;box-shadow:2px 2px 8px;overflow-y: auto;background-color:#ffffff;width:100%">
         <div class="nav-top-font"> 关系管理</div>
         <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;list-style: none">
             <li class="sidebar-search-wrapper">
@@ -11,7 +11,7 @@
                 <a class=" " style="text-decoration:none;display:inline-block;width:74%;color:#637185;border-top:none;">
                                             <span class="title">{{rela.ralationshipTypeName}}</span>
                                         </a>
-                <img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                <!--<img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" src="../../../../../src/assets/img/lm/ic_create_48px.png">-->
                 <img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" (click)='delRela(rela.ralationshipTypeID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                 <!--<i *ngIf='rela.isSystemDefined==0' class="icon-note" style="color:#637185;cursor:pointer"></i>
                 <i *ngIf='rela.isSystemDefined==0' class="icon-trash" style="color:#637185;cursor:pointer" (click)='delRela(rela.ralationshipTypeID)'></i>-->

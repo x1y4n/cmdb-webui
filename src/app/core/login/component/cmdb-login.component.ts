@@ -12,7 +12,7 @@ declare var md5: any;
     host: { '(document:keyup)': 'onkey($event)' },   //监听页面的keyup事件
     styles: [`
   .toothbg{width: 370px;
-      height: 380px;
+      height: 400px;
       background: #ffffff;
       background-image: -webkit-gradient(linear, 50% 0, 0 100%, from(transparent), color-stop(.5, transparent), color-stop(.5, #0385d8), to(#0385d8)),
       -webkit-gradient(linear, 50% 0, 100% 100%, from(transparent), color-stop(.5, transparent), color-stop(.5, #0385d8), to(#0385d8));

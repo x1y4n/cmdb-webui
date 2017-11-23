@@ -17,3 +17,14 @@
     width: 220px;margin-bottom:5px; 
     top: -2px
 }
+#mainM li{
+    cursor: pointer;
+    list-style: none;
+    padding: 10px 6px;
+    border: 1px solid #eee;
+}
+#mainM li:hover{
+    background-color: #bebebe;
+    font-weight: bold;
+    box-shadow: 0px 0px 1px #0077D2;
+}

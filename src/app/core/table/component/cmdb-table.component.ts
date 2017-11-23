@@ -2,10 +2,13 @@ import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, S
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
+import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
 import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
 import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
 declare var $: any;
+declare var toastr: any;
+
 @Component({
     selector: 'cmdb-table',
     templateUrl: './../view/cmdb-table.component.html',
@@ -13,6 +16,19 @@ declare var $: any;
 })
 export class CmdbTableComponent implements OnInit {
 
+    uploader: FileUploader = new FileUploader({
+        url: "moduleAttributes/importAttribute.do",
+        method: "POST",
+        allowedFileType: ['xls'],
+        allowedMimeType: ['xls/xlsx'],
+        removeAfterUpload: true,
+        isHTML5: false,
+        autoUpload: false
+    });
+    fileList: FileList
+    upFile: boolean = false
+    //显示文件上传框
+    uploadDiv: boolean = false
 
     //表头
     selName: Array<any> = []
@@ -45,13 +61,23 @@ export class CmdbTableComponent implements OnInit {
     //选中认领状态传给父
     @Output()
     maintChange: EventEmitter<any> = new EventEmitter<any>()
+    //上传完后发送标记给父刷新table
+    @Output()
+    uploadFlag: EventEmitter<any> = new EventEmitter<any>()
+    //选中的认领id
+    selmtID: Array<any> = []
+    //所属维护组为多个时
+    mainMGroup: Array<any> = []
+    //显示隐藏的div
+    mainMDiv: boolean = false
 
     //表头
     @Input()
     allRow: Array<any> = []
     //表格数据
     @Input()
-    data: any = []
+    data: Array<any> = []
+
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -70,7 +96,23 @@ export class CmdbTableComponent implements OnInit {
             this.maintain = '0'
             this.selName = []
             this.data = []
+            this.mainMDiv = false
         }
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+
     }
 
     //根据表头查数据 0-查询数据
@@ -81,13 +123,13 @@ export class CmdbTableComponent implements OnInit {
         this.selName = event
         let params = {
             flag: 0,
-            data: event
+            datas: event
         }
         this.selTitChange.emit(params)
     }
 
-    showDetails(id: string) {
-        this.showDetail.emit(id)
+    showDetails(row: any) {
+        this.showDetail.emit(row)
 
     }
 
@@ -109,7 +151,7 @@ export class CmdbTableComponent implements OnInit {
                 this.selData[name] = ''
                 let params = {
                     flag: 1,
-                    data: this.selData
+                    datas: this.selData
                 }
                 this.selTitChange.emit(params)
                 // console.log(this.selData + '3333333333333333333333333333')
@@ -121,7 +163,7 @@ export class CmdbTableComponent implements OnInit {
         console.log(this.selData)
         let params = {
             flag: 1,
-            data: this.selData
+            datas: this.selData
         }
         this.selTitChange.emit(params)
     }
@@ -133,6 +175,131 @@ export class CmdbTableComponent implements OnInit {
     //认领选中的row
     checkRow(instanceID: any) {
         console.log(instanceID)
+        this.selmtIDs(instanceID)
+
+    }
+    //获取认领id arr
+    selmtIDs(id: string) {
+        if (this.selmtID != []) {
+            for (let i = 0; i < this.selmtID.length; i++) {
+                //遍历检查
+                if (this.selmtID[i] == id) {
+                    this.selmtID.splice(i, 1)
+                    break
+                } else {
+                    continue
+                }
+            }
+            this.selmtID.push(id)
+        } else {
+            this.selmtID.push(id)
+        }
+        console.log(this.selmtID)
+    }
+    //点击认领
+    setMaintainGroup() {
+        let url = 'warehouse/setMaintainGroup.do?'
+        let params = 'instanceID=' + this.selmtID
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]('认领成功', '提示：');
+                //提醒父组件重新发请求获取数据
+                this.uploadFlag.emit(Math.random())
+            } else if (data['code'] == '000002') {
+                //如果该人属于多个维护组 发请求得到该人所属组信息供选择
+                //先显示隐藏的div
+                this.mainMDiv = true
+                toastr["warning"](data['message'], '提示：');
+                let url2 = 'maintainGroupMember/getMaintainGroup.do'
+                this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
+                    if (data['code'] == '000000') {
+                        this.mainMGroup = data['data']
+                    }
+                })
+            } else {
+                toastr["error"](data['message'], "提示：");
+            }
+        })
+    }
+
+    //选择所属的维护圈子
+    chooseGroup(id: string) {
+        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id
+        let params = 'instanceID=' + this.selmtID
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]('认领成功', '提示：');
+                //提醒父组件重新发请求获取数据
+                this.mainMDiv = false
+                this.uploadFlag.emit(Math.random())
+            } else {
+                toastr["error"](data['message'], "提示：");
+            }
+        })
+    }
+
+    upload() {
+        if (this.uploadDiv) {
+            this.uploadDiv = false
+        } else {
+            this.uploadDiv = true //显示
+        }
+    }
+    //下载模板
+    downLoadSimple() {
+        let url = 'moduleAttributes/downloadAttribute.do'
+        this.CmdbService.getFileByFullUrl(url)
+            .subscribe(Response => {
+                if (Response['code'] == undefined) {
+                    var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
+                    var objectUrl = URL.createObjectURL(blob);
+                    window.open(objectUrl)
+                } else {
+                    toastr["error"](Response['message'], "下载模板提示：");
+                }
+            })
+    }
+
+    //导入 
+    importModule(flag: boolean, event: any) {
+        this.upFile = flag
+        this.fileList = event.target.files
+        console.log(this.fileList)
+
+    }
+    //取消上传
+    disUploadBtn() {
+        this.upFile = false
+        this.uploadDiv = false
+        // let filelist: Array<any> = this.fileList
+        // filelist.length = 0
+        // this.fileList.length = 0
+    }
+    //定义事件，上传文件     
+    uploadfile() {
+        let file: File = this.fileList[0];
+        let formData = new FormData();
+        formData.append('file', file, file.name);
+
+
+        // 开始上传     
+
+        let url = 'moduleAttributes/importAttribute.do?moduleID=' + this.tabInfo
+        this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
+            if (data['code'] == '000000') {
+                //提醒父组件重新发请求获取数据
+                this.uploadFlag.emit(Math.random())
+                toastr["success"]("上传成功", "提示：");
+                this.upFile = false
+                this.uploadDiv = false
+            } else {
+                toastr["error"](data['message'], "提示：");
+
+                // $('#closeUpload').click()
+            }
+        })
+
+
     }
 
 }

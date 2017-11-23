@@ -1,16 +1,36 @@
 <div class="portlet light portlet-fit portlet-datatable bordered" style="height:100%">
-    <div class="portlet-title" style="margin-bottom:0px;border:none">
+    <div class="portlet-title" style="margin-bottom:0px;border:none;padding-top:0px;padding-bottom:0px">
         <div class="actions">
-            <div style="position: relative;top: 18px">
+            <div style="position: relative;top: 18px;width:5px">
                 <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
             </div>
             <img style="zoom:50%" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
-            <img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
-            <img style="zoom:50%" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
-            <img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+            <img class="fileinput-new" (click)='upload()' data-provides="fileinput" style="cursor:pointer;zoom:50%;border-left:1px solid #0077D2"
+                src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
+            <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
+                <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
+                <a style="margin-top: 5px;float: right;margin-right: 5px;" *ngIf='upFile' class="btn btn-sm blue-btn" (click)="uploadfile()">上传 </a>
+                <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn btn-sm blue-btn" (click)="disUploadBtn()">取消 </a>
+                <!--<a href="javascript:;" class="close fileinput-exists" id="closeUpload" (click)='disUploadBtn(false)' data-dismiss="fileinput"> </a>-->
+            </div>
+            <!--<a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top:0px;margin-left:-3px" data-provides="fileinput">
+                                                            <span class="btn btn-file btn-xs" style="padding:0px;border:none">
+                                                                <a class="btn btn-sm fileinput-new blue-btn" style="cursor:pointer"> 导入</a>
+                        <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(2,true,$event)">                        </span>
+                        <a *ngIf='upFile2' class="btn btn-sm blue-btn" (click)="uploadfile(2)">上传 </a>
+                        <a href="javascript:;" class="close fileinput-exists" id="closeUpload2" (click)='disUploadBtn(2,false)' data-dismiss="fileinput"> </a>
+                        </a-->
+            <img style="cursor:pointer;zoom:50%" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
+            <!--<img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_delete_48px.png">-->
 
             <button type="button" class="blue-btn" (click)='multiSelect()'> 高级搜索 </button>
-            <button type="button" class="blue-btn"> 认领 </button>
+            <button type="button" class="blue-btn" (click)='setMaintainGroup()'> 认领 </button>
+            <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;height:fit-content;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
+                <!--认领时选择所属维护圈-->
+                <ul style="padding:0px; margin-bottom: 0px" id="mainM">
+                    <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
+                </ul>
+            </div>
         </div>
     </div>
     <div class="portlet-body" style="padding-top:0px;overflow:auto">
@@ -52,10 +72,10 @@
                         <input class="form-control" type="text" name="selData" [(ngModel)]='selData[name]' />
                     </td>
                 </tr>
-                <tr class="odd gradeX" (dblclick)="showDetails('33')" *ngFor='let row of data'>
+                <tr class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row)">
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                                                            <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value)'  [value]="row.InstanceID" />
+                                                            <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value)' [disabled]='maintain==1'  [value]="row.InstanceID" />
                                                             <span></span>
                                                         </label>
                     </td>
