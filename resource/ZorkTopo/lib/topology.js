@@ -118,15 +118,28 @@ function navToggle(obj) {
 
 //图标组展开
 function imgListtoggle(i,length) {
+    var k = 0;
     for(var j=0;j<length;j++){
         $(".imgListInGroup").each(function(index,element){
             if(index == i && "none" == element.style.display){
                 element.style.display = "block";
+                k = i;
             }else{
                 element.style.display = "none";
             }
         })
     } 
+     $(".imageGroupArrow").each(function(index,element){
+            if(index == k && element.parentElement.nextElementSibling.style.display == "block"){
+                element.style.borderLeft = "5px solid transparent";
+                element.style.borderRight = "5px solid transparent";
+                element.style.borderTop = "10px solid rgba(0,0,0,0.5)";
+            }else{
+                element.style.borderLeft = "10px solid rgba(0,0,0,0.5)";
+                element.style.borderBottom = "5px solid transparent";
+                element.style.borderTop = "5px solid transparent";
+            }
+        })
 }
 
 //分页查询
@@ -278,16 +291,23 @@ demo.Util = {
         return button;
     },
     addDraggableButton: function (div, name, src, className) {
+        var image = null;
+        if("demo.normalImg" == className){
+            image = div.firstElementChild;
+            image.setAttribute('width', '50px');
+            image.setAttribute('height', '50px');
+        }else{
+            image = new Image();
+            image.setAttribute('width', '25px');
+            image.setAttribute('height', '25px');
+            image.style.padding = '4px 4px 4px 4px';
+            src = 'http://192.168.1.158:9999/webserver' + src;
+        }
         var id = $(div).attr('id');
-        var image = new Image();
-        image.setAttribute('width', '25px');
-        image.setAttribute('height', '25px');
         image.setAttribute('title', name);
         image.setAttribute('draggable', 'true');
         image.style.cursor = 'move';
         image.style.verticalAlign = 'center';
-        image.style.padding = '4px 4px 4px 4px';
-        src = 'http://192.168.1.158:9999/webserver' + src;
         demo.Util.registerImage(src, true);
         image.setAttribute('src', src);
         var isSelected = true;
@@ -1446,13 +1466,17 @@ twaver.Util.ext('TopologyEditor', Object, {
                 } else {
                     demo.Util._createElement(network, text.substr(10, text.length), network.getLogicalPoint(e),null,null,e.dataTransfer);
                 }
-                self.getAddInstanceRalations(e.dataTransfer.getData('id'));
+                var currentID = e.dataTransfer.getData('id');
+                if(currentID && currentID.indexOf('normalImgID_')==0){
+                    return false;
+                }else{
+                    self.getAddInstanceRalations(e.dataTransfer.getData('id'));
+                }
             }
             if (text && text.indexOf('<twaver') == 0) {
                 network.getElementBox().clear();
                 new twaver.XmlSerializer(network.getElementBox()).deserialize(text);
             }
-            
             return false;
         }, false);
 
@@ -1492,6 +1516,7 @@ twaver.Util.ext('TopologyEditor', Object, {
     },
 
     bindViewModeToUI: function () {
+        var self = this;
         if('instance'==this.params.moduleOrInstance&&this.isJSON(this.params.topoGraphSelected)){
              new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         }else{ 
@@ -1510,18 +1535,25 @@ twaver.Util.ext('TopologyEditor', Object, {
             this.autoLayouterType.value = 'round';
             this.autoLayouter.doLayout(this.autoLayouterType.value, function () {
             })
-            var self = this;
             setTimeout(function () {
-                self.network.setZoom(1.3);
-                self.network.adjustBounds ({x:300,y:30,width:400,height:400})}, 100)
-            }    
+                var height = document.getElementById(self.params.divId).offsetHeight;
+                var width = document.getElementById(self.params.divId).offsetWidth;
+                self.network.setZoom(1.1);
+                self.network.adjustBounds ({x:width*0.3,y:0,width:width,height:height})
+            }, 100)
+        }    
         if("small"==this.params.viewType){
-            var self = this;
             setTimeout(function () {
-                self.network.setZoom(1/7);
-                self.network.adjustBounds ({x:25,y:45,width:120,height:120}); 
+                var networkSize = self.network.getCanvasSize ();
+                var height = document.getElementById(self.params.divId).offsetHeight;
+                var width = document.getElementById(self.params.divId).offsetWidth;
+                self.network.setZoom(width/networkSize.width>height/networkSize.height?height*0.71/networkSize.height:width*0.71/networkSize.width);
+                self.network.adjustBounds ({x:width*0.145,y:height*0.2,width:width*0.71,height:height*0.71}); 
+            }, 100);     
+        }else if("viewModule" != this.params.viewType){
+            setTimeout(function () {
+                self.network.setZoom(0.8);
             }, 100);
-                
         }
         var mainPane = new BorderPane(this.network, null);
         document.getElementById(this.params.divId).style.overflow = "hidden";
@@ -1553,7 +1585,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         var leftPane = document.createElement("div");
         leftPane.style.overflow="auto";
         leftPane.setAttribute("id","leftPane");
-        setTimeout(function(){self.initTree();},100)       
+        setTimeout(function(){self.initTree();},100);       
 
         var rightPane = new BorderPane(this.network, this.toolbar);
         rightPane.setTopHeight(25);
@@ -1562,9 +1594,6 @@ twaver.Util.ext('TopologyEditor', Object, {
         mainPane.setDividerBackground("#F6F6F6");
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
         window.onresize = function (e) { mainPane.invalidate(); };
-        // ComponentsBootstrapMultiselect.init();
-        // $("select[data-role=multiselect]").multiselect();
-        // searchInstanceList();
         demo.Util.initPropertySheet(this.sheet);
         this.viewModeBtns.forEach(function (e) { e.setAttribute('hidden', ''); });
         this.editModeBtns.forEach(function (e) { e.removeAttribute('hidden', '') });
@@ -2083,26 +2112,33 @@ twaver.Util.ext('TopologyEditor', Object, {
             }
             html += tempHtml + "  </ul>\n</div>\n</div>";
         $("#leftPane").append(html);
-
-        imgMenuHtml += '<div class=\"imgListDiv\"  style=\"display:none; width:279px; \">';
-        for(var i=0;i<imgList.length;i++){
-            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+','+imgList.length+')\" class=\"imageGroupName\" style=\"width:279px; border: none; outline:none; font-family: PingFangSC-Medium; font-size: 20px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
-                + '          <div style=\"float:left; width: 0;height: 0; margin:10px; border-top: 5px solid transparent;border-left: 10px solid red;border-bottom: 5px rgba(0,0,0,0.5) transparent;\"></div><div>'
-                + imgList[i].imageGroupName
-                + '         </div></div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';
-            var imgListInGroup = imgList[i].Children;
-            for(var j=0;j<imgListInGroup.length;j++){
-                imgMenuHtml += '<span style=\"width:50px; height:50px; margin:0px; padding:0; \"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+imgListInGroup[j].imagePath+'\"/></span>'
-            }
-            imgMenuHtml += '</div>';
-        }
-        imgMenuHtml += '<div>';
-        $(".imgMenu").append(imgMenuHtml);
         //为每个模型添加可以拖动的图标
         for(var i=0;i<moduleList.length;i++){
             for(var j=0;j<moduleList[i].Children.length;j++){
                 // demo.Util.addDraggableButton(document.getElementById(moduleList[i].CategoryName+"_"+moduleList[i].Children[j].moduleID), moduleList[i].Children[j].moduleName,'/icons/'+moduleList[i].Children[j].imageName+'.png', 'demo.Img');	
                 demo.Util.addDraggableButton(document.getElementById(moduleList[i].CategoryName+"_"+moduleList[i].Children[j].moduleID), moduleList[i].Children[j].moduleName,'/icons/Server.png', 'demo.Img');	
+            }
+        }     
+
+        imgMenuHtml += '<div class=\"imgListDiv\"  style=\"display:none; width:279px; \">';
+        for(var i=0;i<imgList.length;i++){
+            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+','+imgList.length+')\" class=\"imageGroupName\" style=\"margin:10px; width:279px; border: none; outline:none; font-family: PingFangSC-Medium; font-size: 20px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
+                + '          <div class=\"imageGroupArrow\" style=\"float:left; width: 0;height: 0; margin:10px; border-top: 5px solid transparent;border-left: 10px solid rgba(0,0,0,0.5);border-bottom: 5px solid transparent;\"></div>'
+                + imgList[i].imageGroupName
+                + '         </div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';
+            var imgListInGroup = imgList[i].Children;
+            for(var j=0;j<imgListInGroup.length;j++){
+                imgMenuHtml += '<span id=\"'+'normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID+'\" style=\"width:50px; height:50px; margin:0px; padding:0; \"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+imgListInGroup[j].imagePath+'\"/></span>'
+            }
+            imgMenuHtml += '</div>';
+        }
+        imgMenuHtml += '</div>';
+        $(".imgMenu").append(imgMenuHtml);
+        //图片设置为可拖动创建节点的图标
+        for(var i=0;i<imgList.length;i++){
+            var imgListInGroup = imgList[i].Children;
+            for(var j=0;j<imgListInGroup.length;j++){
+                demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,imgListInGroup[j].imagePath, 'demo.normalImg');	
             }
         }              
         this.changeTab();
