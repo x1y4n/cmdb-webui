@@ -1,4 +1,6 @@
 import { Component, OnInit, AfterViewInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Observable } from 'rxjs/Observable';
+declare var $: any;
 declare var echarts: any;
 
 @Component({
@@ -19,9 +21,9 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
     id = Math.random().toString(); //生成可以唯一表示当前dom的id
 
 
-    private myChart: any //chart
+    myChart: any //chart
 
-    private option: any //chart option
+    option: any //chart option
 
     initFinished: boolean = false;
 
@@ -49,6 +51,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
             this.initChart()
         }, 1000);
         window.addEventListener('resize', () => {
+            this.initChart()
         })
 
     }
@@ -153,7 +156,8 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
     ngOnChanges(changes: SimpleChanges) {
         setTimeout(() => {
             this.initChart()
-        }, 2000);
+        }, 3000);
+        // this.initChart()
 
     }
 

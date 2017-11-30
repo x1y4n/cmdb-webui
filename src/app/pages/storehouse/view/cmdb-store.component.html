@@ -1,7 +1,7 @@
-<div class="portlet-body" style="height:100%">
+<div class="portlet-body" style="height:100%;width:102%">
     <div style="height:105%">
         <div class="divShadow" style="float:left;width:16%;height:30%">
-            <Cmdb-fullpie-chart [width]='width' [mainDatas]='mainData'></Cmdb-fullpie-chart>
+            <Cmdb-fullpie-chart [mainDatas]='mainData'></Cmdb-fullpie-chart>
         </div>
         <div class="divShadow" style="float:left;width:17%;height:30%">
             <Cmdb-pie-chart></Cmdb-pie-chart>
@@ -22,8 +22,9 @@
                                     <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
                                     <form>
                                         <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                                            <input #text type="text" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
-                                            <span (click)='searchModel(text.value) ' (keyup.enter)='searchModel(text.value) ' class="input-group-addon input-circle-right">
+                                            <input #text type="text" (keyup.enter)='searchModel(text.value)' class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2"
+                                                placeholder="请输入模型名称">
+                                            <span (click)='searchModel(text.value) ' class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
                                         </div>
@@ -31,24 +32,42 @@
                                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
                                     <div class="cleanfix"></div>
                                 </li>
-                                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item liPosition" [ngClass]="{'active
-                ':selectCateID == tab1.CategoryID}">
-                                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" (click)='toggleTab(tab1.CategoryID) '>
+                                <!--tree start-->
+                                <!--tab1第一层-->
+                                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
+                                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
+                                        (click)='togglePar(tab1.ParentCategoryID)'>
                                     <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
-                                    <span class="title">{{tab1.CategoryName}}</span>
+                                    <span class="title">{{tab1.ParentCategoryName}}</span>
                                     <span class="arrow"></span>
                                 </a>
-                                    <ul *ngIf='ulShowFlag==tab1.CategoryID && ulShowFlagtype==0
-                ' class="nav-item" style="list-style: none">
-                                        <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item" style="padding:10px" [ngClass]="{'selectLi
-                ':selectModelID == tab2.moduleID}">
-                                            <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID) '>
+                                    <!--tab2第二层-->
+                                    <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
+                                        <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
+                                            <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
+                                                (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
                                             <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
-                                            <span class="title">{{tab2.moduleName}}</span>
+                                            <span class="title">{{tab2.CategoryName}}</span>
+                                            <span class="arrow"></span>
                                         </a>
-                                        </li>
+                                            <!--tab3第三层-->
+                                            <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
+                                                <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
+                                                    <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
+                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                            <span class="title">{{tab3.moduleName}}</span>
+                                        </a>
+                                                    <img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab3)' data-toggle="modal" data-target="#newOrEditModal"
+                                                        src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                                                    <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab3.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                                </li>
+                                            </ul>
+                                            <!--<img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"
+                                src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                            <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab2.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                        </li>-->
                                     </ul>
-                                </li>
+                                    </li>
                             </ul>
                         </div>
                     </div>
@@ -56,8 +75,8 @@
             </div>
         </div>
         <div class="divShadow" style="float:left;width:76%;height:69%">
-            <cmdb-table (uploadFlag)='uploadFlag($event)' (showDetail)='showDetail($event)' (maintChange)='maintChange($event)'
-                (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
+            <cmdb-table (uploadFlag)='uploadFlag($event)' (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)'
+                (selTitChange)='selTitChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
             <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
         </div>
     </div>
@@ -73,39 +92,40 @@
             </div>
             <div class="modal-body" style="height: 590px;width:100%;">
                 <div style="float:left;width:63%">
-                    <span class="span-title" [ngClass]="{'active-title':attrOrRela==0}" (click)='attrOrRela=0'>属性</span>
-                    <span class="span-title" [ngClass]="{'active-title':attrOrRela==1}" (click)='attrOrRela=1'>关系</span>
-                    <ng-container *ngIf='attrOrRela==0'>
-                        <div style="overflow-y:auto;height:530px">
-                            <div *ngFor='let group of attrGroup' class="modal-div">
-                                <div style="padding-left:10px;height:34px;background-color:#d9d9d9"><span style="line-height:34px;font-size: medium;">{{group.attributesGroupName}}</span></div>
-                                <ng-container *ngFor='let row of attrData'>
-                                    <ng-container [ngSwitch]="row.attributesGroupName">
-                                        <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
-                                            <span>{{row.attributesName}}:</span>
-                                            <span>{{insAttrData[row.attributesName]}}</span>
-                                        </div>
-                                    </ng-container>
+                    <div style="overflow-y:auto;height:568px">
+                        <div *ngFor='let group of attrGroup' class="modal-div">
+                            <div style="padding-left:10px;height:34px;background-color:#d9d9d9"><span style="line-height:34px;font-size: medium;">{{group.attributesGroupName}}</span></div>
+                            <ng-container *ngFor='let row of attrData'>
+                                <ng-container [ngSwitch]="row.attributesGroupName">
+                                    <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
+                                        <span>{{row.attributesName}}:</span>
+                                        <span>{{insAttrData[row.attributesName]}}</span>
+                                    </div>
                                 </ng-container>
-                            </div>
+                            </ng-container>
                         </div>
-                    </ng-container>
-                    <ng-container *ngIf='attrOrRela==1'>
-                        <div style="overflow-y:auto;height:530px;border: 1px solid rgba(193, 187, 187, 0.31)">
-                            <div style="text-align: center;margin: 30px auto;font-size: large;" *ngFor='let rela of InsRela'>
-                                <span class="rela-span">{{selRowName}}{{rela.direction=='上级'?'<--':'-->'}}{{rela.ralationshipTypeName}}{{rela.direction=='上级'?'<--':'-->'}}{{rela.ralationshipedRelaModule}}</span><br/>
-                                <span class="tag label label-info span-tab" *ngFor="let ins of rela['instance']">{{ins.name}}</span>
-                            </div>
-                        </div>
-                    </ng-container>
-                </div>
-                <div style="float:right;width:35%;overflow-y:hidden">
-                    <div class="modal-div-title"><span class="modal-title-span"> 动态</span></div>
-                    <div style="box-shadow:2px 2px 8px;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
-
-                        <time-line></time-line>
                     </div>
 
+                </div>
+                <div style="float:right;width:35%;overflow-y:hidden">
+                    <div>
+                        <div class="modal-div-title"><span class="modal-title-span" [ngClass]="{'active-title':attrOrRela==0}" (click)='attrOrRela=0'> 动态</span>
+                            <span class="modal-title-span" (click)='attrOrRela=1' [ngClass]="{'active-title':attrOrRela==1}"> 关系</span></div>
+                        <ng-container *ngIf='attrOrRela==0'>
+                            <div style="box-shadow:2px 2px 8px #d6cdcd;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
+                                <time-line [timelineData]='timelineData'></time-line>
+                            </div>
+                        </ng-container>
+                        <ng-container *ngIf='attrOrRela==1'>
+                            <div style="box-shadow:2px 2px 8px #d6cdcd;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
+                                <div style="text-align: center;margin: 10px auto;font-size: medium;border: 1px solid #bfbfbf;padding-top: 10px;padding-bottom: 10px;width: 80%;"
+                                    *ngFor='let rela of InsRela'>
+                                    <span class="rela-span">{{selRowName}}{{rela.direction=='上级'?'<--':'-->'}}{{rela.ralationshipTypeName}}{{rela.direction=='上级'?'<--':'-->'}}{{rela.ralationshipedRelaModule}}</span><br/>
+                                    <span class="tag label label-info span-tab" *ngFor="let ins of rela['instance']">{{ins.name}}</span>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
                 </div>
             </div>
         </div>

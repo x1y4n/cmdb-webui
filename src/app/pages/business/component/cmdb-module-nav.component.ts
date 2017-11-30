@@ -21,13 +21,16 @@ export class CmdbModuleNavComponent implements OnChanges {
     //分组列表
     categorys: any;
 
-    //选中模型分组id
+    //选中第一层分组id
+    selectParID: string = ''
+    //选中第二层分组id
     selectCateID: string = ''
-    //选中模型id
+    //选中第三层id
     selectModelID: string = ''
-    //收缩nav flag
-    ulShowFlag: number
-    ulShowFlagtype: number = 1;
+
+    //收缩nav flag 第一层1 第二层2 1展开 0关闭
+    ulShowF1: number = 0
+    ulShowF2: number = 0
     //分组名称
     categoryName: string;
     categoryID: string;
@@ -38,7 +41,7 @@ export class CmdbModuleNavComponent implements OnChanges {
     newCatBtn: boolean = true
 
     //新建修改模块信息
-    modelInfo: any = {}
+    modelInfo: object = {}
     modelTitle: string = ''
 
     //模型列表关键字
@@ -61,7 +64,7 @@ export class CmdbModuleNavComponent implements OnChanges {
     //icon分组Info
     iconGroupInfo: string
     //icon组ID
-    iconGroupID: number
+    iconGroupID: string
     //组内icon
     iconInGroup: Array<any> = []
 
@@ -71,6 +74,8 @@ export class CmdbModuleNavComponent implements OnChanges {
 
     //被选图标id
     iconSelID: string;
+    //被选图标组id
+    iconGrID: string;
     //上一只图标
     preIconID: string = ''
 
@@ -135,28 +140,16 @@ export class CmdbModuleNavComponent implements OnChanges {
         for (let i in this.tabs) {
             for (let j in this.tabs[i]['Children']) {
                 if (this.tabs[i]['Children'][j]['moduleID'] == this.tabInfos) {
-                    this.ulShowFlagtype = 0;
-                    this.ulShowFlag = this.tabs[i]['CategoryID'];
+
                 }
             }
         }
         this.selectModelID = this.tabInfos;
     }
 
-    //切换tab发送给父 改变选中样式
-    tabClick(tabInfos: any, index: any) {
-        this.tabChange.emit(tabInfos)
-        for (let i in this.tabs) {
-            if (this.tabs[i].CategoryID == index) {
-                this.selectCateID = index
-                for (let j in this.tabs[i]['Children']) {
-                    if (this.tabs[i]['Children'][j]['moduleID'] == tabInfos) { this.selectModelID = tabInfos }
-                }
-            }
-        }
-    }
 
-    //获取模型组列表/根据关键字搜索
+
+    //查询模型组列表/根据关键字搜索
     searchModel(keyword?: string) {
         (keyword == '' || keyword == undefined) ? this.keyword = '' : this.keyword = keyword;
         let url = 'module/getModuleLsit.do?keyword=' + this.keyword
@@ -172,19 +165,53 @@ export class CmdbModuleNavComponent implements OnChanges {
         });
     }
 
-    //tab收缩手撸方法 改变选中样式
-    toggleTab(index: any) {
-        if (this.ulShowFlag == index) {
-            if (this.ulShowFlagtype == 0) {
-                this.ulShowFlagtype = 1;
-            } else {
-                this.ulShowFlagtype = 0;
-            }
+    //第一层par收缩手撸方法 改变选中样式
+    togglePar(index: any) {
+        this.selectParID = index
+        if (this.ulShowF1 == 0) {
+            this.ulShowF1 = 1
         } else {
-            this.ulShowFlag = index
-            this.ulShowFlagtype = 0;
+            this.ulShowF1 = 0
         }
-        this.selectCateID = index
+    }
+
+    //第二层tab收缩手撸方法 改变选中样式
+    toggleTab(id2: any, id1: any) {
+        this.selectParID = id1
+        this.selectCateID = id2
+        this.ulShowF1 = 1
+        if (this.ulShowF2 == 0) {
+            this.ulShowF2 = 1
+        } else {
+            this.ulShowF2 = 0
+        }
+        for (let i in this.tabs) {
+            if (this.tabs[i].ParentCategoryID == id1) {
+                this.selectParID = id1
+                for (let j in this.tabs[i]['Children']) {
+                    if (this.tabs[i]['Children'][j]['categoryID'] == id2) { this.selectCateID = id2 }
+                }
+            }
+        }
+    }
+
+    //第三层tab收缩手撸方法 id发送给父 改变选中样式
+    tabClick(tabInfos: any, id2: any) {
+        this.tabChange.emit(tabInfos)
+        this.selectCateID = id2
+        for (let i in this.tabs) {
+            if (this.tabs[i].ParentCategoryID == this.selectParID) {
+                for (let j in this.tabs[i]['Children']) {
+                    if (this.tabs[i]['Children'][j]['Children']['CategoryID'] == id2) {
+                        for (let k in this.tabs[i]['Children'][j]['Children']) {
+                            if (this.tabs[i]['Children'][j]['Children'][k]['moduleID'] == tabInfos) {
+                                this.selectModelID = tabInfos
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     //获取模型分组列表
@@ -210,11 +237,13 @@ export class CmdbModuleNavComponent implements OnChanges {
             //新建
             this.modelTitle = '新建'
             this.iconSelID = ''
+            this.iconGrID = ''
+            this.iconGroupID = ''
             this.iconName = '未选择图标'
             this.getCategory()
             this.getIconGroup()
             this.modelInfo = {
-                "imageID": 0,
+                "imageID": '',
                 "isUsable": false,
                 "createTime": new Date().valueOf(),
                 "isSystemDefined": false,
@@ -230,6 +259,8 @@ export class CmdbModuleNavComponent implements OnChanges {
             this.modelTitle = '编辑'
             this.iconSelID = tab.imageID
             this.iconName = tab.imageName
+            this.iconGrID = tab.imageGroupID
+            this.iconGroupID = tab.imageGroupID
             this.getCategory()
             this.getIconGroup()
             this.modelInfo = {
@@ -277,11 +308,11 @@ export class CmdbModuleNavComponent implements OnChanges {
                         this.searchModel('')
                     } else {
                         toastr["error"](data['message'], "新建模型");
-                        this.modelInfo = {}
+
                     }
 
                 });
-                this.modelInfo = {}
+
             } else {
                 //新建
                 if (this.modelInfo['categoryID'] == '' || this.modelInfo['categoryID'] == undefined) {
@@ -292,22 +323,28 @@ export class CmdbModuleNavComponent implements OnChanges {
                     let url = 'module/createModule.do?'
                     let params = 'module=' + JSON.stringify(this.modelInfo)
                     this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                        toastr["success"]("保存模型成功", "新建模型");
                         if (data["code"] == "000000") {
+                            toastr["success"]("保存模型成功", "新建模型");
                             $('#newOrEditModal').modal('hide')
                             this.modelInfo = {}
                             this.searchModel('')
                         } else {
                             toastr["error"](data['message'], "新建模型");
-                            this.modelInfo = {}
+
                         }
 
                     });
-                    this.modelInfo = {}
+
                 }
 
             }
         }
+
+    }
+
+    //取消新建编辑模型
+    cancelModel() {
+        this.modelInfo = {}
 
     }
 
@@ -329,14 +366,14 @@ export class CmdbModuleNavComponent implements OnChanges {
         let obj = {
             "categoryName": this.categoryName
         }
-        if (obj['categoryName'] == '' || obj['categoryName'] == undefined) {
-            toastr["warning"]("组名不可为空", "模型分组");
+        if (obj['categoryName'] == '' || obj['categoryName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(obj['categoryName']))) {
+            toastr["warning"]("请输入正确组名", "模型分组");
         } else {
             let url = 'module/addModuleCategory.do?'
             let params = 'category=' + JSON.stringify(obj)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
-                    toastr["success"]("组名不可新建分组成功为空", "模型分组");
+                    toastr["success"]("新建分组成功", "模型分组");
                     this.getCategory()
                     this.searchModel()
                     this.showNewCat = false
@@ -371,7 +408,7 @@ export class CmdbModuleNavComponent implements OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.iconGroupInfo = data['data']
-                this.iconGroupID = this.iconGroupInfo[0]['imageGroupID']
+                // this.iconGroupID = this.iconGroupInfo[0]['imageGroupID']
                 this.getIcons()
             }
         })

@@ -1,13 +1,14 @@
 <div class="portlet-body" [style.height.px]="pageHeight" style="float:right;width:79%">
-    <div class="tabbable-line" style="box-shadow:2px 2px 8px;margin-bottom:10px">
+    <div class="tabbable-line" style="box-shadow:2px 2px 8px #d6cdcd;margin-bottom:10px">
         <div class="nav-top-font2"> 图标管理</div>
     </div>
-    <div style="box-shadow: 2px 2px 8px;height: 96%;overflow-y: auto;">
+    <div style="box-shadow: 2px 2px 8px #d6cdcd;height: 96%;overflow-y: auto;">
         <div style='height:55px'>
             <form>
                 <div class="input-group input-group-sm" style="border:none;float:right;margin-top: 5px;margin-left: 10px;width:40%;margin-right: 20px">
-                    <input #text type="text" placeholder="请输入图片名称" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2">
-                    <span (click)='getAllIcon(text.value)' (keyup.enter)='getAllIcon(text.value)' class="input-group-addon input-circle-right">
+                    <input #text type="text" placeholder="请输入图片名称" (keyup.enter)='getAllIcon(text.value)' class="form-control input-circle-left"
+                        style="background-color:#ffffff;color:#a2a2a2">
+                    <span (click)='getAllIcon(text.value)' class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
                 </div>
@@ -19,9 +20,9 @@
         </div>
         <div class="tab-content" style="text-align:center;">
             <div class="portlet-body" style="margin:0px;width:100%">
-                <div *ngFor='let icon of this.iconInUnit' style="margin-bottom:40px;width: 16%;height: 120px;float: left;margin-top:8px">
-                    <div style="height: 100%;width: 100%">
-                        <img [src]='icon.imagePath' style="height:100%;width:100%" />
+                <div *ngFor='let icon of this.iconInUnit' style="margin-bottom:40px;width: 10%;float: left;margin-top:8px">
+                    <div style="height:auto;width: 100%">
+                        <img [src]='icon.imagePath' style="height:auto;width:80%" />
                     </div>
                     <p>{{icon['imageName']}}
                         <img *ngIf='tabInfo!=0' style="cursor:pointer;zoom: 42%" (click)='delIcon(icon.imageID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
@@ -49,7 +50,7 @@
                 </div>
             </div>
             <div>
-                <a class="fileinput fileinput-new btn btn-default btn-sm" style="border:none;padding-left:4px;padding-top:5px;padding-bottom:2px;padding-right:4px;margin-bottom:0px"
+                <a class="fileinput fileinput-new btn btn-sm" style="border:none;padding-left:4px;padding-top:5px;padding-bottom:2px;padding-right:4px;margin-bottom:0px"
                     data-provides="fileinput">
                                                             <span class="btn btn-file btn-xs">
                                                                 <span class="btn btn-sm fileinput-new blue-btn"> 选择图标&nbsp;</span>
@@ -62,6 +63,7 @@
                         <button type="button" class="btn btn-sm blue-btn" (click)="uploadIcon()">上传
                 </button>
                 </span>
+                <span>请上传长宽比为1:1的图标</span>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal"> 取消 </button>

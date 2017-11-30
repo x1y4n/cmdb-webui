@@ -28,13 +28,20 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //导航keyword
     keyword: string = ''
 
-    //选中模型分组id
+    //选中第一层分组id
+    selectParID: string = ''
+    //选中第二层分组id
     selectCateID: string = ''
-    //选中模型id
+    //选中第三层id
     selectModelID: string = ''
-    //收缩nav flag
-    ulShowFlag: string = ''
-    ulShowFlagtype: number = 0;
+
+    //收缩nav flag 第一层1 第二层2 1展开 0关闭
+    ulShowF1: number = 0
+    ulShowF2: number = 0
+    //分组名称
+    categoryName: string;
+    categoryID: string;
+
     //获取第一个moduleID
     firstMID: string = ''
 
@@ -57,7 +64,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     selRowName: string = ''
 
     //所有表头字段
-    allRow: Array<object> = []
+    allRow: Array<any> = []
 
 
     //认领flag
@@ -80,6 +87,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //实例关系
     InsRela: Array<any> = []
 
+    //时间轴数据
+    timelineData: Array<any> = []
+
 
 
     //页面宽度变化传给子
@@ -96,7 +106,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.getMaintainPie()
         this.getLineCharts()
         this.getData()
-        this.ulShowFlagtype == 0
+        this.ulShowF1 == 0
 
         toastr.options = {
             "closeButton": true,
@@ -150,7 +160,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         let url = 'warehouse/analyzeObject.do'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-                for (let datas of JSON.parse(data['data'])) {
+                for (let datas of data['data']) {
                     this.xDatas.push(datas['moduleName'])
                     this.series1s.push(datas['instance']['maintain'])
                     this.series2s.push(datas['instance']['notMaintain'])
@@ -212,12 +222,17 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 for (let group of this.tabs) {
                     if (group['Children'] != []) {
                         //获取第一个组下的第一个模型id 第一组下没就找第二组
-                        this.tabInfos = group['Children'][0]['moduleID']
-                        this.selectModelID = this.tabInfos
-                        this.ulShowFlag = group.CategoryID
-                        this.selectCateID = group.CategoryID
-                        this.getAllRow()
-                        break
+                        for (let modgroup of group['Children']) {
+                            if (modgroup['Children'] != []) {
+                                this.tabInfos = modgroup['Children'][0]['moduleID']
+                                this.selectModelID = this.tabInfos
+                                this.ulShowF1 = 1
+                                this.ulShowF2 = 1
+                                this.selectCateID = modgroup.categoryID
+                                this.getAllRow()
+                                break
+                            }
+                        }
                     }
                 }
                 this.keyword = ''
@@ -225,20 +240,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 toastr["error"](data['message'], '提示：');
             }
         });
-    }
-    //切换tab
-    tabClick(tabInfos: any, index: any) {
-        this.tabInfos = tabInfos
-        this.selectPage = 1
-        this.getAllRow()
-        for (let i in this.tabs) {
-            if (this.tabs[i].CategoryID == index) {
-                this.selectCateID = index
-                for (let j in this.tabs[i]['Children']) {
-                    if (this.tabs[i]['Children'][j]['moduleID'] == tabInfos) { this.selectModelID = tabInfos }
-                }
-            }
-        }
     }
 
     //获取模型组列表/根据关键字搜索
@@ -257,19 +258,56 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         });
     }
 
-    //tab收缩手撸方法 改变选中样式
-    toggleTab(index: any) {
-        if (this.ulShowFlag == index) {
-            if (this.ulShowFlagtype == 0) {
-                this.ulShowFlagtype = 1;
-            } else {
-                this.ulShowFlagtype = 0;
-            }
+    //第一层par收缩手撸方法 改变选中样式
+    togglePar(index: any) {
+        this.selectParID = index
+        if (this.ulShowF1 == 0) {
+            this.ulShowF1 = 1
         } else {
-            this.ulShowFlag = index
-            this.ulShowFlagtype = 0;
+            this.ulShowF1 = 0
         }
-        this.selectCateID = index
+    }
+
+    //第二层tab收缩手撸方法 改变选中样式
+    toggleTab(id2: any, id1: any) {
+        this.selectParID = id1
+        this.selectCateID = id2
+        this.ulShowF1 = 1
+        if (this.ulShowF2 == 0) {
+            this.ulShowF2 = 1
+        } else {
+            this.ulShowF2 = 0
+        }
+        for (let i in this.tabs) {
+            if (this.tabs[i].ParentCategoryID == id1) {
+                this.selectParID = id1
+                for (let j in this.tabs[i]['Children']) {
+                    if (this.tabs[i]['Children'][j]['categoryID'] == id2) { this.selectCateID = id2 }
+                }
+            }
+        }
+    }
+
+    //第三层tab收缩手撸方法 id发送给父 改变选中样式
+    tabClick(tabInfos: any, id2: any) {
+        this.tabInfos = tabInfos
+        this.selectPage = 1
+        this.curPage = 1
+        this.getAllRow()
+        this.selectCateID = id2
+        for (let i in this.tabs) {
+            if (this.tabs[i].ParentCategoryID == this.selectParID) {
+                for (let j in this.tabs[i]['Children']) {
+                    if (this.tabs[i]['Children'][j]['Children']['CategoryID'] == id2) {
+                        for (let k in this.tabs[i]['Children'][j]['Children']) {
+                            if (this.tabs[i]['Children'][j]['Children'][k]['moduleID'] == tabInfos) {
+                                this.selectModelID = tabInfos
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     //子发送来的双击row的id
@@ -282,16 +320,21 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.getAttrGroup()
         this.findInsById()
         this.getInsRela()
+        this.getTimeLineData()
         $('#rowDetail').modal('show')
 
     }
     //搜索关键字
     keyChange(keyChange: string) {
         this.keywords = keyChange
+        this.selectPage = 1
+        this.curPage = 1
         this.getData()
     }
     //获取table选中表头
     selTitChange(params: any) {
+        this.curPage = 1
+        this.selectPage = 1
         if (params.flag == 0) {
             let obj = {}
             for (let tit of params.datas) {
@@ -299,7 +342,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             }
             this.advancedSearch = JSON.stringify(obj)
         } else {
-            this.advancedSearch = JSON.stringify(params.data)
+            this.advancedSearch = JSON.stringify(params.datas)
         }
         this.getData()
     }
@@ -307,6 +350,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //获取认领过滤选择
     maintChange(maintain: string) {
         this.maintian = maintain
+        this.selectPage = 1
+        this.curPage = 1
         this.getData()
     }
 
@@ -367,9 +412,26 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
     uploadFlag(flag: any) {
+        this.selectPage = 1
+        this.curPage = 1
         this.getData()
+        this.getMaintainPie()
+        this.getLineCharts()
+
     }
 
+    //获取时间轴数据
+    getTimeLineData() {
+        let url = 'warehouse/getRecord.do?moduleID=' + this.tabInfos + '&instanceID=' + this.selRowID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.timelineData = data['data']
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+        })
+    }
 
 
     ngOnChanges() {

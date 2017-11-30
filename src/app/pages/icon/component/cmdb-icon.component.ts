@@ -27,6 +27,8 @@ export class CmdbIconComponent implements OnInit {
     fileList: FileList
     //显示图标上传btn
     upIcon: boolean = false
+    //验证上传图标类型
+    checkIconType: boolean = false
 
     //新建图标名
     iconName: string
@@ -45,6 +47,7 @@ export class CmdbIconComponent implements OnInit {
     allIcon: Array<any>
     //为了方便组内信息单独拎出来
     iconInUnit: Array<any>
+
 
     //图片改动后发送给父
     @Output()
@@ -108,7 +111,7 @@ export class CmdbIconComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.iconInUnit = data['data'][0]['Children']
-                    if (this.iconInUnit == []) {
+                    if (data['data'][0]['Children'] == [] || data['data'][0]['Children'] == undefined) {
                         toastr["warning"]('没有符合条件的图标', "图标");
                     }
                 }
@@ -129,6 +132,12 @@ export class CmdbIconComponent implements OnInit {
 
         this.upIcon = flag
         this.fileList = event.target.files
+        //先判断是否类型正确
+        if (this.fileList[0].type != 'image/jpeg' && this.fileList[0].type != 'image/jpg' && this.fileList[0].type != 'image/bmp' && this.fileList[0].type != 'image/png' && this.fileList[0].type != 'image/svg' && this.fileList[0].type != 'image/gif') {
+            this.checkIconType = false
+        } else {
+            this.checkIconType = true
+        }
         console.log(this.fileList)
     }
     //隐藏上传btn
@@ -142,6 +151,8 @@ export class CmdbIconComponent implements OnInit {
         if (this.iconName == '' || this.iconName == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.iconName))) {
             toastr["warning"]("请输入正确的图标名", "图标");
 
+        } else if (!this.checkIconType) {
+            toastr["warning"]("请上传正确的图标类型", "图标");
         } else {
             let file: File = this.fileList[0];
             let formData = new FormData();
@@ -161,13 +172,19 @@ export class CmdbIconComponent implements OnInit {
                     this.getAllIcon()
                     this.iconName = ''
                     this.upIcon = false
+                    this.checkIconType = false
                     $('#closeUpIcon').click()
-                    this.iconChange.emit(this.tabInfo)
+                    let change = {
+                        tabInfo: this.tabInfo,
+                        flag: Math.random()
+                    }
+                    this.iconChange.emit(change)
                 } else {
                     $('#newIconUpload').modal('hide')
                     toastr["error"](data['message'], "图标");
                     this.iconName = ''
                     $('#closeUpIcon').click()
+                    this.checkIconType = false
                     this.upIcon = false
                 }
             })
@@ -182,7 +199,11 @@ export class CmdbIconComponent implements OnInit {
                 if (data['code'] == '000000') {
                     toastr["success"]("图标删除成功", "图标");
                     this.getAllIcon()
-                    this.iconChange.emit(this.tabInfo)
+                    let change = {
+                        tabInfo: this.tabInfo,
+                        flag: Math.random()
+                    }
+                    this.iconChange.emit(change)
                 } else {
                     toastr["error"](data['message'], "图标");
                 }

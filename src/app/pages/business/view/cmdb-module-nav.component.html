@@ -1,18 +1,19 @@
 <div class="" style="width:20%">
     <div class="page-sidebar-wrapper">
-        <div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px;background-color:#ffffff">
+        <div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px #d6cdcd;background-color:#ffffff">
 
-            <!--<div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px;background-color:#ffffff">-->
+            <!--<div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px #d6cdcd;background-color:#ffffff">-->
             <div class="nav-top-font"> 模型管理</div>
-            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;height:800px">
+            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="height:800px">
                 <li class="sidebar-search-wrapper">
                     <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
                     <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
                     <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
                     <form>
                         <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                            <input #text type="text" class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
-                            <span (click)='searchModel(text.value)' (keyup.enter)='searchModel(text.value)' class="input-group-addon input-circle-right">
+                            <input #text type="text" (keyup.enter)='searchModel(text.value)' class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2"
+                                placeholder="Search...">
+                            <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="color:#a2a2a2"></i>
                                         </span>
                         </div>
@@ -22,13 +23,47 @@
                         data-target="#newOrEditModal"> 新建模型 </button>
                     <div class="cleanfix"></div>
                 </li>
-                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item" [ngClass]="{'active':selectICateID == tab1.CategoryID}">
-                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" (click)='toggleTab(tab1.CategoryID)'>
+                <!--tree start-->
+                <!--tab1第一层-->
+                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
+                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
+                        (click)='togglePar(tab1.ParentCategoryID)'>
+                                    <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
+                                    <span class="title">{{tab1.ParentCategoryName}}</span>
+                                    <span class="arrow"></span>
+                                </a>
+                    <!--tab2第二层-->
+                    <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
+                        <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
+                            <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
+                                (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
+                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                            <span class="title">{{tab2.CategoryName}}</span>
+                                            <span class="arrow"></span>
+                                        </a>
+                            <!--tab3第三层-->
+                            <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
+                                <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
+                                    <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
+                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                            <span class="title">{{tab3.moduleName}}</span>
+                                        </a>
+                                    <img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab3)' data-toggle="modal" data-target="#newOrEditModal"
+                                        src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                                    <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab3.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                </li>
+                            </ul>
+                            <!--<img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"
+                                src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                            <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab2.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                        </li>-->
+                    </ul>
+                    <!--<a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" (click)='toggleTab(tab1.CategoryID)'>
                                     <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
                                     <span class="title">{{tab1.CategoryName}}</span>
                                     <span class="arrow"></span>
-                                </a>
-                    <ul *ngIf='ulShowFlag == tab1.CategoryID && ulShowFlagtype==0' class="nav-item" style="list-style: none">
+                                </a>-->
+                    <!--<ul *ngIf='ulShowFlag == tab1.CategoryID && ulShowFlagtype==0' class="nav-item" style="list-style: none">
                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item" style="padding:10px" [ngClass]="{'selectLi':selectModelID == tab2.moduleID}">
                             <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:70%" (click)='tabClick(tab2.moduleID,tab1.CategoryID)'>
                                             <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
@@ -38,8 +73,9 @@
                                 src="../../../../../src/assets/img/lm/ic_create_48px.png">
                             <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab2.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                         </li>
-                    </ul>
-                </li>
+                    </ul>-->
+                    </li>
+                    <!--tree over-->
             </ul>
         </div>
     </div>
@@ -52,7 +88,7 @@
                     <h4 class="modal-title" id="myModalLabel">{{modelTitle}}模型</h4>
                 </div>
                 <div class="modal-body">
-                    <div class="table-scrollable" style="height:600px;overflow:hidden">
+                    <div class="table-scrollable" style="height:500px;overflow:hidden">
                         <table class="table table-hover" style="width:500px">
                             <tbody>
                                 <tr>
@@ -61,7 +97,7 @@
                                             <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型名称</span>
                                             <input class="form-control input-inline input-right2" type="text" name='moduleName' (focus)='flag1=true' (blur)='flag1=false'
                                                 maxLength="8" [(ngModel)]='modelInfo.moduleName' required="required" />
-                                            <span class="span-input" *ngIf='flag1'>只能输入字母数字和下划线</span>
+                                            <span class="span-input" style="display:inline-block;" *ngIf='flag1'>请输入8位内字母数字和下划线</span>
                                         </div>
                                     </td>
                                 </tr>
@@ -75,9 +111,9 @@
                                 </select>
                                             <button *ngIf='newCatBtn' type="button" (click)='showNewCategory()' class='btn btn-sm blue-btn' style="margin-left:8px;margin-top: 6px">新建分组</button>
                                             <span *ngIf='showNewCat'>
-                                        <input type="text" class="form-control input-inline input-right2" placeholder="请输入分组名称" name="categoryName" [(ngModel)]='categoryName' required="required"/>
-                                        <i class="glyphicon glyphicon-ok" style="cursor:pointer;margin-left:4px" (click)='newCategory()'></i>
-                                        <i class="glyphicon glyphicon-remove" style="cursor:pointer;margin-left:4px" (click)='cancelNewCategory()'></i>
+                                        <input type="text" class="form-control input-inline input-right2" maxLength="6" placeholder="请输入分组名称" name="categoryName" [(ngModel)]='categoryName' required="required"/>
+                                        <i class="glyphicon glyphicon-ok" style="cursor:pointer;margin-left:4px;display:inline-block;color:#0077D2" (click)='newCategory()'></i>
+                                        <i class="glyphicon glyphicon-remove" style="cursor:pointer;margin-left:4px;display:inline-block;color:#0077D2" (click)='cancelNewCategory()'></i>
                                         </span>
                                         </div>
                                     </td>
@@ -88,7 +124,7 @@
                                             <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型编号</span>
                                             <input class="form-control input-inline input-right2" [(ngModel)]='modelInfo.moduleNum' maxLength="16" (focus)='flag2=true'
                                                 (blur)='flag2=false' type="text" name='moduleNum' required="required" />
-                                            <span class="span-input" *ngIf='flag2'>只能输入字母和数字</span>
+                                            <span class="span-input" style="display:inline-block;" *ngIf='flag2'>请输入16位内字母数字和下划线</span>
                                         </div>
                                     </td>
                                 </tr>
@@ -97,7 +133,8 @@
                                         <div class="input-group">
                                             <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型图标</span>
                                             <select class="form-control input-inline input-right2" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName">
-                                                <option *ngFor="let groupInfo of iconGroupInfo" [value]="groupInfo['imageGroupID']"> {{groupInfo['imageGroupName']}} </option>
+                                                <option [selected]="iconGrID==''" value=""><<<---请选择图标--->>></option>
+                                                <option *ngFor="let groupInfo of iconGroupInfo" [selected]="groupInfo['imageGroupID']==iconGrID" [value]="groupInfo['imageGroupID']"> {{groupInfo['imageGroupName']}} </option>
                                             </select>
                                             <span class="span-input" style="display:inline-block;width:200px"> 已选择图标：{{this.iconName}} </span>
                                         </div>
@@ -108,7 +145,7 @@
                                         <div class="row" style="height:280px;overflow-y:auto;overflow-x:hidden;padding-left:15px;padding-right:15px">
                                             <div *ngFor="let icon of iconInGroup" (click)='chooseIcon(icon.imageID,icon.imageName)' [id]='icon.imageID' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
                                                 style="margin-left:3px;width:100px;height:100px;border:1px solid #b3b3b3;text-align:center;cursor:pointer">
-                                                <img style="height:98px" [src]="icon.imagePath" />
+                                                <img [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" style="height:98px" [src]="icon.imagePath" />
                                                 <p style="margin:5px auto"> {{icon['imageName']}} </p>
                                             </div>
                                         </div>
@@ -119,7 +156,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
+                    <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancelModel()'> 取消 </button>
                     <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveModel()'> 保存 </button>
                 </div>
             </div>

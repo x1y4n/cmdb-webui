@@ -11,7 +11,9 @@ import { Subscription } from 'rxjs/Subscription';
 })
 export class TimelineComponent implements OnInit {
 
-
+    //接受时间轴数据
+    @Input()
+    timelineData: Array<any> = []
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 

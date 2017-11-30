@@ -3,6 +3,7 @@ var HtmlWebpackPlugin = require('html-webpack-plugin');
 var ExtractTextPlugin = require('extract-text-webpack-plugin');
 var helpers = require('./helpers');
 var CopyWebpackPlugin = require('copy-webpack-plugin');
+var path = require('path');
 
 module.exports = {
   entry: {
@@ -32,7 +33,7 @@ module.exports = {
       },
       {
         test: /\.(png|jpe?g|gif|svg|woff|woff2|ttf|eot|ico)$/,
-        loader: 'file-loader?name=[name].[hash].[ext]'
+        loader: 'file-loader?name=assets/[name].[hash].[ext]'
 		},
       {
         test: /\.css$/,
@@ -65,21 +66,17 @@ module.exports = {
     }),
 	
 	new CopyWebpackPlugin([
-            {
-                from: 'resource',
-                to:'resource',
-				toType:'dir'
-            },
-			{
-                from: 'src/config.js',
-                to:'config.js'
-            },
+    {
+      from: path.resolve(__dirname,'../resource/**/*'),
+      to:path.resolve(__dirname, '../dist'),
+      toType:'dir'
+    },
+    {
+      from: path.resolve(__dirname, '../src/config.js'),
+      to:path.resolve(__dirname, '../dist')
+    },
 
-        ], {
-            ignore: [],
-            copyUnmodified: true,
-            debug:"debug"
-        } )
+  ])
   ]
 };
 

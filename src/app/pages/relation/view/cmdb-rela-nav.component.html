@@ -1,5 +1,5 @@
 <div class="page-sidebar-wrapper" style="width:20%;float:left">
-    <div class="page-sidebar" [style.height.px]='pageHeight' style="margin-right:0;box-shadow:2px 2px 8px;overflow-y: auto;background-color:#ffffff;width:100%">
+    <div class="page-sidebar" [style.height.px]='pageHeight' style="margin-right:0;box-shadow:2px 2px 8px #d6cdcd;overflow-y: auto;background-color:#ffffff;width:100%">
         <div class="nav-top-font"> 关系管理</div>
         <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;list-style: none">
             <li class="sidebar-search-wrapper">
@@ -12,7 +12,7 @@
                                             <span class="title">{{rela.ralationshipTypeName}}</span>
                                         </a>
                 <!--<img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" src="../../../../../src/assets/img/lm/ic_create_48px.png">-->
-                <img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" (click)='delRela(rela.ralationshipTypeID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                <img style="cursor:pointer;zoom: 42%" (click)='delRela(rela.ralationshipTypeID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                 <!--<i *ngIf='rela.isSystemDefined==0' class="icon-note" style="color:#637185;cursor:pointer"></i>
                 <i *ngIf='rela.isSystemDefined==0' class="icon-trash" style="color:#637185;cursor:pointer" (click)='delRela(rela.ralationshipTypeID)'></i>-->
             </li>
@@ -23,7 +23,7 @@
 <!--新建关系-->
 <div class="modal fade" id="newRela" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content">
+        <div class="modal-content" style="position: relative;top: 70px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">新建关系</h4>
@@ -31,9 +31,9 @@
             <div class="modal-body">
                 <div class="input-group" style="margin-bottom:14px">
                     <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">关系名称</span>
-                    <input type="text" maxLength="4" style="height:33px;width:330px" name="newRela" (focus)='tip()' (blur)='hideTip()' [(ngModel)]='newRela.ralationshipTypeName'
+                    <input type="text" maxLength="4" style="height:33px;width:200px" name="newRela" (focus)='tip()' (blur)='hideTip()' [(ngModel)]='newRela.ralationshipTypeName'
                     />
-                    <span *ngIf='flag'>只能输入汉字</span>
+                    <span *ngIf='flag'>请输入中文且最大长度为4</span>
                 </div>
                 <!--<p>关系名称 <input type="text" maxLength="4" style="height:30px" name="newRela" (focus)='tip()' (blur)='hideTip()'
                         [(ngModel)]='newRela.ralationshipTypeName' /><span *ngIf='flag'>只能输入汉字</span></p>-->
