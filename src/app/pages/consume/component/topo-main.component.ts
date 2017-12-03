@@ -4,6 +4,7 @@ import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
 declare var $: any;
+declare var config: any;
 @Component({
     
     selector: 'topo-main',
@@ -75,7 +76,8 @@ export class TopoMainComponent implements OnInit {
         let ngthis = this;
         $.ajax({
             type: 'POST',
-            url: 'http://192.168.1.158:9999/webserver/consumeGraph/queryConsumeGraph.do',
+            xhrFields:{withCredentials:true},
+            url: config.webServer+'consumeGraph/queryConsumeGraph.do',
             data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted},
             success: function (data:any) {
                 if(data.data.code="000000"){
@@ -107,11 +109,11 @@ export class TopoMainComponent implements OnInit {
             let url:string, data:any;
             //提交数据，保存成功后将生成的拓扑图信息返回（与编辑时获取的拓扑图信息相比只有拓扑JSON是空的）
             if(this.consumeGraphID){
-                url = 'http://192.168.1.158:9999/webserver/consumeGraph/modifyConsumeGraph.do';
+                url = config.webServer+'consumeGraph/modifyConsumeGraph.do';
                 data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription,"topoLable":this.topoLable};
                 this.consumeGraphID = null;
             }else{
-                url = 'http://192.168.1.158:9999/webserver/consumeGraph/addConsumeGraph.do';
+                url = config.webServer+'consumeGraph/addConsumeGraph.do';
                 data = {"consumeGraphName":this.topoName,"description":this.topoDiscription,"topoLable":this.topoLable};
             }
             $.ajax({
@@ -204,7 +206,7 @@ export class TopoMainComponent implements OnInit {
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
-            url:'http://192.168.1.158:9999/webserver/consumeGraph/deleteConsumeGraph.do',
+            url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
             data:{"consumeGraphID":consumeGraphID},
             dataType:'json',
             success:function(data:any){

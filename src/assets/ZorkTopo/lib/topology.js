@@ -73,6 +73,24 @@ function showMoreListStyle() {
     })
 }
 
+//改变工具栏下拉菜单背景颜色
+function changeBackgroundColor(obj) {
+    $('.toggleButtonLi').css('background','white');
+    $(obj).css('background','#CFCFCF');
+}
+
+//点击工具栏触发动作
+function doTopoAction(name,obj) {
+    var tempHtml = $(obj).find('span').eq(0).html();
+    if($(obj).find('span').length <= 1){
+        tempHtml = $(obj).html();
+        $("#"+name+"Div").parent().css('width',$(obj).find('span').width()+40+'px');
+        $("#"+name+"Div").css('width',$(obj).find('span').width()+15+'px');
+    }
+    $("#"+name+"Div").html(tempHtml);
+    $('.toggleButtonDiv').remove();
+}
+
 //树显示自动变换长度
 function autoCalLength(){
     $('.instanceNameSpan').each(function(){
@@ -116,6 +134,32 @@ function navToggle(obj) {
     }
 }
 
+//图标组展开
+function imgListtoggle(i,length) {
+    var k = 0;
+    for(var j=0;j<length;j++){
+        $(".imgListInGroup").each(function(index,element){
+            if(index == i && "none" == element.style.display){
+                element.style.display = "block";
+                k = i;
+            }else{
+                element.style.display = "none";
+            }
+        })
+    } 
+     $(".imageGroupArrow").each(function(index,element){
+            if(index == k && element.parentElement.nextElementSibling.style.display == "block"){
+                element.style.borderLeft = "5px solid transparent";
+                element.style.borderRight = "5px solid transparent";
+                element.style.borderTop = "10px solid rgba(0,0,0,0.5)";
+            }else{
+                element.style.borderLeft = "10px solid rgba(0,0,0,0.5)";
+                element.style.borderBottom = "5px solid transparent";
+                element.style.borderTop = "5px solid transparent";
+            }
+        })
+}
+
 //分页查询
 function searchInstanceList(moduleID,pageNum,pageSize){
     var instanceList = null;
@@ -124,7 +168,8 @@ function searchInstanceList(moduleID,pageNum,pageSize){
     }
     $.ajax({
         type: 'post',
-        url: 'http://192.168.1.158:9999/webserver/instance/queryInstance.do',
+        xhrFields:{withCredentials:true},
+        url: config.webServer+'instance/queryInstance.do',
         data: {"pageSize":pageSize,"pageNum":pageNum,"moduleID":moduleID},
         async:false,
         success: function (data) {
@@ -146,7 +191,8 @@ function getRelationshipNum(curInstanceID,topologyJson){
     var instanceID = parseInt(curInstanceID.split("_")[1]);
     $.ajax({
         type: 'post',
-        url: 'http://192.168.1.158:9999/webserver/consumeGraph/getRelationshipLevel.do',
+        xhrFields:{withCredentials:true},
+        url: config.webServer+'consumeGraph/getRelationshipLevel.do',
         data: {"instanceID":instanceID,"moduleID":moduleID,"topologyJson":topologyJson},
         async:false,
         success: function (data) {
@@ -166,6 +212,7 @@ function getRelationshipList(curInstanceID,num,derection){
     var relationshipList = null;
     $.ajax({
         type: 'POST',
+        xhrFields:{withCredentials:true},
         url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/getRelationshipList',
         data: {"curInstanceID":curInstanceID,"num":num,"derection":derection},
         async:false,
@@ -189,7 +236,7 @@ demo.Util = {
         var imageName = demo.Util.getImageName(url);
         registeredImages.push(imageName);
         image.onload = function () {
-            twaver.Util.registerImage(imageName, image, image.width/3, image.height/3, svg === true);
+            twaver.Util.registerImage(imageName, image, image.width/2, image.height/2, svg === true);
             image.onload = null;
             for (var i = 1; i < views.length; i++) {
                 var view = views[i];
@@ -222,32 +269,16 @@ demo.Util = {
         if (bottom != null) e.style.bottom = bottom + 'px';
         parent.appendChild(e);
     },
-    createNetworkToolbar: function (network, interaction) {
-        var toolbar = document.createElement('div');
-        // demo.Util.addButton(toolbar, 'Default', 'select', function () {
-        //     if (twaver.Util.isTouchable) {
-        //         network.setTouchInteractions();
-        //     } else {
-        //         network.setDefaultInteractions();
-        //     }
-        // });
-        // demo.Util.addButton(toolbar, 'Zoom In', 'zoomIn', function () { network.zoomIn(); });
-        // demo.Util.addButton(toolbar, 'Zoom Out', 'zoomOut', function () { network.zoomOut(); });
-        // demo.Util.addButton(toolbar, 'Zoom Reset', 'zoomReset', function () { network.zoomReset(); });
-        demo.Util.addButton(toolbar, 'Zoom Overview', 'zoomOverview', function () { network.zoomOverview(); });
-        // demo.Util.addInteractionComboBox(toolbar, network, interaction);
-
-        if (demo.Util.isFullScreenSupported()) {
-            demo.Util.addButton(toolbar, 'Full screen', 'fullscreen', function () {
-                demo.Util.toggleFullscreen();
-            });
-        }
-        return toolbar;
-    },
     addButton: function (div, name, src, callback) {
+        var buttonDiv = document.createElement('div');
+        $(buttonDiv).css('width', '30px');
+        $(buttonDiv).css('height', '30px');
+        $(buttonDiv).css('float', 'left');
+        $(buttonDiv).css('margin', '0');
+        $(buttonDiv).css('padding', '0');
         var button = document.createElement('input');
-        button.setAttribute('width', '25px');
-        button.setAttribute('height', '25px');
+        button.setAttribute('width', '30px');
+        button.setAttribute('height', '30px');
         button.setAttribute('type', src ? 'image' : 'button');
         button.setAttribute('title', name);
         button.style.verticalAlign = 'top';
@@ -261,20 +292,151 @@ demo.Util = {
             button.value = name;
         }
         button.addEventListener('click', callback, false);
-        div.appendChild(button);
-        return button;
+        buttonDiv.appendChild(button);
+        div.appendChild(buttonDiv);
+        return buttonDiv;
+    },
+    addToogleButton: function (div, name, src, self) {
+        var actionList = demo.Util.chooseToogleButton(name);
+        var actionType = actionList[0];
+        var actionZHType = null != actionList[1] ? actionList[1] : actionList[0];
+        //下拉菜单是否有图标，没有图标的在点击文字的时候需要将菜单栏按钮值相应改变
+        var hasImage = actionList[2];
+        //下拉菜单内容是否为文本，非文本需要做处理
+        var contextType = actionList[3];
+        var buttonDiv = document.createElement('div');
+        if (src) {
+            if (src.indexOf('/') < 0) {
+                src = '../../../../../src/assets/img/toolbar/' + src + '.png';
+            }
+        }else {
+            src = '../../../../../src/assets/img/toolbar/more.png';
+        }
+        var buttonHtml = '<div id=\"'+name+'Div\" style=\"width:25px; height:30px; float:left;\"><img src=\"'+src+'\"/></div>';
+        if(!hasImage){
+            buttonHtml = '<div id=\"'+name+'Div\" style=\"height:30px; float:left; margin-top:6px; font-family: '+actionType[0]+'; font-size: 14px; color: rgba(0,0,0,0.60);\">'+actionType[0]+'</div>';
+        }
+        buttonHtml += '<div style=\"width:0; height: 0; float:left; margin:10px 10px 0 5px; border-top:8px solid  rgba(0,0,0,0.50); border-left:4px solid transparent; border-right:4px solid transparent; \"></div>';
+        $(buttonDiv).html(buttonHtml);
+        $(buttonDiv).css('width', '55px');
+        $(buttonDiv).css('height', '30px');
+        $(buttonDiv).css('float', 'left');
+        $(buttonDiv).css('margin', '0');
+        $(buttonDiv).css('padding', '0'); 
+        
+        buttonDiv.addEventListener('click', function(){
+            var toggleDivNum = $('#'+name+'ItemDiv').length;
+            $('.toggleButtonDiv').remove();
+            if(0==toggleDivNum){
+                var buttonDivY = $("#"+name+"Div").position().top;
+                var buttonDivX = $("#"+name+"Div").position().left;
+                var toggleButtonDiv = document.createElement('div');
+                $(toggleButtonDiv).attr('id',name+'ItemDiv');
+                $(toggleButtonDiv).attr('class','toggleButtonDiv');
+                $(toggleButtonDiv).css('z-index',9999);
+                $(toggleButtonDiv).css('margin-left',buttonDivX-40+'px');
+                $(toggleButtonDiv).css('margin-top',buttonDivY+18+'px');   
+                $(toggleButtonDiv).css('background-color','transparent');
+                var toggleButtonDivHtml = '<div style="width:0; height:0; border-bottom:14px solid white; border-right:7px solid transparent; border-left:7px solid transparent; margin-left:45px; ">'
+                        +'                 \n</div>\n<div style="width:130px; border:1px rgba(0,0,0,0.10); box-shadow:2px 2px 2px 2px rgba(0,0,0,0.10); backgroud-color: white;">'
+                        +'                   \n<ul style="list-style: none; background-color:transparent; margin: 0; padding: 0;">';
+                for(var i = 0; i < actionType.length; i++){
+                    if(hasImage){
+                        toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding: 0;" onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
+                            +'                       \n<span style="width:25px; height:25px; background: none;  margin: 0; padding: 0; ">'
+                            +'                      \n<img style="width:25px; height:25px; " src="../../../../../src/assets/img/toolbar/'+actionType[i]+name+'.png"/>'
+                            +'                     \n</span>'
+                            +'                   \n<span style="background: none;  margin: 0; padding-left: 10px; font-family: PingFangSC-Medium; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                            +'                 \n</li>';
+                    }else{
+                        if('text' == contextType){
+                            toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding-top: 10px; " onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
+                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                                +'                 \n</li>';
+                        }else if('line' == contextType){
+                            toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding-top: 10px; " onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
+                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                                +'                 \n</li>';
+                        }else{
+                            toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding-top: 10px; " onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
+                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                                +'                 \n</li>';
+                        }
+                    }  
+                }
+                toggleButtonDivHtml += '\n</ul>\n</div>';
+                $(toggleButtonDiv).html(toggleButtonDivHtml);
+                div.appendChild(toggleButtonDiv);
+                showMoreListStyle();
+                $('.toggleButtonLi').each(function(index,element){
+                    element.addEventListener('click',function(){
+                        self.doAction(name,actionType[index]);
+                    })
+                })
+            }
+        }, false);
+        div.appendChild(buttonDiv);
+        return buttonDiv;
+    },
+    chooseToogleButton: function (name) {
+        var actionList = new Array();
+        var actionType = null;
+        var actionZHType = null;
+        var hasImage = true;
+        var contextType = 'text';
+        switch(name){
+            case 'doAlign':
+            actionType = demo.ALIGN_TYPE;
+            actionZHType = demo.ALIGN_TYPE_ZH;
+            break;
+            case 'autoLayout':
+            actionType = demo.LAYOUT_TYPE;
+            actionZHType = demo.LAYOUT_TYPE_ZH;
+            break;
+            case 'changeFontType':
+            actionType = demo.FONT_TYPE;
+            hasImage = false;
+            break;
+            case 'changeFontSize':
+            actionType = demo.FONT_SIZE;
+            break;
+            case 'changeFontColor':
+            actionType = demo.FONT_COLOR;
+            break;
+            case 'changeLinkType':
+            actionType = demo.LINK_TYPE;
+            break;
+            default:
+            actionType = demo.ALIGN_TYPE;
+            actionZHType = demo.ALIGN_TYPE_ZH;
+            hasImage = true;
+            contextType = 'text';
+            break;
+        }
+        actionList.push(actionType);
+        actionList.push(actionZHType);
+        actionList.push(hasImage);
+        actionList.push(contextType);
+        return actionList;
     },
     addDraggableButton: function (div, name, src, className) {
+        var image = null;
+        if("demo.normalImg" == className){
+            image = div.firstElementChild;
+            image.setAttribute('width', '50px');
+            image.setAttribute('height', '50px');
+        }else{
+            image = new Image();
+            image.setAttribute('width', '25px');
+            image.setAttribute('height', '25px');
+            image.style.padding = '4px 4px 4px 4px';
+            src = config.webServer.substring(0,config.webServer.length-1) + src;
+        }
         var id = $(div).attr('id');
-        var image = new Image();
-        image.setAttribute('width', '25px');
-        image.setAttribute('height', '25px');
         image.setAttribute('title', name);
         image.setAttribute('draggable', 'true');
         image.style.cursor = 'move';
         image.style.verticalAlign = 'center';
-        image.style.padding = '4px 4px 4px 4px';
-        src = 'http://192.168.1.158:9999/webserver' + src;
         demo.Util.registerImage(src, true);
         image.setAttribute('src', src);
         var isSelected = true;
@@ -293,7 +455,6 @@ demo.Util = {
             var srcs = "", names = "", ids = "";
             //拖动模型
             if("moduleImgDiv" == image.parentElement.getAttribute("class")){
-                console.log($(".moduleImgDiv").parent().parent().find("span[class='instanceImgDiv']").length)
                 if(0<$(".moduleImgDiv").parent().parent().find("span[class='instanceImgDiv']").length){
                     $(".moduleImgDiv").parent().parent().find("span[class='instanceImgDiv']").find('img').attr("class","selectedImg");
                 }else{
@@ -1017,7 +1178,7 @@ demo.Util = {
             var imageName0 = imageSrc.split("%%")[0];
             nodeNames.forEach(function(value,index){
                 var nodeNames = value;
-                var id = ids[index];
+                var id = 0 == ids[index].indexOf('normalImgID_') ? null : ids[index];
                 var nodeName = value;
                 if(network.getElementBox().containsById (id)){
                     alertMsg("当前实例已存在，请选择其他节点！");
@@ -1026,13 +1187,16 @@ demo.Util = {
                 if (id == '-1') return;
                 var type = data.getData('type');
                 if (id) element = twaver.Util.newInstance(className,id);
+                else element = twaver.Util.newInstance(className);
                 if (nodeName) element.setName(nodeName);
                 if (id) element.setClient('id', id);
                 if (type) element.setClient('type', type);
+                element.setStyle('lable.font', '12px Arial');
+                element.setStyle('lable.color', 'black');
                 
                 if (imageName0) {
                     var imageName = demo.Util.getImageName(imageName0);
-                    var imageSrc = 'http://192.168.1.158:9999/webserver/icons/' + imageName+'.png';
+                    var imageSrc = config.webServer+'icons/' + imageName+'.png';
                     demo.Util.registerImage(imageSrc, true);
                     if (imageName != 'node_icon')
                         element.setImage(imageName);
@@ -1041,7 +1205,9 @@ demo.Util = {
                     element.setStyle('body.type', 'vector');
                     element.setStyle('vector.shape', vectorShape);
                 }
-                centerLocation.y = centerLocation.y+120;
+                if(index > 0){
+                    centerLocation.y = centerLocation.y+120;
+                }
                 element.setCenterLocation(centerLocation);
                 element.setParent(network.getCurrentSubNetwork());
                 network.getElementBox().add(element);
@@ -1152,10 +1318,21 @@ demo.LINK_ATTACHMENT_POSITION_TYPE = ['hotspot',
     'bottom.bottom',
     'bottomright.bottomleft',
     'bottomright.bottomright'];
-demo.LINK_TYPE = ['arc', 'triangle', 'parallel', 'flexional', 'flexional.horizontal', 'flexional.vertical', 'orthogonal', , 'orthogonal.horizontal', 'orthogonal.vertical', 'orthogonal.H.V', 'orthogonal.V.H', 'extend.top', 'extend.left', 'extend.bottom', 'extend.right'];
+demo.LINK_TYPE = ['arc', 'triangle', 'parallel', 'flexional', 'flexional.horizontal', 'flexional.vertical', 'orthogonal', 'orthogonal.horizontal', 'orthogonal.vertical', 'orthogonal.H.V', 'orthogonal.V.H', 'extend.top', 'extend.left', 'extend.bottom', 'extend.right'];
 demo.LINK_LOOPED_TYPE = ['arc', 'rectangle'];
 demo.LINK_CORNER_TYPE = ['none', 'round', 'bevel'];
-demo.LAYOUT_TYPE = ['round', 'topbottom', 'hierarchic', 'bottomtop', 'symmetry', 'rightleft', 'leftright',];
+
+demo.ALIGN_TYPE = ['left', 'right', 'top', 'bottom', 'horizontalcenter', 'verticalcenter', 'leftright','topbottom'];
+demo.ALIGN_TYPE_ZH = ['左对齐', '右对齐', '顶部对齐', '底部对齐', '水平居中', '垂直居中', '横向分布','垂直分布'];
+demo.LAYOUT_TYPE = ['round', 'hierarchic', 'symmetry'];
+demo.LAYOUT_TYPE_ZH = ['环形布局', '层级布局', '有机布局'];
+demo.FONT_TYPE = ['Arial', 'Courier New', 'Georgia', 'Helvetica', 'Impact', 'Lucida Console', 'Monaco', 'Tahoma', 'Time News Roman', 'Trebuchet MS', 'Verdana', '微软雅黑', '宋体', '黑体'];
+demo.FONT_SIZE = ['10px', '12px', '14px', '16px', '18px', '24px', '30px', '36px'];
+demo.FONT_COLOR = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'black', 'grey', 'pink'];
+demo.FONT_PROPERTY = ['left', 'right', 'top', 'bottom', 'horizontalcenter', 'verticalcenter', 'leftright',];
+demo.LINK_PROPERTY = ['left', 'right', 'top', 'bottom', 'horizontalcenter', 'verticalcenter', 'leftright',];
+// demo.Util.addDraggableButton(this.toolbar, 'Create Text', 'text_icon.png', 'demo.Text');
+// demo.Util.addDraggableButton(this.toolbar, 'Create Image', 'export.png', 'demo.Img');
 demo.BUS_STYLE_TYPE = ['nearby', 'north', 'south', 'west', 'east'];
 demo.SHAPELINK_TYPE = ['lineto', 'quadto', 'cubicto'];
 demo.BODY_TYPE = ['none', 'default', 'vector', 'default.vector', 'vector.default'];
@@ -1200,9 +1377,10 @@ twaver.Util.ext('TopologyEditor', Object, {
         }
         this.network.setScrollBarVisible(false); 
         this.autoLayouter = new twaver.layout.AutoLayouter(this.box);
+        this.autoLayouterType = 'round';
         this.tree = new Tree(this.box);
         this.sheet = new PropertySheet(this.box);
-        this.toolbar = demo.Util.createNetworkToolbar(this.network);
+        this.toolbar = document.createElement('div');
         this.isInit = false;
         this.viewModeBtns = new Array();
         this.editModeBtns = new Array();
@@ -1234,18 +1412,6 @@ twaver.Util.ext('TopologyEditor', Object, {
         });
 
         if (!this.isInit) {
-            //Auto layout
-            this.autoLayouterType = document.createElement('select');
-            demo.LAYOUT_TYPE.forEach(function (item) {
-                var option = document.createElement('option');
-                option.appendChild(document.createTextNode(item));
-                option.setAttribute('value', item);
-                self.autoLayouterType.appendChild(option);
-            });
-            this.autoLayouterType.addEventListener('change', function () { self.doLayout(); }, false);
-
-            this.toolbar.appendChild(this.autoLayouterType);
-
             // this.network.getView().style.backgroundColor = '#FDFDFD';
             twaver.Defaults.PROPERTYSHEET_EXPAND_CATEGORY = false;
             this.registerImages();
@@ -1253,6 +1419,8 @@ twaver.Util.ext('TopologyEditor', Object, {
             //Serilize settings
             twaver.SerializationSettings.setClientType('type_id', 'string');
             twaver.SerializationSettings.setClientType('id', 'string');
+            twaver.SerializationSettings.setStyleType('lable.font','string');
+            twaver.SerializationSettings.setStyleType('lable.color','string');
 
             var index = 0;
             this.box.addDataBoxChangeListener(function (e) {
@@ -1267,7 +1435,10 @@ twaver.Util.ext('TopologyEditor', Object, {
                 }
                 return data.getName();
             };
+            var labelClientX = 0, labelClientY = 0;
             this.network.getView().addEventListener('mousedown', function (e) {
+                labelClientX = e.clientX;
+                labelClientY = e.clientY;
                 //点击右键首先恢复默认鼠标点击事件，避免创建连线的点击事件与右键菜单冲突
                 if(e.which==3){
                     self.network.setDefaultInteractions();
@@ -1281,8 +1452,14 @@ twaver.Util.ext('TopologyEditor', Object, {
                                 //定制右键菜单
                                 var topologyJson = new twaver.JsonSerializer(self.box).serialize();
                                 var relationshipNums = getRelationshipNum(currentNodeId,topologyJson);
-                                var upRelationshipNum = parseInt(relationshipNums.upRelationshipNum==null?0:relationshipNums.upRelationshipNum);
-                                var downRelationshipNum = parseInt(relationshipNums.downRelationshipNum==null?0:relationshipNums.downRelationshipNum);
+                                var upRelationshipNum = 0;
+                                var downRelationshipNum = 0;
+                                if(null != relationshipNums && relationshipNums.relationshipNum.length>0){
+                                    upRelationshipNum = Math.max.apply(null, relationshipNums.relationshipNum);
+                                    downRelationshipNum = Math.min.apply(null, relationshipNums.relationshipNum);
+                                }else{
+                                    upRelationshipNum = downRelationshipNum = 0;
+                                }
                                 var rightKeyItems = new Array();
                                 var curItem = "";
                                 if(upRelationshipNum<=0&&downRelationshipNum<=0){
@@ -1291,14 +1468,14 @@ twaver.Util.ext('TopologyEditor', Object, {
                                 }else{
                                     if(upRelationshipNum>0){
                                         for(var i=1;i<=upRelationshipNum;i++){
-                                            curItem = '{"label":"向上'+i+'级","action":'+function(j){self.getCurInstanceRelation(currentNodeId,j,"up")}+'}';
+                                            curItem = '{"label":"向上'+i+'级","action":'+function(i){self.getCurInstanceRelation(currentNodeId,i,"up")}+'}';
                                             rightKeyItems.push(eval('('+curItem+')'));
                                         }
                                         rightKeyItems.push(null);
                                     }
-                                    if(downRelationshipNum>0){
-                                        for(var i=1;i<=downRelationshipNum;i++){
-                                            curItem = '{"label":"向下'+i+'级","action":'+function(j){self.getCurInstanceRelation(currentNodeId,j,"down")}+'}';
+                                    if(downRelationshipNum<0){
+                                        for(var i=1;i<=(-1)*downRelationshipNum;i++){
+                                            curItem = '{"label":"向下'+i+'级","action":'+function(i){self.getCurInstanceRelation(currentNodeId,i,"down")}+'}';
                                             rightKeyItems.push(eval('('+curItem+')'));
                                         }
                                         rightKeyItems.push(null);
@@ -1333,55 +1510,85 @@ twaver.Util.ext('TopologyEditor', Object, {
                         clearTimeout(timer);
                         timer = 0;
                     }
-                    if (e.element instanceof demo.Text) {
-                        var font = e.element.getStyle('label.font');
-                        var color = e.element.getStyle('label.color');
-                        var temp = font.split(' ');
-                        if (temp.length == 2) {
-                            $('#fontFamily').val(temp[1]);
-                            $('#fontSize').val(temp[0]);
+                    var target = self.network.hitTest(e);
+                    if('edit' == self.params.viewType && target instanceof twaver.vector.LabelAttachment){
+                        var nodeName = e.element.getName();
+                        var input = document.createElement('div');
+                        var labelFont = e.element.getStyle('lable.font');
+                        if(labelFont){
+                            $(input).css('font', labelFont);
+                            $(input).css('color', e.element.getStyle('lable.color'));
+                            $(input).css('font-size', parseInt($(input).css('font-size')) * self.network.getZoom()*2 + 'px');
+                        }else{
+                            e.element.setStyle('lable.font','12px PingFangSC-Medium')
+                            $(input).css('font', parseInt($(input).css('font-size')) * self.network.getZoom() + 'px Arial');
                         }
-                        $('#fontColor').val(color);
-                        $('#textName').val(e.element.getName());
-                        $('#setTextPropertyDialogClose').unbind();
-                        $('#setTextPropertyDialogClose').bind('click', function () {
-                            e.element.setStyle('label.font', $('#fontSize').val() + ' ' + $('#fontFamily').val());
-                            e.element.setStyle('label.color', $('#fontColor').val());
-                            e.element.setName($('#textName').val());
-                            $('#setTextPropertyDialog').modal('hide');
-                        });
-                        $('#setTextPropertyDialog').modal('show');
-                    } else if (e.element instanceof demo.Img) {
-                        $('#imgName').val(e.element.getName());
+                        
+                        $(input).attr('contenteditable',true);
+                        $(input).attr('class','eidtableDiv');
+                        input.innerHTML = nodeName.replace(/\n/g,'<br>');
 
-                        $('#images').empty();
-                        registeredImages.forEach(function (name) {
-                            $("#images").append(new Option(name, name));
-                        });
+                        function addChangeLineSimbol(val){
+                            val = val.replace(/<br>/g,'');
+                            var len = 0;
+                            var lastlen = 0;
+                            var tempval = '';
+                            var lastiValue = 0;
+                            for (var i = 0; i < val.length; i++) {
+                                lastlen = len;
+                                var length = val.charCodeAt(i);
+                                if(length>=0&&length<=128){
+                                    len += 1;
+                                }else{
+                                    len += 2;
+                                }
+                                if((lastlen % 2 == 0 && len >= 12 && len % 12 == 0) || (lastlen % 2 != 0 && len > 12 && ((len-1) % 12 == 0) || len % 12 == 0)){
+                                    tempval += val.substring(lastiValue,i+1) + '\n';
+                                    lastiValue = i+1;
+                                }
+                            }
+                            tempval += val.substring(lastiValue,val.length);
+                            var re = /<(?!(\/?div|\/?br|\/?p|\/?img))[^>]+>/ig; //要保留其他标签修改这里
+                            tempval = tempval.replace(re,'');
+                            return tempval;
+                        }
 
-                        $('#images').val(e.element.getImage());
-                        $('#imgWidth').val(e.element.getWidth());
-                        $('#imgHeight').val(e.element.getHeight());
-                        $('#setImgPropertyDialogClose').unbind();
-                        $('#setImgPropertyDialogClose').bind('click', function () {
-                            e.element.setName($('#imgName').val());
-                            e.element.setImage($('#images').val());
-                            var width = parseInt($('#imgWidth').val());
-                            var height = parseInt($('#imgHeight').val());
-                            //e.element.setSize(width, height);
-                            e.element.setWidth(width);
-                            e.element.setHeight(height);
-                            $('#setImgPropertyDialog').modal('hide');
-                        });
-                        $('#setImgPropertyDialog').modal('show');
+                        function enterIn(evt){
+                            var evt=evt?evt:(window.event?window.event:null);
+                            if (evt.keyCode==13){
+                                if(currentElement){
+                                    e.element.setName(addChangeLineSimbol($(input).html()));
+                                    $(input).remove(); 
+                                }
+                            }
+                        }
+                        input.onkeydown = enterIn;
+                        document.body.onmousewheel = function(){
+                            e.element.setName(addChangeLineSimbol($(input).html()));
+                            $(input).remove(); 
+                        }
+                        document.body.onmousedown = function(ee){
+                            if('eidtableDiv' != ee.target.getAttribute('class')){
+                                e.element.setName(addChangeLineSimbol($(input).html()));
+                                $(input).remove(); 
+                            }
+                        }
+                        var currentElement;
+                        currentElement = e.element;
+                        var style = input.style;    
+                        style.position = 'absolute';
+                        style.left = labelClientX + document.body.scrollLeft - document.body.clientLeft + 'px';
+                        style.top = labelClientY + document.body.scrollTop - document.body.clientTop  + 'px';
+                        style.display='';
+                        style.zIndex = 9999;
+                        e.element.setName('');
+                        document.body.appendChild(input);
                     }
                 }
             });
             this.network.setLinkableFunction(function (node) {
                 return !(node instanceof twaver.Group);
             });
-
-            this.initEditModeToolbar();
             this.intDialogs();
             this.viewModeBtns.push(demo.Util.addButton(this.toolbar, 'Refresh', 'refresh', function () { self.refreshTopo(self); }));
         }
@@ -1394,7 +1601,7 @@ twaver.Util.ext('TopologyEditor', Object, {
     createDraggableNetwork: function (box,networkType) {
         var self = this; 
         var network;
-        networkType=='vector'?network = new twaver.vector.Network(box):network = new twaver.canvas.Network(box);   
+        'vector' == networkType ? network = new twaver.vector.Network(box) : network = new twaver.canvas.Network(box);   
         network.getView().addEventListener('dragover', function (e) {
             if (e.preventDefault) {
                 e.preventDefault();
@@ -1434,13 +1641,17 @@ twaver.Util.ext('TopologyEditor', Object, {
                 } else {
                     demo.Util._createElement(network, text.substr(10, text.length), network.getLogicalPoint(e),null,null,e.dataTransfer);
                 }
-                self.getAddInstanceRalations(e.dataTransfer.getData('id'));
+                var currentID = e.dataTransfer.getData('id');
+                if(currentID && currentID.indexOf('normalImgID_')==0){
+                    return false;
+                }else{
+                    self.getAddInstanceRalations(e.dataTransfer.getData('id'));
+                }
             }
             if (text && text.indexOf('<twaver') == 0) {
                 network.getElementBox().clear();
                 new twaver.XmlSerializer(network.getElementBox()).deserialize(text);
             }
-            
             return false;
         }, false);
 
@@ -1468,48 +1679,55 @@ twaver.Util.ext('TopologyEditor', Object, {
         var zoomSize_x = parseFloat(canvasSize.width)/(max_x-min_x);
         var zoomSize_y = parseFloat(canvasSize.height)/(max_y-min_y);
         var zoomSize = zoomSize_y<zoomSize_x?zoomSize_y:zoomSize_x;
-        var distance_x = parseFloat(canvasSize.width)/2-(max_x+min_x)/2*zoomSize;
-        var distance_y = parseFloat(canvasSize.height)/2-(max_y+min_y)/2*zoomSize;
+        var distance_x = parseFloat(canvasSize.width)/2-(max_x+min_x)/2;
+        var distance_y = parseFloat(canvasSize.height)/2-(max_y+min_y)/2;
         for(var i=0;i<datas.datas.length;i++){
             if(datas.datas[i].class=='twaver.Node'){
-                datas.datas[i].p.location.x = parseFloat(datas.datas[i].p.location.x)*zoomSize*0.9+distance_x;
-                datas.datas[i].p.location.y = parseFloat(datas.datas[i].p.location.y)*zoomSize*0.9+distance_y;
+                datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*0.9;
+                datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*0.9;
             }
         }
         new twaver.JsonSerializer(self.box).deserialize(JSON.stringify(datas)); 
     },
 
     bindViewModeToUI: function () {
+        var self = this;
         if('instance'==this.params.moduleOrInstance&&this.isJSON(this.params.topoGraphSelected)){
              new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         }else{ 
             var imagePathString = "",imagePath = "";
             for(var i=0;i<this.params.topoGraphSelected.length;i++){
-                    if(this.params.topoGraphSelected[i].element=='node'){
-                        imagePath = this.params.topoGraphSelected[i].image;
-                        if(imagePathString.indexOf(imagePath)<0){
-                            demo.Util.registerImage("http://192.168.1.158:9999/webserver"+imagePath, true,this.network);
-                        }
-                        imagePathString += imagePath;
-                        imagePath = "";
+                if(this.params.topoGraphSelected[i].element=='node'){
+                    imagePath = this.params.topoGraphSelected[i].image;
+                    if(imagePathString.indexOf(imagePath)<0){
+                        demo.Util.registerImage(config.webServer.substring(0,config.webServer.length-1)+imagePath, true,this.network);
                     }
+                    imagePathString += imagePath;
+                    imagePath = "";
+                }
                 this.createTWaverElement(this.params.topoGraphSelected[i]);
             }
-            this.autoLayouterType.value = 'round';
-            this.autoLayouter.doLayout(this.autoLayouterType.value, function () {
+            this.autoLayouter.doLayout('round', function () {
             })
-            var self = this;
             setTimeout(function () {
-                self.network.setZoom(1.3);
-                self.network.adjustBounds ({x:300,y:30,width:400,height:400})}, 100)
-            }    
+                var height = document.getElementById(self.params.divId).offsetHeight;
+                var width = document.getElementById(self.params.divId).offsetWidth;
+                self.network.setZoom(1.1);
+                self.network.adjustBounds ({x:width*0.3,y:0,width:width,height:height})
+            }, 100)
+        }    
         if("small"==this.params.viewType){
-            var self = this;
             setTimeout(function () {
-                self.network.setZoom(1/7);
-                self.network.adjustBounds ({x:25,y:45,width:120,height:120}); 
+                var networkSize = self.network.getCanvasSize ();
+                var height = document.getElementById(self.params.divId).offsetHeight;
+                var width = document.getElementById(self.params.divId).offsetWidth;
+                self.network.setZoom(width/networkSize.width>height/networkSize.height?height*0.71/networkSize.height:width*0.71/networkSize.width);
+                self.network.adjustBounds ({x:width*0.05,y:height*0.2,width:width*0.71,height:height*0.71}); 
+            }, 100);     
+        }else if("viewModule" != this.params.viewType){
+            setTimeout(function () {
+                self.network.setZoom(0.8);
             }, 100);
-                
         }
         var mainPane = new BorderPane(this.network, null);
         document.getElementById(this.params.divId).style.overflow = "hidden";
@@ -1533,44 +1751,21 @@ twaver.Util.ext('TopologyEditor', Object, {
                 new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));  
             }
         }
-        this.network.zoomOverview();    
+        this.network.setZoom(0.8);   
         this.network.setZoomVisibilityThresholds({ 
             label : 0.6, 
         });
-
         var leftPane = document.createElement("div");
-        // var instanceKeyword = '';
-        // var moduleList = this.searchModel(instanceKeyword);
-        // var selectHtml = '<div><select class="mt-multiselect btn btn-default" onchange="getInstanceListByModules(this)" multiple="multiple" data-label="left" data-width="100%" data-filter="true" data-role="multiselect" data-height="300">';
-        // for(var i in moduleList){
-        //     var moduleListInGroup = moduleList[i].Children;
-        //     selectHtml += '<optgroup label='+moduleList[i].CategoryName+' class="group-1">'
-        //     for (var j in moduleListInGroup){
-        //         var moduleName = moduleListInGroup[j].moduleName
-        //         selectHtml += '<option value='+moduleListInGroup[j].moduleID+'>'+moduleName+'</option>'
-        //     }
-        //     selectHtml += '</optgroup>';
-        // }
-        // selectHtml += '</select></div>';
-        // leftPane.appendChild($(selectHtml)[0]);
-        // var pager = '<div><div id="wraper" class="pagerHtmlWrap"></div>'
-        //             +'<div style="text-align: center;">'
-        //             +'<div id="pager" class="pager clearfix"></div></div></div>'
-        // leftPane.appendChild($(pager)[0]);
         leftPane.style.overflow="auto";
         leftPane.setAttribute("id","leftPane");
-        setTimeout(function(){self.initTree();},100)       
-
+        setTimeout(function(){self.initTree();},100);       
+        this.initEditModeToolbar();
         var rightPane = new BorderPane(this.network, this.toolbar);
-        rightPane.setTopHeight(25);
-        var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.2);
+        var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.21);
         mainPane.getView().style.backgroundColor = "white";
         mainPane.setDividerBackground("#F6F6F6");
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
         window.onresize = function (e) { mainPane.invalidate(); };
-        // ComponentsBootstrapMultiselect.init();
-        // $("select[data-role=multiselect]").multiselect();
-        // searchInstanceList();
         demo.Util.initPropertySheet(this.sheet);
         this.viewModeBtns.forEach(function (e) { e.setAttribute('hidden', ''); });
         this.editModeBtns.forEach(function (e) { e.removeAttribute('hidden', '') });
@@ -1582,7 +1777,8 @@ twaver.Util.ext('TopologyEditor', Object, {
         (instanceKeyword == '' || instanceKeyword == undefined) ? this.instanceKeyword = '' : this.instanceKeyword = instanceKeyword;
         $.ajax({
                 type: 'POST',
-                url: 'http://192.168.1.158:9999/webserver/module/getModuleLsit.do',
+                xhrFields:{withCredentials:true},
+                url: config.webServer+'module/getModuleLsit.do',
                 data: {"keyword":instanceKeyword},
                 async:false,
                 success: function (data) {
@@ -1607,7 +1803,7 @@ twaver.Util.ext('TopologyEditor', Object, {
          $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
-            url: 'http://192.168.1.158:9999/webserver/consumeGraph/modifyConsumeGraph.do',
+            url: config.webServer+'consumeGraph/modifyConsumeGraph.do',
             data: {"consumeGraphID":consumeGraphID,"topologyJson":json},
             success: function (e) {
                 if (e.code == '000000') {
@@ -1628,7 +1824,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 if(elementData.class=='twaver.Node'){
                     imageName = elementData.p.image;
                     if(imageNameString.indexOf(imageName)<0){
-                        demo.Util.registerImage("http://192.168.1.158:9999/webserver/icons/"+imageName+".png", true, this.network);
+                        demo.Util.registerImage(config.webServer+"icons/"+imageName+".png", true, this.network);
                     }
                     imageNameString += elementData.p.image;
                     imageName = "";
@@ -1706,7 +1902,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
-            url:'http://192.168.1.158:9999/webserver/consumeGraph/getAddInstanceRalations.do',
+            url:config.webServer+'consumeGraph/getAddInstanceRalations.do',
             data:{"addInstanceIDs":addInstanceIDs,"topologyJson":topologyJson},
             success:function(data){
                 console.log(JSON.stringify(data));
@@ -1727,7 +1923,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
-            url:'http://192.168.1.158:9999/webserver/consumeGraph/refreshTopology.do',
+            url:config.webServer+'consumeGraph/refreshTopology.do',
             data:{"topologyJson":topologyJson},
             success:function(data){
                 console.log(JSON.stringify(data))
@@ -1746,7 +1942,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
-            url:'http://192.168.1.158:9999/webserver/consumeGraph/getCurInstanceRelation.do',
+            url:config.webServer+'consumeGraph/getCurInstanceRelation.do',
             data:{"moduleID":moduleID,"instanceID":instanceID,"num":num,"derection":derection,"topologyJson":topologyJson},
             success:function(data){
                 if(data.code=="000000"){
@@ -1757,7 +1953,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                     for(var i=0;i<returnJson.length;i++){
                         if(returnJson[i].element!='link'){
                             if(returnJson[i].image&&imageString.indexOf(returnJson[i].image)<0){
-                                demo.Util.registerImage("http://192.168.1.158:9999/webserver/icons/"+returnJson[i].image+".png", true, self.network);
+                                demo.Util.registerImage(config.webServer+"icons/"+returnJson[i].image+".png", true, self.network);
                             }
                             var element = self.createTWaverElement(returnJson[i]);
                             imageString += returnJson[i].image;
@@ -1878,7 +2074,8 @@ twaver.Util.ext('TopologyEditor', Object, {
             if (item.image) {
                 element.setImage(demo.Util.getImageName(item.image));
             }
-            element.setStyle('font', '3px red "Microsoft Yahei"');
+            element.setStyle('lable.font', '12px Arial');
+            element.setStyle('lable.color', 'black');
             element.setName(item.name ? item.name : " ");
             box.add(element);
         }
@@ -1888,38 +2085,29 @@ twaver.Util.ext('TopologyEditor', Object, {
     },
     doLayout: function () {
         var self = this;
-        this.autoLayouter.doLayout(this.autoLayouterType.value, function () {
+        this.autoLayouter.doLayout(this.autoLayouterType, function () {
             self.network.zoomOverview(true);            
         });
     },
     initEditModeToolbar: function () {
         var self = this;
-
-        // demo.Util.addDraggableButton(this.toolbar, 'Create Text', 'text_icon.png', 'demo.Text');
-        // demo.Util.addDraggableButton(this.toolbar, 'Create Image', 'export.png', 'demo.Img');
-
-        //Links
-        this.editModeBtns.push(this.addLinkButton('../../../../../src/assets/img/link/arc.png'));
-        // this.editModeBtns.push(this.addLinkButton('../../../../../src/assets/img/link/flexional.png'));
-        // this.editModeBtns.push(this.addLinkButton('../../../../../src/assets/img/link/extend.top.png'));
-        // this.editModeBtns.push(this.addLinkButton('../../../../../src/assets/img/link/extend.right.png'));
-        // this.editModeBtns.push(this.addLinkButton('../../../../../src/assets/img/link/extend.left.png'));
-        // this.editModeBtns.push(this.addLinkButton('../../../../../src/assets/img/link/extend.bottom.png'));
-        // this.editModeBtns.push(this.addLinkButton('../../../../../src/assets/img/link/orthogonal.png'));
-
-        // this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Left', 'align_left', function () { self.doAlign("left"); }));
-        // this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Horizontal Center', 'align_horizontalcenter', function () { self.doAlign("horizontalcenter"); }));
-        // this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Right', 'align_right', function () { self.doAlign("right"); }));
-
-        // this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Top', 'align_top', function () { self.doAlign("top"); }));
-        // this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Vertical Center', 'align_verticalcenter', function () { self.doAlign("verticalcenter"); }));
-        // this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Bottom', 'align_bottom', function () { self.doAlign("bottom"); }));
-
-        // this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Even Horizontal', 'align_even_horizontal', function () { self.doEvenSpace(true); }));
-        // this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Align Even Vertical', 'align_even_vertical', function () { self.doEvenSpace(false); }));
-
-        this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Create Group', 'group_icon', function () { self.createGroup(); }));
-
+        this.toolbar.style.backgroundColor = '#F2F2F2';
+        this.toolbar.style.height = '50px';
+        this.toolbar.style.padding = '10px';
+        this.toolbar.style.boxShadow = '0 2px 2px 0 rgba(0,0,0,0.10)';
+        //Zoom Overview
+        demo.Util.addButton(this.toolbar, 'Zoom Overview', 'zoomOverview', function () { self.network.zoomOverview(); });
+        //Full screen
+        if (demo.Util.isFullScreenSupported()) {
+            demo.Util.addButton(this.toolbar, 'Full screen', 'fullScreen', function () {
+                demo.Util.toggleFullscreen();
+            });
+        }
+        //Do align
+        demo.Util.addToogleButton(this.toolbar, 'doAlign', 'doAlign', self);
+        //Auto layout
+        demo.Util.addToogleButton(this.toolbar, 'autoLayout', 'autoLayout', self);
+        //Undo/Redo
         var undoManager = this.box.getUndoManager();
         undoManager.setEnabled(true);
         var btnUndo = demo.Util.addButton(this.toolbar, 'Undo', 'undo', function () {
@@ -1936,7 +2124,64 @@ twaver.Util.ext('TopologyEditor', Object, {
             btnRedo.disabled = !undoManager.canRedo();
         });
         this.editModeBtns.push(btnRedo);
+        //Refresh
         this.editModeBtns.push(demo.Util.addButton(this.toolbar, '更新拓扑图', 'refreshTopology', function () { self.refreshTopology(); }));
+        //Change Font Type
+        demo.Util.addToogleButton(this.toolbar, 'changeFontType', 'changeFontType', self);
+        //Change Font Size
+        demo.Util.addToogleButton(this.toolbar, 'changeFontSize', 'changeFontSize', self);
+        //Change Font Color
+        demo.Util.addToogleButton(this.toolbar, 'changeFontColor', 'changeFontColor', self);
+        //Change Font Property
+        demo.Util.addToogleButton(this.toolbar, 'changeFontProperty', 'changeFontProperty', self);
+        //Change FontOrLink Color
+        demo.Util.addToogleButton(this.toolbar, 'changeColor', 'changeColor', self);
+        //Change Link Type
+        demo.Util.addToogleButton(this.toolbar, 'changeLinkType', 'changeLinkType', self);
+        //Change Link Property
+        demo.Util.addToogleButton(this.toolbar, 'changeLinkProperty', 'changeLinkProperty', self);
+        this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Create Group', 'group_icon', function () { self.createGroup(); }));
+    },
+    doAction: function (name,type) {
+        switch (name){
+            case 'doAlign':
+            this.doAlign(type);
+            break;
+            case 'autoLayout':
+            this.autoLayouterType = type;
+            this.doLayout();
+            break;
+            case 'changeFontType':
+            var nodes = this.network.getSelectionModel().getSelection().toArray();
+            nodes.forEach(function (node,index) {
+                var fontType = node.getStyle('label.font');
+                node.setStyle('label.font', fontType ? fontType.substring(0,fontType.indexOf('px') + 2) + ' ' + type : '12px ' + type);
+            })
+            break;
+            case 'changeFontSize':
+            var nodes = this.network.getSelectionModel().getSelection().toArray();
+            nodes.forEach(function (node,index) {
+                var fontType = node.getStyle('label.font');
+                node.setStyle('label.font', fontType ? type + ' ' + fontType.substring(fontType.indexOf('px') + 2, fontType.length) : type + ' Arial');
+            })
+            break;
+            case 'changeFontColor':
+            var nodes = this.network.getSelectionModel().getSelection().toArray();
+            nodes.forEach(function (node,index) {
+                var fontType = node.getStyle('label.color');
+                node.setStyle('label.color', type);
+            })
+            break;
+            case 'changeLinkType':
+            var nodes = this.network.getSelectionModel().getSelection().toArray();
+            nodes.forEach(function (node,index) {
+                var fontType = node.getStyle('link.type');
+                node.setStyle('link.type', type);
+            })
+            break;
+            default:
+            break;
+        }
     },
     doAlign: function (type) {
         var nodes = this.network.getSelectionModel().getSelection().toArray();
@@ -2062,10 +2307,12 @@ twaver.Util.ext('TopologyEditor', Object, {
     initTree: function () {
         var instanceKeyword = '';
         var moduleList = this.searchModel(instanceKeyword);
-        var html = "<div class=\"navMenubox\">\n" +
-                "<div style=\"margin:0; height:50px;\">\n" +
-                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 24px; letter-spacing: 0.34px; \">模型实例</div>\n" +
-                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 24px; letter-spacing: 0.34px;\">图标</div>\n" +
+        var imgMenuHtml = '';
+        var imgList = this.getImgList();
+        var html = "<div class=\"navMenubox\" style=\"width:279px; \">\n" +
+                "<div style=\"margin:0; height:50px; \">\n" +
+                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 20px; letter-spacing: 0.34px; \">模型实例</div>\n" +
+                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 20px; letter-spacing: 0.34px;\">图标</div>\n" +
                 "</div>\n" +
                 "<div style=\"margin:20px 0 10px 10px; border: 1px solid rgba(48,59,66,0.6); border-radius:16px !important; width: 250px;height: 32px; padding:0;\">\n" +
                 "\t<input placeholder=\"请输入关键字搜索\" name=\"keywords\" \n" +
@@ -2073,6 +2320,8 @@ twaver.Util.ext('TopologyEditor', Object, {
                 "\t<span> <img src=\"../../../../../src/assets/img/ic_search_black_24px.png\"style=\"width: 28px; height: 28px; border: none\" onclick=\"getConsumeGraphList()\"></span>\n" +
                 "</div>\n"+
 				"  <div id=\"slimtest1\">\n" +
+                "  <div class=\"imgMenu\">\n" +
+                "  </div>\n" +
 				"    <ul class=\"navMenu\">\n" ;
         var tempHtml = '';
             for(var i=0;i<moduleList.length;i++){
@@ -2091,6 +2340,28 @@ twaver.Util.ext('TopologyEditor', Object, {
                 // demo.Util.addDraggableButton(document.getElementById(moduleList[i].CategoryName+"_"+moduleList[i].Children[j].moduleID), moduleList[i].Children[j].moduleName,'/icons/'+moduleList[i].Children[j].imageName+'.png', 'demo.Img');	
                 demo.Util.addDraggableButton(document.getElementById(moduleList[i].CategoryName+"_"+moduleList[i].Children[j].moduleID), moduleList[i].Children[j].moduleName,'/icons/Server.png', 'demo.Img');	
             }
+        }     
+
+        imgMenuHtml += '<div class=\"imgListDiv\"  style=\"display:none; width:279px; \">';
+        for(var i=0;i<imgList.length;i++){
+            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+','+imgList.length+')\" class=\"imageGroupName\" style=\"margin:10px; width:279px; border: none; outline:none; font-family: PingFangSC-Medium; font-size: 20px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
+                + '          <div class=\"imageGroupArrow\" style=\"float:left; width: 0;height: 0; margin:10px; border-top: 5px solid transparent;border-left: 10px solid rgba(0,0,0,0.5);border-bottom: 5px solid transparent;\"></div>'
+                + imgList[i].imageGroupName
+                + '         </div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';
+            var imgListInGroup = imgList[i].Children;
+            for(var j=0;j<imgListInGroup.length;j++){
+                imgMenuHtml += '<span id=\"'+'normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID+'\" style=\"width:50px; height:50px; margin:0px; padding:0; \"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+imgListInGroup[j].imagePath+'\"/></span>'
+            }
+            imgMenuHtml += '</div>';
+        }
+        imgMenuHtml += '</div>';
+        $(".imgMenu").append(imgMenuHtml);
+        //图片设置为可拖动创建节点的图标
+        for(var i=0;i<imgList.length;i++){
+            var imgListInGroup = imgList[i].Children;
+            for(var j=0;j<imgListInGroup.length;j++){
+                demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,imgListInGroup[j].imagePath, 'demo.normalImg');	
+            }
         }              
         this.changeTab();
     },
@@ -2099,17 +2370,40 @@ twaver.Util.ext('TopologyEditor', Object, {
             $('#moduleInstance').css("color","#007BD4");
             $('#moduleImg').css("color","rgba(0,0,0,0.60)");
             $('#moduleInstance').on('click',function(){
+                $(".imgListDiv").css("display","none");
+                $(".navMenu").show();
                 $('#moduleImg').css("color","rgba(0,0,0,0.60)");
                 $('#moduleInstance').css("color","#007BD4");
                 $('#moduleImg').css("border-bottom","none");
                 $('#moduleInstance').css("border-bottom","2px solid #007BD4");
             })
             $('#moduleImg').on('click',function(){
+                $(".imgListDiv").css("display","block");
+                $(".navMenu").hide();
                 $('#moduleInstance').css("color","rgba(0,0,0,0.60)");
                 $('#moduleImg').css("color","#007BD4");
                 $('#moduleInstance').css("border-bottom","none");
                 $('#moduleImg').css("border-bottom","2px solid #007BD4");
             })
+    },
+    getImgList: function () {
+        var imgList = null;
+        $.ajax({
+            type: 'POST',
+            async: false,
+            xhrFields: {withCredentials:true},
+            url: config.webServer+'moduleImage/getModuleImageList.do',
+            data: {},
+            success: function (data) {
+                if('000000'==data.code){
+                    imgList = data.data;
+                }else{
+                    alertMsg(data.message);
+                }
+            },
+            dataType: 'json'
+        })
+        return imgList;
     },
     intDialogs: function () {
         if ($('#setTextPropertyDialog').length < 1) {
