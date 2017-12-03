@@ -19,8 +19,8 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
     @Input()
     value: number = 65
     //页面变化时候宽度
-    @Input()
-    width: number
+    // @Input()
+    // width: number
 
     @Input()
     data: any
@@ -38,7 +38,12 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
     }
 
     ngOnInit() {
-
+        let curThis = this
+        window.addEventListener('resize', () => {
+            curThis.setOption()
+            //curThis.setOption()
+            console.log('windowresize')
+        })
     }
 
     ngAfterViewInit() {
@@ -54,10 +59,7 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
         //     }
 
         // }, 200)
-        window.addEventListener('resize', () => {
-            this.setOption()
-            //curThis.setOption()
-        })
+
     }
 
     setOption() {

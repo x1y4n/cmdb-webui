@@ -1,0 +1,44 @@
+<div [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float:right;width:100%">
+    <div class="tabbable-line" style="box-shadow:2px 2px 8px #d6cdcd;margin-bottom:10px">
+        <ul class="nav nav-tabs">
+            <li [ngClass]="{'active':show==1}">
+                <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 组织管理 </a>
+            </li>
+            <li [ngClass]="{'active':show==2}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==2}" (click)=showOrNot(2)> 角色管理 </a>
+            </li>
+            <li [ngClass]="{'active':show==3}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(3)> 标签管理 </a>
+            </li>
+            <li [ngClass]="{'active':show==3}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(4)> 标签库 </a>
+            </li>
+        </ul>
+    </div>
+    <div class="tab-content" [style.height.px]="tabHeight">
+        <!--组织管理-->
+        <div *ngIf='show==1' class="portlet light bordered" style="height:102%;box-shadow:2px 2px 8px #d6cdcd;overflow:auto">
+            <div class="portlet-body" style="padding:0px">
+
+            </div>
+        </div>
+        <!--角色管理-->
+        <div *ngIf='show==2' class="portlet light bordered" style="height:102%;box-shadow:2px 2px 8px #d6cdcd;overflow:auto">
+            <div class="portlet-body" style="padding:0px">
+
+            </div>
+        </div>
+        <!--标签管理-->
+        <div *ngIf='show==1' class="portlet light bordered" style="height:102%;box-shadow:2px 2px 8px #d6cdcd;overflow:auto">
+            <div class="portlet-body" style="padding:0px">
+
+            </div>
+        </div>
+        <!--标签库-->
+        <div *ngIf='show==1' class="portlet light bordered" style="height:102%;box-shadow:2px 2px 8px #d6cdcd;overflow:auto">
+            <div class="portlet-body" style="padding:0px">
+
+            </div>
+        </div>
+    </div>
+</div>

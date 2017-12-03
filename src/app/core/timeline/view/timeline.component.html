@@ -17,23 +17,22 @@
         </div>
     </div>
 </div>-->
-<div style="width:100%;padding-left:10px">
+<div *ngFor='let data of timelineData' style="width:100%;padding-left:10px">
     <div style="width:35%;float:left">
         <img style="zoom:80%;position: relative;left: 115px;top:-5px" src="../../../../assets/img/lm/time.png" />
         <div style="padding-top:15px">
-            <span>2011-33-33</span><br/>
-            <span>33:33:33</span>
+            <span style="word-wrap:break-word">{{data.time}}</span>
         </div>
     </div>
-    <div style="float:left;padding-left:8px;border-left:1px solid #0077D2">
-        <div class="tl-right-title"> GQ 建立关系</div>
-        <span>名称：</span><br/>
-        <span>类型：</span><br/>
-        <span style="word-break:break-all">动态描述：</span>
+    <div style="float:left;padding-left:8px;border-left:1px solid #0077D2;width: 180px;">
+        <div class="tl-right-title">{{data.content}}</div>
+        <span>名称：{{data.instanceName}}</span><br/>
+        <span>类型：{{data.moduleName}}</span><br/>
+        <span style="word-break:break-all">动态描述：{{data.description}}</span>
     </div>
 </div>
 
-<div style="width:100%;padding-left:10px">
+<!--<div style="width:100%;padding-left:10px">
     <div style="float:left;width:35%">
         <img style="zoom:80%;position: relative;left: 115px;top:-5px" src="../../../../assets/img/lm/time.png" />
         <div style="padding-top:15px">
@@ -47,4 +46,4 @@
         <span>类型：</span><br/>
         <span style="word-break:break-all">动态描述：dsaffffffffffffffffffffffffffffffffffffffffffffffffffffffscvvdsvaddsavcdvsadsvdsvvavdadvdsvasvsvs</span>
     </div>
-</div>
+</div>-->

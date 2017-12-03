@@ -1,4 +1,4 @@
-.page-sidebar .page-sidebar-menu>li:hover>a{
+/*.page-sidebar .page-sidebar-menu>li:hover>a{
     background-color:#e7e7e7;
     color:#637185;
 }
@@ -13,9 +13,38 @@
 .page-sidebar-menu>li.active>a{
     background-color:#e7e7e7;
     color:#637185;
+}*/
+.page-sidebar .page-sidebar-menu>li:hover>a{
+    background-color:#e7e7e7;
+    color:#637185;
+}
+/*第二层*/
+.page-sidebar .page-sidebar-menu>li>ul>li>a{
+    text-decoration: none;
+    color: #a2a2a2;
+    display: inline-block;
+    width: 100%;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 5px;
+}
+.page-sidebar .page-sidebar-menu>li>ul>li>a:hover{
+    background-color:#e7e7e7;
+    color:#637185;
+}
+/*第三层*/
+.page-sidebar .page-sidebar-menu>li>ul>li>ul>li>a{
+    width: 70%;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 5px;
+}
+.page-sidebar .page-sidebar-menu>li>ul>li>ul>li:hover{
+    background-color:#e7e7e7;
+    color:#637185;
 }
 .divShadow{
-    box-shadow: 0px 0px 5px;
+    box-shadow: 0px 0px 5px #747f8a;
     margin-right: 8px;margin-bottom: 8px
 }
 .liPosition{
@@ -84,14 +113,14 @@
     top: 16px;
 }
 .modal-div{
-    box-shadow:2px 2px 8px;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);
+    box-shadow:2px 2px 8px #d6cdcd;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);
     margin-bottom:10px
 }
 .modal-div-title{
-    box-shadow:2px 2px 8px;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: 20px;font-weight: 600;
+    box-shadow:2px 2px 8px #d6cdcd;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: larger;
 }
 .modal-title-span{
-    display: inline-block;text-indent: 10px;border-left: 1px solid #0077D2
+    display: inline-block;text-indent: 10px
 
 }
 .span-tab{

@@ -54,6 +54,8 @@ export class CmdbLoginComponent implements OnInit {
     data: any;
     user: any;
     checklogin: any
+    //当前url
+    curUrl: string = ''
 
     @Output()
     login: EventEmitter<boolean> = new EventEmitter<boolean>()
@@ -65,6 +67,7 @@ export class CmdbLoginComponent implements OnInit {
         this.remember = false//new cookie().getCookieValue("remember") == '' ? false : new cookie().getCookieValue("remember");
         this.username = new Base64().decode(new cookie().getCookieValue("loginuser"));
         this.password = new Base64().decode(new cookie().getCookieValue("loginpass"));
+        this.curUrl = window.location.href
     }
 
     onkey(event: any) {
@@ -103,7 +106,7 @@ export class CmdbLoginComponent implements OnInit {
             new cookie().deleteCookie("remember", "/");
         }
         let url = "user/login.do";
-        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password);
+        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&loginUrl=' + this.curUrl
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.data = data["data"];

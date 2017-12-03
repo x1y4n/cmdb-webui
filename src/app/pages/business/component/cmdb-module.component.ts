@@ -90,7 +90,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //模型实例数据
     moduleInst: Array<any> = []
-    moduleInstance: object = { "pageCount": 1, "currPage": 1, "rowCount": 0, "resultSet": [] }
+    moduleInstance: any = { "pageCount": 1, "currPage": 1, "rowCount": 0, "resultSet": [] }
     //模型实例Name
     moduleInstanceName: Array<any> = []
     //新建模型实例
@@ -117,7 +117,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //关联模型实例
-    relaIns: object = []
+    relaIns: any = []
     //保存新建编辑实例
     saveInsArr: object = {}
     //编辑属性实例关系
@@ -145,6 +145,41 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     editAGName: object = {}
     //选中属性组
     selGp: string = ''
+
+    //类型名称
+    typeName: string = ''
+    //选择为下拉菜单时浮动框
+    showOption: boolean = false
+    //下拉菜单写数据
+    optionData: object = {}
+    //所有下拉菜单数据数组 最终数据
+    allOptionData: Array<any> = []
+    //属性名字 optionData的key
+    optionName: string = ''
+    //属性名称修改前的值
+    attrPreName: string = ''
+
+    //选择为引用时浮动框
+    showReference: boolean = false
+    //获取所有模型信息
+    allModuleInfo: any = {}
+    //用户选择module
+    attrModuleSel: string = ''
+    //引用最终数据
+    refData: Array<any> = []
+
+
+    //实例下拉菜单选中值
+    selOption: string = ''
+    //实例下拉菜单最终数据
+    selOptions: Array<any> = []
+    //实例引用数据
+    insRefData: Array<any> = []
+    //实例引用选中的实例id
+    selRefIns: string = ''
+    //实例引用的最终数据
+    selRef: Array<any> = []
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -238,6 +273,54 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     for (let i in this.data) {
                         this.moduleInstanceName.push(this.data[i].attributesName)
                     }
+                    this.allOptionData = []
+                    this.refData = []
+                    for (let par of this.data) {
+                        if (par.attributesType == 'OPTION') {
+                            let url = 'moduleAttributes/getAttributesOption.do?attributesID=' + par.attributesID
+                            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                                if (data["code"] == "000000") {
+                                    let obj: any = {}
+                                    for (let obj1 of data['data']) {
+                                        // console.log('value' + data['data']['Value'])
+                                        let str = obj1['Value']
+                                        let arr1 = str.split(','); // [ab, c, de]
+                                        obj[par.attributesName] = arr1  //obj---key:attributesName value:[aa,ss,dd]
+
+                                        this.allOptionData.push(obj)
+                                        obj = {}
+                                    }
+                                } else {
+
+                                }
+                            })
+                        } else if (par.attributesType == 'REFERENCE') {
+                            url = 'module/getAllModuleList.do?selected=' + par.attributesID
+                            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                                if (data["code"] == "000000") {
+                                    // this.allModuleInfo = data['data']
+                                    let obj: any = {}
+                                    this.allModuleInfo[par.attributesName] = data['data']
+                                    for (let findId of data['data']) {
+                                        if (findId.selected == 1) {
+                                            obj[par.attributesName] = findId['ModuleID'].toString()
+                                            this.refData.push(obj)
+                                        }
+                                    }
+                                    //实例取引用attrid发请求获取属性下引用模型中的实例
+                                    for (let insRow of data['data']) {
+                                        if (insRow['attributesType'] == 'REFERENCE') {
+                                            this.getInsRef(insRow)
+                                        }
+                                    }
+
+                                } else {
+
+                                }
+                            })
+
+                        }
+                    }
                 }
             } else {
             }
@@ -245,6 +328,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         });
         // this.data = data['data'];
     }
+
+    //实例取引用attrid发请求获取属性下引用模型中的实例
+    getInsRef(attr: any) {
+        let url = 'moduleAttributes/getAttributesReference.do?attributesID=' + attr.attributesID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                this.insRefData = data.data
+            }
+        })
+    }
+
 
     //切换tab
     showOrNot(state: number) {
@@ -377,7 +471,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //保存属性
+    //@attributes @option @reference
     saveModelAttr() {
+        //各种验证 checkFlag
         let checkFlag = false
         for (let i in this.data) {
             if (this.data[i]['attributesName'] == '' || this.data[i]['attributesName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.data[i]['attributesName']))) {
@@ -388,13 +484,39 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 toastr["warning"]("属性类型不可为空", "新增属性");
                 document.getElementsByName("attributesType")[0].focus();
                 return checkFlag = false
+            } else if (this.data[i].attributesType == 'OPTION') {
+                //判断类型为下拉菜单的属性 optionData不能为空
+                let empFlag = false
+                this.allOptionData.toString()
+                for (let opt of this.allOptionData) {
+                    if (opt.hasOwnProperty(this.data[i].attributesName) && opt[this.data[i].attributesName] != []) {
+                        empFlag = true
+                    }
+                }
+                if (!empFlag) {
+                    toastr["warning"]("下拉菜单设置值不可为空", "新增属性");
+                    return checkFlag = false
+                }
+            } else if (this.data[i].attributesType == 'REFERENCE') {
+                //此处判断引用空值情况
+                let empFlag = false
+                for (let ref of this.refData) {
+                    if (ref.hasOwnProperty(this.data[i].attributesName) && ref[this.data[i].attributesName] != '') { // 有key且value不为空
+                        empFlag = true
+                    }
+                }
+                if (!empFlag) {
+                    toastr["warning"]("引用设置值不可为空", "新增属性");
+                    return checkFlag = false
+                }
             } else {
                 checkFlag = true
             }
+
         }
         if (checkFlag = true) {
             let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 0
-            let params = '&attributes=' + JSON.stringify(this.data)
+            let params = '&attributes=' + JSON.stringify(this.data) + '&option=' + JSON.stringify(this.allOptionData) + '&reference=' + JSON.stringify(this.refData)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     toastr["success"]("保存属性成功", "新增属性");
@@ -404,7 +526,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     //判断是否改动类型，确认修改类型后再发一次请求
                     if (confirm(data['message'])) {
                         let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 1
-                        let params = '&attributes=' + JSON.stringify(this.data)
+                        let params = '&attributes=' + JSON.stringify(this.data) + '&option=' + JSON.stringify(this.allOptionData) + '&reference=' + JSON.stringify(this.refData)
                         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                             if (data['code'] == '000000') {
                                 toastr["success"]("保存属性成功", "新增属性");
@@ -437,6 +559,214 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         }
 
+    }
+
+    //当下拉框选择下拉菜单时候弹出框编辑选项信息 当选择引用时弹出下拉框
+    modChangeOpt(selData: any) {
+        // console.log(selOpt)
+        if (selData.attributesType == 'OPTION') {
+            this.typeName = '下拉菜单'
+            this.showOption = true
+            this.showReference = false
+            this.optionName = selData.attributesName
+            //判断是否新建
+            this.optionData[selData.attributesName] = ['']
+        } else if (selData.attributesType == 'REFERENCE') {
+            this.typeName = '引用'
+            //判断是否新建
+            this.showOption = false
+            this.showReference = true
+            this.attrModuleSel = ''
+            this.optionName = selData.attributesName
+            let url = 'module/getAllModuleList.do?selected=' + ''
+            //发请求取所有模型
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data["code"] == "000000") {
+                    // this.allModuleInfo = data['data']
+                    // let obj: any = {}
+                    // obj[selData.attributesName] = data['data']
+                    this.allModuleInfo[selData.attributesName] = data['data']
+                } else {
+
+                }
+            })
+        } else {
+            this.showOption = false
+            this.showReference = false
+            for (let i = 0; i < this.refData.length; i++) {
+                if (this.refData[i].hasOwnProperty(selData.attributesName)) {
+                    this.refData.splice(i, 1)
+                    return
+                }
+            }
+            for (let j = 0; j < this.allOptionData.length; j++) {
+                if (this.allOptionData[j].hasOwnProperty(selData.attributesName)) {
+                    this.allOptionData.splice(j, 1)
+                    return
+                }
+            }
+
+        }
+
+    }
+
+    //增加一行row
+    addOptRow() {
+        this.optionData[this.optionName].push('')
+
+    }
+
+
+    //编辑opt
+    editOpt(row: any) {
+        this.typeName = '下拉菜单'
+        this.optionName = row.attributesName
+        this.showOption = true
+        for (let data of this.allOptionData) {
+            if (data.hasOwnProperty(row.attributesName)) {
+                this.optionData = data
+                return
+            }
+        }
+        //如果allOptionData中没有名称对应数据 发请求get 新建属性没有这种情况 只能是已有属性 发请求获取已有数据
+        //获取已经有的下拉菜单自定义内容
+        let url = 'moduleAttributes/getAttributesOption.do?attributesID=' + row.attributesID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.optionData[row.attributesName] = data['data']['Value']
+            } else {
+
+            }
+        })
+    }
+    //编辑ref 显示所有模型名称 查询的情况：
+    // 1 新建属性不带id  
+    // 2 新建后第二次改动 从refData中取value  
+    // 3 已有属性改为ref类型后第二次改动 从refData中取value 
+    // 4 本身是ref类型第一次改动 发请求 
+    // 5 本身是ref类型第二次改动 从refData中取value
+    editRef(row: any) {
+        this.typeName = '引用'
+        this.showReference = true
+        this.optionName = row.attributesName
+        for (let obj of this.allModuleInfo[row.attributesName]) {
+            //取得selected为1的模型id 放到refData中初始化显示
+            if (obj['selected'] == 1) {
+                this.attrModuleSel = obj.ModuleID
+            }
+        }
+        if (this.allModuleInfo.hasOwnProperty(row.attributesName)) {
+            //已经有了就跳出方法
+            return
+        }
+        //如果allModuleInfo中没有名称对应数据 发请求get 分新建和已有两种情况
+        let url = ''
+        if (row.attributesID == '') {
+            //新建 发请求获取所有module信息
+            url = 'module/getAllModuleList.do?selected=' + ''
+        } else {
+            url = 'module/getAllModuleList.do?selected=' + row.attributesID
+        }
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                // this.allModuleInfo = data['data']
+                // let obj1: any = {}
+                // obj1[row.attributesName] = data['data']
+                this.allModuleInfo[row.attributesName] = data['data']
+            } else {
+
+            }
+        })
+    }
+
+    //选择引用模型 判断refData中有没有这个key
+    chooseRef() {
+        for (let ref of this.refData) {
+            if (ref.hasOwnProperty(this.optionName)) {
+                ref[this.optionName] = this.attrModuleSel
+                return
+            }
+        }
+        let obj = {}
+        obj[this.optionName] = this.attrModuleSel
+        this.refData.push(obj)
+    }
+    //移除一行数据
+    removeOptRow(ind: number) {
+        if (ind == 0) {
+            return
+        } else {
+            this.optionData[this.optionName].splice(ind, 1)
+        }
+    }
+    //取消浮动框 
+    cancelOption() {
+        // 下拉菜单
+        if (this.showOption) {
+            this.showOption = false
+            // 引用
+        } else if (this.showReference) {
+            this.showReference = false
+        }
+    }
+    //保存自定义的选项 两种情况
+    confOption() {
+        // 下拉菜单
+        if (this.showOption) {
+            this.showOption = false
+            console.log(this.optionData)
+            for (let obj of this.allOptionData) {
+                if (obj.hasOwnProperty(this.optionName)) {
+                    //已经存在的arr替换
+                    obj[this.optionName] = this.optionData[this.optionName]
+                    return
+                }
+            }
+            //不存在的push
+            this.allOptionData.push(this.optionData)
+            // 引用
+        } else if (this.showReference) {
+            this.showReference = false
+            // console.log(this.attrModuleSel)
+            console.log(this.refData)
+        }
+    }
+
+    //获取原来attrname值
+    getPreName(preName: string, type: string) {
+        console.log(preName)
+        if (type == 'OPTION') {
+            this.attrPreName = preName
+        } else if (type == 'REFERENCE') {
+            this.attrPreName = preName
+        } else {
+            return
+        }
+    }
+    //获取现在attrname值
+    getCurName(curName: string, type: string) {
+        console.log(curName)
+        if (type == 'OPTION') {
+            for (let i = 0; i < this.allOptionData.length; i++) {
+                if (this.allOptionData[i].hasOwnProperty(this.attrPreName)) {
+                    let obj: any = {}
+                    obj[curName] = this.allOptionData[i][this.attrPreName]
+                    this.allOptionData.push(obj)
+                    this.allOptionData.splice(i, 1)
+                }
+            }
+        } else if (type == 'REFERENCE') {
+            for (let i = 0; i < this.refData.length; i++) {
+                if (this.refData[i].hasOwnProperty(this.attrPreName)) {
+                    let obj: any = {}
+                    obj[curName] = this.refData[i][this.attrPreName]
+                    this.refData.push(obj)
+                    this.refData.splice(i, 1)
+                }
+            }
+        } else {
+            return
+        }
     }
 
     //上移row
@@ -509,22 +839,22 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     for (let i = 0; i < this.relaData.length; i++) {
                         let element: any;
                         var nodeId = "module_" + (this.relaData[i].ralationshipModuleID == this.relaData[i].selectedModuleID ? this.relaData[i].ralationshipModuleID + "_self" : this.relaData[i].ralationshipModuleID);
-                        if(nodeString.indexOf(nodeId)<0){
+                        if (nodeString.indexOf(nodeId) < 0) {
                             element = {
-                            "id": nodeId,
-                            "parent": null,
-                            "image": this.relaData[i].ralationshipModuleImagePath,
-                            "state": "0",
-                            "element": "node",
-                            "name": this.relaData[i].ralationshipModule
+                                "id": nodeId,
+                                "parent": null,
+                                "image": this.relaData[i].ralationshipModuleImagePath,
+                                "state": "0",
+                                "element": "node",
+                                "name": this.relaData[i].ralationshipModule
                             };
-                        this.topoGraphSelected.topologyJson.push(element);
+                            this.topoGraphSelected.topologyJson.push(element);
                         }
                         nodeString += nodeId;
-                        
+
                         var linkID = "link%%" + this.relaData[i].ralationshipID;
-                        if(linkString.indexOf(linkID)>=0){
-                            linkID += "_self"; 
+                        if (linkString.indexOf(linkID) >= 0) {
+                            linkID += "_self";
                         }
                         linkString += linkID;
                         element = {
@@ -658,20 +988,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取模型实例数据表
     getmoduleInstance() {
         //清空数组
-        if (isNaN(this.selectPage)) {
-            return
-        } else {
-            this.moduleInstance = []
-            let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    this.moduleInst = data['data']
-                    this.moduleInstance = data['data']['resultSet']
-                    this.totalPage = data['data'].pageCount
-                    this.curPage = data['data'].curPage
-                }
-            })
-        }
+        // if (isNaN(this.selectPage)) {
+        //     return
+        // } else {
+        // this.moduleInstance = []
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.moduleInst = data['data']
+                this.moduleInstance = data['data']['resultSet']
+                this.totalPage = data['data'].pageCount
+                this.curPage = data['data'].curPage
+            }
+        })
+        // }
     }
 
     //新建模型实例
@@ -755,7 +1085,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     toastr["success"]("新增实例成功", "模型实例");
                     $('#newModalInstance').modal('hide')
                     this.showData()
+                    this.selectPage = 1
                     this.getmoduleInstance()
+                    this.moduleInstance = []
                 } else {
                     toastr["error"](data['message'], "模型实例");
                     return false
@@ -771,7 +1103,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     toastr["success"]("修改实例成功", "模型实例");
                     $('#editModalInstance').modal('hide')
                     this.showData()
+                    this.selectPage = 1
                     this.getmoduleInstance()
+
                     this.editModuleIns = {}
                 } else {
                     toastr["error"](data['message'], "模型实例");
@@ -822,6 +1156,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("删除实例成功", "模型实例");
+                    this.selectPage = 1
+                    this.showData()
                     this.getmoduleInstance()
                 } else {
                     toastr["error"](data['message'], "模型实例");
@@ -875,10 +1211,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let url = 'moduleAttributes/importAttribute.do?moduleID=' + this.tabInfos
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 if (data['code'] == '000000') {
-                    toastr["success"]("上传成功", "提示：");
+                    toastr["success"]("上传成功", "导入提示：");
                     this.showData()
+                    $('#closeUpload1').click()
                 } else {
-                    toastr["error"](data['message'], "提示：");
+                    toastr["error"](data['message'], "导入提示：");
 
                     this.upFile1 = false
                     $('#closeUpload1').click()
@@ -890,7 +1227,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("上传成功", "导入提示：");
+                    this.selectPage = 1
+                    this.showData()
                     this.getmoduleInstance()
+                    $('#closeUpload2').click()
                 } else {
                     toastr["error"](data['message'], "导入提示：");
                     this.upFile2 = false
@@ -1011,5 +1351,26 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         }
 
+    }
+    //实例下拉菜单选择 key：instanceColumnName  value：选中value
+    changeOpt(row: any) {
+        for (let sel of this.selOptions) {
+            if (sel.hasOwnProperty(row.instanceColumnName)) {
+                sel[row.instanceColumnName] = this.selOption
+            } else {
+                this.selOptions.push(row.instanceColumnName, this.selOption)
+            }
+        }
+    }
+
+    //实例引用选择 key：instanceColumnName  value：选中的ins id
+    changeRef(row: any) {
+        for (let ref of this.selRef) {
+            if (ref.hasOwnProperty(row.instanceColumnName)) {
+                ref[row.instanceColumnName] = this.selRefIns
+            } else {
+                this.selRef.push(row.instanceColumnName, this.selRefIns)
+            }
+        }
     }
 }

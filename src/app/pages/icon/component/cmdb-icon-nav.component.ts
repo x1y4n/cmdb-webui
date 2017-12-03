@@ -33,7 +33,7 @@ export class CmdbIconNavComponent implements OnInit {
 
     //接收父变动icon标志
     @Input()
-    iconInfo: string
+    iconInfo: object = {}
 
     //自适应页面高度
     pageHeight: number
@@ -97,7 +97,7 @@ export class CmdbIconNavComponent implements OnInit {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.allIcon = data['data']
-                    this.tabClick(this.iconInfo)
+                    this.tabClick(this.iconInfo.tabInfo)
                 }
             })
         }
