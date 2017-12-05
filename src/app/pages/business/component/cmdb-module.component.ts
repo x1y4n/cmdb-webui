@@ -1047,6 +1047,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
         // }
     }
+    
 
     //新建模型实例
     newModalInstance() {
@@ -1147,7 +1148,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             //编辑实例
             Object.assign(this.editModuleIns, this.selRef, this.selOptions)
-            console.log(this.editModuleIns)
+            // console.log(this.editModuleIns)
             let url = 'instance/modifyInstance.do?moduleID=' + this.tabInfos
             let params = 'instance=' + JSON.stringify(this.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
