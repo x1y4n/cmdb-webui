@@ -623,11 +623,11 @@
                         <!--模型实例关系定义-->
                         <ng-container *ngIf='newModInsFlag==2'>
                             <div *ngFor='let rela of relaData;let i=index'>
-                                <div style="width:80%">
+                                <div><span> ({{rela.ralationshipModule}})</span></div>
+                                <div>
                                     <sel-table [title]="rela.ralationshipTypeName" [seled]='' [all]='relaIns[rela.ralationshipModule]' (selOption)='getSelRale($event)'
                                         [selTitle]="'模型实例'"></sel-table>
                                 </div>
-                                <div style="width:18%"><span> ({{rela.ralationshipModule}})</span></div>
                             </div>
                             <!--<select-input></select-input>-->
                         </ng-container>

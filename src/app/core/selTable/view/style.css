@@ -36,6 +36,7 @@
 }
 table{
     border: 1px solid #ddd;
+    margin-bottom: 20px;
 }
 td{
     max-width: 90px;    

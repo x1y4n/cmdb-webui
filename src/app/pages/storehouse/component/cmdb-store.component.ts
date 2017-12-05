@@ -234,9 +234,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                                 this.selectModelID = this.tabInfos
                                 this.ulShowF1 = 1
                                 this.ulShowF2 = 1
-                                this.selectCateID = modgroup.categoryID
+                                this.selectCateID = modgroup.CategoryID
                                 this.getAllRow()
-                                break
+                                return
                             }
                         }
                     }

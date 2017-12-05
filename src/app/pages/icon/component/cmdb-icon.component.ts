@@ -111,7 +111,7 @@ export class CmdbIconComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.iconInUnit = data['data'][0]['Children']
-                    if (data['data'][0]['Children'] == [] || data['data'][0]['Children'] == undefined) {
+                    if (data['data'][0]['Children'] == [] || !data['data'][0]['Children'] || data['data'][0]['Children'] == '') {
                         toastr["warning"]('没有符合条件的图标', "图标");
                     }
                 }

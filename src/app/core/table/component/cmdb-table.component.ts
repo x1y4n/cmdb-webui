@@ -198,7 +198,7 @@ export class CmdbTableComponent implements OnInit {
     }
     //点击认领
     setMaintainGroup() {
-        if (!this.selmtID || this.selmtID == []) {
+        if (!this.selmtID || this.selmtID.length == 0) {
             toastr["warning"]('请勾选需要认领的实例', '提示：');
             return
         }
