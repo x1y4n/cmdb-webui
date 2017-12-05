@@ -126,3 +126,21 @@
     color: white;
     line-height: 30px
 }
+td{
+    min-width: 80px;
+    max-width: 100px;
+    text-align:center;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+th{
+    min-width: 80px;    
+    max-width: 100px;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;   
+    text-align:center;
+}

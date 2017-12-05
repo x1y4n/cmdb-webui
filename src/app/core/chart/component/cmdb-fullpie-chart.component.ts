@@ -1,5 +1,6 @@
 import { Component, OnInit, AfterViewInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
+import { CmdbService } from '../../service/cmdb-service.service';
 declare var echarts: any;
 declare var $: any;
 
@@ -33,32 +34,32 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
 
     jduge: boolean = false
 
-    constructor() {
+    constructor(private CmdbService: CmdbService) {
 
     }
 
     ngOnInit() {
         let curThis = this
         window.addEventListener('resize', () => {
-            curThis.setOption()
+            curThis.chart.resize()
             //curThis.setOption()
-            console.log('windowresize')
+            // console.log('windowresize')
+        })
+        // let curThis = this
+
+        // window.onresize = function () {
+        //     curThis.chart.resize()
+        // }
+
+        this.CmdbService.getSize().subscribe(size => {
+            this.chart.resize()
         })
     }
 
     ngAfterViewInit() {
         this.chart = echarts.init(document.getElementById(this.id));
         this.setOption();
-        let curThis = this
-        // setTimeout(function () {
 
-        //     window.onresize = function () {
-
-        //         curThis.setOption()
-
-        //     }
-
-        // }, 200)
 
     }
 
@@ -85,7 +86,7 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
                     name: '配置总数',
                     type: 'pie',
                     radius: '55%',
-                    center: ['50%', '50%'],
+                    center: ['50%', '35%'],
                     data: this.mainDatas,
                     label: {
                         normal: {
@@ -110,7 +111,7 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
         };
 
         this.chart.setOption(this.option);
-        $('canvas:parent').attr('margin', '0 auto')
+        // $('canvas:parent').attr('margin', '0 auto')
     }
 
     // judge(data: any) {

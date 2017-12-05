@@ -1,5 +1,7 @@
 import { Component, OnInit, AfterViewInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
+import { CmdbService } from '../../service/cmdb-service.service';
+
 declare var $: any;
 declare var echarts: any;
 
@@ -38,21 +40,23 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
     @Input()
     series2: Array<any> = []
 
-    constructor() {
+    constructor(private CmdbService: CmdbService) {
 
     }
+
+
 
     ngAfterViewInit() {
         var curThis = this
         curThis.myChart = echarts.init(document.getElementById(this.id));
         //指定图表的配置项和数据
 
-        setTimeout(() => {
-            this.initChart()
-        }, 1000);
-        window.addEventListener('resize', () => {
-            this.initChart()
-        })
+        // setTimeout(() => {
+        this.initChart()
+        // }, 1000);
+        // window.addEventListener('resize', () => {
+        //     // this.initChart()
+        // })
 
     }
     initChart() {
@@ -114,49 +118,28 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
             }]
         }
 
-        // if (this.dataMax != null) {
-        //     this.option.yAxis['max'] = this.dataMax;
-        // }
-        // if (this.top0) {
-        //     this.option.grid['top'] = 'top';
-        // }
-        // this.setDataZoom();
         curThis.myChart.setOption(this.option);
         this.initFinished = true;
 
     }
 
-    // setOption() {
-    //     this.myChart.setOption({
-    //         series: this.data,
-    //         xAxis: {
-    //             type: 'category',
-    //             splitLine: {
-    //                 show: false
-    //             },
-    //             axisTick: {
-    //                 show: this.showAxisTick
-    //             },
-    //             axisLabel: {
-    //                 show: this.showAxisLabel
-    //             },
-    //             axisLine: {
-    //                 show: this.showAxisLine
-    //             },
-    //             data: this.xAxis
-    //         }
-    //     })
-    // }
 
 
 
     ngOnInit() {
-
+        let curThis = this
+        window.onresize = function () {
+            curThis.myChart.resize()
+        }
+        this.CmdbService.getSize().subscribe(size => {
+            this.myChart.resize()
+        })
     }
     ngOnChanges(changes: SimpleChanges) {
-        setTimeout(() => {
-            this.initChart()
-        }, 3000);
+        console.log(this.series1)
+        // setTimeout(() => {
+        this.initChart()
+        // }, 3000);
         // this.initChart()
 
     }

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Jsonp, Http, Headers, URLSearchParams, ResponseContentType, RequestOptions } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
+import { Subject } from 'rxjs/Subject';
 import { ActivatedRoute, Router } from '@angular/router';
 declare var config: any;
 declare let toastr: any;
@@ -13,9 +14,21 @@ export class CmdbService {
 
     session: string
 
+    //发布nav收缩 相应组件订阅
+    private navSubject: Subject<string> = new Subject()
+    private navObservable: Observable<string> = this.navSubject.asObservable()
+
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
 
 
+    }
+
+    //
+    setSize(size: string) {
+        this.navSubject.next(size)
+    }
+    getSize() {
+        return this.navObservable
     }
 
 
@@ -113,7 +126,7 @@ export class CmdbService {
         // headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http
             // .get(config.mockServer + url + '')
-            .get(config.webServer + url,  { headers: headers, withCredentials: true })
+            .get(config.webServer + url, { headers: headers, withCredentials: true })
             .map(response => this.loginError(response));
     }
 
@@ -122,7 +135,7 @@ export class CmdbService {
         var headers = new Headers();
         // headers.append('Content-Type', 'application/vnd.ms-excel;charset=utf-8');
         // headers.append("Content-Type", "application/x-www-form-urlencoded");
-        this.option = new RequestOptions({ headers: headers, responseType: 3 });
+        this.option = new RequestOptions({ headers: headers, responseType: 3, withCredentials: true });
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, this.option)

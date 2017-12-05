@@ -1,7 +1,7 @@
 <!--初始化-->
-<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="float:right;width:79%;box-shadow:2px 2px 8px #d6cdcd">
-    <h1 style="padding-left:130px;margin-bottom:50px;margin-top:80px"> CMDB模型管理 </h1>
-    <p style="padding-left:230px"> 请选择模型 </p>
+<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="background-color:white;float:right;width:79%;box-shadow:2px 2px 8px #d6cdcd">
+    <h1 style="padding-left:130px;margin-bottom:50px;margin-top:80px"></h1>
+    <p style="padding-left:230px"></p>
 </div>
 
 <div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float:right;width:79%">
@@ -223,11 +223,12 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor='let i=index;let row of data' style="text-align:center">
-                                <td style="width: 108px">
+                            <tr draggable="true" *ngFor='let i=index;let row of data' (drag)='dragRow(i)' (drop)='dropRow(i)' (dragover)='dragoverRow(i)'
+                                style="text-align:center;cursor:pointer">
+                                <td style="width: 35px">
                                     <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                                    <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='upRow(row,i)' src="../../../../../src/assets/img/lm/ic_forward_48px.png">
-                                    <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='downRow(row,i)' src="../../../../../src/assets/img/lm/ic_forward_down48px.png">
+                                    <!--<img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='upRow(row,i)' src="../../../../../src/assets/img/lm/ic_forward_48px.png">-->
+                                    <!--<img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='downRow(row,i)' src="../../../../../src/assets/img/lm/ic_forward_down48px.png">-->
                                     <!--<i *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' style="cursor:pointer" class="glyphicon glyphicon-remove"> </i>
                                     <i *ngIf="row.attributesName!='名称'" (click)='upRow(row,i)' style="cursor:pointer" class="glyphicon glyphicon-arrow-up"> </i>
                                     <i *ngIf="row.attributesName!='名称'" (click)='downRow(row,i)' style="cursor:pointer" class="glyphicon glyphicon-arrow-down"> </i>-->
@@ -286,16 +287,116 @@
                 </div>
                 <!--引用-->
                 <div *ngIf='showReference'>
-                    <select class="input-inline" style="height: 30px;width: 180px;margin-bottom: 20px;" name="referenceName" (change)='chooseRef()'
-                        [(ngModel)]='attrModuleSel'>
+                    <select class="input-inline" style="height: 30px;width: 180px;margin-bottom: 20px;margin-top: 20px;margin-left: 10px;" name="referenceName"
+                        (change)='chooseRef()' [(ngModel)]='attrModuleSel'>
                     <option *ngFor='let info of allModuleInfo[optionName]' [selected]='attrModuleSel==info.ModuleID' [value]='info.ModuleID'>{{info.ModuleName}}</option>
                 </select>
                 </div>
-                <button type="submit" value="Submit" class="btn btn-primary btn-sm blue-btn" (click)='confOption()'> 确定 </button>
+                <!--<button type="submit" value="Submit" class="btn btn-primary btn-sm blue-btn" (click)='confOption()'> 确定 </button>-->
                 <!--<button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancelOption()'> 取消 </button>-->
             </div>
         </div>
     </div>
+    <!--编辑属性-->
+    <!--<div *ngIf='show==4' class="portlet light bordered" id="tab_4" style="height:102%;box-shadow:2px 2px 8px #d6cdcd">
+            <div class="portlet-title">
+                <div class="caption" style="font-size:14px;float:right">
+                    <div class="actions">
+                        <a class="btn btn-default btn-sm blue-btn" (click)="addNewAttr()">
+                    新增
+                </a>
+                        <a class="btn btn-default btn-sm blue-btn" (click)="saveModelAttr()">
+                    保存
+                </a>
+                        <a class="btn btn-default btn-sm blue-btn" (click)="cancelEdit()">
+                    取消
+                </a>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body" style="padding:0px">
+                <div class="table-scrollable">
+                    <table class="table table-hover" id="editAttrTab">
+                        <thead>
+                            <tr style="text-align:center">
+                                <th style="text-align:center;width: 108px"> 操作 </th>
+                                <th style="text-align:center"> 属性名称 </th>
+                                <th style="text-align:center"> 属性类型 </th>
+                                <th style="text-align:center"> 属性分组<i style="cursor:pointer" data-toggle="modal" data-target="#editAttrGroup" (click)='editAttrGroup()'
+                                        class="glyphicon glyphicon-cog"></i> </th>
+                                <th style="text-align:center;width:80px"> 属性排序 </th>
+                                <th style="text-align:center"> 是否必填 </th>
+                                <th style="text-align:center"> 是否标签 </th>
+                                <th style="text-align:center"> 是否可用 </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor='let i=index;let row of data' style="text-align:center">
+                                <td style="width: 108px">
+                                    <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                    <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='upRow(row,i)' src="../../../../../src/assets/img/lm/ic_forward_48px.png">
+                                    <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='downRow(row,i)' src="../../../../../src/assets/img/lm/ic_forward_down48px.png">
+                                </td>
+                                <td> <input [disabled]="row.attributesName=='名称'" type='text' name='attributesName' maxLength="12"
+                                        [(ngModel)]='row.attributesName' (focus)='getPreName(row.attributesName,row.attributesType)'
+                                        (blur)='getCurName(row.attributesName,row.attributesType)' required="required" /> </td>
+                                <td>
+                                    <select [disabled]="row.attributesName=='名称'" class="input-inline" style="height:25px" (change)='modChangeOpt(row)' name='attributesType'
+                                        [(ngModel)]='row.attributesType'>
+                                    <option value="STRING">短文本</option>
+                                    <option value="LONGSTRING">长文本</option>
+                                    <option value="INTEGER">整数</option>
+                                    <option value="DECIMAL">小数</option>
+                                    <option value="TEXT">文章</option>
+                                    <option value="BOOLEAN">布尔</option>
+                                    <option value="DATE">日期</option>
+                                    <option value="OPTION">下拉菜单</option>
+                                    <option value="REFERENCE">引用</option>                                                                        
+                                </select>
+                                    <i *ngIf="row.attributesType=='OPTION'" class="glyphicon glyphicon-edit" style="color:#0077D2;width: 20px;cursor: pointer;float: right;margin-top: 4px;"
+                                        (click)='editOpt(row)'></i>
+                                    <i *ngIf="row.attributesType=='REFERENCE'" class="glyphicon glyphicon-edit" style="color:#0077D2;width: 20px;cursor: pointer;float: right;margin-top: 4px;"
+                                        (click)='editRef(row)'></i>
+                                </td>
+                                <td>
+                                    <select style="height:25px" class="input-inline" [(ngModel)]='row.attributesGroupID' name='attrGroup'>
+                                    <option *ngFor='let attr of attrGroup'  [value]='attr.attributesGroupID'>{{attr.attributesGroupName}}</option>                                 
+                                </select>
+                                </td>
+                                <td style="width:80px"> <input type='text' name='level' style="width:70px" [(ngModel)]='row.level' disabled/> </td>
+                                <td> <input type='checkbox' name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
+                                    /> </td>
+                                <td> <input type='checkbox' name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true'
+                                    /> </td>
+                                <td> <input type='checkbox' name='issable' [(ngModel)]='row.issable' checked='row.issable==true'
+                                    /> </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div *ngIf='showOption||showReference' class="float-option">
+                <div class="float-title">
+                    <div style="float:left;text-indent: 10px;">{{typeName}}类型</div>
+                    <div style="float:right;"> <i style="margin-right:10px;cursor:pointer;color:#ffffff" class="glyphicon glyphicon-remove" (click)='cancelOption()'></i></div>
+                </div>
+                <div *ngIf='showOption'>
+                    <p *ngFor='let opt of optionData[optionName];let k=index'>
+                        <input style="margin-left: 10px;width:150px;margin-right:5px" type="text" name="k" [(ngModel)]='optionData[optionName][k]'
+                            [value]='optionData[optionName][k]' />
+                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-remove" (click)='removeOptRow(k)'></i>
+                        <i *ngIf='k==0' style="cursor:pointer;color:#0077D2;margin-left: 10px;" class="glyphicon glyphicon-plus" (click)='addOptRow(k)'></i>
+                    </p>
+                </div>
+                <div *ngIf='showReference'>
+                    <select class="input-inline" style="height: 30px;width: 180px;margin-bottom: 20px;margin-top: 20px;margin-left: 10px;" name="referenceName"
+                        (change)='chooseRef()' [(ngModel)]='attrModuleSel'>
+                    <option *ngFor='let info of allModuleInfo[optionName]' [selected]='attrModuleSel==info.ModuleID' [value]='info.ModuleID'>{{info.ModuleName}}</option>
+                </select>
+                </div>
+            </div>
+        </div>
+    </div>-->
 
     <!--编辑属性分组-->
     <div class="modal fade" id="editAttrGroup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
@@ -374,13 +475,13 @@
                                         <div class="input-group" style="width:500px">
                                             <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> 模型关系</span>
                                             <input type="radio" style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;' [(ngModel)]='newRelaData.limitCodition'
-                                                name="limitCodition" value="1" checked='newRelaData.limitCodition==1' />                                            一对多&nbsp;&nbsp;
+                                                name="limitCodition" [value]="1" />                                            一对多&nbsp;&nbsp;
                                             <input type="radio" style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;' [(ngModel)]='newRelaData.limitCodition'
-                                                name="limitCodition" value="0" checked='newRelaData.limitCodition==0' />                                            一对一&nbsp;&nbsp;
+                                                name="limitCodition" [value]="0" [checked]="checked" />                                            一对一&nbsp;&nbsp;
                                             <input type="radio" style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;' [(ngModel)]='newRelaData.limitCodition'
-                                                name="limitCodition" value="3" checked='newRelaData.limitCodition==3' />                                            多对多&nbsp;&nbsp;
+                                                name="limitCodition" [value]="3" />                                            多对多&nbsp;&nbsp;
                                             <input type="radio" style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;' [(ngModel)]='newRelaData.limitCodition'
-                                                name="limitCodition" value="2" checked='newRelaData.limitCodition==2' />                                            多对一&nbsp;&nbsp;
+                                                name="limitCodition" [value]="2" />                                            多对一&nbsp;&nbsp;
                                         </div>
                                     </td>
                                 </tr>
@@ -487,17 +588,23 @@
                                         <input class="form-control input-inline" [(ngModel)]='newModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
                                             style="width: 585px;position: relative;top: -2px;float: left;" type='text' [name]='row.instanceColumnName'
                                         />
-                                        <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' [(ngModel)]='selOption' class="form-control input-inline input-ins-right"
+                                        <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' [(ngModel)]='selOptions[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
+                                                <!--<option value=''  [selected]="newModuleIns[row.instanceColumnName]==''">--请选择下拉选项--</option>-->
+                                                <option value=''>--请选择下拉选项--</option>                                                
                                             <ng-container *ngFor='let opts of allOptionData'>
-                                                <option *ngFor='let opt of opts[row.attributesName]'>{{opt}}</option>
+                                                <option *ngFor='let opt of opts[row.attributesName]' [value]='opt'>{{opt}}</option>
                                             </ng-container>
                                         </select>
-                                        <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRefIns' class="form-control input-inline input-ins-right"
+                                        <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
-                                            <option *ngFor='let ref of insRefData' [value]='ref.ID'>{{ref.Name}}</option>
+                                            <!--<option value='' [selected]="newModuleIns[row.instanceColumnName]==''">--请选择引用实例--</option>-->
+                                            <option value=''>--请选择引用实例--</option>                                            
+                                             <ng-container *ngFor='let ref of insRefData[row.instanceColumnName]'>
+                                                <option [value]='ref.ID'>{{ref.Name}}</option>
+                                             </ng-container>
                                         </select>
-                                        <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='newModuleIns[row.instanceColumnName]'
+                                        <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width:F 586px;position: relative;top: -2px;" [(ngModel)]='newModuleIns[row.instanceColumnName]'
                                             cols="50" rows="6" [name]='row.instanceColumnName'></textarea>
                                         <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
                                     是<input value="1" style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
@@ -516,8 +623,11 @@
                         <!--模型实例关系定义-->
                         <ng-container *ngIf='newModInsFlag==2'>
                             <div *ngFor='let rela of relaData;let i=index'>
-                                <cmdb-tabselector [param1]="'name'" [title]="rela.ralationshipTypeName" [param2]="'id'" [seled]='' [all]='relaIns[rela.ralationshipModule]'
-                                    (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></cmdb-tabselector>
+                                <div style="width:80%">
+                                    <sel-table [title]="rela.ralationshipTypeName" [seled]='' [all]='relaIns[rela.ralationshipModule]' (selOption)='getSelRale($event)'
+                                        [selTitle]="'模型实例'"></sel-table>
+                                </div>
+                                <div style="width:18%"><span> ({{rela.ralationshipModule}})</span></div>
                             </div>
                             <!--<select-input></select-input>-->
                         </ng-container>
@@ -567,23 +677,23 @@
                                         <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
                                             style="width: 585px;position: relative;top: -2px;float: left;" type='text' [name]="row.instanceColumnName"
                                         />
-                                        <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' [(ngModel)]='selOption' class="form-control input-inline input-ins-right"
+                                        <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' [(ngModel)]='selOptions[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
                                             <ng-container *ngFor='let opts of allOptionData'>
-                                                <option *ngFor='let opt of opts[row.attributesName]' [selected]='editModuleIns[row.instanceColumnName]==opt' >{{opt}}</option>
+                                                <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.instanceColumnName]==opt' >{{opt}}</option>
                                             </ng-container>
                                         </select>
-                                        <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRefIns' class="form-control input-inline input-ins-right"
+                                        <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
-                                            <option *ngFor='let ref of insRefData' [value]='ref.ID' [selected]='editModuleIns[row.instanceColumnName]==ref.ID'>{{ref.Name}}</option>
+                                            <option *ngFor='let ref of insRefData[row.instanceColumnName]' [selected]='editModuleIns[row.instanceColumnName]==ref.ID' [value]='ref.ID'>{{ref.Name}}</option>
                                         </select>
                                         <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.instanceColumnName]'
                                             cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
                                         <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
                                         是<input  style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                            [(ngModel)]='editModuleIns[row.instanceColumnName]' value='true' [checked]='editModuleIns[row.instanceColumnName]'  type='radio' [name]="row.instanceColumnName"/> 
+                                            [(ngModel)]='editModuleIns[row.instanceColumnName]' value='true' [checked]="editModuleIns[row.instanceColumnName]=='true'"  type='radio' [name]="row.instanceColumnName"/> 
                                         否<input type='radio'  style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                             [name]="row.instanceColumnName" value='false' [checked]='editModuleIns[row.instanceColumnName]' [(ngModel)]='editModuleIns[row.instanceColumnName]'/>
+                                             [name]="row.instanceColumnName" value='false' [checked]="editModuleIns[row.instanceColumnName]=='false'" [(ngModel)]='editModuleIns[row.instanceColumnName]'/>
                                             </span>
                                         </span>
                                         <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
@@ -595,8 +705,13 @@
                         <!--模型实例关系定义-->
                         <ng-container *ngIf='newModInsFlag==2'>
                             <div *ngFor='let edRela of editAttrInsRela;let i=index'>
-                                <cmdb-tabselector [param1]="'name'" [title]="edRela.ralationshipTypeName" [param2]="'id'" [seled]='edRela.instance' [all]='relaIns[edRela.ralationshipedRelaModule]'
-                                    (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></cmdb-tabselector>
+                                <div><span> ({{edRela.ralationshipedRelaModule}})</span></div>
+                                <div>
+                                    <!--<cmdb-tabselector [param1]="'name'" [title]="edRela.ralationshipTypeName" [param2]="'id'" [seled]='edRela.instance' [all]='relaIns[edRela.ralationshipedRelaModule]'
+                                        (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></cmdb-tabselector>-->
+                                    <sel-table [title]="edRela.ralationshipTypeName" [seled]='edRela.instance' [all]='relaIns[edRela.ralationshipedRelaModule]'
+                                        (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></sel-table>
+                                </div>
                             </div>
                         </ng-container>
                     </form>

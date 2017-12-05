@@ -198,6 +198,10 @@ export class CmdbTableComponent implements OnInit {
     }
     //点击认领
     setMaintainGroup() {
+        if (!this.selmtID || this.selmtID == []) {
+            toastr["warning"]('请勾选需要认领的实例', '提示：');
+            return
+        }
         let url = 'warehouse/setMaintainGroup.do?'
         let params = 'instanceID=' + this.selmtID
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {

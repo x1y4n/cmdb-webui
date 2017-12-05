@@ -1,4 +1,7 @@
 import { Component, OnInit, AfterViewInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { CmdbService } from '../../service/cmdb-service.service';
+import { Observable } from 'rxjs/Observable';
+
 declare var echarts: any;
 @Component({
 
@@ -27,12 +30,20 @@ export class CmdbPieChartComponent implements OnInit, AfterViewInit, OnChanges {
 
     jduge: boolean = false
 
-    constructor() {
+    constructor(private CmdbService: CmdbService) {
 
     }
 
     ngOnInit() {
-
+        let curThis = this
+        this.CmdbService.getSize().subscribe(size => {
+            curThis.chart.resize()
+        })
+        window.addEventListener('resize', () => {
+            curThis.chart.resize()
+            //curThis.setOption()
+            // console.log('windowresize')
+        })
     }
 
     ngAfterViewInit() {
@@ -54,8 +65,8 @@ export class CmdbPieChartComponent implements OnInit, AfterViewInit, OnChanges {
                 {
                     name: '访问来源',
                     type: 'pie',
-                    radius: ['50%', '70%'],
-                    center: ['60%', '50%'],
+                    radius: ['40%', '60%'],
+                    center: ['50%', '35%'],
                     avoidLabelOverlap: false,
                     label: {
                         normal: {
@@ -88,19 +99,7 @@ export class CmdbPieChartComponent implements OnInit, AfterViewInit, OnChanges {
         this.chart.setOption(this.option);
     }
 
-    // judge(data: any) {
-    //     if (data && data.length > 0) {
-    //         this.jduge = false
-    //         this.data = data
-    //     } else {
-    //         this.jduge = true
-    //         this.data = [{ value: 0, name: '暂无告警信息' }]
-    //     }
-    // }
     ngOnChanges(changes: SimpleChanges) {
-        // if (changes['data'].currentValue != changes['data'].previousValue) {
-        //     this.judge(changes['data'].currentValue)
-        //     this.setOption();
-        // }
+        this.chart.setOption()
     }
 }

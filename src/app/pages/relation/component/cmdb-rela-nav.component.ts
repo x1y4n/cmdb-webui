@@ -118,6 +118,9 @@ export class CmdbRelaNavComponent implements OnInit {
                     $("#newRela").modal('hide')
                     toastr["success"]("新建关系成功", "模型关系");
                     this.getAllRela()
+                } else {
+                    toastr["error"](data['message'], "提示：");
+
                 }
             })
         }

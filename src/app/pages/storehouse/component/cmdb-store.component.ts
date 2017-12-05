@@ -160,11 +160,17 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         let url = 'warehouse/analyzeObject.do'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
+                let xDatas = []
+                let series1s = []
+                let series2s = []
                 for (let datas of data['data']) {
-                    this.xDatas.push(datas['moduleName'])
-                    this.series1s.push(datas['instance']['maintain'])
-                    this.series2s.push(datas['instance']['notMaintain'])
+                    xDatas.push(datas['moduleName'])
+                    series1s.push(datas['instance']['maintain'])
+                    series2s.push(datas['instance']['notMaintain'])
                 }
+                this.xDatas = xDatas;
+                this.series1s = series1s;
+                this.series2s = series2s;
                 console.log(this.xDatas)
                 console.log(this.series1s)
                 console.log(this.series2s)
