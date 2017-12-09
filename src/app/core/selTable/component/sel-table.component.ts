@@ -47,6 +47,7 @@ export class SelTableComponent implements OnInit, OnChanges {
     }
     ngOnInit() {
         this.selRole = '000'
+        console.log(this.all)
 
 
     }
@@ -55,7 +56,7 @@ export class SelTableComponent implements OnInit, OnChanges {
 
     //选中option
     addOption() {
-        console.log(this.selRole)
+        // console.log(this.selRole)
         for (let tab of this.seled) {
             if (tab['name'] == this.selRole) {
                 this.selRole = '000'
@@ -66,9 +67,9 @@ export class SelTableComponent implements OnInit, OnChanges {
         for (let role of this.all) {
             if (role.data.ID == this.selRole) {
                 this.seled.push(role)
-                console.log(this.seled)
+                // console.log(this.seled)
                 this.selOption.emit(this.seled)
-                console.log(this.seled)
+                // console.log(this.seled)
                 this.selTableInfo = this.selectTabs()
                 //发请求得到实例信息
                 let url = 'instance/queryInstance.do?moduleID=' + role.moduleID + '&pageSize=9999&pageNum=1'
@@ -80,7 +81,7 @@ export class SelTableComponent implements OnInit, OnChanges {
                         this.insInfo.push(ins)
                     }
                 })
-                console.log(this.insInfo)
+                // console.log(this.insInfo)
                 this.selRole = '000'
                 return false
             }

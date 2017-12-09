@@ -4,7 +4,7 @@
             <form>
                 <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                     <input name="keywords" [(ngModel)]='keywords' type="text" class="form-control input-circle-left" (keyup.enter)='sinSelect()'
-                        style="background-color:#ffffff;color:#a2a2a2" placeholder="Search...">
+                        style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入实例名称">
                     <span class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
                                         </span>
@@ -41,7 +41,7 @@
                 <!--<img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_delete_48px.png">-->
 
                 <button type="button" class="blue-btn" (click)='multiSelect()'> 高级搜索 </button>
-                <button type="button" class="blue-btn" (click)='setMaintainGroup()'> 认领 </button>
+                <button [disabled]="maintain=='1'||selmtID==[]" type="button" class="blue-btn" (click)='setMaintainGroup()'> 认领 </button>
                 <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;height:fit-content;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
                     <!--认领时选择所属维护圈-->
                     <ul style="padding:0px; margin-bottom: 0px" id="mainM">

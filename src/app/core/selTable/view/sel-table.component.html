@@ -16,7 +16,7 @@
 <table *ngIf='selTableInfo && selTableInfo.length>0'>
     <tbody>
         <tr>
-            <th *ngFor='let th of allTh'>{{th}}</th>
+            <th style="padding:5px;background-color:#ddd" *ngFor='let th of allTh'>{{th}}</th>
         </tr>
         <tr *ngFor='let ins of selTableInfo'>
             <td *ngFor='let th of allTh'> {{ins['data'][th]}}</td>

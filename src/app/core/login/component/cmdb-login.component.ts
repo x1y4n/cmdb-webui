@@ -157,4 +157,17 @@ export class CmdbLoginComponent implements OnInit {
         this.renderer.setElementStyle(alertInfo[0], "display", "");
     }
 
+    //密码长度校验
+    checkPassword() {
+        var password = document.getElementsByName("password");
+        if (this.password.length < 6) {
+            this.renderer.setElementStyle(password[0], "background-color", "#FFDAB9");
+            this.error = "密码长度应大于6位";
+            this.openAlert();
+        } else {
+            this.renderer.setElementStyle(password[0], "background-color", "");
+            this.closeAlert();
+        }
+    }
+
 }

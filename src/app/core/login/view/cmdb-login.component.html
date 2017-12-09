@@ -53,8 +53,8 @@
                         /> </div>
                     <div class="form-group" style="margin-top:30px;border-bottom: 2px grey dotted">
                         <span class="log-span">密码</span>
-                        <input class="log-input log-border" type="password" autocomplete="off" name="password" [(ngModel)]="password" placeholder="请输入您的密码"
-                            onpaste="return false;" /> </div>
+                        <input class="log-input log-border" (keyup)="checkPassword()" type="password" autocomplete="off" name="password" [(ngModel)]="password"
+                            placeholder="请输入您的密码" onpaste="return false;" /> </div>
                     <div style="width: 100%;margin-top: 20px;">
                         <button class="log-border" style="background-image:url(resource/login/denglubtn.png);width: 100%;height: 60px;background-size: cover;background-color: white;border: none;"
                             type="button" (click)="validationlogin()"></button>

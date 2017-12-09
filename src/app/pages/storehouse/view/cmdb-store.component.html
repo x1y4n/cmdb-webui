@@ -25,7 +25,7 @@
                                             <input #text type="text" (keyup.enter)='searchModel(text.value)' class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2"
                                                 placeholder="请输入模型名称">
                                             <span (click)='searchModel(text.value) ' class="input-group-addon input-circle-right">
-                                                <i class="icon-magnifier" style="color:#a2a2a2"></i>
+                                                <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
                                         </span>
                                         </div>
                                     </form>
@@ -57,9 +57,6 @@
                                             <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
                                             <span class="title">{{tab3.moduleName}}</span>
                                         </a>
-                                                    <img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab3)' data-toggle="modal" data-target="#newOrEditModal"
-                                                        src="../../../../../src/assets/img/lm/ic_create_48px.png">
-                                                    <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab3.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                                 </li>
                                             </ul>
                                             <!--<img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"

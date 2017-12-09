@@ -97,7 +97,7 @@ export class CmdbIconNavComponent implements OnInit {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.allIcon = data['data']
-                    this.tabClick(this.iconInfo.tabInfo)
+                    this.tabClick(this.iconInfo[this.selectID])
                 }
             })
         }

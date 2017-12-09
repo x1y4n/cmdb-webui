@@ -97,6 +97,7 @@ export class CmdbTableComponent implements OnInit {
             this.selName = []
             this.data = []
             this.mainMDiv = false
+            this.selmtID = []
         }
         toastr.options = {
             "closeButton": true,
@@ -185,7 +186,8 @@ export class CmdbTableComponent implements OnInit {
                 //遍历检查
                 if (this.selmtID[i] == id) {
                     this.selmtID.splice(i, 1)
-                    break
+                    console.log(this.selmtID)
+                    return
                 } else {
                     continue
                 }
@@ -198,6 +200,10 @@ export class CmdbTableComponent implements OnInit {
     }
     //点击认领
     setMaintainGroup() {
+        let curThis = this
+        document.addEventListener("click", function () {
+            curThis.mainMDiv = false
+        });
         if (!this.selmtID || this.selmtID.length == 0) {
             toastr["warning"]('请勾选需要认领的实例', '提示：');
             return
@@ -207,6 +213,7 @@ export class CmdbTableComponent implements OnInit {
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {
                 toastr["success"]('认领成功', '提示：');
+                this.selmtID = []
                 //提醒父组件重新发请求获取数据
                 this.uploadFlag.emit(Math.random())
             } else if (data['code'] == '000002') {
@@ -218,6 +225,7 @@ export class CmdbTableComponent implements OnInit {
                 this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.mainMGroup = data['data']
+                        this.selmtID = []
                     }
                 })
             } else {

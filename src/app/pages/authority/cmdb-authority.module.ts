@@ -9,11 +9,11 @@ import { CmdbService } from '../../core/service/cmdb-service.service';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
 import { CmdbTabselectorModule } from '../../core/tabselector/cmdb-tabselector.module'
-import { MultiselectModule } from '../../core/multiselect/multiselect.module'
+import { SelectInputModule } from '../../core/selectInput/select-input.module'
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, MultiselectModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, SelectInputModule],
     exports: [CmdbAuthorityComponent],
     declarations: [CmdbAuthorityComponent],
     providers: [CmdbService],

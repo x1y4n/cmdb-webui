@@ -12,11 +12,14 @@ declare var $: any
     templateUrl: './../view/cmdb-module-nav.component.html',
     styleUrls: ['./style.css']
 })
-export class CmdbModuleNavComponent implements OnChanges {
+export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
     //导航内容
     tabs: Array<any>
 
+    //hover显示垃圾桶flag
+    hoverID: string = ''
+    hoverModel: string = ''
 
     //分组列表
     categorys: any;
@@ -32,13 +35,21 @@ export class CmdbModuleNavComponent implements OnChanges {
     ulShowF1: number = 0
     ulShowF2: number = 0
     //分组名称
-    categoryName: string;
-    categoryID: string;
+    categoryInfo: any = {}
 
+    //选中分层id
+    ParentCategoryID: string = ''
+
+    //新建分层
+    newCatBtn1: boolean = true
+    showNewCat1: boolean = false
+    ParentCategoryName: string = ''
     //新建分组
-    showNewCat: boolean = false
-    //新建分组btn
-    newCatBtn: boolean = true
+    newCatBtn2: boolean = true
+    showNewCat2: boolean = false
+    categoryName: string;
+
+
 
     //新建修改模块信息
     modelInfo: object = {}
@@ -82,6 +93,8 @@ export class CmdbModuleNavComponent implements OnChanges {
     //页面的高度自适应
     pageHeight: string
 
+    //鼠标右键选中分组
+    rightClickID: string = ''
 
 
 
@@ -98,15 +111,16 @@ export class CmdbModuleNavComponent implements OnChanges {
     ngOnInit() {
 
         this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
-        let url = 'module/getModuleLsit.do?keyword='
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.tabs = data["data"]
-            } else {
-                console.log('接口不通啦')
-            }
+        // let url = 'module/getModuleLsit.do?keyword='
+        // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        //     if (data["code"] == "000000") {
+        //         this.tabs = data["data"]
+        //     } else {
+        //         console.log('接口不通啦')
+        //     }
 
-        });
+        // });
+        this.searchModel()
         toastr.options = {
             "closeButton": true,
             "debug": true,
@@ -120,6 +134,11 @@ export class CmdbModuleNavComponent implements OnChanges {
             "hideEasing": "linear",
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
+        }
+        window.onload = function () {
+            document.oncontextmenu = function () {
+                return false;
+            }
         }
 
 
@@ -137,14 +156,15 @@ export class CmdbModuleNavComponent implements OnChanges {
     }
 
     ngOnChanges() {
-        for (let i in this.tabs) {
-            for (let j in this.tabs[i]['Children']) {
-                if (this.tabs[i]['Children'][j]['moduleID'] == this.tabInfos) {
+        // for (let i in this.tabs) {
+        //     for (let j in this.tabs[i]['Children']) {
+        //         if (this.tabs[i]['Children'][j]['moduleID'] == this.tabInfos) {
 
-                }
-            }
-        }
-        this.selectModelID = this.tabInfos;
+        //         }
+        //     }
+        // }
+        // this.selectModelID = this.tabInfos;
+        // this.searchModel()
     }
 
 
@@ -156,7 +176,29 @@ export class CmdbModuleNavComponent implements OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-
+                for (let group of this.tabs) {
+                    if (group['Children'] != []) {
+                        //获取第一个组下的第一个模型id 第一组下没就找第二组
+                        for (let modgroup of group['Children']) {
+                            if (modgroup['Children'] != []) {
+                                this.tabInfos = modgroup['Children'][0]['moduleID']
+                                this.selectModelID = this.tabInfos
+                                this.ulShowF1 = 1
+                                this.ulShowF2 = 1
+                                this.selectCateID = modgroup.CategoryID
+                                this.selectParID = group.ParentCategoryID
+                                this.tabChange.emit(this.tabInfos)
+                                return
+                            }
+                        }
+                    }
+                }
+                this.ulShowF1 = 0
+                this.ulShowF2 = 0
+                this.tabInfos = ''
+                this.selectParID = ''
+                this.selectCateID = ''
+                this.selectModelID = ''
                 this.keyword = ''
             } else {
                 console.log('接口不通啦')
@@ -189,7 +231,7 @@ export class CmdbModuleNavComponent implements OnChanges {
             if (this.tabs[i].ParentCategoryID == id1) {
                 this.selectParID = id1
                 for (let j in this.tabs[i]['Children']) {
-                    if (this.tabs[i]['Children'][j]['categoryID'] == id2) { this.selectCateID = id2 }
+                    if (this.tabs[i]['Children'][j]['CategoryID'] == id2) { this.selectCateID = id2 }
                 }
             }
         }
@@ -202,7 +244,7 @@ export class CmdbModuleNavComponent implements OnChanges {
         for (let i in this.tabs) {
             if (this.tabs[i].ParentCategoryID == this.selectParID) {
                 for (let j in this.tabs[i]['Children']) {
-                    if (this.tabs[i]['Children'][j]['Children']['CategoryID'] == id2) {
+                    if (this.tabs[i]['Children'][j]['CategoryID'] == id2) {
                         for (let k in this.tabs[i]['Children'][j]['Children']) {
                             if (this.tabs[i]['Children'][j]['Children'][k]['moduleID'] == tabInfos) {
                                 this.selectModelID = tabInfos
@@ -214,9 +256,53 @@ export class CmdbModuleNavComponent implements OnChanges {
         }
     }
 
+    //右键tab操作
+    // rightClick(ind: number, tab: any) {
+    //     //1 第一层 ParentCategoryID
+    //     if (ind == 1) {
+    //         this.rightClickID = tab.ParentCategoryID
+    //         console.log(tab)
+    //     } else {
+    //         //2 第二层 CategoryID
+    //         this.rightClickID = tab.CategoryID
+    //         console.log(tab)
+    //     }
+    //     let curThis = this
+    //     document.addEventListener("click", function () {
+    //         curThis.rightClickID = '000'
+    //     });
+    // }
+
+    //删除模型分组一二层
+    deleteModule(id: string) {
+        if (confirm('确定删除该模型分组吗')) {
+            let url = 'module/deleteModuleCategory.do?categoryID=' + id
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data["code"] == "000000") {
+                    toastr["success"]("删除分组成功", "提示：");
+                    this.searchModel()
+                } else {
+                    toastr["error"](data.message, "提示：");
+                }
+
+            });
+        } else {
+            return
+        }
+    }
+
     //获取模型分组列表
     getCategory() {
-        let url = 'module/getModuleCategoryLsit.do?'
+        // let url = 'module/getModuleCategoryLsit.do?'
+        // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        //     if (data["code"] == "000000") {
+        //         this.categorys = data["data"];
+        //     } else {
+        //         console.log('接口不通啦')
+        //     }
+
+        // });
+        let url = 'module/getCategoryTree.do'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.categorys = data["data"];
@@ -230,7 +316,6 @@ export class CmdbModuleNavComponent implements OnChanges {
 
     //新建或者编辑model
     newOrEditModal(ind: number, tab?: any) {
-        this.showNewCat = false
         this.flag1 = false
         this.flag2 = false
         if (ind == 1) {
@@ -240,6 +325,7 @@ export class CmdbModuleNavComponent implements OnChanges {
             this.iconGrID = ''
             this.iconGroupID = ''
             this.iconName = '未选择图标'
+            this.ParentCategoryID = ''
             this.getCategory()
             this.getIconGroup()
             this.modelInfo = {
@@ -250,7 +336,7 @@ export class CmdbModuleNavComponent implements OnChanges {
                 "moduleNum": '',
                 "moduleName": '',
                 "createUser": "admin",
-                "categoryID": this.categorys[0].categoryID,
+                "categoryID": '',
                 "parentID": 0
             }
 
@@ -272,6 +358,14 @@ export class CmdbModuleNavComponent implements OnChanges {
                 "moduleID": tab.moduleID,
                 "categoryID": tab.categoryID,
                 "parentID": tab.parentID
+            }
+            for (let category of this.categorys) {
+                for (let cat of category['Children']) {
+                    if (cat['CategoryID'] == tab.categoryID) {
+                        this.ParentCategoryID = cat['ParentCategoryID']
+                        return
+                    }
+                }
             }
         }
 
@@ -345,45 +439,96 @@ export class CmdbModuleNavComponent implements OnChanges {
     //取消新建编辑模型
     cancelModel() {
         this.modelInfo = {}
+        this.showNewCat1 = false
+        this.newCatBtn1 = true
+        this.showNewCat2 = false
+        this.newCatBtn2 = true
 
     }
 
-    //显示新增分组input
-    showNewCategory() {
-        this.categoryName = ''
-        this.showNewCat = true
-        this.newCatBtn = false
-    }
-    //取消新建分组
-    cancelNewCategory() {
-        this.showNewCat = false
-        this.newCatBtn = true
-    }
 
-
-    //新增分组
-    newCategory() {
-        let obj = {
-            "categoryName": this.categoryName
-        }
-        if (obj['categoryName'] == '' || obj['categoryName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(obj['categoryName']))) {
-            toastr["warning"]("请输入正确组名", "模型分组");
+    //显示新增分层input 1分层 2分组
+    showNewCategory(ind: number) {
+        if (ind == 1) {
+            this.ParentCategoryName = ''
+            this.showNewCat1 = true
+            this.newCatBtn1 = false
         } else {
-            let url = 'module/addModuleCategory.do?'
-            let params = 'category=' + JSON.stringify(obj)
-            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                if (data["code"] == "000000") {
-                    toastr["success"]("新建分组成功", "模型分组");
-                    this.getCategory()
-                    this.searchModel()
-                    this.showNewCat = false
-                    this.newCatBtn = true
-                } else {
-                    toastr["error"](data['message'], "模型分组");
-                }
-
-            });
+            this.categoryInfo = {
+                "categoryName": '',
+                "ParentCategoryID": this.ParentCategoryID
+            }
+            this.showNewCat2 = true
+            this.newCatBtn2 = false
         }
+    }
+
+    //取消新建 1 分层 2 分组
+    cancelNewCategory(ind: number) {
+        if (ind == 1) {
+            this.ParentCategoryName = ''
+            this.showNewCat1 = false
+            this.newCatBtn1 = true
+            $('#newCatModal1').modal('hide')
+        } else {
+            this.categoryInfo = {}
+            this.showNewCat2 = false
+            this.newCatBtn2 = true
+            $('#newCatModal2').modal('hide')
+        }
+    }
+
+
+    //新增分组 1 外层 2 第二层
+    newCategory(ind: number) {
+        let obj = {}
+        if (ind == 1) {
+            obj = {
+                "categoryName": this.ParentCategoryName
+            }
+            if (obj['categoryName'] == '' || obj['categoryName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(obj['categoryName']))) {
+                toastr["warning"]("请输入正确组名", "模型分组");
+            } else {
+                let url = 'module/addModuleCategory.do?'
+                let params = 'category=' + JSON.stringify(obj)
+                this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                    if (data["code"] == "000000") {
+                        toastr["success"]("新建成功", "模型分组");
+                        this.categoryInfo = {}
+                        this.showNewCat1 = false
+                        this.newCatBtn1 = true
+                        this.getCategory()
+                        this.searchModel()
+                    } else {
+                        toastr["error"](data['message'], "模型分组");
+                    }
+
+                });
+            }
+        } else {
+            obj['categoryName'] = this.categoryInfo['categoryName']
+            obj['parentCategoryID'] = this.ParentCategoryName
+            if (obj['categoryName'] == '' || obj['categoryName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(obj['categoryName']))) {
+                toastr["warning"]("请输入正确组名", "模型分组");
+            } else {
+                let url = 'module/addModuleCategory.do?'
+                let params = 'category=' + JSON.stringify(obj)
+                this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                    if (data["code"] == "000000") {
+                        toastr["success"]("新建成功", "模型分组");
+                        this.categoryInfo = {}
+                        this.showNewCat2 = false
+                        this.newCatBtn2 = true
+                        this.getCategory()
+                        this.searchModel()
+                    } else {
+                        toastr["error"](data['message'], "模型分组");
+                    }
+
+                });
+            }
+        }
+
     }
 
     //删除model
@@ -393,7 +538,7 @@ export class CmdbModuleNavComponent implements OnChanges {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
                     toastr["success"]("删除成功", "模型分组");
-                    this.searchModel('')
+                    this.searchModel()
                 } else {
                     toastr["error"](data['message'], "模型分组");
                 }

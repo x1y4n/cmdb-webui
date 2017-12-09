@@ -106,7 +106,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.getMaintainPie()
         this.getLineCharts()
         this.getData()
-        this.ulShowF1 == 0
+
 
         toastr.options = {
             "closeButton": true,
@@ -235,12 +235,19 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                                 this.ulShowF1 = 1
                                 this.ulShowF2 = 1
                                 this.selectCateID = modgroup.CategoryID
+                                this.selectParID = group.ParentCategoryID
                                 this.getAllRow()
                                 return
                             }
                         }
                     }
                 }
+                this.ulShowF1 = 0
+                this.ulShowF2 = 0
+                this.tabInfos = ''
+                this.selectParID = ''
+                this.selectCateID = ''
+                this.selectModelID = ''
                 this.keyword = ''
             } else {
                 toastr["error"](data['message'], '提示：');
@@ -255,7 +262,29 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-
+                for (let group of this.tabs) {
+                    if (group['Children'] != []) {
+                        //获取第一个组下的第一个模型id 第一组下没就找第二组
+                        for (let modgroup of group['Children']) {
+                            if (modgroup['Children'] != []) {
+                                this.tabInfos = modgroup['Children'][0]['moduleID']
+                                this.selectModelID = this.tabInfos
+                                this.ulShowF1 = 1
+                                this.ulShowF2 = 1
+                                this.selectCateID = modgroup.CategoryID
+                                this.selectParID = group.ParentCategoryID
+                                this.getAllRow()
+                                return
+                            }
+                        }
+                    }
+                }
+                this.ulShowF1 = 0
+                this.ulShowF2 = 0
+                this.tabInfos = ''
+                this.selectParID = ''
+                this.selectCateID = ''
+                this.selectModelID = ''
                 this.keyword = ''
             } else {
                 toastr["error"](data['message'], '提示：');
@@ -288,7 +317,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             if (this.tabs[i].ParentCategoryID == id1) {
                 this.selectParID = id1
                 for (let j in this.tabs[i]['Children']) {
-                    if (this.tabs[i]['Children'][j]['categoryID'] == id2) { this.selectCateID = id2 }
+                    if (this.tabs[i]['Children'][j]['CategoryID'] == id2) { this.selectCateID = id2 }
                 }
             }
         }
@@ -304,7 +333,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         for (let i in this.tabs) {
             if (this.tabs[i].ParentCategoryID == this.selectParID) {
                 for (let j in this.tabs[i]['Children']) {
-                    if (this.tabs[i]['Children'][j]['Children']['CategoryID'] == id2) {
+                    if (this.tabs[i]['Children'][j]['CategoryID'] == id2) {
                         for (let k in this.tabs[i]['Children'][j]['Children']) {
                             if (this.tabs[i]['Children'][j]['Children'][k]['moduleID'] == tabInfos) {
                                 this.selectModelID = tabInfos

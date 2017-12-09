@@ -78,14 +78,18 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
             grid: {
                 left: '1%',
                 right: '1%',
-                bottom: '0',
+                bottom: '3%',
                 top: this.title == '' ? '5%' : '20%',
                 // top: '8%',
                 containLabel: true
             },
             xAxis: {
                 type: 'category',
-                data: this.xData
+                data: this.xData,
+                axisLabel: {
+                    rotate: 20,
+                    interval: 0
+                }
             },
             yAxis: {
                 type: 'value'

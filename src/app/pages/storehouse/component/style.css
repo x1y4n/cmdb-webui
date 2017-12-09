@@ -136,8 +136,16 @@
     
 }
 .attr-div{    
-    text-align: center;
-    font-size: initial;
-    margin: 5px auto;
-
+    font-size: medium;
+    margin: 15px auto;
+}
+.attr-span-left{
+    display: inline-block;
+    width: 30%;
+    text-align: right;
+}
+.attr-span-right{
+    display: inline-block;
+    width: 67%;
+    text-align: left;
 }
