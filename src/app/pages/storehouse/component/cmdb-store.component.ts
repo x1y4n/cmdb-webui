@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -12,6 +12,7 @@ import { CmdbFullPieChartComponent } from '../../../core/chart/component/cmdb-fu
 import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
+enableProdMode();
 
 declare var $: any;
 declare var toastr: any
@@ -102,7 +103,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     selectPage: number = 1
 
     ngOnInit() {
-        this.getTree()
+        this.selectPage = 1
         this.getMaintainPie()
         this.getLineCharts()
         this.getData()
@@ -137,7 +138,11 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //分页
     pageChange(selectPage: any) {
-        this.selectPage = Number(selectPage);
+        if (selectPage == undefined) {
+            this.selectPage = 1
+        } else {
+            this.selectPage = Number(selectPage);
+        }
     }
 
     //取配置资源占比饼数据
@@ -181,6 +186,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //取得表格数据 params:moduleID maintain  keyword advancedSearch
     getData() {
+        if (this.selectPage == undefined) {
+            this.selectPage = 1
+        }
         if (this.tabInfos && this.tabInfos != '') {
             let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.tabInfos + '&maintain=' + this.maintian + '&pageNum=' + Number(this.selectPage)
             let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch
@@ -189,6 +197,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     this.keywords = ''
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].curPage
+                    this.selectPage = data['data'].curPage
                     this.data = data['data']['resultSet']
                 } else {
                     toastr["error"](data['message'], '提示：');
@@ -219,6 +228,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
 
     //取得资源管理树数据
+    //获取模型组列表/根据关键字搜索    
     getTree(keyword?: string) {
         (keyword == '' || keyword == undefined) ? this.keyword = '' : this.keyword = keyword;
         let url = 'module/getModuleLsit.do?keyword=' + this.keyword
@@ -252,46 +262,11 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             } else {
                 toastr["error"](data['message'], '提示：');
             }
-        });
-    }
-
-    //获取模型组列表/根据关键字搜索
-    searchModel(keyword?: string) {
-        (keyword == '' || keyword == undefined) ? this.keyword = '' : this.keyword = keyword;
-        let url = 'module/getModuleLsit.do?keyword=' + this.keyword
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.tabs = data["data"];
-                for (let group of this.tabs) {
-                    if (group['Children'] != []) {
-                        //获取第一个组下的第一个模型id 第一组下没就找第二组
-                        for (let modgroup of group['Children']) {
-                            if (modgroup['Children'] != []) {
-                                this.tabInfos = modgroup['Children'][0]['moduleID']
-                                this.selectModelID = this.tabInfos
-                                this.ulShowF1 = 1
-                                this.ulShowF2 = 1
-                                this.selectCateID = modgroup.CategoryID
-                                this.selectParID = group.ParentCategoryID
-                                this.getAllRow()
-                                return
-                            }
-                        }
-                    }
-                }
-                this.ulShowF1 = 0
-                this.ulShowF2 = 0
-                this.tabInfos = ''
-                this.selectParID = ''
-                this.selectCateID = ''
-                this.selectModelID = ''
-                this.keyword = ''
-            } else {
-                toastr["error"](data['message'], '提示：');
-            }
 
         });
     }
+
+
 
     //第一层par收缩手撸方法 改变选中样式
     togglePar(index: any) {
@@ -328,6 +303,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.tabInfos = tabInfos
         this.selectPage = 1
         this.curPage = 1
+        this.maintian = '0'
+        this.keywords = ''
         this.getAllRow()
         this.selectCateID = id2
         for (let i in this.tabs) {
@@ -470,6 +447,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
 
     ngOnChanges() {
+        this.getTree()
         this.getData()
         this.getMaintainPie()
         this.getLineCharts()

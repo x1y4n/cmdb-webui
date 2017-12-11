@@ -22,9 +22,9 @@
                                     <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
                                     <form>
                                         <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                                            <input #text type="text" (keyup.enter)='searchModel(text.value)' class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2"
+                                            <input #text type="text" (keyup.enter)='getTree(text.value)' class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2"
                                                 placeholder="请输入模型名称">
-                                            <span (click)='searchModel(text.value) ' class="input-group-addon input-circle-right">
+                                            <span (click)='getTree(text.value) ' class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
                                         </span>
                                         </div>

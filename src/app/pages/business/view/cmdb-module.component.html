@@ -127,12 +127,12 @@
                                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.ralationshipTypeName}} </td>
                                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.ralationshipGroupName}} </td>
                                 <td *ngIf='data.ralationshipID==relaSelRow'>
-                                    <select style="width:120px" class="form-control input-inline input-right" [(ngModel)]='ralationshipTypeID' name="ralationGroupType">
+                                    <select style="width:120px;height:25px" class="input-inline" [(ngModel)]='ralationshipTypeID' name="ralationGroupType">
                                         <option *ngFor='let rela of allRelaData' [value]="rela.ralationshipTypeID"> {{rela.ralationshipTypeName}} </option>
                                     </select>
                                 </td>
                                 <td *ngIf='data.ralationshipID==relaSelRow'>
-                                    <select style="width:120px" class="form-control input-inline input-right" [(ngModel)]='ralationshipGroupID' name="ralationshipType">
+                                    <select style="width:120px;height:25px" class="input-inline" [(ngModel)]='ralationshipGroupID' name="ralationshipType">
                                         <option *ngFor='let group of allRelaGroup' [value]="group.ralationshipGroupID"> {{group.ralationshipGroupName}} </option>
                                     </select>
                                 </td>

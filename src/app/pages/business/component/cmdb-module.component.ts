@@ -1435,12 +1435,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //删除实例
     delInstance(id: number) {
+        console.log(this.curPage, '+++', this.selectPage)
+        let curP = this.selectPage
         if (confirm('确定删除该实例？')) {
             let url = 'instance/deleteInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("删除实例成功", "模型实例");
-                    this.selectPage = 1
+                    this.selectPage = curP
+                    this.curPage = curP
                     this.showData()
                     this.getmoduleInstance()
                 } else {

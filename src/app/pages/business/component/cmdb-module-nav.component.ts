@@ -507,7 +507,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             }
         } else {
             obj['categoryName'] = this.categoryInfo['categoryName']
-            obj['parentCategoryID'] = this.ParentCategoryName
+            obj['parentCategoryID'] = this.ParentCategoryID
             if (obj['categoryName'] == '' || obj['categoryName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(obj['categoryName']))) {
                 toastr["warning"]("请输入正确组名", "模型分组");
             } else {
@@ -562,12 +562,16 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     //获取所有icon
     getIcons() {
         this.iconInGroup = []
-        let url = 'moduleImage/getModuleImageList.do?imageGroupID=' + this.iconGroupID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.iconInGroup = data['data'][0]['Children']
-            }
-        })
+        if (this.iconGroupID != '') {
+            let url = 'moduleImage/getModuleImageList.do?imageGroupID=' + this.iconGroupID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.iconInGroup = data['data'][0]['Children']
+                }
+            })
+        } else {
+            return
+        }
     }
 
     //选择图标
@@ -582,5 +586,24 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
         console.log(this.iconSelID)
     }
 
+
+    //hover tab2 1 垃圾桶
+    hoverTab12(ind: number, tab: any) {
+        if (ind == 1) {
+            this.hoverID = tab.ParentCategoryID
+        } else if (ind == 2) {
+            this.hoverID = tab.CategoryID
+        }
+    }
+    //hover tab3 垃圾桶
+    hoverTab3(tab3: any) {
+        this.hoverModel = tab3.moduleID;
+    }
+
+    //
+    hoverCancel() {
+        this.hoverModel = ''
+        this.hoverID = ''
+    }
 
 }
