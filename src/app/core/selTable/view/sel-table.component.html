@@ -18,7 +18,7 @@
         <tr>
             <th style="padding:5px;background-color:#ddd" *ngFor='let th of allTh'>{{th}}</th>
         </tr>
-        <tr *ngFor='let ins of selTableInfo'>
+        <tr (dblclick)='showDetail(ins)' *ngFor='let ins of selTableInfo'>
             <td *ngFor='let th of allTh'> {{ins['data'][th]}}</td>
         </tr>
     </tbody>

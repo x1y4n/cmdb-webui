@@ -107,7 +107,7 @@ export class SelTableComponent implements OnInit, OnChanges {
         }
     }
 
-    ngOnChanges() {
+    ngOnChanges(SimpleChange: SimpleChange) {
 
         console.log(this.all)
         //带过来的数据默认显示
@@ -154,5 +154,10 @@ export class SelTableComponent implements OnInit, OnChanges {
         }
 
         return arr
+    }
+
+    //显示实例数据
+    showDetail(row: any) {
+        console.log(row)
     }
 }
