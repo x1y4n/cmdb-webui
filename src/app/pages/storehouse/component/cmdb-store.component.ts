@@ -103,6 +103,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     selectPage: number = 1
 
     ngOnInit() {
+        this.getTree()
         this.selectPage = 1
         this.getMaintainPie()
         this.getLineCharts()

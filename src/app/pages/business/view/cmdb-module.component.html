@@ -1,10 +1,3 @@
-<!--初始化-->
-<!--<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="background-color:white;float:right;width:79%;box-shadow:2px 2px 8px #d6cdcd">
-    <h1 style="padding-left:130px;margin-bottom:50px;margin-top:80px"></h1>
-    <p style="padding-left:230px"></p>
-</div>-->
-
-<!--<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float:right;width:79%">-->
 <div [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float:right;width:79%">
     <div class="tabbable-line" style="box-shadow:2px 2px 8px #d6cdcd;margin-bottom:10px">
         <ul class="nav nav-tabs">
@@ -207,7 +200,7 @@
 
 
         <!--编辑属性-->
-        <div *ngIf='show==4' class="portlet light bordered" id="tab_4" style="height:102%;box-shadow:2px 2px 8px #d6cdcd">
+        <div *ngIf='show==4' class="portlet light bordered" id="tab_4" style="height:102%;box-shadow:2px 2px 8px #d6cdcd; overflow-y: auto">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">

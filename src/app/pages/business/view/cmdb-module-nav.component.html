@@ -4,17 +4,17 @@
 
             <!--<div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px #d6cdcd;background-color:#ffffff">-->
             <div class="nav-top-font"> 模型管理</div>
-            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="height:800px">
+            <ul class="page-sidebar-menu" data-keep-expanded="false" (mouseout)='mouseoutf()' data-auto-scroll="false" data-slide-speed="200" style="height:800px">
                 <li class="sidebar-search-wrapper">
                     <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
                     <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
                     <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
                     <form>
                         <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                            <input #text type="text" (keyup.enter)='searchModel(text.value)' class="form-control input-circle-left" style="cursor:pointer;background-color:#ffffff;color:#a2a2a2"
+                            <input #text type="text" (keyup.enter)='searchModel(text.value)' class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
                                 placeholder="请输入模型名称">
                             <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
-                                                <i class="icon-magnifier" style="color:#a2a2a2"></i>
+                                                <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
                                         </span>
                         </div>
                     </form>
@@ -26,7 +26,7 @@
                 <!--tree start-->
                 <!--tab1第一层-->
                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
-                    <a (mouseover)='hoverTab12(1,tab1)' href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
+                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                         (click)='togglePar(tab1.ParentCategoryID)'>
                                     <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
                                     <span class="title">{{tab1.ParentCategoryName}}</span>

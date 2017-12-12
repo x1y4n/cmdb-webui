@@ -1345,6 +1345,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //保存新建模型实例
     saveInstance(ind: number) {
+        let curP = this.selectPage
         for (let rela of this.relaData) {
             if (rela['limitCoditionName'] == "N v 1" || rela['limitCoditionName'] == "1 v 1") {
                 if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
@@ -1387,7 +1388,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     toastr["success"]("修改实例成功", "模型实例");
                     $('#editModalInstance').modal('hide')
                     this.showData()
-                    this.selectPage = 1
+                    this.selectPage = curP
+                    this.curPage = curP
                     this.getmoduleInstance()
 
                     this.editModuleIns = {}

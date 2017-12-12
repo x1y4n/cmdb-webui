@@ -600,9 +600,11 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
         this.hoverModel = tab3.moduleID;
     }
 
-    //
-    hoverCancel() {
-        this.hoverModel = ''
+ 
+
+    mouseoutf(){
+        console.log('aaaaa')
+         this.hoverModel = ''
         this.hoverID = ''
     }
 
