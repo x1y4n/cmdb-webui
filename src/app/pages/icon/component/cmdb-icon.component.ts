@@ -35,7 +35,7 @@ export class CmdbIconComponent implements OnInit {
 
     //接收父传递的tab和关键字结果
     @Input()
-    tabInfo: string
+    tabInfo: any
 
 
     //页面的高度自适应

@@ -131,6 +131,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     saveInsArr: object = {}
     //编辑属性实例关系
     editAttrInsRela: Array<any> = []
+    //拼接数据传给子
+    seled: Array<any> = []
 
     //保存属性分组对应role
     saveRole: Array<any> = []
@@ -203,6 +205,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //拖动当前rowid
     curRowID: number
+
+
+    //选中的row跳转实例详情
+    selModuleID: string = ''
+    selRowID: string = ''
+    selRowName: string = ''
+    attrData: Array<any> = []
+    insData: Array<any>[]
+    InsRela: Array<any> = []
+    insAttrData: Array<any> = []
+    insOrder: Array<any> = []//记顺序
+    ind: number = -1
+    selTableInfo: Array<any> = []
+    allTh: Array<any> = []
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -242,7 +258,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
-        if (this.tabInfos && this.tabInfos != undefined) {
+        if (this.tabInfos && this.tabInfos != undefined && this.tabInfos != '') {
             this.data = [{
                 "attributesGroupID": 0,
                 "attributesGroupName": '',
@@ -260,6 +276,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 "level": '',
                 "moduleID": ''
             }]
+            this.isOninit = 2
             this.moduleInstance = []
             this.show = 2
             this.newModInsFlag = 1
@@ -267,6 +284,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.topoGraphSelected = null
             this.moduleOrInstance = 'module'
             this.type = 'viewModule'
+            this.relaSelRow = ''
+            this.editRelaFlag = false
             this.showData()
             this.cancelEdit()
             this.getModuleRale()
@@ -277,9 +296,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAllRelaGroup()
             this.upFile1 = false
             this.upFile2 = false
-            this.show = 2
             this.selectPage = 1
             this.editRelaFlag = false
+        } else if (this.tabInfos == '' || this.tabInfos == undefined || !this.tabInfos) {
+            this.isOninit = 1
         }
     }
 
@@ -660,7 +680,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.saveInsArr = {}
         } else {
             for (let eve of event) {
-                arr.push(eve['id'])
+                arr.push(eve['data']['ID'])
             }
             this.saveInsArr[event[0]['ralationshipID']] = arr
         }
@@ -769,14 +789,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //删除行
     removeModelRow(sel: any) {
-        for (let i = 0; i < this.data.length; i++) {
-            if (this.data[i]['attributesID'] == sel.attributesID) {
-                this.data.splice(i, 1);
-                this.data.forEach(function (arr, i) {
-                    arr['level'] = i + 1
-                })
-            }
-        }
+        // for (let i = 0; i < this.data.length; i++) {
+        //     if (this.data[i]['attributesID'] == sel.attributesID) {
+        //         this.data.splice(i, 1);
+        //         this.data.forEach(function (arr, i) {
+        //             arr['level'] = i + 1
+        //         })
+        //     }
+        // }
+        this.data.splice(sel['level'] - 1, 1)
+        this.data.forEach(function (arr, i) {
+            arr['level'] = i + 1
+        })
 
     }
 
@@ -1249,7 +1273,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     relaTab(ind: number) {
         //ind为1是表格展示
         this.getModuleRale();
-        ind == 1 ? this.relaTabFlag = 1 : this.relaTabFlag = 2, this.editRelaFlag = false
+        ind == 1 ? this.relaTabFlag = 1 : this.relaTabFlag = 2, this.editRelaFlag = false, this.editRelaFlag = false, this.relaSelRow = ''
     }
 
 
@@ -1322,7 +1346,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
             }
         })
-        // console.log(this.relaIns)
+        console.log(this.relaIns)
     }
 
 
@@ -1333,7 +1357,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("删除实例成功", "模型实例");
-                    this.getmoduleInstance()
+                    console.log(this.curPage)
+                    this.pageChange(this.curPage)
                 } else {
                     toastr["error"](data['message'], "模型实例");
                 }
@@ -1388,10 +1413,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     toastr["success"]("修改实例成功", "模型实例");
                     $('#editModalInstance').modal('hide')
                     this.showData()
-                    this.selectPage = curP
                     this.curPage = curP
-                    this.getmoduleInstance()
-
+                    this.pageChange(curP)
                     this.editModuleIns = {}
                 } else {
                     toastr["error"](data['message'], "模型实例");
@@ -1412,10 +1435,30 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.editAttrInsRela = data['data']
                 for (let attIns of this.editAttrInsRela) {
                     let arr = []
-                    for (let i = 0; i < attIns['instance'].length; i++) {
-                        arr[i] = attIns['instance'][i]['id']
+                    if (attIns['instance'] == []) {
+                        this.saveInsArr[attIns['ralationshipID']] = ''
+                        attIns.instance = {
+                            data: {
+                                ID: ''
+                            }
+                        }
+
+                    } else {
+                        for (let i = 0; i < attIns['instance'].length; i++) {
+                            arr[i] = attIns['instance'][i]['id']
+                            // attIns['instance']['data']['ID'] = attIns['instance'][i]['id']
+                            attIns.instance[i] = {
+                                data: {
+                                    ID: attIns['instance'][i]['id']
+                                },
+                                name: attIns['instance'][i]['name'],
+                                ralationshipID: attIns['instance'][i]['ralationshipID']
+                            }
+                        }
+                        let id = attIns['ralationshipID']
+                        this.saveInsArr[id] = arr
+                        console.log(this.saveInsArr)
                     }
-                    this.saveInsArr[attIns['ralationshipID']] = arr
                 }
             }
         })
@@ -1436,18 +1479,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //删除实例
-    delInstance(id: number) {
-        console.log(this.curPage, '+++', this.selectPage)
+    delInstance(id: number, ind: number) {
         let curP = this.selectPage
         if (confirm('确定删除该实例？')) {
             let url = 'instance/deleteInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("删除实例成功", "模型实例");
-                    this.selectPage = curP
-                    this.curPage = curP
+                    if (ind % 10 == 1) {
+                        this.pageChange(curP - 1)
+                    }
+                    this.curPage = curP - 1
                     this.showData()
-                    this.getmoduleInstance()
                 } else {
                     toastr["error"](data['message'], "模型实例");
                     return false
@@ -1604,5 +1647,104 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //实例引用选择 key：instanceColumnName  value：选中的ins id
     changeRef(row: any) {
         console.log(this.selRef)
+    }
+
+    //获取实例信息 双击后调用
+    getSelIns(data: any) {
+        $('#editModalInstance').modal('hide')
+        console.log(data)
+        this.insAttrData = data.data
+        this.getAttrData(data.moduleID)
+        let param = {
+            ID: data.data.ID,
+            名称: data.name,
+            moduleID: data.moduleID
+        }
+        this.getInsInfo(param)
+        this.insOrder.push(param)
+        this.ind += 1
+        $('#relaDetail').modal('show')
+    }
+    //子发送来的双击row的id
+    getInsInfo(data: any) {
+        console.log(data)
+        this.selRowID = data.ID
+        this.selRowName = data['名称']
+        this.selModuleID = data.moduleID
+        console.log(this.selRowID)
+        this.getAttrGroup()
+        this.getInsRela(this.selModuleID, this.selRowID)
+    }
+
+    //获取实例关系
+    getInsRela(moduleID: string, insID: string) {
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.InsRela = data['data']
+                for (let arr of this.InsRela) {
+                    if (arr['instance'].length > 0) {
+                        for (let insArr of arr['instance']) {
+                            let obj1 = {}
+                            let obj2 = {}
+                            obj1[arr.ralationshipID] = this.findInsByIds(arr['ralationshipedRelaModuleID'], insArr['id'])
+                            obj2[arr.ralationshipID] = this.getAttrData(arr['ralationshipedRelaModuleID'])
+                            this.selTableInfo.push(obj1)
+                            this.allTh.push(obj2)
+                        }
+                    }
+                }
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+
+            }
+        })
+
+    }
+
+    //获取模型下数据 获取th
+    getAttrData(moduleID: string) {
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.attrData = data['data'];
+                return data['data'];
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+
+        });
+        // this.data = data['data'];
+    }
+
+
+
+    //根据模型id查实例
+    findInsByIds(moduleID: string, insID: string) {
+        let url = 'instance/queryInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&pageSize=99999&pageNum=1'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                return data['data']['resultSet']
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+        })
+        // console.log(this.relaIns)
+    }
+
+
+    //返回记住顺序
+    backIns(preInd: number) {
+        //判断顺序变量长度 为0说明要展示当前模型下实例 不为0继续查非当前下模型实例
+        if (this.insOrder.length == 0) {
+            $('#relaDetail').modal('hide')
+            $('#editModalInstance').modal('show')
+        } else {
+            this.getInsInfo(this.insOrder[preInd])
+            this.insOrder.splice(preInd, 1)
+        }
     }
 }

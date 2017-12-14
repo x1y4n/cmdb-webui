@@ -161,3 +161,39 @@ th{
 .iconss{
     cursor:pointer;zoom: 42%;position: absolute;right:80px;
 }
+.modal-div{
+    box-shadow:2px 2px 8px #d6cdcd;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);
+    margin-bottom:10px
+}
+.modal-div-title{
+    box-shadow:2px 2px 8px #d6cdcd;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: larger;
+}
+.modal-title-span{
+    display: inline-block;text-indent: 10px
+
+}
+.span-tab{
+    display: inline-block;margin: 5px 5px;
+    padding-right:10px
+}
+.span-title{
+    line-height:34px;display: inline-block;font-size: larger;font-weight: 600;padding: 2px 15px 2px 15px;cursor: pointer
+}
+.active-title{
+    border-bottom: 2px solid #0077D2;
+    
+}
+.attr-div{    
+    font-size: medium;
+    margin: 15px auto;
+}
+.attr-span-left{
+    display: inline-block;
+    width: 30%;
+    text-align: right;
+}
+.attr-span-right{
+    display: inline-block;
+    width: 67%;
+    text-align: left;
+}

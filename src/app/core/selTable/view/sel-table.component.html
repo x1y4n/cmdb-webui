@@ -1,25 +1,31 @@
 <div class="portlet-body" style="padding:10px">
-    <div class="input-group">
+    <div style="float:left" class="input-group">
         <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> {{title}}</span>
         <select class="bs-select form-control" style="width:230px" [(ngModel)]='selRole' (change)='addOption()'>
-        <option value='000'> 请选择{{selTitle}}</option>
+        <option value='000'> 无</option>
         <option *ngFor='let opns of all' [value]="opns.data.ID">{{opns['name']}}</option>
     </select>
     </div>
-
+    <div style="float:left;width: 40%;height: 34px;line-height: 34px;padding-left: 30px;">(关联模型：{{name}})</div>
 
 </div>
+<div style="clear:both"></div>
 <div>
-    <span class="tag label label-info span-tab" *ngFor='let seltab of seled'>{{seltab['name']}} <i class="glyphicon glyphicon-remove" (click)='delSelTab(seltab)'></i></span>
+    <div style="float:left;position:relative;top:30px">
+        <span style="width:25px;display:block;margin-bottom: 7px" class="tag label label-info span-tab" *ngFor='let seltab of seled'> <i class="glyphicon glyphicon-remove" (click)='delSelTab(seltab)'></i></span>
+
+    </div>
+    <table style="float:left" *ngIf='selTableInfo && selTableInfo.length>0'>
+        <tbody>
+            <tr>
+                <th style="padding:5px;background-color:#ddd" *ngFor='let th of allTh'>{{th}}</th>
+            </tr>
+            <tr (dblclick)='showDetail(ins)' *ngFor='let ins of selTableInfo'>
+                <td *ngFor='let th of allTh'> {{ins['data'][th]}}</td>
+            </tr>
+        </tbody>
+    </table>
+
 
 </div>
-<table *ngIf='selTableInfo && selTableInfo.length>0'>
-    <tbody>
-        <tr>
-            <th style="padding:5px;background-color:#ddd" *ngFor='let th of allTh'>{{th}}</th>
-        </tr>
-        <tr (dblclick)='showDetail(ins)' *ngFor='let ins of selTableInfo'>
-            <td *ngFor='let th of allTh'> {{ins['data'][th]}}</td>
-        </tr>
-    </tbody>
-</table>
+<div style="clear:both"></div>

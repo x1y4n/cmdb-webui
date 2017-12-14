@@ -121,6 +121,15 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
         // });
         this.searchModel()
+        this.ulShowF1 = 0
+        this.ulShowF2 = 0
+        this.selectParID = ''
+        this.selectCateID = ''
+        this.selectModelID = ''
+        this.tabInfos = ''
+        this.tabChange.emit(this.tabInfos)
+
+
         toastr.options = {
             "closeButton": true,
             "debug": true,
@@ -176,30 +185,57 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-                for (let group of this.tabs) {
-                    if (group['Children'] != []) {
-                        //获取第一个组下的第一个模型id 第一组下没就找第二组
-                        for (let modgroup of group['Children']) {
-                            if (modgroup['Children'] != []) {
-                                this.tabInfos = modgroup['Children'][0]['moduleID']
-                                this.selectModelID = this.tabInfos
-                                this.ulShowF1 = 1
-                                this.ulShowF2 = 1
-                                this.selectCateID = modgroup.CategoryID
-                                this.selectParID = group.ParentCategoryID
-                                this.tabChange.emit(this.tabInfos)
-                                return
+                if (this.keyword != '') {
+                    for (let group of this.tabs) {
+                        if (group['Children'] != []) {
+                            //获取第一个组下的第一个模型id 第一组下没就找第二组
+                            for (let modgroup of group['Children']) {
+                                if (modgroup['Children'] != []) {
+                                    this.tabInfos = ''
+                                    this.tabInfos = modgroup['Children'][0]['moduleID']
+                                    this.selectModelID = this.tabInfos
+                                    this.ulShowF1 = 1
+                                    this.ulShowF2 = 1
+                                    this.selectCateID = modgroup.CategoryID
+                                    this.selectParID = group.ParentCategoryID
+                                    this.tabChange.emit(this.tabInfos)
+                                }
                             }
                         }
                     }
+                } else {
+                    this.ulShowF1 = 0
+                    this.ulShowF2 = 0
+                    this.tabInfos = ''
+                    this.selectParID = ''
+                    this.selectCateID = ''
+                    this.selectModelID = ''
                 }
-                this.ulShowF1 = 0
-                this.ulShowF2 = 0
-                this.tabInfos = ''
-                this.selectParID = ''
-                this.selectCateID = ''
-                this.selectModelID = ''
-                this.keyword = ''
+                // for (let group of this.tabs) {
+                //     if (group['Children'] != []) {
+                //         //获取第一个组下的第一个模型id 第一组下没就找第二组
+                //         for (let modgroup of group['Children']) {
+                //             if (modgroup['Children'] != []) {
+                //                 this.tabInfos = ''
+                // this.tabInfos = modgroup['Children'][0]['moduleID']
+                // this.selectModelID = this.tabInfos
+                // this.ulShowF1 = 0
+                // this.ulShowF2 = 0
+                // this.selectCateID = modgroup.CategoryID
+                // this.selectParID = group.ParentCategoryID
+                // this.tabChange.emit(this.tabInfos)
+                // return
+                // }
+                // }
+                //     }
+                // }
+                // this.ulShowF1 = 0
+                // this.ulShowF2 = 0
+                // this.tabInfos = ''
+                // this.selectParID = ''
+                // this.selectCateID = ''
+                // this.selectModelID = ''
+                // this.keyword = ''
             } else {
                 console.log('接口不通啦')
             }
@@ -399,7 +435,12 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         $('#newOrEditModal').modal('hide')
                         toastr["success"]("保存模型成功", "新建模型");
                         this.modelInfo = {}
-                        this.searchModel('')
+                        this.searchModel()
+                        this.selectParID = data.data['parentCategoryID']
+                        this.selectCateID = data.data['categoryID']
+                        this.selectModelID = data.data['moduleID']
+                        this.tabInfos = data.data['moduleID']
+                        this.tabChange.emit(this.tabInfos)
                     } else {
                         toastr["error"](data['message'], "新建模型");
 
@@ -421,7 +462,12 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                             toastr["success"]("保存模型成功", "新建模型");
                             $('#newOrEditModal').modal('hide')
                             this.modelInfo = {}
-                            this.searchModel('')
+                            this.searchModel()
+                            this.selectParID = data.data['parentCategoryID']
+                            this.selectCateID = data.data['categoryID']
+                            this.selectModelID = data.data['moduleID']
+                            this.tabInfos = data.data['moduleID']
+                            this.tabChange.emit(this.tabInfos)
                         } else {
                             toastr["error"](data['message'], "新建模型");
 
@@ -539,6 +585,13 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 if (data["code"] == "000000") {
                     toastr["success"]("删除成功", "模型分组");
                     this.searchModel()
+                    this.ulShowF1 = 0
+                    this.ulShowF2 = 0
+                    this.selectParID = ''
+                    this.selectCateID = ''
+                    this.selectModelID = ''
+                    this.tabInfos = ''
+                    this.tabChange.emit(this.tabInfos)
                 } else {
                     toastr["error"](data['message'], "模型分组");
                 }
@@ -600,11 +653,11 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
         this.hoverModel = tab3.moduleID;
     }
 
- 
 
-    mouseoutf(){
+
+    mouseoutf() {
         console.log('aaaaa')
-         this.hoverModel = ''
+        this.hoverModel = ''
         this.hoverID = ''
     }
 

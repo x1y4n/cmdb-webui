@@ -82,7 +82,7 @@ export class CmdbIconNavComponent implements OnInit {
 
     //获取所有图标组及图标
     getAllIcon() {
-        if (this.selectID == '') {
+        if (this.selectID == undefined || this.selectID == '') {
             let url = 'moduleImage/getModuleImageList.do?imageName=' + ''
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
@@ -97,7 +97,7 @@ export class CmdbIconNavComponent implements OnInit {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.allIcon = data['data']
-                    this.tabClick(this.iconInfo[this.selectID])
+                    this.tabClick(this.iconInfo['tabInfo'])
                 }
             })
         }
@@ -128,6 +128,7 @@ export class CmdbIconNavComponent implements OnInit {
                     $('#newIconGounp').modal('hide')
                     toastr["success"]("新建图标组成功", "图标组");
                     this.getAllIcon()
+                    this.tabClick(this.iconInfo['tabInfo'])
                     this.name = ''
                 } else {
                     $('#newIconGounp').modal('hide')
@@ -143,6 +144,7 @@ export class CmdbIconNavComponent implements OnInit {
                     $('#editIconGounp').modal('hide')
                     toastr["success"]("修改组名成功", "图标组");
                     this.getAllIcon()
+                    this.tabClick(this.iconInfo['tabInfo'])
                     this.name = ''
                     this.editID = ''
                 } else {
@@ -163,6 +165,7 @@ export class CmdbIconNavComponent implements OnInit {
                 if (data['code'] == '000000') {
                     toastr["success"]("删除组成功", "图标组");
                     this.getAllIcon()
+                    this.tabClick(this.iconInfo['tabInfo'])
                 } else {
                     toastr["error"](data['message'], "图标组");
                 }

@@ -27,7 +27,7 @@
                 <!--tree start-->
                 <!--tab1第一层-->
                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
-                    <a href="javascript:;" (mouseover)='hoverTab12(1,tab1)' class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
+                    <a (mouseover)='hoverTab12(1,tab1)' class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                         (click)='togglePar(tab1.ParentCategoryID)'>
                                     <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
                                     <span class="title">{{tab1.ParentCategoryName}}</span>

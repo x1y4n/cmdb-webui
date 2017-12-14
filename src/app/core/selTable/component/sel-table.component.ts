@@ -14,6 +14,9 @@ export class SelTableComponent implements OnInit, OnChanges {
 
     @Output()
     selOption: EventEmitter<any> = new EventEmitter<any>()
+    @Output()
+    selIns: EventEmitter<any> = new EventEmitter<any>()
+
 
 
     //全部下拉数据
@@ -32,6 +35,8 @@ export class SelTableComponent implements OnInit, OnChanges {
     selTitle: string = ''
     @Input()
     title: string = ''
+    @Input()
+    name: string = ''
 
 
     //表头th
@@ -58,7 +63,7 @@ export class SelTableComponent implements OnInit, OnChanges {
     addOption() {
         // console.log(this.selRole)
         for (let tab of this.seled) {
-            if (tab['name'] == this.selRole) {
+            if (tab.data.ID == this.selRole) {
                 this.selRole = '000'
                 return false
             }
@@ -107,11 +112,11 @@ export class SelTableComponent implements OnInit, OnChanges {
         }
     }
 
-    ngOnChanges(SimpleChange: SimpleChange) {
+    ngOnChanges() {
 
         console.log(this.all)
         //带过来的数据默认显示
-        if (this.seled && this.seled.length > 0) {
+        if (this.seled != undefined && this.seled.length != 0) {
             for (let sel of this.seled) {
                 for (let allInfo of this.all) {
                     if (sel.name == allInfo.name) {
@@ -122,7 +127,7 @@ export class SelTableComponent implements OnInit, OnChanges {
             }
         }
 
-        if (this.all && this.all.length > 0) {
+        if (this.all != undefined && this.all.length != 0) {
 
             let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.all[0].moduleID
             // this.moduleID = data.moduleID
@@ -158,6 +163,6 @@ export class SelTableComponent implements OnInit, OnChanges {
 
     //显示实例数据
     showDetail(row: any) {
-        console.log(row)
+        this.selIns.emit(row)
     }
 }
