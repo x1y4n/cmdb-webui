@@ -1762,15 +1762,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             return
         }
         //判断顺序变量长度 为0说明要展示当前模型下实例 不为0继续查非当前下模型实例
-        if (this.insOrder.length == 0) {
+
+        if (this.ind == 1) {
+            // this.getInsInfo(this.insOrder[this.ind - 1])
+            // this.insOrder.splice(this.ind - 1, 1)
             $('#relaDetail').modal('hide')
             $('#editModalInstance').modal('show')
             this.newModInsFlag = 1
             this.ind = 0
+
         } else {
             this.ind = this.ind - 1
             this.getInsInfo(this.insOrder[this.ind - 1])
             this.insOrder.splice(this.ind - 1, 2)
         }
+
     }
 }
