@@ -75,7 +75,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     //icon分组Info
     iconGroupInfo: string
     //icon组ID
-    iconGroupID: string
+    iconGroupID: string = ''
     //组内icon
     iconInGroup: Array<any> = []
 
@@ -615,7 +615,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     //获取所有icon
     getIcons() {
         this.iconInGroup = []
-        if (this.iconGroupID != '') {
+        if (this.iconGroupID != undefined) {
             let url = 'moduleImage/getModuleImageList.do?imageGroupID=' + this.iconGroupID
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {

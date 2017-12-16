@@ -197,8 +197,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 if (data["code"] == "000000") {
                     this.keywords = ''
                     this.totalPage = data['data'].pageCount
-                    this.curPage = data['data'].curPage
-                    this.selectPage = data['data'].curPage
+                    this.curPage = data['data'].pageNum
+                    this.selectPage = data['data'].pageNum
                     this.data = data['data']['resultSet']
                 } else {
                     toastr["error"](data['message'], '提示：');

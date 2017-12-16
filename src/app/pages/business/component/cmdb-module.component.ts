@@ -216,9 +216,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     InsRela: Array<any> = []
     insAttrData: Array<any> = []
     insOrder: Array<any> = []//记顺序
-    ind: number = -1
-    selTableInfo: Array<any> = []
-    allTh: Array<any> = []
+    ind: number = 0
+    selTableInfo: any = {}
+    allTh: any = []
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -1280,8 +1280,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //模型实例页分页
     pageChange(selectPage: any) {
-        this.selectPage = Number(selectPage);
-        this.getmoduleInstance()
+        if (selectPage != undefined) {
+            this.selectPage = Number(selectPage);
+            this.getmoduleInstance()
+
+        }
     }
 
     //获取模型实例数据表
@@ -1297,7 +1300,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.moduleInst = data['data']
                 this.moduleInstance = data['data']['resultSet']
                 this.totalPage = data['data'].pageCount
-                this.curPage = data['data'].curPage
+                this.curPage = data['data'].currPage
             }
         })
         // }
@@ -1414,7 +1417,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     $('#editModalInstance').modal('hide')
                     this.showData()
                     this.curPage = curP
-                    this.pageChange(curP)
+                    // this.pageChange(curP)
                     this.editModuleIns = {}
                 } else {
                     toastr["error"](data['message'], "模型实例");
@@ -1429,6 +1432,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.editModuleIns = {}
         this.newModInsFlag = 1
         this.validInsFlag = ''
+        this.ind = 0
+        this.selTableInfo = {}
+        this.allTh = {}
+        this.insOrder = []
         let url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + ins['ID']
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
@@ -1651,6 +1658,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //获取实例信息 双击后调用
     getSelIns(data: any) {
+        this.newModInsFlag = 1
+        this.ind = 0
         $('#editModalInstance').modal('hide')
         console.log(data)
         this.insAttrData = data.data
@@ -1666,6 +1675,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         $('#relaDetail').modal('show')
     }
     //子发送来的双击row的id
+    clickInsInfo(data: any) {
+        let param = {
+            ID: data.ID,
+            名称: data['名称'],
+            moduleID: data.moduleID
+        }
+        this.insOrder.push(param)
+        this.ind += 1
+        this.getInsInfo(param)
+    }
+    //得到点进去的实例信息
     getInsInfo(data: any) {
         console.log(data)
         this.selRowID = data.ID
@@ -1678,19 +1698,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //获取实例关系
     getInsRela(moduleID: string, insID: string) {
+        let curThis = this
         let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.InsRela = data['data']
-                for (let arr of this.InsRela) {
+                curThis.InsRela = data['data']
+                for (let arr of curThis.InsRela) {
                     if (arr['instance'].length > 0) {
                         for (let insArr of arr['instance']) {
-                            let obj1 = {}
-                            let obj2 = {}
-                            obj1[arr.ralationshipID] = this.findInsByIds(arr['ralationshipedRelaModuleID'], insArr['id'])
-                            obj2[arr.ralationshipID] = this.getAttrData(arr['ralationshipedRelaModuleID'])
-                            this.selTableInfo.push(obj1)
-                            this.allTh.push(obj2)
+                            let param1 = curThis.findInsByIds(arr['ralationshipedRelaModuleID'], insArr['id'], arr.ralationshipID)
+                            let param2 = curThis.getAttrData(arr['ralationshipedRelaModuleID'], arr.ralationshipID)
                         }
                     }
                 }
@@ -1704,12 +1721,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //获取模型下数据 获取th
-    getAttrData(moduleID: string) {
+    getAttrData(moduleID: string, relaID?: string) {
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.attrData = data['data'];
-                return data['data'];
+                if (relaID != undefined) {
+
+                    let obj = {}
+                    this.allTh[relaID] = data['data']
+                }
 
             } else {
                 toastr["error"](data['message'], '提示：');
@@ -1722,12 +1743,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //根据模型id查实例
-    findInsByIds(moduleID: string, insID: string) {
+    findInsByIds(moduleID: string, insID: string, relaID: string) {
         let url = 'instance/queryInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&pageSize=99999&pageNum=1'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                return data['data']['resultSet']
-
+                this.selTableInfo[relaID] = data['data']['resultSet']
             } else {
                 toastr["error"](data['message'], '提示：');
             }
@@ -1737,14 +1757,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //返回记住顺序
-    backIns(preInd: number) {
+    backIns() {
+        if (this.ind < 0) {
+            return
+        }
         //判断顺序变量长度 为0说明要展示当前模型下实例 不为0继续查非当前下模型实例
         if (this.insOrder.length == 0) {
             $('#relaDetail').modal('hide')
             $('#editModalInstance').modal('show')
+            this.newModInsFlag = 1
+            this.ind = 0
         } else {
-            this.getInsInfo(this.insOrder[preInd])
-            this.insOrder.splice(preInd, 1)
+            this.ind = this.ind - 1
+            this.getInsInfo(this.insOrder[this.ind - 1])
+            this.insOrder.splice(this.ind - 1, 2)
         }
     }
 }

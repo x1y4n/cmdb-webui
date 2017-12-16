@@ -1,7 +1,7 @@
 import { Component, Input, Output, OnInit, EventEmitter, OnChanges, SimpleChanges, SimpleChange } from '@angular/core';
 
 @Component({
-    
+
     selector: 'zork-paging',
     templateUrl: './../view/zork-paging.component.html',
     styleUrls: ['./../view/style.css']
@@ -24,15 +24,15 @@ export class ZorkPagingComponent implements OnInit, OnChanges {
 
     endNum: number;
 
-    
+
     @Input()
     length: number;
 
     ngOnInit() {
-        if(this.currPage == null) {
+        if (this.currPage == null) {
             this.currPage = this.begin == null ? 1 : this.begin;
         }
-        
+
         this.beginNum = this.begin;
         if (this.length == null) {
             this.length = this.end - this.begin > 5 ? 5 : this.end - this.begin;
@@ -99,15 +99,15 @@ export class ZorkPagingComponent implements OnInit, OnChanges {
         this.change.emit(this.currPage);
     }
 
-    pageClick(num:number) {
+    pageClick(num: number) {
         this.currPage = num;
         this.emitChange()
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        let lengthChange:SimpleChange = changes['length'];
+        let lengthChange: SimpleChange = changes['length'];
         if (lengthChange != null && lengthChange.currentValue != lengthChange.previousValue) {
-            if(this.currPage == null) {
+            if (this.currPage == null) {
                 this.currPage = this.begin == null ? 1 : this.begin;
             }
             this.beginNum = this.begin;
@@ -117,18 +117,18 @@ export class ZorkPagingComponent implements OnInit, OnChanges {
             this.endNum = this.beginNum + this.length - 1;
         }
 
-        let currChange:SimpleChange = changes['currPage'];
-        if(currChange != null && currChange.currentValue != currChange.previousValue) {
+        let currChange: SimpleChange = changes['currPage'];
+        if (currChange != null && currChange.currentValue != undefined && currChange.currentValue != currChange.previousValue) {
             this.pageClick(currChange.currentValue);
             let curVal = currChange.currentValue;
-            if(curVal == 1 || curVal < this.length) {
+            if (curVal == 1 || curVal < this.length) {
                 this.beginNum = this.begin;
                 this.endNum = this.beginNum + this.length - 1;
-            }else if(curVal > this.length){
+            } else if (curVal > this.length) {
                 this.beginNum = curVal - this.length + 1;
                 this.endNum = curVal;
             }
-            
+
         }
     }
 }

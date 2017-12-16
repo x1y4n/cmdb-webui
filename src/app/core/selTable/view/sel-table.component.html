@@ -11,16 +11,16 @@
 </div>
 <div style="clear:both"></div>
 <div>
-    <div style="float:left;position:relative;top:30px">
+    <div style="float:left;position:relative;top:35px">
         <span style="width:25px;display:block;margin-bottom: 7px" class="tag label label-info span-tab" *ngFor='let seltab of seled'> <i class="glyphicon glyphicon-remove" (click)='delSelTab(seltab)'></i></span>
 
     </div>
-    <table style="float:left" *ngIf='selTableInfo && selTableInfo.length>0'>
+    <table style="margin-top:5px;float:left" *ngIf='selTableInfo && selTableInfo.length>0'>
         <tbody>
             <tr>
-                <th style="padding:5px;background-color:#ddd" *ngFor='let th of allTh'>{{th}}</th>
+                <th style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;" *ngFor='let th of allTh'>{{th}}</th>
             </tr>
-            <tr (dblclick)='showDetail(ins)' *ngFor='let ins of selTableInfo'>
+            <tr (dblclick)='showDetail(ins)' title="双击查看实例详情" style="cursor:pointer" *ngFor='let ins of selTableInfo'>
                 <td *ngFor='let th of allTh'> {{ins['data'][th]}}</td>
             </tr>
         </tbody>
