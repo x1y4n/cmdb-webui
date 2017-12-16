@@ -1423,6 +1423,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     $('#editModalInstance').modal('hide')
                     this.showData()
                     this.curPage = curP
+                    this.getmoduleInstance()
                     // this.pageChange(curP)
                     this.editModuleIns = {}
                 } else {
