@@ -62,17 +62,17 @@
                         <tbody>
                             <tr *ngFor='let i=index;let row of data'>
                                 <td> {{i+1}} </td>
-                                <td> {{row.attributesName}} </td>
+                                <td [title]='row.attributesName'> {{row.attributesName}} </td>
                                 <td> {{row.attributesType=='STRING'?'短文本':row.attributesType=='LONGSTRING'?'长文本':row.attributesType=='INTEGER'?'整数':row.attributesType=='DECIMAL'?'小数':row.attributesType=='TEXT'?'文章':row.attributesType=='BOOLEAN'?'布尔':row.attributesType=='DATE'?'日期':row.attributesType=='OPTION'?'下拉菜单':row.attributesType=='REFERENCE'?'引用':''}}
                                 </td>
                                 <td> {{row.attributesGroupName}} </td>
                                 <td> {{row.level}} </td>
                                 <td> <input type='checkbox' name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
-                                    /> </td>
+                                        [disabled]='show==1' /> </td>
                                 <td> <input type='checkbox' name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true'
-                                    /> </td>
+                                        [disabled]='show==1' /> </td>
                                 <td> <input type='checkbox' name='issable' [(ngModel)]='row.issable' checked='row.issable==true'
-                                    /> </td>
+                                        [disabled]='show==1' /> </td>
                             </tr>
                         </tbody>
                     </table>
@@ -124,12 +124,14 @@
                                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.ralationshipTypeName}} </td>
                                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.ralationshipGroupName}} </td>
                                 <td *ngIf='data.ralationshipID==relaSelRow'>
-                                    <select style="width:90px;height:25px;margin-top:-4px" class="input-inline" [(ngModel)]='ralationshipTypeID' name="ralationGroupType">
+                                    <select style="width: 70px;height:25px;margin-top:-4px;text-indent: 10px;" class="input-inline" [(ngModel)]='ralationshipTypeID'
+                                        name="ralationGroupType">
                                         <option *ngFor='let rela of allRelaData' [value]="rela.ralationshipTypeID"> {{rela.ralationshipTypeName}} </option>
                                     </select>
                                 </td>
                                 <td *ngIf='data.ralationshipID==relaSelRow'>
-                                    <select style="width:90px;height:25px;margin-top:-4px" class="input-inline" [(ngModel)]='ralationshipGroupID' name="ralationshipType">
+                                    <select style="width:90px;height:25px;margin-top:-4px;text-indent: 5px;" class="input-inline" [(ngModel)]='ralationshipGroupID'
+                                        name="ralationshipType">
                                         <option *ngFor='let group of allRelaGroup' [value]="group.ralationshipGroupID"> {{group.ralationshipGroupName}} </option>
                                     </select>
                                 </td>
@@ -181,7 +183,7 @@
                             <tr>
                                 <th style="text-align:center;min-width:64px"> 操作 </th>
                                 <th style="text-align:center"> 序号 </th>
-                                <th *ngFor='let mIName of this.data' style="text-align:center"> {{mIName.attributesName}} </th>
+                                <th *ngFor='let mIName of this.data' [title]='mIName.attributesName' style="text-align:center"> {{mIName.attributesName}} </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -193,7 +195,7 @@
                                     <!--<i style="cursor:pointer" (click)="editInstance(cont)" data-toggle="modal" data-target="#editModalInstance" class="glyphicon glyphicon-edit"> </i>-->
                                     <!--<i style="cursor:pointer" (click)="delInstance(cont['ID'])" class="glyphicon glyphicon-remove"> </i></td>-->
                                     <td> {{(moduleInst['currPage']-1)*10+i+1}} </td>
-                                    <td *ngFor='let name of this.moduleInstanceName'> {{cont[name]}} </td>
+                                    <td *ngFor='let name of this.moduleInstanceName' [title]='cont[name]'> {{cont[name]}} </td>
                             </tr>
                             <!--</ng-container>-->
                         </tbody>
@@ -226,9 +228,9 @@
                     <table class="table table-hover" id="editAttrTab">
                         <thead>
                             <tr style="text-align:center">
-                                <th style="text-align:center;width: 108px"> 操作 </th>
+                                <th style="text-align:center;width: 35px"> 操作 </th>
                                 <th style="text-align:center"> 属性名称 </th>
-                                <th style="text-align:center"> 属性类型 </th>
+                                <th style="text-align:center;width: 140px;"> 属性类型 </th>
                                 <th style="text-align:center"> 属性分组<i style="cursor:pointer" data-toggle="modal" data-target="#editAttrGroup" (click)='editAttrGroup()'
                                         class="glyphicon glyphicon-cog"></i> </th>
                                 <th style="text-align:center;width:80px"> 属性排序 </th>
@@ -251,12 +253,12 @@
                                     <i *ngIf="row.attributesName!='名称'" (click)='upRow(row,i)' style="cursor:pointer" class="glyphicon glyphicon-arrow-up"> </i>
                                     <i *ngIf="row.attributesName!='名称'" (click)='downRow(row,i)' style="cursor:pointer" class="glyphicon glyphicon-arrow-down"> </i>-->
                                 </td>
-                                <td> <input style="width:100px" [disabled]="row.attributesName=='名称'" type='text' name='attributesName'
+                                <td> <input style="width:90px" [disabled]="row.attributesName=='名称'" type='text' name='attributesName'
                                         maxLength="12" [(ngModel)]='row.attributesName' [title]='row.attributesName' (focus)='getPreName(row.attributesName,row.attributesType)'
                                         (blur)='getCurName(row.attributesName,row.attributesType)' required="required" /> </td>
                                 <td>
-                                    <select [disabled]="row.attributesName=='名称'" class="input-inline" style="height:25px" (change)='modChangeOpt(row)' name='attributesType'
-                                        [(ngModel)]='row.attributesType'>
+                                    <select [disabled]="row.attributesName=='名称'" class="input-inline" style="height:25px;width: 100px;" (change)='modChangeOpt(row)'
+                                        name='attributesType' [(ngModel)]='row.attributesType'>
                                     <option value="STRING">短文本</option>
                                     <option value="LONGSTRING">长文本</option>
                                     <option value="INTEGER">整数</option>

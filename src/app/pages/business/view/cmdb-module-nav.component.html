@@ -110,7 +110,7 @@
                                         <div class="input-group">
                                             <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型名称</span>
                                             <input class="form-control input-inline input-right2" type="text" name='moduleName' (focus)='flag1=true' (blur)='flag1=false'
-                                                maxLength="8" [(ngModel)]='modelInfo.moduleName' required="required" />
+                                                maxLength="8" [(ngModel)]='modelInfo.moduleName'  required="required" />
                                             <span class="span-input" style="display:inline-block;" *ngIf='flag1'>请输入8位内中英文数字和下划线</span>
                                         </div>
                                     </td>
@@ -175,7 +175,6 @@
                                         <div class="input-group">
                                             <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型图标</span>
                                             <select class="form-control input-inline input-right2" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName">
-                                                <option [selected]="iconGrID==''" value=""><<<---请选择图标--->>></option>
                                                 <option *ngFor="let groupInfo of iconGroupInfo" [selected]="groupInfo['imageGroupID']==iconGrID" [value]="groupInfo['imageGroupID']"> {{groupInfo['imageGroupName']}} </option>
                                             </select>
                                             <span class="span-input" style="display:inline-block;width:200px"> 已选择图标：{{this.iconName}} </span>

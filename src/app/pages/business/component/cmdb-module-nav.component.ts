@@ -358,8 +358,8 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             //新建
             this.modelTitle = '新建'
             this.iconSelID = ''
-            this.iconGrID = ''
-            this.iconGroupID = ''
+            this.iconGrID = '0'
+            this.iconGroupID = '0'
             this.iconName = '未选择图标'
             this.ParentCategoryID = ''
             this.getCategory()
@@ -406,6 +406,14 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
         }
 
     }
+
+    //验证用户输入
+    // checkmodule() {
+    //  (keyup) = 'checkmodule()'
+    //     console.log(this.modelInfo['moduleName'])
+    //     console.log(this.modelInfo['moduleName'].toString().length)
+    //     if(this.modelInfo['moduleName'].toString().length){}
+    // }
 
     //保存新建或编辑的model
     saveModel() {
