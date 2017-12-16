@@ -1671,6 +1671,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         console.log(data)
         this.insAttrData = data.data
         this.getAttrData(data.moduleID)
+        this.getAllRelaGroup(data.moduleID)
         let param = {
             ID: data.data.ID,
             名称: data.name,
@@ -1691,6 +1692,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.insOrder.push(param)
         this.ind += 1
         this.getInsInfo(param)
+        this.getAllRelaGroup(data.moduleID)
+
     }
     //得到点进去的实例信息
     getInsInfo(data: any) {
@@ -1773,6 +1776,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         if (this.ind == 1) {
             // this.getInsInfo(this.insOrder[this.ind - 1])
             // this.insOrder.splice(this.ind - 1, 1)
+            this.getAllRelaGroup(this.tabInfos)
             $('#relaDetail').modal('hide')
             $('#editModalInstance').modal('show')
             this.newModInsFlag = 1
@@ -1781,6 +1785,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             this.ind = this.ind - 1
             this.getInsInfo(this.insOrder[this.ind - 1])
+            this.getAllRelaGroup(this.insOrder[this.ind - 1]['moduleID'])
             this.insOrder.splice(this.ind - 1, 2)
         }
 

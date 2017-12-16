@@ -739,7 +739,9 @@
                         <button style="float:right" type="button" class="btn btn-default btn-sm blue-btn" (click)='backIns()'> 返回 </button>
                     </div>
                     <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
-                    <span (click)='newModInsFlag=2' [ngClass]="{'selRelaIns':newModInsFlag==2}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 关联模型 </span>
+                    <!--<span (click)='newModInsFlag=2' [ngClass]="{'selRelaIns':newModInsFlag==2}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 关联模型 </span>-->
+                    <span *ngFor='let relaTab of allRelaGroup' (click)='newModInsFlag=relaTab.ralationshipGroupID' [ngClass]="{'selRelaIns':newModInsFlag==relaTab.ralationshipGroupID}"
+                        style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px" [title]='relaTab.ralationshipGroupName'> {{relaTab.ralationshipGroupName}}</span>
                     <ng-container *ngIf='newModInsFlag==1'>
 
                         <div style="overflow-y:auto;height:510px">
@@ -756,12 +758,12 @@
                             </div>
                         </div>
                     </ng-container>
-                    <ng-container *ngIf='newModInsFlag==2'>
-                        <div>
-                            <ng-container>
-                                <div style="box-shadow:2px 2px 8px #d6cdcd;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
+                    <div style="box-shadow:2px 2px 8px #d6cdcd;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
+                        <ng-container *ngFor='let relaTab of allRelaGroup'>
+                            <ng-container *ngIf='newModInsFlag==relaTab.ralationshipGroupID'>
+                                <ng-container *ngFor='let rela of InsRela'>
                                     <div style="text-align: center;margin: 10px auto;font-size: medium;border: 1px solid #bfbfbf;padding-top: 10px;padding-bottom: 10px;width: 80%;"
-                                        *ngFor='let rela of InsRela'>
+                                        *ngIf='relaTab.ralationshipGroupID==rela.ralationshipGroupID'>
                                         <span class="rela-span">{{selRowName}}{{rela.direction=='上级'?'<--':'-->'}}{{rela.ralationshipTypeName}}{{rela.direction=='上级'?'<--':'-->'}}{{rela.ralationshipedRelaModule}}</span><br/>
                                         <div style="width:685px;overflow-x:auto;margin-top:5px">
                                             <table style="border: 1px solid #ddd;margin-left: 10px;" *ngIf='selTableInfo!=underfined'>
@@ -776,12 +778,12 @@
                                             </table>
                                         </div>
                                     </div>
-                                </div>
+                                </ng-container>
                             </ng-container>
-                        </div>
-                    </ng-container>
+                        </ng-container>
+                    </div>
+
                 </div>
             </div>
         </div>
     </div>
-</div>
