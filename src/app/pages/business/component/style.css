@@ -85,6 +85,10 @@
     padding-top: 9px;
     width: 110px;
     text-align: right;
+    overflow: hidden;
+    word-break: keep-all;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 .input-right2{
     width: 200px;margin-left: -2px
@@ -184,16 +188,15 @@ th{
     
 }
 .attr-div{    
-    font-size: medium;
     margin: 15px auto;
 }
 .attr-span-left{
     display: inline-block;
-    width: 30%;
+    width: 400px;
     text-align: right;
 }
 .attr-span-right{
     display: inline-block;
-    width: 67%;
-    text-align: left;
+    width: 400px;
+    text-indent: 5px
 }

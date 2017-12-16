@@ -380,7 +380,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //切换tab
     showOrNot(state: number) {
 
-        state == 1 ? this.showData() : state == 2 ? this.getModuleRale() : (this.curPage = 1, this.showData(), this.getmoduleInstance())
+        state == 1 ? this.showData() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : (this.curPage = 1, this.showData(), this.getmoduleInstance())
         this.show = state
         this.upFile1 = false
         this.upFile2 = false
@@ -392,8 +392,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //关系分组方法
     //获取所有关系分组
-    getAllRelaGroup() {
-        let url = 'ralationshipGroup/getRalationshipGroupList.do'
+    getAllRelaGroup(moduleID?: string) {
+        let url = ''
+        if (moduleID && moduleID != undefined) {
+            url = 'ralationshipGroup/getRalationshipGroupList.do?moduleID=' + moduleID
+        } else {
+            url = 'ralationshipGroup/getRalationshipGroupList.do'
+        }
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.allRelaGroup = data['data']
@@ -1316,6 +1321,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.newModuleIns = {
             "moduleID": this.tabInfos
         }
+        this.getAllRelaGroup(this.tabInfos)
         this.selOptions = []
         this.selRef = []
         this.relaIns = []
@@ -1433,6 +1439,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.newModInsFlag = 1
         this.validInsFlag = ''
         this.ind = 0
+        this.getAllRelaGroup(this.tabInfos)
         this.selTableInfo = {}
         this.allTh = {}
         this.insOrder = []
