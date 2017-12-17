@@ -1,4 +1,4 @@
-<div class="hor-menu pull-right" style="margin-right:50px">
+<div class="hor-menu pull-right" style="margin-right:50px;height:62px">
     <!--<ul class="nav navbar-nav">
         <li class="classic-menu-dropdown" routerLinkActive="active">
             <a data-hover="megamenu-dropdown" data-close-others="true">
@@ -6,20 +6,22 @@
     <!--<span class="username username-hide-on-mobile"> {{trueName}} </span>-->
     <!--<span class="glyphicon glyphicon-user"></span>-->
     <!--/</a>-->
-    <!--<ul class="dropdown-menu pull-right">-->
-    <!--<li>
-                    <a (click)="checkoutlog()">
-                        <i class="icon-key"></i>注销退出
+    <ul style="float:right">
+        <li>
+            <a href="#">
+                        <i class="icon-key"></i>{{this.userName}}
                     </a>
-                </li>-->
-    <!--<li>
-                    <a href="#responsive" data-toggle="modal">
-                        <i class="icon-user"></i>修改密码
+        </li>
+        <li>
+            <a (click)="checkoutlog()">
+                        <i class="icon-user"></i>退出
                     </a>
-                </li>
-            </ul>
-        </li>-->
-    <!--<li class="classic-menu-dropdown" routerLinkActive="active">
+        </li>
+    </ul>
+    <!--</li>
+    </ul>-->
+</div>
+<!--<li class="classic-menu-dropdown" routerLinkActive="active">
             <a data-hover="megamenu-dropdown" data-close-others="true">
                 <i class="glyphicon glyphicon-cog"></i>
             </a>
@@ -63,5 +65,5 @@
                 </li>
             </ul>
         </li>-->
-    <!--</ul>-->
-</div>
+<!--</ul>-->
+<!--</div>-->

@@ -11,34 +11,47 @@
                 <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(3)> 标签管理 </a>
             </li>
             <li [ngClass]="{'active':show==3}">
-                <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(4)> 标签库 </a>
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==4}" (click)=showOrNot(4)> 标签库 </a>
             </li>
         </ul>
     </div>
-    <div class="tab-content" [style.height.px]="tabHeight">
+    <div class="tab-content" [style.height.px]="tabHeight" style="width:100%">
         <!--组织管理-->
-        <div *ngIf='show==1' class="portlet light bordered" style="height:102%;box-shadow:2px 2px 8px #d6cdcd;overflow:auto">
-            <div class="portlet-body" style="padding:0px">
+        <div style="height:100%" *ngIf='show==1'>
+            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+                <div><span class="tab-span">组织管理</span></div>
 
             </div>
+            <cmdb-authority-sys></cmdb-authority-sys>
         </div>
         <!--角色管理-->
-        <div *ngIf='show==2' class="portlet light bordered" style="height:102%;box-shadow:2px 2px 8px #d6cdcd;overflow:auto">
-            <div class="portlet-body" style="padding:0px">
-
+        <div style="height:100%" *ngIf='show==2'>
+            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+                <div><span class="tab-span">角色管理</span></div>
+                <div style="text-align:  center;text-indent: -10px;">
+                    <button type="button" (click)='newRole()' data-target="#newOrEditModal" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                        style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
+                    <button type="button" (click)='editRole()' data-target="#newOrEditModal" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                        style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
+                    <button type="button" (click)='deleteRole()' data-target="#newOrEditModal" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                        style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
+                </div>
             </div>
+            <cmdb-authority-role></cmdb-authority-role>
         </div>
         <!--标签管理-->
-        <div *ngIf='show==1' class="portlet light bordered" style="height:102%;box-shadow:2px 2px 8px #d6cdcd;overflow:auto">
-            <div class="portlet-body" style="padding:0px">
-
+        <div style="height:100%" *ngIf='show==3'>
+            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+                <div><span class="tab-span">标签管理</span></div>
             </div>
+            <cmdb-authority-tab></cmdb-authority-tab>
         </div>
         <!--标签库-->
-        <div *ngIf='show==1' class="portlet light bordered" style="height:102%;box-shadow:2px 2px 8px #d6cdcd;overflow:auto">
-            <div class="portlet-body" style="padding:0px">
-                <select-input></select-input>
+        <div style="height:100%" *ngIf='show==4'>
+            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+                <div><span class="tab-span">标签库</span></div>
             </div>
+            <cmdb-authority-tabstory></cmdb-authority-tabstory>
         </div>
     </div>
 </div>

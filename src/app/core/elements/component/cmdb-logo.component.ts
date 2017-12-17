@@ -7,8 +7,7 @@ import { Component, OnInit, Input, OnChanges } from '@angular/core';
 })
 export class CmdbLogoComponent implements OnInit, OnChanges {
 
-    @Input()
-    width = '90px'
+
 
     tempWidth:string
 
@@ -18,7 +17,7 @@ export class CmdbLogoComponent implements OnInit, OnChanges {
     constructor() { }
 
     ngOnInit() { 
-        this.tempWidth = this.width;
+        // this.tempWidth = this.width;
         // this.resizeEvent = document.createEvent('Event');
         // this.resizeEvent.initEvent('resize') 
     }

@@ -556,7 +556,7 @@
                             style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> {{relaTab.ralationshipGroupName}}</span>
                         <ng-container *ngIf='newModInsFlag==1'>
                             <fieldset *ngFor='let gp of attrGroup' style="position: relative;border: #ddd 1px solid;box-shadow: 2px 2px 8px #d6cdcd;">
-                                <legend class="legends">{{gp.attributesGroupName}}</legend>
+                                <legend style="font-size: small" class="legends">{{gp.attributesGroupName}}</legend>
                                 <ng-container *ngFor='let row of this.data'>
                                     <ng-container [ngSwitch]="row.attributesGroupName">
                                         <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
@@ -618,7 +618,7 @@
                                     <div *ngIf='relaTab.ralationshipGroupID==rela.ralationshipGroupID'>
                                         <!--<div><span> ({{rela.ralationshipModule}})</span></div>-->
                                         <div>
-                                            <sel-table [title]="rela.ralationshipTypeName" [seled]='' [name]='rela.ralationshipModule' [all]='relaIns[rela.ralationshipModule]'
+                                            <sel-table [title]="rela.ralationshipTypeName" [seled]='' (selIns)='getSelIns($event)' [name]='rela.ralationshipModule' [all]='relaIns[rela.ralationshipModule]'
                                                 (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></sel-table>
                                         </div>
                                     </div>
@@ -652,7 +652,7 @@
                             style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px" [title]='relaTab.ralationshipGroupName'> {{relaTab.ralationshipGroupName}}</span>
                         <ng-container *ngIf='newModInsFlag==1'>
                             <fieldset *ngFor='let gp of attrGroup' style="position: relative;border: #ddd 1px solid;box-shadow: 2px 2px 8px #d6cdcd;">
-                                <legend class="legends">{{gp.attributesGroupName}}</legend>
+                                <legend style="font-size: small" class="legends">{{gp.attributesGroupName}}</legend>
                                 <ng-container *ngFor='let row of this.data'>
                                     <ng-container [ngSwitch]="row.attributesGroupName">
                                         <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
@@ -742,15 +742,15 @@
                     <div>
                         <button style="float:right" type="button" class="btn btn-default btn-sm blue-btn" (click)='backIns()'> 返回 </button>
                     </div>
-                    <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
+                    <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
                     <!--<span (click)='newModInsFlag=2' [ngClass]="{'selRelaIns':newModInsFlag==2}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 关联模型 </span>-->
                     <span *ngFor='let relaTab of allRelaGroup' (click)='newModInsFlag=relaTab.ralationshipGroupID' [ngClass]="{'selRelaIns':newModInsFlag==relaTab.ralationshipGroupID}"
-                        style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px" [title]='relaTab.ralationshipGroupName'> {{relaTab.ralationshipGroupName}}</span>
+                        style="font-weight: 600;font-size: medium;cursor:pointer;display:inline-block;padding:8px;margin-right:10px" [title]='relaTab.ralationshipGroupName'> {{relaTab.ralationshipGroupName}}</span>
                     <ng-container *ngIf='newModInsFlag==1'>
 
                         <div style="overflow-y:auto;height:510px">
                             <div *ngFor='let group of attrGroup' class="modal-div">
-                                <div style="padding-left:10px;height:34px;background-color:#d9d9d9"><span style="line-height:34px;font-size: medium;">{{group.attributesGroupName}}</span></div>
+                                <div style="padding-left:10px;height:34px;background-color:#fafafa"><span style="line-height:34px;font-size: small;">{{group.attributesGroupName}}</span></div>
                                 <ng-container *ngFor='let row of attrData'>
                                     <ng-container [ngSwitch]="row.attributesGroupName">
                                         <div class="attr-div" *ngSwitchCase="group.attributesGroupName">

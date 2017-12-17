@@ -166,7 +166,7 @@ th{
     cursor:pointer;zoom: 42%;position: absolute;right:80px;
 }
 .modal-div{
-    box-shadow:2px 2px 8px #d6cdcd;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);
+    box-shadow:2px 2px 8px #d6cdcd;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.17);
     margin-bottom:10px
 }
 .modal-div-title{

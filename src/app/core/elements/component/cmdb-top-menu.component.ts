@@ -17,43 +17,44 @@ export class CmdbTopMenuComponent implements OnInit {
     userName: string;
     trueName: string;
     tokenID: string;
-    
-   
 
-    constructor(private router: Router, private service: CmdbService, private renderer: Renderer) {
-    }
+
+
+    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private renderer: Renderer) { }
+
 
     ngOnInit() {
-        this.userID = new Base64().decode(new cookie().getCookieValue("userID"));
-        this.userName = new Base64().decode(new cookie().getCookieValue("userName"));
-        this.trueName = new Base64().decode(new cookie().getCookieValue("trueName"));
+        this.userName = this.CmdbService.getUserName()
+        // this.userID = new Base64().decode(new cookie().getCookieValue("userID"));
+        // this.userName = new Base64().decode(new cookie().getCookieValue("userName"));
+        // this.trueName = new Base64().decode(new cookie().getCookieValue("trueName"));
         // if (this.userID == '' || this.userName == '') {
         //     this.outlogin(this);
         // }
     }
+    //登出
+    checkoutlog() {
+        if (confirm('确定要退出系统吗？')) {
+            this.outlogin()
+        }
+    }
 
-    // checkoutlog() {
-    //     if (confirm('确定要退出系统吗？')) {
-    //         this.outlogin()
-    //     }
-    // }
+    outlogin() {
+        let url = "user/logout.do";
+        this.CmdbService.getData(url).subscribe((data: any) => {
+            if (data["code"] == "000000") {
+            } else {
+            }
+        });
+        new cookie().deleteCookie("userID", "/");
+        new cookie().deleteCookie("userName", "/");
+        new cookie().deleteCookie("trueName", "/");
+        new cookie().deleteCookie("sessionID", "/");
+        this.router.navigate(["/", "login"]);
+    }
 
-    // outlogin() {
-    //     let url = "user/logout.do";
-    //     this.service.getData(url).subscribe((data: any) => {
-    //         if (data["code"] == "000000") {
-    //         } else {
-    //         }
-    //     });
-    //     new cookie().deleteCookie("userID", "/");
-    //     new cookie().deleteCookie("userName", "/");
-    //     new cookie().deleteCookie("trueName", "/");
-    //     new cookie().deleteCookie("sessionID", "/");
-    //     this.router.navigate(["/", "login"]);
-    // }
-   
 
-    
+
     // confirm(title: string, text: string, type: string = 'info', showCancelButton: boolean, afterConfirm?: any, params?: any, closeOnConfirm?: any, closeOnCancel?: any, confirmButtonClass: string = 'btn-danger') {
     //     swal({
     //         title: title,

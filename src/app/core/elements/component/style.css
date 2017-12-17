@@ -1,4 +1,4 @@
-.user-name{
+/*.user-name{
     font-size: medium;
     color: #797979
 }
@@ -6,12 +6,12 @@
     font-size: medium;
     text-decoration:none;
     color: #797979
-}
+}*/
 .page-sidebar .page-sidebar-menu>li:hover>a{
-    background-color:#e7e7e7;
-    color:#7e8ca0;
+    background-color:#3A6EFF;
+    color:#ffffff;
 }
 .page-sidebar .page-sidebar-menu>li.active>a{
-    background-color:rgba(208, 208, 208, 0.42);
-    color:#637185;
+    background-color:#3A6EFF;
+    color:#ffffff;
 }

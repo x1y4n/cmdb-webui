@@ -97,6 +97,11 @@ export class CmdbNavComponent implements OnInit {
         name: '权限管理',
         // icon:'fa fa-tv',
         link: 'authority-main'
+    },
+    {
+        name: '帮助',
+        // icon:'fa fa-tv',
+        link: 'authority-main'
     }
     ]
 
@@ -112,25 +117,25 @@ export class CmdbNavComponent implements OnInit {
     }
 
     //登出
-    checkoutlog() {
-        if (confirm('确定要退出系统吗？')) {
-            this.outlogin()
-        }
-    }
+    // checkoutlog() {
+    //     if (confirm('确定要退出系统吗？')) {
+    //         this.outlogin()
+    //     }
+    // }
 
-    outlogin() {
-        let url = "user/logout.do";
-        this.CmdbService.getData(url).subscribe((data: any) => {
-            if (data["code"] == "000000") {
-            } else {
-            }
-        });
-        new cookie().deleteCookie("userID", "/");
-        new cookie().deleteCookie("userName", "/");
-        new cookie().deleteCookie("trueName", "/");
-        new cookie().deleteCookie("sessionID", "/");
-        this.router.navigate(["/", "login"]);
-    }
+    // outlogin() {
+    //     let url = "user/logout.do";
+    //     this.CmdbService.getData(url).subscribe((data: any) => {
+    //         if (data["code"] == "000000") {
+    //         } else {
+    //         }
+    //     });
+    //     new cookie().deleteCookie("userID", "/");
+    //     new cookie().deleteCookie("userName", "/");
+    //     new cookie().deleteCookie("trueName", "/");
+    //     new cookie().deleteCookie("sessionID", "/");
+    //     this.router.navigate(["/", "login"]);
+    // }
 
 
     closeAlert() {

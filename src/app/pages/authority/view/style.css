@@ -21,6 +21,15 @@
 .nav nav-tabs>li>a{
     font-family: PingFangSC-Medium;
 }
+/*nav标签*/
+.tab-span{
+    display: inline-block;
+    width: 100%;
+    border-bottom: 1px solid #ddd;
+    text-indent: 5px;
+    padding: 10px
+}
+
 .blue-btn{
     background-color: #0077D2;
     color: white;
