@@ -278,7 +278,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }]
             this.isOninit = 2
             this.moduleInstance = []
-            this.isClickNode ? this.show = 2 : this.show = 1;
+            if(this.isClickNode){
+                this.show = 2
+                this.isClickNode = false 
+            }else{
+                this.show = 1
+            }
             this.newModInsFlag = 1
             this.relaTabFlag = 0
             this.topoGraphSelected = null
