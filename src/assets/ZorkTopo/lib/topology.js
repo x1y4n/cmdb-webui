@@ -220,7 +220,7 @@ function getRelationshipList(curInstanceID,num,derection){
             if (data["code"] == "000000") {
                 relationshipList = data["data"];
             } else {
-                console.log('接口不通啦');
+
             }
         },
         dataType: 'json'
@@ -274,7 +274,7 @@ demo.Util = {
         $(buttonDiv).css('width', '30px');
         $(buttonDiv).css('height', '30px');
         $(buttonDiv).css('float', 'left');
-        $(buttonDiv).css('margin', '0');
+        $(buttonDiv).css('margin', '0 10px 0 0 ');
         $(buttonDiv).css('padding', '0');
         var button = document.createElement('input');
         button.setAttribute('width', '30px');
@@ -312,9 +312,12 @@ demo.Util = {
         }else {
             src = '../../../../../src/assets/img/toolbar/more.png';
         }
-        var buttonHtml = '<div id=\"'+name+'Div\" style=\"width:25px; height:30px; float:left;\"><img src=\"'+src+'\"/></div>';
+        var buttonHtml = '<div id=\"'+name+'Div\" style=\"width:25px; height:30px; float:left;\"><img style=\"width:25px; height:30px;\" src=\"'+src+'\"/></div>';
         if(!hasImage){
             buttonHtml = '<div id=\"'+name+'Div\" style=\"height:30px; float:left; margin-top:6px; font-family: '+actionType[0]+'; font-size: 14px; color: rgba(0,0,0,0.60);\">'+actionType[0]+'</div>';
+            if(actionType == demo.FONT_COLOR || actionType == demo.LINK_COLOR){
+                buttonHtml = '<div id=\"'+name+'Div\" style=\"height:30px; float:left; margin-top:6px; font-size: 14px; color: '+actionType[0]+';\">'+actionType[0]+'</div>';
+            }
         }
         buttonHtml += '<div style=\"width:0; height: 0; float:left; margin:10px 10px 0 5px; border-top:8px solid  rgba(0,0,0,0.50); border-left:4px solid transparent; border-right:4px solid transparent; \"></div>';
         $(buttonDiv).html(buttonHtml);
@@ -327,7 +330,7 @@ demo.Util = {
         buttonDiv.addEventListener('click', function(){
             var toggleDivNum = $('#'+name+'ItemDiv').length;
             $('.toggleButtonDiv').remove();
-            if(0==toggleDivNum){
+            if(0 == toggleDivNum){
                 var buttonDivY = $("#"+name+"Div").position().top;
                 var buttonDivX = $("#"+name+"Div").position().left;
                 var toggleButtonDiv = document.createElement('div');
@@ -337,25 +340,26 @@ demo.Util = {
                 $(toggleButtonDiv).css('margin-left',buttonDivX-40+'px');
                 $(toggleButtonDiv).css('margin-top',buttonDivY+18+'px');   
                 $(toggleButtonDiv).css('background-color','transparent');
+                var divWidth = 'link' == contextType ? '200px' : '130px';
                 var toggleButtonDivHtml = '<div style="width:0; height:0; border-bottom:14px solid white; border-right:7px solid transparent; border-left:7px solid transparent; margin-left:45px; ">'
-                        +'                 \n</div>\n<div style="width:130px; border:1px rgba(0,0,0,0.10); box-shadow:2px 2px 2px 2px rgba(0,0,0,0.10); backgroud-color: white;">'
+                        +'                 \n</div>\n<div style="width:'+divWidth+'; border:1px rgba(0,0,0,0.10); box-shadow:2px 2px 2px 2px rgba(0,0,0,0.10); backgroud-color: white;">'
                         +'                   \n<ul style="list-style: none; background-color:transparent; margin: 0; padding: 0;">';
                 for(var i = 0; i < actionType.length; i++){
                     if(hasImage){
-                        toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding: 0;" onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
-                            +'                       \n<span style="width:25px; height:25px; background: none;  margin: 0; padding: 0; ">'
-                            +'                      \n<img style="width:25px; height:25px; " src="../../../../../src/assets/img/toolbar/'+actionType[i]+name+'.png"/>'
+                        toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:'+divWidth+'; height:30px; background: white; margin: 0; padding: 0;" onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
+                            +'                       \n<span style="width:30px; height:30px; background: none;  margin: 0; padding: 0; ">'
+                            +'                      \n<img style="width:30px; height:30px; " src="../../../../../src/assets/img/toolbar/'+actionType[i]+name+'.png"/>'
                             +'                     \n</span>'
                             +'                   \n<span style="background: none;  margin: 0; padding-left: 10px; font-family: PingFangSC-Medium; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                             +'                 \n</li>';
                     }else{
                         if('text' == contextType){
                             toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding-top: 10px; " onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
-                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: '+actionType[i]+'; letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                                 +'                 \n</li>';
-                        }else if('line' == contextType){
+                        }else if('color' == contextType){
                             toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding-top: 10px; " onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
-                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: '+actionType[i]+'; letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                                 +'                 \n</li>';
                         }else{
                             toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding-top: 10px; " onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
@@ -399,12 +403,24 @@ demo.Util = {
             break;
             case 'changeFontSize':
             actionType = demo.FONT_SIZE;
+            hasImage = false;
             break;
             case 'changeFontColor':
             actionType = demo.FONT_COLOR;
+            hasImage = false;
             break;
             case 'changeLinkType':
             actionType = demo.LINK_TYPE;
+            contextType = 'link';
+            break;
+            case 'changeLinkColor':
+            actionType = demo.LINK_COLOR;
+            hasImage = false;
+            contextType = 'color';
+            break;
+            case 'changeLinkPattern':
+            actionType = demo.LINK_PATTERN;
+            actionZHType = demo.LINK_PATTERN_ZH;
             break;
             default:
             actionType = demo.ALIGN_TYPE;
@@ -1318,7 +1334,11 @@ demo.LINK_ATTACHMENT_POSITION_TYPE = ['hotspot',
     'bottom.bottom',
     'bottomright.bottomleft',
     'bottomright.bottomright'];
-demo.LINK_TYPE = ['arc', 'triangle', 'parallel', 'flexional', 'flexional.horizontal', 'flexional.vertical', 'orthogonal', 'orthogonal.horizontal', 'orthogonal.vertical', 'orthogonal.H.V', 'orthogonal.V.H', 'extend.top', 'extend.left', 'extend.bottom', 'extend.right'];
+demo.LINK_TYPE = ['arc', 'flexional', 'orthogonal', 'extend.top', 'extend.left', 'extend.bottom', 'extend.right'];
+// demo.LINK_TYPE = ['arc', 'triangle', 'parallel', 'flexional', 'flexional.horizontal', 'flexional.vertical', 'orthogonal', 'orthogonal.horizontal', 'orthogonal.vertical', 'orthogonal.H.V', 'orthogonal.V.H', 'extend.top', 'extend.left', 'extend.bottom', 'extend.right'];
+demo.LINK_COLOR = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'black', 'grey', 'pink'];
+demo.LINK_PATTERN = ['solid', 'dash1', 'dash2', 'dash3', 'dash4', 'dash5'];
+demo.LINK_PATTERN_ZH = ['实线', '虚线1', '虚线2', '虚线3', '虚线4', '虚线5'];
 demo.LINK_LOOPED_TYPE = ['arc', 'rectangle'];
 demo.LINK_CORNER_TYPE = ['none', 'round', 'bevel'];
 
@@ -1354,7 +1374,6 @@ demo.Text = function (id) {
 twaver.Util.ext('demo.Text', twaver.Follower);
 demo.Img = function (id) {
     demo.Img.superClass.constructor.call(this, id);
-    console.log("this="+id);
     this.setImage('gw');
     this.setName('图片描述');
     this.setSize(30, 30);
@@ -1372,6 +1391,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         this.layerBox = this.box.getLayerBox();
         if(this.params.viewType == 'edit'||this.params.viewType == 'view'){
             this.network = this.createDraggableNetwork(this.box,'vector');
+            this.network.setZoomManager(new twaver.vector.PhysicalZoomManager(this.network,false));
         }else{
             this.network = this.createDraggableNetwork(this.box,'canvas');
         }
@@ -1483,7 +1503,6 @@ twaver.Util.ext('TopologyEditor', Object, {
                                     curItem = '{"label":"获取全部关系","action":'+function(){self.getCurInstanceRelation(currentNodeId,"all","all")}+'}';
                                     rightKeyItems.push(eval('('+curItem+')'));
                                 }
-                                console.log(rightKeyItems)
                                 $(e.target).contextPopup({
                                         title: '探索关系层级菜单',
                                         items: rightKeyItems
@@ -1695,9 +1714,10 @@ twaver.Util.ext('TopologyEditor', Object, {
         if('instance'==this.params.moduleOrInstance&&this.isJSON(this.params.topoGraphSelected)){
              new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         }else{ 
-            var imagePathString = "",imagePath = "";
+            var imagePathString = "", imagePath = "", nodeNumber = 0;
             for(var i=0;i<this.params.topoGraphSelected.length;i++){
                 if(this.params.topoGraphSelected[i].element=='node'){
+                    nodeNumber++;
                     imagePath = this.params.topoGraphSelected[i].image;
                     if(imagePathString.indexOf(imagePath)<0){
                         demo.Util.registerImage(config.webServer.substring(0,config.webServer.length-1)+imagePath, true,this.network);
@@ -1707,14 +1727,29 @@ twaver.Util.ext('TopologyEditor', Object, {
                 }
                 this.createTWaverElement(this.params.topoGraphSelected[i]);
             }
-            this.autoLayouter.doLayout('round', function () {
-            })
-            setTimeout(function () {
-                var height = document.getElementById(self.params.divId).offsetHeight;
-                var width = document.getElementById(self.params.divId).offsetWidth;
-                self.network.setZoom(1.1);
-                self.network.adjustBounds ({x:width*0.3,y:0,width:width,height:height})
-            }, 100)
+            if(nodeNumber<=3){
+                this.autoLayouter.doLayout('hierarchic', function () {})
+                    setTimeout(function () {
+                    var height = document.getElementById(self.params.divId).offsetHeight;
+                    var width = document.getElementById(self.params.divId).offsetWidth;
+                    self.network.setZoom(1.5);
+                    self.network.adjustBounds ({x:width*0.3,y:0,width:width,height:height})
+                }, 100)
+            }else{
+                this.autoLayouter.doLayout('round', function () {})
+                    setTimeout(function () {
+                    var height = document.getElementById(self.params.divId).offsetHeight;
+                    var width = document.getElementById(self.params.divId).offsetWidth;
+                    if(nodeNumber<=5){
+                        self.network.setZoom(1.2);
+                    }else if(nodeNumber<=10){
+                        self.network.setZoom(1.1);
+                    }else{
+                        self.network.setZoom(10/nodeNumber);
+                    }
+                    self.network.adjustBounds ({x:width*0.3,y:0,width:width,height:height})
+                }, 100)
+            }
         }    
         if("small"==this.params.viewType){
             setTimeout(function () {
@@ -1725,6 +1760,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 self.network.adjustBounds ({x:width*0.05,y:height*0.2,width:width*0.71,height:height*0.71}); 
             }, 100);     
         }else if("viewModule" != this.params.viewType){
+            this.network.setZoomDivVisible(false);
             setTimeout(function () {
                 self.network.setZoom(0.8);
             }, 100);
@@ -1742,6 +1778,7 @@ twaver.Util.ext('TopologyEditor', Object, {
     bindEditModeToUI: function () {
         var self =this;
         //保存按钮绑定编辑后的拓扑图
+        this.network.setZoomDivVisible(false);
         document.getElementById("saveTopology").addEventListener('click',function(){
             self.saveTopology();
             
@@ -1758,7 +1795,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         var leftPane = document.createElement("div");
         leftPane.style.overflow="auto";
         leftPane.setAttribute("id","leftPane");
-        setTimeout(function(){self.initTree();},100);       
+        setTimeout(function(){self.initTree('',0);},100);       
         this.initEditModeToolbar();
         var rightPane = new BorderPane(this.network, this.toolbar);
         var mainPane = new SplitPane(leftPane, rightPane, 'horizontal', 0.21);
@@ -1798,7 +1835,6 @@ twaver.Util.ext('TopologyEditor', Object, {
     saveTopology: function (){
         this.moveElementsToCenter();
         var json = new twaver.JsonSerializer(this.box).serialize();
-        console.log(json);
         var consumeGraphID = this.params.divId;
          $.ajax({
             type: 'POST',
@@ -1844,7 +1880,6 @@ twaver.Util.ext('TopologyEditor', Object, {
                 }
 
             } catch(e) {
-                console.log(e);
                 return false;
             }
         }
@@ -1856,10 +1891,8 @@ twaver.Util.ext('TopologyEditor', Object, {
     //     var self = this;
     //     //open topo
     //     var slideToggleCallback=function(logData){
-    //         console.log("logData11="+logData)
     //         var logDataHTML = '';
     //         if(logData!='00'){
-    //              console.log("logData22="+logData)
     //             for(var i=0;i<logData.length;i++){
     //                 var jsonTemp = JSON.parse(JSON.stringify(logData[i]).replace('dimensions.appprogramname','appprogramname').replace('normalFields.message','message'));
     //                 logDataHTML += (i+1)+'.appprogramname='+jsonTemp.appprogramname+'<br/> message='+jsonTemp.message+'<br/>';
@@ -1867,14 +1900,10 @@ twaver.Util.ext('TopologyEditor', Object, {
     //         }
     //         self.logData = logDataHTML;
     //     }
-    //     console.log("topoGraphSelected="+JSON.stringify(this.params.topoGraphSelected));
     //     if(this.params.topoGraphSelected.code == '000000'){
-    //         console.log("1111111111=");
     //         self.box.clear();
     //          var items = this.params.topoGraphSelected.data.topo;
-    //          console.log("1111111122=");
     //             if(items){
-    //                 console.log("1111111133=");
     //                 slideToggleCallback(this.params.topoGraphSelected.data.log);
     //                 for (var i = 0; i < items.length; i++) {
     //                     self.createTWaverElement(items[i]);
@@ -1883,7 +1912,6 @@ twaver.Util.ext('TopologyEditor', Object, {
     //             }else{
     //                 slideToggleCallback('00');
     //                 items = this.params.topoGraphSelected.data;
-    //                 console.log("items="+items)
     //                 for (var i = 0; i < this.params.topoGraphSelected.data.length; i++) {
     //                     self.createTWaverElement(items[i]);
     //                 }
@@ -1898,14 +1926,12 @@ twaver.Util.ext('TopologyEditor', Object, {
     getAddInstanceRalations: function(addInstanceIDs){
         var self = this;
         var topologyJson = new twaver.JsonSerializer(this.box).serialize();
-        console.log("addInstanceIDs="+addInstanceIDs+"　　　　topologyJson="+topologyJson)
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
             url:config.webServer+'consumeGraph/getAddInstanceRalations.do',
             data:{"addInstanceIDs":addInstanceIDs,"topologyJson":topologyJson},
             success:function(data){
-                console.log(JSON.stringify(data));
                 for(var i=0;i<JSON.parse(data.data).length;i++){
                     self.createTWaverElement(JSON.parse(data.data)[i]);
                 }
@@ -1926,7 +1952,6 @@ twaver.Util.ext('TopologyEditor', Object, {
             url:config.webServer+'consumeGraph/refreshTopology.do',
             data:{"topologyJson":topologyJson},
             success:function(data){
-                console.log(JSON.stringify(data))
                 new twaver.JsonSerializer(self.box).deserialize(data.data);  
             },
             dataType:'json'
@@ -1946,7 +1971,6 @@ twaver.Util.ext('TopologyEditor', Object, {
             data:{"moduleID":moduleID,"instanceID":instanceID,"num":num,"derection":derection,"topologyJson":topologyJson},
             success:function(data){
                 if(data.code=="000000"){
-                    console.log(JSON.stringify(topologyJson))
                     var returnJson = data.data;
                     var addingElements = new twaver.List();
                     var imageString = JSON.stringify(topologyJson);
@@ -2005,6 +2029,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             link.setStyle('link.bundle.expanded', true);
             link.setStyle('link.bundle.gap', 10);
             link.setStyle('link.color', '#226DDD');
+            link.setToolTip(item.limitCoditionName)
             // link.setStyle('link.pattern', [6, 6]);
             // link.setStyle('link.flow', true);
             // link.setStyle('link.color', 'twaver.Util.randomColor()');
@@ -2133,13 +2158,16 @@ twaver.Util.ext('TopologyEditor', Object, {
         //Change Font Color
         demo.Util.addToogleButton(this.toolbar, 'changeFontColor', 'changeFontColor', self);
         //Change Font Property
-        demo.Util.addToogleButton(this.toolbar, 'changeFontProperty', 'changeFontProperty', self);
-        //Change FontOrLink Color
-        demo.Util.addToogleButton(this.toolbar, 'changeColor', 'changeColor', self);
+        // demo.Util.addToogleButton(this.toolbar, 'changeFontProperty', 'changeFontProperty', self);
+
+        //addLinkButton
+        self.addLinkButton(this.toolbar,'arc');
         //Change Link Type
         demo.Util.addToogleButton(this.toolbar, 'changeLinkType', 'changeLinkType', self);
-        //Change Link Property
-        demo.Util.addToogleButton(this.toolbar, 'changeLinkProperty', 'changeLinkProperty', self);
+        //Change FontOrLink Color
+        demo.Util.addToogleButton(this.toolbar, 'changeLinkColor', 'changeLinkColor', self);       
+        //Change Link Pattern
+        demo.Util.addToogleButton(this.toolbar, 'changeLinkPattern', 'changeLinkPattern', self);
         this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Create Group', 'group_icon', function () { self.createGroup(); }));
     },
     doAction: function (name,type) {
@@ -2168,15 +2196,48 @@ twaver.Util.ext('TopologyEditor', Object, {
             case 'changeFontColor':
             var nodes = this.network.getSelectionModel().getSelection().toArray();
             nodes.forEach(function (node,index) {
-                var fontType = node.getStyle('label.color');
                 node.setStyle('label.color', type);
             })
             break;
             case 'changeLinkType':
             var nodes = this.network.getSelectionModel().getSelection().toArray();
             nodes.forEach(function (node,index) {
-                var fontType = node.getStyle('link.type');
                 node.setStyle('link.type', type);
+            })
+            break;
+            case 'changeLinkColor':
+            var nodes = this.network.getSelectionModel().getSelection().toArray();
+            nodes.forEach(function (node,index) {
+                node.setStyle('link.color', type);
+            })
+            break;
+            case 'changeLinkPattern':
+            var nodes = this.network.getSelectionModel().getSelection().toArray();
+            nodes.forEach(function (node,index) {
+                var patternType = null;
+                switch (type){
+                    case 'solid':
+                    patternType = [10,0];
+                    break;
+                    case 'dash1':
+                    patternType = [2,2];
+                    break;
+                    case 'dash2':
+                    patternType = [4,4];
+                    break;
+                    case 'dash3':
+                    patternType = [6,6];
+                    break;
+                    case 'dash4':
+                    patternType = [8,8];
+                    break;
+                    case 'dash5':
+                    patternType = [10,10];
+                    break;
+                    default:
+                    break;
+                }
+                node.setStyle('link.pattern', patternType);
             })
             break;
             default:
@@ -2191,7 +2252,13 @@ twaver.Util.ext('TopologyEditor', Object, {
         var nodes = this.network.getSelectionModel().getSelection().toArray();
         demo.Util.evenSpace(nodes, isHorizontal);
     },
-    addLinkButton: function (src) {
+    addLinkButton: function (div, src) {
+        var buttonDiv = document.createElement('div');
+        $(buttonDiv).css('width', '30px');
+        $(buttonDiv).css('height', '30px');
+        $(buttonDiv).css('float', 'left');
+        $(buttonDiv).css('margin', '0');
+        $(buttonDiv).css('padding', '0'); 
         var button = document.createElement('input');
         var imageName = demo.Util.getImageName(src);
         button.setAttribute('width', '25px');
@@ -2217,7 +2284,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 link.setFromNode(fromNode);
                 link.setToNode(toNode);
 
-                link.setName(' ');
+                link.setName('自定义');
                 link.setStyle('shadow.blur', 10);
                 link.setStyle('shadow.xoffset', 5);
                 link.setStyle('shadow.yoffset', 5);
@@ -2231,8 +2298,8 @@ twaver.Util.ext('TopologyEditor', Object, {
                 return link;
             });
         }, false);
-        
-        this.toolbar.appendChild(button);
+        buttonDiv.appendChild(button);
+        div.appendChild(buttonDiv);
         return button;
     },
     createGroup: function () {
@@ -2304,49 +2371,75 @@ twaver.Util.ext('TopologyEditor', Object, {
                 } else alertMsg(json.message);
             });
     },
-    initTree: function () {
-        var instanceKeyword = '';
-        var moduleList = this.searchModel(instanceKeyword);
+    refreshTree: function (instanceKeyword, tabNumber) {
+        $(".navMenubox").remove();
+        this.initTree(instanceKeyword, tabNumber);
+    },
+    initTree: function (instanceKeyword, tabNumber) {
+        var self = this;
+        var moduleList = null;
+        var imgList = null;
+        var displayModuleList = "block";
+        var displayImg = "none";
+        if(tabNumber == 0){
+            moduleList = this.searchModel(instanceKeyword);
+            imgList = this.getImgList();
+        }else{
+            displayModuleList = "none";
+            displayImg = "block";
+            moduleList = this.searchModel();
+            imgList = this.getImgList(instanceKeyword);
+        }
         var imgMenuHtml = '';
-        var imgList = this.getImgList();
         var html = "<div class=\"navMenubox\" style=\"width:279px; \">\n" +
                 "<div style=\"margin:0; height:50px; \">\n" +
                 "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 20px; letter-spacing: 0.34px; \">模型实例</div>\n" +
                 "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:10px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 20px; letter-spacing: 0.34px;\">图标</div>\n" +
                 "</div>\n" +
                 "<div style=\"margin:20px 0 10px 10px; border: 1px solid rgba(48,59,66,0.6); border-radius:16px !important; width: 250px;height: 32px; padding:0;\">\n" +
-                "\t<input placeholder=\"请输入关键字搜索\" name=\"keywords\" \n" +
-                "\tstyle=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: PingFangSC-Medium; font-size: 14px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
-                "\t<span> <img src=\"../../../../../src/assets/img/ic_search_black_24px.png\"style=\"width: 28px; height: 28px; border: none\" onclick=\"getConsumeGraphList()\"></span>\n" +
+                "\t<input placeholder=\"请输入关键字搜索\" name=\"keyword\" value=\""+instanceKeyword+"\" \n" +
+                "\t style=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: PingFangSC-Medium; font-size: 14px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
+                "\t<span> <img class=\"searchModelList\" src=\"../../../../../src/assets/img/ic_search_black_24px.png\" style=\"width: 28px; height: 28px; border: none\" ></span>\n" +
                 "</div>\n"+
 				"  <div id=\"slimtest1\">\n" +
                 "  <div class=\"imgMenu\">\n" +
                 "  </div>\n" +
-				"    <ul class=\"navMenu\">\n" ;
+				"    <ul class=\"navMenu\" style=\"display:"+displayModuleList+"\">\n" ;
         var tempHtml = '';
-            for(var i=0;i<moduleList.length;i++){
-                tempHtml += "<li> <a onclick=\"moduleToggle(this)\" href=\"javascript:;\" class=\"afinve\"><span>"+moduleList[i].CategoryName+"</span> <span class=\"arrow\"></span> </a>\n" +
+            for(var i=0; i < moduleList.length; i++){
+                tempHtml += "<li> <a onclick=\"moduleToggle(this)\" href=\"javascript:;\" class=\"afinve\"><span>"+moduleList[i].ParentCategoryName+"("+moduleList[i].Children.length+")</span> <span class=\"arrow\"></span> </a>\n" +
                             "        <ul class=\"sub-menu\">\n" ;
-                        for(var j=0;j<moduleList[i].Children.length;j++){
-                           tempHtml +=  "<li><a href=\"javascript:;\" onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\" id=\""+moduleList[i].CategoryName+"_"+moduleList[i].Children[j].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].moduleName+"</span></a></li>\n"
-                        }
-                tempHtml += "</li>\n</ul>\n</li>"
+                //以下部分为四层树菜单
+                for(var j=0; j < moduleList[i].Children.length; j++){
+                    tempHtml +=  "<li><a onclick=\"moduleToggle(this)\" href=\"javascript:;\" class=\"afinve\"><span class=\"arrow\"></span><span id=\""+moduleList[i].ParentCategoryName+"_"+moduleList[i].Children[j].CategoryID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].CategoryName+"("+moduleList[i].Children[j].Children.length+")</span></a>" +
+                            "        <ul class=\"sub-menu\">\n";
+                    for(var k=0; k < moduleList[i].Children[j].Children.length; k++){
+                        tempHtml +=  "<li><a href=\"javascript:;\" onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\" id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
+                    }
+                    tempHtml += "</ul>\n</li>";
+                }
+                //以下部分为三层树菜单
+                // for(var j=0;j<moduleList[i].Children.length;j++){
+                //    tempHtml +=  "<li><a href=\"javascript:;\" onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\" id=\""+moduleList[i].CategoryName+"_"+moduleList[i].Children[j].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].moduleName+"</span></a></li>\n"
+                // }
+                tempHtml += "</ul>\n</li>";
             }
             html += tempHtml + "  </ul>\n</div>\n</div>";
         $("#leftPane").append(html);
         //为每个模型添加可以拖动的图标
         for(var i=0;i<moduleList.length;i++){
             for(var j=0;j<moduleList[i].Children.length;j++){
-                // demo.Util.addDraggableButton(document.getElementById(moduleList[i].CategoryName+"_"+moduleList[i].Children[j].moduleID), moduleList[i].Children[j].moduleName,'/icons/'+moduleList[i].Children[j].imageName+'.png', 'demo.Img');	
-                demo.Util.addDraggableButton(document.getElementById(moduleList[i].CategoryName+"_"+moduleList[i].Children[j].moduleID), moduleList[i].Children[j].moduleName,'/icons/Server.png', 'demo.Img');	
+                for(var k=0; k < moduleList[i].Children[j].Children.length; k++){
+                    demo.Util.addDraggableButton(document.getElementById(moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID), moduleList[i].Children[j].Children[k].moduleName, moduleList[i].Children[j].Children[k].imagePath, 'demo.Img');	
+                }	
             }
         }     
 
-        imgMenuHtml += '<div class=\"imgListDiv\"  style=\"display:none; width:279px; \">';
+        imgMenuHtml += '<div class=\"imgListDiv\"  style=\"display:'+displayImg+'; width:279px; \">';
         for(var i=0;i<imgList.length;i++){
             imgMenuHtml += '<div onclick=\"imgListtoggle('+i+','+imgList.length+')\" class=\"imageGroupName\" style=\"margin:10px; width:279px; border: none; outline:none; font-family: PingFangSC-Medium; font-size: 20px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
                 + '          <div class=\"imageGroupArrow\" style=\"float:left; width: 0;height: 0; margin:10px; border-top: 5px solid transparent;border-left: 10px solid rgba(0,0,0,0.5);border-bottom: 5px solid transparent;\"></div>'
-                + imgList[i].imageGroupName
+                + imgList[i].imageGroupName + '(' + imgList[i].Children.length + ')' 
                 + '         </div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';
             var imgListInGroup = imgList[i].Children;
             for(var j=0;j<imgListInGroup.length;j++){
@@ -2362,38 +2455,57 @@ twaver.Util.ext('TopologyEditor', Object, {
             for(var j=0;j<imgListInGroup.length;j++){
                 demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,imgListInGroup[j].imagePath, 'demo.normalImg');	
             }
-        }              
-        this.changeTab();
+        } 
+
+        $(".searchModelList")[0].addEventListener('click',function(){
+            var tabNumber = 0;
+            if("block" == $(".imgListDiv").css("display")){
+               tabNumber = 1; 
+            }
+            var keyword = $(".navMenubox").find('input[name="keyword"]').val();
+            self.refreshTree(keyword, tabNumber);
+        })             
+        this.changeTab(tabNumber);
     },
-    changeTab: function () {
-        $('#moduleInstance').css("border-bottom","2px solid #007BD4");
+    changeTab: function (tabNumber) {
+        var self = this;
+        if(tabNumber == 0){
+            $('#moduleInstance').css("border-bottom","2px solid #007BD4");
             $('#moduleInstance').css("color","#007BD4");
             $('#moduleImg').css("color","rgba(0,0,0,0.60)");
-            $('#moduleInstance').on('click',function(){
-                $(".imgListDiv").css("display","none");
-                $(".navMenu").show();
-                $('#moduleImg').css("color","rgba(0,0,0,0.60)");
-                $('#moduleInstance').css("color","#007BD4");
-                $('#moduleImg').css("border-bottom","none");
-                $('#moduleInstance').css("border-bottom","2px solid #007BD4");
-            })
-            $('#moduleImg').on('click',function(){
-                $(".imgListDiv").css("display","block");
-                $(".navMenu").hide();
-                $('#moduleInstance').css("color","rgba(0,0,0,0.60)");
-                $('#moduleImg').css("color","#007BD4");
-                $('#moduleInstance').css("border-bottom","none");
-                $('#moduleImg').css("border-bottom","2px solid #007BD4");
-            })
+        }else{
+            $('#moduleImg').css("border-bottom","2px solid #007BD4");
+            $('#moduleImg').css("color","#007BD4");
+            $('#moduleInstance').css("color","rgba(0,0,0,0.60)");
+        }
+        
+        $('#moduleInstance').on('click',function(){
+            self.refreshTree('', tabNumber);
+            $(".imgListDiv").css("display","none");
+            $(".navMenu").show();
+            $('#moduleImg').css("color","rgba(0,0,0,0.60)");
+            $('#moduleInstance').css("color","#007BD4");
+            $('#moduleImg').css("border-bottom","none");
+            $('#moduleInstance').css("border-bottom","2px solid #007BD4");
+        })
+        $('#moduleImg').on('click',function(){
+            self.refreshTree('', tabNumber);
+            $(".imgListDiv").css("display","block");
+            $(".navMenu").hide();
+            $('#moduleInstance').css("color","rgba(0,0,0,0.60)");
+            $('#moduleImg').css("color","#007BD4");
+            $('#moduleInstance').css("border-bottom","none");
+            $('#moduleImg').css("border-bottom","2px solid #007BD4");
+        })
     },
-    getImgList: function () {
+    getImgList: function (instanceKeyword) {
         var imgList = null;
         $.ajax({
             type: 'POST',
             async: false,
             xhrFields: {withCredentials:true},
             url: config.webServer+'moduleImage/getModuleImageList.do',
-            data: {},
+            data: {imageName:instanceKeyword},
             success: function (data) {
                 if('000000'==data.code){
                     imgList = data.data;

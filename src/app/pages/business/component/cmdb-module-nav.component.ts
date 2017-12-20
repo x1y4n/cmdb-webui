@@ -165,15 +165,22 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     }
 
     ngOnChanges() {
-        // for (let i in this.tabs) {
-        //     for (let j in this.tabs[i]['Children']) {
-        //         if (this.tabs[i]['Children'][j]['moduleID'] == this.tabInfos) {
-
-        //         }
-        //     }
-        // }
-        // this.selectModelID = this.tabInfos;
-        // this.searchModel()
+        let tempCategorys = null, modules = null;
+        for (let i in this.tabs) {
+            tempCategorys = this.tabs[i]['Children'];
+            for (let j in tempCategorys) {
+                let modules = tempCategorys[j]['Children'];
+                for(let k in modules){
+                    if (modules[k]['moduleID'] == this.tabInfos) {
+                        this.selectParID = this.tabs[i]['ParentCategoryID'];
+                        this.selectCateID = tempCategorys[j]['CategoryID'];
+                        this.selectModelID = this.tabInfos;
+                        this.ulShowF1 = 1;
+                        this.ulShowF2 = 1;
+                    }
+                }
+            }
+        }
     }
 
 
