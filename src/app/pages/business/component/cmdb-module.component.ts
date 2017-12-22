@@ -41,7 +41,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     isOninit: number = 1;
     //切换tab页面
     show: number = 1;
-
+    isClickNode: boolean = false;
     //模型数据
     data: Array<any> = [{
         "attributesGroupID": 0,
@@ -281,7 +281,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }]
             this.isOninit = 2
             this.moduleInstance = []
-            this.show = 2
+            if(this.isClickNode){
+                this.show = 2
+                this.isClickNode = false 
+            }else{
+                this.show = 1
+            }
             this.newModInsFlag = 1
             this.relaTabFlag = 0
             this.topoGraphSelected = null
@@ -397,7 +402,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.upFile1 = false
         this.upFile2 = false
         this.selectPage = 1
-
+        this.relaTabFlag = 1
 
     }
 
@@ -650,7 +655,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //退出编辑属性定义
     cancelEdit() {
-        this.show = 1
+        // this.show = 1
         this.showData()
     }
 
@@ -1132,7 +1137,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
             if (data["code"] == "000000") {
                 if (this.relaData.length > 0) {
-                    console.log(JSON.stringify(this.relaData))
                     this.topoGraphSelected = {
                         "topologyJson": [{
                             "id": "module_" + this.relaData[0].selectedModuleID,
@@ -1174,11 +1178,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             "from": "module_" + this.relaData[i].selectedModuleID,
                             "to": "module_" + (this.relaData[i].ralationshipModuleID == this.relaData[i].selectedModuleID ? this.relaData[i].ralationshipModuleID + "_self" : this.relaData[i].ralationshipModuleID),
                             "element": "link",
+                            "limitCoditionName": this.relaData[i].limitCoditionName,
                         };
                         this.topoGraphSelected.topologyJson.push(element);
                     }
                     linkString = null;
-                    console.log(JSON.stringify(this.topoGraphSelected));
                     this.relaTabFlag == 0 || this.relaTabFlag == 2 ? this.relaTabFlag = 2 : this.relaTabFlag = 1;
                 }
             } else {
@@ -1208,6 +1212,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         if (selectedModuleID.indexOf("module_") >= 0) {
             this.tabInfos = selectedModuleID.substring(7, selectedModuleID.length);
             this.event.emit(this.tabInfos);
+            this.isClickNode = true;
         }
     }
 
