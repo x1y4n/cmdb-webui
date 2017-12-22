@@ -20,7 +20,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
 
     //新建编辑标签data
     state: string = ''
-    newOrEditLabel: any = []
+    newOrEditLabel: any = {}
 
     //当前labelKind信息
     @Input()
@@ -80,7 +80,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     }
 
     //新建编辑 标签
-    newOrEditRole(datas: any, ind?: number) {
+    newOrEditLabels(datas: any, ind?: number) {
         if (ind == 1) {
             //新建
             this.state = '新建'

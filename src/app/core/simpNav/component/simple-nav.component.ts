@@ -20,6 +20,10 @@ export class SimpleNavComponent implements OnChanges {
     @Input()
     params: Array<any> = []
 
+    //父传入是否显示搜索框
+    @Input()
+    SearchShowOrNot: boolean
+
     par1: string = ''
     par2: string = ''
     //选中的li的id

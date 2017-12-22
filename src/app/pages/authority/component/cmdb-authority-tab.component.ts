@@ -18,6 +18,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     @Input()
     show: string = '1'
 
+
     //接受父传递数据
     @Input()
     allLabelData: Array<any> = []

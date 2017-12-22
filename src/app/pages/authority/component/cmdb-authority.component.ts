@@ -23,6 +23,8 @@ export class CmdbAuthorityComponent implements OnChanges {
     //页面高度
     pageHeight: string
     tabHeight: number
+    //nav是否显示搜索框 传给nav子
+    SearchShowOrNot: boolean = false
 
     //组织管理数据
     selectOrgID: string = ''
@@ -445,7 +447,7 @@ export class CmdbAuthorityComponent implements OnChanges {
     //查询标签分类
     getLabelInKind(datas: any) {
         let url = 'authorityLabel/getLabelByLabelGroupID.do?'
-        let param = JSON.stringify('labelKind=' + datas.name)
+        let param = JSON.stringify('labelKind=' + datas.labelKindName)
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.LabelInKind = data.data
@@ -456,5 +458,10 @@ export class CmdbAuthorityComponent implements OnChanges {
     //标签库over
     showOrNot(ind: string) {
         this.show = ind
+        if (ind == '2') {
+            this.SearchShowOrNot = true
+        } else {
+            this.SearchShowOrNot = false
+        }
     }
 }

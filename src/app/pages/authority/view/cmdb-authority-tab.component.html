@@ -14,12 +14,12 @@
 
         <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='tableData'></cmdb-authority-table>
     </div>
-    <div *ngIf='show==2'>
+    <div style="margin:30px" *ngIf='show==2'>
         <ng-container *ngFor='let check of checkboxData'>
             <input type="checkbox" [(ngModel)]='check.select' />{{check.name}}
         </ng-container>
         <div>
-            <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='savePrivilege()'> 保存 </button>
+            <button style="margin-top: 50px;float: right;margin-right: 50px;" type="button" class="btn btn-primary btn-sm blue-btn" (click)='savePrivilege()'> 保存 </button>
         </div>
     </div>
 </div>

@@ -35,7 +35,8 @@
                     <button type="button" (click)='newOrEditRole(2)' data-target="#newOrEditRole" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
                         style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
                     <button type="button" (click)='deleteRole()' class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
-                    <simple-nav [datas]='roleData' [params]='rolePars' (keywordchange)='getRoleData($event)' (selLiChange)='getInfoInRole($event)'></simple-nav>
+                    <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='roleData' [params]='rolePars' (keywordchange)='getRoleData($event)'
+                        (selLiChange)='getInfoInRole($event)'></simple-nav>
 
                 </div>
             </div>
@@ -53,7 +54,8 @@
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
                 <button type="button" (click)='deleteTab()' class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
 
-                <simple-nav [datas]='labelData' [params]='labelPars' (keywordchange)='getLabelData($event)' (selLiChange)='getLabelInGroup($event)'></simple-nav>
+                <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='labelData' [params]='labelPars' (keywordchange)='getLabelData($event)'
+                    (selLiChange)='getLabelInGroup($event)'></simple-nav>
             </div>
             <cmdb-authority-tab [labelGroup]='selectTab' [allLabelData]='allLabelData' [labelsData]='labelsData'></cmdb-authority-tab>
         </div>
@@ -61,7 +63,7 @@
         <div style="height:100%" *ngIf='show==4'>
             <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
                 <div><span class="tab-span">标签库</span></div>
-                <simple-nav [datas]='allLabelKind' [params]='allLabelPars' (selLiChange)='getLabelInKind($event)'></simple-nav>
+                <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='allLabelKind' [params]='allLabelPars' (selLiChange)='getLabelInKind($event)'></simple-nav>
             </div>
             <cmdb-authority-tabstory [LabelInKind]='LabelInKind' [selectKind]='selectKind'></cmdb-authority-tabstory>
         </div>

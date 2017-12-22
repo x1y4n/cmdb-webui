@@ -67,7 +67,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     //改动后通知父刷新数据
     changes: EventEmitter<any> = new EventEmitter<any>()
 
-
+    //整理后所有用户
+    allUser: Array<any> = []
 
     //组织树数据
     sysTreeData: any = []
@@ -107,12 +108,15 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             "hideMethod": "fadeOut"
         }
         this.showOrNot(1)
+        this.showTree()
+
     }
     ngOnChanges() {
         this.showOrNot(1)
         this.checkTabData = []
         this.checkAttrData = []
         this.checkRelaData = []
+
     }
     //切换角色tab
     showOrNot(ind: number) {
@@ -274,6 +278,17 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             $('#useringRela').modal('show')
         } else {
             //关联用户
+            //拼接数据 得到所有用户复选框数据
+            this.allUser = []
+            for (let user of this.allUserData) {
+                let obj = {}
+                obj['username'] = user.username
+                obj['userid'] = user.id
+                obj['orgid'] = user.mainOrgID
+                obj['selsct'] = false
+                this.allUser.push(obj)
+            }
+            this.getUserInOrg()
             $('#matchUser').modal('show')
         }
     }
@@ -324,6 +339,32 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         }
     }
 
+    //获取组织下已有用户
+    getUserInOrg() {
+        let url = 'user/getUserByOrgID.do?organizationID=' + this.treeSelNode
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                //查到已有实用户改变this.alluser数据
+                for (let curUser of data.data) {
+                    for (let user of this.allUser) {
+                        if (curUser.id == user.userid) {
+                            user.select = true
+                            break
+                        }
+                    }
+                }
+            }
+        })
+    }
+    //保存关联用户
+    saveMatchUser() {
+        console.log(this.allUser)
+    }
+    //取消关联用户
+    cancelMatchUser() {
+        $('#matchUser').modal('hide')
+    }
+
     //组织树开始
     //刷新树
     refreshSysTree() {
@@ -353,7 +394,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                 }).on("changed.jstree", function (data: any) {
                     // alert(data.instance.get_node(data.selected).text);   //存储当前选中的区域的名称
                     // alert($('#jsTree').jstree(true).get_selected(true)[0]);
-                    curThis.treeSelNode.emit($('#jsTree').jstree(true).get_selected(true)[0].id)
+                    curThis.treeSelNode = $('#jsTree').jstree(true).get_selected(true)[0].id
                 }).jstree()
             }
         })
