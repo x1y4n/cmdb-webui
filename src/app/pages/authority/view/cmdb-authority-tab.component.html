@@ -1,3 +1,44 @@
 <div class="portlet light bordered" style="float:right;width:74%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+    <div class="tabbable-line" style="box-shadow:2px 2px 8px #d6cdcd;margin-bottom:10px">
+        <ul class="nav nav-tabs">
+            <li [ngClass]="{'active':show==1}">
+                <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 标签组详情 </a>
+            </li>
+            <li [ngClass]="{'active':show==2}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==2}" (click)=showOrNot(2)> 功能授权 </a>
+            </li>
+        </ul>
+    </div>
+    <div *ngIf='show==1'>
+        <button type="button" (click)="btnFun1()" data-toggle="modal" class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> {{btn1}}</button>
 
+        <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='tableData'></cmdb-authority-table>
+    </div>
+    <div *ngIf='show==2'>
+        <ng-container *ngFor='let check of checkboxData'>
+            <input type="checkbox" [(ngModel)]='check.select' />{{check.name}}
+        </ng-container>
+        <div>
+            <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='savePrivilege()'> 保存 </button>
+        </div>
+    </div>
+</div>
+
+<!--关联标签-->
+<div class="modal fade" style="overflow:hidden!important" id="matchLabel" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">关联标签</h4>
+            </div>
+            <ng-container *ngFor='let checkbox of labelCheckbox'>
+                <input type="checkbox" [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
+            </ng-container>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='save()'> 保存 </button>
+            </div>
+        </div>
+    </div>
 </div>

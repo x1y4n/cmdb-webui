@@ -7,12 +7,12 @@ import { CmdbNavComponent } from './component/cmdb-nav.component'
 import { CmdbTopMenuComponent } from './component/cmdb-top-menu.component';
 import { RouterModule } from '@angular/router'
 import { FormsModule } from '@angular/forms'
-
+import { CmdbService } from '../service/cmdb-service.service'
 @NgModule({
     imports: [CommonModule, RouterModule, FormsModule],
     declarations: [CmdbFooterComponent, CmdbHeadComponent, CmdbLogoComponent, CmdbTopMenuComponent, CmdbNavComponent],
     exports: [CmdbFooterComponent, CmdbHeadComponent, CmdbLogoComponent, CmdbTopMenuComponent, CmdbNavComponent],
-    providers: []
+    providers: [CmdbService]
 })
 export class CmdbElementsModule {
 

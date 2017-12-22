@@ -192,11 +192,11 @@ th{
 }
 .attr-span-left{
     display: inline-block;
-    width: 400px;
+    width: 250px;
     text-align: right;
 }
 .attr-span-right{
     display: inline-block;
-    width: 400px;
+    width: 550px;
     text-indent: 5px
 }

@@ -1,6 +1,7 @@
 import { Component, OnInit, Renderer, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
-import { CmdbService } from '../../service/cmdb-service.service';
+import { CmdbService } from '../../service/cmdb-service.service'
+
 declare var config: any;
 declare var cookie: any;
 declare var Base64: any;

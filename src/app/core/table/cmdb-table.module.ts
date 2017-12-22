@@ -10,12 +10,14 @@ import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
 import { CmdbTabselectorModule } from '../../core/tabselector/cmdb-tabselector.module'
 import { MultiselectModule } from '../../core/multiselect/multiselect.module'
+import { CmdbAuthorityTableComponent } from './component/cmdb-authority-table.component'
+
 
 
 @NgModule({
     imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, MultiselectModule],
-    exports: [CmdbTableComponent],
-    declarations: [CmdbTableComponent],
+    exports: [CmdbTableComponent, CmdbAuthorityTableComponent],
+    declarations: [CmdbTableComponent, CmdbAuthorityTableComponent],
     providers: [CmdbService],
 })
 export class CmdbTableModule { }

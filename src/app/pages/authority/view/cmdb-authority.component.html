@@ -10,7 +10,7 @@
             <li [ngClass]="{'active':show==3}">
                 <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(3)> 标签管理 </a>
             </li>
-            <li [ngClass]="{'active':show==3}">
+            <li [ngClass]="{'active':show==4}">
                 <a href="#" data-toggle="tab" [ngClass]="{'active':show==4}" (click)=showOrNot(4)> 标签库 </a>
             </li>
         </ul>
@@ -20,38 +20,96 @@
         <div style="height:100%" *ngIf='show==1'>
             <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
                 <div><span class="tab-span">组织管理</span></div>
-
+                <jstree (treeSelNode)='getUserInOrg($event)'></jstree>
             </div>
-            <cmdb-authority-sys></cmdb-authority-sys>
+            <cmdb-authority-sys [selectOrgID]='selectOrgID' [userInOrg]='userInOrg'></cmdb-authority-sys>
         </div>
+
         <!--角色管理-->
         <div style="height:100%" *ngIf='show==2'>
             <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
                 <div><span class="tab-span">角色管理</span></div>
                 <div style="text-align:  center;text-indent: -10px;">
-                    <button type="button" (click)='newRole()' data-target="#newOrEditModal" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                    <button type="button" (click)='newOrEditRole(1)' data-target="#newOrEditRole" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
                         style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
-                    <button type="button" (click)='editRole()' data-target="#newOrEditModal" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                    <button type="button" (click)='newOrEditRole(2)' data-target="#newOrEditRole" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
                         style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
-                    <button type="button" (click)='deleteRole()' data-target="#newOrEditModal" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
-                        style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
+                    <button type="button" (click)='deleteRole()' class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
+                    <simple-nav [datas]='roleData' [params]='rolePars' (keywordchange)='getRoleData($event)' (selLiChange)='getInfoInRole($event)'></simple-nav>
+
                 </div>
             </div>
-            <cmdb-authority-role></cmdb-authority-role>
+            <cmdb-authority-role [role]='selectRole' [allTabData]='allTabData' (changes)='getInfoInRole($event)' [allRelaData]='allRelaData'
+                [allAttrData]='allAttrData' [allUserData]='allUserData' [userData]='userData' [tabData]='tabData' [attrData]='attrData'
+                [relaData]='relaData'></cmdb-authority-role>
         </div>
         <!--标签管理-->
         <div style="height:100%" *ngIf='show==3'>
             <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
                 <div><span class="tab-span">标签管理</span></div>
+                <button type="button" (click)='newOrEditTab(1)' data-target="#newOrEditTab" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                    style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
+                <button type="button" (click)='newOrEditTab(2)' data-target="#newOrEditTab" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                    style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
+                <button type="button" (click)='deleteTab()' class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
+
+                <simple-nav [datas]='labelData' [params]='labelPars' (keywordchange)='getLabelData($event)' (selLiChange)='getLabelInGroup($event)'></simple-nav>
             </div>
-            <cmdb-authority-tab></cmdb-authority-tab>
+            <cmdb-authority-tab [labelGroup]='selectTab' [allLabelData]='allLabelData' [labelsData]='labelsData'></cmdb-authority-tab>
         </div>
         <!--标签库-->
         <div style="height:100%" *ngIf='show==4'>
             <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
                 <div><span class="tab-span">标签库</span></div>
+                <simple-nav [datas]='allLabelKind' [params]='allLabelPars' (selLiChange)='getLabelInKind($event)'></simple-nav>
             </div>
-            <cmdb-authority-tabstory></cmdb-authority-tabstory>
+            <cmdb-authority-tabstory [LabelInKind]='LabelInKind' [selectKind]='selectKind'></cmdb-authority-tabstory>
+        </div>
+    </div>
+</div>
+
+<!--角色管理新建编辑角色-->
+<div class="modal fade" style="overflow:hidden!important" id="newOrEditRole" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">{{newOrEditRoleState}}角色</h4>
+            </div>
+            <div class="modal-body">
+                <p>角色名 <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="最长8位中英文"
+                        name="username" [(ngModel)]='saveNewOrEditRole.roleName' required="required" /></p>
+                <p> 备注
+                    <input type="text" class="form-control input-inline input-right2" name="loginname" [(ngModel)]='saveNewOrEditRole.comment'
+                        required="required" /></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel(1)'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveRole()'> 保存 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--标签管理新建编辑角色-->
+<div class="modal fade" style="overflow:hidden!important" id="newOrEditTab" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">{{newOrEditTabState}}标签组</h4>
+            </div>
+            <div class="modal-body">
+                <p>标签组名 <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="最长8位中英文"
+                        name="username" [(ngModel)]='saveNewOrEditTab.labelGroupName  ' required="required" /></p>
+                <p> 备注
+                    <input type="text" class="form-control input-inline input-right2" name="loginname" [(ngModel)]='saveNewOrEditTab.description'
+                        required="required" /></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel(2)'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveTab()'> 保存 </button>
+            </div>
         </div>
     </div>
 </div>

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
+import { SimpleNavComponent } from '../../../core/simpNav/component/simple-nav.component'
 declare let config: any;
 declare var toastr: any;
 declare var $: any
@@ -17,9 +18,78 @@ export class CmdbAuthorityComponent implements OnChanges {
     //显示tab内页
     show: string = '1'
 
+
+    //
     //页面高度
     pageHeight: string
     tabHeight: number
+
+    //组织管理数据
+    selectOrgID: string = ''
+    //组织下用户 传给子
+    userInOrg: Array<any> = []
+
+    //角色管理数据
+    //当前选中角色
+    selectRole: any = {}
+    roleData: Array<any> = []
+    rolePars: Array<any> = ['roleName', 'roleID']
+    newOrEditRoleState: string = ''
+    saveNewOrEditRole: any = {}
+    //角色下用户数据
+    userData: Array<any> = []
+    //全部用户数据
+    allUserData: Array<any> = []
+    //角色下标签组数据
+    tabData: Array<any> = []
+    //全部标签组数据
+    allTabData: Array<any> = []
+    //角色下属性组数据
+    attrData: Array<any> = []
+    //全部属性组数据
+    allAttrData: Array<any> = []
+    //角色下关系组数据
+    relaData: Array<any> = []
+    //全部关系组数据
+    allRelaData: Array<any> = []
+
+
+    //标签管理数据
+    //nav中所有标签分组
+    //当前选中标签组
+    selectTab: any = {}
+    labelData: Array<any> = []
+    labelPars: Array<any> = ['labelGroupName', 'labelGroupID']
+    newOrEditTabState: string = ''
+    saveNewOrEditTab: any = {}
+    //全部标签数据Label
+    allLabelData: Array<any> = []
+    //当前组下标签数据
+    labelsData: Array<any> = []
+
+
+    //标签库数据
+    //所有标签分类 发给nav子
+    allLabelKind: Array<any> = [{
+        labelKindName: '系统标签',
+        labelKindID: '系统标签'
+    }, {
+        labelKindName: '应用标签',
+        labelKindID: '应用标签'
+    }, {
+        labelKindName: '自定义标签',
+        labelKindID: '自定义标签'
+    }]
+    allLabelPars: Array<any> = ['labelKindName', 'labelKindID']
+    //当前选中标签分类
+    selectKind: any = {}
+    //当前标签分类下标签数据 传给子
+    LabelInKind: Array<any> = []
+
+
+
+
+    constructor(private CmdbService: CmdbService) { }
 
     ngOnInit() {
         // 页面监听
@@ -48,21 +118,342 @@ export class CmdbAuthorityComponent implements OnChanges {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+        //初始化获取全部用户信息 默认显示第一个用户
+        let url = 'authorityRole/getRoleList.do?keyword=' + ''
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.roleData = data.data
+                this.selectRole = this.roleData[0]
+                this.getUserInRole(this.roleData[0])
+                this.getAttrInRole(this.roleData[0])
+                this.getTabInRole(this.roleData[0])
+                this.getRelaInRole(this.roleData[0])
+                this.getUserInRole('')
+                this.getAttrInRole('')
+                this.getTabInRole('')
+                this.getRelaInRole('')
+            }
+        })
+        //初始化获取全部标签组信息 默认显示第一个标签组信息
+        let url2 = 'authorityLabel/getLabelGroupList.do?keyword=' + ''
+        this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.labelData = data.data
+                this.selectTab = this.labelData[0]
+                this.getLabelInGroup('')
+                this.getLabelInGroup(this.labelData[0])
+            }
+        })
+
+        //初始化获取全部标签分组信息 默认显示第一个标签组信息
+        this.selectKind = [{
+            labelKindName: '系统标签',
+            labelKindID: '系统标签'
+        }]
+        this.getLabelInKind(this.selectKind)
     }
     ngOnChanges() {
 
     }
-    //
-    newRole() {
+    //组织管理start
+    //选择组织树节点 取当前组织下角色信息 传给子
+    getUserInOrg(id: string) {
+        this.selectOrgID = id
+        let url = 'user/getUserByOrgID.do?organizationID=' + id
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                this.userInOrg = data.data
+            }
+        })
 
     }
-    editRole() {
+    //组织管理over
 
+
+    //角色管理start
+    //获取role下四个tab数据
+    getInfoInRole(data: any) {
+        this.selectRole = data
+        this.getUserInRole(data)
+        this.getAttrInRole(data)
+        this.getTabInRole(data)
+        this.getRelaInRole(data)
     }
+    //查询所有角色 param keyword 给子nav
+    getRoleData(keyword?: string) {
+        let url = ''
+        let param = ''
+        if (keyword && keyword != '') {
+            url = 'authorityRole/getRoleList.do?'
+            param = keyword
+        } else {
+            url = 'authorityRole/getRoleList.do?'
+            param = ''
+        }
+        this.CmdbService.postDataByFullUrl(url, 'keyword=' + param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.roleData = data.data
+            }
+        })
+    }
+    //查询角色下用户 param roleID 给子table
+    getUserInRole(info: any) {
+        let url = ''
+        if (info == '') {
+            url = 'authorityRole/getUserByRoleID.do?roleID=' + ''
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.allUserData = data.data
+                }
+            })
+        } else {
+            url = 'authorityRole/getUserByRoleID.do?roleID=' + info.roleID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.userData = data.data
+                }
+            })
+        }
+    }
+    //增删改角色 1 新建 2 编辑
+    newOrEditRole(ind: number) {
+        if (ind == 1) {
+            this.newOrEditRoleState = '新建'
+            this.saveNewOrEditRole['roleName'] = ''
+            this.saveNewOrEditRole['comment'] = ''
+        } else {
+            this.newOrEditRoleState = '编辑'
+            this.saveNewOrEditRole['roleID'] = this.selectRole.roleID
+            this.saveNewOrEditRole['comment'] = this.selectRole.comment
+            this.saveNewOrEditRole['roleName'] = this.selectRole.roleName
+        }
+    }
+
     deleteRole() {
+        let url = 'authorityRole/deleteRole.do?roleID=' + this.selectRole.roleID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]('删除成功');
+                let url = 'authorityRole/getRoleList.do?keyword=' + ''
+                this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                    if (data['code'] == '000000') {
+                        this.roleData = data.data
+                        this.selectRole = this.roleData[0]
+                        this.getUserInRole(this.roleData[0])
+                        this.getAttrInRole(this.roleData[0])
+                        this.getTabInRole(this.roleData[0])
+                        this.getRelaInRole(this.roleData[0])
+                    }
+                })
 
+
+            } else {
+                toastr["error"](data.message, '提示：');
+
+            }
+        })
+    }
+    cancel(ind: number) {
+        if (ind == 1) {
+            this.saveNewOrEditRole = {}
+        } else if (ind == 2) {
+            this.saveNewOrEditTab = {}
+        }
+    }
+    saveRole() {
+        let url = ''
+        if (this.newOrEditRoleState == '新建') {
+            url = 'authorityRole/addRole.do?'
+        } else {
+            url = 'authorityRole/modifyRole.do?'
+        }
+        this.CmdbService.postDataByFullUrl(url, 'roleInfo=' + JSON.stringify(this.saveNewOrEditRole)).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]('保存成功');
+                this.getRoleData()
+                $('#newOrEditRole').modal('hide')
+                this.getInfoInRole(this.selectRole)
+            } else {
+                toastr["error"](data.message, '提示：');
+
+            }
+        })
     }
 
+    //查询所有标签组param roleID 给子table
+    getTabInRole(info: any) {
+        let url = ''
+        if (info == '') {
+            url = 'authorityRole/getLabelGroupListByRoleID.do?roleID=' + ''
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.allTabData = data.data
+                }
+            })
+        } else {
+            url = 'authorityRole/getLabelGroupListByRoleID.do?roleID=' + info.roleID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.tabData = data.data
+                }
+            })
+        }
+    }
+
+    //查询所有属性组param roleID 给子table
+    getAttrInRole(info: any) {
+        let url = ''
+        if (info == '') {
+            url = 'authorityRole/getAttributeGroupListByRoleID.do?roleID=' + ''
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.allAttrData = data.data
+                }
+            })
+        } else {
+            url = 'authorityRole/getAttributeGroupListByRoleID.do?roleID=' + info.roleID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.attrData = data.data
+                }
+            })
+        }
+    }
+    //查询所有关系组param roleID 给子table
+    getRelaInRole(info: any) {
+        let url = ''
+        if (info == '') {
+            url = 'authorityRole/getRalationshipGroupListByRoleID.do?roleID=' + ''
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.allRelaData = data.data
+                }
+            })
+        } else {
+            url = 'authorityRole/getRalationshipGroupListByRoleID.do?roleID=' + info.roleID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.relaData = data.data
+                }
+            })
+        }
+    }
+
+    //角色管理over
+
+
+
+    //标签管理start
+    //获取所有标签组列表 参数：keyword
+    getLabelData(keyword?: string) {
+        let url = ''
+        let param = ''
+        if (keyword && keyword != '') {
+            url = 'authorityLabel/getLabelGroupList.do?'
+            param = keyword
+        } else {
+            url = 'authorityLabel/getLabelGroupList.do?'
+            param = ''
+        }
+        this.CmdbService.postDataByFullUrl(url, 'keyword=' + param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.labelData = data.data
+            }
+        })
+    }
+
+    //获取分组下所有标签 labelGroupID
+    getLabelInGroup(info: any) {
+        this.selectTab = info
+        let url = ''
+        if (info == '') {
+            url = 'authorityLabel/getLabelByLabelGroupID.do?labelGroupID=' + ''
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.allLabelData = data.data
+                }
+            })
+        } else {
+            url = 'authorityLabel/getLabelByLabelGroupID.do?labelGroupID=' + info.labelGroupID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.labelsData = data.data
+                }
+            })
+        }
+    }
+    //新建编辑标签组
+    newOrEditTab(ind: number) {
+        if (ind == 1) {
+            this.newOrEditTabState = '新建'
+            this.saveNewOrEditTab['labelGroupName'] = ''
+            this.saveNewOrEditTab['description'] = ''
+        } else {
+            this.newOrEditTabState = '编辑'
+            this.saveNewOrEditTab['labelGroupID'] = this.selectTab.labelGroupID
+            this.saveNewOrEditTab['description'] = this.selectTab.description
+            this.saveNewOrEditTab['labelGroupName'] = this.selectTab.labelGroupName
+        }
+    }
+    //保存新建编辑标签组
+    saveTab() {
+        let url = ''
+        if (this.newOrEditTabState == '新建') {
+            url = 'authorityLabel/addLabelGroup.do?'
+        } else {
+            url = 'authorityLabel/modifyLabelGroup.do?'
+        }
+        this.CmdbService.postDataByFullUrl(url, 'labelGroupInfo=' + this.saveNewOrEditTab).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]('保存成功');
+                this.getLabelData()
+                $('#newOrEditTab').modal('hide')
+                this.getLabelInGroup(this.selectTab)
+            } else {
+                toastr["error"](data.message, '提示：');
+
+            }
+        })
+    }
+    //删除标签组
+    deleteTab() {
+        let url = 'authorityLabel/deleteLabelGroup.do?labelGroupID=' + this.selectTab.labelGroupID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]('删除成功');
+                let url = 'authorityLabel/getLabelGroupList.do?keyword=' + ''
+                this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                    if (data['code'] == '000000') {
+                        this.labelData = data.data
+                        this.selectTab = this.labelData[0]
+                        this.getLabelInGroup(this.labelData[0].labelGroupID)
+                    }
+                })
+
+
+            } else {
+                toastr["error"](data.message, '提示：');
+
+            }
+        })
+    }
+
+    //标签管理over
+
+
+    //标签库start
+    //查询标签分类
+    getLabelInKind(datas: any) {
+        let url = 'authorityLabel/getLabelByLabelGroupID.do?'
+        let param = JSON.stringify('labelKind=' + datas.name)
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.LabelInKind = data.data
+
+            }
+        })
+    }
+    //标签库over
     showOrNot(ind: string) {
         this.show = ind
     }

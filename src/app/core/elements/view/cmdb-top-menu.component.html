@@ -6,15 +6,16 @@
     <!--<span class="username username-hide-on-mobile"> {{trueName}} </span>-->
     <!--<span class="glyphicon glyphicon-user"></span>-->
     <!--/</a>-->
+    <div style="float:left">
+        当前位置：CMDB
+    </div>
     <ul style="float:right">
-        <li>
-            <a href="#">
-                        <i class="icon-key"></i>{{this.userName}}
-                    </a>
+        <li style="float:left;list-style: none;">
+            <span>{{this.userName}}</span> |
         </li>
-        <li>
+        <li style="float:left;list-style: none;">
             <a (click)="checkoutlog()">
-                        <i class="icon-user"></i>退出
+                         退出
                     </a>
         </li>
     </ul>
