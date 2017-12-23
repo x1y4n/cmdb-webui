@@ -447,7 +447,7 @@ export class CmdbAuthorityComponent implements OnChanges {
     //查询标签分类
     getLabelInKind(datas: any) {
         let url = 'authorityLabel/getLabelByLabelGroupID.do?'
-        let param = JSON.stringify('labelKind=' + datas.labelKindName)
+        let param = 'labelKind=' + datas.labelKindName
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.LabelInKind = data.data

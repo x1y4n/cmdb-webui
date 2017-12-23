@@ -281,10 +281,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }]
             this.isOninit = 2
             this.moduleInstance = []
-            if(this.isClickNode){
+            if (this.isClickNode) {
                 this.show = 2
-                this.isClickNode = false 
-            }else{
+                this.isClickNode = false
+            } else {
                 this.show = 1
             }
             this.newModInsFlag = 1
@@ -817,14 +817,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //删除行
     removeModelRow(sel: any) {
-        // for (let i = 0; i < this.data.length; i++) {
-        //     if (this.data[i]['attributesID'] == sel.attributesID) {
-        //         this.data.splice(i, 1);
-        //         this.data.forEach(function (arr, i) {
-        //             arr['level'] = i + 1
-        //         })
-        //     }
-        // }
+        for (let i = 0; i < this.allOptionData.length; i++) {
+            if (this.allOptionData[i].hasOwnProperty(sel.attributesName))
+                this.allOptionData.splice(i, 1)
+        }
         this.data.splice(sel['level'] - 1, 1)
         this.data.forEach(function (arr, i) {
             arr['level'] = i + 1
@@ -1002,19 +998,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             for (let obj of this.optionEdit) {
                 arr.push(obj.value)
             }
-            this.optionData[this.optionName] = []
-            this.optionData[this.optionName] = arr
-            // console.log(this.optionData)
+            // this.optionData[this.optionName] = []
             for (let obj of this.allOptionData) {
                 if (obj.hasOwnProperty(this.optionName)) {
                     //已经存在的arr替换
-                    // obj[this.optionName] = []
                     obj[this.optionName] = arr
                     return
                 }
             }
             //不存在的push
-            this.allOptionData.push(this.optionData)
+            let obj1: any = {}
+            obj1[this.optionName] = arr
+            this.allOptionData.push(obj1)
             // 引用
         } else if (this.showReference) {
             this.showReference = false
