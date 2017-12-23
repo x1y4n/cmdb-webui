@@ -655,7 +655,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //退出编辑属性定义
     cancelEdit() {
-        // this.show = 1
+        this.show = 1
         this.showData()
     }
 

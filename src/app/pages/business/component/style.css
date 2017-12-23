@@ -200,3 +200,27 @@ th{
     width: 550px;
     text-indent: 5px
 }
+
+/*模型实例新建修改modal*/
+.ins-modal-span{
+        cursor: pointer;
+    font-weight: 600;
+    display: inline-block;
+    padding: 8px;
+    margin-right: 10px;
+    font-family: PingFangSC-Regular;
+    font-size: 16px;
+    color: rgba(0,0,0,0.80);
+    letter-spacing: 0.23px;
+}
+/*细节modal*/
+.detail-modal{
+    text-align: center;
+    margin: 10px auto;
+    font-size: medium;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    width: 80%;
+    background: #FFFFFF;
+    box-shadow: 0px 1px 6px 0 rgba(0, 0, 0, 0.15);
+}
