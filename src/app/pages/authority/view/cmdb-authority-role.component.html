@@ -30,11 +30,13 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">关联用户</h4>
             </div>
-            <div class="modal-body">
-                <div style="width:50%">
+            <div class="modal-body" style="height:420px">
+                <div class='modal-left'>
+                    <div class="modal-font"> 组织机构</div>
                     <div id="jstree2"></div>
                 </div>
-                <div style="width:50%">
+                <div class='modal-right'>
+                    <div class="modal-font"> 选择用户</div>
                     <div *ngFor='let user of allUser'>
                         <input type="checkbox" [value]='user.userid' [(ngModel)]='user.select' />{{user.username}}
                     </div>
@@ -55,9 +57,9 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">授权标签组</h4>
             </div>
-            <ng-container *ngFor='let checkbox of checkTabData'>
+            <div *ngFor='let checkbox of checkTabData'>
                 <input type="checkbox" [value]='checkbox.labelGroupID' [(ngModel)]='checkbox.select' />{{checkbox.labelGroupName}}
-            </ng-container>
+            </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
                 <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='save()'> 保存 </button>
@@ -73,9 +75,9 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">授权属性组</h4>
             </div>
-            <ng-container *ngFor='let checkbox of checkAttrData'>
+            <div *ngFor='let checkbox of checkAttrData'>
                 <input type="checkbox" [value]='checkbox.attributesGroupID' [(ngModel)]='checkbox.select' />{{checkbox.attributesGroupName}}
-            </ng-container>
+            </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
                 <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='save()'> 保存 </button>
@@ -91,9 +93,9 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">授权关系组</h4>
             </div>
-            <ng-container *ngFor='let checkbox of checkRelaData'>
+            <div *ngFor='let checkbox of checkRelaData'>
                 <input type="checkbox" [value]='checkbox.ralationshipGroupID' [(ngModel)]='checkbox.select' />{{checkbox.ralationshipGroupName}}
-            </ng-container>
+            </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
                 <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='save()'> 保存 </button>

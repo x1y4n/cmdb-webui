@@ -15,9 +15,9 @@
         <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='tableData'></cmdb-authority-table>
     </div>
     <div style="margin:30px" *ngIf='show==2'>
-        <ng-container *ngFor='let check of checkboxData'>
+        <div *ngFor='let check of checkboxData'>
             <input type="checkbox" [(ngModel)]='check.select' />{{check.name}}
-        </ng-container>
+        </div>
         <div>
             <button style="margin-top: 50px;float: right;margin-right: 50px;" type="button" class="btn btn-primary btn-sm blue-btn" (click)='savePrivilege()'> 保存 </button>
         </div>
@@ -32,9 +32,9 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">关联标签</h4>
             </div>
-            <ng-container *ngFor='let checkbox of labelCheckbox'>
+            <div *ngFor='let checkbox of labelCheckbox'>
                 <input type="checkbox" [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
-            </ng-container>
+            </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
                 <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='save()'> 保存 </button>

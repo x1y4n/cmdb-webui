@@ -52,3 +52,9 @@ table th{
     white-space: nowrap;
     overflow: hidden;
 } */
+
+th{
+    font-family: PingFangSC-Medium;
+    font-size: 18px;
+    letter-spacing: 0.23px;
+}

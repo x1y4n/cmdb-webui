@@ -278,20 +278,25 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             $('#useringRela').modal('show')
         } else {
             //关联用户
-            //拼接数据 得到所有用户复选框数据
-            this.allUser = []
-            for (let user of this.allUserData) {
-                let obj = {}
-                obj['username'] = user.username
-                obj['userid'] = user.id
-                obj['orgid'] = user.mainOrgID
-                obj['selsct'] = false
-                this.allUser.push(obj)
-            }
-            this.getUserInOrg()
+            this.getMatchUser()
             $('#matchUser').modal('show')
         }
     }
+    //拼接关联用户数据及打勾已有数据
+    getMatchUser() {
+        //拼接数据 得到所有用户复选框数据
+        this.allUser = []
+        for (let user of this.allUserData) {
+            let obj = {}
+            obj['username'] = user.username
+            obj['userid'] = user.id
+            obj['orgid'] = user.mainOrgID
+            obj['selsct'] = false
+            this.allUser.push(obj)
+        }
+        this.getUserInOrg()
+    }
+
     save() {
         let url = 'authorityRole/attachAuthorityToRole.do'
         let params = ''
@@ -380,7 +385,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                 let sysTreeData = response['data']
                 curThis.traverse(sysTreeData)
 
-                $('#jsTree').jstree({
+                $('#jstree2').jstree({
                     'types': {
                         'default': {
                             'icon': false  // 删除默认图标
@@ -394,7 +399,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                 }).on("changed.jstree", function (data: any) {
                     // alert(data.instance.get_node(data.selected).text);   //存储当前选中的区域的名称
                     // alert($('#jsTree').jstree(true).get_selected(true)[0]);
-                    curThis.treeSelNode = $('#jsTree').jstree(true).get_selected(true)[0].id
+                    curThis.treeSelNode = $('#jstree2').jstree(true).get_selected(true)[0].id
+                    curThis.getMatchUser()
                 }).jstree()
             }
         })

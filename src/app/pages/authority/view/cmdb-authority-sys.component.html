@@ -15,23 +15,24 @@
                 <h4 class="modal-title" id="myModalLabel">{{state}}人员</h4>
             </div>
             <div class="modal-body">
-                姓名 <input type="text" class="form-control input-inline input-right2" maxLength="4" placeholder="最长4位中英文"
-                    name="username" [(ngModel)]='newOrEditData.username' required="required" /> 登录名
+                <span> 姓名</span> <input type="text" class="form-control input-inline input-right2" maxLength="4" placeholder="最长4位中英文"
+                    name="username" [(ngModel)]='newOrEditData.username' required="required" /><span> 登录名</span>
                 <input type="text" class="form-control input-inline input-right2" maxLength="4" placeholder="最长4位中英文" name="loginname" [(ngModel)]='newOrEditData.loginname'
-                    required="required" /> 性别
+                    required="required" /> <span>性别</span>
                 <select class="form-control input-inline input-right2" [(ngModel)]='newOrEditData.sex' name="sex">
                         <option value="man">男</option>
                           <option value="woman">女</option>
-                </select> 地址 <input type="text" class="form-control input-inline input-right2" name="address"
-                    [(ngModel)]='newOrEditData.address' required="required" /> 备注 <input type="text" class="form-control input-inline input-right2"
-                    name="comment" [(ngModel)]='newOrEditData.comment' required="required" /> 邮箱 <input type="text" class="form-control input-inline input-right2"
-                    maxLength="20" name="email" [(ngModel)]='newOrEditData.email' required="required" /> 手机
+                </select><span> 地址</span> <input type="text" class="form-control input-inline input-right2"
+                    name="address" [(ngModel)]='newOrEditData.address' required="required" /><span> 备注</span> <input type="text"
+                    class="form-control input-inline input-right2" name="comment" [(ngModel)]='newOrEditData.comment' required="required"
+                /><span> 邮箱</span> <input type="text" class="form-control input-inline input-right2" maxLength="20" name="email"
+                    [(ngModel)]='newOrEditData.email' required="required" /> <span>手机</span>
                 <input type="text" class="form-control input-inline input-right2" maxLength="11" name="mobile" [(ngModel)]='newOrEditData.mobile'
-                    required="required" /> 密码
+                    required="required" /><span> 密码</span>
                 <input type="text" class="form-control input-inline input-right2" maxLength="1" placeholder="中英文数字下划线组合" name="password"
-                    [(ngModel)]='newOrEditData.password' required="required" /> 电话 <input type="text" class="form-control input-inline input-right2"
-                    maxLength="6" placeholder="中英文" name="telphone" [(ngModel)]='newOrEditData.telphone' required="required"
-                />
+                    [(ngModel)]='newOrEditData.password' required="required" /> <span> 电话</span> <input type="text"
+                    class="form-control input-inline input-right2" maxLength="6" placeholder="中英文" name="telphone" [(ngModel)]='newOrEditData.telphone'
+                    required="required" />
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
