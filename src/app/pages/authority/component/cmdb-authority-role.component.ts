@@ -75,8 +75,11 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     //整理后数据
     dataSysTree: Array<any> = []
 
-    //当前选中叶子节点
+    //当前选中叶子节点id
     treeSelNode: any = {}
+
+    //当前选中叶子节点信息
+    treeSelNodeInfo: any = {}
 
     constructor(private CmdbService: CmdbService) { }
 
@@ -112,7 +115,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
 
     }
     ngOnChanges() {
-        this.showOrNot(1)
+        this.showOrNot(Number(this.show))
         this.checkTabData = []
         this.checkAttrData = []
         this.checkRelaData = []
@@ -278,24 +281,24 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             $('#useringRela').modal('show')
         } else {
             //关联用户
-            this.getMatchUser()
             $('#matchUser').modal('show')
+            this.allUser = []
         }
     }
     //拼接关联用户数据及打勾已有数据
-    getMatchUser() {
-        //拼接数据 得到所有用户复选框数据
-        this.allUser = []
-        for (let user of this.allUserData) {
-            let obj = {}
-            obj['username'] = user.username
-            obj['userid'] = user.id
-            obj['orgid'] = user.mainOrgID
-            obj['selsct'] = false
-            this.allUser.push(obj)
-        }
-        this.getUserInOrg()
-    }
+    // getMatchUser() {
+    //拼接数据 得到所有用户复选框数据
+    //     this.allUser = []
+    //     for (let user of this.allUserData) {
+    //         let obj = {}
+    //         obj['username'] = user.username
+    //         obj['userid'] = user.id
+    //         obj['orgid'] = user.mainOrgID
+    //         obj['selsct'] = false
+    //         this.allUser.push(obj)
+    //     }
+    //     this.getUserInOrg()
+    // }
 
     save() {
         let url = 'authorityRole/attachAuthorityToRole.do'
@@ -324,6 +327,9 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             if (data.code == '000000') {
                 toastr["success"]('保存成功');
                 this.changes.emit(this.role)
+                $('#useringTab').modal('hide')
+                $('#useringAttr').modal('hide')
+                $('#useringRela').modal('hide')
             } else {
                 toastr["error"](data.message, '提示：');
 
@@ -350,10 +356,17 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 //查到已有实用户改变this.alluser数据
-                for (let curUser of data.data) {
-                    for (let user of this.allUser) {
-                        if (curUser.id == user.userid) {
-                            user.select = true
+                for (let user of data.data) {
+                    let obj = {}
+                    obj['username'] = user.username
+                    obj['userid'] = user.id
+                    obj['select'] = false
+                    this.allUser.push(obj)
+                }
+                for (let allU of this.allUser) {
+                    for (let curUser of this.userData) {
+                        if (curUser.id == allU.userid) {
+                            allU.select = true
                             break
                         }
                     }
@@ -364,9 +377,28 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     //保存关联用户
     saveMatchUser() {
         console.log(this.allUser)
+        let arr = []
+        for (let user of this.allUser) {
+            if (user.select == true) {
+                arr.push(user['userid'])
+            }
+        }
+        let url = 'authorityRole/attachAuthorityToRole.do'
+        let params = 'roleID=' + this.role.roleID + '&type=user&arrayID=' + arr
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data.code == '000000') {
+                toastr["success"]('保存成功');
+                $('#matchUser').modal('hide')
+                this.changes.emit(this.role)
+
+            } else {
+                toastr["error"](data.message, '提示：');
+            }
+        })
     }
     //取消关联用户
     cancelMatchUser() {
+        this.allUser = []
         $('#matchUser').modal('hide')
     }
 
@@ -375,6 +407,12 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     refreshSysTree() {
         $('#jstree2').jstree(true).refresh();
     }
+
+
+
+    //组织树增删改查
+    //留位置
+
 
     //组织树数据
     showTree() {
@@ -400,7 +438,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                     // alert(data.instance.get_node(data.selected).text);   //存储当前选中的区域的名称
                     // alert($('#jsTree').jstree(true).get_selected(true)[0]);
                     curThis.treeSelNode = $('#jstree2').jstree(true).get_selected(true)[0].id
-                    curThis.getMatchUser()
+                    curThis.allUser = []
+                    curThis.getUserInOrg()
                 }).jstree()
             }
         })
