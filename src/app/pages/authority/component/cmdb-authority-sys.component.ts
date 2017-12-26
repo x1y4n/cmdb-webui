@@ -64,6 +64,14 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     pageHeight: string
     tabHeight: number
 
+    //图标上传
+    fileList: FileList
+    //编辑图片
+    editImg: boolean = false
+
+    //改动后通知父刷新数据
+    changes: EventEmitter<any> = new EventEmitter<any>()
+
     constructor(private CmdbService: CmdbService) {
 
     }
@@ -128,6 +136,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 "id": ''
             }
         } else {
+            this.editImg = true
             $('#newOrEditUser').modal('show')
             this.state = '编辑'
             this.newOrEditData = JSON.parse(JSON.stringify(data))
@@ -148,7 +157,6 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         }
     }
     saveRole() {
-        console.log(this.newOrEditData)
         let url = ''
         if (this.state == '新建') {
             url = 'user/addUser.do?'
@@ -157,18 +165,56 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             url = 'modifyUser.do'
             this.newOrEditData.organizationID = this.selectOrgID
         }
-        this.CmdbService.postFileByFullUrl(url, 'userInfo=' + JSON.stringify(this.newOrEditData)).subscribe(data => {
+
+
+
+        let file: File = this.fileList[0];
+        let formData = new FormData();
+        formData.append('imageFile', file, file.name);
+        formData.append('userInfo', JSON.stringify(this.newOrEditData))
+
+
+
+        // 开始上传     
+
+        this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
             if (data['code'] == '000000') {
-                toastr["success"]('保存成功');
+                toastr["success"]("上传成功", "图标");
                 this.getTableData()
             } else {
-                toastr["error"](data['message'], '提示：');
+                $('#newIconUpload').modal('hide')
+                toastr["error"](data['message'], "图标");
             }
         })
+
+        // this.CmdbService.postFileByFullUrl(url, 'userInfo=' + JSON.stringify(this.newOrEditData)).subscribe(data => {
+        //     if (data['code'] == '000000') {
+        //         toastr["success"]('保存成功');
+        //         this.getTableData()
+        //     } else {
+        //         toastr["error"](data['message'], '提示：');
+        //     }
+        // })
     }
     cancel() {
         this.newOrEditData == ''
     }
 
-
+    // 图片上传预览
+    preview(file: any) {
+        this.editImg = false
+        let fileInfo = file.target
+        this.fileList = fileInfo.files
+        var prevDiv = document.getElementById('preview');
+        if (fileInfo.files && fileInfo.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (evt: any) {
+                prevDiv.innerHTML = '<img src="' + evt.target.result + '" />';
+            }
+            reader.readAsDataURL(fileInfo.files[0]);
+        }
+        else {
+            prevDiv.innerHTML = '<div class="img" style="filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(sizingMethod=scale,src=\'' + fileInfo.value + '\'"></div>'
+        }
+    }
 }

@@ -45,6 +45,8 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     //页面高度
     pageHeight: string
     tabHeight: number
+    //改动后通知父刷新数据
+    changes: EventEmitter<any> = new EventEmitter<any>()
     constructor(private CmdbService: CmdbService) { }
 
     ngOnInit() {
@@ -86,14 +88,14 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
             this.state = '新建'
             this.newOrEditLabel = {
                 "description": "",
-                "labelKind": this.selectKind['name'],
+                "labelKind": this.selectKind['labelKindName'],
                 "labelName": "",
                 "rule": ""
             }
         } else {
             $('#newOrEditLabel').modal('show')
             this.state = '编辑'
-            this.newOrEditLabel = datas
+            this.newOrEditLabel = JSON.parse(JSON.stringify(datas))
         }
     }
 
@@ -110,19 +112,20 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     }
     //保存 标签
     saveLabel() {
-        let url = 'authorityLabel/addLabel.do?'
+        let url = ''
         let params = ''
         if (this.state == '新建') {
-            url = 'authorityLabel/modifyLabel.do?'
-            params = 'labelInfo=' + (this.newOrEditLabel).toString()
+            url = 'authorityLabel/addLabel.do?'
+            params = 'labelInfo=' + JSON.stringify(this.newOrEditLabel)
         } else {
             url = 'authorityLabel/modifyLabel.do?'
-            params = 'labelInfo=' + (this.newOrEditLabel).toString()
+            params = 'labelInfo=' + JSON.stringify(this.newOrEditLabel)
         }
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
                 toastr["success"]('保存成功');
                 $('#newOrEditLabel').modal('hide')
+                this.changes.emit(Math.random())
             } else {
                 toastr["error"](data.message, '提示：');
             }

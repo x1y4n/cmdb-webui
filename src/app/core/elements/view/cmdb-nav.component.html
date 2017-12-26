@@ -19,23 +19,22 @@
         <li *ngFor="let tab of tabs" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div class="font-style" style="color: white" [ngSwitch]="tab.name">
-                    <img style="zoom:60%" *ngSwitchCase="'资源总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
-                    <img style="zoom:60%" *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
-                    <img style="zoom:60%" *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
-                    <img style="zoom:60%" *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">                    &nbsp; &nbsp;{{tab.name}}
+                    <img style="height:20px;width:20px" *ngSwitchCase="'资源总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
+                    <img style="height:20px;width:20px" *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
+                    <img style="height:20px;width:20px" *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
+                    <img style="height:20px;width:20px" *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">                    &nbsp; &nbsp;{{tab.name}}
                 </div>
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu" data-keep-expanded="false" style="padding-top: 20px;position: fixed;bottom: 24px;margin-left:
-        9px;">
+    <ul class="page-sidebar-menu" id="preUl" data-keep-expanded="false" style="padding-top: 20px;position: absolute;bottom: 24px;width: 100%">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
-                    <img style="zoom:60%" *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
-                    <img style="zoom:60%" *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
-                    <img style="zoom:60%" *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
-                    <img style="zoom:60%" *ngSwitchCase="'帮助'" src="../../../../../src/assets/img/lm/bangzhu icon.png">&nbsp;&nbsp;{{tab.name}}
+                    <img style="height:20px;width:20px" *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
+                    <img style="height:20px;width:20px" *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
+                    <img style="height:20px;width:20px" *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
+                    <img style="height:20px;width:20px" *ngSwitchCase="'帮助'" src="../../../../../src/assets/img/lm/bangzhu icon.png">&nbsp;&nbsp;{{tab.name}}
                 </div>
             </a>
         </li>
@@ -58,29 +57,28 @@
         <li *ngFor="let tab of tabs" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
-                    <img style="zoom:60%" title='资源总览' *ngSwitchCase="'资源总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
-                    <img style="zoom:60%" title='维护管理' *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
-                    <img style="zoom:60%" title='消费管理' *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
-                    <img style="zoom:60%" title='模型管理' *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
+                    <img style="height:20px;width:20px" title='资源总览' *ngSwitchCase="'资源总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
+                    <img style="height:20px;width:20px" title='维护管理' *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
+                    <img style="height:20px;width:20px" title='消费管理' *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
+                    <img style="height:20px;width:20px" title='模型管理' *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
                 </div>
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu" data-keep-expanded="false" style="padding-top: 20px;position: fixed;bottom: 24px;margin-left:
-        9px; ">
+    <ul class="page-sidebar-menu" id="togUl" data-keep-expanded="false" style="padding-top: 20px;position: absolute;bottom: 24px;width: 100%">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
-                    <img style="zoom:60%" title='关系类型管理' *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
-                    <img style="zoom:60%" title='图标管理' *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
-                    <img style="zoom:60%" title='权限管理' *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
-                    <img style="zoom:60%" title='帮助' *ngSwitchCase="'帮助'" src="../../../../../src/assets/img/lm/bangzhu icon.png">
+                    <img style="height:20px;width:20px" title='关系类型管理' *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
+                    <img style="height:20px;width:20px" title='图标管理' *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
+                    <img style="height:20px;width:20px" title='权限管理' *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
+                    <img style="height:20px;width:20px" title='帮助' *ngSwitchCase="'帮助'" src="../../../../../src/assets/img/lm/bangzhu icon.png">
                 </div>
             </a>
         </li>
         <!--<li>
             <a class="nav-item" style="border:none" href="#responsive" data-toggle="modal">
-                        <img style="zoom:60%" src="../../../../../src/assets/img/lm/settings.png">
+                        <img style="height:20px;width:20px" src="../../../../../src/assets/img/lm/settings.png">
                     </a>
         </li>-->
     </ul>

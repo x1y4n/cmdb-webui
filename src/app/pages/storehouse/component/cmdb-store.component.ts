@@ -92,6 +92,19 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     timelineData: Array<any> = []
 
 
+    //所有关系分组
+    allRelaGroup: Array<any> = []
+    //选中的row跳转实例详情
+    selModuleID: string = ''
+    insData: Array<any>[]
+    insOrder: Array<any> = []//记顺序
+    ind: number = 0
+    selTableInfo: any = {}
+    allTh: any = []
+    newModuleInsRela: object = {}
+    //新建模型实例tab页
+    newModInsFlag: number = 1
+
 
     //页面宽度变化传给子
     width: number
@@ -444,6 +457,149 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 toastr["error"](data['message'], '提示：');
             }
         })
+    }
+
+
+
+
+    //双击进去
+    //获取所有关系分组
+    getAllRelaGroup(moduleID?: string) {
+        let url = ''
+        if (moduleID && moduleID != undefined) {
+            url = 'ralationshipGroup/getRalationshipGroupList.do?moduleID=' + moduleID
+        } else {
+            url = 'ralationshipGroup/getRalationshipGroupList.do'
+        }
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.allRelaGroup = data['data']
+            }
+        })
+    }
+
+    //获取实例信息 双击后调用
+    getSelIns(data: any) {
+        this.newModInsFlag = 1
+        this.ind = 0
+        console.log(data)
+        this.insAttrData = data.data
+        this.getAttrDatas(data.moduleID)
+        this.getAllRelaGroup(data.moduleID)
+        let param = {
+            ID: data.data.ID,
+            名称: data.name,
+            moduleID: data.moduleID
+        }
+        this.getInsInfo(param)
+        this.insOrder.push(param)
+        this.ind += 1
+        $('#showInstance').modal('show')
+    }
+    //子发送来的双击row的id
+    clickInsInfo(data: any) {
+        let param = {
+            ID: data.ID,
+            名称: data['名称'],
+            moduleID: data.moduleID
+        }
+        this.insOrder.push(param)
+        this.ind += 1
+        this.getInsInfo(param)
+        this.getAllRelaGroup(data.moduleID)
+
+    }
+    //得到点进去的实例信息
+    getInsInfo(data: any) {
+        console.log(data)
+        this.selRowID = data.ID
+        this.selRowName = data['名称']
+        this.selModuleID = data.moduleID
+        console.log(this.selRowID)
+        this.getAttrGroup()
+        this.getInsRelas(this.selModuleID, this.selRowID)
+    }
+
+    //获取实例关系
+    getInsRelas(moduleID: string, insID: string) {
+        let curThis = this
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
+        curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                curThis.InsRela = data['data']
+                for (let arr of curThis.InsRela) {
+                    if (arr['instance'].length > 0) {
+                        for (let insArr of arr['instance']) {
+                            let param1 = curThis.findInsByIds(arr['ralationshipedRelaModuleID'], insArr['id'], arr.ralationshipID)
+                            let param2 = curThis.getAttrDatas(arr['ralationshipedRelaModuleID'], arr.ralationshipID)
+                        }
+                    }
+                }
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+
+            }
+        })
+
+    }
+
+    //获取模型下数据 获取th
+    getAttrDatas(moduleID: string, relaID?: string) {
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.attrData = data['data'];
+                if (relaID != undefined) {
+
+                    let obj = {}
+                    this.allTh[relaID] = data['data']
+                }
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+
+        });
+        // this.data = data['data'];
+    }
+
+
+
+    //根据模型id查实例
+    findInsByIds(moduleID: string, insID: string, relaID: string) {
+        let url = 'instance/queryInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&pageSize=99999&pageNum=1'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.selTableInfo[relaID] = data['data']['resultSet']
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+        })
+        // console.log(this.relaIns)
+    }
+
+
+    //返回记住顺序
+    backIns() {
+        if (this.ind < 0) {
+            return
+        }
+        //判断顺序变量长度
+
+        if (this.ind == 0) {
+            this.getAllRelaGroup(this.tabInfos)
+            $('#showInstance').modal('hide')
+            this.newModInsFlag = 1
+            this.ind = 0
+
+        } else {
+            this.ind = this.ind - 1
+            this.getInsInfo(this.insOrder[this.ind - 1])
+            this.getAllRelaGroup(this.insOrder[this.ind - 1]['moduleID'])
+            this.insOrder.splice(this.ind - 1, 2)
+        }
+
     }
 
 

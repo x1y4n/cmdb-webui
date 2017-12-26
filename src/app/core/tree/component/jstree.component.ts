@@ -25,7 +25,12 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
     //整理后数据
     dataSysTree: Array<any> = []
 
+    @Input()
+    treeChange: number
+
     //当前选中叶子节点传给父
+    @Output()
+    treeSelNodeID: EventEmitter<any> = new EventEmitter<any>()
     @Output()
     treeSelNode: EventEmitter<any> = new EventEmitter<any>()
 
@@ -66,6 +71,7 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
     //组织树数据
     showTree() {
         var curThis = this
+        curThis.dataSysTree = []
         let url = 'authorityOrg/getOrganizationTree.do'
         this.CmdbService.getDataByFullUrl(url).subscribe(response => {
             if (response["code"] == '000000') {
@@ -86,7 +92,8 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
                 }).on("changed.jstree", function (data: any) {
                     // alert(data.instance.get_node(data.selected).text);   //存储当前选中的区域的名称
                     // alert($('#jsTree').jstree(true).get_selected(true)[0]);
-                    curThis.treeSelNode.emit($('#jsTree').jstree(true).get_selected(true)[0].id)
+                    curThis.treeSelNodeID.emit($('#jsTree').jstree(true).get_selected(true)[0].id)
+                    curThis.treeSelNode.emit($('#jsTree').jstree(true).get_selected(true)[0])
                 }).jstree()
             }
         })
@@ -102,9 +109,9 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
             node["id"] = value["OrganizationID"];
             node["text"] = value["OrganizationName"];
             node["parent"] = value["ParentID"];
-            // node["systemCode"] = value["node"]["ext"]["appSystemcode"];
-            // node["computerId"] = value["node"]["ext"]["computerId"];
-            // node["workerNodeId"] = value["node"]["ext"]["agentadress"];
+            node['organizationKind'] = value["OrganizationKind"]
+            node['organizationCode'] = value['OrganizationCode']
+            node['comment'] = value['Comment']
             if (node["id"] == '1') {
                 node["state"] = '{ "opened" : true }';
                 node["state"] = '{ "selected" : true }';
@@ -136,7 +143,8 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
     //组织树over
 
     ngOnChanges() {
-        this.refreshSysTree()
+        $('#jsTree').jstree("destroy")
+        this.showTree()
     }
 
 
