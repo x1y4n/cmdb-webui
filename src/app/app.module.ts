@@ -51,13 +51,8 @@ import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
         CmdbConsumeModule,
  		CmdbMaintainModule,
         CmdbTreeModule,
-        SimpleNavtModule<<<<<<< .mine
+        SimpleNavtModule,
         SelTableModule
-
-=======
-        CmdbTreeModule,
-        SimpleNavtModule
->>>>>>> .theirs
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],
