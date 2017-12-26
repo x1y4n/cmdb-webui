@@ -16,14 +16,13 @@
                 <h4 class="modal-title" id="myModalLabel">{{state}}标签</h4>
             </div>
             <div class="modal-body">
-                <div class="modal-input-div"><span class="modal-span-left"> 标签名称</span><input type="text" class="form-control input-inline input-right2"
-                        maxLength="4" placeholder="最长6位中英文" name="labelName" [(ngModel)]='newOrEditLabel.labelName' required="required"
+                <div class="modal-input-div"><span class="modal-span-left">标签名称</span><input type="text" class="form-control input-inline input-right2"
+                        maxLength="6" placeholder="最长6位中英文" name="labelName" [(ngModel)]='newOrEditLabel.labelName' required="required"
                     /></div>
-                <div class="modal-input-div"><span class="modal-span-left"> 备注</span> <input type="text" class="form-control input-inline input-right2"
-                        maxLength="4" placeholder="最长4位中英文" name="description" [(ngModel)]='newOrEditLabel.description' required="required"
-                    /></div>
-                <div class="modal-input-div"><span class="modal-span-left">标签规则</span> <input type="text" class="form-control input-inline input-right2"
+                <div class="modal-input-div"><span class="modal-span-left">标签规则</span><input type="text" class="form-control input-inline input-right2"
                         name="rule" [(ngModel)]='newOrEditLabel.rule' required="required" /></div>
+                <div class="modal-input-div"><span class="modal-span-left">备注</span><textarea type="text" class="form-control input-inline input-right2"
+                        name="description" [(ngModel)]='newOrEditLabel.description' required="required"></textarea></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>

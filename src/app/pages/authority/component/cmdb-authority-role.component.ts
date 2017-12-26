@@ -120,6 +120,26 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         this.checkAttrData = []
         this.checkRelaData = []
 
+        //将标签所有数据转换格式{labelGroupName:名字,labelGroupID:3,select:false}
+        for (let arr of this.allTabData) {
+            let obj = {}
+            obj['labelGroupName'] = arr['labelGroupName']
+            obj['labelGroupID'] = arr['labelGroupID']
+            obj['select'] = false
+            this.checkTabData.push(obj)
+        }
+        this.tableData = this.tabData
+        //判断已有的checkbox值打上勾
+        for (let tabs of this.tableData) {
+            for (let tab of this.checkTabData) {
+                if (tabs.labelGroupName == tab.labelGroupName) {
+                    tab.select = true
+                }
+            }
+        }
+        this.checkdatas = this.checkTabData
+        console.log(this.checkTabData)
+
     }
     //切换角色tab
     showOrNot(ind: number) {
@@ -153,26 +173,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         } else if (ind == 2) {
             //标签组授权
             this.btn1 = '授权标签组'
-            this.checkTabData = []
-            //将标签所有数据转换格式{labelGroupName:名字,labelGroupID:3,select:false}
-            for (let arr of this.allTabData) {
-                let obj = {}
-                obj['labelGroupName'] = arr['labelGroupName']
-                obj['labelGroupID'] = arr['labelGroupID']
-                obj['select'] = false
-                this.checkTabData.push(obj)
-            }
             this.tableData = this.tabData
-            //判断已有的checkbox值打上勾
-            for (let tabs of this.tableData) {
-                for (let tab of this.checkTabData) {
-                    if (tabs.labelGroupName == tab.labelGroupName) {
-                        tab.select = true
-                    }
-                }
-            }
-            this.checkdatas = this.checkTabData
-            console.log(this.checkTabData)
             this.thData = [{
                 name: '标签组名',
                 value: 'labelGroupName'
@@ -362,6 +363,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                     obj['userid'] = user.id
                     obj['select'] = false
                     this.allUser.push(obj)
+                    this.tableData = data.data
                 }
                 for (let allU of this.allUser) {
                     for (let curUser of this.userData) {
@@ -390,7 +392,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                 toastr["success"]('保存成功');
                 $('#matchUser').modal('hide')
                 this.changes.emit(this.role)
-
+                this.allUser = []
+                this.getUserInOrg()
             } else {
                 toastr["error"](data.message, '提示：');
             }

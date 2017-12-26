@@ -3,7 +3,7 @@
 .classpath
 .settings
 e2e
-dist
+/dist
 /.vscode
 jspm_packages
 /npm-debug.*

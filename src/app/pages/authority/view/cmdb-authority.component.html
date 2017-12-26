@@ -20,9 +20,14 @@
         <div style="height:100%" *ngIf='show==1'>
             <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
                 <div><span class="tab-span">组织管理</span></div>
-                <jstree (treeSelNode)='getUserInOrg($event)'></jstree>
+                <button type="button" (click)='newOrEditSys(1)' data-target="#newOrEditSys" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                    style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
+                <button type="button" (click)='newOrEditSys(2)' data-target="#newOrEditSys" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                    style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
+                <button type="button" (click)='deleteSys()' class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
+                <jstree (treeSelNodeID)='getUserInOrg($event)' [treeChange]='treeChange' (treeSelNode)='getTreeSelNode($event)'></jstree>
             </div>
-            <cmdb-authority-sys [selectOrgID]='selectOrgID' [userInOrg]='userInOrg'></cmdb-authority-sys>
+            <cmdb-authority-sys [selectOrgID]='selectOrgID'  [userInOrg]='userInOrg'></cmdb-authority-sys>
         </div>
 
         <!--角色管理-->
@@ -36,7 +41,7 @@
                         style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
                     <button type="button" (click)='deleteRole()' class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
                     <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='roleData' [params]='rolePars' (keywordchange)='getRoleData($event)'
-                        (selLiChange)='getInfoInRole($event)'></simple-nav>
+                        (selLiChange)='getUserInRole($event)'></simple-nav>
 
                 </div>
             </div>
@@ -57,7 +62,7 @@
                 <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='labelData' [params]='labelPars' (keywordchange)='getLabelData($event)'
                     (selLiChange)='getLabelInGroup($event)'></simple-nav>
             </div>
-            <cmdb-authority-tab [labelGroup]='selectTab' [allLabelData]='allLabelData' [labelsData]='labelsData'></cmdb-authority-tab>
+            <cmdb-authority-tab [labelGroup]='selectTab' (changes)='getLabelInGroup()' [allLabelData]='allLabelData' [labelsData]='labelsData'></cmdb-authority-tab>
         </div>
         <!--标签库-->
         <div style="height:100%" *ngIf='show==4'>
@@ -65,7 +70,37 @@
                 <div><span class="tab-span">标签库</span></div>
                 <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='allLabelKind' [params]='allLabelPars' (selLiChange)='getLabelInKind($event)'></simple-nav>
             </div>
-            <cmdb-authority-tabstory [LabelInKind]='LabelInKind' [selectKind]='selectKind'></cmdb-authority-tabstory>
+            <cmdb-authority-tabstory [LabelInKind]='LabelInKind' (changes)='getLabelInKind()' [selectKind]='selectKind'></cmdb-authority-tabstory>
+        </div>
+    </div>
+</div>
+
+<!--组织管理新建编辑组织-->
+<div class="modal fade" style="overflow:hidden!important" id="newOrEditSys" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">{{newOrEditSysState}}组织</h4>
+            </div>
+            <div class="modal-body">
+                <p><span class="modal-span-left">组织名</span><span style="color:red">*</span> <input type="text" class="form-control input-inline input-right2"
+                        maxLength="8" placeholder="最长8位中英文" name="name" [(ngModel)]='saveNewOrEditSys.name' required="required"
+                    /></p>
+                <p><span class="modal-span-left"> 组织编码 <span style="color:red">*</span> </span>
+                    <input type="text" class="form-control input-inline input-right2" name="organizationCode" [(ngModel)]='saveNewOrEditSys.organizationCode'
+                        required="required" /></p>
+                <p><span class="modal-span-left"> 组织类型</span>
+                    <input type="text" class="form-control input-inline input-right2" name="organizationKind" [(ngModel)]='saveNewOrEditSys.organizationKind'
+                        required="required" /></p>
+                <p><span class="modal-span-left"> 描述</span>
+                    <textarea type="text" class="form-control input-inline input-right2" name="comment" [(ngModel)]='saveNewOrEditSys.comment'
+                        required="required"></textarea></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel(3)'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveSys()'> 保存 </button>
+            </div>
         </div>
     </div>
 </div>

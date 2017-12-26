@@ -118,3 +118,21 @@ letter-spacing: 0.23px;
     color: rgba(0,0,0,0.70);
     letter-spacing: 0;
 }
+
+/*图片上传预览*/
+#preview
+ {  
+    width:100px;  
+    height:100px;  
+     border:1px solid #000; 
+ }  
+ #preview img 
+ {  
+    width:100px;  
+    height:100px;  
+ }
+ .img{
+       width:100px;  
+    height:100px;  
+ }
+  
