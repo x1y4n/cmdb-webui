@@ -71,7 +71,7 @@ export class CmdbNavComponent implements OnInit {
     }, {
         name: '维护管理',
         // icon:'fa fa-area-chart',
-        link: 'business'
+        link: 'maintain'
     }, {
         name: '消费管理',
         // icon:'fa fa-area-chart',

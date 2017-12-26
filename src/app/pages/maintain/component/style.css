@@ -1,0 +1,203 @@
+.page-sidebar .page-sidebar-menu>li:hover>a{
+    background-color:#e7e7e7;
+    color:#637185;
+}
+/*第二层*/
+.page-sidebar .page-sidebar-menu>li>ul>li>a{
+    text-decoration: none;
+    color: #a2a2a2;
+    display: inline-block;
+    width: 100%;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 5px;
+}
+.page-sidebar .page-sidebar-menu>li>ul>li>a:hover{
+    background-color:#e7e7e7;
+    color:#637185;
+}
+/*第三层*/
+.page-sidebar .page-sidebar-menu>li>ul>li>ul>li>a{
+    width: 70%;
+    padding-top: 8px;
+    color: #a2a2a2;    
+    padding-bottom: 8px;
+    padding-left: 5px;
+}
+.page-sidebar .page-sidebar-menu>li>ul>li>ul>li:hover{
+    background-color:#e7e7e7;
+    color:#637185;
+}
+.divShadow{
+    box-shadow: 0px 0px 5px #747f8a;
+    margin-right: 8px;margin-bottom: 8px
+}
+.liPosition{
+    position: relative;
+}
+.nav-top-font{
+    color: rgba(0,0,0,0.50);
+    letter-spacing: 0.29px;
+    border-left: 2px solid #0077D2;
+    text-indent: 5px;
+    font-weight: 500;
+    font-size: medium;
+    padding-left: 8px;
+    margin-left: 10px;
+    margin-top: 16px;
+    margin-bottom: 18px;
+}
+.nav nav-tabs>li>a{
+    font-family: PingFangSC-Medium;
+    color: rgba(0,0,0,0.80);
+    letter-spacing: 0.23px;
+}
+.blue-btn{
+    background-color: #0077D2;
+    color: white;
+    padding: 2px 5px;
+    border: 1px solid #0077D2;
+}
+.selIcon{
+    border:2px #262626 solid;
+}
+.selRelaIns{
+    border-bottom:2px #0077D2 solid;
+}
+.selectLi{
+    background-color:rgba(208, 208, 208, 0.42);
+}
+.file-in-btn{
+    width:43px;
+    padding:0px;
+    margin-bottom:0px;
+    margin-right:10px;
+    padding-top:1px
+}
+.input-left{
+    min-width:98px;height: 34px;color: white;padding-top: 10px
+}
+.input-right{
+    width: 420px;margin-left: -2px
+}
+.input-right2{
+    width: 200px;margin-left: -2px
+}
+.input-ins-right{
+    width: 220px;margin-bottom:5px; 
+    top: -2px
+}
+.span-input{
+    margin: 8px
+}
+.legends{
+    font-size: medium;
+    background-color: #0077D2;
+    margin-bottom: 24px;
+    padding: 6px;
+    color: white;
+    position: relative;
+    top: 16px;
+}
+.modal-div{
+    box-shadow:2px 2px 8px #d6cdcd;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);
+    margin-bottom:10px
+}
+.modal-div-title{
+    box-shadow:2px 2px 8px #d6cdcd;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: larger;
+}
+.modal-title-span{
+    display: inline-block;text-indent: 10px
+
+}
+.span-tab{
+    display: inline-block;margin: 5px 5px;
+    padding-right:10px
+}
+.span-title{
+    line-height:34px;display: inline-block;font-size: larger;font-weight: 600;padding: 2px 15px 2px 15px;cursor: pointer
+}
+.active-title{
+    border-bottom: 2px solid #0077D2;
+    
+}
+.attr-div{    
+    margin: 15px auto;
+}
+.attr-span-left{
+    display: inline-block;
+    width: 30%;
+    text-align: right;
+}
+.attr-span-right{
+    display: inline-block;
+    width: 67%;
+    text-align: left;
+}
+
+.maintain-group-list{
+    width: 23.5%; 
+    background: white; 
+    margin-top: 20px; 
+    float:left; 
+    box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); 
+    border-radius: 2px !important;
+}
+.maintain-group-info1{
+    font-family: PingFangSC-Regular; 
+    font-size: 16px; 
+    color: rgba(0,0,0,0.80);
+    letter-spacing: 0.23px; 
+    text-align: center;
+}
+.maintain-group-info2{
+    height:38px; 
+    line-height: 38px;
+    margin: 0 10% 0 10%; 
+    padding-left: 8%; 
+    background: #3A88FF; 
+    border-radius: 2px !important; 
+    font-family: PingFangSC-Regular; 
+    font-size: 16px; 
+    color: #FFFFFF;
+    letter-spacing: 0.23px; 
+}
+.maintain-group-info3{
+    font-family: PingFangSC-Regular; 
+    font-size: 14px; 
+    color: rgba(0,0,0,0.80);
+    letter-spacing: 0.23px; 
+    text-align: center;
+}
+.ant-form-item-required:after {
+    display: inline-block;
+    margin-left: 4px;
+    content: "*";
+    font-family: SimSun;
+    font-size: 12px;
+    color: #f50;
+}
+.modal-text{
+    /*margin-left:40px; */
+    text-align: right; 
+    height: 34px; 
+    line-height: 34px;
+    font-size: 14px;
+    letter-spacing: 0.23px;
+}
+.checkbox-normal{
+    height: 34px;
+}
+.checkbox-normal>div>input{
+    height: 20px; 
+    width: 20px;
+    margin: 7px 10px 7px 0;
+}
+.checkbox-normal>div{
+    float: left;
+    height: 34px;
+    line-height: 34px;
+    font-family: PingFangSC-Regular;
+    color: rgba(0,0,0,0.80);
+    letter-spacing: 0.23px; 
+}

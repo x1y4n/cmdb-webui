@@ -52,3 +52,16 @@ table th{
     white-space: nowrap;
     overflow: hidden;
 } */
+/*PingFangSC Regular*/
+@font-face {
+    font-family: 'PingFangSC-Regular';
+    src: url('./fonts/PingFang-SC-Regular.otf');
+}
+/*PingFangSC Medium*/
+@font-face {
+    font-family: 'PingFangSC-Medium';
+    src: url('./fonts/PingFang-SC-Semibold.ttf');
+}
+body, div, input, label, select, option, textarea, button, fieldset, legend, span, td, li {
+    font-family: 'PingFangSC-Regular';
+}

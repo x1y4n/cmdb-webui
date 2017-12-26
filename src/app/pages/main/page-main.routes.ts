@@ -7,6 +7,7 @@ import { IconMainComponent } from './component/icon-main.component';
 
 import { StoreMainComponent } from './component/store-main.component';
 import { ConsumeMainComponent } from './component/consume-main.component';
+import { MaintainMainComponent } from './component/maintain-main.component';
 import { ZorkPagingComponent } from '../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../core/topology/component/zork-topo.component';
 import { AuthorityMainComponent } from './component/authority-main.component'
@@ -37,11 +38,12 @@ export const pageMainRoutes: Route[] = [{
     }, {
         path: 'authority-main',
         component: AuthorityMainComponent
-    }
-    , 
-    {       
+    }, {       
         path:'consume',
         component:ConsumeMainComponent
+    }, {       
+        path:'maintain',
+        component:MaintainMainComponent
     }
 
     ]

@@ -1,0 +1,169 @@
+<div class="col-md-12" [style.height.px]="pageHeight+110" style="width:100%; padding-right:0; overflow:auto !important;">
+    <div class="col-md-12" style="margin:28px 0 0 0 ; width:98.4%; height:100px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
+        <div class="col-md-12" style="margin:18px 0 0 27%;">
+            <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 35%; height: 36px; padding:0;">
+                <input placeholder="请输入关键字搜索" [(ngModel)]="keywords" name="keywords" 
+                style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
+                <span> <img src="../../../../../src/assets/img/ic_search_black_24px.png"style="width: 7%; height: 89%; border: none" (click)="getConsumeGraphList()"></span>
+            </div>
+            <div style="float: left; height: 36px;  margin-left: 40px; padding-top: 5px;">
+                <button type="button" (click)="resertAdding(1)" data-toggle="modal" data-target="#addMaintainGroupModal" style="border:none; border-radius:2px !important; height: 25px; line-height:25px; width:90px;  background:#2D7AFF; color:#FFFFFF">
+                    新建维护组
+                </button>
+            </div>
+        </div>
+        <div class="tabbable-line" style="margin:69px 0 0 27%;">
+            <ul class="nav nav-tabs">
+                <li *ngFor="let navTab of navTabs, let i = index" [ngClass]="{'active':selected==i}" style="margin-right:5%;">
+                    <a href="#" [ngClass]="{'active':selected==i}" data-toggle="tab" (click)=showOrNot(i) 
+                        style="text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px; height:28px; margin:0; padding:0;"> 
+                        {{ navTab }} 
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div style="width:100%;" [style.height.px]="100+(pageHeight*0.5+20)*(maintainGroups.length%4>0?maintainGroups.length/4+1:maintainGroups.length/4)" >
+        <div class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index" [style.height.px]="pageHeight*0.5" [style.marginLeft.px]="i % 4 ==0 ? 0 :20">
+            <div class="maintain-group-info1" [style.height.px]="pageHeight*0.1" [style.paddingTop.px]="pageHeight*0.04">{{maintainGroup.groupName}}</div>
+            <div [style.height.px]="pageHeight*0.09" [style.paddingTop.px]="pageHeight*0.03">
+                <div class="maintain-group-info2">
+                    已有实例数：{{maintainGroup.countOfcheckedInstance}}
+                </div>
+            </div>
+            <div [style.height.px]="pageHeight*0.09" [style.paddingTop.px]="pageHeight*0.03">
+                <div class="maintain-group-info2">
+                    待审实例数：{{maintainGroup.countOfUncheckedInstance}}
+                </div>
+            </div>
+            <div [style.height.px]="pageHeight*0.09" [style.paddingTop.px]="pageHeight*0.03">
+                <div class="maintain-group-info2">
+                    实例动态数：{{maintainGroup.countOfChange}}
+                </div>
+            </div>
+            <div class="maintain-group-info3" [style.height.px]="pageHeight*0.1" [style.paddingTop.px]="pageHeight*0.04">管理员：{{maintainGroup.groupLeader}}</div>
+        </div>
+        <div style="height:100px; width:100%; background:#F0F2F5; float:left;"></div>
+    </div>       
+</div>
+
+
+
+
+
+
+
+<!--以下内容为弹框部分-->
+<!--新建维护组弹框-->
+<div class="modal fade" id="addMaintainGroupModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+	<div class="modal-dialog" style="width:30%;">
+		<div class="modal-content">
+			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+				<h4 class="modal-title" id="myModalLabel">新建维护组</h4>
+			</div>
+			<div class="modal-body">
+                <div class="row" style="margin-bottom:10px;">
+					<div class="col-md-3 modal-text">维护组名称：</div>
+					<div class="col-md-9 ant-form-item-required" style="padding:0;">
+                        <input placeholder="请输入维护组名称" [(ngModel)]="groupName"
+                        name="keywords" style="width:85%;height:34px;"/>
+                    </div>
+				</div>
+                <div class="row" *ngIf="isSubmit==1||isSubmit==3" style="margin-bottom:10px;">
+					<div class="col-md-3 modal-text"></div>
+					<div class="col-md-9" style="color:red; padding:0;">
+                    维护组名称不能为空
+                    </div>
+				</div>
+                <div class="row" style="margin-bottom:10px;">
+					<div class="col-md-3 modal-text">管理员：</div>
+					<div class="col-md-9 ant-form-item-required" style="padding:0;">
+                        <div style="width:85%; float: left;">
+                            <select id="select2-single" class="form-control select2-multiple">
+                                <option value="" ></option>
+                                <ng-container *ngFor="let userItem of userList">
+                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
+                                        <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
+                                    </ng-container>
+                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')==-1">
+                                        <option  value="{{userItem.id}}">{{userItem.username}}</option>
+                                    </ng-container>
+                                </ng-container> 
+                            </select>
+					    </div>
+                    </div>
+				</div>
+                <div class="row" *ngIf="isSubmit==2||isSubmit==3" style="margin-bottom:10px;">
+					<div class="col-md-3 modal-text"></div>
+					<div class="col-md-9" style="color:red; padding:0;">
+                    维护组管理员不能为空
+                    </div>
+				</div>
+                <div class="row" style="margin-bottom:10px;">
+					<div class="col-md-3 modal-text">描述：</div>
+					<div class="col-md-9"  style="padding:0;">
+                        <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription"
+                        name="keywords" style="width:85%;height:100px;"></textarea>
+                    </div>
+				</div>
+                 <div class="row" style="margin-bottom:10px;">
+					<div class="col-md-3 modal-text">成员：</div>
+					<div class="col-md-9"  style="padding:0;">
+                        <div style="width:85%;"> 
+                            <select id="select2-multiple1" class="form-control select2-multiple" multiple>
+                                <!--<ng-container *ngFor="let subUserList of userList">
+                                    <optgroup  label="{{subUserList.userGroupName}}">-->
+                                        <ng-container *ngFor="let userItem of userList">
+                                            <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
+                                                <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
+                                            </ng-container>
+                                            <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')==-1">
+                                                <option  value="{{userItem.id}}">{{userItem.username}}</option>
+                                            </ng-container>
+                                        </ng-container> 
+                                    <!--</optgroup>
+                                </ng-container>                            -->
+                            </select>
+                        </div>
+                    </div>
+				</div>
+                 <div class="row" style="margin-bottom:10px;">
+					<div class="col-md-3 modal-text">所属标签：</div>
+					<div class="col-md-9"  style="padding:0;">
+                        <div style="width:85%;"> 
+                            <select id="select2-multiple2" class="form-control select2-multiple" multiple>
+                                <ng-container *ngFor="let labelItem of labelList">
+                                    <ng-container *ngIf="selectLabelList && selectLabelList.indexOf(labelItem.id+'')>-1">
+                                        <option selected value="{{labelItem.id}}" >{{labelItem.name}}</option>
+                                    </ng-container>
+                                    <ng-container *ngIf="selectLabelList && selectLabelList.indexOf(labelItem.id+'')==-1">
+                                        <option  value="{{labelItem.id}}">{{labelItem.name}}</option>
+                                    </ng-container>
+                                </ng-container> 
+                            </select>
+                        </div>
+                    </div>
+				</div>
+                <div class="row" style="margin-bottom:10px;">
+					<div class="col-md-3 modal-text">通知订阅：</div>
+					<div class="col-md-9"  style="padding:0;">
+                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="newCINotice" checked="newCINotice==true"/></div><div>新配置通知</div></div>
+                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeNotice" checked="cIChangeNotice==true"/></div><div>配置变更通知</div></div>
+                    </div>
+				</div>
+                <div class="row" style="margin-bottom:10px;">
+					<div class="col-md-3 modal-text">是否审核：</div>
+					<div class="col-md-9"  style="padding:0;">
+                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed==true"/></div><div>新配置审批</div></div>
+                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed==true"/></div><div>配置变更通知</div></div>
+                    </div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button id="top_save" type="button" class="btn btn-default" (click)="addMaintainGroup()" style="color:#ffffff;background-color:#0077D2">保存</button>
+                <button id="top_close" type="button" class="btn btn-default" data-dismiss="modal" style="color:#ffffff;background-color:#0077D2">取消</button>
+			</div>
+		</div>
+	</div>
+</div>
