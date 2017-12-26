@@ -2,6 +2,8 @@ import { Component, OnInit, Input, Renderer } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CmdbService } from '../../service/cmdb-service.service';
 declare var config: any;
+import { Observable } from 'rxjs/Observable';
+
 declare var cookie: any;
 declare var Base64: any;
 declare var md5: any;
@@ -12,11 +14,16 @@ declare let swal: any;
     selector: 'cmdb-top-menu',
     templateUrl: './../view/cmdb-top-menu.component.html'
 })
+
+
 export class CmdbTopMenuComponent implements OnInit {
     userID: string;
     userName: string;
     trueName: string;
     tokenID: string;
+    //收缩flag 1显示 2收缩
+    flag: number = 1
+
 
 
 
@@ -31,6 +38,10 @@ export class CmdbTopMenuComponent implements OnInit {
         // if (this.userID == '' || this.userName == '') {
         //     this.outlogin(this);
         // }
+        this.CmdbService.getSize().subscribe(size => {
+            this.flag == 1 ? this.flag = 2 : this.flag = 1
+        })
+
     }
     //登出
     checkoutlog() {

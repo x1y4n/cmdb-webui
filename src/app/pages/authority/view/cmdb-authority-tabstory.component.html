@@ -1,3 +1,34 @@
 <div class="portlet light bordered" style="float:right;width:74%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+    <button type="button" (click)="newOrEditLabels(' ',1)" data-target="#newOrEditLabel" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+        style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建标签 </button>
 
+    <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='LabelInKind' (editRowData)='newOrEditLabels($event)'
+        (removeRowData)='getRemoveRow($event)'></cmdb-authority-table>
+
+</div>
+
+<!--新增or编辑标签-->
+<div class="modal fade" style="overflow:hidden!important" id="newOrEditLabel" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">{{state}}标签</h4>
+            </div>
+            <div class="modal-body">
+                <div class="modal-input-div"><span class="modal-span-left"> 标签名称</span><input type="text" class="form-control input-inline input-right2"
+                        maxLength="4" placeholder="最长6位中英文" name="labelName" [(ngModel)]='newOrEditLabel.labelName' required="required"
+                    /></div>
+                <div class="modal-input-div"><span class="modal-span-left"> 备注</span> <input type="text" class="form-control input-inline input-right2"
+                        maxLength="4" placeholder="最长4位中英文" name="description" [(ngModel)]='newOrEditLabel.description' required="required"
+                    /></div>
+                <div class="modal-input-div"><span class="modal-span-left">标签规则</span> <input type="text" class="form-control input-inline input-right2"
+                        name="rule" [(ngModel)]='newOrEditLabel.rule' required="required" /></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveLabel()'> 保存 </button>
+            </div>
+        </div>
+    </div>
 </div>

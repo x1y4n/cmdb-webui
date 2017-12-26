@@ -1,20 +1,14 @@
-<div class="hor-menu pull-right" style="margin-right:50px;height:62px">
-    <!--<ul class="nav navbar-nav">
-        <li class="classic-menu-dropdown" routerLinkActive="active">
-            <a data-hover="megamenu-dropdown" data-close-others="true">
-                <!--<img class="img-circle" src="/zorkdata/src/assets/layouts/layout/img/avatar.png" />-->
-    <!--<span class="username username-hide-on-mobile"> {{trueName}} </span>-->
-    <!--<span class="glyphicon glyphicon-user"></span>-->
-    <!--/</a>-->
-    <ul style="float:right">
-        <li>
-            <a href="#">
-                        <i class="icon-key"></i>{{this.userName}}
-                    </a>
+<div style="margin-right:50px;height:62px">
+    <div style="float:left;font-family: PingFangSC-Medium;font-size: 16px;color: rgba(0,0,0,0.70);letter-spacing: 0.23px;font-weight: 550;line-height:  62px;margin-left:  50px;">
+        当前位置：CMDB
+    </div>
+    <ul style="float:right;font-family: PingFangSC-Regular;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;">
+        <li style="float:left;list-style: none;">
+            <span>{{this.userName}}</span> |
         </li>
-        <li>
+        <li style="float:left;list-style: none; text-decoration: none;color: #717b84;">
             <a (click)="checkoutlog()">
-                        <i class="icon-user"></i>退出
+                         退出
                     </a>
         </li>
     </ul>

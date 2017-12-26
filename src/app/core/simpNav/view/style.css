@@ -1,0 +1,26 @@
+.page-sidebar .page-sidebar-menu>li:hover>a{
+    background-color:#e7e7e7;
+    color:#637185;
+}
+.selectLi{
+    background-color:rgba(208, 208, 208, 0.42);
+}
+.ul-menu{
+    height: 100%;
+    list-style: none;
+    padding-left: 0px;
+    text-align: left;
+    width: 100%;
+    text-indent: 20px;
+    font-size: small;
+}
+.menu-li{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-weight: 550;
+}
+.menu-a{
+    border-top: none;
+    text-decoration: none;
+    color: black;
+}

@@ -1,0 +1,20 @@
+<ul class="page-sidebar-menu ul-menu" style="margin-top: 15px;height:100%">
+    <li style="margin-bottom: 15px" *ngIf='SearchShowOrNot' class="sidebar-search-wrapper">
+        <form>
+            <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                <input [(ngModel)]='keyword' type="text" name='search' (keyup.enter)='searchModel()' class="form-control input-circle-left"
+                    style="cursor:text;background-color:#ffffff;color:#a2a2a2" placeholder="请输入关键字搜索">
+                <span (click)='searchModel()' style="padding:0px" class="input-group-addon input-circle-right">
+                                                <i class="icon-magnifier" style="position:relative;left:-30px;cursor:pointer;color:#a2a2a2"></i>
+                                        </span>
+            </div>
+        </form>
+        <div class="cleanfix"></div>
+    </li>
+    <li *ngFor="let data of datas" class="nav-item menu-li" (click)='selectedLi(data)' [ngClass]="{'selectLi':selId == data[par2]}">
+        <a class="nav-link nav-toggle menu-a">
+            <!--<img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">-->
+            <span class="title">{{data[par1]}}</span> <span class="arrow"></span>
+        </a>
+    </li>
+</ul>

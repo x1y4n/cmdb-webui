@@ -18,9 +18,34 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     @Input()
     show: string = '1'
 
+    //新建编辑标签data
+    state: string = ''
+    newOrEditLabel: any = {}
+
+    //当前labelKind信息
+    @Input()
+    selectKind: any = {}
+
+    //是否显示操作
+    doShow: boolean = true
+    //传给table信息 表头 内容
+    thData: Array<any> = [{
+        name: '标签姓名',
+        value: 'labelName'
+    }, {
+        name: '标签规则',
+        value: 'rule'
+    }, {
+        name: '备注',
+        value: 'description'
+    }]
+    @Input()
+    LabelInKind: Array<any> = []
+
     //页面高度
     pageHeight: string
     tabHeight: number
+    constructor(private CmdbService: CmdbService) { }
 
     ngOnInit() {
         // 页面监听
@@ -51,8 +76,56 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
         }
     }
     ngOnChanges() {
-        
+
     }
 
-   
+    //新建编辑 标签
+    newOrEditLabels(datas: any, ind?: number) {
+        if (ind == 1) {
+            //新建
+            this.state = '新建'
+            this.newOrEditLabel = {
+                "description": "",
+                "labelKind": this.selectKind['name'],
+                "labelName": "",
+                "rule": ""
+            }
+        } else {
+            $('#newOrEditLabel').modal('show')
+            this.state = '编辑'
+            this.newOrEditLabel = datas
+        }
+    }
+
+    //删除 标签 labelID
+    getRemoveRow(datas: any) {
+        let url = 'authorityLabel/deleteLabel.do?labelGroupID=' + datas.labelID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                toastr["success"]('删除成功');
+            } else {
+                toastr["error"](data.message, '提示：');
+            }
+        })
+    }
+    //保存 标签
+    saveLabel() {
+        let url = 'authorityLabel/addLabel.do?'
+        let params = ''
+        if (this.state == '新建') {
+            url = 'authorityLabel/modifyLabel.do?'
+            params = 'labelInfo=' + JSON.stringify(this.newOrEditLabel)
+        } else {
+            url = 'authorityLabel/modifyLabel.do?'
+            params = 'labelInfo=' + JSON.stringify(this.newOrEditLabel)
+        }
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data.code == '000000') {
+                toastr["success"]('保存成功');
+            } else {
+                toastr["error"](data.message, '提示：');
+            }
+        })
+    }
+
 }

@@ -65,3 +65,36 @@ table th{
 body, div, input, label, select, option, textarea, button, fieldset, legend, span, td, li {
     font-family: 'PingFangSC-Regular';
 }
+th{
+    font-family: PingFangSC-Medium;
+    font-size: 18px;
+    letter-spacing: 0.23px;
+}<<<<<<< .mine
+/*PingFangSC Regular*/
+@font-face {
+    font-family: 'PingFangSC-Regular';
+    src: url('./fonts/PingFang-SC-Regular.otf');
+}
+/*PingFangSC Medium*/
+@font-face {
+    font-family: 'PingFangSC-Medium';
+    src: url('./fonts/PingFang-SC-Semibold.ttf');
+}
+body, div, input, label, select, option, textarea, button, fieldset, legend, span, td, li {
+    font-family: 'PingFangSC-Regular';
+}
+=======
+
+th{
+    font-family: PingFangSC-Medium;
+    font-size: 18px;
+    letter-spacing: 0.23px;
+}
+
+
+
+
+
+
+
+>>>>>>> .theirs

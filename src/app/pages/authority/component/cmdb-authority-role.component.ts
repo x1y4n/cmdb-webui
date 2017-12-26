@@ -15,12 +15,73 @@ declare var $: any
 export class CmdbAuthorityRoleComponent implements OnChanges {
 
     //显示tab内页
-    @Input()
     show: string = '1'
+    //父传入table四种数据
+    @Input()
+    userData: Array<any> = []
+    @Input()
+    tabData: Array<any> = []
+    @Input()
+    attrData: Array<any> = []
+    @Input()
+    relaData: Array<any> = []
+    //父传入四种全部数据
+    @Input()
+    allUserData: Array<any> = []
+    @Input()
+    allTabData: Array<any> = []
+    @Input()
+    allAttrData: Array<any> = []
+    @Input()
+    allRelaData: Array<any> = []
+
+    //传入当前role
+    @Input()
+    role: any = {}
+
+    //传给table表头
+    thData: Array<any> = []
+    //传给table数据
+    tableData: Array<any> = []
+
+    //是否显示操作
+    doShow: boolean = false
+
+    //复选框数据 
+    checkTabData: Array<any> = []
+    checkAttrData: Array<any> = []
+    checkRelaData: Array<any> = []
+    //暂存数据
+    checkdatas: Array<any> = []
 
     //页面高度
     pageHeight: string
     tabHeight: number
+
+    //btn文字
+    btn1: string = '关联用户'
+
+    //编辑用户
+    newOrEditData: any = {}
+    state: string = '编辑'
+    //改动后通知父刷新数据
+    changes: EventEmitter<any> = new EventEmitter<any>()
+
+    //整理后所有用户
+    allUser: Array<any> = []
+
+    //组织树数据
+    sysTreeData: any = []
+    //整理后数据
+    dataSysTree: Array<any> = []
+
+    //当前选中叶子节点id
+    treeSelNode: any = {}
+
+    //当前选中叶子节点信息
+    treeSelNodeInfo: any = {}
+
+    constructor(private CmdbService: CmdbService) { }
 
     ngOnInit() {
         // 页面监听
@@ -49,10 +110,380 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+        this.showOrNot(1)
+        this.showTree()
+
     }
     ngOnChanges() {
-        
+        this.showOrNot(Number(this.show))
+        this.checkTabData = []
+        this.checkAttrData = []
+        this.checkRelaData = []
+
+    }
+    //切换角色tab
+    showOrNot(ind: number) {
+        this.show = ind + ''
+        if (ind == 1) {
+            //用户关联
+            this.btn1 = '关联用户'
+            this.tableData = this.userData
+            this.thData = [{
+                name: '用户名称',
+                value: 'loginname'
+            }, {
+                name: '姓名',
+                value: 'username'
+            }, {
+                name: '性别',
+                value: 'sex'
+            }, {
+                name: '手机',
+                value: 'mobile'
+            }, {
+                name: '地址',
+                value: 'address'
+            }, {
+                name: '邮箱',
+                value: 'email'
+            }, {
+                name: '备注',
+                value: 'comment'
+            }]
+        } else if (ind == 2) {
+            //标签组授权
+            this.btn1 = '授权标签组'
+            this.checkTabData = []
+            //将标签所有数据转换格式{labelGroupName:名字,labelGroupID:3,select:false}
+            for (let arr of this.allTabData) {
+                let obj = {}
+                obj['labelGroupName'] = arr['labelGroupName']
+                obj['labelGroupID'] = arr['labelGroupID']
+                obj['select'] = false
+                this.checkTabData.push(obj)
+            }
+            this.tableData = this.tabData
+            //判断已有的checkbox值打上勾
+            for (let tabs of this.tableData) {
+                for (let tab of this.checkTabData) {
+                    if (tabs.labelGroupName == tab.labelGroupName) {
+                        tab.select = true
+                    }
+                }
+            }
+            this.checkdatas = this.checkTabData
+            console.log(this.checkTabData)
+            this.thData = [{
+                name: '标签组名',
+                value: 'labelGroupName'
+            }, {
+                name: '是否系统内置',
+                value: 'isSystemDefined'
+            }, {
+                name: '描述',
+                value: 'description'
+            }, {
+                name: '创建时间',
+                value: 'createTime'
+            }, {
+                name: '创建人',
+                value: 'createUser'
+            }]
+        } else if (ind == 3) {
+            //属性组授权
+            this.btn1 = '授权属性组'
+            this.checkAttrData = []
+            //将属性所有数据转换格式{attributesGroupName:名字,attributesGroupID:3,select:false}
+            for (let arr of this.allAttrData) {
+                let obj = {}
+                obj['attributesGroupName'] = arr['attributesGroupName']
+                obj['attributesGroupID'] = arr['attributesGroupID']
+                obj['select'] = false
+                this.checkAttrData.push(obj)
+            }
+            this.tableData = this.attrData
+            //判断已有的checkbox值打上勾
+            for (let tabs of this.tableData) {
+                for (let tab of this.checkAttrData) {
+                    if (tabs.attributesGroupName == tab.attributesGroupName) {
+                        tab.select = true
+                    }
+                }
+            }
+            this.checkdatas = this.checkAttrData
+            this.thData = [{
+                name: '属性组名',
+                value: 'attributesGroupName'
+            }, {
+                name: '是否系统内置',
+                value: 'isSystemDefined'
+            }, {
+                name: '描述',
+                value: 'description'
+            }, {
+                name: '创建时间',
+                value: 'createTime'
+            }, {
+                name: '创建人',
+                value: 'createUser'
+            }]
+        } else if (ind == 4) {
+            //关系组授权
+            this.btn1 = '授权关系组'
+            this.checkRelaData = []
+            //将关系所有数据转换格式{ralationshipGroupName:名字,ralationshipGroupID:3,select:false}
+            for (let arr of this.allRelaData) {
+                let obj = {}
+                obj['ralationshipGroupName'] = arr['ralationshipGroupName']
+                obj['ralationshipGroupID'] = arr['ralationshipGroupID']
+                obj['select'] = false
+                this.checkRelaData.push(obj)
+            }
+            this.tableData = this.relaData
+            //判断已有的checkbox值打上勾
+            for (let tabs of this.tableData) {
+                for (let tab of this.checkRelaData) {
+                    if (tabs.ralationshipGroupName == tab.ralationshipGroupName) {
+                        tab.select = true
+                    }
+                }
+            }
+            this.checkdatas = this.checkRelaData
+            this.thData = [{
+                name: '关系组名',
+                value: 'ralationshipGroupName'
+            }, {
+                name: '是否系统内置',
+                value: 'isSystemDefined'
+            }, {
+                name: '描述',
+                value: 'description'
+            }, {
+                name: '创建时间',
+                value: 'createTime'
+            }, {
+                name: '创建人',
+                value: 'createUser'
+            }]
+        }
     }
 
-   
+    //btn方法 1 2 3 4
+    btnFun1() {
+        if (this.show == '2') {
+            //授权标签组
+            $('#useringTab').modal('show')
+        } else if (this.show == '3') {
+            //授权属性组
+            $('#useringAttr').modal('show')
+        } else if (this.show == '4') {
+            //授权关系组
+            $('#useringRela').modal('show')
+        } else {
+            //关联用户
+            $('#matchUser').modal('show')
+            this.allUser = []
+        }
+    }
+    //拼接关联用户数据及打勾已有数据
+    // getMatchUser() {
+    //拼接数据 得到所有用户复选框数据
+    //     this.allUser = []
+    //     for (let user of this.allUserData) {
+    //         let obj = {}
+    //         obj['username'] = user.username
+    //         obj['userid'] = user.id
+    //         obj['orgid'] = user.mainOrgID
+    //         obj['selsct'] = false
+    //         this.allUser.push(obj)
+    //     }
+    //     this.getUserInOrg()
+    // }
+
+    save() {
+        let url = 'authorityRole/attachAuthorityToRole.do'
+        let params = ''
+        let checkdata = []
+        if (this.show == '2') {
+            //授权标签组
+            for (let obj of this.checkTabData) {
+                checkdata.push(obj['labelGroupID'])
+            }
+            params = 'roleID=' + this.role.roleID + '&type=label' + '&ArrayID=' + checkdata
+        } else if (this.show == '3') {
+            //授权属性组
+            for (let obj of this.checkAttrData) {
+                checkdata.push(obj['attributesGroupID'])
+            }
+            params = 'roleID=' + this.role.roleID + '&type=attribute' + '&ArrayID=' + checkdata
+        } else if (this.show == '4') {
+            //授权关系组
+            for (let obj of this.checkRelaData) {
+                checkdata.push(obj['ralationshipGroupID'])
+            }
+            params = 'roleID=' + this.role.roleID + '&type=ralationship' + '&ArrayID=' + checkdata
+        }
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data.code == '000000') {
+                toastr["success"]('保存成功');
+                this.changes.emit(this.role)
+                $('#useringTab').modal('hide')
+                $('#useringAttr').modal('hide')
+                $('#useringRela').modal('hide')
+            } else {
+                toastr["error"](data.message, '提示：');
+
+            }
+        })
+    }
+
+    cancel() {
+        this.checkAttrData = []
+        this.checkRelaData = []
+        this.checkTabData = []
+        if (this.show == '2') {
+            this.checkTabData = this.checkdatas
+        } else if (this.show == '3') {
+            this.checkAttrData = this.checkdatas
+        } else if (this.show == '4') {
+            this.checkRelaData = this.checkdatas
+        }
+    }
+
+    //获取组织下已有用户
+    getUserInOrg() {
+        let url = 'user/getUserByOrgID.do?organizationID=' + this.treeSelNode
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                //查到已有实用户改变this.alluser数据
+                for (let user of data.data) {
+                    let obj = {}
+                    obj['username'] = user.username
+                    obj['userid'] = user.id
+                    obj['select'] = false
+                    this.allUser.push(obj)
+                }
+                for (let allU of this.allUser) {
+                    for (let curUser of this.userData) {
+                        if (curUser.id == allU.userid) {
+                            allU.select = true
+                            break
+                        }
+                    }
+                }
+            }
+        })
+    }
+    //保存关联用户
+    saveMatchUser() {
+        console.log(this.allUser)
+        let arr = []
+        for (let user of this.allUser) {
+            if (user.select == true) {
+                arr.push(user['userid'])
+            }
+        }
+        let url = 'authorityRole/attachAuthorityToRole.do'
+        let params = 'roleID=' + this.role.roleID + '&type=user&arrayID=' + arr
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data.code == '000000') {
+                toastr["success"]('保存成功');
+                $('#matchUser').modal('hide')
+                this.changes.emit(this.role)
+
+            } else {
+                toastr["error"](data.message, '提示：');
+            }
+        })
+    }
+    //取消关联用户
+    cancelMatchUser() {
+        this.allUser = []
+        $('#matchUser').modal('hide')
+    }
+
+    //组织树开始
+    //刷新树
+    refreshSysTree() {
+        $('#jstree2').jstree(true).refresh();
+    }
+
+
+
+    //组织树增删改查
+    //留位置
+
+
+    //组织树数据
+    showTree() {
+        var curThis = this
+        let url = 'authorityOrg/getOrganizationTree.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(response => {
+            if (response["code"] == '000000') {
+                let sysTreeData = response['data']
+                curThis.traverse(sysTreeData)
+
+                $('#jstree2').jstree({
+                    'types': {
+                        'default': {
+                            'icon': false  // 删除默认图标
+                        },
+                    },
+                    'core': {
+                        'multiple': true,  // 可否多选
+                        'data': this.dataSysTree, // 生成节点的数据，nodeData是后台返回的JSON数据
+                        'dblclick_toggle': true   //允许tree的双击展开
+                    }
+                }).on("changed.jstree", function (data: any) {
+                    // alert(data.instance.get_node(data.selected).text);   //存储当前选中的区域的名称
+                    // alert($('#jsTree').jstree(true).get_selected(true)[0]);
+                    curThis.treeSelNode = $('#jstree2').jstree(true).get_selected(true)[0].id
+                    curThis.allUser = []
+                    curThis.getUserInOrg()
+                }).jstree()
+            }
+        })
+
+        console.log(curThis.sysTreeData)
+    }
+
+    //组织树结构整理
+    traverse(data: any) {
+        let curThis = this
+        data.forEach((value: any) => {
+            let node = {};
+            node["id"] = value["OrganizationID"];
+            node["text"] = value["OrganizationName"];
+            node["parent"] = value["ParentID"];
+            // node["systemCode"] = value["node"]["ext"]["appSystemcode"];
+            // node["computerId"] = value["node"]["ext"]["computerId"];
+            // node["workerNodeId"] = value["node"]["ext"]["agentadress"];
+            if (node["id"] == '1') {
+                node["state"] = '{ "opened" : true }';
+                node["state"] = '{ "selected" : true }';
+                node["state"] = '{ "disabled" : false }';
+            }
+            // if (node["sysType"] == 'agent') {
+            //     if (node["sysState"] == "1") {
+            //         node["type"] = 'machine';
+            //     } else if (node["sysState"] == "2") {
+            //         node["type"] = 'waringMachine';
+            //     } else {
+            //         node["type"] = 'offlineMachine';
+            //     }
+            // } else {
+            //     node["type"] = 'system';
+            // }
+            // if (node["parent"] == '1') {
+            //     //只展开一级节点
+            //     node["state"] = '{ "opened" : true }';
+            // }
+            curThis.dataSysTree.push(node);
+            if (value["Children"] && value["Children"].length > 0) {
+                this.traverse(value["Children"]);
+            }
+        })
+    }
+    //组织树over
+
 }

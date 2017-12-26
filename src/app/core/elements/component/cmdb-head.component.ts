@@ -1,18 +1,25 @@
-import { Component, Input,OnInit } from '@angular/core';
+import { Component, OnInit, Renderer, EventEmitter, Input, Output } from '@angular/core';
+import { Router } from '@angular/router';
+import { CmdbService } from '../../service/cmdb-service.service'
 declare var cookie: any;
 declare var Base64: any;
 
 @Component({
-    
+
     selector: 'cmdb-head',
-    templateUrl:'./../view/cmdb-head.component.html'
+    templateUrl: './../view/cmdb-head.component.html'
 })
 export class CmdbHeadComponent implements OnInit {
     @Input()
     logoWidth = '235px'
-    id:any
-    userid:any
-    ngOnInit(){
-        this.userid=new Base64().decode(new cookie().getCookieValue("userID"))
+    id: any
+    userid: any
+
+    constructor(private service: CmdbService) {
+    }
+
+    ngOnInit() {
+        this.userid = new Base64().decode(new cookie().getCookieValue("userID"))
+       
     }
 }

@@ -450,7 +450,12 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         $('#newOrEditModal').modal('hide')
                         toastr["success"]("保存模型成功", "新建模型");
                         this.modelInfo = {}
-                        this.searchModel()
+                        let url1 = 'module/getModuleLsit.do?keyword=' + ''
+                        this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
+                            if (data["code"] == "000000") {
+                                this.tabs = data["data"];
+                            }
+                        })
                         this.selectParID = data.data['parentCategoryID']
                         this.selectCateID = data.data['categoryID']
                         this.selectModelID = data.data['moduleID']
@@ -477,7 +482,12 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                             toastr["success"]("保存模型成功", "新建模型");
                             $('#newOrEditModal').modal('hide')
                             this.modelInfo = {}
-                            this.searchModel()
+                            let url1 = 'module/getModuleLsit.do?keyword=' + ''
+                            this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
+                                if (data["code"] == "000000") {
+                                    this.tabs = data["data"];
+                                }
+                            })
                             this.selectParID = data.data['parentCategoryID']
                             this.selectCateID = data.data['categoryID']
                             this.selectModelID = data.data['moduleID']

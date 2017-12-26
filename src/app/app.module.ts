@@ -21,6 +21,8 @@ import { MultiselectModule } from './core/multiselect/multiselect.module'
 import { SelectInputModule } from './core/selectInput/select-input.module'
 import { TimelineModule } from './core/timeline/timeline.module'
 import { SelTableModule } from './core/selTable/sel-table.module'
+import { CmdbTreeModule } from './core/tree/cmdb-tree.module'
+import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
 
 
 
@@ -47,8 +49,15 @@ import { SelTableModule } from './core/selTable/sel-table.module'
         TimelineModule,
         CmdbTabselectorModule,
         CmdbConsumeModule,
-        CmdbMaintainModule,
+ 		CmdbMaintainModule,
+        CmdbTreeModule,
+        SimpleNavtModule<<<<<<< .mine
         SelTableModule
+
+=======
+        CmdbTreeModule,
+        SimpleNavtModule
+>>>>>>> .theirs
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],

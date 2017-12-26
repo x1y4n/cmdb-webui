@@ -1,3 +1,105 @@
 <div class="portlet light bordered" style="float:right;width:74%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+    <div class="tabbable-line" style="box-shadow:2px 2px 8px #d6cdcd;margin-bottom:10px">
+        <ul class="nav nav-tabs">
+            <li [ngClass]="{'active':show==1}">
+                <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 用户关联 </a>
+            </li>
+            <li [ngClass]="{'active':show==2}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==2}" (click)=showOrNot(2)> 标签组授权 </a>
+            </li>
+            <li [ngClass]="{'active':show==3}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(3)> 属性组授权 </a>
+            </li>
+            <li [ngClass]="{'active':show==4}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==4}" (click)=showOrNot(4)> 关系组授权 </a>
+            </li>
+        </ul>
+    </div>
+    <button type="button" (click)="btnFun1()" data-toggle="modal" class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> {{btn1}}</button>
 
+    <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='tableData' (editRowData)='newOrEditRole($event)' (removeRowData)='getRemoveRow($event)'></cmdb-authority-table>
+
+</div>
+
+
+<!--关联用户-->
+<div class="modal fade" style="overflow:hidden!important" id="matchUser" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">关联用户</h4>
+            </div>
+            <div class="modal-body" style="height:420px">
+                <div class='modal-left'>
+                    <div class="modal-font"> 组织机构</div>
+                    <div id="jstree2"></div>
+                </div>
+                <div class='modal-right'>
+                    <div class="modal-font"> 选择用户</div>
+                    <div *ngFor='let user of allUser'>
+                        <input type="checkbox" [value]='user.userid' [(ngModel)]='user.select' />{{user.username}}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancelMatchUser()'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveMatchUser()'> 保存 </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--授权标签组-->
+<div class="modal fade" style="overflow:hidden!important" id="useringTab" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">授权标签组</h4>
+            </div>
+            <div style="padding:20px" *ngFor='let checkbox of checkTabData'>
+                <input type="checkbox" [value]='checkbox.labelGroupID' [(ngModel)]='checkbox.select' />{{checkbox.labelGroupName}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='save()'> 保存 </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--授权属性组-->
+<div class="modal fade" style="overflow:hidden!important" id="useringAttr" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">授权属性组</h4>
+            </div>
+            <div style="padding:20px" *ngFor='let checkbox of checkAttrData'>
+                <input type="checkbox" [value]='checkbox.attributesGroupID' [(ngModel)]='checkbox.select' />{{checkbox.attributesGroupName}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='save()'> 保存 </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--授权关系组-->
+<div class="modal fade" style="overflow:hidden!important" id="useringRela" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">授权关系组</h4>
+            </div>
+            <div style="padding:20px" *ngFor='let checkbox of checkRelaData'>
+                <input type="checkbox" [value]='checkbox.ralationshipGroupID' [(ngModel)]='checkbox.select' />{{checkbox.ralationshipGroupName}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='save()'> 保存 </button>
+            </div>
+        </div>
+    </div>
 </div>
