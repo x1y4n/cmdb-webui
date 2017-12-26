@@ -25,7 +25,7 @@
 </div>
 
 <!--关联标签-->
-<div class="modal fade" style="overflow:hidden!important" id="matchLabel" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+<!--<div class="modal fade" style="overflow:hidden!important" id="matchLabel" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
         <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -34,6 +34,48 @@
             </div>
             <div *ngFor='let checkbox of labelCheckbox'>
                 <input type="checkbox" [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='save()'> 保存 </button>
+            </div>
+        </div>
+    </div>
+</div>-->
+<div class="modal fade" style="overflow:hidden!important" id="matchLabel" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
+        <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">关联标签</h4>
+            </div>
+            <div class="modal-body" style="height:420px">
+                <div class='modal-left'>
+                    <div class="modal-font"> 标签库</div>
+                    <ul class="page-sidebar-menu ul-menu" style="margin-top: 15px;height:100%">
+                        <li class="nav-item menu-li" (click)="selectedLi('系统标签')" [ngClass]="{'selectLi':selNavTabstory =='系统标签'}">
+                            <a class="nav-link nav-toggle menu-a">
+                                <span class="title">系统标签</span> <span class="arrow"></span>
+                            </a>
+                        </li>
+                        <li class="nav-item menu-li" (click)="selectedLi('应用标签')" [ngClass]="{'selectLi':selNavTabstory =='应用标签'}">
+                            <a class="nav-link nav-toggle menu-a">
+                                <span class="title">应用标签</span> <span class="arrow"></span>
+                            </a>
+                        </li>
+                        <li class="nav-item menu-li" (click)="selectedLi('自定义标签')" [ngClass]="{'selectLi':selNavTabstory =='自定义标签'}">
+                            <a class="nav-link nav-toggle menu-a">
+                                <span class="title">自定义标签</span> <span class="arrow"></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class='modal-right'>
+                    <div class="modal-font"> 选择标签</div>
+                    <div *ngFor='let checkbox of labelCheckbox'>
+                        <input type="checkbox" [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>

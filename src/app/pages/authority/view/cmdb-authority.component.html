@@ -57,7 +57,7 @@
                 <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='labelData' [params]='labelPars' (keywordchange)='getLabelData($event)'
                     (selLiChange)='getLabelInGroup($event)'></simple-nav>
             </div>
-            <cmdb-authority-tab [labelGroup]='selectTab' [allLabelData]='allLabelData' [labelsData]='labelsData'></cmdb-authority-tab>
+            <cmdb-authority-tab [labelGroup]='selectTab' (changes)='getLabelInGroup()' [allLabelData]='allLabelData' [labelsData]='labelsData'></cmdb-authority-tab>
         </div>
         <!--标签库-->
         <div style="height:100%" *ngIf='show==4'>

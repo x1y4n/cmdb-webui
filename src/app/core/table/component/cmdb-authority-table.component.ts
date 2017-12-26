@@ -26,7 +26,7 @@ export class CmdbAuthorityTableComponent implements OnInit {
 
     @Input()
     doShow: boolean
-    
+
     //编辑行的数据
     @Output()
     editRowData: EventEmitter<any> = new EventEmitter<any>()
@@ -41,10 +41,6 @@ export class CmdbAuthorityTableComponent implements OnInit {
 
 
     ngOnInit() {
-
-    }
-    ngOnChanges(changes: SimpleChanges) {
-
         toastr.options = {
             "closeButton": true,
             "debug": true,
@@ -59,6 +55,8 @@ export class CmdbAuthorityTableComponent implements OnInit {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+    }
+    ngOnChanges(changes: SimpleChanges) {
 
     }
     //编辑行

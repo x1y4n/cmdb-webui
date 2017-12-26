@@ -114,18 +114,21 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
         let params = ''
         if (this.state == '新建') {
             url = 'authorityLabel/modifyLabel.do?'
-            params = 'labelInfo=' + JSON.stringify(this.newOrEditLabel)
+            params = 'labelInfo=' + (this.newOrEditLabel).toString()
         } else {
             url = 'authorityLabel/modifyLabel.do?'
-            params = 'labelInfo=' + JSON.stringify(this.newOrEditLabel)
+            params = 'labelInfo=' + (this.newOrEditLabel).toString()
         }
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
                 toastr["success"]('保存成功');
+                $('#newOrEditLabel').modal('hide')
             } else {
                 toastr["error"](data.message, '提示：');
             }
         })
     }
-
+    cancel() {
+        this.newOrEditLabel = {}
+    }
 }

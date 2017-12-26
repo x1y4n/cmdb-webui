@@ -232,28 +232,30 @@ export class CmdbAuthorityComponent implements OnChanges {
     }
 
     deleteRole() {
-        let url = 'authorityRole/deleteRole.do?roleID=' + this.selectRole.roleID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                toastr["success"]('删除成功');
-                let url = 'authorityRole/getRoleList.do?keyword=' + ''
-                this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                    if (data['code'] == '000000') {
-                        this.roleData = data.data
-                        this.selectRole = this.roleData[0]
-                        this.getUserInRole(this.roleData[0])
-                        this.getAttrInRole(this.roleData[0])
-                        this.getTabInRole(this.roleData[0])
-                        this.getRelaInRole(this.roleData[0])
-                    }
-                })
+        if (confirm('确认要删除该角色吗')) {
+            let url = 'authorityRole/deleteRole.do?roleID=' + this.selectRole.roleID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    toastr["success"]('删除成功');
+                    let url = 'authorityRole/getRoleList.do?keyword=' + ''
+                    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data['code'] == '000000') {
+                            this.roleData = data.data
+                            this.selectRole = this.roleData[0]
+                            this.getUserInRole(this.roleData[0])
+                            this.getAttrInRole(this.roleData[0])
+                            this.getTabInRole(this.roleData[0])
+                            this.getRelaInRole(this.roleData[0])
+                        }
+                    })
 
 
-            } else {
-                toastr["error"](data.message, '提示：');
+                } else {
+                    toastr["error"](data.message, '提示：');
 
-            }
-        })
+                }
+            })
+        }
     }
     cancel(ind: number) {
         if (ind == 1) {

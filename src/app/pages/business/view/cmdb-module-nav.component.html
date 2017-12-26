@@ -94,7 +94,8 @@
         </div>
     </div>
     <!--新建或编辑模型-->
-    <div class="modal fade" style="overflow:hidden!important" id="newOrEditModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade" style="overflow:hidden!important" id="newOrEditModal" aria-hidden='true' data-backdrop='static' tabindex="-1"
+        role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="width:800px">
             <div class="modal-content">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -110,7 +111,7 @@
                                         <div class="input-group">
                                             <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型名称</span>
                                             <input class="form-control input-inline input-right2" type="text" name='moduleName' (focus)='flag1=true' (blur)='flag1=false'
-                                                maxLength="8" [(ngModel)]='modelInfo.moduleName'  required="required" />
+                                                maxLength="8" [(ngModel)]='modelInfo.moduleName' required="required" />
                                             <span class="span-input" style="display:inline-block;" *ngIf='flag1'>请输入8位内中英文数字和下划线</span>
                                         </div>
                                     </td>

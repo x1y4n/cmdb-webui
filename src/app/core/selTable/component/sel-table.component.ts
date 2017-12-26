@@ -116,7 +116,7 @@ export class SelTableComponent implements OnInit, OnChanges {
 
         console.log(this.all)
         //带过来的数据默认显示
-        if (this.seled != undefined && this.seled.length != 0) {
+        if (this.seled != undefined && this.seled != []) {
             for (let sel of this.seled) {
                 for (let allInfo of this.all) {
                     if (sel.name == allInfo.name) {
@@ -127,7 +127,7 @@ export class SelTableComponent implements OnInit, OnChanges {
             }
         }
 
-        if (this.all != undefined && this.all.length != 0) {
+        if (this.all != undefined && this.seled != []) {
 
             let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.all[0].moduleID
             // this.moduleID = data.moduleID

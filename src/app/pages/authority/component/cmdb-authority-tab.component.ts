@@ -18,6 +18,13 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     @Input()
     show: string = '1'
 
+    @Output()
+    changes: EventEmitter<any> = new EventEmitter<any>()
+
+    //获取所有标签分类
+    LabelInKind: Array<any> = []
+    //选中的标签分类
+    selNavTabstory: string = ''
 
     //接受父传递数据
     @Input()
@@ -30,7 +37,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
 
     //是否显示操作
     doShow: boolean = false
-    
+
     //页面高度
     pageHeight: string
     tabHeight: number
@@ -111,17 +118,11 @@ export class CmdbAuthorityTabComponent implements OnChanges {
             "hideMethod": "fadeOut"
         }
         this.showOrNot('1')
+        this.selectedLi('系统标签')
     }
     ngOnChanges() {
         this.showOrNot('1')
-        //将标签所有数据转换格式{labelGroupName:名字,labelGroupID:3,select:false}
-        for (let arr of this.allLabelData) {
-            let obj = {}
-            obj['labelName'] = arr['labelName']
-            obj['labelID'] = arr['labelID']
-            obj['select'] = false
-            this.labelCheckbox.push(obj)
-        }
+        // this.getLabelInKind(this.selNavTabstory)
     }
     //切换tab
     showOrNot(ind: string) {
@@ -140,16 +141,8 @@ export class CmdbAuthorityTabComponent implements OnChanges {
                 name: '标签分类',
                 value: 'labelKind'
             }]
-            //判断已有的checkbox值打上勾
             this.tableData = this.labelsData
-            for (let tabs of this.labelsData) {
-                for (let tab of this.labelCheckbox) {
-                    if (tabs.labelName == tab.labelName) {
-                        tab.select = true
-                    }
-                }
-            }
-            this.checkdatas = this.labelCheckbox
+
         } else {
             this.getPrivilege()
 
@@ -158,12 +151,63 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     //关联标签保存取消
     btnFun1() {
         $('#matchLabel').modal('show')
+        this.allLabelData = []
     }
     save() {
-
+        let arr = []
+        for (let obj of this.labelCheckbox) {
+            if (obj.select == true) {
+                arr.push(obj.labelID)
+            }
+        }
+        let url = 'authorityLabel/attachPrivilegeToLabelGroup.do'
+        let params = 'labelGroupID=' + this.labelGroup.labelGroupID + '&arrayPrivilege=' + arr
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data.code == '000000') {
+                toastr["success"]('保存成功')
+                $('#matchLabel').modal('hide')
+                this.changes.emit(this.labelGroup)
+            } else {
+                toastr["error"]('提示：');
+            }
+        })
     }
     cancel() {
         this.labelCheckbox = this.checkdatas
+    }
+    //获取所有标签分类下数据
+    getLabelInKind(datas: any) {
+        let url = 'authorityLabel/getLabelByLabelGroupID.do?'
+        let param = 'labelKind=' + datas
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.LabelInKind = data.data
+                let obj = {}
+                for (let label of this.LabelInKind) {
+                    obj['labelName'] = label.labelName
+                    obj['labelID'] = label.labelID
+                    obj['select'] = label.select
+                }
+                this.labelCheckbox.push(obj)
+            }
+        })
+        //判断已有的checkbox值打上勾
+        for (let tabs of this.labelsData) {
+            for (let tab of this.labelCheckbox) {
+                if (tabs.labelName == tab.labelName) {
+                    tab.select = true
+                }
+            }
+        }
+        this.checkdatas = this.labelCheckbox
+    }
+
+    //选中标签分类
+    selectedLi(name: any) {
+        this.labelCheckbox = []
+        this.selNavTabstory = name
+        this.getLabelInKind(name)
+
     }
 
     //获取功能授权已有数据

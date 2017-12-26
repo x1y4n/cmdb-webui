@@ -527,15 +527,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //删除关系分组
     delRGN(params: any) {
-        let url = 'ralationshipGroup/deleteRalationshipGroup.do?ralationshipGroupID=' + params['ralationshipGroupID']
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                toastr["success"]("删除关系分组成功", "关系分组");
-                this.getAllRelaGroup()
-            } else {
-                toastr["error"](data['message'], "关系分组");
-            }
-        })
+        if (confirm('确定删除该分组？')) {
+            let url = 'ralationshipGroup/deleteRalationshipGroup.do?ralationshipGroupID=' + params['ralationshipGroupID']
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    toastr["success"]("删除关系分组成功", "关系分组");
+                    this.getAllRelaGroup()
+                } else {
+                    toastr["error"](data['message'], "关系分组");
+                }
+            })
+        }
     }
     //关系分组结束
 
@@ -892,6 +894,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         if (row.attributesType == 'OPTION') {
             this.typeName = '下拉菜单'
             this.optionName = row.attributesName
+            // this.cancelOption()
+            this.showReference = false
             this.showOption = true
             this.optionEdit = []
             for (let data of this.allOptionData) {
@@ -932,6 +936,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             // 5 本身是ref类型第二次改动 从refData中取value
             this.typeName = '引用'
             this.showReference = true
+            this.showOption = false
             this.optionName = row.attributesName
             for (let obj of this.allModuleInfo[row.attributesName]) {
                 //取得selected为1的模型id 放到refData中初始化显示
