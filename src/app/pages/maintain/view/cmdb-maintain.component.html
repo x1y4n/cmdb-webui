@@ -1,20 +1,20 @@
-<div class="col-md-12" [style.height.px]="pageHeight+110" style="width:100%; padding-right:0; overflow:auto !important;">
-    <div class="col-md-12" style="margin:28px 0 0 0 ; width:98.4%; height:100px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
-        <div class="col-md-12" style="margin:18px 0 0 27%;">
+<div class="col-md-12" [style.height.px]="pageHeight+130" style="width:100%; padding-right:0; overflow-y:auto !important; overflow-x:hidden !important;">
+    <div class="col-md-12" style="margin:30px 0 0 0 ; width:98.4%; height:100px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
+        <div class="col-md-12" style="margin:20px 0 0 26%;">
             <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 35%; height: 36px; padding:0;">
-                <input placeholder="请输入关键字搜索" [(ngModel)]="keywords" name="keywords" 
+                <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" name="keyword" 
                 style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
-                <span> <img src="../../../../../src/assets/img/ic_search_black_24px.png"style="width: 7%; height: 89%; border: none" (click)="getConsumeGraphList()"></span>
+                <span> <img src="../../../../../src/assets/img/ic_search_black_24px.png"style="width: 7%; height: 89%; border: none" (click)="getMaintainGroupList()"></span>
             </div>
-            <div style="float: left; height: 36px;  margin-left: 40px; padding-top: 5px;">
-                <button type="button" (click)="resertAdding(1)" data-toggle="modal" data-target="#addMaintainGroupModal" style="border:none; border-radius:2px !important; height: 25px; line-height:25px; width:90px;  background:#2D7AFF; color:#FFFFFF">
+            <div style="float: left; height: 36px;  margin-left: 20px; padding-top: 5px;">
+                <button type="button" (click)="resertAdding(1)" data-toggle="modal" data-target="#addMaintainGroupModal" style="border:none; border-radius:2px !important; height: 25px; line-height:25px; width:81px;  background:#2D7AFF; font-size: 12px; color:#FFFFFF">
                     新建维护组
                 </button>
             </div>
         </div>
         <div class="tabbable-line" style="margin:69px 0 0 27%;">
             <ul class="nav nav-tabs">
-                <li *ngFor="let navTab of navTabs, let i = index" [ngClass]="{'active':selected==i}" style="margin-right:5%;">
+                <li *ngFor="let navTab of navTabs, let i = index" [ngClass]="{'active':selected==i}" style="margin-right:6%;">
                     <a href="#" [ngClass]="{'active':selected==i}" data-toggle="tab" (click)=showOrNot(i) 
                         style="text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px; height:28px; margin:0; padding:0;"> 
                         {{ navTab }} 
@@ -23,28 +23,95 @@
             </ul>
         </div>
     </div>
-    <div style="width:100%;" [style.height.px]="100+(pageHeight*0.5+20)*(maintainGroups.length%4>0?maintainGroups.length/4+1:maintainGroups.length/4)" >
-        <div class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index" [style.height.px]="pageHeight*0.5" [style.marginLeft.px]="i % 4 ==0 ? 0 :20">
+    <div *ngIf="!isDetail" style="width:100%;" [style.height.px]="100+(pageHeight*0.5+20)*(maintainGroups.length%4>0?maintainGroups.length/4+1:maintainGroups.length/4)" >
+        <div class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index" [style.height.px]="pageHeight*0.5" [style.marginLeft.px]="i % 4 ==0 ? 0 :20" (click)="showGroupDetail(maintainGroup.maintainGroupID)">
             <div class="maintain-group-info1" [style.height.px]="pageHeight*0.1" [style.paddingTop.px]="pageHeight*0.04">{{maintainGroup.groupName}}</div>
             <div [style.height.px]="pageHeight*0.09" [style.paddingTop.px]="pageHeight*0.03">
                 <div class="maintain-group-info2">
-                    已有实例数：{{maintainGroup.countOfcheckedInstance}}
+                    已有实例数：{{maintainGroup.instanceCount}}
                 </div>
             </div>
             <div [style.height.px]="pageHeight*0.09" [style.paddingTop.px]="pageHeight*0.03">
                 <div class="maintain-group-info2">
-                    待审实例数：{{maintainGroup.countOfUncheckedInstance}}
+                    待审实例数：{{maintainGroup.reviewPendingCount}}
                 </div>
             </div>
             <div [style.height.px]="pageHeight*0.09" [style.paddingTop.px]="pageHeight*0.03">
                 <div class="maintain-group-info2">
-                    实例动态数：{{maintainGroup.countOfChange}}
+                    实例动态数：{{maintainGroup.memberRecordCount+maintainGroup.relationshipRecordCount}}
                 </div>
             </div>
-            <div class="maintain-group-info3" [style.height.px]="pageHeight*0.1" [style.paddingTop.px]="pageHeight*0.04">管理员：{{maintainGroup.groupLeader}}</div>
+            <div class="maintain-group-info3" [style.height.px]="pageHeight*0.1" [style.paddingTop.px]="pageHeight*0.04">管理员：{{maintainGroup.groupManagerTrueName}}</div>
         </div>
         <div style="height:100px; width:100%; background:#F0F2F5; float:left;"></div>
-    </div>       
+    </div>   
+    <div *ngIf="isDetail" style="float:left;width:22%;height:69%;margin-top: 20px;">
+            <div style="overflow-y:auto;height:100%;overflow-x:hidden">
+                <div class="page-sidebar-wrapper" style="height:100%">
+                    <div class="page-sidebar" style="width: 100%;background-color:#ffffff;overflow-y: auto;">
+                        <div class="nav-top-font"> 资源管理</div>
+                        <div style="height:auto">
+                            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="list-style:none;margin-top:-5px;height:100%">
+                                <li class="sidebar-search-wrapper liPosition" style="margin-bottom: 5px;">
+                                    <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
+                                    <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
+                                    <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
+                                    <form>
+                                        <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                                            <input #text type="text" (keyup.enter)='getTree(text.value)' class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2"
+                                                placeholder="请输入模型名称">
+                                            <span (click)='getTree(text.value) ' class="input-group-addon input-circle-right">
+                                                <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
+                                        </span>
+                                        </div>
+                                    </form>
+                                    <!-- END RESPONSIVE QUICK SEARCH FORM -->
+                                    <div class="cleanfix"></div>
+                                </li>
+                                <!--tree start-->
+                                <!--tab1第一层-->
+                                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
+                                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
+                                        (click)='togglePar(tab1.ParentCategoryID)'>
+                                    <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
+                                    <span class="title">{{tab1.ParentCategoryName}}</span>
+                                    <span class="arrow"></span>
+                                </a>
+                                    <!--tab2第二层-->
+                                    <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
+                                        <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
+                                            <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
+                                                (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
+                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                            <span class="title">{{tab2.CategoryName}}</span>
+                                            <span class="arrow"></span>
+                                        </a>
+                                            <!--tab3第三层-->
+                                            <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
+                                                <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
+                                                    <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
+                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                            <span class="title">{{tab3.moduleName}}</span>
+                                        </a>
+                                                </li>
+                                            </ul>
+                                            <!--<img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"
+                                src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                            <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab2.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                        </li>-->
+                                    </ul>
+                                    </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="isDetail" style="float:left;width:76%;height:69%;margin-top: 20px;">
+            <cmdb-table (uploadFlag)='uploadFlag($event)' (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)'
+                (selTitChange)='selTitChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
+            <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
+        </div>    
 </div>
 
 
@@ -67,7 +134,7 @@
 					<div class="col-md-3 modal-text">维护组名称：</div>
 					<div class="col-md-9 ant-form-item-required" style="padding:0;">
                         <input placeholder="请输入维护组名称" [(ngModel)]="groupName"
-                        name="keywords" style="width:85%;height:34px;"/>
+                        name="keyword" style="width:85%;height:34px;"/>
                     </div>
 				</div>
                 <div class="row" *ngIf="isSubmit==1||isSubmit==3" style="margin-bottom:10px;">
@@ -104,7 +171,7 @@
 					<div class="col-md-3 modal-text">描述：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription"
-                        name="keywords" style="width:85%;height:100px;"></textarea>
+                        name="keyword" style="width:85%;height:100px;"></textarea>
                     </div>
 				</div>
                  <div class="row" style="margin-bottom:10px;">
@@ -134,11 +201,11 @@
                         <div style="width:85%;"> 
                             <select id="select2-multiple2" class="form-control select2-multiple" multiple>
                                 <ng-container *ngFor="let labelItem of labelList">
-                                    <ng-container *ngIf="selectLabelList && selectLabelList.indexOf(labelItem.id+'')>-1">
-                                        <option selected value="{{labelItem.id}}" >{{labelItem.name}}</option>
+                                    <ng-container *ngIf="selectLabelList && selectLabelList.indexOf(labelItem.labelName+'')>-1">
+                                        <option selected value="{{labelItem.labelName}}" >{{labelItem.labelName+'('+labelItem.labelKind+')'}}</option>
                                     </ng-container>
                                     <ng-container *ngIf="selectLabelList && selectLabelList.indexOf(labelItem.id+'')==-1">
-                                        <option  value="{{labelItem.id}}">{{labelItem.name}}</option>
+                                        <option  value="{{labelItem.labelName}}">{{labelItem.labelName+'('+labelItem.labelKind+')'}}</option>
                                     </ng-container>
                                 </ng-container> 
                             </select>
@@ -161,7 +228,7 @@
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button id="top_save" type="button" class="btn btn-default" (click)="addMaintainGroup()" style="color:#ffffff;background-color:#0077D2">保存</button>
+				<button id="top_save" type="button" class="btn btn-default" data-dismiss="modal"  (click)="addMaintainGroup()" style="color:#ffffff;background-color:#0077D2">保存</button>
                 <button id="top_close" type="button" class="btn btn-default" data-dismiss="modal" style="color:#ffffff;background-color:#0077D2">取消</button>
 			</div>
 		</div>
