@@ -35,6 +35,9 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     @Input()
     labelGroup: any = {}
 
+    //分组下所有标签情况
+    allUsersData: Array<any> = []
+
     //是否显示操作
     doShow: boolean = false
 
@@ -151,17 +154,20 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     //关联标签保存取消
     btnFun1() {
         $('#matchLabel').modal('show')
+        this.selNavTabstory = '系统标签'
         this.allLabelData = []
+        this.getAllLabel()
+        this.getLabelInKind('系统标签')
     }
     save() {
         let arr = []
-        for (let obj of this.labelCheckbox) {
+        for (let obj of this.allLabelData) {
             if (obj.select == true) {
                 arr.push(obj.labelID)
             }
         }
-        let url = 'authorityLabel/attachPrivilegeToLabelGroup.do'
-        let params = 'labelGroupID=' + this.labelGroup.labelGroupID + '&arrayPrivilege=' + arr
+        let url = 'authorityLabel/attachLabelToLabelGroup.do'
+        let params = 'labelGroupID=' + this.labelGroup.labelGroupID + '&arrayID=' + arr
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
                 toastr["success"]('保存成功')
@@ -175,31 +181,66 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     cancel() {
         this.labelCheckbox = this.checkdatas
     }
+
+    //获取分组下所有用户的关联情况
+    /*
+    {
+                labelName: '名称',
+                labelID: '00',
+                select: boolean
+            }
+    */
+    getAllLabel() {
+        let url = 'authorityLabel/getLabelList.do?labelGroupID=' + this.labelGroup.labelGroupID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                this.allLabelData = data.data
+            }
+        })
+    }
+    //选择用户拼接入this.allLabelData
+    selLabel(label: any) {
+        if (label.select == true) {
+            for (let obj of this.allLabelData) {
+                if (obj.labelID == label.labelID) {
+                    obj.select = false
+                }
+            }
+        } else {
+            for (let obj of this.allLabelData) {
+                if (obj.labelID == label.labelID) {
+                    obj.select = true
+                }
+            }
+        }
+    }
+
     //获取所有标签分类下数据
     getLabelInKind(datas: any) {
+        this.labelCheckbox = []
         let url = 'authorityLabel/getLabelByLabelGroupID.do?'
         let param = 'labelKind=' + datas
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.LabelInKind = data.data
-                let obj = {}
                 for (let label of this.LabelInKind) {
+                    let obj = {}
                     obj['labelName'] = label.labelName
                     obj['labelID'] = label.labelID
                     obj['select'] = label.select
+                    this.labelCheckbox.push(obj)
                 }
-                this.labelCheckbox.push(obj)
             }
+            //判断已有的checkbox值打上勾
+            for (let tabs of this.allLabelData) {
+                for (let tab of this.labelCheckbox) {
+                    if (tabs.labelName == tab.labelName && tabs.select == true) {
+                        tab.select = true
+                    }
+                }
+            }
+            this.checkdatas = this.labelCheckbox
         })
-        //判断已有的checkbox值打上勾
-        for (let tabs of this.labelsData) {
-            for (let tab of this.labelCheckbox) {
-                if (tabs.labelName == tab.labelName) {
-                    tab.select = true
-                }
-            }
-        }
-        this.checkdatas = this.labelCheckbox
     }
 
     //选中标签分类
@@ -212,6 +253,9 @@ export class CmdbAuthorityTabComponent implements OnChanges {
 
     //获取功能授权已有数据
     getPrivilege() {
+        for (let check of this.checkboxData) {
+            check.select = false
+        }
         let url = 'authorityLabel/getPrivilegeByLabelGroupID.do?labelGroupID=' + this.labelGroup.labelGroupID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {

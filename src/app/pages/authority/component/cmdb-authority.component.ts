@@ -160,7 +160,7 @@ export class CmdbAuthorityComponent implements OnChanges {
     ngOnChanges() {
         this.getLabelInKind(this.selectKind)
         this.getLabelInGroup(this.selectTab)
-        this.getUserInRole(this.selectRole)
+        this.getInfoInRole(this.selectRole)
         this.getUserInOrg(this.selectOrgID)
     }
     //组织管理start
@@ -193,7 +193,8 @@ export class CmdbAuthorityComponent implements OnChanges {
                 organizationKind: this.treeSelNode.original.organizationKind,
                 comment: this.treeSelNode.original.comment,
                 organizationCode: this.treeSelNode.original.organizationCode,
-                id: this.treeSelNode.id
+                id: this.treeSelNode.id,
+                parent: this.treeSelNode.parent
             }
         }
     }
@@ -212,7 +213,7 @@ export class CmdbAuthorityComponent implements OnChanges {
             param = 'organizationName=' + this.saveNewOrEditSys.name + '&parentID=' + this.saveNewOrEditSys.parent + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode + '&comment=' + this.saveNewOrEditSys.comment
         } else {
             url = 'authorityOrg/modifyOrganization.do?'
-            param = 'organizationName=' + this.saveNewOrEditSys.name + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode + '&comment=' + this.saveNewOrEditSys.comment + '&organizationID=' + this.saveNewOrEditSys.id
+            param = 'organizationName=' + this.saveNewOrEditSys.name + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode + '&comment=' + this.saveNewOrEditSys.comment + '&organizationID=' + this.saveNewOrEditSys.id + '&parentID=' + this.saveNewOrEditSys.parent
         }
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data.code == '000000') {
@@ -274,6 +275,7 @@ export class CmdbAuthorityComponent implements OnChanges {
     }
     //查询角色下用户 param roleID 给子table
     getUserInRole(info: any) {
+        this.selectRole = info
         let url = ''
         if (info == '') {
             url = 'authorityRole/getUserByRoleID.do?roleID=' + ''
@@ -537,6 +539,7 @@ export class CmdbAuthorityComponent implements OnChanges {
     showOrNot(ind: string) {
         this.show = ind
         if (ind == '2') {
+            this.selectRole = this.roleData[0]
             this.SearchShowOrNot = true
         } else {
             this.SearchShowOrNot = false

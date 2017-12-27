@@ -1555,7 +1555,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("删除实例成功", "模型实例");
-                    if (ind % 10 == 1) {
+                    if (curP == 1) {
+                        this.curPage = 1
+                    } else if (ind % 10 == 1) {
                         this.pageChange(curP - 1)
                     }
                     this.curPage = curP - 1

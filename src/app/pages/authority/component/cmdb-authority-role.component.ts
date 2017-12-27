@@ -38,6 +38,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     //传入当前role
     @Input()
     role: any = {}
+    //获取全部用户信息
+    allUsersData: Array<any> = []
 
     //传给table表头
     thData: Array<any> = []
@@ -115,39 +117,39 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
 
     }
     ngOnChanges() {
+        this.getAllUser()
         this.showOrNot(Number(this.show))
+        this.allUser = []
         this.checkTabData = []
         this.checkAttrData = []
         this.checkRelaData = []
-
-        //将标签所有数据转换格式{labelGroupName:名字,labelGroupID:3,select:false}
-        for (let arr of this.allTabData) {
-            let obj = {}
-            obj['labelGroupName'] = arr['labelGroupName']
-            obj['labelGroupID'] = arr['labelGroupID']
-            obj['select'] = false
-            this.checkTabData.push(obj)
-        }
-        this.tableData = this.tabData
-        //判断已有的checkbox值打上勾
-        for (let tabs of this.tableData) {
-            for (let tab of this.checkTabData) {
-                if (tabs.labelGroupName == tab.labelGroupName) {
-                    tab.select = true
-                }
-            }
-        }
-        this.checkdatas = this.checkTabData
-        console.log(this.checkTabData)
-
+        this.tableData = this.userData
     }
+
+    //获取角色下所有用户的关联情况
+    /*
+    {
+                username: '用户名称',
+                userid: '00',
+                select: boolean
+            }
+    */
+    getAllUser() {
+        let url = 'user/getUserListByRoleID.do?roleID=' + this.role.roleID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                this.allUsersData = data.data
+            }
+        })
+    }
+
     //切换角色tab
     showOrNot(ind: number) {
         this.show = ind + ''
         if (ind == 1) {
             //用户关联
             this.btn1 = '关联用户'
-            this.tableData = this.userData
+            this.tableData = JSON.parse(JSON.stringify(this.userData))
             this.thData = [{
                 name: '用户名称',
                 value: 'loginname'
@@ -173,7 +175,26 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         } else if (ind == 2) {
             //标签组授权
             this.btn1 = '授权标签组'
-            this.tableData = this.tabData
+            this.checkTabData = []
+            this.tableData = JSON.parse(JSON.stringify(this.tabData))
+            //将标签所有数据转换格式{labelGroupName:名字,labelGroupID:3,select:false}
+            for (let arr of this.allTabData) {
+                let obj = {}
+                obj['labelGroupName'] = arr['labelGroupName']
+                obj['labelGroupID'] = arr['labelGroupID']
+                obj['select'] = false
+                this.checkTabData.push(obj)
+            }
+            //判断已有的checkbox值打上勾
+            for (let tabs of this.tableData) {
+                for (let tab of this.checkTabData) {
+                    if (tabs.labelGroupName == tab.labelGroupName) {
+                        tab.select = true
+                    }
+                }
+            }
+            this.checkdatas = this.checkTabData
+            console.log(this.checkTabData)
             this.thData = [{
                 name: '标签组名',
                 value: 'labelGroupName'
@@ -202,7 +223,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                 obj['select'] = false
                 this.checkAttrData.push(obj)
             }
-            this.tableData = this.attrData
+            this.tableData = JSON.parse(JSON.stringify(this.attrData))
             //判断已有的checkbox值打上勾
             for (let tabs of this.tableData) {
                 for (let tab of this.checkAttrData) {
@@ -240,7 +261,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                 obj['select'] = false
                 this.checkRelaData.push(obj)
             }
-            this.tableData = this.relaData
+            this.tableData = JSON.parse(JSON.stringify(this.relaData))
             //判断已有的checkbox值打上勾
             for (let tabs of this.tableData) {
                 for (let tab of this.checkRelaData) {
@@ -308,26 +329,32 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         if (this.show == '2') {
             //授权标签组
             for (let obj of this.checkTabData) {
-                checkdata.push(obj['labelGroupID'])
+                if (obj.select == true) {
+                    checkdata.push(obj['labelGroupID'])
+                }
             }
-            params = 'roleID=' + this.role.roleID + '&type=label' + '&ArrayID=' + checkdata
+            params = 'roleID=' + this.role.roleID + '&type=label' + '&arrayID=' + checkdata
         } else if (this.show == '3') {
             //授权属性组
             for (let obj of this.checkAttrData) {
-                checkdata.push(obj['attributesGroupID'])
+                if (obj.select == true) {
+                    checkdata.push(obj['attributesGroupID'])
+                }
             }
-            params = 'roleID=' + this.role.roleID + '&type=attribute' + '&ArrayID=' + checkdata
+            params = 'roleID=' + this.role.roleID + '&type=attribute' + '&arrayID=' + checkdata
         } else if (this.show == '4') {
             //授权关系组
             for (let obj of this.checkRelaData) {
-                checkdata.push(obj['ralationshipGroupID'])
+                if (obj.select == true) {
+                    checkdata.push(obj['ralationshipGroupID'])
+                }
             }
-            params = 'roleID=' + this.role.roleID + '&type=ralationship' + '&ArrayID=' + checkdata
+            params = 'roleID=' + this.role.roleID + '&type=ralationship' + '&arrayID=' + checkdata
         }
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
                 toastr["success"]('保存成功');
-                this.changes.emit(this.role)
+                this.changes.emit(JSON.parse(JSON.stringify(this.role)))
                 $('#useringTab').modal('hide')
                 $('#useringAttr').modal('hide')
                 $('#useringRela').modal('hide')
@@ -353,6 +380,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
 
     //获取组织下已有用户
     getUserInOrg() {
+        this.allUser = []
         let url = 'user/getUserByOrgID.do?organizationID=' + this.treeSelNode
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
@@ -363,8 +391,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                     obj['userid'] = user.id
                     obj['select'] = false
                     this.allUser.push(obj)
-                    this.tableData = data.data
                 }
+                //allUser是显示的数据
                 for (let allU of this.allUser) {
                     for (let curUser of this.userData) {
                         if (curUser.id == allU.userid) {
@@ -376,11 +404,27 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             }
         })
     }
+    //选择用户拼接入this.allUsersData
+    selUsers(user: any) {
+        if (user.select == true) {
+            for (let obj of this.allUsersData) {
+                if (obj.userid == user.userid) {
+                    obj.select = false
+                }
+            }
+        } else {
+            for (let obj of this.allUsersData) {
+                if (obj.userid == user.userid) {
+                    obj.select = true
+                }
+            }
+        }
+    }
     //保存关联用户
     saveMatchUser() {
-        console.log(this.allUser)
+        console.log(this.allUsersData)
         let arr = []
-        for (let user of this.allUser) {
+        for (let user of this.allUsersData) {
             if (user.select == true) {
                 arr.push(user['userid'])
             }
@@ -393,7 +437,6 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                 $('#matchUser').modal('hide')
                 this.changes.emit(this.role)
                 this.allUser = []
-                this.getUserInOrg()
             } else {
                 toastr["error"](data.message, '提示：');
             }

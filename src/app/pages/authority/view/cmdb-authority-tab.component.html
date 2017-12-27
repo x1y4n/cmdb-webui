@@ -56,7 +56,7 @@
                 <div class='modal-right'>
                     <div class="modal-font"> 选择标签</div>
                     <div *ngFor='let checkbox of labelCheckbox'>
-                        <input type="checkbox" [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
+                        <input type="checkbox" (click)='selLabel(checkbox)' [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
                     </div>
                 </div>
             </div>

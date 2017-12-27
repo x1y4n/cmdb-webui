@@ -101,7 +101,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
 
     //删除 标签 labelID
     getRemoveRow(datas: any) {
-        let url = 'authorityLabel/deleteLabel.do?labelGroupID=' + datas.labelID
+        let url = 'authorityLabel/deleteLabel.do?labelID=' + datas.labelID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 toastr["success"]('删除成功');
@@ -125,7 +125,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
             if (data.code == '000000') {
                 toastr["success"]('保存成功');
                 $('#newOrEditLabel').modal('hide')
-                this.changes.emit(Math.random())
+                this.changes.emit(this.selectKind['labelKindName'])
             } else {
                 toastr["error"](data.message, '提示：');
             }

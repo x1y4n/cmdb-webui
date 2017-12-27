@@ -38,7 +38,7 @@
                 <div class='modal-right'>
                     <div class="modal-font"> 选择用户</div>
                     <div *ngFor='let user of allUser'>
-                        <input type="checkbox" [value]='user.userid' [(ngModel)]='user.select' />{{user.username}}
+                        <input type="checkbox" [value]='user.userid' (click)='selUsers(user)' [(ngModel)]='user.select' />{{user.username}}
                     </div>
                 </div>
             </div>
