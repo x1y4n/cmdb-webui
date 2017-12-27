@@ -5,6 +5,7 @@ import { HttpModule } from '@angular/http';
 import { RouterModule } from '@angular/router';
 import { FileUploadModule } from "ng2-file-upload";
 import { CmdbTableComponent } from './component/cmdb-table.component';
+import { CmdbMaintainTableComponent } from './component/cmdb-maintain-table.component';
 import { CmdbService } from '../../core/service/cmdb-service.service';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
@@ -16,8 +17,8 @@ import { CmdbAuthorityTableComponent } from './component/cmdb-authority-table.co
 
 @NgModule({
     imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, MultiselectModule],
-    exports: [CmdbTableComponent, CmdbAuthorityTableComponent],
-    declarations: [CmdbTableComponent, CmdbAuthorityTableComponent],
+    exports: [CmdbTableComponent, CmdbAuthorityTableComponent, CmdbMaintainTableComponent],
+    declarations: [CmdbTableComponent, CmdbAuthorityTableComponent, CmdbMaintainTableComponent],
     providers: [CmdbService],
 })
 export class CmdbTableModule { }
