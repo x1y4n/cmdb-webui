@@ -114,6 +114,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.tableData = data.data
+                this.userInOrg = data.data
             }
         })
     }
@@ -128,7 +129,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 "email": "",
                 "loginname": "",
                 "mobile": "",
-                "password": "",
+                "password": "zork.8888",
                 "sessionID": "",
                 "sex": "",
                 "telphone": "",
@@ -162,7 +163,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             url = 'user/addUser.do?'
             this.newOrEditData.organizationID = this.selectOrgID
         } else {
-            url = 'modifyUser.do'
+            url = 'user/modifyUser.do'
             this.newOrEditData.organizationID = this.selectOrgID
         }
 
@@ -170,7 +171,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
 
         let file: File = this.fileList[0];
         let formData = new FormData();
-        formData.append('imageFile', file, file.name);
+        formData.append('file', file, file.name);
         formData.append('userInfo', JSON.stringify(this.newOrEditData))
 
 
@@ -179,11 +180,12 @@ export class CmdbAuthoritySysComponent implements OnChanges {
 
         this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
             if (data['code'] == '000000') {
-                toastr["success"]("上传成功", "图标");
+                toastr["success"]("保存成功");
+                $('#newOrEditUser').modal('hide')
                 this.getTableData()
             } else {
                 $('#newIconUpload').modal('hide')
-                toastr["error"](data['message'], "图标");
+                toastr["error"](data['message'], "提示：");
             }
         })
 

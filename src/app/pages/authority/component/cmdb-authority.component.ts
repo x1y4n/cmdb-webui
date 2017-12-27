@@ -185,7 +185,7 @@ export class CmdbAuthorityComponent implements OnChanges {
                 organizationKind: '',
                 comment: '',
                 organizationCode: '',
-                parent: this.treeSelNode.parent
+                parent: this.treeSelNode.id
             }
         } else {
             this.saveNewOrEditSys = {
@@ -193,7 +193,7 @@ export class CmdbAuthorityComponent implements OnChanges {
                 organizationKind: this.treeSelNode.original.organizationKind,
                 comment: this.treeSelNode.original.comment,
                 organizationCode: this.treeSelNode.original.organizationCode,
-                parent: this.treeSelNode.parent
+                id: this.treeSelNode.id
             }
         }
     }
@@ -212,7 +212,7 @@ export class CmdbAuthorityComponent implements OnChanges {
             param = 'organizationName=' + this.saveNewOrEditSys.name + '&parentID=' + this.saveNewOrEditSys.parent + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode + '&comment=' + this.saveNewOrEditSys.comment
         } else {
             url = 'authorityOrg/modifyOrganization.do?'
-            param = 'organizationName=' + this.saveNewOrEditSys.name + '&parentID=' + this.saveNewOrEditSys.parent + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode + '&comment=' + this.saveNewOrEditSys.comment + '&organizationID=' + this.saveNewOrEditSys.id
+            param = 'organizationName=' + this.saveNewOrEditSys.name + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode + '&comment=' + this.saveNewOrEditSys.comment + '&organizationID=' + this.saveNewOrEditSys.id
         }
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data.code == '000000') {
