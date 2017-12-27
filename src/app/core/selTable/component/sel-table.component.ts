@@ -127,7 +127,7 @@ export class SelTableComponent implements OnInit, OnChanges {
             }
         }
 
-        if (this.all != undefined && this.seled != []) {
+        if (this.all != undefined && this.all.length > 0 && this.seled != []) {
 
             let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.all[0].moduleID
             // this.moduleID = data.moduleID

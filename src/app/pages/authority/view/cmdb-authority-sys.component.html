@@ -20,10 +20,10 @@
                     <div><img *ngIf='editImg' class="img" [src]='newOrEditData.imagePath' /></div>
                 </div>
                 <input type="file" (change)="preview($event)" />
-                <div><span> 姓名</span> <input type="text" class="form-control input-inline input-right2" maxLength="4" placeholder="最长4位中英文"
+                <div><span> 姓名</span> <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="最长8位中英文"
                         name="username" [(ngModel)]='newOrEditData.username' required="required" />
                     <div> <span>登录名</span></div>
-                    <input type="text" class="form-control input-inline input-right2" maxLength="4" placeholder="最长4位中英文" name="loginname" [(ngModel)]='newOrEditData.loginname'
+                    <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="最长8位中英文" name="loginname" [(ngModel)]='newOrEditData.loginname'
                         required="required" />
                     <div> <span>性别</span>
                         <select class="form-control input-inline input-right2" [(ngModel)]='newOrEditData.sex' name="sex">
@@ -42,8 +42,8 @@
                 <div><span> 密码</span>
                     <input type="text" class="form-control input-inline input-right2" placeholder="中英文数字下划线组合" name="password" [(ngModel)]='newOrEditData.password'
                         required="required" /> </div>
-                <div> <span> 电话</span> <input type="text" class="form-control input-inline input-right2" maxLength="6" placeholder="中英文"
-                        name="telphone" [(ngModel)]='newOrEditData.telphone' required="required" /></div>
+                <div> <span> 电话</span> <input type="text" class="form-control input-inline input-right2" maxLength="16" name="telphone"
+                        [(ngModel)]='newOrEditData.telphone' required="required" /></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
