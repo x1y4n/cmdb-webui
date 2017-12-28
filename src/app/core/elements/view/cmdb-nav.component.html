@@ -1,4 +1,4 @@
-<div *ngIf='navShowOrNot==true' class="page-sidebar" [style.height.px]='pageHeight' style="background-color:#3A88FF;width:225px;box-shadow:2px 2px 8px #d6cdcd">
+<div *ngIf='navShowOrNot==true' class="page-sidebar" [style.height.px]='pageHeight' style="background-color:#3A88FF;width:226px;box-shadow:2px 2px 8px #d6cdcd">
     <ul class="page-sidebar-menu" data-keep-expanded="false" style="padding-top: 20px">
         <!--<li>
             <div style="margin:30px 0" class="profile-userpic">
@@ -27,7 +27,7 @@
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu" id="preUl" data-keep-expanded="false" style="padding-top: 20px;position: absolute;bottom: 24px;width: 100%">
+    <ul class="page-sidebar-menu" id="preUl" data-keep-expanded="false" style="padding-top: 20px;position:fixed;bottom: 24px;width:226px">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
@@ -65,7 +65,7 @@
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu" id="togUl" data-keep-expanded="false" style="padding-top: 20px;position: absolute;bottom: 24px;width: 100%">
+    <ul class="page-sidebar-menu" id="togUl" data-keep-expanded="false" style="padding-top: 20px;position:fixed;bottom: 24px;width: 60px">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
