@@ -115,6 +115,13 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             if (data['code'] == '000000') {
                 this.tableData = data.data
                 this.userInOrg = data.data
+                for (let user of this.userInOrg) {
+                    if (user.sex == 'man') {
+                        user.sex = '男'
+                    } else if (user.sex == 'woman') {
+                        user.sex = '女'
+                    }
+                }
             }
         })
     }
@@ -140,6 +147,9 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             this.editImg = true
             $('#newOrEditUser').modal('show')
             this.state = '编辑'
+            if (this.newOrEditData.imagePath != '') {
+                document.getElementById('preview').innerHTML = '<img style="height: 90px;width: 91px" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
+            }
             this.newOrEditData = JSON.parse(JSON.stringify(data))
         }
     }
@@ -157,7 +167,9 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             })
         }
     }
-    saveRole() {
+
+    //保存用户
+    saveUser() {
         let url = ''
         if (this.state == '新建') {
             url = 'user/addUser.do?'
@@ -188,18 +200,10 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 toastr["error"](data['message'], "提示：");
             }
         })
-
-        // this.CmdbService.postFileByFullUrl(url, 'userInfo=' + JSON.stringify(this.newOrEditData)).subscribe(data => {
-        //     if (data['code'] == '000000') {
-        //         toastr["success"]('保存成功');
-        //         this.getTableData()
-        //     } else {
-        //         toastr["error"](data['message'], '提示：');
-        //     }
-        // })
     }
     cancel() {
         this.newOrEditData == ''
+        $('#newIconUpload').modal('hide')
     }
 
     // 图片上传预览
@@ -208,6 +212,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         let fileInfo = file.target
         this.fileList = fileInfo.files
         var prevDiv = document.getElementById('preview');
+        // prevDiv.innerHTML = ''
         if (fileInfo.files && fileInfo.files[0]) {
             var reader = new FileReader();
             reader.onload = function (evt: any) {

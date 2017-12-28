@@ -59,7 +59,7 @@ export class CmdbIconComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.pageHeight = document.documentElement.clientHeight - 100
+        this.pageHeight = document.documentElement.clientHeight - 90
         this.tabHeight = document.documentElement.clientHeight - 145
 
         // 页面监听
@@ -67,7 +67,7 @@ export class CmdbIconComponent implements OnInit {
             .debounceTime(100) // 以免频繁处理
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
-                this.pageHeight = document.documentElement.clientHeight - 100
+                this.pageHeight = document.documentElement.clientHeight - 90
                 this.tabHeight = document.documentElement.clientHeight - 145
                 // console.log(this.pageHeight);
             });

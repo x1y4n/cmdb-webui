@@ -55,11 +55,30 @@
 .input-left{
     min-width:98px;height: 34px;color: white;padding-top: 10px
 }
+.input-left2{
+    width:100px;height: 34px;font-family: PingFangSC-Regular;
+font-size: 16px;
+color: rgba(0,0,0,0.70);
+letter-spacing: 0;
+display: inline-block;
+height: 36px;
+line-height: 36px;
+    text-align: right;
+    padding-right: 18px
+}
 .input-right{
-    width: 420px;margin-left: -2px
+    width: 420px;margin-left: -2px;
 }
 .input-right2{
-    width: 200px;margin-left: -2px
+    width: 200px;height:36px;border: 1px solid rgba(0,0,0,0.20);
+border-radius: 2px;
+}
+.input-right3{
+    width: 518px;height:36px;border: 1px solid rgba(0,0,0,0.20);
+border-radius: 2px;
+}
+.input-out-div{
+    margin-bottom: 6px;
 }
 .input-ins-right{
     width: 220px;margin-bottom:5px; 

@@ -1,5 +1,5 @@
 <div class="portlet-body" style="height:100%;width:102%">
-    <div style="height:105%">
+    <div style="height:102%">
         <div class="divShadow" style="float:left;width:16%;height:30%">
             <Cmdb-fullpie-chart [mainDatas]='mainData'></Cmdb-fullpie-chart>
         </div>
@@ -109,16 +109,16 @@
                         <div class="modal-div-title"><span class="modal-title-span" [ngClass]="{'active-title':attrOrRela==0}" (click)='attrOrRela=0'> 动态</span>
                             <span class="modal-title-span" (click)='attrOrRela=1' [ngClass]="{'active-title':attrOrRela==1}"> 关系</span></div>
                         <ng-container *ngIf='attrOrRela==0'>
-                            <div style="box-shadow:2px 2px 8px #d6cdcd;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
+                            <div style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
                                 <time-line [timelineData]='timelineData'></time-line>
                             </div>
                         </ng-container>
                         <ng-container *ngIf='attrOrRela==1'>
-                            <div style="box-shadow:2px 2px 8px #d6cdcd;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
+                            <div style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;height: 522px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);overflow-y:auto;padding-top:10px;">
                                 <div style="text-align: center;margin: 10px auto;font-size: medium;border: 1px solid #bfbfbf;padding-top: 10px;padding-bottom: 10px;width: 80%;"
                                     *ngFor='let rela of InsRela'>
                                     <span class="rela-span">{{selRowName}}{{rela.direction=='上级'?'<--':'-->
-                                    <!--'}}{{rela.ralationshipTypeName}}{{rela.direction=='上级'?'<--':''}}{{rela.ralationshipedRelaModule}}</span><br/>-->-->
+                                    <!--'}}{{rela.ralationshipTypeName}}{{rela.direction=='上级'?'<--':''}}{{rela.ralationshipedRelaModule}}</span><br/>-->
                                     <!--<span class="tag label label-info span-tab" *ngFor="let ins of rela['instance']">{{ins.name}}</span>
                                 </div>
                             </div>

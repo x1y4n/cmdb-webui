@@ -1,11 +1,10 @@
 <div class="" style="width:20%">
     <div class="page-sidebar-wrapper">
-        <div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px #d6cdcd;background-color:#ffffff">
+        <div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;background-color:#ffffff">
 
-            <!--<div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 8px #d6cdcd;background-color:#ffffff">-->
+            <!--<div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-right:0;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;background-color:#ffffff">-->
             <div class="nav-top-font"> 模型管理</div>
-            <ul class="page-sidebar-menu" data-keep-expanded="false" (mouseleave)='mouseoutf()' data-auto-scroll="false" data-slide-speed="200"
-                style="height:800px">
+            <ul class="page-sidebar-menu" data-keep-expanded="false" (mouseleave)='mouseoutf()' style="height: 89%;overflow-y:  auto;">
                 <li class="sidebar-search-wrapper">
                     <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
                     <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
@@ -109,18 +108,20 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型名称</span>
-                                            <input class="form-control input-inline input-right2" type="text" name='moduleName' (focus)='flag1=true' (blur)='flag1=false'
-                                                maxLength="8" [(ngModel)]='modelInfo.moduleName' required="required" />
-                                            <span class="span-input" style="display:inline-block;" *ngIf='flag1'>请输入8位内中英文数字和下划线</span>
+                                            <span class="input-group-addon input-left2" style="background-color:#0077D2;border: 1px solid #0077D2"><span style="color:red">* </span>                                            模型名称</span>
+                                            <input class="form-control input-inline input-right3" placeholder="请输入8位内中英文数字和下划线" type="text" name='moduleName' (focus)='flag1=true'
+                                                (blur)='flag1=false' maxLength="8" [(ngModel)]='modelInfo.moduleName' required="required"
+                                            />
+                                            <!--<span class="span-input" style="display:inline-block;" *ngIf='flag1'>请输入8位内中英文数字和下划线</span>-->
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2">所属模型分层</span>
-                                            <select class="form-control input-inline input-right2" [(ngModel)]='ParentCategoryID' name="categoryName">
+                                            <span class="input-group-addon input-left2" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2"><span style="color:red">* </span>                                            所属模型分层</span>
+                                            <select class="form-control input-inline input-right3" [(ngModel)]='ParentCategoryID' name="ParentCategoryID">
+                                            <option value="">请选择模型分层</option>
                                             <option *ngFor='let category of categorys' [value]="category.ParentCategoryID">{{category.ParentCategoryName}}</option>
                                              <!--selected="categoryID != ''?category.categoryID==categoryID:j==0?true:false"-->
                                              <!--<optgroup *ngFor='let category of categorys' [label]="category.ParentCategoryName">
@@ -128,11 +129,11 @@
                                             </optgroup>-->
                                 </select>
 
-                                            <button *ngIf='newCatBtn1' type="button" (click)='showNewCategory(1)' class='btn btn-sm blue-btn' style="margin-left:8px;margin-top: 6px">新建分层</button>
+                                            <button *ngIf='newCatBtn1' type="button" (click)='showNewCategory(1)' class='btn btn-sm blue-btn' style="margin-top: 6px;margin-left: -300px">新建分层</button>
                                             <span *ngIf='showNewCat1'>
-                                        <input type="text" class="form-control input-inline input-right2" maxLength="6" placeholder="请输入分层名称" name="categoryName" [(ngModel)]='ParentCategoryName' required="required"/>
-                                        <i class="glyphicon glyphicon-ok" style="cursor:pointer;margin-left:4px;display:inline-block;color:#0077D2" (click)='newCategory(1)'></i>
-                                        <i class="glyphicon glyphicon-remove" style="cursor:pointer;margin-left:4px;display:inline-block;color:#0077D2" (click)='cancelNewCategory(1)'></i>
+                                        <input type="text" class="form-control input-inline input-right3" style="margin-left:  10px;" maxLength="6" placeholder="请输入分层名称" name="categoryName" [(ngModel)]='ParentCategoryName' required="required"/>
+                                        <i class="glyphicon glyphicon-ok" style="cursor:pointer;margin-left: -100px;display:inline-block;color:#0077D2;margin-top: 8px;" (click)='newCategory(1)'></i>
+                                        <i class="glyphicon glyphicon-remove" style="cursor:pointer;display:inline-block;color:#0077D2;margin-top: 8px;" (click)='cancelNewCategory(1)'></i>
                                         </span>
                                         </div>
                                     </td>
@@ -140,8 +141,9 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2">所属模型分组</span>
-                                            <select class="form-control input-inline input-right2" [(ngModel)]='modelInfo.categoryID' name="categoryName">
+                                            <span class="input-group-addon input-left2" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2"><span style="color:red">* </span>                                            所属模型分组</span>
+                                            <select class="form-control input-inline input-right3" [(ngModel)]='modelInfo.categoryID' name="categoryName">
+                                                    <option value="">请选择模型分组</option>
                                                 <ng-container *ngFor="let category of categorys">
                                                 <ng-container *ngIf="category['ParentCategoryID']==ParentCategoryID">
                                                     <option *ngFor="let cat of category['Children']" [value]="cat.CategoryID">{{cat.CategoryName}}</option>
@@ -152,11 +154,11 @@
                                                     <option  *ngFor="let cat of category['Children']" [value] ="cat.CategoryID">{{cat.CategoryName}}</option>
                                             </optgroup>-->
                                 </select>
-                                            <button *ngIf='newCatBtn2' type="button" (click)='showNewCategory(2)' class='btn btn-sm blue-btn' style="margin-left:8px;margin-top: 6px">新建分组</button>
+                                            <button *ngIf='newCatBtn2' type="button" (click)='showNewCategory(2)' class='btn btn-sm blue-btn' style="margin-top: 6px;margin-left: -300px">新建分组</button>
                                             <span *ngIf='showNewCat2'>
-                                        <input type="text" class="form-control input-inline input-right2" maxLength="6" placeholder="请输入分组名称" name="categoryName" [(ngModel)]='categoryInfo.categoryName' required="required"/>
-                                        <i class="glyphicon glyphicon-ok" style="cursor:pointer;margin-left:4px;display:inline-block;color:#0077D2" (click)='newCategory(2)'></i>
-                                        <i class="glyphicon glyphicon-remove" style="cursor:pointer;margin-left:4px;display:inline-block;color:#0077D2" (click)='cancelNewCategory(2)'></i>
+                                        <input type="text" class="form-control input-inline input-right3" style="margin-left:  10px;" maxLength="6" placeholder="请输入分组名称" name="categoryName" [(ngModel)]='categoryInfo.categoryName' required="required"/>
+                                        <i class="glyphicon glyphicon-ok" style="cursor:pointer;margin-left: -100px;display:inline-block;color:#0077D2;margin-top: 8px;" (click)='newCategory(2)'></i>
+                                        <i class="glyphicon glyphicon-remove" style="cursor:pointer;display:inline-block;color:#0077D2;margin-top: 8px;" (click)='cancelNewCategory(2)'></i>
                                         </span>
                                         </div>
                                     </td>
@@ -164,21 +166,22 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型编号</span>
-                                            <input class="form-control input-inline input-right2" [(ngModel)]='modelInfo.moduleNum' maxLength="16" (focus)='flag2=true'
-                                                (blur)='flag2=false' type="text" name='moduleNum' required="required" />
-                                            <span class="span-input" style="display:inline-block;" *ngIf='flag2'>请输入16位内字母数字和下划线</span>
+                                            <span class="input-group-addon input-left2" style="background-color:#0077D2;border: 1px solid #0077D2"> <span style="color:red">* </span>                                            模型编号</span>
+                                            <input class="form-control input-inline input-right3" placeholder="请输入16位内字母数字和下划线" [(ngModel)]='modelInfo.moduleNum' maxLength="16"
+                                                (focus)='flag2=true' (blur)='flag2=false' type="text" name='moduleNum' required="required"
+                                            />
+                                            <!--<span class="span-input" style="display:inline-block;" *ngIf='flag2'>请输入16位内字母数字和下划线</span>-->
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">模型图标</span>
-                                            <select class="form-control input-inline input-right2" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName">
+                                            <span class="input-group-addon input-left2" style="background-color:#0077D2;border: 1px solid #0077D2"><span style="color:red">* </span>                                            模型图标</span>
+                                            <select class="form-control input-inline input-right3" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName">
                                                 <option *ngFor="let groupInfo of iconGroupInfo" [selected]="groupInfo['imageGroupID']==iconGrID" [value]="groupInfo['imageGroupID']"> {{groupInfo['imageGroupName']}} </option>
                                             </select>
-                                            <span class="span-input" style="display:inline-block;width:200px"> 已选择图标：{{this.iconName}} </span>
+                                            <span class="span-input" style="display:inline-block;width:200px;position:relative;left: -130px"> 已选择图标：{{this.iconName}} </span>
                                         </div>
                                     </td>
                                 </tr>
@@ -214,7 +217,7 @@
                     <h4 class="modal-title" id="myModalLabel">新建分层</h4>
                 </div>
                 <div class="modal-body">
-                    分层名称：<input type="text" class="form-control input-inline input-right2" maxLength="6" placeholder="中英文及下划线"
+                    分层名称：<input type="text" class="form-control input-inline input-right3" maxLength="6" placeholder="中英文及下划线"
                         name="categoryName" [(ngModel)]='categoryName' required="required" />
                 </div>
                 <div class="modal-footer">
@@ -234,7 +237,7 @@
                     <h4 class="modal-title" id="myModalLabel">新建分组</h4>
                 </div>
                 <div class="modal-body">
-                    分组名称：<input type="text" class="form-control input-inline input-right2" maxLength="6" placeholder="中英文及下划线"
+                    分组名称：<input type="text" class="form-control input-inline input-right3" maxLength="6" placeholder="中英文及下划线"
                         name="categoryName" [(ngModel)]="categoryInfo['categoryName']" required="required " />
                 </div>
                 <div class="modal-footer ">

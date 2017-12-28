@@ -31,7 +31,7 @@ export class CmdbRelaNavComponent implements OnInit {
 
     ngOnInit() {
         this.getAllRela()
-        this.pageHeight = document.documentElement.clientHeight - 80
+        this.pageHeight = document.documentElement.clientHeight - 90
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -39,7 +39,7 @@ export class CmdbRelaNavComponent implements OnInit {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = document.documentElement.clientHeight - 80
+                this.pageHeight = document.documentElement.clientHeight - 90
                 // console.log(this.pageHeight);
             });
         toastr.options = {

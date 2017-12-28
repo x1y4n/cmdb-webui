@@ -1,5 +1,5 @@
 <div [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float:right;width:100%">
-    <div class="tabbable-line" style="box-shadow:2px 2px 8px #d6cdcd;margin-bottom:10px">
+    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;margin-bottom:10px">
         <ul class="nav nav-tabs">
             <li [ngClass]="{'active':show==1}">
                 <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 组织管理 </a>
@@ -18,7 +18,7 @@
     <div class="tab-content" [style.height.px]="tabHeight" style="width:100%">
         <!--组织管理-->
         <div style="height:100%" *ngIf='show==1'>
-            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;height:102%;overflow:auto">
                 <div><span class="tab-span">组织管理</span></div>
                 <button type="button" (click)='newOrEditSys(1)' data-target="#newOrEditSys" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
@@ -32,7 +32,7 @@
 
         <!--角色管理-->
         <div style="height:100%" *ngIf='show==2'>
-            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;height:102%;overflow:auto">
                 <div><span class="tab-span">角色管理</span></div>
                 <div style="text-align:  center;text-indent: -10px;">
                     <button type="button" (click)='newOrEditRole(1)' data-target="#newOrEditRole" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
@@ -51,7 +51,7 @@
         </div>
         <!--标签管理-->
         <div style="height:100%" *ngIf='show==3'>
-            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;height:102%;overflow:auto">
                 <div><span class="tab-span">标签管理</span></div>
                 <button type="button" (click)='newOrEditTab(1)' data-target="#newOrEditTab" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
@@ -66,7 +66,7 @@
         </div>
         <!--标签库-->
         <div style="height:100%" *ngIf='show==4'>
-            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 8px #d6cdcd;height:102%;overflow:auto">
+            <div class="portlet light bordered" style="padding:0;float:left;width:25%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;height:102%;overflow:auto">
                 <div><span class="tab-span">标签库</span></div>
                 <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='allLabelKind' [params]='allLabelPars' (selLiChange)='getLabelInKind($event)'></simple-nav>
             </div>

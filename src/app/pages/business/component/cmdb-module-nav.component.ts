@@ -110,7 +110,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     }
     ngOnInit() {
 
-        this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+        this.pageHeight = (document.documentElement.clientHeight - 90) + 'px'
         // let url = 'module/getModuleLsit.do?keyword='
         // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
         //     if (data["code"] == "000000") {
@@ -170,7 +170,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             tempCategorys = this.tabs[i]['Children'];
             for (let j in tempCategorys) {
                 let modules = tempCategorys[j]['Children'];
-                for(let k in modules){
+                for (let k in modules) {
                     if (modules[k]['moduleID'] == this.tabInfos) {
                         this.selectParID = this.tabs[i]['ParentCategoryID'];
                         this.selectCateID = tempCategorys[j]['CategoryID'];
@@ -367,7 +367,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             this.iconSelID = ''
             this.iconGrID = '0'
             this.iconGroupID = '0'
-            this.iconName = '未选择图标'
+            this.iconName = '无'
             this.ParentCategoryID = ''
             this.getCategory()
             this.getIconGroup()
@@ -431,13 +431,21 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             toastr["warning"]("请输入正确的模型名称", "新建模型");
             document.getElementsByName("moduleName")[0].focus();
             return false;
-        } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleNum']))) {
-            toastr["warning"]("请输入正确的模型编号", "新建模型");
-            document.getElementsByName("moduleNum")[0].focus();
+        } else if (this.ParentCategoryID == '' || this.ParentCategoryID == undefined) {
+            toastr["warning"]("请选择模型分层", "新建模型");
+            document.getElementsByName("ParentCategoryID")[0].focus();
+            return false;
+        } else if (this.modelInfo['categoryID'] == '' || this.modelInfo['categoryID'] == undefined) {
+            toastr["warning"]("请选择模型分组", "新建模型");
+            document.getElementsByName("categoryName")[0].focus();
             return false;
         } else if (this.modelInfo['imageID'] == '') {
             toastr["warning"]("请选择模型图标", "新建模型");
             document.getElementsByName('iconGroupName')[0].focus()
+            return false;
+        } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleNum']))) {
+            toastr["warning"]("请输入正确的模型编号", "新建模型");
+            document.getElementsByName("moduleNum")[0].focus();
             return false;
         } else {
             //有moduleID是编辑 反之是新建
@@ -450,6 +458,11 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         $('#newOrEditModal').modal('hide')
                         toastr["success"]("保存模型成功", "新建模型");
                         this.modelInfo = {}
+                        this.iconSelID = ''
+                        this.iconGrID = '0'
+                        this.iconGroupID = '0'
+                        this.iconName = '无'
+                        this.ParentCategoryID = ''
                         let url1 = 'module/getModuleLsit.do?keyword=' + ''
                         this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
                             if (data["code"] == "000000") {
@@ -470,41 +483,35 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
             } else {
                 //新建
-                if (this.modelInfo['categoryID'] == '' || this.modelInfo['categoryID'] == undefined) {
-                    toastr["warning"]("请选择模型分组", "新建模型");
-                    document.getElementsByName("categoryName")[0].focus();
-                    return false;
-                } else {
-                    let url = 'module/createModule.do?'
-                    let params = 'module=' + JSON.stringify(this.modelInfo)
-                    this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                        if (data["code"] == "000000") {
-                            toastr["success"]("保存模型成功", "新建模型");
-                            $('#newOrEditModal').modal('hide')
-                            this.modelInfo = {}
-                            let url1 = 'module/getModuleLsit.do?keyword=' + ''
-                            this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
-                                if (data["code"] == "000000") {
-                                    this.tabs = data["data"];
-                                }
-                            })
-                            this.selectParID = data.data['parentCategoryID']
-                            this.selectCateID = data.data['categoryID']
-                            this.selectModelID = data.data['moduleID']
-                            this.tabInfos = data.data['moduleID']
-                            this.tabChange.emit(this.tabInfos)
-                        } else {
-                            toastr["error"](data['message'], "新建模型");
-
-                        }
-
-                    });
-
-                }
-
+                let url = 'module/createModule.do?'
+                let params = 'module=' + JSON.stringify(this.modelInfo)
+                this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                    if (data["code"] == "000000") {
+                        toastr["success"]("保存模型成功", "新建模型");
+                        $('#newOrEditModal').modal('hide')
+                        this.modelInfo = {}
+                        this.iconSelID = ''
+                        this.iconGrID = '0'
+                        this.iconGroupID = '0'
+                        this.iconName = '无'
+                        this.ParentCategoryID = ''
+                        let url1 = 'module/getModuleLsit.do?keyword=' + ''
+                        this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
+                            if (data["code"] == "000000") {
+                                this.tabs = data["data"];
+                            }
+                        })
+                        this.selectParID = data.data['parentCategoryID']
+                        this.selectCateID = data.data['categoryID']
+                        this.selectModelID = data.data['moduleID']
+                        this.tabInfos = data.data['moduleID']
+                        this.tabChange.emit(this.tabInfos)
+                    } else {
+                        toastr["error"](data['message'], "新建模型");
+                    }
+                });
             }
         }
-
     }
 
     //取消新建编辑模型

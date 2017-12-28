@@ -102,15 +102,15 @@ export class CmdbAuthorityComponent implements OnChanges {
 
     ngOnInit() {
         // 页面监听
-        this.tabHeight = document.documentElement.clientHeight - 135
+        this.tabHeight = document.documentElement.clientHeight - 155
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
             .debounceTime(100) // 以免频繁处理
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
-                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
-                this.tabHeight = document.documentElement.clientHeight - 135
+                this.pageHeight = (document.documentElement.clientHeight - 90) + 'px'
+                this.tabHeight = document.documentElement.clientHeight - 155
                 console.log(this.pageHeight);
             });
         toastr.options = {
