@@ -117,14 +117,24 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
 
     }
     ngOnChanges() {
-        this.getAllUser()
-        this.showOrNot(Number(this.show))
         this.allUser = []
         this.checkTabData = []
         this.checkAttrData = []
         this.checkRelaData = []
-        this.tableData = this.userData
+        if (this.show == '1') {
+            this.tableData = this.userData
+        } else if (this.show == '2') {
+            this.tableData = this.tabData
+        } else if (this.show == '3') {
+            this.tableData = this.attrData
+        } else {
+            this.tableData = this.relaData
+        }
+        this.showOrNot(Number(this.show))
+        this.getAllUser()
+
     }
+
 
     //获取角色下所有用户的关联情况
     /*

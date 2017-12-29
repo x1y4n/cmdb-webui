@@ -125,7 +125,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
             if (data.code == '000000') {
                 toastr["success"]('保存成功');
                 $('#newOrEditLabel').modal('hide')
-                this.changes.emit(this.selectKind['labelKindName'])
+                this.changes.emit(this.selectKind)
             } else {
                 toastr["error"](data.message, '提示：');
             }

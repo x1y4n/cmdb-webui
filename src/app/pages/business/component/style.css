@@ -146,7 +146,7 @@ td{
     overflow: hidden;
     text-overflow: ellipsis;
 }
-th{
+/*th{
     min-width: 80px;    
     max-width: 100px;
     word-break: keep-all;
@@ -154,7 +154,7 @@ th{
     overflow: hidden;
     text-overflow: ellipsis;   
     text-align:center;
-}
+}*/
 .rightclick-div{
     position: absolute;
     z-index: 999;

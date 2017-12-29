@@ -565,20 +565,20 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 "categoryName": this.ParentCategoryName
             }
             if (obj['categoryName'] == '' || obj['categoryName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(obj['categoryName']))) {
-                toastr["warning"]("请输入正确组名", "模型分组");
+                toastr["warning"]("请输入正确层名", "模型分层");
             } else {
                 let url = 'module/addModuleCategory.do?'
                 let params = 'category=' + JSON.stringify(obj)
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
-                        toastr["success"]("新建成功", "模型分组");
+                        toastr["success"]("新建成功", "模型分层");
                         this.categoryInfo = {}
                         this.showNewCat1 = false
                         this.newCatBtn1 = true
                         this.getCategory()
                         this.searchModel()
                     } else {
-                        toastr["error"](data['message'], "模型分组");
+                        toastr["error"](data['message'], "模型分层");
                     }
 
                 });

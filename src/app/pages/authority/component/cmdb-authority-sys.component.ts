@@ -8,6 +8,8 @@ import { Subscription } from 'rxjs/Subscription';
 declare let config: any;
 declare var toastr: any;
 declare var $: any
+declare var Base64: any;
+declare var md5: any;
 @Component({
     selector: 'cmdb-authority-sys',
     templateUrl: './../view/cmdb-authority-sys.component.html',
@@ -105,7 +107,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         this.getTableData()
     }
     ngOnChanges() {
-
+        this.getTableData()
     }
 
     //获取组织表格数据
@@ -145,10 +147,17 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             }
         } else {
             this.editImg = true
+            let curThis = this
             $('#newOrEditUser').modal('show')
             this.state = '编辑'
             if (this.newOrEditData.imagePath != '') {
-                document.getElementById('preview').innerHTML = '<img style="height: 90px;width: 91px" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
+                document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
+            }
+            let file = document.getElementById("fileInput");
+            // let preDiv = document.getElementById('preview')
+            // let imgs = $('#preview img')
+            if (file.outerHTML) {
+                file.outerHTML = file.outerHTML;
             }
             this.newOrEditData = JSON.parse(JSON.stringify(data))
         }
@@ -178,12 +187,15 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             url = 'user/modifyUser.do'
             this.newOrEditData.organizationID = this.selectOrgID
         }
+        //密码加密
+        this.newOrEditData.password = new md5().hex_md5(this.newOrEditData.password)
 
 
-
-        let file: File = this.fileList[0];
         let formData = new FormData();
-        formData.append('file', file, file.name);
+        if (this.fileList != undefined && this.fileList.length > 0) {
+            let file: File = this.fileList[0];
+            formData.append('file', file, file.name);
+        }
         formData.append('userInfo', JSON.stringify(this.newOrEditData))
 
 
@@ -196,18 +208,30 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 $('#newOrEditUser').modal('hide')
                 this.getTableData()
             } else {
-                $('#newIconUpload').modal('hide')
+                // $('#newIconUpload').modal('hide')
                 toastr["error"](data['message'], "提示：");
             }
         })
     }
     cancel() {
         this.newOrEditData == ''
-        $('#newIconUpload').modal('hide')
+        $('#newOrEditUser').modal('hide')
+        let file = document.getElementById("fileInput");
+        let preDiv = document.getElementById('preview')
+        let imgs = $('#preview img')
+        if (file.outerHTML) {
+            file.outerHTML = file.outerHTML;
+            preDiv.removeChild(imgs[0])
+        }
     }
 
     // 图片上传预览
     preview(file: any) {
+        this.editImg = false
+        let fileInfo = file.target
+        this.previewImg(fileInfo)
+    }
+    previewImg(file: any) {
         this.editImg = false
         let fileInfo = file.target
         this.fileList = fileInfo.files
@@ -216,12 +240,18 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         if (fileInfo.files && fileInfo.files[0]) {
             var reader = new FileReader();
             reader.onload = function (evt: any) {
-                prevDiv.innerHTML = '<img src="' + evt.target.result + '" />';
+                prevDiv.innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + evt.target.result + '" />';
             }
             reader.readAsDataURL(fileInfo.files[0]);
         }
         else {
             prevDiv.innerHTML = '<div class="img" style="filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(sizingMethod=scale,src=\'' + fileInfo.value + '\'"></div>'
         }
+        $('#fileInput').replaceWith('<input type="file" id="fileInput"  />');
+        let curThis = this
+        $('#fileInput').bind('change', function () {
+            let img = $('#fileInput')
+            curThis.previewImg(img[0])
+        })
     }
 }

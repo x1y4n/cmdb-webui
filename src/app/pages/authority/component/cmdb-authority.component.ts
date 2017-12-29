@@ -154,14 +154,26 @@ export class CmdbAuthorityComponent implements OnChanges {
             }
         })
 
-        //初始化获取全部标签分组信息 默认显示第一个标签组信息
+        //初始化获取全部标签分组信息 默认显示第一个标签分组信息
+        let url3 = 'authorityLabel/getLabelByLabelGroupID.do?'
+        let param = 'labelKind=系统标签'
+        this.CmdbService.postDataByFullUrl(url3, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.LabelInKind = data.data
+                this.selectKind = {
+                    labelKindName: '系统标签',
+                    labelKindID: '系统标签'
+                }
+            }
+        })
+
 
     }
     ngOnChanges() {
-        this.getLabelInKind(this.selectKind)
-        this.getLabelInGroup(this.selectTab)
-        this.getInfoInRole(this.selectRole)
-        this.getUserInOrg(this.selectOrgID)
+        // this.getLabelInKind(this.selectKind)
+        // this.getLabelInGroup(this.selectTab)
+        // this.getInfoInRole(this.selectRole)
+        // this.getUserInOrg(this.selectOrgID)
     }
     //组织管理start
     //选择组织树节点 取当前组织下角色信息 传给子
@@ -289,6 +301,13 @@ export class CmdbAuthorityComponent implements OnChanges {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.userData = data.data
+                    for (let users of this.userData) {
+                        if (users.sex == 'man') {
+                            users.sex = '男'
+                        } else if (users.sex == 'woman') {
+                            users.sex = '女'
+                        }
+                    }
                 }
             })
         }

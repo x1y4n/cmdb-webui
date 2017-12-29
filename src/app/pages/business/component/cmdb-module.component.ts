@@ -1559,10 +1559,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     toastr["success"]("删除实例成功", "模型实例");
                     if (curP == 1) {
                         this.curPage = 1
+                        this.pageChange(1)                        
                     } else if (ind % 10 == 1) {
+                        this.curPage = curP - 1
                         this.pageChange(curP - 1)
                     }
-                    this.curPage = curP - 1
                     this.showData()
                 } else {
                     toastr["error"](data['message'], "模型实例");

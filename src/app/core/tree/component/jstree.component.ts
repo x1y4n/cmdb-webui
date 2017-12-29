@@ -76,6 +76,7 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(response => {
             if (response["code"] == '000000') {
                 let sysTreeData = response['data']
+                curThis.treeSelNodeID.emit(sysTreeData[0]['OrganizationID'])
                 curThis.traverse(sysTreeData)
 
                 $('#jsTree').jstree({
