@@ -100,11 +100,11 @@
     top: 16px;
 }
 .modal-div{
-    box-shadow:2px 2px 8px #d6cdcd;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);
+    box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);
     margin-bottom:10px
 }
 .modal-div-title{
-    box-shadow:2px 2px 8px #d6cdcd;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: larger;
+    box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: larger;
 }
 .modal-title-span{
     display: inline-block;text-indent: 10px

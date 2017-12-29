@@ -113,6 +113,7 @@ export class CmdbTableComponent implements OnInit {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+        $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
 
     }
 
@@ -225,11 +226,12 @@ export class CmdbTableComponent implements OnInit {
                 this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.mainMGroup = data['data']
-                        this.selmtID = []
                     }
                 })
             } else {
                 toastr["error"](data['message'], "提示：");
+                $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
+                this.selmtID = []
             }
         })
     }
@@ -244,8 +246,12 @@ export class CmdbTableComponent implements OnInit {
                 //提醒父组件重新发请求获取数据
                 this.mainMDiv = false
                 this.uploadFlag.emit(Math.random())
+                this.selmtID = []
+
             } else {
                 toastr["error"](data['message'], "提示：");
+                $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
+                this.selmtID = []
             }
         })
     }
@@ -259,7 +265,7 @@ export class CmdbTableComponent implements OnInit {
     }
     //下载模板
     downLoadSimple() {
-        let url = 'moduleAttributes/downloadAttribute.do'
+        let url = 'instance/downloadInstanceTemplate.do?moduleID=' + this.tabInfo
         this.CmdbService.getFileByFullUrl(url)
             .subscribe(Response => {
                 if (Response['code'] == undefined) {
@@ -296,7 +302,7 @@ export class CmdbTableComponent implements OnInit {
 
         // 开始上传     
 
-        let url = 'moduleAttributes/importAttribute.do?moduleID=' + this.tabInfo
+        let url = 'instance/importInstance.do?moduleID=' + this.tabInfo
         this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
             if (data['code'] == '000000') {
                 //提醒父组件重新发请求获取数据

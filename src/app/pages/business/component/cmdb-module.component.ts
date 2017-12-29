@@ -228,8 +228,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     ngOnInit() {
-        this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
-        this.tabHeight = document.documentElement.clientHeight - 135
+        this.pageHeight = (document.documentElement.clientHeight - 90) + 'px'
+        this.tabHeight = document.documentElement.clientHeight - 155
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -237,7 +237,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
-                this.tabHeight = document.documentElement.clientHeight - 135
+                this.tabHeight = document.documentElement.clientHeight - 155
                 console.log(this.pageHeight);
             });
         toastr.options = {
@@ -419,7 +419,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.allRelaGroup = data['data']
-                this.getAllRelaRole(this.allRelaGroup[0]['ralationshipGroupID'])
+                if (this.allRelaGroup.length > 0) {
+                    this.getAllRelaRole(this.allRelaGroup[0]['ralationshipGroupID'])
+                }
                 this.getAllRelaRole()
             }
         })
