@@ -2,8 +2,8 @@ var config = {
     
     bizpcServer: 'http://localhost/',
     appServer: '1.222',
-    webServer: 'http://192.168.1.158:9999/webserver/',
-    // webServer: 'http://192.168.30.16:8080/',
+    // webServer: 'http://192.168.1.158:9999/webserver/',
+    webServer: 'http://192.168.30.16:8080/',
     grafanaServer: 'http://localhost/',
 };
 var sysCodeConfig = {

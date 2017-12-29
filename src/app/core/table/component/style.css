@@ -1,8 +1,11 @@
 .blue-btn{
     background-color: #0077D2;
     color: white;
-    padding: 2px 5px;
     border: 1px solid #0077D2;
+    font-size: 12px;
+    height: 25px;
+    line-height: 25px;
+    text-align: center;
 }
 .input-left{
     min-width:98px;height: 34px;color: white;padding-top: 10px
@@ -30,4 +33,7 @@
 }
 .btnGS{
     float: right;height: 40px;margin-left: 10px;position: relative;top: -15px;
+}
+#multiConditionSearch:hover {
+    background-color: #bebebe;
 }

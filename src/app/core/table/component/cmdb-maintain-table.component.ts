@@ -8,7 +8,8 @@ import { Observable } from 'rxjs/Observable';
 import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
 declare var $: any;
 declare var toastr: any;
-
+declare var config: any;
+declare var ComponentsSelect2: any;
 @Component({
     selector: 'cmdb-maintain-table',
     templateUrl: './../view/cmdb-maintain-table.component.html',
@@ -36,6 +37,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     //接受传递来的id
     @Input()
     tabInfo: string
+    @Input()
+    maintainGroupID: number;
 
     //高级搜索input
     showSel: boolean = false
@@ -44,39 +47,92 @@ export class CmdbMaintainTableComponent implements OnInit {
     selData: object = {}
     //关键字搜索
     keywords: string = ''
-    //认领1 未认领0
-    maintain: string = '0'
-    //认领选中的表格行id
+    //移交后的维护组/仓库ID
+    newMaintainGroupID: number
+    //移交选中的表格行id
     instanceID: any
-
-    //选中row发给父id
-    @Output()
-    showDetail: EventEmitter<any> = new EventEmitter<any>()
-    //输入keyword传给父
-    @Output()
-    keyChange: EventEmitter<any> = new EventEmitter<any>()
-    //选中表头传给父
-    @Output()
-    selTitChange: EventEmitter<any> = new EventEmitter<any>()
+    //移交选中的实例列表(名称，ID)
+    selectedInstanceList: Array<any> = []
+    //其他维护组列表
+    @Input()
+    maintainGroupList: Array<any> = []
+    otherMaintainGroupList: Array<any> = []
+    //所选维护组
+    selectedmaintainGroupID: string;
+    //选中的认领id
+    selmtID: Array<any> = []
     //选中认领状态传给父
     @Output()
     maintChange: EventEmitter<any> = new EventEmitter<any>()
-    //上传完后发送标记给父刷新table
-    @Output()
-    uploadFlag: EventEmitter<any> = new EventEmitter<any>()
-    //选中的认领id
-    selmtID: Array<any> = []
+    // //上传完后发送标记给父刷新table
+    // @Output()
+    // uploadFlag: EventEmitter<any> = new EventEmitter<any>()
+    
     //所属维护组为多个时
     mainMGroup: Array<any> = []
     //显示隐藏的div
     mainMDiv: boolean = false
 
-    //表头
-    @Input()
-    allRow: Array<any> = []
+    //表格显示数据
+    selectedData: Array<any> = [];
+
+    //判断用户是否属于当前维护组
+    isGroupMember: boolean = false;
+
+        //分页
+    curPage: number = 1
+    totalPage: number = 1
+    pageLength: number = 10
+    selectPage: number = 1
+
     //表格数据
-    @Input()
     data: Array<any> = []
+    //选中rowid name
+    selRowID: string = ''
+    selRowName: string = ''
+
+    //所有表头字段
+    allRow: Array<any> = []
+
+
+    //认领flag
+    maintian: string = '0'
+    //高级搜索
+    advancedSearch: string
+
+    //属性分组
+    attrGroup: Array<any> = []
+    //属性数据
+    attrData: Array<any> = []
+    //模型关系
+    relaData: Array<any> = []
+    //实例属性名称和值
+    insAttrData: Array<any> = []
+    //detial显示rela 或 attr
+    attrOrRela: number = 0
+    //实例关系
+    InsRela: Array<any> = []
+
+    //时间轴数据
+    timelineData: Array<any> = []
+
+
+    //所有关系分组
+    allRelaGroup: Array<any> = []
+    //选中的row跳转实例详情
+    selModuleID: string = ''
+    insData: Array<any>[]
+    insOrder: Array<any> = []//记顺序
+    ind: number = 0
+    selTableInfo: any = {}
+    allTh: any = []
+    newModuleInsRela: object = {}
+    //新建模型实例tab页
+    newModInsFlag: number = 1
+
+
+    //页面宽度变化传给子
+    width: number
 
 
 
@@ -86,18 +142,16 @@ export class CmdbMaintainTableComponent implements OnInit {
 
 
     ngOnInit() {
-
+        this.isGroupMember = true;
     }
     ngOnChanges(changes: SimpleChanges) {
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.keywords = ''
             this.showSel = false
             this.selData = {}
-            this.maintain = '0'
-            this.selName = []
-            this.data = []
             this.mainMDiv = false
-            this.selmtID = []
+            $(".resertMaintainGroup").attr("data-target","");
+            this.getInstanceListByGroupID();
         }
         toastr.options = {
             "closeButton": true,
@@ -113,140 +167,85 @@ export class CmdbMaintainTableComponent implements OnInit {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+    }
 
+    //查询当前维护组对应模型下的所有实例数据
+    getInstanceListByGroupID() {
+        if (this.tabInfo && this.tabInfo != '') {
+            this.getAllRow();
+            let url = 'maintainGroup/getInstanceListByGroupID.do?moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID + '&pageNum=' + Number(this.selectPage)
+            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data["code"] == "000000") {
+                    this.keywords = ''
+                    this.selectedData = []
+                    this.totalPage = data['data'].pageCount
+                    this.curPage = data['data'].pageNum
+                    this.selectPage = data['data'].pageNum
+                    this.data = data['data']['resultSet']
+                    if(this.data.length>0){
+                        for(let i in this.data){
+                            let row: any = {};
+                            for(let j in this.selName){
+                                row[this.selName[j]] = this.data[i][this.selName[j]];
+                            }
+                            this.selectedData.push(row);
+                        }
+                    }
+                } else {
+                    toastr["error"](data['message'], '提示：');
+                }
+            });
+        }
     }
 
     //根据表头查数据 0-查询数据
     getSelData(event: any) {
         //写默认显示的表头
-
-        console.log(event)
         this.selName = event
-        let params = {
-            flag: 0,
-            datas: event
+        let tempSelData: any = {}
+        for(let i in this.selName){
+            tempSelData[this.selName[i]] = this.selData[this.selName[i]]
         }
-        this.selTitChange.emit(params)
-    }
-
-    showDetails(row: any) {
-        this.showDetail.emit(row)
-
-    }
-
-    //关键字搜索
-    sinSelect() {
-        this.keyChange.emit(this.keywords)
+        this.selData = tempSelData;
     }
     //高级搜索
     multiSelect() {
-        if (this.showSel == false) {
-            this.showSel = true
-            for (let name of this.selName) {
-                this.selData[name] = ''
-            }
-
-        } else {
+        this.selData = {}
+        if (!this.showSel) {
+            this.showSel = true 
+        }else {
             this.showSel = false
-            for (let name of this.selName) {
-                this.selData[name] = ''
-                let params = {
-                    flag: 1,
-                    datas: this.selData
-                }
-                this.selTitChange.emit(params)
-            }
         }
     }
     //高级搜索查询 1-查询
     select() {
-        console.log(this.selData)
-        let params = {
-            flag: 1,
-            datas: this.selData
-        }
-        this.selTitChange.emit(params)
+        this.advancedSearch = JSON.stringify(this.selData)
+        this.getInstanceListByGroupID()
     }
-    //认领过滤
-    maintainChange() {
-        this.maintChange.emit(this.maintain)
-    }
-
-    //认领选中的row
-    checkRow(instanceID: any) {
-        console.log(instanceID)
-        this.selmtIDs(instanceID)
-
-    }
-    //获取认领id arr
-    selmtIDs(id: string) {
-        if (this.selmtID != []) {
-            for (let i = 0; i < this.selmtID.length; i++) {
-                //遍历检查
-                if (this.selmtID[i] == id) {
-                    this.selmtID.splice(i, 1)
-                    console.log(this.selmtID)
-                    return
-                } else {
-                    continue
-                }
-            }
-            this.selmtID.push(id)
+    //分页
+    pageChange(selectPage: any) {
+        if (selectPage == undefined) {
+            this.selectPage = 1
         } else {
-            this.selmtID.push(id)
+            this.selectPage = Number(selectPage);
         }
-        console.log(this.selmtID)
     }
-    //点击认领
-    setMaintainGroup() {
-        let curThis = this
-        document.addEventListener("click", function () {
-            curThis.mainMDiv = false
+    //取得所有表头给子组件
+    getAllRow() {
+        let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfo
+        this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }]
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                for (let i = 0; i < data['data'].length; i++) {
+                    if("名称" != data['data'][i].attributesName){
+                        this.allRow.push(data['data'][i])
+                    } 
+                }
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
         });
-        if (!this.selmtID || this.selmtID.length == 0) {
-            toastr["warning"]('请勾选需要认领的实例', '提示：');
-            return
-        }
-        let url = 'warehouse/setMaintainGroup.do?'
-        let params = 'instanceID=' + this.selmtID
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                toastr["success"]('认领成功', '提示：');
-                this.selmtID = []
-                //提醒父组件重新发请求获取数据
-                this.uploadFlag.emit(Math.random())
-            } else if (data['code'] == '000002') {
-                //如果该人属于多个维护组 发请求得到该人所属组信息供选择
-                //先显示隐藏的div
-                this.mainMDiv = true
-                toastr["warning"](data['message'], '提示：');
-                let url2 = 'maintainGroupMember/getMaintainGroup.do'
-                this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
-                    if (data['code'] == '000000') {
-                        this.mainMGroup = data['data']
-                        this.selmtID = []
-                    }
-                })
-            } else {
-                toastr["error"](data['message'], "提示：");
-            }
-        })
-    }
-
-    //选择所属的维护圈子
-    chooseGroup(id: string) {
-        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id
-        let params = 'instanceID=' + this.selmtID
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                toastr["success"]('认领成功', '提示：');
-                //提醒父组件重新发请求获取数据
-                this.mainMDiv = false
-                this.uploadFlag.emit(Math.random())
-            } else {
-                toastr["error"](data['message'], "提示：");
-            }
-        })
     }
 
     upload() {
@@ -258,7 +257,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //下载模板
     downLoadSimple() {
-        let url = 'moduleAttributes/downloadAttribute.do'
+        let url = 'instance/downloadInstanceTemplate.do?moduleID=' + this.tabInfo
         this.CmdbService.getFileByFullUrl(url)
             .subscribe(Response => {
                 if (Response['code'] == undefined) {
@@ -275,42 +274,399 @@ export class CmdbMaintainTableComponent implements OnInit {
     importModule(flag: boolean, event: any) {
         this.upFile = flag
         this.fileList = event.target.files
-        console.log(this.fileList)
-
     }
     //取消上传
     disUploadBtn() {
         this.upFile = false
         this.uploadDiv = false
-        // let filelist: Array<any> = this.fileList
-        // filelist.length = 0
-        // this.fileList.length = 0
     }
     //定义事件，上传文件     
     uploadfile() {
         let file: File = this.fileList[0];
         let formData = new FormData();
         formData.append('file', file, file.name);
-
-
         // 开始上传     
-
-        let url = 'moduleAttributes/importAttribute.do?moduleID=' + this.tabInfo
+        let url = 'instance/importInstance.do?moduleID=' + this.tabInfo + 'groupMaintainID=' + this.maintainGroupID
         this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
             if (data['code'] == '000000') {
                 //提醒父组件重新发请求获取数据
-                this.uploadFlag.emit(Math.random())
                 toastr["success"]("上传成功", "提示：");
                 this.upFile = false
                 this.uploadDiv = false
             } else {
                 toastr["error"](data['message'], "提示：");
+            }
+        })
+        this.getInstanceListByGroupID();
+    }
 
-                // $('#closeUpload').click()
+    //删除实例
+    removeInstances() {
+        let url = 'maintainGroup/removeInstances.do?'
+        let param = 'instanceIDList=' + JSON.stringify(this.selmtID);
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]("删除实例成功", "提示：");
+            } else {
+                toastr["error"](data['message'], "提示：");
+            }
+        })
+        this.getInstanceListByGroupID();
+    }
+
+    //新增实例
+    addInstanceWithinGroup() {
+
+    }
+
+    //子发送来的双击row的id
+    showDetail(row: any) {
+        this.selRowID = row.ModuleInstanceID
+        this.selRowName = row.ModuleName
+        console.log(this.selRowID)
+        this.attrOrRela = 0
+        this.getAttrData()
+        this.getAttrGroup()
+        this.findInsById()
+        this.getInsRela()
+        this.getTimeLineData()
+        $('#rowDetail').modal('show')
+
+    }
+
+    //获取模型下数据
+    getAttrData() {
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfo
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.attrData = data['data'];
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+
+        });
+    }
+
+    //获取模型属性分组
+    getAttrGroup() {
+        let url = 'attributesGroup/getAttributesGroup.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.attrGroup = data['data']
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+        })
+    }
+
+    //获取实例关系
+    getInsRela() {
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfo + '&instanceID=' + this.selRowID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.InsRela = data['data']
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+
             }
         })
 
+    }
+
+    //根据模型id查实例
+    findInsById() {
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfo + '&instanceID=' + this.selRowID + '&pageSize=99999&pageNum=1'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.insAttrData = data['data']['resultSet'][0]
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+        })
+        // console.log(this.relaIns)
+    }
+
+    uploadFlag(flag: any) {
+        this.selectPage = 1
+        this.curPage = 1
+        this.getInstanceListByGroupID()
+    }
+
+    //获取时间轴数据
+    getTimeLineData() {
+        let url = 'warehouse/getRecord.do?moduleID=' + this.tabInfo + '&instanceID=' + this.selRowID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.timelineData = data['data']
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+        })
+    }
+
+
+
+
+    //双击进去
+    //获取所有关系分组
+    getAllRelaGroup(moduleID?: string) {
+        let url = ''
+        if (moduleID && moduleID != undefined) {
+            url = 'ralationshipGroup/getRalationshipGroupList.do?moduleID=' + moduleID
+        } else {
+            url = 'ralationshipGroup/getRalationshipGroupList.do'
+        }
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.allRelaGroup = data['data']
+            }
+        })
+    }
+
+    //获取实例信息 双击后调用
+    getSelIns(data: any) {
+        this.newModInsFlag = 1
+        this.ind = 0
+        console.log(data)
+        this.insAttrData = data.data
+        this.getAttrDatas(data.moduleID)
+        this.getAllRelaGroup(data.moduleID)
+        let param = {
+            ID: data.data.ID,
+            名称: data.name,
+            moduleID: data.moduleID
+        }
+        this.getInsInfo(param)
+        this.insOrder.push(param)
+        this.ind += 1
+        $('#showInstance').modal('show')
+    }
+    //子发送来的双击row的id
+    clickInsInfo(data: any) {
+        let param = {
+            ID: data.ID,
+            名称: data['名称'],
+            moduleID: data.moduleID
+        }
+        this.insOrder.push(param)
+        this.ind += 1
+        this.getInsInfo(param)
+        this.getAllRelaGroup(data.moduleID)
 
     }
+    //得到点进去的实例信息
+    getInsInfo(data: any) {
+        console.log(data)
+        this.selRowID = data.ID
+        this.selRowName = data['名称']
+        this.selModuleID = data.moduleID
+        console.log(this.selRowID)
+        this.getAttrGroup()
+        this.getInsRelas(this.selModuleID, this.selRowID)
+    }
+
+    //获取实例关系
+    getInsRelas(moduleID: string, insID: string) {
+        let curThis = this
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
+        curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                curThis.InsRela = data['data']
+                for (let arr of curThis.InsRela) {
+                    if (arr['instance'].length > 0) {
+                        for (let insArr of arr['instance']) {
+                            let param1 = curThis.findInsByIds(arr['ralationshipedRelaModuleID'], insArr['id'], arr.ralationshipID)
+                            let param2 = curThis.getAttrDatas(arr['ralationshipedRelaModuleID'], arr.ralationshipID)
+                        }
+                    }
+                }
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+
+            }
+        })
+
+    }
+
+    //获取模型下数据 获取th
+    getAttrDatas(moduleID: string, relaID?: string) {
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.attrData = data['data'];
+                if (relaID != undefined) {
+
+                    let obj = {}
+                    this.allTh[relaID] = data['data']
+                }
+
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+
+        });
+        // this.data = data['data'];
+    }
+
+
+
+    //根据模型id查实例
+    findInsByIds(moduleID: string, insID: string, relaID: string) {
+        let url = 'instance/queryInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&pageSize=99999&pageNum=1'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.selTableInfo[relaID] = data['data']['resultSet']
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+        })
+        // console.log(this.relaIns)
+    }
+
+
+    //返回记住顺序
+    backIns() {
+        if (this.ind < 0) {
+            return
+        }
+        //判断顺序变量长度
+
+        if (this.ind == 0) {
+            this.getAllRelaGroup(this.tabInfo)
+            $('#showInstance').modal('hide')
+            this.newModInsFlag = 1
+            this.ind = 0
+
+        } else {
+            this.ind = this.ind - 1
+            this.getInsInfo(this.insOrder[this.ind - 1])
+            this.getAllRelaGroup(this.insOrder[this.ind - 1]['moduleID'])
+            this.insOrder.splice(this.ind - 1, 2)
+        }
+
+    }
+
+
+
+    showDetails(row: any) {
+        // this.showDetail.emit(row)
+
+    }
+
+  
+    //认领过滤
+    maintainChange() {
+        // this.maintChange.emit(this.maintain)
+    }
+
+    //移交选中的row
+    checkRow(instanceID: any, i: number) {
+        this.selmtIDs(instanceID, i)
+
+    }
+    //获取待移交id arr
+    selmtIDs(id: string, index: number) {
+        let instanceItem: any = {}
+        if (this.selmtID != []) {
+            for (let i = 0; i < this.selmtID.length; i++) {
+                //遍历检查
+                if (this.selmtID[i] == id) {
+                    this.selmtID.splice(i, 1)
+                    this.selectedInstanceList.splice(i, 1)
+                    return
+                } else {
+                    continue
+                }
+            }
+            this.selmtID.push(id)
+            instanceItem.instanceName = this.data[index].名称
+            instanceItem.instanceID = this.data[index].InstanceID
+            this.selectedInstanceList.push(instanceItem)
+        } else {
+            this.selmtID.push(id)
+            instanceItem.instanceName = this.data[index].名称
+            instanceItem.instanceID = this.data[index].InstanceID
+            this.selectedInstanceList.push(instanceItem)
+        }
+    }
+    //点击之前要设置弹框是否弹出
+    setModalTarget() {
+        if (!this.selmtID || this.selmtID.length == 0) {
+            $(".resertMaintainGroup").attr("data-target","");
+        }else {
+            $(".resertMaintainGroup").attr("data-target","#resertMaintainGroup");
+        }
+    }
+    //获取其他维护组列表
+    getOtherMaintainGroup() {
+        let tempGroupItem = {groupID:'0',groupName:"仓库"};
+        this.otherMaintainGroupList = [];
+        this.otherMaintainGroupList.push(tempGroupItem);
+        for(let i in this.maintainGroupList){
+            if(this.maintainGroupID != this.maintainGroupList[i].maintainGroupID){
+                tempGroupItem = {groupID: this.maintainGroupList[i].maintainGroupID, groupName: this.maintainGroupList[i].groupName}
+                this.otherMaintainGroupList.push(tempGroupItem);
+            }
+        }
+    }
+    //点击移交图标
+    resertMaintainGroup() {
+        ComponentsSelect2.init();
+        this.selectedmaintainGroupID = '';
+        this.getOtherMaintainGroup();
+        if (!this.selmtID || this.selmtID.length == 0) {
+            toastr["warning"]('请勾选需要移交的实例', '提示：');
+            return
+        }
+    }
+    //确认移交
+    saveResertMaintainGroup() {
+        this.selectedmaintainGroupID = $("#select2-single").select2("data")[0].id;
+        if(this.selectedmaintainGroupID){
+            let url = 'maintainGroup/resertMaintainGroup.do?maintainGroupID=' + this.selectedmaintainGroupID
+            let params = 'instanceIDList=' + this.selmtID
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data['code'] == '000000') {
+                    toastr["success"]('移交成功', '提示：');
+                    this.selmtID = []
+                } else {
+                    toastr["error"](data['message'], "提示：");
+                }
+            })
+        }else {
+            toastr["warning"]('请选择实例移交的目标维护组', '提示：');
+        }
+    }
+    //从已选实例列表移除一个实例
+    unSelectInstance(instanceID: string) {
+        for(let i in this.data){
+            if(instanceID == this.data[i].InstanceID){
+                $(".checkboxes")[i].click();
+            }
+        }
+    }
+
+    //选择所属的维护圈子
+    chooseGroup(id: string) {
+        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id
+        let params = 'instanceID=' + this.selmtID
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]('认领成功', '提示：');
+                //提醒父组件重新发请求获取数据
+                this.mainMDiv = false
+                this.selmtID = []
+            } else {
+                toastr["error"](data['message'], "提示：");
+            }
+        })
+    }
+
+
 
 }
