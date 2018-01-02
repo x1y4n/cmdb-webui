@@ -2,11 +2,14 @@
     <li style="margin-bottom: 15px" *ngIf='SearchShowOrNot' class="sidebar-search-wrapper">
         <form>
             <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                <input [(ngModel)]='keyword' type="text" name='search' (keyup.enter)='searchModel()' class="form-control input-circle-left"
+                <input [(ngModel)]='keyword' type="text" (key.enter)='searchModel()' name='search' class="form-control input-circle-left"
                     style="cursor:text;background-color:#ffffff;color:#a2a2a2" placeholder="请输入关键字搜索">
                 <span (click)='searchModel()' style="padding:0px" class="input-group-addon input-circle-right">
                                                 <i class="icon-magnifier" style="position:relative;left:-30px;cursor:pointer;color:#a2a2a2"></i>
                                         </span>
+                <!--<span style="padding:0px" class="input-group-addon input-circle-right">
+                                                <i class="icon-magnifier" style="position:relative;left:-30px;cursor:pointer;color:#a2a2a2"></i>
+                                        </span>-->
             </div>
         </form>
         <div class="cleanfix"></div>

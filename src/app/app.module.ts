@@ -22,6 +22,8 @@ import { TimelineModule } from './core/timeline/timeline.module'
 import { SelTableModule } from './core/selTable/sel-table.module'
 import { CmdbTreeModule } from './core/tree/cmdb-tree.module'
 import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
+import { SearchPipeModule } from './core/pipe/cmdb-filter.module'
+
 
 
 
@@ -47,10 +49,11 @@ import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
         TimelineModule,
         CmdbTabselectorModule,
         CmdbConsumeModule,
- 		CmdbMaintainModule,
+        CmdbMaintainModule,
         CmdbTreeModule,
         SimpleNavtModule,
-        SelTableModule
+        SelTableModule,
+        SearchPipeModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],

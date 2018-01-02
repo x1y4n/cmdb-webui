@@ -46,6 +46,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     pageHeight: string
     tabHeight: number
     //改动后通知父刷新数据
+    @Output()
     changes: EventEmitter<any> = new EventEmitter<any>()
     constructor(private CmdbService: CmdbService) { }
 
@@ -101,14 +102,17 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
 
     //删除 标签 labelID
     getRemoveRow(datas: any) {
-        let url = 'authorityLabel/deleteLabel.do?labelID=' + datas.labelID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data.code == '000000') {
-                toastr["success"]('删除成功');
-            } else {
-                toastr["error"](data.message, '提示：');
-            }
-        })
+        if (confirm('确认删除该标签吗？')) {
+            let url = 'authorityLabel/deleteLabel.do?labelID=' + datas.labelID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data.code == '000000') {
+                    toastr["success"]('删除成功');
+                    this.changes.emit(this.selectKind)
+                } else {
+                    toastr["error"](data.message, '提示：');
+                }
+            })
+        }
     }
     //保存 标签
     saveLabel() {

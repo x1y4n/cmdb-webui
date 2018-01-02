@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, EventEmitter, Output, Renderer } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output, Renderer, AfterViewInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CmdbService } from '../../service/cmdb-service.service';
 import { Observable } from 'rxjs/Observable';
@@ -16,7 +16,7 @@ declare let swal: any;
     templateUrl: './../view/cmdb-nav.component.html',
     styleUrls: ['./style.css']
 })
-export class CmdbNavComponent implements OnInit {
+export class CmdbNavComponent implements OnInit, AfterViewInit {
 
     userName: string;
 
@@ -31,6 +31,9 @@ export class CmdbNavComponent implements OnInit {
 
     //nav收缩
     navShowOrNot: boolean = true
+
+    //下部ul样式
+    // ulBottom: boolean = true
 
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private renderer: Renderer) { }
 
@@ -47,15 +50,21 @@ export class CmdbNavComponent implements OnInit {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
                 this.pageHeight = document.documentElement.clientHeight - 45
-                $('#preUl').style('position', 'absolute');
-                $('#preUl').style('bottom', '24px')
-                $('#curUl').style('position', 'absolute');
-                $('#curUl').style('bottom', '24px')
+                // $('#preUl').style('position', 'absolute');
+                // $('#preUl').style('bottom', '24px')
+                // $('#curUl').style('position', 'absolute');
+                // $('#curUl').style('bottom', '24px')
                 // console.log(this.pageHeight);
             });
 
 
 
+    }
+
+    ngAfterViewInit() {
+        // $('#navToggle').click()
+
+        // this.navToggle(false)
     }
 
     //nav收缩展开

@@ -84,18 +84,16 @@
                 <h4 class="modal-title" id="myModalLabel">{{newOrEditSysState}}组织</h4>
             </div>
             <div class="modal-body">
-                <p><span style="color:red">*</span> <span class="modal-span-left">组织名 </span><input type="text" class="form-control input-inline input-right2"
+                <p><span style="color:red">*</span><span class="modal-span-left"> 组织名 </span><input type="text" class="form-control input-inline input-right2"
                         maxLength="8" placeholder="最长8位中英文" name="name" [(ngModel)]='saveNewOrEditSys.name' required="required"
                     /></p>
-                <p><span style="color:red">*</span> <span class="modal-span-left"> 组织编码 </span>
-                    <input type="text" class="form-control input-inline input-right2" name="organizationCode" [(ngModel)]='saveNewOrEditSys.organizationCode'
-                        required="required" /></p>
-                <p><span style="visibility:hidden">*</span><span class="modal-span-left"> 组织类型 </span>
-                    <input type="text" class="form-control input-inline input-right2" name="organizationKind" [(ngModel)]='saveNewOrEditSys.organizationKind'
-                        required="required" /></p>
+                <p><span style="color:red">*</span><span class="modal-span-left"> 组织编码 </span><input type="text" class="form-control input-inline input-right2"
+                        name="organizationCode" [(ngModel)]='saveNewOrEditSys.organizationCode' required="required" /></p>
+                <p><span style="visibility:hidden">*</span><span class="modal-span-left"> 组织类型 </span><input type="text" class="form-control input-inline input-right2"
+                        name="organizationKind" [(ngModel)]='saveNewOrEditSys.organizationKind' required="required" /></p>
                 <p><span style="visibility:hidden">*</span><span class="modal-span-left"> 描述 </span>
-                    <textarea type="text" class="form-control input-inline input-right2" name="comment" [(ngModel)]='saveNewOrEditSys.comment'
-                        required="required"></textarea></p>
+                    <textarea type="text" class="form-control input-inline" style="width: 350px;border: 1px solid rgba(0,0,0,0.20);" name="comment"
+                        [(ngModel)]='saveNewOrEditSys.comment' required="required"></textarea></p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel(3)'> 取消 </button>

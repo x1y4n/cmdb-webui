@@ -14,7 +14,7 @@
         </li>-->
         <li>
             <div style="text-align: center">
-                <span style="display:inline-block;margin-top: 25px;margin-bottom: 10px;" (click)='navToggle(false)'> <img style="zoom: 55%;margin: 15px" src="../../../../../src/assets/img/lm/left btn.png"></span>
+                <span style="cursor:pointer;display:inline-block;margin-top: 25px;margin-bottom: 10px;" id="navToggle" (click)='navToggle(false)'> <img style="zoom: 55%;margin: 15px" src="../../../../../src/assets/img/lm/left btn.png"></span>
             </div>
         </li>
         <li *ngFor="let tab of tabs" class="nav-item" name="Foot" routerLinkActive="active">
@@ -28,7 +28,7 @@
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu" id="preUl" data-keep-expanded="false" style="padding-top: 20px;position:fixed;bottom: 24px;width:226px">
+    <ul class="page-sidebar-menu ul-bottom" id="preUl" data-keep-expanded="false">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
@@ -66,7 +66,7 @@
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu" id="togUl" data-keep-expanded="false" style="padding-top: 20px;position:fixed;bottom: 24px;width: 60px">
+    <ul class="page-sidebar-menu ul-bottom" id="togUl" data-keep-expanded="false">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">

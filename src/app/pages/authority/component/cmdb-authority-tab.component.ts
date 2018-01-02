@@ -91,6 +91,8 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     labelCheckbox: Array<any> = []
     //记录旧值
     checkdatas: Array<any> = []
+    //标签search
+    tabSearch: any = ''
     constructor(private CmdbService: CmdbService) { }
 
     ngOnInit() {
@@ -122,6 +124,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
         }
         this.showOrNot('1')
         this.selectedLi('系统标签')
+        this.tabSearch = ''
     }
     ngOnChanges() {
         this.showOrNot('1')
@@ -153,6 +156,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     }
     //关联标签保存取消
     btnFun1() {
+        this.tabSearch = ''
         $('#matchLabel').modal('show')
         this.selNavTabstory = '系统标签'
         this.allLabelData = []

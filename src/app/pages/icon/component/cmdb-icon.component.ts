@@ -127,6 +127,12 @@ export class CmdbIconComponent implements OnInit {
         }
     }
 
+    //搜索清空自动请求数据
+    getKeyword(keyword: string) {
+        if (keyword == '' && keyword === undefined) {
+            this.getAllIcon()
+        }
+    }
     //上传icon
     importModule(flag: boolean, event: any) {
 

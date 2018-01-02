@@ -17,13 +17,15 @@ import { CmdbTreeModule } from '../../core/tree/cmdb-tree.module'
 import { CmdbTableModule } from '../../core/table/cmdb-table.module'
 import { CmdbAuthorityTableComponent } from '../../core/table/component/cmdb-authority-table.component'
 import { SimpleNavtModule } from '../../core/simpNav/simple-nav.module'
+import { SearchPipeModule } from '../../core/pipe/cmdb-filter.module'
+import { SearchPipe } from '../../core/pipe/search-filter.pipe'
 
 
 
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, SimpleNavtModule, CmdbTreeModule, CmdbTableModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, SimpleNavtModule, CmdbTreeModule, CmdbTableModule, SearchPipeModule],
     exports: [CmdbAuthorityComponent, CmdbAuthoritySysComponent, CmdbAuthorityRoleComponent, CmdbAuthorityTabstoryComponent, CmdbAuthorityTabComponent],
     declarations: [CmdbAuthorityComponent, CmdbAuthoritySysComponent, CmdbAuthorityRoleComponent, CmdbAuthorityTabstoryComponent, CmdbAuthorityTabComponent],
     providers: [CmdbService],

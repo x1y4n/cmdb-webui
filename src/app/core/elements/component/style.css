@@ -21,3 +21,6 @@
     color: #FFFFFF;
     letter-spacing: 0.23px;
 }
+.ul-bottom{
+    padding-top: 20px;position:fixed;bottom: 24px;width:226px
+}

@@ -23,7 +23,7 @@ export class CmdbService {
 
     }
 
-    //
+
     setSize(size: string) {
         this.navSubject.next(size)
     }
@@ -56,14 +56,14 @@ export class CmdbService {
     //     // })
     // }
 
-
+    //登陆过期跳转
     loginError(data: any) {
-        // if (data.headers.get('code') != null) {
-        //     if (data.headers.get('code') == '000107') {
-        //         toastr["warning"]("登录已过期", "提示：");
-        //         this.router.navigate(["/", "login"]);
-        //     }
-        // }
+        if (data.headers.get('code') != null) {
+            if (data.headers.get('code') == '000110') {
+                toastr["warning"]("登录已过期", "提示：");
+                this.router.navigate(["/", "login"]);
+            }
+        }
         return data.json();
     }
 
@@ -81,7 +81,8 @@ export class CmdbService {
         var headers = new Headers();
         return this.http
             .get(config.webServer + url, { headers: headers, withCredentials: true })
-            .map(response => response.json());
+            .map(response => this.loginError(response))
+            .catch(this.handleError);
     }
 
 
@@ -127,7 +128,11 @@ export class CmdbService {
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, { headers: headers, withCredentials: true })
-            .map(response => this.loginError(response));
+            // .map(response=>{
+            //     console.log(response)
+            // })
+            .map(response => this.loginError(response))
+            .catch(this.handleError);
     }
 
     //下载文件
@@ -139,7 +144,7 @@ export class CmdbService {
         return this.http
             // .get(config.mockServer + url + '')
             .get(config.webServer + url, this.option)
-            .map(res => res.json())
+            .map(res => this.loginError(res))
             .catch(this.handleError);
     }
 
@@ -155,7 +160,8 @@ export class CmdbService {
         headers.append("Content-Type", "application/x-www-form-urlencoded");
         // headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http.post((config.webServer + url), params, { headers: headers, withCredentials: true })
-            .map(response => this.loginError(response));
+            .map(response => this.loginError(response))
+            .catch(this.handleError);
     }
 
     //上传文件
@@ -165,7 +171,8 @@ export class CmdbService {
         // headers.append("Cookie", 'JSESSIONID=' + this.session);
         this.option = new RequestOptions({ headers: headers, withCredentials: true });
         return this.http.post((config.webServer + url), params, this.option)
-            .map(response => this.loginError(response));
+            .map(response => this.loginError(response))
+            .catch(this.handleError);
     }
 
 

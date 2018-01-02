@@ -12,13 +12,14 @@ import { CmdbTabselectorModule } from '../../core/tabselector/cmdb-tabselector.m
 import { CmdbTreeModule } from '../../core/tree/cmdb-tree.module'
 import { CmdbTableModule } from '../../core/table/cmdb-table.module'
 import { CmdbAuthorityTableComponent } from '../../core/table/component/cmdb-authority-table.component'
+import { SearchPipeModule } from '../pipe/cmdb-filter.module'
 
 
 
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, CmdbTreeModule, CmdbTableModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, CmdbTreeModule, CmdbTableModule, SearchPipeModule],
     exports: [SimpleNavComponent],
     declarations: [SimpleNavComponent],
     providers: [CmdbService],
