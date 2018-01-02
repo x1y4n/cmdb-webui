@@ -18,7 +18,6 @@ import { CmdbMaintainModule } from './pages/maintain/cmdb-maintain.module';
 import { CmdbTableModule } from './core/table/cmdb-table.module'
 import { CmdbChartModule } from './core/chart/cmdb-chart.module'
 import { MultiselectModule } from './core/multiselect/multiselect.module'
-import { SelectInputModule } from './core/selectInput/select-input.module'
 import { TimelineModule } from './core/timeline/timeline.module'
 import { SelTableModule } from './core/selTable/sel-table.module'
 import { CmdbTreeModule } from './core/tree/cmdb-tree.module'
@@ -45,7 +44,6 @@ import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
         CmdbTableModule,
         CmdbChartModule,
         MultiselectModule,
-        SelectInputModule,
         TimelineModule,
         CmdbTabselectorModule,
         CmdbConsumeModule,

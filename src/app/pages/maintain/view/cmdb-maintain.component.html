@@ -73,34 +73,31 @@
                                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
                                     <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                                         (click)='togglePar(tab1.ParentCategoryID)'>
-                                    <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
-                                    <span class="title">{{tab1.ParentCategoryName}}</span>
-                                    <span class="arrow"></span>
-                                </a>
+                                        <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
+                                        <span class="title">{{tab1.ParentCategoryName}}</span>
+                                        <span class="arrow"></span>
+                                    </a>
                                     <!--tab2第二层-->
                                     <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
                                             <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                                                 (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
-                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
-                                            <span class="title">{{tab2.CategoryName}}</span>
-                                            <span class="arrow"></span>
-                                        </a>
+                                                <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                                <span class="title">{{tab2.CategoryName}}</span>
+                                                <span class="arrow"></span>
+                                            </a>
                                             <!--tab3第三层-->
                                             <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                                 <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
                                                     <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
-                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
-                                            <span class="title">{{tab3.moduleName}}</span>
-                                        </a>
+                                                        <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                                        <span class="title">{{tab3.moduleName}}</span>
+                                                    </a>
                                                 </li>
                                             </ul>
-                                            <!--<img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"
-                                src="../../../../../src/assets/img/lm/ic_create_48px.png">
-                            <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab2.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                        </li>-->
+                                        </li>
                                     </ul>
-                                    </li>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -108,8 +105,7 @@
             </div>
         </div>
         <div *ngIf="isDetail" style="float:left;width:76%;height:69%;margin-top: 20px;">
-            <cmdb-maintain-table (uploadFlag)='uploadFlag($event)' (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)'
-                (selTitChange)='selTitChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-maintain-table>
+            <cmdb-maintain-table [maintainGroupID]='maintainGroupID' [tabInfo]='tabInfos' [maintainGroupList]='maintainGroups'></cmdb-maintain-table>
             <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
         </div>    
 </div>

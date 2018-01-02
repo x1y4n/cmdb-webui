@@ -3,36 +3,42 @@
         <div style="width:30%;margin-bottom:10px;float: left;margin-top: 11px;">
             <form>
                 <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                    <input name="keywords" [(ngModel)]='keywords' type="text" class="form-control input-circle-left" (keyup.enter)='sinSelect()'
-                        style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入实例名称">
+                    <input name="keywords" [(ngModel)]='keywords' type="text" class="form-control input-circle-left" (keyup.enter)='getInstanceListByGroupID()'
+                        style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入关键字">
                     <span class="input-group-addon input-circle-right">
                             <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
                     </span>
-                    <button type="button" class="blue-btn" (click)='multiSelect()'> 高级搜索 </button>
                 </div>
             </form>
         </div>
-        <div style="margin-bottom:10px;float: right">
-            <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='maintain' (change)='maintainChange()' name="maintain">
-                <option value="0">未认领配置数据</option>
-                <option value="1">已认领配置数据</option>
-            </select>
+        <div id="multiConditionSearch" style="margin-top: 16px; float:left; padding: 6px; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.2px;" (click)='multiSelect()'>
+            高级搜索
+        </div>
+        <div *ngIf="isGroupMember" style="margin-bottom:10px;float: right">
             <div style="display:inline-block">
                 <div style="position: relative;top: 18px;width:5px">
                     <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
                 </div>
-                <img style="zoom:50%" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
-                <img class="fileinput-new" (click)='upload()' data-provides="fileinput" style="cursor:pointer;zoom:50%;border-left:1px solid #0077D2"
+                <img style="padding-left:10px;zoom:50%;border-left:1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
+                <img class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
                     src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
-                <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
+                <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
                     <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
                     <a style="margin-top: 5px;float: right;margin-right: 5px;" *ngIf='upFile' class="btn btn-sm blue-btn" (click)="uploadfile()">上传 </a>
                     <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn btn-sm blue-btn" (click)="disUploadBtn()">取消 </a>
                 </div>
                 <img style="cursor:pointer;zoom:50%" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
-                <button [disabled]="maintain=='1'||selmtID==[]" type="button" class="blue-btn" (click)='setMaintainGroup()'> 认领 </button>
-                <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;height:fit-content;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
-                    <!--认领时选择所属维护圈-->
+                <img class="resertMaintainGroup" (mouseup)='resertMaintainGroup()' (mousedown)='setModalTarget()' data-toggle="modal" data-target="#resertMaintainGroup" style="padding-left: 10px; cursor: pointer; zoom: 100%; border-left: 1px solid #2D7AFF;"
+                    src="../../../../../src/assets/img/lm/yijiao btn.png">
+                <img class="" (click)='removeInstances()' style="padding-left: 5px; cursor: pointer; zoom: 50%;margin-right: 20px;"
+                src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                <button type="button" class="blue-btn" (click)='addInstanceWithinGroup()'>
+                    <img style="zoom: 25%; margin:0 10px 5px 10px; " src="../../../../../src/assets/img/lm/add.png">
+                    新增实例
+                </button>
+                <button type="button" class="blue-btn" (click)='back()'>返回</button>
+                <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height:fit-content;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
+                    <!--移交时选择所属维护圈-->
                     <ul style="padding:0px; margin-bottom: 0px" id="mainM">
                         <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
                     </ul>
@@ -47,6 +53,7 @@
                 <tr style="background-color:#eaeaea">
                     <th></th>
                     <th *ngFor='let sel of selName'>{{sel}}</th>
+                    <th>操作</th>
                 </tr>
             </thead>
             <tbody>
@@ -55,17 +62,83 @@
                     <td *ngFor='let name of selName'>
                         <input class="form-control" type="text" name="selData" [(ngModel)]='selData[name]' />
                     </td>
+                    <td></td>
                 </tr>
-                <tr class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row)">
+                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' (dblclick)="showDetails(data[i].InstanceID)">
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value)' [disabled]='maintain==1'  [value]="row.InstanceID" />
+                            <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID" />
                             <span></span>
                         </label>
                     </td>
-                    <td *ngFor='let name of selName'>{{row[name]}}</td>
+                    <td *ngFor='let name of selName,let i = index'>{{row[name]}}</td>
+                    <td *ngIf="isGroupMember">
+                        <button type="button" class="blue-btn" (click)='editInstanceRalationship(i)' style="background:#2D7AFF; border:none;">编织关系</button>
+                        <button type="button" class="blue-btn" (click)='editInstance(i)' style="background:#4ECB73;  border:none;">编辑</button>
+                        <button type="button" class="blue-btn" (click)='removeInstance(i)' style="background:#F26363;  border:none;">删除</button>
+                    </td>
+                    <td *ngIf="!isGroupMember">
+                        <button type="button" class="blue-btn" (click)='showDetails(row)'>查看</button>
+                    </td>
                 </tr>
             </tbody>
         </table>
     </div>
+</div>
+
+
+
+
+<!--以下内容为弹框部分-->
+<!--新增实例弹框-->
+<div class="modal fade" id="resertMaintainGroup" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+	<div class="modal-dialog" style="width:30%;">
+		<div class="modal-content">
+			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+				<h4 class="modal-title" id="myModalLabel">移交模型实例</h4>
+			</div>
+			<div class="modal-body">
+                <div class="row" style="margin-bottom:10px;">
+					<div class="col-md-11 modal-text" style="font-size:16px; margin-left:3%; ">移交的实例</div>
+                </div>
+                <div class="row" style="margin-bottom:20px;">
+                    <div class="col-md-11 modal-text" style="margin-left:3%; ">
+                        <div style="width: 100%; height:11px; padding-left: 20px; float:left; background: #F9F9F9;"></div>
+					</div>
+					<div *ngFor="let instance of selectedInstanceList" class="col-md-11 modal-text" style="margin-left:3%; ">
+                        <div style="width: 90%; height:34px; line-height:34px; padding-left: 20px; float:left; background: #F9F9F9; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">{{instance.instanceName}}</div>
+                        <div style="width: 10%; height:34px; line-height:34px; float:left; background: #F9F9F9; " (click)="unSelectInstance(instance.instanceID)">×</div>
+					</div>
+                    <div class="col-md-11 modal-text" style="margin-left:3%; ">
+                        <div style="width: 100%; height:11px; padding-left: 20px; float:left; background: #F9F9F9;"></div>
+					</div>
+                </div>
+                <div class="row" style="margin-bottom:10px;">
+					<div class="col-md-11 modal-text" style="font-size:16px; margin-left:3%; ">选择目标维护组/仓库</div>
+                </div>
+                <div class="row" style="margin-bottom:20px;">
+					<div class="col-md-11 ant-form-item-required" style="margin-left:3%; ">
+                        <div style="width:100%; float: left;">
+                            <select id="select2-single" class="form-control select2-multiple">
+                                <option value="" ></option>
+                                <ng-container *ngFor="let maintainGroupItem of otherMaintainGroupList">
+                                    <ng-container *ngIf="selectedmaintainGroupID.indexOf(maintainGroupItem.groupID+'')>-1">
+                                        <option selected value="{{maintainGroupItem.groupID}}" >{{maintainGroupItem.groupName}}</option>
+                                    </ng-container>
+                                    <ng-container *ngIf="selectedmaintainGroupID.indexOf(maintainGroupItem.groupID+'')==-1">
+                                        <option  value="{{maintainGroupItem.groupID}}">{{maintainGroupItem.groupName}}</option>
+                                    </ng-container>
+                                </ng-container>
+                            </select>
+					    </div>
+                    </div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button id="top_save" type="button" class="btn btn-default" data-dismiss="modal"  (click)="saveResertMaintainGroup()" style="color:#ffffff;background-color:#0077D2; font-size:16px; ">保存</button>
+                <button id="top_close" type="button" class="btn btn-default" data-dismiss="modal" style="color:#ffffff;background-color:#0077D2; font-size:16px; ">取消</button>
+			</div>
+		</div>
+	</div>
 </div>

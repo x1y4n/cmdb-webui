@@ -9,7 +9,6 @@ import { CmdbService } from '../../core/service/cmdb-service.service';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
 import { CmdbTabselectorModule } from '../../core/tabselector/cmdb-tabselector.module'
-import { SelectInputModule } from '../../core/selectInput/select-input.module'
 import { CmdbAuthoritySysComponent } from '../authority/component/cmdb-authority-sys.component'
 import { CmdbAuthorityRoleComponent } from '../authority/component/cmdb-authority-role.component'
 import { CmdbAuthorityTabComponent } from '../authority/component/cmdb-authority-tab.component'
@@ -24,7 +23,7 @@ import { SimpleNavtModule } from '../../core/simpNav/simple-nav.module'
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, SimpleNavtModule, SelectInputModule, CmdbTreeModule, CmdbTableModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, SimpleNavtModule, CmdbTreeModule, CmdbTableModule],
     exports: [CmdbAuthorityComponent, CmdbAuthoritySysComponent, CmdbAuthorityRoleComponent, CmdbAuthorityTabstoryComponent, CmdbAuthorityTabComponent],
     declarations: [CmdbAuthorityComponent, CmdbAuthoritySysComponent, CmdbAuthorityRoleComponent, CmdbAuthorityTabstoryComponent, CmdbAuthorityTabComponent],
     providers: [CmdbService],
