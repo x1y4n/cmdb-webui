@@ -33,7 +33,7 @@
                         <input type="password" class="form-control input-inline input-right2" placeholder="中英文数字下划线组合" name="password" [(ngModel)]='newOrEditData.password'
                             required="required" /> </div>
                     <div> <span class="input-left2"> <span style="visibility:hidden">*</span> 邮箱</span> <input type="text" class="form-control input-inline input-right2"
-                            maxLength="20" name="email" [(ngModel)]='newOrEditData.email' required="required" /> </div>
+                            maxLength="20" name="email" [(ngModel)]='newOrEditData.email' /> </div>
                 </div>
                 <div style="width:310px;float:right">
                     <!--上传图片预览-->
@@ -44,20 +44,20 @@
                     </div>
                     <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden ">*</span> 手机</span>
                         <input type="text " class="form-control input-inline input-right2 " maxLength="11 " name="mobile " [(ngModel)]='newOrEditData.mobile'
-                            required="required " /></div>
+                        /></div>
                     <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden
                             ">*</span> 电话</span> <input type="text " class="form-control input-inline input-right2 " maxLength="16 "
                             name="telphone
-                            " [(ngModel)]='newOrEditData.telphone' required="required " /></div>
+                            " [(ngModel)]='newOrEditData.telphone' /></div>
                 </div>
                 <div style="clear:both "></div>
                 <div style="float:left ">
                     <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden
                             ">*</span> 地址</span> <input type="text " class="form-control input-inline input-right3 " name="address
-                            " [(ngModel)]='newOrEditData.address' required="required " /></div>
+                            " [(ngModel)]='newOrEditData.address' /></div>
                     <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden ">*</span> 备注</span>
                         <textarea class="form-control input-inline " style="width: 518px;border: 1px solid rgba(0,0,0,0.20);
-                            " name="comment " [(ngModel)]='newOrEditData.comment' required="required "></textarea>
+                            " name="comment " [(ngModel)]='newOrEditData.comment'></textarea>
                     </div>
                 </div>
             </div>

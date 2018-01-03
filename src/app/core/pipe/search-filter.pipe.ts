@@ -13,8 +13,8 @@ export class SearchPipe implements PipeTransform {
    */
   transform(items: any, term: any): any {
     if (term === undefined && term == '') return items;
-    let filterArr: Array<any> = []
     if (items != undefined) {
+      let filterArr: Array<any> = []
       items.filter((item: any) => {
         if (item['labelName'].toString().toLowerCase().includes(term.toLowerCase())) {
           filterArr.push(item)

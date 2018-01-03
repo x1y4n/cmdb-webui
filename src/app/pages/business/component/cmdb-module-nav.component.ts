@@ -252,12 +252,17 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
     //第一层par收缩手撸方法 改变选中样式
     togglePar(index: any) {
-        this.selectParID = index
-        if (this.ulShowF1 == 0) {
-            this.ulShowF1 = 1
-        } else {
+        if (index == this.selectParID) {
             this.ulShowF1 = 0
+        } else {
+            this.selectParID = index
+            this.ulShowF1 = 1
         }
+        // if (this.ulShowF1 == 0) {
+        //     this.ulShowF1 = 1
+        // } else {
+        //     this.ulShowF1 = 0
+        // }
     }
 
     //第二层tab收缩手撸方法 改变选中样式

@@ -143,22 +143,29 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 "sex": "",
                 "telphone": "",
                 "username": "",
-                "id": ''
+                "id": '',
+                "imagePath": "userPictures/default.png"
             }
-        } else {
-            this.editImg = true
-            let curThis = this
-            $('#newOrEditUser').modal('show')
-            this.state = '编辑'
-            if (this.newOrEditData.imagePath != '') {
-                document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
-            }
+            document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
             let file = document.getElementById("fileInput");
             // let preDiv = document.getElementById('preview')
             // let imgs = $('#preview img')
             if (file.outerHTML) {
                 file.outerHTML = file.outerHTML;
             }
+        } else {
+            this.editImg = true
+            let curThis = this
+            $('#newOrEditUser').modal('show')
+            this.state = '编辑'
+            document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
+            let file = document.getElementById("fileInput");
+            // let preDiv = document.getElementById('preview')
+            // let imgs = $('#preview img')
+            // if (file.outerHTML) {
+            //     file.outerHTML = file.outerHTML;
+            // }
+            $('#fileInput')[0].value('')
             this.newOrEditData = JSON.parse(JSON.stringify(data))
         }
     }
@@ -219,6 +226,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         let file = document.getElementById("fileInput");
         let preDiv = document.getElementById('preview')
         let imgs = $('#preview img')
+        $('#fileInput')[0].value('')
         if (file.outerHTML) {
             file.outerHTML = file.outerHTML;
             preDiv.removeChild(imgs[0])

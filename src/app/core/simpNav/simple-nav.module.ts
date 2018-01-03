@@ -12,7 +12,8 @@ import { CmdbTabselectorModule } from '../../core/tabselector/cmdb-tabselector.m
 import { CmdbTreeModule } from '../../core/tree/cmdb-tree.module'
 import { CmdbTableModule } from '../../core/table/cmdb-table.module'
 import { CmdbAuthorityTableComponent } from '../../core/table/component/cmdb-authority-table.component'
-import { SearchPipeModule } from '../pipe/cmdb-filter.module'
+import { SearchPipeModule } from '../../core/pipe/cmdb-filter.module'
+import { NavSearchPipe } from '../../core/pipe/nav-search-filter.pipe'
 
 
 

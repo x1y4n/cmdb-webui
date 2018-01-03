@@ -67,6 +67,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     newOrEditData: any = {}
     state: string = '编辑'
     //改动后通知父刷新数据
+    @Output()
     changes: EventEmitter<any> = new EventEmitter<any>()
 
     //整理后所有用户

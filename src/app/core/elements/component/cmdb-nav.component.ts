@@ -50,11 +50,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
                 this.pageHeight = document.documentElement.clientHeight - 45
-                // $('#preUl').style('position', 'absolute');
-                // $('#preUl').style('bottom', '24px')
-                // $('#curUl').style('position', 'absolute');
-                // $('#curUl').style('bottom', '24px')
-                // console.log(this.pageHeight);
+               
             });
 
 
@@ -62,9 +58,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit() {
-        // $('#navToggle').click()
-
-        // this.navToggle(false)
+      
     }
 
     //nav收缩展开

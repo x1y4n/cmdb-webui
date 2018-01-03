@@ -2,7 +2,7 @@ import { Pipe, PipeTransform, Injectable } from "@angular/core";
 
 @Pipe({
     name: 'navSearchPipe',
-    pure: false
+    pure: true
 })
 @Injectable()
 export class NavSearchPipe implements PipeTransform {
@@ -13,8 +13,8 @@ export class NavSearchPipe implements PipeTransform {
      */
     transform(items: any, term: any): any {
         if (term === undefined && term == '') return items;
-        let filterArr: Array<any> = []
         if (items != undefined) {
+            let filterArr: Array<any> = []
             items.filter((item: any) => {
                 if (item['roleName'].toString().toLowerCase().includes(term.toLowerCase())) {
                     filterArr.push(item)
