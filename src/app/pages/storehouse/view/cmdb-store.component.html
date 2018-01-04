@@ -71,7 +71,7 @@
                 </div>
             </div>
         </div>
-        <div class="divShadow" style="float:left;width:76%;height:69%">
+        <div class="divShadow" style="float:left;width:76%;height:69%;overflow-y:auto">
             <cmdb-table (uploadFlag)='uploadFlag($event)' (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)'
                 (selTitChange)='selTitChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
             <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>

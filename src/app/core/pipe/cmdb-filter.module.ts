@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { NavSearchPipe } from './nav-search-filter.pipe'
 @NgModule({
-  declarations: [SearchPipe, NavSearchPipe],
-  exports: [SearchPipe, NavSearchPipe]
+  declarations: [NavSearchPipe],
+  exports: [NavSearchPipe]
 })
 
 export class SearchPipeModule { }
