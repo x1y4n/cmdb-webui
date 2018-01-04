@@ -64,6 +64,8 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     //新建or编辑状态 数据
     state: string = ''
     newOrEditData: any = {}
+    //记录原密码
+    prePassword: string = ''
 
 
     //页面高度
@@ -169,6 +171,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             // if (file.outerHTML) {
             //     file.outerHTML = file.outerHTML;
             // }
+            this.prePassword = data.password
             this.newOrEditData = JSON.parse(JSON.stringify(data))
         }
     }
@@ -197,8 +200,13 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             url = 'user/modifyUser.do'
             this.newOrEditData.organizationID = this.selectOrgID
         }
-        //密码加密
-        this.newOrEditData.password = new md5().hex_md5(this.newOrEditData.password)
+        //验证密码是否改动 未改动不加密
+        if (this.newOrEditData.password == this.prePassword) {
+            this.newOrEditData.password
+        } else {
+            //密码加密
+            this.newOrEditData.password = new md5().hex_md5(this.newOrEditData.password)
+        }
         this.newOrEditData.sex == '男' ? this.newOrEditData.sex = 'man' : this.newOrEditData.sex = 'woman'
 
 

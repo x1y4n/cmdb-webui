@@ -21,6 +21,9 @@
     color: #FFFFFF;
     letter-spacing: 0.23px;
 }
-.ul-bottom{
+.ul-bottom1{
     padding-top: 20px;position:fixed;bottom: 24px;width:226px
+}
+.ul-bottom2{
+    padding-top: 20px;position:fixed;bottom: 24px;width:60px
 }

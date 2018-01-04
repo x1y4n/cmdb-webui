@@ -28,7 +28,7 @@
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu ul-bottom" id="preUl" data-keep-expanded="false">
+    <ul class="page-sidebar-menu ul-bottom1" id="preUl" data-keep-expanded="false">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
@@ -66,7 +66,7 @@
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu ul-bottom" id="togUl" data-keep-expanded="false">
+    <ul class="page-sidebar-menu ul-bottom2" id="togUl" data-keep-expanded="false">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
