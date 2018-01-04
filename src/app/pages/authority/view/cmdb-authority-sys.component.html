@@ -1,4 +1,4 @@
-<div class="portlet light bordered" style="margin-bottom: 0px;float:right;width:74%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;height:102%;overflow:auto">
+<div class="portlet light bordered" style="float:right;width:73%;margin-bottom:  24px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 98%;overflow:auto;">
     <button [disabled]='selectOrgID==""' type="button" (click)="newOrEditRole(' ',1)" data-target="#newOrEditUser" data-toggle="modal"
         class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
 
@@ -25,8 +25,8 @@
                             required="required" /></div>
                     <div class="input-out-div"> <span class="input-left2"><span style="visibility:hidden">*</span> 性别</span>
                         <select class="form-control input-inline input-right2" [(ngModel)]='newOrEditData.sex' name="sex">
-                        <option value="man">男</option>
-                          <option value="woman">女</option>
+                        <option value="男">男</option>
+                          <option value="女">女</option>
                 </select>
                     </div>
                     <div class="input-out-div"> <span class="input-left2"><span style="color:red">*</span> 密码</span>

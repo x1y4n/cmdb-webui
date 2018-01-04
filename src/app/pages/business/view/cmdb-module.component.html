@@ -1,9 +1,9 @@
 <!--初始化-->
-<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="float: right;width: 79%;box-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px 0px;margin:  0px;background-color:  white">
+<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="margin-bottom:0px;float: right;width: 72%;margin-right: 24px;box-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px 0px;background-color:  white">
 </div>
 
-<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float:right;width:79%">
-    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);margin-bottom:10px">
+<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float: right;width: 72%;margin-right: 24px;">
+    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);margin-bottom: 24px;background-color:  #ffffff;">
         <ul class="nav nav-tabs">
             <li [ngClass]="{'active':show==1}">
                 <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 模型属性定义 </a>
@@ -18,7 +18,7 @@
     </div>
     <div class="tab-content" [style.height.px]="tabHeight">
         <!--属性定义-->
-        <div *ngIf='show==1' class="portlet light bordered" id="tab_1" style="margin-bottom:0px;height:102%;box-shadow:2px 2px 8px d6cdcd;overflow:auto">
+        <div *ngIf='show==1' class="portlet" id="tab_1" style="margin-bottom:0px;height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
@@ -45,7 +45,7 @@
                 </div>
             </div>
             <div class="portlet-body" style="padding:0px">
-                <div class="table-scrollable">
+                <div class="table-scrollable" style="border:none">
                     <table style="text-align:center" class="table table-hover">
                         <thead>
                             <tr>
@@ -81,7 +81,7 @@
         </div>
 
         <!--关系定义-->
-        <div *ngIf='show==2' class="portlet light bordered" id="tab_2" style="margin-bottom:0px;height:102%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;overflow:auto">
+        <div *ngIf='show==2' class="portlet" id="tab_2" style="height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title">
                 <div class="caption" style="float:right;font-size:14px;">
                     <div class="actions">
@@ -90,7 +90,7 @@
                 </a>
                     </div>
                 </div>
-                <div style="float:right;padding:10px;font-size:14px">
+                <div style="float:right;padding-top:10px;font-size:14px">
                     <a *ngIf='relaTabFlag==2' class="btn btn-default btn-sm blue-btn" (click)='relaTab(1)'>
                     切换到表格界面
                 </a>
@@ -100,7 +100,7 @@
                 </div>
             </div>
             <div *ngIf='relaTabFlag==1' class="portlet-body" style="padding:0px">
-                <div class="table-scrollable">
+                <div class="table-scrollable" style="border:none">
                     <table class="table table-hover" style="text-align:center">
                         <thead>
                             <tr>
@@ -112,7 +112,7 @@
                                 <th style="text-align:center"> 关系分组<i style="cursor:pointer" data-toggle="modal" data-target="#editRelaGroup" (click)='editRelaGroup()'
                                         class="glyphicon glyphicon-cog"></i> </th>
                                 <th style="text-align:center"> 限制条件 </th>
-                                <th> </th>
+                                <th style=""> </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -137,9 +137,10 @@
                                 </td>
                                 <td> {{data.limitCoditionName}} </td>
                                 <td> <a *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' class="btn btn-default btn-sm blue-btn"
-                                        (click)="editMouRela(data)"> 编辑</a>
+                                        (click)="editMouRela(data)" style="margin-right:4px"> 编辑</a>
                                     <a *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="deleteMouRela(data.ralationshipID)"> 删除</a>
-                                    <a *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="cancelMouRela(data.ralationshipID)"> 取消</a>
+                                    <a *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="cancelMouRela(data.ralationshipID)"
+                                        style="margin-right:4px"> 取消</a>
                                     <a *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="saveMouRela(data)"> 保存</a></td>
                             </tr>
                         </tbody>
@@ -153,7 +154,7 @@
         </div>
 
         <!--实例管理-->
-        <div *ngIf='show==3' class="portlet light bordered" id="tab_3" style="margin-bottom:0px;height:102%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">
+        <div *ngIf='show==3' class="portlet" id="tab_3" style="height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
@@ -177,7 +178,7 @@
                 </div>
             </div>
             <div class="portlet-body" style="padding:0px">
-                <div class="table-scrollable" style="overflow-y: auto">
+                <div class="table-scrollable" style="overflow-y: auto;border:none">
                     <table style="text-align:center;overflow-x:auto" class="table table-hover">
                         <thead>
                             <tr>
@@ -207,7 +208,7 @@
 
 
         <!--编辑属性-->
-        <div *ngIf='show==4' class="portlet light bordered" id="tab_4" style="margin-bottom:0px;height:102%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);; overflow-y: auto">
+        <div *ngIf='show==4' class="portlet" id="tab_4" style="height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
@@ -224,7 +225,7 @@
                 </div>
             </div>
             <div class="portlet-body" style="padding:0px">
-                <div class="table-scrollable">
+                <div class="table-scrollable" style="border:none">
                     <table class="table table-hover" id="editAttrTab">
                         <thead>
                             <tr style="text-align:center">
@@ -447,7 +448,7 @@
                     <h4 class="modal-title" id="myModalLabel">新建模型关系</h4>
                 </div>
                 <div class="modal-body">
-                    <div class="table-scrollable" style="overflow-x:hidden">
+                    <div class="table-scrollable" style="overflow-x:hidden;border:none">
                         <table class="table table-hover" style="border:none">
                             <tbody>
                                 <tr>

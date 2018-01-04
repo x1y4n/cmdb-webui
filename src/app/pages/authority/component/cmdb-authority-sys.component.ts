@@ -29,7 +29,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     userInOrg: Array<any> = []
 
     //是否显示操作 传给子table
-    doShow: boolean = true
+    doShow: Array<boolean> = [true, true]
 
     //组织管理table信息
     thData: Array<any> = [{
@@ -51,6 +51,10 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         name: '邮箱',
         value: 'email'
     }, {
+        name: '所属组织',
+        value: 'mainOrgName'
+    }
+        , {
         name: '备注',
         value: 'comment'
     }]
@@ -165,7 +169,6 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             // if (file.outerHTML) {
             //     file.outerHTML = file.outerHTML;
             // }
-            $('#fileInput')[0].value('')
             this.newOrEditData = JSON.parse(JSON.stringify(data))
         }
     }
@@ -196,6 +199,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         }
         //密码加密
         this.newOrEditData.password = new md5().hex_md5(this.newOrEditData.password)
+        this.newOrEditData.sex == '男' ? this.newOrEditData.sex = 'man' : this.newOrEditData.sex = 'woman'
 
 
         let formData = new FormData();
@@ -226,7 +230,6 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         let file = document.getElementById("fileInput");
         let preDiv = document.getElementById('preview')
         let imgs = $('#preview img')
-        $('#fileInput')[0].value('')
         if (file.outerHTML) {
             file.outerHTML = file.outerHTML;
             preDiv.removeChild(imgs[0])

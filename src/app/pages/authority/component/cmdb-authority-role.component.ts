@@ -46,8 +46,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     //传给table数据
     tableData: Array<any> = []
 
-    //是否显示操作
-    doShow: boolean = false
+    //是否显示操作 0 编辑 1 删除
+    doShow: Array<boolean> = [false, true]
 
     //复选框数据 
     checkTabData: Array<any> = []
@@ -83,6 +83,11 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
 
     //当前选中叶子节点信息
     treeSelNodeInfo: any = {}
+
+    //过滤keyword
+    labelSearch: string = ''
+    attrSearch: string = ''
+    relaSearch: string = ''
 
     constructor(private CmdbService: CmdbService) { }
 
@@ -185,6 +190,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             }]
         } else if (ind == 2) {
             //标签组授权
+            this.labelSearch = ''
             this.btn1 = '授权标签组'
             this.checkTabData = []
             this.tableData = JSON.parse(JSON.stringify(this.tabData))
@@ -224,6 +230,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             }]
         } else if (ind == 3) {
             //属性组授权
+            this.attrSearch = ''
             this.btn1 = '授权属性组'
             this.checkAttrData = []
             //将属性所有数据转换格式{attributesGroupName:名字,attributesGroupID:3,select:false}
@@ -262,6 +269,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             }]
         } else if (ind == 4) {
             //关系组授权
+            this.relaSearch = ''
             this.btn1 = '授权关系组'
             this.checkRelaData = []
             //将关系所有数据转换格式{ralationshipGroupName:名字,ralationshipGroupID:3,select:false}
@@ -543,4 +551,40 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     }
     //组织树over
 
+
+    //移除用户
+    getRemoveRow(datas: any) {
+        let tip = ''
+        let type = ''
+        let param = ''
+        if (this.show == '1') {
+            type = 'user'
+            param = 'id'
+            tip = '用户'
+        } else if (this.show == '2') {
+            type = 'label'
+            param = 'labelGroupID'
+            tip = '标签组'
+        } else if (this.show == '3') {
+            type = 'attribute'
+            param = 'attributesGroupID'
+            tip = '属性组'
+        } else if (this.show == '4') {
+            type = 'ralationship'
+            param = 'ralationshipGroupID'
+            tip = '关系组'
+        }
+        if (confirm('确认移除该' + tip)) {
+            let url = 'authorityRole/removeAuthorityFromRole.do?'
+            let params = 'roleID=' + this.role.roleID + '&type=' + type + '&arrayID=' + datas[param]
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data.code == '000000') {
+                    toastr["success"]("移除成功", "提示：");
+                    this.changes.emit(this.role)
+                } else {
+                    toastr["error"](data.message, "提示：");
+                }
+            })
+        }
+    }
 }

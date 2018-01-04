@@ -27,7 +27,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     selectKind: any = {}
 
     //是否显示操作
-    doShow: boolean = true
+    doShow: Array<boolean> = [true, true]
     //传给table信息 表头 内容
     thData: Array<any> = [{
         name: '标签姓名',
@@ -118,6 +118,10 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     saveLabel() {
         let url = ''
         let params = ''
+        if (this.newOrEditLabel.labelName == '') {
+            toastr["warning"]('标签名称不可为空', '提示：');
+            return
+        }
         if (this.state == '新建') {
             url = 'authorityLabel/addLabel.do?'
             params = 'labelInfo=' + JSON.stringify(this.newOrEditLabel)

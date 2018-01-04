@@ -79,7 +79,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 left: '1%',
                 right: '1%',
                 bottom: '3%',
-                top: this.title == '' ? '5%' : '20%',
+                top: this.title == '' ? '5%' : '18%',
                 // top: '8%',
                 containLabel: true
             },

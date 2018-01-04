@@ -110,7 +110,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     }
     ngOnInit() {
 
-        this.pageHeight = (document.documentElement.clientHeight - 90) + 'px'
+        this.pageHeight = (document.documentElement.clientHeight - 105) + 'px'
         // let url = 'module/getModuleLsit.do?keyword='
         // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
         //     if (data["code"] == "000000") {
@@ -158,7 +158,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+                this.pageHeight = (document.documentElement.clientHeight - 105) + 'px'
                 console.log(this.pageHeight);
             });
 
@@ -252,28 +252,22 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
     //第一层par收缩手撸方法 改变选中样式
     togglePar(index: any) {
-        if (index == this.selectParID) {
+        if (index == this.selectParID && this.ulShowF1 == 1) {
             this.ulShowF1 = 0
         } else {
             this.selectParID = index
             this.ulShowF1 = 1
         }
-        // if (this.ulShowF1 == 0) {
-        //     this.ulShowF1 = 1
-        // } else {
-        //     this.ulShowF1 = 0
-        // }
     }
 
     //第二层tab收缩手撸方法 改变选中样式
     toggleTab(id2: any, id1: any) {
         this.selectParID = id1
-        this.selectCateID = id2
-        this.ulShowF1 = 1
-        if (this.ulShowF2 == 0) {
-            this.ulShowF2 = 1
-        } else {
+        if (this.selectCateID == id2 && this.ulShowF2 == 1) {
             this.ulShowF2 = 0
+        } else {
+            this.selectCateID = id2
+            this.ulShowF2 = 1
         }
         for (let i in this.tabs) {
             if (this.tabs[i].ParentCategoryID == id1) {

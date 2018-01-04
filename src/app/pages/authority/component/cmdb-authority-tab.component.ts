@@ -39,7 +39,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     allUsersData: Array<any> = []
 
     //是否显示操作
-    doShow: boolean = false
+    doShow: Array<boolean> = [false, false]
 
     //页面高度
     pageHeight: string

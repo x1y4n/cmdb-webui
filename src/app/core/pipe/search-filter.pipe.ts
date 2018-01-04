@@ -12,7 +12,7 @@ export class SearchPipe implements PipeTransform {
    * @term = term's search
    */
   transform(items: any, term: any): any {
-    if (term === undefined && term == '') return items;
+    if (term === undefined || term == '') return items;
     if (items != undefined) {
       let filterArr: Array<any> = []
       items.filter((item: any) => {

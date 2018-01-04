@@ -24,8 +24,9 @@ export class CmdbAuthorityTableComponent implements OnInit {
     @Input()
     tableData: Array<any> = []
 
+    //是否显示操作
     @Input()
-    doShow: boolean
+    doShow: Array<boolean> = [false, false]
 
     //编辑行的数据
     @Output()

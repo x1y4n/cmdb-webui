@@ -9,7 +9,6 @@ import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.
 import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.component'
 import 'rxjs/Observable';
 import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
-import { SelectInputComponent } from '../../../core/selectInput/component/select-input.component'
 import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
 
 declare var $: any;
@@ -228,16 +227,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     ngOnInit() {
-        this.pageHeight = (document.documentElement.clientHeight - 90) + 'px'
-        this.tabHeight = document.documentElement.clientHeight - 155
+        this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
+        this.tabHeight = document.documentElement.clientHeight - 160
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
             .debounceTime(100) // 以免频繁处理
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
-                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
-                this.tabHeight = document.documentElement.clientHeight - 155
+                this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
+                this.tabHeight = document.documentElement.clientHeight - 160
                 console.log(this.pageHeight);
             });
         toastr.options = {
@@ -1559,7 +1558,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     toastr["success"]("删除实例成功", "模型实例");
                     if (curP == 1) {
                         this.curPage = 1
-                        this.pageChange(1)                        
+                        this.pageChange(1)
                     } else if (ind % 10 == 1) {
                         this.curPage = curP - 1
                         this.pageChange(curP - 1)

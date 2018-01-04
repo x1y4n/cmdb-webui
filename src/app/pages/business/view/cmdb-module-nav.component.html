@@ -1,4 +1,4 @@
-<div class="" style="width:20%">
+<div class="" style="width:24%">
     <div class="page-sidebar-wrapper">
         <div class="page-sidebar" [ngStyle]="{'height':pageHeight}" style="margin-bottom:0px;margin-right:0;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;background-color:#ffffff">
 
@@ -28,7 +28,7 @@
                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
                     <a (mouseover)='hoverTab12(1,tab1)' class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                         (click)='togglePar(tab1.ParentCategoryID)'>
-                                    <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
+                                    <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
                                     <span class="title">{{tab1.ParentCategoryName}}</span>
                                       <img *ngIf='hoverID==tab1.ParentCategoryID'  class="iconss" (click)='deleteModule(tab1.ParentCategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                     <span class="arrow"></span>
@@ -40,9 +40,9 @@
                     <!--tab2第二层-->
                     <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
-                            <a (mouseover)='hoverTab12(2,tab2)' style="text-decoration:none;color:#a2a2a2;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
+                            <a (mouseover)='hoverTab12(2,tab2)' style="text-decoration:none;color:#555;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                                 (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
-                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                            <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
                                             <span class="title">{{tab2.CategoryName}}</span>
                                     <img *ngIf='hoverID==tab2.CategoryID'  class="iconss"  (click)='deleteModule(tab2.CategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">                                            
                                             <span class="arrow"></span>
@@ -55,7 +55,7 @@
                             <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                 <li (mouseover)="hoverTab3(tab3)" *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
                                     <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
-                                            <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
+                                            <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
                                             <span class="title">{{tab3.moduleName}}</span>
                                         </a>
                                     <img *ngIf="hoverModel==tab3.moduleID" style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab3)' data-toggle="modal"
