@@ -333,25 +333,25 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
 
-    //全部模型属性数据
-    showDatas() {
-        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos + '&includeDisabed=true'
-        this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
-            if (datas["code"] == "000000") {
-                this.datas = datas['data'];
-            }
-        })
-    }
-
-    //显示模型属性数据
+    //模型属性数据 不包括不可用
     showData() {
-        this.moduleInstanceName = []
-        this.insRefData = {}
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
                 this.data = datas['data'];
-                for (let i in this.data) {
+            }
+        })
+    }
+
+    //显示模型属性数据 包括不可用
+    showDatas() {
+        this.moduleInstanceName = []
+        this.insRefData = {}
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos + '&includeDisabed=true'
+        this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
+            if (datas["code"] == "000000") {
+                this.datas = datas['data'];
+                for (let i in this.datas) {
                     this.moduleInstanceName.push(datas['data'][i].attributesName)
                 }
                 this.allOptionData = []
