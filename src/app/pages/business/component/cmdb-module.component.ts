@@ -8,7 +8,6 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.component'
 import 'rxjs/Observable';
-import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
 import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
 import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component'
 

@@ -12,7 +12,6 @@ import { CmdbModuleModule } from './pages/business/cmdb-module.module';
 import { CmdbRelaModule } from './pages/relation/cmdb-rela.module'
 import { CmdbIconModule } from './pages/icon/cmdb-icon.module';
 import { DynamicModule } from './core/dynamic/dynamic.module'
-import { CmdbTabselectorModule } from './core/tabselector/cmdb-tabselector.module';
 import { CmdbConsumeModule } from './pages/consume/topo-main.module';
 import { CmdbMaintainModule } from './pages/maintain/cmdb-maintain.module';
 import { CmdbTableModule } from './core/table/cmdb-table.module'
@@ -43,12 +42,10 @@ import { CmdbDropDownModule } from './core/dropdown/dropdown.module'
         CmdbRelaModule,
         CmdbIconModule,
         DynamicModule,
-        CmdbTabselectorModule,
         CmdbTableModule,
         CmdbChartModule,
         MultiselectModule,
         TimelineModule,
-        CmdbTabselectorModule,
         CmdbConsumeModule,
         CmdbMaintainModule,
         CmdbTreeModule,

@@ -367,10 +367,7 @@
                     </div>
                     <!--role选择-->
                     <div style="width:50%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden;padding-top:  20px;padding-left:  20px;padding-right:  20px;">
-                        <!--<cmdb-tabselector [param1]="'RoleName'" [param2]="'RoleID'" [title]="'用户角色'" [seled]='selRole' [all]='allRole' [selTitle]="'用户角色'"
-                            (selOption)='getSelOpn($event)'></cmdb-tabselector>-->
                         <multiple-search [param1]="'RoleName'" (dataSubmit)='getSelOpn($event)' [title]="'用户角色'" [selectedDate]='selRole' [data]='allRole'></multiple-search>
-
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -428,8 +425,6 @@
                     </div>
                     <!--role选择-->
                     <div style="width:50%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden;padding-top:  20px;padding-left:  20px;padding-right:  20px;">
-                        <!--<cmdb-tabselector [param1]="'RoleName'" [param2]="'RoleID'" [title]="'用户角色'" [seled]='selRelaRole' [all]='allRelaRole' [selTitle]="'用户角色'"
-                            (selOption)='getSelOpn($event)'></cmdb-tabselector>-->
                         <multiple-search [param1]="'RoleName'" (dataSubmit)='getSelRale($event)' [title]="'用户角色'" [selectedDate]='selRelaRole' [data]='allRelaRole'></multiple-search>
                     </div>
                 </div>
@@ -626,7 +621,6 @@
                                                 (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></sel-table>
                                         </div>
                                     </div>
-                                    <!--<select-input></select-input>-->
                                 </div>
                             </ng-container>
                         </ng-container>
@@ -712,8 +706,6 @@
                                     <div *ngIf='relaTab.ralationshipGroupID==edRela.ralationshipGroupID'>
                                         <!--<div><span> ({{edRela.ralationshipedRelaModule}})</span></div>-->
                                         <div>
-                                            <!--<cmdb-tabselector [param1]="'name'" [title]="edRela.ralationshipTypeName" [param2]="'id'" [seled]='edRela.instance' [all]='relaIns[edRela.ralationshipedRelaModule]'
-                                        (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></cmdb-tabselector>-->
                                             <sel-table [title]="edRela.ralationshipTypeName" (selIns)='getSelIns($event)' [name]='edRela.ralationshipedRelaModule' [seled]='edRela.instance'
                                                 [all]='relaIns[edRela.ralationshipedRelaModule]' (selOption)='getSelRale($event)'
                                                 [selTitle]="'模型实例'"></sel-table>
