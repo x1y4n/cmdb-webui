@@ -125,10 +125,15 @@ export class MultipleSearchComponent implements OnChanges, OnInit {
     //鼠标离开隐藏列表
     fade() {
         this.listShow = false
+        this.search()
     }
-    search(str: any) {
-        this.dataShown = this.data.filter((val: any) => {
-            return val[this.param1].toUpperCase().indexOf(str.toUpperCase()) != -1;
-        })
+    search(str?: any) {
+        if (str != undefined) {
+            this.dataShown = this.data.filter((val: any) => {
+                return val[this.param1].toUpperCase().indexOf(str.toUpperCase()) != -1;
+            })
+        } else {
+            this.dataShown = this.data
+        }
     }
 }

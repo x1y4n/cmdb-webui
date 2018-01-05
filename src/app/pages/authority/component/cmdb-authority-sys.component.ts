@@ -136,6 +136,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
 
     //新建人员1 编辑
     newOrEditRole(data: any, ind?: number) {
+        let curThis = this
         if (ind && ind == 1) {
             this.state = '新建'
             this.newOrEditData = {
@@ -154,10 +155,13 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             }
             document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
             let file = document.getElementById("fileInput");
-            // let preDiv = document.getElementById('preview')
-            // let imgs = $('#preview img')
             if (file.outerHTML) {
                 file.outerHTML = file.outerHTML;
+                // var files = $('#fileInput')
+                $('#fileInput').on('change', function (files: any) {
+                    console.log(files)
+                    curThis.preview(files)
+                })
             }
         } else {
             this.editImg = true
@@ -207,7 +211,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             //密码加密
             this.newOrEditData.password = new md5().hex_md5(this.newOrEditData.password)
         }
-        this.newOrEditData.sex == '男' ? this.newOrEditData.sex = 'man' : this.newOrEditData.sex = 'woman'
+        this.newOrEditData.sex == '男' ? this.newOrEditData.sex = 'man' : this.newOrEditData.sex == '女' ? this.newOrEditData.sex = 'woman' : this.newOrEditData.sex = ''
 
 
         let formData = new FormData();
@@ -250,9 +254,8 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         let fileInfo = file.target
         this.previewImg(fileInfo)
     }
-    previewImg(file: any) {
+    previewImg(fileInfo: any) {
         this.editImg = false
-        let fileInfo = file.target
         this.fileList = fileInfo.files
         var prevDiv = document.getElementById('preview');
         // prevDiv.innerHTML = ''
@@ -266,11 +269,11 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         else {
             prevDiv.innerHTML = '<div class="img" style="filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(sizingMethod=scale,src=\'' + fileInfo.value + '\'"></div>'
         }
-        $('#fileInput').replaceWith('<input type="file" id="fileInput"  />');
         let curThis = this
-        $('#fileInput').bind('change', function () {
-            let img = $('#fileInput')
-            curThis.previewImg(img[0])
+        $('#fileInput').on('change', function (files: any) {
+            console.log(files)
+            curThis.preview(files)
         })
+
     }
 }

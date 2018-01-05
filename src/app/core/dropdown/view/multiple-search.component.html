@@ -1,6 +1,6 @@
-<div class='mr' (mouseleave)="fade()" (mouseenter)="show()">
-    <div class="contain" #c>
-        <div class="tit">请选择{{title}}</div>
+<div class='mr' (mouseleave)="fade()">
+    <div (click)="show()" class="contain" #c>
+        <div class="tit">请点击选择{{title}}</div>
         <span class="caret"></span>
     </div>
     <!--<div [style.width]="c.offsetWidth" *ngIf="listShow" class="listbottom">-->
