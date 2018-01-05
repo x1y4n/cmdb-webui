@@ -60,7 +60,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor='let i=index;let row of data'>
+                            <tr *ngFor='let i=index;let row of datas'>
                                 <td> {{i+1}} </td>
                                 <td [title]='row.attributesName'> {{row.attributesName}} </td>
                                 <td> {{row.attributesType=='STRING'?'短文本':row.attributesType=='LONGSTRING'?'长文本':row.attributesType=='INTEGER'?'整数':row.attributesType=='DECIMAL'?'小数':row.attributesType=='TEXT'?'文章':row.attributesType=='BOOLEAN'?'布尔':row.attributesType=='DATE'?'日期':row.attributesType=='OPTION'?'下拉菜单':row.attributesType=='REFERENCE'?'引用':''}}
@@ -244,7 +244,7 @@
                             <tr draggable="false">
                                 <td colspan="8" style="text-align:center;height:30px;line-height:30px;color:#949494">上下拖动调整属性排序</td>
                             </tr>
-                            <tr draggable="true" *ngFor='let i=index;let row of data' [style.cursor]="row.attributesName=='名称'?'not-allowed':'move'"
+                            <tr draggable="true" *ngFor='let i=index;let row of datas' [style.cursor]="row.attributesName=='名称'?'not-allowed':'move'"
                                 (drag)='dragRow(i)' (drop)='dropRow(i)' (dragover)='dragoverRow(i)' style="text-align:center">
                                 <td style="width: 35px">
                                     <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
@@ -581,7 +581,7 @@
                                         <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' [(ngModel)]='selOptions[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
                                                 <!--<option value=''  [selected]="newModuleIns[row.instanceColumnName]==''">--请选择下拉选项--</option>-->
-                                                <option value='' [selected]='true'>--请选择下拉选项--</option>                                                
+                                                <option [value]=''>--请选择下拉选项--</option>                                                
                                             <ng-container *ngFor='let opts of allOptionData'>
                                                 <option *ngFor='let opt of opts[row.attributesName]' [value]='opt'>{{opt}}</option>
                                             </ng-container>
@@ -589,7 +589,7 @@
                                         <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
                                             <!--<option value='' [selected]="newModuleIns[row.instanceColumnName]==''">--请选择引用实例--</option>-->
-                                            <option value='' selected>--请选择引用实例--</option>                                            
+                                            <option [value]=''>--请选择引用实例--</option>                                            
                                              <ng-container *ngFor='let ref of insRefData[row.instanceColumnName]'>
                                                 <option [value]='ref.ID'>{{ref.Name}}</option>
                                              </ng-container>
@@ -677,13 +677,11 @@
                                         <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' [(ngModel)]='selOptions[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
                                             <ng-container *ngFor='let opts of allOptionData'>
-                                                <option value=""  [selected]="editModuleIns[row.instanceColumnName]== ''"></option>
                                                 <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.instanceColumnName]==opt' >{{opt}}</option>
                                             </ng-container>
                                         </select>
                                         <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
-                                            <option value=""  [selected]="editModuleIns[row.instanceColumnName]== ''"></option>
                                             <option *ngFor='let ref of insRefData[row.instanceColumnName]' [selected]='editModuleIns[row.instanceColumnName]==ref.ID' [value]='ref.ID'>{{ref.Name}}</option>
                                         </select>
                                         <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.instanceColumnName]'

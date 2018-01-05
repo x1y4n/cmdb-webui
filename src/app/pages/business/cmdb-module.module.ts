@@ -12,11 +12,11 @@ import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
 import { CmdbTabselectorModule } from '../../core/tabselector/cmdb-tabselector.module'
 import { SelTableModule } from '../../core/selTable/sel-table.module'
 import { TimelineModule } from '../../core/timeline/timeline.module'
-// import { cmdbDynSelComponent } from './component/cmdb-dyn-sel.component'
+import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module'
 // import { DynamicModule } from '../../core/dynamic/dynamic.module'
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, TimelineModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, SelTableModule],
+    imports: [CommonModule, RouterModule, FormsModule, TimelineModule, CmdbDropDownModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, SelTableModule],
     exports: [CmdbModuleNavComponent, CmdbModuleComponent],
     declarations: [CmdbModuleNavComponent, CmdbModuleComponent],
     providers: [CmdbService],

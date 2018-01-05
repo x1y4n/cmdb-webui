@@ -39,7 +39,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     allUsersData: Array<any> = []
 
     //是否显示操作
-    doShow: Array<boolean> = [false, false]
+    doShow: Array<boolean> = [false, true]
 
     //页面高度
     pageHeight: string
@@ -290,5 +290,21 @@ export class CmdbAuthorityTabComponent implements OnChanges {
                 toastr["error"](data.message, '提示：');
             }
         })
+    }
+
+    //移除标签
+    getRemoveRow(datas: any) {
+        if (confirm('确认移除该标签？')) {
+            let url = 'authorityLabel/removeLabelFromLabelGroup.do?'
+            let params = 'labelGroupID=' + this.labelGroup.labelGroupID + '&arrayID=' + datas.labelID
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data.code == '000000') {
+                    toastr["success"]("移除成功", "提示：");
+                    this.changes.emit(this.labelGroup)
+                } else {
+                    toastr["error"](data.message, "提示：");
+                }
+            })
+        }
     }
 }

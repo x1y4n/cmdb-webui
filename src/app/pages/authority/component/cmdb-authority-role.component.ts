@@ -552,7 +552,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     //组织树over
 
 
-    //移除用户
+    //移除XXX
     getRemoveRow(datas: any) {
         let tip = ''
         let type = ''

@@ -13,7 +13,7 @@
         <div *ngIf='show==1'>
             <button type="button" (click)="btnFun1()" data-toggle="modal" class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> {{btn1}}</button>
 
-            <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='tableData'></cmdb-authority-table>
+            <cmdb-authority-table (removeRowData)='getRemoveRow($event)' [doShow]='doShow' [thData]='thData' [tableData]='tableData'></cmdb-authority-table>
         </div>
         <div style="margin:30px" *ngIf='show==2'>
             <div *ngFor='let check of checkboxData'>
