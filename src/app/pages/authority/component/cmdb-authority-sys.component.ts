@@ -168,13 +168,16 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             let curThis = this
             $('#newOrEditUser').modal('show')
             this.state = '编辑'
-            document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
+            document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + data.imagePath + '" />'
             let file = document.getElementById("fileInput");
-            // let preDiv = document.getElementById('preview')
-            // let imgs = $('#preview img')
-            // if (file.outerHTML) {
-            //     file.outerHTML = file.outerHTML;
-            // }
+            if (file.outerHTML) {
+                file.outerHTML = file.outerHTML;
+                // var files = $('#fileInput')
+                $('#fileInput').on('change', function (files: any) {
+                    console.log(files)
+                    curThis.preview(files)
+                })
+            }
             this.prePassword = data.password
             this.newOrEditData = JSON.parse(JSON.stringify(data))
         }
