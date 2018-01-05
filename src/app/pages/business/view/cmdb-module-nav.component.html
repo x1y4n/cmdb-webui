@@ -108,10 +108,11 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left2" style="background-color:#0077D2;border: 1px solid #0077D2"><span style="color:red">* </span>                                            模型名称</span>
-                                            <input class="form-control input-inline input-right3" placeholder="请输入8位内中英文数字和下划线" type="text" name='moduleName' (focus)='flag1=true'
-                                                (blur)='flag1=false' maxLength="8" [(ngModel)]='modelInfo.moduleName' required="required"
-                                            />
+                                            <span style="color:red;position:  relative;bottom:  10px;">*</span> <span class="input-group-addon input-left2"
+                                                style="background-color:#0077D2;border: none">模型名称</span>
+                                            <input class="form-control input-inline input-right3" style="position:relative;top:2px" placeholder="请输入8位内中英文数字和下划线" type="text"
+                                                name='moduleName' (focus)='flag1=true' (blur)='flag1=false' maxLength="8" [(ngModel)]='modelInfo.moduleName'
+                                                required="required" />
                                             <!--<span class="span-input" style="display:inline-block;" *ngIf='flag1'>请输入8位内中英文数字和下划线</span>-->
                                         </div>
                                     </td>
@@ -119,7 +120,8 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left2" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2"><span style="color:red">* </span>                                            所属模型分层</span>
+                                            <span style="color:red">*</span> <span class="input-group-addon input-left2"
+                                                style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2">                                            所属模型分层</span>
                                             <select class="form-control input-inline input-right3" [(ngModel)]='ParentCategoryID' name="ParentCategoryID">
                                             <option value="">请选择模型分层</option>
                                             <option *ngFor='let category of categorys' [value]="category.ParentCategoryID">{{category.ParentCategoryName}}</option>
@@ -141,7 +143,8 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left2" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2"><span style="color:red">* </span>                                            所属模型分组</span>
+                                            <span style="color:red">*</span> <span class="input-group-addon input-left2"
+                                                style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2">                                          所属模型分组</span>
                                             <select class="form-control input-inline input-right3" [(ngModel)]='modelInfo.categoryID' name="categoryName">
                                                     <option value="">请选择模型分组</option>
                                                 <ng-container *ngFor="let category of categorys">
@@ -166,10 +169,11 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left2" style="background-color:#0077D2;border: 1px solid #0077D2"> <span style="color:red">* </span>                                            模型编号</span>
-                                            <input class="form-control input-inline input-right3" placeholder="请输入16位内字母数字和下划线" [(ngModel)]='modelInfo.moduleNum' maxLength="16"
-                                                (focus)='flag2=true' (blur)='flag2=false' type="text" name='moduleNum' required="required"
-                                            />
+                                            <span style="visibility:hidden">*</span> <span class="input-group-addon input-left2"
+                                                style="background-color:#0077D2;border: none">模型编号</span>
+                                            <input class="form-control input-inline input-right3" style="position:relative;top:2px" placeholder="请输入16位内字母数字和下划线" [(ngModel)]='modelInfo.moduleNum'
+                                                maxLength="16" (focus)='flag2=true' (blur)='flag2=false' type="text" name='moduleNum'
+                                                required="required" />
                                             <!--<span class="span-input" style="display:inline-block;" *ngIf='flag2'>请输入16位内字母数字和下划线</span>-->
                                         </div>
                                     </td>
@@ -177,7 +181,7 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="input-group-addon input-left2" style="background-color:#0077D2;border: 1px solid #0077D2"><span style="color:red">* </span>                                            模型图标</span>
+                                            <span style="color:red;position:  relative;bottom:  2px;margin-right: 4px;margin-left:  2px;">* </span>                                            <span class="input-group-addon input-left2" style="background-color:#0077D2;border: none"> 模型图标</span>
                                             <select class="form-control input-inline input-right3" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName">
                                                 <option *ngFor="let groupInfo of iconGroupInfo" [selected]="groupInfo['imageGroupID']==iconGrID" [value]="groupInfo['imageGroupID']"> {{groupInfo['imageGroupName']}} </option>
                                             </select>

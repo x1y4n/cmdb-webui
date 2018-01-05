@@ -331,7 +331,7 @@
                 </div>
                 <div class="modal-body" style="height: 430px;width:100%;">
                     <!--分组列表-->
-                    <div class="mt-element-list" style="width:34%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
+                    <div class="mt-element-list" style="width:48%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
                         <div class="mt-list-container list-simple ext-1">
                             <ul>
                                 <li *ngFor='let group of attrGroup' style="border-left: none;cursor:pointer" [ngClass]="{'selectLi':selGp == group.attributesGroupID}"
@@ -366,9 +366,11 @@
                         </div>
                     </div>
                     <!--role选择-->
-                    <div style="width:64%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden">
-                        <cmdb-tabselector [param1]="'RoleName'" [param2]="'RoleID'" [title]="'用户角色'" [seled]='selRole' [all]='allRole' [selTitle]="'用户角色'"
-                            (selOption)='getSelOpn($event)'></cmdb-tabselector>
+                    <div style="width:50%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden;padding-top:  20px;padding-left:  20px;padding-right:  20px;">
+                        <!--<cmdb-tabselector [param1]="'RoleName'" [param2]="'RoleID'" [title]="'用户角色'" [seled]='selRole' [all]='allRole' [selTitle]="'用户角色'"
+                            (selOption)='getSelOpn($event)'></cmdb-tabselector>-->
+                        <multiple-search [param1]="'RoleName'" (dataSubmit)='getSelOpn($event)' [title]="'用户角色'" [selectedDate]='selRole' [data]='allRole'></multiple-search>
+
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -390,7 +392,7 @@
                 </div>
                 <div class="modal-body" style="height: 430px;width:100%;">
                     <!--分组列表-->
-                    <div class="mt-element-list" style="width:34%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
+                    <div class="mt-element-list" style="width:48%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
                         <div class="mt-list-container list-simple ext-1">
                             <ul>
                                 <li *ngFor='let group of allRelaGroup' style="border-left: none;cursor:pointer" [ngClass]="{'selectLi':selRelaGp == group.ralationshipGroupID}"
@@ -425,9 +427,10 @@
                         </div>
                     </div>
                     <!--role选择-->
-                    <div style="width:64%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden">
-                        <cmdb-tabselector [param1]="'RoleName'" [param2]="'RoleID'" [title]="'用户角色'" [seled]='selRelaRole' [all]='allRelaRole' [selTitle]="'用户角色'"
-                            (selOption)='getSelOpn($event)'></cmdb-tabselector>
+                    <div style="width:50%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden;padding-top:  20px;padding-left:  20px;padding-right:  20px;">
+                        <!--<cmdb-tabselector [param1]="'RoleName'" [param2]="'RoleID'" [title]="'用户角色'" [seled]='selRelaRole' [all]='allRelaRole' [selTitle]="'用户角色'"
+                            (selOption)='getSelOpn($event)'></cmdb-tabselector>-->
+                        <multiple-search [param1]="'RoleName'" (dataSubmit)='getSelRale($event)' [title]="'用户角色'" [selectedDate]='selRelaRole' [data]='allRelaRole'></multiple-search>
                     </div>
                 </div>
                 <div class="modal-footer">

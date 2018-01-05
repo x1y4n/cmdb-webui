@@ -442,10 +442,6 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             toastr["warning"]("请选择模型图标", "新建模型");
             document.getElementsByName('iconGroupName')[0].focus()
             return false;
-        } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleNum']))) {
-            toastr["warning"]("请输入正确的模型编号", "新建模型");
-            document.getElementsByName("moduleNum")[0].focus();
-            return false;
         } else {
             //有moduleID是编辑 反之是新建
             if (this.modelInfo.hasOwnProperty('moduleID')) {

@@ -1,14 +1,16 @@
 <div class='mr' (mouseleave)="fade()" (mouseenter)="show()">
     <div class="contain" #c>
-        <ul class="list-unstyled list-inline selected">
-            <li *ngFor="let val of selectedDate;let i=index" (click)="remove(i)"><i class="fa fa-remove"></i>{{val}}</li>
-        </ul>
+        <div class="tit">请选择{{title}}</div>
         <span class="caret"></span>
     </div>
+    <!--<div [style.width]="c.offsetWidth" *ngIf="listShow" class="listbottom">-->
     <div [style.width]="c.offsetWidth" *ngIf="listShow" class="listbottom">
         <input type="text" #i [style.width]="c.offsetWidth-10" (keyup)="search(i.value)">
         <ul class="list-unstyled list" [style.width]="c.offsetWidth-10">
-            <li *ngFor="let val of dataShown" (click)="select(val)">{{val}}</li>
+            <li *ngFor="let val of dataShown" (click)="select(val)">{{val[param1]}}</li>
         </ul>
     </div>
 </div>
+<ul class="list-unstyled list-inline selected">
+    <li *ngFor="let val of selectedDate;let i=index" (click)="remove(i)"><i class="fa fa-remove"></i>{{val[param1]}}</li>
+</ul>

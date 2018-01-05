@@ -18,7 +18,7 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
             color:white;
         }     
         .selected{
-            margin:0
+            margin:20px 0 0 0
         }      
         .selected>li{
             background:#337ab7;
@@ -44,9 +44,11 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
             position:absolute;
             z-index: 20000;
             background: #fff;
+            width:100%
         }
         .listbottom>input{
             height:34px;
+            width:100%
         }
         .contain>span{
             position: absolute;
@@ -55,6 +57,12 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
         }
         .mr{
             position:relative;
+        }
+        .tit{
+            height: 32px;
+    text-align: center;
+    padding-top: 6px;
+    color: #666;
         }
     `]
 })
@@ -69,8 +77,13 @@ export class MultipleSearchComponent implements OnChanges, OnInit {
 
     listShow: boolean = false
 
+    @Input()
     selectedDate: Array<any> = []//存放选中数据
 
+    @Input()
+    param1: string = ''
+    @Input()
+    title: string = ''
     dataShown: any
 
     ngOnChanges(changes: SimpleChanges) {
@@ -84,14 +97,15 @@ export class MultipleSearchComponent implements OnChanges, OnInit {
     }
     //选中列表中的数据
     select(data: any) {
+        this.listShow = false
         if (this.selectedDate.length == 0) {
             this.selectedDate.push(data)
         } else {
             for (let i = 0; i < this.selectedDate.length; i++) {
-                if (this.selectedDate[i] == data) {
+                if (this.selectedDate[i][this.param1] == data[this.param1]) {
                     this.selectedDate.splice(i, 1)
                     break
-                } else if (i == this.selectedDate.length - 1 && this.selectedDate[i] != data) {
+                } else if (i == this.selectedDate.length - 1 && this.selectedDate[i][this.param1] != data[this.param1]) {
                     this.selectedDate.push(data)
                     break
                 }
@@ -114,7 +128,7 @@ export class MultipleSearchComponent implements OnChanges, OnInit {
     }
     search(str: any) {
         this.dataShown = this.data.filter((val: any) => {
-            return val.toUpperCase().indexOf(str.toUpperCase()) != -1;
+            return val[this.param1].toUpperCase().indexOf(str.toUpperCase()) != -1;
         })
     }
 }

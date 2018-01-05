@@ -10,6 +10,7 @@ import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.co
 import 'rxjs/Observable';
 import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
 import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
+import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component'
 
 declare var $: any;
 declare var toastr: any;
@@ -541,22 +542,23 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //保存关系分组
     saveRelaGp() {
         //当前关系id
-        if (this.saveRole == []) {
-            toastr["warning"]("请选择相应用户", "关系分组");
-        } else {
-            let url = 'ralationshipGroup/modifyRalationshipGroup.do?ralationshipGroupID=' + this.selRelaGp
-            let param = 'roleIDArray=' + this.saveRole.toString()
-            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                if (data['code'] == '000000') {
-                    toastr["success"]("关系分组修改成功", "关系分组");
-                    $('#editRelaGroup').modal('hide')
-                    this.getAllRelaGroup()
-                    this.saveRole = []
-                } else {
-                    toastr["error"](data['message'], "关系分组")
-                }
-            })
+        let arr = []
+        for (let role of this.saveRole) {
+            arr.push(role.RoleID)
         }
+        let url = 'ralationshipGroup/modifyRalationshipGroup.do?ralationshipGroupID=' + this.selRelaGp
+        let param = 'roleIDArray=' + arr.toString()
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]("关系分组修改成功", "关系分组");
+                $('#editRelaGroup').modal('hide')
+                this.getAllRelaGroup()
+                this.saveRole = []
+            } else {
+                toastr["error"](data['message'], "关系分组")
+            }
+        })
+        // }
     }
 
     //删除关系分组
@@ -671,22 +673,23 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //保存属性分组
     saveAttrGp() {
         //当前属性id
-        if (this.saveRole == []) {
-            toastr["warning"]("请选择相应用户", "属性分组");
-        } else {
-            let url = 'attributesGroup/modifyAttributesGroup.do?attributesGroupID=' + this.selGp
-            let param = 'roleIDArray=' + this.saveRole.toString()
-            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                if (data['code'] == '000000') {
-                    toastr["success"]("属性分组修改成功", "属性分组");
-                    $('#editAttrGroup').modal('hide')
-                    this.getAttrGroup()
-                    this.saveRole = []
-                } else {
-                    toastr["error"](data['message'], "属性分组")
-                }
-            })
+        let arr = []
+        for (let role of this.saveRole) {
+            arr.push(role.RoleID)
         }
+        let url = 'attributesGroup/modifyAttributesGroup.do?attributesGroupID=' + this.selGp
+        let param = 'roleIDArray=' + arr.toString()
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]("属性分组修改成功", "属性分组");
+                $('#editAttrGroup').modal('hide')
+                this.getAttrGroup()
+                this.saveRole = []
+            } else {
+                toastr["error"](data['message'], "属性分组")
+            }
+        })
+
     }
 
     //退出编辑属性定义
@@ -718,31 +721,27 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //接受子组件的选中role
     getSelOpn(event: any) {
-        if (event.length > 0) {
-            this.saveRole = []
-            for (let eve of event) {
-                this.saveRole.push(eve['RoleID'])
-            }
-        } else {
-            this.saveRole = []
-        }
-        // console.log('in' + event)
+        this.saveRole = event
+        console.log('in' + event)
     }
 
 
 
     //接受子组件的选中raletionship
     getSelRale(event: any) {
-        let arr = []
-        if (event.length == 0) {
-            this.saveInsArr = {}
-        } else {
-            for (let eve of event) {
-                arr.push(eve['data']['ID'])
-            }
-            this.saveInsArr[event[0]['ralationshipID']] = arr
-        }
+        // let arr = []
+        // if (event.length == 0) {
+        //     this.saveInsArr = {}
+        // } else {
+        //     for (let eve of event) {
+        //         arr.push(eve['data']['ID'])
+        //     }
+        //     this.saveInsArr[event[0]['ralationshipID']] = arr
+        // }
+        this.saveRole = event
+        console.log('in' + event)
     }
+
 
 
     //新建属性定义
@@ -978,9 +977,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.attrModuleSel = obj.ModuleID
                 }
             }
-            for (let obj of this.refData) {
-                this.attrModuleSel = obj[row.attributesID]
-            }
+            // for (let obj of this.refData) {
+            //     this.attrModuleSel = obj[row.attributesID]
+            // }
             if (this.allModuleInfo.hasOwnProperty(row.attributesName)) {
                 //已经有了就跳出方法
                 return
@@ -1532,6 +1531,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.selTableInfo = {}
         this.allTh = {}
         this.insOrder = []
+        this.selOptions = {}
+        this.selRef = {}
         let url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + ins['ID']
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
@@ -1576,8 +1577,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         for (let i in this.data) {
             this.editModuleIns[this.data[i]['instanceColumnName']] = ins[this.data[i]['attributesName']]
+            if (this.data[i]['attributesType'] == 'OPTION') {
+                this.selOptions[this.data[i]['instanceColumnName']] = ins[this.data[i]['attributesName']]
+            } else if (this.data[i]['attributesType'] == 'REFERENCE') {
+                this.selRef[this.data[i]['instanceColumnName']] = ins[this.data[i]['attributesName']]
+            }
         }
         this.editModuleIns['instanceID'] = ins.ID
+        // this.selOptions[ins.instanceColumnName] = this.editModuleIns[ins.instanceColumnName]
         console.log(this.editModuleIns)
     }
 
