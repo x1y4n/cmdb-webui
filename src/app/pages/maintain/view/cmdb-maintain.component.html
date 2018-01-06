@@ -105,7 +105,7 @@
             </div>
         </div>
         <div *ngIf="isDetail" style="float:left;width:76%;height:69%;margin-top: 20px;">
-            <cmdb-maintain-table [maintainGroupID]='maintainGroupID' [tabInfo]='tabInfos' [maintainGroupList]='maintainGroups'></cmdb-maintain-table>
+            <cmdb-maintain-table [maintainGroupID]='maintainGroupID' [tabInfo]='tabInfos' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>
             <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
         </div>    
 </div>

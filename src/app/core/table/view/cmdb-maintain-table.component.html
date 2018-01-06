@@ -64,14 +64,51 @@
                     </td>
                     <td></td>
                 </tr>
-                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' (dblclick)="showDetails(data[i].InstanceID)">
+                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' (dblclick)="showDetails(data[i].InstanceID)" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID" />
                             <span></span>
                         </label>
                     </td>
-                    <td *ngFor='let name of selName,let i = index'>{{row[name]}}</td>
+                    <td *ngFor='let name of selName'>
+                        <ng-container *ngIf='name=="标签"'>
+                            <div *ngFor='let label of row[name]' style="float: left; background: #2D7AFF; margin: 2px; padding: 0 10px 0 10px; border-radius: 100px !important; height:25px; line-height:25px; text-align:center; font-size: 12px; color: #FFFFFF; letter-spacing: 0.17px;">{{label['labelName']}}</div>
+                            <div style="float: left; ">
+                                <img *ngIf="showLableButtonIndex==i" style="zoom:30%;" (click)="changeLable(row[name],i)" src="../../../../../src/assets/img/lm/biaoqianbijian.png">
+                                <img *ngIf="showLableButtonIndex!=i" style="zoom:30%;" src="../../../../../src/assets/img/lm/kongbai.png">
+                                <div *ngIf='showChangeLabelDiv==i' style="position: fixed !important; z-index:10001;">
+                                    <div style="height: 12px; "><div style="float:left; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top:none; border-bottom:  12px solid #FFFFFF; "></div></div>
+                                    <div style="background: #FFFFFF; border-radius: 2px !important; margin-left:-20px; padding:20px; width: 376px;">
+                                        <div style="background:#F9F9F9; width: 328px; padding:10px;">
+                                            <span *ngFor="let label2 of currentLable,let i=index"  style="background: #2D7AFF; margin: 2px; padding: 0 10px 0 10px; border-radius: 100px !important; display:inline-block; height:25px; line-height:25px; text-align:center; font-size: 12px; color: #FFFFFF; letter-spacing: 0.17px;">
+                                                {{label2.labelName}}
+                                                <span *ngIf="label2.labelKind=='自定义标签'" class="disSelectLabel" (click)="disSelectLabel(i)" style="font-size: 12px; color: #FFFFFF; letter-spacing: 0.17px;">×</span>
+                                            </span>
+                                            <div style="margin: 10px 0 0 0; width:100%; height:25px;">
+                                                <input id="newLabelInput" type="text" [(ngModel)]="newLabelName" (click)="subCustomLabelDisplay()" (keyup)="getLabelListByInput($event)" (keydown.Backspace)="resertLastValue()" (keyup.Backspace)="removeLastLabel()" (keyup.enter)="addCoustomLable()"
+                                                    style="border: none; outline:none; background:transparent; width:100%; height:25px; line-height:25px; font-size: 12px; letter-spacing: 0.17px;"/>
+                                            </div>
+                                        </div>
+                                        <div id="subCustomLabelListDiv" *ngIf="subCustomLabelList.length>0" style="position: fixed !important; z-index:10002; margin: 0; min-width: 120px; max-height:250px; overflow-y: auto !important; background: #bebebe; border-radius: 2px !important; ">
+                                            <ul style="margin:0; padding:0; ">
+                                                <ng-container *ngFor="let label3 of subCustomLabelList, let i=index">
+                                                <li *ngIf="selectedIndex==i" class="subCustomLabelList" (click)="chooseLabelFromList(label3)" style="background:#2D7AFF; padding:0 20px 0 20px;  margin:0; list-style: none; height:25px; line-height:25px; font-size: 12px; color:white; letter-spacing: 0.17px;">{{label3}}</li>
+                                                <li *ngIf="selectedIndex!=i" class="subCustomLabelList" (click)="chooseLabelFromList(label3)" (mouseover)="resertSelectedIndex(i)" style="padding:0 20px 0 20px;  margin:0; list-style: none; height:25px; line-height:25px; font-size: 12px; color:white; letter-spacing: 0.17px;">{{label3}}</li>
+                                                </ng-container>
+                                            </ul>
+                                        </div>
+                                        <div (click)="clearList()" style="margin:20px 0 20px 0; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">按Enter键添加新标签</div>
+                                        <div (click)="clearList()" style="height:36px; width:100%; ">
+                                            <button type="button" class="btn btn-default" (click)="saveInstanceLabel(data[i].InstanceID)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">保存</button>
+                                            <button type="button" class="btn btn-default" (click)="cancelSetInstanceLabel()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                        <ng-container *ngIf='name!="标签"'>{{row[name]}}</ng-container>
+                    </td>
                     <td *ngIf="isGroupMember">
                         <button type="button" class="blue-btn" (click)='editInstanceRalationship(i)' style="background:#2D7AFF; border:none;">编织关系</button>
                         <button type="button" class="blue-btn" (click)='editInstance(i)' style="background:#4ECB73;  border:none;">编辑</button>

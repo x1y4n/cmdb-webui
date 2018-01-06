@@ -63,7 +63,27 @@ export class CmdbMaintainTableComponent implements OnInit {
     selmtID: Array<any> = []
     //选中认领状态传给父
     @Output()
-    maintChange: EventEmitter<any> = new EventEmitter<any>()
+    goBack: EventEmitter<any> = new EventEmitter<any>()
+    //鼠标当前位置在表格的行数
+    showLableButtonIndex: number
+    //当前实例已有的标签列表
+    currentLable: Array<any> = []
+    //自定义标签列表
+    customLabelList: Array<any> = []
+    //暂存自定义标签列表
+    tempcustomLabelList: Array<any> = []
+    //显示增减标签对话框
+    showChangeLabelDiv: number = -1
+    //标签输入框绑定值
+    newLabelName: string
+    //用于存储点击Backspace前Label输入框值
+    newLabelNameLast: string
+    //满足输入框匹配值的自定义标签
+    subCustomLabelList: Array<any> = []
+    //下拉列表当前待选择位置
+    selectedIndex: number = 0
+    //新增或选择已有标签
+    isAddLabel: boolean = true;
     // //上传完后发送标记给父刷新table
     // @Output()
     // uploadFlag: EventEmitter<any> = new EventEmitter<any>()
@@ -176,6 +196,60 @@ export class CmdbMaintainTableComponent implements OnInit {
             let url = 'maintainGroup/getInstanceListByGroupID.do?moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID + '&pageNum=' + Number(this.selectPage)
             let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                // data = {
+                //         "code": "000000",
+                //         "data": {
+                //             "pageCount": 1,
+                //             "resultCount": 2,
+                //             "pageSize": 10,
+                //             "pageNum": 1,
+                //             "resultSet": [{
+                //                 "ii": "grrrrr",
+                //                 "实打实大苏打的": "9797",
+                //                 "InstanceID": 64,
+                //                 "ModuleName": "机房",
+                //                 "反对": "事实是",
+                //                 "名称": "kk",
+                //                 "配置类型": "机房",
+                //                 "jjj": "cc",
+                //                 "更新时间": "2017-12-16 14:08:22",
+                //                 "linm": "linmmm",
+                //                 "rownum": 1,
+                //                 "ModuleID": 79,
+                //                 "wqwqww": 9797.00,
+                //                 "ModuleInstanceID": 1,
+                //                 "饿嗡嗡嗡嗡嗡": "9897",
+                //                 "labelList": [{"labelName":"集中交易系统","labelID":1,"labelKind":"系统标签"},{"labelName":"KCBP","labelID":2,"labelKind":"应用标签"},{"labelName":"张三","labelID":3,"labelKind":"自定义标签"}],
+                //                 "的事实说的是对的时代的": "897",
+                //                 "所属维护组": "集中交易系统维护组",
+                //                 "聚会家": 57,
+                //                 "强强强强强强强": "98797"
+                //             },
+                //             {
+                //                 "ii": "a",
+                //                 "实打实大苏打的": null,
+                //                 "InstanceID": 86,
+                //                 "ModuleName": "机房",
+                //                 "反对": null,
+                //                 "名称": "D2F",
+                //                 "配置类型": "机房",
+                //                 "jjj": "cc",
+                //                 "更新时间": "2017-12-28 15:36:25",
+                //                 "linm": "linmmm",
+                //                 "rownum": 2,
+                //                 "ModuleID": 79,
+                //                 "wqwqww": null,
+                //                 "ModuleInstanceID": 3,
+                //                 "饿嗡嗡嗡嗡嗡": null,
+                //                 "labelList": [{"labelName":"集中交易系统","labelID":1,"labelKind":"系统标签"},{"labelName":"KCBP","labelID":2,"labelKind":"应用标签"},{"labelName":"李四","labelID":3,"labelKind":"自定义标签"}],
+                //                 "的事实说的是对的时代的": null,
+                //                 "所属维护组": "集中交易系统维护组",
+                //                 "聚会家": null,
+                //                 "强强强强强强强": null
+                //             }]
+                //         },
+                //         "message": ""
+                //     }
                 if (data["code"] == "000000") {
                     this.keywords = ''
                     this.selectedData = []
@@ -187,16 +261,209 @@ export class CmdbMaintainTableComponent implements OnInit {
                         for(let i in this.data){
                             let row: any = {};
                             for(let j in this.selName){
-                                row[this.selName[j]] = this.data[i][this.selName[j]];
+                                if(this.selName[j] == '标签'){
+                                    row[this.selName[j]] = this.data[i]['labelList']
+                                }else{
+                                    row[this.selName[j]] = this.data[i][this.selName[j]];
+                                }
                             }
                             this.selectedData.push(row);
                         }
+                        console.log(JSON.stringify(this.selectedData))
                     }
                 } else {
                     toastr["error"](data['message'], '提示：');
                 }
             });
         }
+    }
+
+    //维护组编辑标签按钮显示
+    showLabelButton(index: number) {
+        this.showLableButtonIndex = index;
+    }
+    resertLableButton() {
+        this.showLableButtonIndex = -1;
+    }
+    changeLable(label: any, index: number) {
+        if(!label){ label = []};
+        this.addWindowMask();
+        this.showChangeLabelDiv = index;
+        this.currentLable = [...label];
+        this.getCoustomLableList();
+        this.subCustomLabelList = [];
+    }
+    //添加遮罩层
+    addWindowMask() {
+        let ngthis = this;
+        let mask = '<div id="windowMask" unselectable="on" style="display:display;background:#000;filter:alpha(opacity=10);opacity:0.3;left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:10000;"></div>';
+        $('body').append(mask);
+        $('#windowMask').on('click',function(){
+            $('#windowMask').remove();
+            ngthis.showChangeLabelDiv = -1;
+        })
+    }
+    //点击×图标
+    disSelectLabel(index: number) {
+        this.currentLable.splice(index,1);
+        this.getCoustomLableList();
+        this.clearList();
+    }
+    //点击Backspace前Label输入框值
+    resertLastValue() {
+        this.newLabelNameLast = this.newLabelName;
+    }
+    //在输入框点击Backspace时判断
+    removeLastLabel() {
+        if(!this.newLabelName && !this.newLabelNameLast){
+            if(this.currentLable[this.currentLable.length-1].labelKind == '系统标签' || this.currentLable[this.currentLable.length-1].labelKind == '应用标签' ){
+                toastr["warning"]("系统标签和应用标签无法删除！","维护组管理");
+            }else{
+                this.currentLable.splice(this.currentLable.length-1,1);
+            }
+        }
+        this.getLabelListByInput(null);
+    }
+    resertSelectedIndex(index: number) {
+        this.selectedIndex = index;
+    }
+    //根据input框输入值获取自定义标签列表中的匹配项
+    getLabelListByInput(event: any) {
+        if(event && event.code){
+            if(event.code == 'ArrowUp' && this.selectedIndex > 0){
+                this.selectedIndex -= 1;
+                document.getElementById("subCustomLabelListDiv").scrollTop -= 25;
+            }else if(event.code == 'ArrowDown' && this.selectedIndex < this.subCustomLabelList.length - 1){
+                this.selectedIndex += 1;
+                document.getElementById("subCustomLabelListDiv").scrollTop += 25;
+            }else if(event.code != 'Enter'){
+                this.selectedIndex = 0;
+                document.getElementById("subCustomLabelListDiv").scrollTop = 0;
+            }   
+        }
+        this.subCustomLabelList = [];
+        this.customLabelList = [...this.tempcustomLabelList];
+        if(this.newLabelName){
+            for(let i in this.customLabelList){ 
+                if(this.customLabelList[i].labelName.indexOf(this.newLabelName)>=0){
+                    for(let j in this.currentLable){
+                        if(this.currentLable[j].labelName == this.customLabelList[i].labelName){
+                            this.customLabelList.splice(Number(i),1,"");
+                        }
+                    }
+                }else{
+                    this.customLabelList.splice(Number(i),1,"");
+                }
+            }
+        }else{
+            for(let i in this.customLabelList){
+                for(let j in this.currentLable){
+                    if(this.currentLable[j].labelName == this.customLabelList[i].labelName){
+                        this.customLabelList.splice(Number(i),1,"");
+                    }
+                }
+            }
+        }
+        for(let i in this.customLabelList){
+            if(this.customLabelList[i]){
+                this.subCustomLabelList.push(this.customLabelList[i].labelName);
+            }
+        }
+    }
+    //鼠标点击输入框切换显示状态
+    subCustomLabelDisplay() {
+        if(this.subCustomLabelList.length>0){
+            this.subCustomLabelList = [];
+        }else{
+            this.getLabelListByInput(null);
+        }
+    }
+    clearList() {
+        this.subCustomLabelList = [];
+    }
+    getCoustomLableList() {
+        let url =  'authorityLabel/getLabelByLabelGroupID.do'
+        let param = 'labelKind=自定义标签';
+        this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.customLabelList = data['data']
+                this.tempcustomLabelList = [...this.customLabelList]
+            }else {
+                toastr["error"](data['message'], "维护组管理")
+            }
+        })
+    }
+    //回车新增自定义标签
+    addCoustomLable() {
+        this.isAddLabel = true;
+        for(let i in this.subCustomLabelList){
+            if(this.newLabelName == this.subCustomLabelList[i]){
+                this.selectedIndex = Number(i);
+                this.isAddLabel = false;
+            }
+            if(!this.newLabelName){
+                this.isAddLabel = false;
+            }
+        }
+        if(!this.isAddLabel){
+            this.currentLable.push({"labelName":this.subCustomLabelList[this.selectedIndex],"labelID":"","labelKind":"自定义标签"});
+            this.newLabelName = "";
+            this.getLabelListByInput(null);
+        }else if(this.newLabelName){
+            let url = 'authorityLabel/addLabel.do?'
+            let newLableInfo  = {"description": "",
+                    "labelKind": "自定义标签",
+                    "labelName": this.newLabelName,
+                    "rule": ""}
+            let param = 'labelInfo=' + JSON.stringify(newLableInfo)
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                if (data.code == '000000') {
+                    this.subCustomLabelList.push(this.newLabelName);
+                    this.currentLable.push({"labelName":this.newLabelName,"labelID":"","labelKind":"自定义标签"});
+                    this.tempcustomLabelList.push({"labelName":this.newLabelName,"labelID":"","labelKind":"自定义标签"});
+                    this.newLabelName = "";
+                    this.getLabelListByInput(null);
+                } else {
+                    toastr["error"](data.message, '提示：');
+                }
+            })
+        } 
+    }
+    //从列表选择一个标签
+    chooseLabelFromList(label: string) {
+        for(let i in this.customLabelList){
+            if(this.customLabelList[i].labelName == label){
+                this.currentLable.push(this.customLabelList[i])
+            }
+        }
+        this.subCustomLabelDisplay();
+    }
+    //保存实例标签
+    saveInstanceLabel(instanceID: number) {
+        let url = 'warehouse/changeWarehouseInstanceLable.do?instanceID='+ instanceID
+        let labelNames = '';
+        for(let i in this.currentLable){
+            if(Number(i)<this.currentLable.length-1){
+                labelNames += this.currentLable[i].labelName + ',';
+            }else{
+                labelNames += this.currentLable[i].labelName;
+            }
+        }
+        let param = 'label=' + labelNames
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data.code == '000000') {
+                this.cancelSetInstanceLabel();
+                this.getInstanceListByGroupID();
+                toastr["success"]("保存实例标签成功", "提示：");
+            } else {
+                toastr["error"](data.message, '提示：');
+            }
+        })
+    }
+    //取消保存实例标签
+    cancelSetInstanceLabel() {
+        $('#windowMask').remove();
+        this.showChangeLabelDiv = -1;
     }
 
     //根据表头查数据 0-查询数据
@@ -306,17 +573,22 @@ export class CmdbMaintainTableComponent implements OnInit {
         let param = 'instanceIDList=' + JSON.stringify(this.selmtID);
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
+                this.getInstanceListByGroupID();
                 toastr["success"]("删除实例成功", "提示：");
             } else {
                 toastr["error"](data['message'], "提示：");
             }
         })
-        this.getInstanceListByGroupID();
     }
 
     //新增实例
     addInstanceWithinGroup() {
+        
+    }
 
+    //返回
+    back() {
+        this.goBack.emit(false)
     }
 
     //子发送来的双击row的id
@@ -632,6 +904,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             let params = 'instanceIDList=' + this.selmtID
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
+                    this.getInstanceListByGroupID();
                     toastr["success"]('移交成功', '提示：');
                     this.selmtID = []
                 } else {

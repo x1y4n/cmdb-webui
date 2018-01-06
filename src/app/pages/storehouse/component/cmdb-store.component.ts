@@ -387,7 +387,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.attrData = data['data'];
-
+console.log('接aaaaaaaa');
             } else {
                 toastr["error"](data['message'], '提示：');
             }

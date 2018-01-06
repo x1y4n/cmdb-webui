@@ -37,3 +37,10 @@
 #multiConditionSearch:hover {
     background-color: #bebebe;
 }
+/*.subCustomLabelList:hover {
+    background-color: #2D7AFF;
+}*/
+.disSelectLabel:hover {
+    font-weight: bold;
+    cursor:pointer;
+}

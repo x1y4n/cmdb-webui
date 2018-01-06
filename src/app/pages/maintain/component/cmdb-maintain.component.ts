@@ -328,6 +328,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }
     }
 
+    goBack(isDetail: boolean) {
+        this.isDetail = isDetail;
+    }
+
 
 
 
