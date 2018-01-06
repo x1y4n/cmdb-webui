@@ -1,9 +1,9 @@
 <!--初始化-->
-<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="float: right;width: 79%;box-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px 0px;margin:  0px;background-color:  white">
+<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="margin-bottom:0px;float: right;width: 72%;margin-right: 24px;box-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px 0px;background-color:  white">
 </div>
 
-<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float:right;width:79%">
-    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);margin-bottom:10px">
+<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float: right;width: 72%;margin-right: 24px;">
+    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);margin-bottom: 24px;background-color:  #ffffff;">
         <ul class="nav nav-tabs">
             <li [ngClass]="{'active':show==1}">
                 <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 模型属性定义 </a>
@@ -18,7 +18,7 @@
     </div>
     <div class="tab-content" [style.height.px]="tabHeight">
         <!--属性定义-->
-        <div *ngIf='show==1' class="portlet light bordered" id="tab_1" style="height:102%;box-shadow:2px 2px 8px d6cdcd;overflow:auto">
+        <div *ngIf='show==1' class="portlet" id="tab_1" style="margin-bottom:0px;height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
@@ -45,7 +45,7 @@
                 </div>
             </div>
             <div class="portlet-body" style="padding:0px">
-                <div class="table-scrollable">
+                <div class="table-scrollable" style="border:none">
                     <table style="text-align:center" class="table table-hover">
                         <thead>
                             <tr>
@@ -60,7 +60,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor='let i=index;let row of data'>
+                            <tr *ngFor='let i=index;let row of datas'>
                                 <td> {{i+1}} </td>
                                 <td [title]='row.attributesName'> {{row.attributesName}} </td>
                                 <td> {{row.attributesType=='STRING'?'短文本':row.attributesType=='LONGSTRING'?'长文本':row.attributesType=='INTEGER'?'整数':row.attributesType=='DECIMAL'?'小数':row.attributesType=='TEXT'?'文章':row.attributesType=='BOOLEAN'?'布尔':row.attributesType=='DATE'?'日期':row.attributesType=='OPTION'?'下拉菜单':row.attributesType=='REFERENCE'?'引用':''}}
@@ -81,7 +81,7 @@
         </div>
 
         <!--关系定义-->
-        <div *ngIf='show==2' class="portlet light bordered" id="tab_2" style="height:102%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;overflow:auto">
+        <div *ngIf='show==2' class="portlet" id="tab_2" style="height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title">
                 <div class="caption" style="float:right;font-size:14px;">
                     <div class="actions">
@@ -90,7 +90,7 @@
                 </a>
                     </div>
                 </div>
-                <div style="float:right;padding:10px;font-size:14px">
+                <div style="float:right;padding-top:10px;font-size:14px">
                     <a *ngIf='relaTabFlag==2' class="btn btn-default btn-sm blue-btn" (click)='relaTab(1)'>
                     切换到表格界面
                 </a>
@@ -100,7 +100,7 @@
                 </div>
             </div>
             <div *ngIf='relaTabFlag==1' class="portlet-body" style="padding:0px">
-                <div class="table-scrollable">
+                <div class="table-scrollable" style="border:none">
                     <table class="table table-hover" style="text-align:center">
                         <thead>
                             <tr>
@@ -112,7 +112,7 @@
                                 <th style="text-align:center"> 关系分组<i style="cursor:pointer" data-toggle="modal" data-target="#editRelaGroup" (click)='editRelaGroup()'
                                         class="glyphicon glyphicon-cog"></i> </th>
                                 <th style="text-align:center"> 限制条件 </th>
-                                <th> </th>
+                                <th style=""> </th>
                             </tr>
                         </thead>
                         <tbody>
@@ -137,9 +137,10 @@
                                 </td>
                                 <td> {{data.limitCoditionName}} </td>
                                 <td> <a *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' class="btn btn-default btn-sm blue-btn"
-                                        (click)="editMouRela(data)"> 编辑</a>
+                                        (click)="editMouRela(data)" style="margin-right:4px"> 编辑</a>
                                     <a *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="deleteMouRela(data.ralationshipID)"> 删除</a>
-                                    <a *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="cancelMouRela(data.ralationshipID)"> 取消</a>
+                                    <a *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="cancelMouRela(data.ralationshipID)"
+                                        style="margin-right:4px"> 取消</a>
                                     <a *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="saveMouRela(data)"> 保存</a></td>
                             </tr>
                         </tbody>
@@ -153,7 +154,7 @@
         </div>
 
         <!--实例管理-->
-        <div *ngIf='show==3' class="portlet light bordered" id="tab_3" style="height:102%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">
+        <div *ngIf='show==3' class="portlet" id="tab_3" style="height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
@@ -177,7 +178,7 @@
                 </div>
             </div>
             <div class="portlet-body" style="padding:0px">
-                <div class="table-scrollable" style="overflow-y: auto">
+                <div class="table-scrollable" style="overflow-y: auto;border:none">
                     <table style="text-align:center;overflow-x:auto" class="table table-hover">
                         <thead>
                             <tr>
@@ -207,7 +208,7 @@
 
 
         <!--编辑属性-->
-        <div *ngIf='show==4' class="portlet light bordered" id="tab_4" style="height:102%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);; overflow-y: auto">
+        <div *ngIf='show==4' class="portlet" id="tab_4" style="height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
@@ -224,7 +225,7 @@
                 </div>
             </div>
             <div class="portlet-body" style="padding:0px">
-                <div class="table-scrollable">
+                <div class="table-scrollable" style="border:none">
                     <table class="table table-hover" id="editAttrTab">
                         <thead>
                             <tr style="text-align:center">
@@ -243,7 +244,7 @@
                             <tr draggable="false">
                                 <td colspan="8" style="text-align:center;height:30px;line-height:30px;color:#949494">上下拖动调整属性排序</td>
                             </tr>
-                            <tr draggable="true" *ngFor='let i=index;let row of data' [style.cursor]="row.attributesName=='名称'?'not-allowed':'move'"
+                            <tr draggable="true" *ngFor='let i=index;let row of datas' [style.cursor]="row.attributesName=='名称'?'not-allowed':'move'"
                                 (drag)='dragRow(i)' (drop)='dropRow(i)' (dragover)='dragoverRow(i)' style="text-align:center">
                                 <td style="width: 35px">
                                     <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
@@ -330,7 +331,7 @@
                 </div>
                 <div class="modal-body" style="height: 430px;width:100%;">
                     <!--分组列表-->
-                    <div class="mt-element-list" style="width:34%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
+                    <div class="mt-element-list" style="width:48%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
                         <div class="mt-list-container list-simple ext-1">
                             <ul>
                                 <li *ngFor='let group of attrGroup' style="border-left: none;cursor:pointer" [ngClass]="{'selectLi':selGp == group.attributesGroupID}"
@@ -365,9 +366,8 @@
                         </div>
                     </div>
                     <!--role选择-->
-                    <div style="width:64%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden">
-                        <cmdb-tabselector [param1]="'RoleName'" [param2]="'RoleID'" [title]="'用户角色'" [seled]='selRole' [all]='allRole' [selTitle]="'用户角色'"
-                            (selOption)='getSelOpn($event)'></cmdb-tabselector>
+                    <div style="width:50%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden;padding-top:  20px;padding-left:  20px;padding-right:  20px;">
+                        <multiple-search [param1]="'RoleName'" (dataSubmit)='getSelOpn($event)' [title]="'用户角色'" [selectedDate]='selRole' [data]='allRole'></multiple-search>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -389,7 +389,7 @@
                 </div>
                 <div class="modal-body" style="height: 430px;width:100%;">
                     <!--分组列表-->
-                    <div class="mt-element-list" style="width:34%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
+                    <div class="mt-element-list" style="width:48%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
                         <div class="mt-list-container list-simple ext-1">
                             <ul>
                                 <li *ngFor='let group of allRelaGroup' style="border-left: none;cursor:pointer" [ngClass]="{'selectLi':selRelaGp == group.ralationshipGroupID}"
@@ -424,9 +424,8 @@
                         </div>
                     </div>
                     <!--role选择-->
-                    <div style="width:64%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden">
-                        <cmdb-tabselector [param1]="'RoleName'" [param2]="'RoleID'" [title]="'用户角色'" [seled]='selRelaRole' [all]='allRelaRole' [selTitle]="'用户角色'"
-                            (selOption)='getSelOpn($event)'></cmdb-tabselector>
+                    <div style="width:50%;border:#0077D2 1px solid;height:400px;float:right;overflow-y:auto;overflow-x:hidden;padding-top:  20px;padding-left:  20px;padding-right:  20px;">
+                        <multiple-search [param1]="'RoleName'" (dataSubmit)='getSelRale($event)' [title]="'用户角色'" [selectedDate]='selRelaRole' [data]='allRelaRole'></multiple-search>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -447,7 +446,7 @@
                     <h4 class="modal-title" id="myModalLabel">新建模型关系</h4>
                 </div>
                 <div class="modal-body">
-                    <div class="table-scrollable">
+                    <div class="table-scrollable" style="overflow-x:hidden;border:none">
                         <table class="table table-hover" style="border:none">
                             <tbody>
                                 <tr>
@@ -580,7 +579,7 @@
                                         <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' [(ngModel)]='selOptions[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
                                                 <!--<option value=''  [selected]="newModuleIns[row.instanceColumnName]==''">--请选择下拉选项--</option>-->
-                                                <option value='' selected>--请选择下拉选项--</option>                                                
+                                                <option [value]=''>--请选择下拉选项--</option>                                                
                                             <ng-container *ngFor='let opts of allOptionData'>
                                                 <option *ngFor='let opt of opts[row.attributesName]' [value]='opt'>{{opt}}</option>
                                             </ng-container>
@@ -588,7 +587,7 @@
                                         <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
                                             <!--<option value='' [selected]="newModuleIns[row.instanceColumnName]==''">--请选择引用实例--</option>-->
-                                            <option value='' selected>--请选择引用实例--</option>                                            
+                                            <option [value]=''>--请选择引用实例--</option>                                            
                                              <ng-container *ngFor='let ref of insRefData[row.instanceColumnName]'>
                                                 <option [value]='ref.ID'>{{ref.Name}}</option>
                                              </ng-container>
@@ -622,7 +621,6 @@
                                                 (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></sel-table>
                                         </div>
                                     </div>
-                                    <!--<select-input></select-input>-->
                                 </div>
                             </ng-container>
                         </ng-container>
@@ -676,13 +674,11 @@
                                         <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' [(ngModel)]='selOptions[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
                                             <ng-container *ngFor='let opts of allOptionData'>
-                                                <option value=""  [selected]="editModuleIns[row.instanceColumnName]== ''"></option>
                                                 <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.instanceColumnName]==opt' >{{opt}}</option>
                                             </ng-container>
                                         </select>
                                         <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                             [name]='row.instanceColumnName'>
-                                            <option value=""  [selected]="editModuleIns[row.instanceColumnName]== ''"></option>
                                             <option *ngFor='let ref of insRefData[row.instanceColumnName]' [selected]='editModuleIns[row.instanceColumnName]==ref.ID' [value]='ref.ID'>{{ref.Name}}</option>
                                         </select>
                                         <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.instanceColumnName]'
@@ -710,8 +706,6 @@
                                     <div *ngIf='relaTab.ralationshipGroupID==edRela.ralationshipGroupID'>
                                         <!--<div><span> ({{edRela.ralationshipedRelaModule}})</span></div>-->
                                         <div>
-                                            <!--<cmdb-tabselector [param1]="'name'" [title]="edRela.ralationshipTypeName" [param2]="'id'" [seled]='edRela.instance' [all]='relaIns[edRela.ralationshipedRelaModule]'
-                                        (selOption)='getSelRale($event)' [selTitle]="'模型实例'"></cmdb-tabselector>-->
                                             <sel-table [title]="edRela.ralationshipTypeName" (selIns)='getSelIns($event)' [name]='edRela.ralationshipedRelaModule' [seled]='edRela.instance'
                                                 [all]='relaIns[edRela.ralationshipedRelaModule]' (selOption)='getSelRale($event)'
                                                 [selTitle]="'模型实例'"></sel-table>

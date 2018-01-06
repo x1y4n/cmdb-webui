@@ -1,20 +1,20 @@
 <div class="portlet-body" style="padding-top:0px;overflow:auto">
-    <table class="table table-striped table-bordered table-hover">
+    <table class="table table-hover">
         <thead>
             <tr style="background-color:#eaeaea">
-                <th>序号</th>
-                <th *ngIf='doShow'>操作</th>
-                <th *ngFor='let th of thData'>{{th.name}}</th>
+                <th style="text-align: center">序号</th>
+                <th style="text-align: center" *ngFor='let th of thData'>{{th.name}}</th>
+                <th style="text-align: center;width:60px" *ngIf='doShow[0]||doShow[1]'>操作</th>
             </tr>
         </thead>
         <tbody>
             <tr class="odd gradeX" *ngFor='let row of tableData;let i = index'>
-                <td>{{i+1}}</td>
-                <td *ngIf='doShow'> <img style="cursor:pointer;zoom: 42%" (click)='editRow(row)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
-                    <img style="cursor:pointer;zoom: 42%" (click)='removeRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"></td>
+                <td style="text-align: center">{{i+1}}</td>
                 <ng-container *ngFor='let th of thData'>
-                    <td>{{row[th.value]}}</td>
+                    <td style="text-align: center" [title]='row[th.value]'>{{row[th.value]}}</td>
                 </ng-container>
+                <td style="text-align: center" *ngIf='doShow[0]||doShow[1]'> <img *ngIf='doShow[0]' style="cursor:pointer;zoom: 42%" (click)='editRow(row)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                    <img *ngIf='doShow[1]' style="cursor:pointer;zoom: 42%" (click)='removeRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"></td>
             </tr>
         </tbody>
     </table>

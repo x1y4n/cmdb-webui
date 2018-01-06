@@ -1,4 +1,4 @@
-<div class="portlet light bordered" style="float:right;width:74%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;height:102%;overflow:auto">
+<div class="portlet light bordered" style="float:right;width:73%;margin-bottom:  24px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 98%;overflow:auto;">
     <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;margin-bottom:10px">
         <ul class="nav nav-tabs">
             <li [ngClass]="{'active':show==1}">
@@ -9,17 +9,19 @@
             </li>
         </ul>
     </div>
-    <div *ngIf='show==1'>
-        <button type="button" (click)="btnFun1()" data-toggle="modal" class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> {{btn1}}</button>
+    <div>
+        <div *ngIf='show==1'>
+            <button type="button" (click)="btnFun1()" data-toggle="modal" class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> {{btn1}}</button>
 
-        <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='tableData'></cmdb-authority-table>
-    </div>
-    <div style="margin:30px" *ngIf='show==2'>
-        <div *ngFor='let check of checkboxData'>
-            <input type="checkbox" [(ngModel)]='check.select' />{{check.name}}
+            <cmdb-authority-table (removeRowData)='getRemoveRow($event)' [doShow]='doShow' [thData]='thData' [tableData]='tableData'></cmdb-authority-table>
         </div>
-        <div>
-            <button style="margin-top: 50px;float: right;margin-right: 50px;" type="button" class="btn btn-primary btn-sm blue-btn" (click)='savePrivilege()'> 保存 </button>
+        <div style="margin:30px" *ngIf='show==2'>
+            <div *ngFor='let check of checkboxData'>
+                <input type="checkbox" [(ngModel)]='check.select' />{{check.name}}
+            </div>
+            <div>
+                <button style="margin-top: 50px;float: right;margin-right: 50px;" type="button" class="btn btn-primary btn-sm blue-btn" (click)='savePrivilege()'> 保存 </button>
+            </div>
         </div>
     </div>
 </div>
@@ -55,7 +57,14 @@
                 </div>
                 <div class='modal-right'>
                     <div class="modal-font"> 选择标签</div>
-                    <div *ngFor='let checkbox of labelCheckbox'>
+                    <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                        <input type="text" name='tabFilter' [(ngModel)]='tabSearch' class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
+                            placeholder="请输入标签名称">
+                        <span class="input-group-addon input-circle-right">
+                                                <i class="icon-magnifier"  style="cursor:pointer;color:#a2a2a2"></i>
+                                        </span>
+                    </div>
+                    <div *ngFor='let checkbox of labelCheckbox|navSearchPipe:tabSearch:"labelName"'>
                         <input type="checkbox" (click)='selLabel(checkbox)' [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
                     </div>
                 </div>

@@ -1,0 +1,10 @@
+.zork-dropdown-btn{
+    color: #37b4b3;
+    background-color: transparent;
+    box-shadow: none;
+    border:none;
+    overflow-x: hidden;
+    max-width: 350px;
+    text-overflow: ellipsis;
+    padding:0px;
+}

@@ -37,7 +37,18 @@
 #multiConditionSearch:hover {
     background-color: #bebebe;
 }
-/*.subCustomLabelList:hover {
+th{
+    text-align: center
+}
+td{
+    min-width: 90px;
+    max-width: 100px;
+    text-align:center;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}/*.subCustomLabelList:hover {
     background-color: #2D7AFF;
 }*/
 .disSelectLabel:hover {

@@ -14,7 +14,7 @@
         </li>-->
         <li>
             <div style="text-align: center">
-                <span style="display:inline-block;margin-top: 25px;margin-bottom: 10px;" (click)='navToggle(false)'> <img style="zoom: 55%;margin: 15px" src="../../../../../src/assets/img/lm/left btn.png"></span>
+                <span style="cursor:pointer;display:inline-block;margin-top: 25px;margin-bottom: 10px;" id="navToggle" (click)='navToggle(false)'> <img style="zoom: 55%;margin: 15px" src="../../../../../src/assets/img/lm/left btn.png"></span>
             </div>
         </li>
         <li *ngFor="let tab of tabs" class="nav-item" name="Foot" routerLinkActive="active">
@@ -28,7 +28,7 @@
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu" id="preUl" data-keep-expanded="false" style="padding-top: 20px;position:fixed;bottom: 24px;width:226px">
+    <ul class="page-sidebar-menu ul-bottom1" id="preUl" data-keep-expanded="false">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
@@ -66,7 +66,7 @@
             </a>
         </li>
     </ul>
-    <ul class="page-sidebar-menu" id="togUl" data-keep-expanded="false" style="padding-top: 20px;position:fixed;bottom: 24px;width: 60px">
+    <ul class="page-sidebar-menu ul-bottom2" id="togUl" data-keep-expanded="false">
         <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
@@ -85,38 +85,3 @@
     </ul>
 </div>
 
-<!--修改密码模态框-->
-<!--<div class="modal fade" id="responsive1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" style="width:800px">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                <h4 class="modal-title">修改密码</h4>
-            </div>
-            <div class="modal-body">
-                <div class="alert alert-danger" style="display:none;">
-                    <button type="button" class="close" data-close="alert" (click)="closeAlert()"></button>
-                    <span> {{error}}. </span>
-                </div>
-                <div class="row">
-                    <div class="col-md-1">
-                    </div>
-                    <div class="col-md-10">
-                        <h4>修改密码 </h4>
-                        <p>
-                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="原密码..." [(ngModel)]="oldpassword" name="oldpassword"></p>
-                        <p>
-                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="新密码..." [(ngModel)]="newpassword" name="newpassword"></p>
-                        <p>
-                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="确认密码..." [(ngModel)]="new2password" name="new2password"></p>
-                    </div>
-                    <div class="col-md-1">
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn green" (click)="modifypassword()">确认修改</button>
-            </div>
-        </div>
-    </div>
-</div>-->

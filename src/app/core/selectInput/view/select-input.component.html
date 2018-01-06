@@ -1,6 +1,0 @@
-<div class="form-group">
-    <input (change)='searchOpt()' [(ngModel)]='inputToSel' name="inputToSel" />
-    <select class="form-control" (change)='addOpt()'>
-        <option *ngFor='let opt of optionValue' [value]='opt[optionParam[1]]'>{{opt[optionParam[0]]}}</option>
-</select>
-</div>

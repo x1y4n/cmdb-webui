@@ -284,23 +284,22 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //第一层par收缩手撸方法 改变选中样式
     togglePar(index: any) {
-        this.selectParID = index
-        if (this.ulShowF1 == 0) {
-            this.ulShowF1 = 1
-        } else {
+        if (index == this.selectParID && this.ulShowF1 == 1) {
             this.ulShowF1 = 0
+        } else {
+            this.selectParID = index
+            this.ulShowF1 = 1
         }
     }
 
     //第二层tab收缩手撸方法 改变选中样式
     toggleTab(id2: any, id1: any) {
         this.selectParID = id1
-        this.selectCateID = id2
-        this.ulShowF1 = 1
-        if (this.ulShowF2 == 0) {
-            this.ulShowF2 = 1
-        } else {
+        if (this.selectCateID == id2 && this.ulShowF2 == 1) {
             this.ulShowF2 = 0
+        } else {
+            this.selectCateID = id2
+            this.ulShowF2 = 1
         }
         for (let i in this.tabs) {
             if (this.tabs[i].ParentCategoryID == id1) {

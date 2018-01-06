@@ -9,14 +9,13 @@ import { CmdbMaintainTableComponent } from './component/cmdb-maintain-table.comp
 import { CmdbService } from '../../core/service/cmdb-service.service';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
-import { CmdbTabselectorModule } from '../../core/tabselector/cmdb-tabselector.module'
 import { MultiselectModule } from '../../core/multiselect/multiselect.module'
 import { CmdbAuthorityTableComponent } from './component/cmdb-authority-table.component'
 
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, MultiselectModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, MultiselectModule],
     exports: [CmdbTableComponent, CmdbAuthorityTableComponent, CmdbMaintainTableComponent],
     declarations: [CmdbTableComponent, CmdbAuthorityTableComponent, CmdbMaintainTableComponent],
     providers: [CmdbService],

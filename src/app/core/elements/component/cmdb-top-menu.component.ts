@@ -8,7 +8,8 @@ declare var cookie: any;
 declare var Base64: any;
 declare var md5: any;
 declare var $: any;
-declare let swal: any;
+declare let toastr: any;
+
 @Component({
 
     selector: 'cmdb-top-menu',
@@ -17,12 +18,21 @@ declare let swal: any;
 
 
 export class CmdbTopMenuComponent implements OnInit {
-    userID: string;
+    userImg: string;
     userName: string;
-    trueName: string;
-    tokenID: string;
+    userPassword: string;
+    userTrueName: string
+    userID: string
+
+
+    oldpassword: string = ''
+    newpassword: string = ''
+    new2password: string = ''
+    error: string = ''
+
     //收缩flag 1显示 2收缩
     flag: number = 1
+
 
 
 
@@ -31,17 +41,34 @@ export class CmdbTopMenuComponent implements OnInit {
 
 
     ngOnInit() {
-        this.userName = this.CmdbService.getUserName()
-        // this.userID = new Base64().decode(new cookie().getCookieValue("userID"));
-        // this.userName = new Base64().decode(new cookie().getCookieValue("userName"));
-        // this.trueName = new Base64().decode(new cookie().getCookieValue("trueName"));
-        // if (this.userID == '' || this.userName == '') {
-        //     this.outlogin(this);
-        // }
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+
+        this.userName = this.CmdbService.getUserName()//loginname
+        this.userPassword = this.CmdbService.getUserPassword()
+        this.userImg = config.webServer + this.CmdbService.getUserImg()
+        this.userTrueName = this.CmdbService.getUserTrueName()//username
+        this.userID = this.CmdbService.getUserID()
         this.CmdbService.getSize().subscribe(size => {
             this.flag == 1 ? this.flag = 2 : this.flag = 1
         })
 
+        this.CmdbService.getUser().subscribe(user => {
+            this.userName = this.CmdbService.getUserName()
+            this.userImg = config.webServer + this.CmdbService.getUserImg()
+        })
     }
     //登出
     checkoutlog() {
@@ -61,6 +88,8 @@ export class CmdbTopMenuComponent implements OnInit {
         new cookie().deleteCookie("userName", "/");
         new cookie().deleteCookie("trueName", "/");
         new cookie().deleteCookie("sessionID", "/");
+        new cookie().deleteCookie("password", "/");
+        new cookie().deleteCookie("img", "/");
         this.router.navigate(["/", "login"]);
     }
 
@@ -91,5 +120,67 @@ export class CmdbTopMenuComponent implements OnInit {
     // }
 
 
+    validationpassword() {
+        if (this.oldpassword == '') {
+            this.error = "请填写原密码";
+            this.openAlert();
+            document.getElementsByName("oldpassword")[0].focus();
+            return false;
+        } else {
+            let oldpass = new md5().hex_md5(this.oldpassword);
+            if (oldpass != this.userPassword) {
+                this.error = "原密码不正确";
+                this.openAlert();
+                document.getElementsByName("oldpassword")[0].focus();
+                return false;
+            }
+        }
+        // let reg = /^(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{6,10}$/
+        if (this.newpassword.length < 6) {
+            this.error = "新密码长度不能少于6位";
+            this.openAlert();
+            document.getElementsByName("newpassword")[0].focus();
+            return false;
+        }
+        if (this.newpassword != this.new2password) {
+            this.error = "两次密码不一致";
+            this.openAlert();
+            document.getElementsByName("new2password")[0].focus();
+            return false;
+        }
+        return true;
+    }
+    modifypassword() {
+        if (this.validationpassword()) {
+            this.closeAlert();
+            let newpass = new md5().hex_md5(this.newpassword);
+            let userInfo = { "loginname": this.userName, "username": this.userTrueName, "password": newpass, "id": this.userID }
+            let url = "user/modifyUser.do?";
+            let param = 'userInfo=' + JSON.stringify(userInfo)
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                if (data.code == '000000') {
+                    toastr["success"]('密码修改成功，请重新登录', '提示：');
+                    $("#responsive1").modal("hide")
+                    this.router.navigate(["/", "login"]);
+                } else {
+                    toastr["error"](data.message, '提示：');
+                }
+            });
+        }
+    }
+
+    changePass() {
+        this.oldpassword = ''
+        this.newpassword = ''
+        this.new2password = ''
+    }
+    closeAlert() {
+        var alertInfo = document.getElementsByClassName("alert alert-danger");
+        this.renderer.setElementStyle(alertInfo[0], "display", "none");
+    }
+    openAlert() {
+        var alertInfo = document.getElementsByClassName("alert alert-danger");
+        this.renderer.setElementStyle(alertInfo[0], "display", "");
+    }
 
 }

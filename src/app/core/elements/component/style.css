@@ -16,8 +16,19 @@
     color:#ffffff;
 }
 .font-style{
-    font-family: PingFangSC-Regular;
     font-size: 16px;
     color: #FFFFFF;
     letter-spacing: 0.23px;
+}
+.ul-bottom1{
+    padding-top: 20px;position:fixed;bottom: 24px;width:226px
+}
+.ul-bottom2{
+    padding-top: 20px;position:fixed;bottom: 24px;width:60px
+}
+.blue-btn{
+    background-color: #0077D2;
+    color: white;
+    padding: 2px 5px;
+    border: 1px solid #0077D2;
 }

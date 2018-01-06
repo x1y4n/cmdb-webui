@@ -27,7 +27,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     selectKind: any = {}
 
     //是否显示操作
-    doShow: boolean = true
+    doShow: Array<boolean> = [true, true]
     //传给table信息 表头 内容
     thData: Array<any> = [{
         name: '标签姓名',
@@ -46,6 +46,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     pageHeight: string
     tabHeight: number
     //改动后通知父刷新数据
+    @Output()
     changes: EventEmitter<any> = new EventEmitter<any>()
     constructor(private CmdbService: CmdbService) { }
 
@@ -101,19 +102,26 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
 
     //删除 标签 labelID
     getRemoveRow(datas: any) {
-        let url = 'authorityLabel/deleteLabel.do?labelID=' + datas.labelID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data.code == '000000') {
-                toastr["success"]('删除成功');
-            } else {
-                toastr["error"](data.message, '提示：');
-            }
-        })
+        if (confirm('确认删除该标签吗？')) {
+            let url = 'authorityLabel/deleteLabel.do?labelID=' + datas.labelID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data.code == '000000') {
+                    toastr["success"]('删除成功');
+                    this.changes.emit(this.selectKind)
+                } else {
+                    toastr["error"](data.message, '提示：');
+                }
+            })
+        }
     }
     //保存 标签
     saveLabel() {
         let url = ''
         let params = ''
+        if (this.newOrEditLabel.labelName == '') {
+            toastr["warning"]('标签名称不可为空', '提示：');
+            return
+        }
         if (this.state == '新建') {
             url = 'authorityLabel/addLabel.do?'
             params = 'labelInfo=' + JSON.stringify(this.newOrEditLabel)
@@ -125,7 +133,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
             if (data.code == '000000') {
                 toastr["success"]('保存成功');
                 $('#newOrEditLabel').modal('hide')
-                this.changes.emit(this.selectKind['labelKindName'])
+                this.changes.emit(this.selectKind)
             } else {
                 toastr["error"](data.message, '提示：');
             }

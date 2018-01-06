@@ -5,20 +5,34 @@
      width: 3px;  
      height: 5px;  
      background-color: #F5F5F5;  
- }  
+ }   
  /*定义滚动条轨道 内阴影+圆角*/  
  ::-webkit-scrollbar-track  
  {  
      -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);  
      /*border-radius: 10px;  */
-     background-color: #F5F5F5;  
+     background-color: #fcfcfc;      
  }    
+  ::-webkit-scrollbar-track:hover 
+ {  
+     -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);  
+     /*border-radius: 10px;  */
+     background-color: #F5F5F5;       
+ }  
  /*定义滑块 内阴影+圆角*/  
  ::-webkit-scrollbar-thumb  
  {  
      /*border-radius: 10px;  */
      -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);  
      background-color:#ffffff;
+      cursor: pointer
+ }  
+  ::-webkit-scrollbar-thumb :hover 
+ {  
+     /*border-radius: 10px;  */
+     -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);  
+     background-color:#ffffff;
+     cursor: pointer
  }  
  /*滑块效果*/
  ::-webkit-scrollbar-thumb:hover
@@ -65,9 +79,19 @@ table th{
 body, div, input, label, select, option, textarea, button, fieldset, legend, span, td, li {
     font-family: 'PingFangSC-Regular';
 }
+thead{
+    background: #F9F9F9;
+}
 th{
     font-family: PingFangSC-Medium;
     font-size: 18px;
     letter-spacing: 0.23px;
+        text-align: center;
 }
+/*td{
+    border: none
+}*/
+
+/*单选复选*/
+
 

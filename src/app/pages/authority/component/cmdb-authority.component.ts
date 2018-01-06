@@ -154,14 +154,26 @@ export class CmdbAuthorityComponent implements OnChanges {
             }
         })
 
-        //初始化获取全部标签分组信息 默认显示第一个标签组信息
+        //初始化获取全部标签分组信息 默认显示第一个标签分组信息
+        let url3 = 'authorityLabel/getLabelByLabelGroupID.do?'
+        let param = 'labelKind=系统标签'
+        this.CmdbService.postDataByFullUrl(url3, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.LabelInKind = data.data
+                this.selectKind = {
+                    labelKindName: '系统标签',
+                    labelKindID: '系统标签'
+                }
+            }
+        })
+
 
     }
     ngOnChanges() {
-        this.getLabelInKind(this.selectKind)
-        this.getLabelInGroup(this.selectTab)
-        this.getInfoInRole(this.selectRole)
-        this.getUserInOrg(this.selectOrgID)
+        // this.getLabelInKind(this.selectKind)
+        // this.getLabelInGroup(this.selectTab)
+        // this.getInfoInRole(this.selectRole)
+        // this.getUserInOrg(this.selectOrgID)
     }
     //组织管理start
     //选择组织树节点 取当前组织下角色信息 传给子
@@ -183,7 +195,6 @@ export class CmdbAuthorityComponent implements OnChanges {
             this.saveNewOrEditSys = {
                 name: '',
                 organizationKind: '',
-                comment: '',
                 organizationCode: '',
                 parent: this.treeSelNode.id
             }
@@ -191,7 +202,6 @@ export class CmdbAuthorityComponent implements OnChanges {
             this.saveNewOrEditSys = {
                 name: this.treeSelNode.text,
                 organizationKind: this.treeSelNode.original.organizationKind,
-                comment: this.treeSelNode.original.comment,
                 organizationCode: this.treeSelNode.original.organizationCode,
                 id: this.treeSelNode.id,
                 parent: this.treeSelNode.parent
@@ -210,10 +220,10 @@ export class CmdbAuthorityComponent implements OnChanges {
         }
         if (this.newOrEditSysState == '新建') {
             url = 'authorityOrg/addOrganization.do?'
-            param = 'organizationName=' + this.saveNewOrEditSys.name + '&parentID=' + this.saveNewOrEditSys.parent + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode + '&comment=' + this.saveNewOrEditSys.comment
+            param = 'organizationName=' + this.saveNewOrEditSys.name + '&parentID=' + this.saveNewOrEditSys.parent + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode
         } else {
             url = 'authorityOrg/modifyOrganization.do?'
-            param = 'organizationName=' + this.saveNewOrEditSys.name + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode + '&comment=' + this.saveNewOrEditSys.comment + '&organizationID=' + this.saveNewOrEditSys.id + '&parentID=' + this.saveNewOrEditSys.parent
+            param = 'organizationName=' + this.saveNewOrEditSys.name + '&organizationKind=' + this.saveNewOrEditSys.organizationKind + '&organizationCode=' + this.saveNewOrEditSys.organizationCode + '&organizationID=' + this.saveNewOrEditSys.id + '&parentID=' + this.saveNewOrEditSys.parent
         }
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data.code == '000000') {
@@ -289,6 +299,13 @@ export class CmdbAuthorityComponent implements OnChanges {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.userData = data.data
+                    for (let users of this.userData) {
+                        if (users.sex == 'man') {
+                            users.sex = '男'
+                        } else if (users.sex == 'woman') {
+                            users.sex = '女'
+                        }
+                    }
                 }
             })
         }
@@ -343,6 +360,10 @@ export class CmdbAuthorityComponent implements OnChanges {
         }
     }
     saveRole() {
+        if (this.saveNewOrEditRole['roleName'] == '') {
+            toastr["warning"]('角色名称不可为空', '提示：');
+            return
+        }
         let url = ''
         if (this.newOrEditRoleState == '新建') {
             url = 'authorityRole/addRole.do?'
@@ -479,6 +500,10 @@ export class CmdbAuthorityComponent implements OnChanges {
     }
     //保存新建编辑标签组
     saveTab() {
+        if (this.saveNewOrEditTab.labelGroupName == '') {
+            toastr["warning"]('标签组名不能为空', '提示：');
+            return
+        }
         let url = ''
         if (this.newOrEditTabState == '新建') {
             url = 'authorityLabel/addLabelGroup.do?'
@@ -499,25 +524,27 @@ export class CmdbAuthorityComponent implements OnChanges {
     }
     //删除标签组
     deleteTab() {
-        let url = 'authorityLabel/deleteLabelGroup.do?labelGroupID=' + this.selectTab.labelGroupID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                toastr["success"]('删除成功');
-                let url = 'authorityLabel/getLabelGroupList.do?keyword=' + ''
-                this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                    if (data['code'] == '000000') {
-                        this.labelData = data.data
-                        this.selectTab = this.labelData[0]
-                        this.getLabelInGroup(this.labelData[0].labelGroupID)
-                    }
-                })
+        if (confirm('确认删除该标签组?')) {
+            let url = 'authorityLabel/deleteLabelGroup.do?labelGroupID=' + this.selectTab.labelGroupID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    toastr["success"]('删除成功');
+                    let url = 'authorityLabel/getLabelGroupList.do?keyword=' + ''
+                    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data['code'] == '000000') {
+                            this.labelData = data.data
+                            this.selectTab = this.labelData[0]
+                            this.getLabelInGroup(this.labelData[0].labelGroupID)
+                        }
+                    })
 
 
-            } else {
-                toastr["error"](data.message, '提示：');
+                } else {
+                    toastr["error"](data.message, '提示：');
 
-            }
-        })
+                }
+            })
+        }
     }
 
     //标签管理over

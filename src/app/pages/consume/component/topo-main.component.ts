@@ -2,7 +2,6 @@ import { Component, OnInit, Input, AfterViewInit, ComponentFactory, ComponentFac
 import { ActivatedRoute, Params } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
-import { CmdbTabselectorComponent } from '../../../core/tabselector/component/cmdb-tabselector.component'
 declare var $: any;
 declare var config: any;
 @Component({

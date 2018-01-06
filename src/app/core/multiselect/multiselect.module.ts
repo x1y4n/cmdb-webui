@@ -8,11 +8,10 @@ import { MultiselectComponent } from './component/multiselect.compontent';
 import { CmdbService } from '../../core/service/cmdb-service.service';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
-import { CmdbTabselectorModule } from '../../core/tabselector/cmdb-tabselector.module'
 import { DynamicModule } from '../dynamic/dynamic.module'
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, CmdbTabselectorModule, DynamicModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, DynamicModule],
     exports: [MultiselectComponent],
     declarations: [MultiselectComponent],
     providers: [CmdbService],

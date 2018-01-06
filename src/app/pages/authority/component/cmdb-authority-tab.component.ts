@@ -39,7 +39,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     allUsersData: Array<any> = []
 
     //是否显示操作
-    doShow: boolean = false
+    doShow: Array<boolean> = [false, true]
 
     //页面高度
     pageHeight: string
@@ -91,6 +91,8 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     labelCheckbox: Array<any> = []
     //记录旧值
     checkdatas: Array<any> = []
+    //标签search
+    tabSearch: any = ''
     constructor(private CmdbService: CmdbService) { }
 
     ngOnInit() {
@@ -122,6 +124,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
         }
         this.showOrNot('1')
         this.selectedLi('系统标签')
+        this.tabSearch = ''
     }
     ngOnChanges() {
         this.showOrNot('1')
@@ -153,6 +156,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     }
     //关联标签保存取消
     btnFun1() {
+        this.tabSearch = ''
         $('#matchLabel').modal('show')
         this.selNavTabstory = '系统标签'
         this.allLabelData = []
@@ -286,5 +290,21 @@ export class CmdbAuthorityTabComponent implements OnChanges {
                 toastr["error"](data.message, '提示：');
             }
         })
+    }
+
+    //移除标签
+    getRemoveRow(datas: any) {
+        if (confirm('确认移除该标签？')) {
+            let url = 'authorityLabel/removeLabelFromLabelGroup.do?'
+            let params = 'labelGroupID=' + this.labelGroup.labelGroupID + '&arrayID=' + datas.labelID
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data.code == '000000') {
+                    toastr["success"]("移除成功", "提示：");
+                    this.changes.emit(this.labelGroup)
+                } else {
+                    toastr["error"](data.message, "提示：");
+                }
+            })
+        }
     }
 }

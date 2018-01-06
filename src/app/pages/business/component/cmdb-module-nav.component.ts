@@ -110,7 +110,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     }
     ngOnInit() {
 
-        this.pageHeight = (document.documentElement.clientHeight - 90) + 'px'
+        this.pageHeight = (document.documentElement.clientHeight - 105) + 'px'
         // let url = 'module/getModuleLsit.do?keyword='
         // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
         //     if (data["code"] == "000000") {
@@ -158,7 +158,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = (document.documentElement.clientHeight - 80) + 'px'
+                this.pageHeight = (document.documentElement.clientHeight - 105) + 'px'
                 console.log(this.pageHeight);
             });
 
@@ -252,23 +252,22 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
     //第一层par收缩手撸方法 改变选中样式
     togglePar(index: any) {
-        this.selectParID = index
-        if (this.ulShowF1 == 0) {
-            this.ulShowF1 = 1
-        } else {
+        if (index == this.selectParID && this.ulShowF1 == 1) {
             this.ulShowF1 = 0
+        } else {
+            this.selectParID = index
+            this.ulShowF1 = 1
         }
     }
 
     //第二层tab收缩手撸方法 改变选中样式
     toggleTab(id2: any, id1: any) {
         this.selectParID = id1
-        this.selectCateID = id2
-        this.ulShowF1 = 1
-        if (this.ulShowF2 == 0) {
-            this.ulShowF2 = 1
-        } else {
+        if (this.selectCateID == id2 && this.ulShowF2 == 1) {
             this.ulShowF2 = 0
+        } else {
+            this.selectCateID = id2
+            this.ulShowF2 = 1
         }
         for (let i in this.tabs) {
             if (this.tabs[i].ParentCategoryID == id1) {
@@ -443,10 +442,6 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             toastr["warning"]("请选择模型图标", "新建模型");
             document.getElementsByName('iconGroupName')[0].focus()
             return false;
-        } else if (this.modelInfo['moduleNum'] == '' || !(/^\w+$/.test(this.modelInfo['moduleNum']))) {
-            toastr["warning"]("请输入正确的模型编号", "新建模型");
-            document.getElementsByName("moduleNum")[0].focus();
-            return false;
         } else {
             //有moduleID是编辑 反之是新建
             if (this.modelInfo.hasOwnProperty('moduleID')) {
@@ -565,20 +560,20 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 "categoryName": this.ParentCategoryName
             }
             if (obj['categoryName'] == '' || obj['categoryName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(obj['categoryName']))) {
-                toastr["warning"]("请输入正确组名", "模型分组");
+                toastr["warning"]("请输入正确层名", "模型分层");
             } else {
                 let url = 'module/addModuleCategory.do?'
                 let params = 'category=' + JSON.stringify(obj)
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
-                        toastr["success"]("新建成功", "模型分组");
+                        toastr["success"]("新建成功", "模型分层");
                         this.categoryInfo = {}
                         this.showNewCat1 = false
                         this.newCatBtn1 = true
                         this.getCategory()
                         this.searchModel()
                     } else {
-                        toastr["error"](data['message'], "模型分组");
+                        toastr["error"](data['message'], "模型分层");
                     }
 
                 });

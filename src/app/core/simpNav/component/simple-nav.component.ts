@@ -48,7 +48,6 @@ export class SimpleNavComponent implements OnChanges {
         }
     }
     ngOnChanges() {
-        this.keyword = ''
         this.par1 = this.params[0]//name
         this.par2 = this.params[1] //id
 

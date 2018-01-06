@@ -12,17 +12,18 @@ import { CmdbModuleModule } from './pages/business/cmdb-module.module';
 import { CmdbRelaModule } from './pages/relation/cmdb-rela.module'
 import { CmdbIconModule } from './pages/icon/cmdb-icon.module';
 import { DynamicModule } from './core/dynamic/dynamic.module'
-import { CmdbTabselectorModule } from './core/tabselector/cmdb-tabselector.module';
 import { CmdbConsumeModule } from './pages/consume/topo-main.module';
 import { CmdbMaintainModule } from './pages/maintain/cmdb-maintain.module';
 import { CmdbTableModule } from './core/table/cmdb-table.module'
 import { CmdbChartModule } from './core/chart/cmdb-chart.module'
 import { MultiselectModule } from './core/multiselect/multiselect.module'
-import { SelectInputModule } from './core/selectInput/select-input.module'
 import { TimelineModule } from './core/timeline/timeline.module'
 import { SelTableModule } from './core/selTable/sel-table.module'
 import { CmdbTreeModule } from './core/tree/cmdb-tree.module'
 import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
+import { SearchPipeModule } from './core/pipe/cmdb-filter.module'
+import { CmdbDropDownModule } from './core/dropdown/dropdown.module'
+
 
 
 
@@ -41,18 +42,17 @@ import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
         CmdbRelaModule,
         CmdbIconModule,
         DynamicModule,
-        CmdbTabselectorModule,
         CmdbTableModule,
         CmdbChartModule,
         MultiselectModule,
-        SelectInputModule,
         TimelineModule,
-        CmdbTabselectorModule,
         CmdbConsumeModule,
- 		CmdbMaintainModule,
+        CmdbMaintainModule,
         CmdbTreeModule,
         SimpleNavtModule,
-        SelTableModule
+        SelTableModule,
+        SearchPipeModule,
+        CmdbDropDownModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],
