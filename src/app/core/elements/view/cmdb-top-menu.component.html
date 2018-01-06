@@ -5,6 +5,10 @@
         当前位置：CMDB
     </div>
     <ul style="float:right;font-family: PingFangSC-Regular;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;">
+        <li (click)='changePass()' style="float:left;list-style: none;margin-right: 15px;">
+            <img data-toggle="modal" title='点击修改密码' data-target="#responsive1" style="cursor:pointer;height:25px;width:25px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;"
+                [src]='userImg' />
+        </li>
         <li style="float:left;list-style: none;">
             <span>{{this.userName}}</span> |
         </li>
@@ -63,3 +67,39 @@
         </li>-->
 <!--</ul>-->
 <!--</div>-->
+
+<!--修改密码模态框-->
+<div class="modal fade" id="responsive1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" style="width:500px">
+        <div class="modal-content">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h4 class="modal-title">修改密码</h4>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger" style="display:none;">
+                    <button type="button" class="close" data-close="alert" (click)="closeAlert()"></button>
+                    <span> {{error}}. </span>
+                </div>
+                <div class="row">
+                    <div class="col-md-1">
+                    </div>
+                    <div class="col-md-10">
+                        <p>
+                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="原密码..." [(ngModel)]="oldpassword" name="oldpassword"></p>
+                        <p>
+                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="新密码..." [(ngModel)]="newpassword" name="newpassword"></p>
+                        <p>
+                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="确认密码..." [(ngModel)]="new2password" name="new2password"></p>
+                    </div>
+                    <div class="col-md-1">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="blue-btn" style=" padding: 2px 5px;background-color:#0077D2;color:#ffffff;border: 1px solid #0077D2"
+                    (click)="modifypassword()">确认修改</button>
+            </div>
+        </div>
+    </div>
+</div>

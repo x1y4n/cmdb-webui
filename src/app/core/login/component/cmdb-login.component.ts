@@ -111,10 +111,13 @@ export class CmdbLoginComponent implements OnInit {
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.data = data["data"];
-                new cookie().setCookie("roles", this.data["roles"], 30, "/");
-                new cookie().setCookie("userID", new Base64().encode((String)(this.data["id"])), 30, "/");
+                // new cookie().setCookie("roles", this.data["roles"], 30, "/");
+                new cookie().setCookie("userID", this.data["id"], 30, "/");
                 new cookie().setCookie("userName", this.data["loginname"], 30, "/");
-                new cookie().setCookie("trueName", new Base64().encode(this.data["username"]), 30, "/");
+                new cookie().setCookie("password", this.data["password"], 30, "/");
+                new cookie().setCookie("img", this.data["imagePath"], 30, "/");
+                new cookie().setCookie("trueName", this.data["username"], 30, "/");
+
                 // new cookie().setCookie("sessionID", this.data["sessionID"], 30, "/");
 
                 //向routing 路由配置中/index传参UserID，并跳转

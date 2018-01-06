@@ -10,6 +10,7 @@ declare var toastr: any;
 declare var $: any
 declare var Base64: any;
 declare var md5: any;
+declare var cookie: any
 @Component({
     selector: 'cmdb-authority-sys',
     templateUrl: './../view/cmdb-authority-sys.component.html',
@@ -67,6 +68,8 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     //记录原密码
     prePassword: string = ''
 
+    //当前用户
+    curUser: any = {}
 
     //页面高度
     pageHeight: string
@@ -80,7 +83,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     //改动后通知父刷新数据
     changes: EventEmitter<any> = new EventEmitter<any>()
 
-    constructor(private CmdbService: CmdbService) {
+    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
 
     }
     ngOnInit() {
@@ -96,6 +99,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 this.tabHeight = document.documentElement.clientHeight - 135
                 console.log(this.pageHeight);
             });
+
         toastr.options = {
             "closeButton": true,
             "debug": true,
@@ -211,6 +215,12 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         if (this.newOrEditData.password == this.prePassword) {
             this.newOrEditData.password
         } else {
+            //先验证长度
+            if (this.newOrEditData.password.length < 6) {
+                toastr["warning"]("密码长度不能少于6位", "提示：");
+                document.getElementsByName("password")[0].focus();
+                return false;
+            }
             //密码加密
             this.newOrEditData.password = new md5().hex_md5(this.newOrEditData.password)
         }
@@ -223,15 +233,44 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             formData.append('file', file, file.name);
         }
         formData.append('userInfo', JSON.stringify(this.newOrEditData))
-
-
+        let curUserFlag = false
+        let passChangeFlag = false
+        //是否当前用户
+        if (this.CmdbService.getUserID() == this.newOrEditData.id) {
+            curUserFlag = true
+        }
+        //当前用户是否修改密码
+        if (this.CmdbService.getUserPassword() != this.newOrEditData.password) {
+            passChangeFlag = true
+        }
 
         // 开始上传     
 
         this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
             if (data['code'] == '000000') {
-                toastr["success"]("保存成功");
                 $('#newOrEditUser').modal('hide')
+                if (curUserFlag && !passChangeFlag) {
+                    //修改的是当前用户
+                    let url = "user/login.do";
+                    url += "?username=" + this.newOrEditData.loginname + "&password=" + this.newOrEditData.password
+                    this.CmdbService.getloginInfo(url).subscribe(data => {
+                        if (data["code"] == "000000") {
+                            new cookie().setCookie("userID", data.data["id"], 30, "/");
+                            new cookie().setCookie("userName", data.data["loginname"], 30, "/");
+                            new cookie().setCookie("password", data.data["password"], 30, "/");
+                            new cookie().setCookie("img", data.data["imagePath"], 30, "/");
+                            new cookie().setCookie("trueName", data.data["username"], 30, "/");
+                            console.log('ddddddddddddddddd' + this.newOrEditData.loginname)
+                            this.CmdbService.setUser(Math.random().toString())
+                        }
+                    });
+                } else if (curUserFlag && passChangeFlag) {
+                    //当前用户修改密码要重新登陆
+                    toastr["success"]("保存成功,请重新登陆");
+                    this.router.navigate(["/", "login"]);
+                    return
+                }
+                toastr["success"]("保存成功");
                 this.getTableData()
             } else {
                 // $('#newIconUpload').modal('hide')

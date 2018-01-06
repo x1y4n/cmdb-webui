@@ -30,7 +30,7 @@
                 </select>
                     </div>
                     <div class="input-out-div"> <span class="input-left2"><span style="color:red">*</span> 密码</span>
-                        <input type="password" class="form-control input-inline input-right2" placeholder="中英文数字下划线组合" name="password" [(ngModel)]='newOrEditData.password'
+                        <input type="password" class="form-control input-inline input-right2" placeholder="长度不小于6位" name="password" [(ngModel)]='newOrEditData.password'
                             required="required" /> </div>
                     <div> <span class="input-left2"> <span style="visibility:hidden">*</span> 邮箱</span> <input type="text" class="form-control input-inline input-right2"
                             maxLength="20" name="email" [(ngModel)]='newOrEditData.email' /> </div>
@@ -40,7 +40,7 @@
                     <div style="height: 133px;width:  200px;margin-left:  110px;">
                         <div style="border: none;width:100px;height:100px" id="preview">
                         </div>
-                        <input type="file" (change)="preview($event)" id="fileInput" />
+                        <input type="file" style="width:200px" (change)="preview($event)" id="fileInput" />
                     </div>
                     <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden ">*</span> 手机</span>
                         <input type="text " class="form-control input-inline input-right2 " maxLength="11 " name="mobile " [(ngModel)]='newOrEditData.mobile'

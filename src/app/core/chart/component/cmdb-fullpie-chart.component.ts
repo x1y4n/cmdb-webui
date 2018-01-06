@@ -86,7 +86,7 @@ export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChang
                     name: '配置总数',
                     type: 'pie',
                     radius: '55%',
-                    center: ['50%', '30%'],
+                    center: ['50%', '36%'],
                     data: this.mainDatas,
                     label: {
                         normal: {

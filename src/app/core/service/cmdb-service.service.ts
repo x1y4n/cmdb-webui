@@ -14,9 +14,18 @@ export class CmdbService {
 
     session: string
 
+
+    //修改后的用户名
+    changeUsername: string = ''
+
     //发布nav收缩 相应组件订阅
     private navSubject: Subject<string> = new Subject()
     private navObservable: Observable<string> = this.navSubject.asObservable()
+
+
+    //发布当前用户信息 相应组建订阅
+    private changeUserSubject: Subject<string> = new Subject()
+    private changeUserObservable: Observable<string> = this.changeUserSubject.asObservable()
 
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
 
@@ -31,6 +40,14 @@ export class CmdbService {
         return this.navObservable
     }
 
+    setUser(user: string) {
+        this.changeUsername = user
+        this.changeUserSubject.next(user)
+    }
+    getUser() {
+        return this.changeUserObservable
+    }
+
 
     getUserName() {
         let arrCookie = document.cookie.split("; ")
@@ -41,7 +58,42 @@ export class CmdbService {
             }
         }
     }
-
+    getUserPassword() {
+        let arrCookie = document.cookie.split("; ")
+        for (let i in arrCookie) {
+            let arr = arrCookie[i].split('=')
+            if (arr[0] == 'password') {
+                return arr[1]
+            }
+        }
+    }
+    getUserImg() {
+        let arrCookie = document.cookie.split("; ")
+        for (let i in arrCookie) {
+            let arr = arrCookie[i].split('=')
+            if (arr[0] == 'img') {
+                return arr[1]
+            }
+        }
+    }
+    getUserTrueName() {
+        let arrCookie = document.cookie.split("; ")
+        for (let i in arrCookie) {
+            let arr = arrCookie[i].split('=')
+            if (arr[0] == 'trueName') {
+                return arr[1]
+            }
+        }
+    }
+    getUserID() {
+        let arrCookie = document.cookie.split("; ")
+        for (let i in arrCookie) {
+            let arr = arrCookie[i].split('=')
+            if (arr[0] == 'userID') {
+                return arr[1]
+            }
+        }
+    }
     // //取得cookie中session
     // getSessionID() {
     //     // return new Promise(function (resolve, reject) {

@@ -315,7 +315,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.editRelaFlag = false
             this.showData()
             this.showDatas()
-            this.showDatas()
             this.cancelEdit()
             this.getModuleRale()
             this.getmoduleInstance()
@@ -429,7 +428,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //切换tab
     showOrNot(state: number) {
 
-        state == 1 ? this.showDatas() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : state == 3 ? (this.curPage = 1, this.showData(), this.getmoduleInstance()) : (this.showOption = false, this.showReference = false)
+        state == 1 ? this.showDatas() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : state == 3 ? (this.curPage = 1, this.showDatas(), this.getmoduleInstance()) : (this.showOption = false, this.showReference = false)
         this.show = state
         this.upFile1 = false
         this.upFile2 = false
@@ -1487,7 +1486,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.relaIns = []
                     toastr["success"]("新增实例成功", "模型实例");
                     $('#newModalInstance').modal('hide')
-                    this.showData()
+                    this.showDatas()
                     this.selectPage = 1
                     this.getmoduleInstance()
                     this.moduleInstance = []
@@ -1506,7 +1505,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 if (data['code'] == '000000') {
                     toastr["success"]("修改实例成功", "模型实例");
                     $('#editModalInstance').modal('hide')
-                    this.showData()
+                    this.showDatas()
                     this.curPage = curP
                     this.getmoduleInstance()
                     // this.pageChange(curP)
@@ -1602,7 +1601,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         this.curPage = curP - 1
                         this.pageChange(curP - 1)
                     }
-                    this.showData()
+                    this.showDatas()
                 } else {
                     toastr["error"](data['message'], "模型实例");
                     return false
@@ -1673,7 +1672,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 if (data['code'] == '000000') {
                     toastr["success"]("上传成功", "导入提示：");
                     this.selectPage = 1
-                    this.showData()
+                    this.showDatas()
                     this.upFile2 = false
                     this.getmoduleInstance()
                     $('#closeUpload2').click()
