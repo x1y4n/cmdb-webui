@@ -48,4 +48,10 @@ td{
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}/*.subCustomLabelList:hover {
+    background-color: #2D7AFF;
+}*/
+.disSelectLabel:hover {
+    font-weight: bold;
+    cursor:pointer;
 }
