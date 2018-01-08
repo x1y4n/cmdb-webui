@@ -119,7 +119,7 @@ export class CmdbTopMenuComponent implements OnInit {
     //     })
     // }
 
-
+    //验证密码
     validationpassword() {
         if (this.oldpassword == '') {
             this.error = "请填写原密码";
@@ -150,6 +150,7 @@ export class CmdbTopMenuComponent implements OnInit {
         }
         return true;
     }
+    //修改密码
     modifypassword() {
         if (this.validationpassword()) {
             this.closeAlert();
@@ -183,4 +184,11 @@ export class CmdbTopMenuComponent implements OnInit {
         this.renderer.setElementStyle(alertInfo[0], "display", "");
     }
 
+    //重置密码
+    resetPassword() {
+        this.newpassword = '123456'
+        this.new2password = '123456'
+        toastr["success"]('重置密码为123456', '重置成功！');
+
+    }
 }
