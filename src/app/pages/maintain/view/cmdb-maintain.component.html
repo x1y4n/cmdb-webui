@@ -20,6 +20,10 @@
                         {{ navTab }} 
                     </a>
                 </li>
+                <div *ngIf="isGroupMember" (click)="resertAdding(2)"  data-toggle="modal" data-target="#addMaintainGroupModal" style="margin-left:85%; color:#2D7AFF; width: 100px; ">
+                    <img style="padding-right:10px;zoom:30%; " src="../../../../../src/assets/img/lm/weihuzuguanli.png">
+                    维护组管理
+                </div>
             </ul>
         </div>
     </div>
@@ -45,68 +49,70 @@
         </div>
         <div style="height:100px; width:100%; background:#F0F2F5; float:left;"></div>
     </div>   
-    <div *ngIf="isDetail" style="float:left;width:22%;height:69%;margin-top: 20px;">
-            <div style="overflow-y:auto;height:100%;overflow-x:hidden">
-                <div class="page-sidebar-wrapper" style="height:100%">
-                    <div class="page-sidebar" style="width: 100%;background-color:#ffffff;overflow-y: auto;">
-                        <div class="nav-top-font"> 资源管理</div>
-                        <div style="height:auto">
-                            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="list-style:none;margin-top:-5px;height:100%">
-                                <li class="sidebar-search-wrapper liPosition" style="margin-bottom: 5px;">
-                                    <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
-                                    <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
-                                    <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
-                                    <form>
-                                        <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                                            <input #text type="text" (keyup.enter)='getTree(text.value)' class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2"
-                                                placeholder="请输入模型名称">
-                                            <span (click)='getTree(text.value) ' class="input-group-addon input-circle-right">
-                                                <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
-                                        </span>
-                                        </div>
-                                    </form>
-                                    <!-- END RESPONSIVE QUICK SEARCH FORM -->
-                                    <div class="cleanfix"></div>
-                                </li>
-                                <!--tree start-->
-                                <!--tab1第一层-->
-                                <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
-                                    <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
-                                        (click)='togglePar(tab1.ParentCategoryID)'>
-                                        <img style="zoom:90%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px.png">
-                                        <span class="title">{{tab1.ParentCategoryName}}</span>
-                                        <span class="arrow"></span>
-                                    </a>
+    <div *ngIf="isDetail" class="divShadow" style="float:left;width:22%;height: 66%;margin-top: 20px;margin-right: 24px; background-color: #ffffff">
+        <div style="overflow-y:auto;height:100%;overflow-x:hidden">
+            <div class="page-sidebar-wrapper" style="height:100%">
+                <div class="page-sidebar" style="width: 100%;background-color:#ffffff;overflow-y: auto;">
+                    <div class="nav-top-font"> 资源管理</div>
+                    <div style="height:auto">
+                        <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="list-style:none;margin-top:-5px;height:100%">
+                            <li class="sidebar-search-wrapper liPosition" style="margin-bottom: 5px;">
+                                <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
+                                <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
+                                <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
+                                <form>
+                                    <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                                        <input #text type="text" (keyup.enter)='getTree(text.value)' class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2"
+                                            placeholder="请输入模型名称">
+                                        <span (click)='getTree(text.value) ' class="input-group-addon input-circle-right">
+                                            <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
+                                    </span>
+                                    </div>
+                                </form>
+                                <!-- END RESPONSIVE QUICK SEARCH FORM -->
+                                <div class="cleanfix"></div>
+                            </li>
+                            <!--tree start-->
+                            <!--tab1第一层-->
+                            <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
+                                <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
+                                    (click)='togglePar(tab1.ParentCategoryID)'>
+                                <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
+                                <span class="title">{{tab1.ParentCategoryName}}</span>
+                                <span class="arrow"></span>
+                                </a>
                                     <!--tab2第二层-->
                                     <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
-                                            <a style="text-decoration:none;color:#a2a2a2;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
+                                            <a style="text-decoration:none;color:#555;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                                                 (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
-                                                <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
-                                                <span class="title">{{tab2.CategoryName}}</span>
-                                                <span class="arrow"></span>
-                                            </a>
+                                            <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
+                                            <span class="title">{{tab2.CategoryName}}</span>
+                                            <span class="arrow"></span>
+                                        </a>
                                             <!--tab3第三层-->
                                             <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                                 <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
                                                     <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
-                                                        <img style="zoom:70%" src="../../../../../src/assets/img/lm/ic_settings_applications_black_24px copy2.png">
-                                                        <span class="title">{{tab3.moduleName}}</span>
-                                                    </a>
+                                            <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
+                                            <span class="title">{{tab3.moduleName}}</span>
+                                        </a>
                                                 </li>
                                             </ul>
-                                        </li>
-                                    </ul>
-                                </li>
+                                            <!--<img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"
+                                src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                            <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab2.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                        </li>-->
+                                </ul>
+                            </li>
                             </ul>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div *ngIf="isDetail" style="float:left;width:76%;height:69%;margin-top: 20px;">
-            <cmdb-maintain-table [maintainGroupID]='maintainGroupID' [tabInfo]='tabInfos' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>
-            <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
+        <div *ngIf="isDetail" style="float:left;width:74%;height:66%;margin-top: 20px; background-color: #ffffff">
+            <cmdb-maintain-table [maintainGroupID]='maintainGroupID' [isGroupMember]='isGroupMember' [tabInfo]='tabInfos' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>
         </div>    
 </div>
 
@@ -123,7 +129,7 @@
 		<div class="modal-content">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
 				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-				<h4 class="modal-title" id="myModalLabel">新建维护组</h4>
+				<h4 class="modal-title" id="myModalLabel">{{isEditGroup}}</h4>
 			</div>
 			<div class="modal-body">
                 <div class="row" style="margin-bottom:10px;">
@@ -143,8 +149,17 @@
 					<div class="col-md-3 modal-text">管理员：</div>
 					<div class="col-md-9 ant-form-item-required" style="padding:0;">
                         <div style="width:85%; float: left;">
-                            <select id="select2-single" class="form-control select2-multiple">
-                                <option value="" ></option>
+                            <select id="select2-single" class="form-control select2-multiple" multiple>
+                                <!--<option value="" ></option>-->
+                                <!--<ng-container *ngFor="let userItem of userList">
+                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
+                                        <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
+                                    </ng-container>
+                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')==-1">
+                                        <option  value="{{userItem.id}}">{{userItem.username}}</option>
+                                    </ng-container>
+                                </ng-container> 
+                                <select id="select2-multiple1" class="form-control select2-multiple" multiple>-->
                                 <ng-container *ngFor="let userItem of userList">
                                     <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
                                         <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
@@ -167,7 +182,7 @@
 					<div class="col-md-3 modal-text">描述：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription"
-                        name="keyword" style="width:85%;height:100px;"></textarea>
+                        name="keyword" style="width:85%;height:100px; resize:vertical;"></textarea>
                     </div>
 				</div>
                  <div class="row" style="margin-bottom:10px;">
@@ -175,18 +190,14 @@
 					<div class="col-md-9"  style="padding:0;">
                         <div style="width:85%;"> 
                             <select id="select2-multiple1" class="form-control select2-multiple" multiple>
-                                <!--<ng-container *ngFor="let subUserList of userList">
-                                    <optgroup  label="{{subUserList.userGroupName}}">-->
-                                        <ng-container *ngFor="let userItem of userList">
-                                            <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
-                                                <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
-                                            </ng-container>
-                                            <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')==-1">
-                                                <option  value="{{userItem.id}}">{{userItem.username}}</option>
-                                            </ng-container>
-                                        </ng-container> 
-                                    <!--</optgroup>
-                                </ng-container>                            -->
+                                <ng-container *ngFor="let userItem of userList">
+                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
+                                        <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
+                                    </ng-container>
+                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')==-1">
+                                        <option  value="{{userItem.id}}">{{userItem.username}}</option>
+                                    </ng-container>
+                                </ng-container> 
                             </select>
                         </div>
                     </div>
