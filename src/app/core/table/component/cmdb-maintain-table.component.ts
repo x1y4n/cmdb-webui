@@ -97,10 +97,12 @@ export class CmdbMaintainTableComponent implements OnInit {
     selectedData: Array<any> = [];
 
     //判断用户是否属于当前维护组
-    isGroupMember: boolean = false;
+    @Input()
+    isGroupMember: boolean;
+    //申请加入维护组理由或自我介绍信息
+    applyJoinReason: string;
 
         //分页
-    curPage: number = 1
     totalPage: number = 1
     pageLength: number = 10
     selectPage: number = 1
@@ -162,7 +164,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
 
     ngOnInit() {
-        this.isGroupMember = true;
+
     }
     ngOnChanges(changes: SimpleChanges) {
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
@@ -254,7 +256,6 @@ export class CmdbMaintainTableComponent implements OnInit {
                     this.keywords = ''
                     this.selectedData = []
                     this.totalPage = data['data'].pageCount
-                    this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum
                     this.data = data['data']['resultSet']
                     if(this.data.length>0){
@@ -269,7 +270,6 @@ export class CmdbMaintainTableComponent implements OnInit {
                             }
                             this.selectedData.push(row);
                         }
-                        console.log(JSON.stringify(this.selectedData))
                     }
                 } else {
                     toastr["error"](data['message'], '提示：');
@@ -466,6 +466,19 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.showChangeLabelDiv = -1;
     }
 
+    //申请加入维护组
+    applyJoinGroup() {
+        let url = 'maintainGroup/applyJoinGroup.do?';
+        let param = 'applyJoinReason=' + this.applyJoinReason;
+        this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+            if (data["code"] == "000000") {
+                toastr["success"]("申请已成功提交", "提示：");
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+        });
+    }
+
     //根据表头查数据 0-查询数据
     getSelData(event: any) {
         //写默认显示的表头
@@ -567,10 +580,28 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.getInstanceListByGroupID();
     }
 
-    //删除实例
-    removeInstances() {
-        let url = 'maintainGroup/removeInstances.do?'
-        let param = 'instanceIDList=' + JSON.stringify(this.selmtID);
+    //批量删除实例
+    removeInstances(index: number) {
+        let url = 'maintainGroup/removeInstances.do?maintainGroupID='+this.maintainGroupID
+        let param = '';
+        if(index != -1){
+            param = 'instanceIDList=' + this.data[index].InstanceID+'';
+            for(let i in this.selmtID){
+                if(this.selmtID[i] == this.selectedData[index].InstanceID){
+                    this.selmtID.splice(Number(i),1);
+                }
+            }
+        }else{
+            let instanceIDs = '';
+            for(let i in this.selmtID){
+                if(Number(i) < this.selmtID.length-1){
+                    instanceIDs += this.selmtID[i] + ',';
+                }else {
+                    instanceIDs += this.selmtID[i];
+                }
+            }
+            param = 'instanceIDList=' + instanceIDs;
+        }
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.getInstanceListByGroupID();
@@ -595,7 +626,6 @@ export class CmdbMaintainTableComponent implements OnInit {
     showDetail(row: any) {
         this.selRowID = row.ModuleInstanceID
         this.selRowName = row.ModuleName
-        console.log(this.selRowID)
         this.attrOrRela = 0
         this.getAttrData()
         this.getAttrGroup()
@@ -663,7 +693,6 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     uploadFlag(flag: any) {
         this.selectPage = 1
-        this.curPage = 1
         this.getInstanceListByGroupID()
     }
 
@@ -703,7 +732,6 @@ export class CmdbMaintainTableComponent implements OnInit {
     getSelIns(data: any) {
         this.newModInsFlag = 1
         this.ind = 0
-        console.log(data)
         this.insAttrData = data.data
         this.getAttrDatas(data.moduleID)
         this.getAllRelaGroup(data.moduleID)
@@ -732,11 +760,9 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //得到点进去的实例信息
     getInsInfo(data: any) {
-        console.log(data)
         this.selRowID = data.ID
         this.selRowName = data['名称']
         this.selModuleID = data.moduleID
-        console.log(this.selRowID)
         this.getAttrGroup()
         this.getInsRelas(this.selModuleID, this.selRowID)
     }
