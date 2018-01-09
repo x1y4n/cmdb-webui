@@ -189,6 +189,11 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     //移除行
     getRemoveRow(data: any) {
         if (confirm('确定删除该用户？')) {
+            //是否当前用户
+            if (this.CmdbService.getUserID() == data.id) {
+                toastr["warning"]('不可删除当前用户');
+                return
+            }
             let url = 'user/deleteUserByUserID.do?id=' + data.id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {

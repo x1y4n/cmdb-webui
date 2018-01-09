@@ -4,35 +4,9 @@
     padding: 2px 5px;
     border: 1px solid #0077D2;
 }
-.selectLi{
-    background-color:rgba(208, 208, 208, 0.22);
-}
-.file-in-btn{
-    width:43px;
-    padding:0px;
-    margin-bottom:0px;
-    margin-right:10px;
-    padding-top:1px
-}
 .input-left{
-    width: 110px;height: 34px;color: white;padding-top: 10px
-}
-.input-right{
-    width: 420px;margin-left: -2px
-}
-.input-right2{
-    width: 200px;margin-left: -2px
-}
-.span-input{
-    margin: 8px
-}
-.span-tab{
-    display: inline-block;margin: 5px 5px;
-    padding-right:10px
-}
-.rela-span{
-    display: inline-block;
-    font-size: larger;
+    color: #FFFFFF;
+    width: 180px
 }
 table{
     border: 1px solid #ddd;
@@ -60,3 +34,62 @@ th{
     border: 1px solid #ddd;
     text-align:center;
 }
+    .list{
+            height:200px;
+            overflow-y:auto;
+        }
+        .list>li{
+            cursor:pointer;
+            margin:2px 0
+        }
+        .list>li:hover{
+            background:#337ab7;
+            color:white;
+        }     
+        .selected{
+            margin:0
+        }      
+        .selected>li{
+            background:#337ab7;
+            color:white;
+            margin:5px;
+            padding:5px;
+            cursor:pointer
+        }
+        .contain{
+            width:100%;
+            min-height:34px;
+            border:1px solid #c2cad8;
+            position:relative;
+            padding-right: 25px;
+            background:#fff
+        }
+        .contain:hover{
+            cursor:pointer
+        }
+        .listbottom{
+            border:1px solid #c2cad8;
+            padding:4px;
+            position:absolute;
+            z-index: 20000;
+            background: #fff;
+            width:200px
+        }
+        .listbottom>input{
+            height:34px;
+            width:100%
+        }
+        .contain>span{
+            position: absolute;
+            right: 10px;
+            top: 45%;
+        }
+        .mr{
+            position:relative;
+        }
+        .tit{
+            height: 32px;
+    text-align: center;
+    padding-top: 6px;
+    color: #666;
+        }
