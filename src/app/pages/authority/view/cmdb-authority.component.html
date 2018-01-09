@@ -27,7 +27,7 @@
                 <button type="button" (click)='deleteSys()' class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
                 <jstree (treeSelNodeID)='getUserInOrg($event)' [treeChange]='treeChange' (treeSelNode)='getTreeSelNode($event)'></jstree>
             </div>
-            <cmdb-authority-sys [selectOrgID]='selectOrgID' [userInOrg]='userInOrg'></cmdb-authority-sys>
+            <cmdb-authority-sys [selectOrgID]='selectOrgID' (changes)='getInfoInRole($event)' [userInOrg]='userInOrg'></cmdb-authority-sys>
         </div>
 
         <!--角色管理-->

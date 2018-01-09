@@ -4,6 +4,7 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Observable } from 'rxjs/Observable';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
+declare var $: any
 @Component({
     selector: 'sel-table',
     templateUrl: '../view/sel-table.component.html',
@@ -12,157 +13,152 @@ import { Subscription } from 'rxjs/Subscription';
 export class SelTableComponent implements OnInit, OnChanges {
 
 
+    // @Output()
+    // selOption: EventEmitter<any> = new EventEmitter<any>()
+    // @Output()
+    // selIns: EventEmitter<any> = new EventEmitter<any>()
+
     @Output()
-    selOption: EventEmitter<any> = new EventEmitter<any>()
+    dataSubmit = new EventEmitter()
     @Output()
-    selIns: EventEmitter<any> = new EventEmitter<any>()
+    insChange = new EventEmitter()
 
+    listShow: boolean = false
 
-
-    //全部下拉数据
+    //当前的全部moduleinfo
     @Input()
-    all: Array<any> = []
-    //表格展示的数据 
-    selTableInfo: Array<any> = []
-    //初始化带过来的已经选中
-    @Input()
-    seled: Array<any> = []
+    data: any = {}
 
-    //选中role
-    selRole: string = '000'
+    //编辑状态下已经关联的实例
+    selectData: Array<any> = []
+    //过滤后显示的数据
+    dataShown: any = {}
 
-    @Input()
-    selTitle: string = ''
-    @Input()
-    title: string = ''
-    @Input()
-    name: string = ''
-
-
-    //表头th
+    //table表头 ralationshipModuleID==>attributesName
     allTh: Array<any> = []
-    //当前moduleID
-    moduleID: string = ''
-    //实例info
-    insInfo: Array<any> = []
-
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
     ngOnInit() {
-        this.selRole = '000'
-        console.log(this.all)
-
-
-    }
-
-
-
-    //选中option
-    addOption() {
-        // console.log(this.selRole)
-        for (let tab of this.seled) {
-            if (tab.data.ID == this.selRole) {
-                this.selRole = '000'
-                return false
-            }
-        }
-
-        for (let role of this.all) {
-            if (role.data.ID == this.selRole) {
-                this.seled.push(role)
-                // console.log(this.seled)
-                this.selOption.emit(this.seled)
-                // console.log(this.seled)
-                this.selTableInfo = this.selectTabs()
-                //发请求得到实例信息
-                let url = 'instance/queryInstance.do?moduleID=' + role.moduleID + '&pageSize=9999&pageNum=1'
-                this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                    if (data.code = '000000') {
-                        let ins: any = []
-                        ins['insname'] = role['name']
-                        ins['insinfo'] = data.data.resultSet
-                        this.insInfo.push(ins)
-                    }
-                })
-                // console.log(this.insInfo)
-                this.selRole = '000'
-                return false
-            }
-        }
-        this.selRole = '000'
-
-    }
-
-    delSelTab(params: any) {
-        for (let i = 0; i < this.seled.length; i++) {
-            if (this.seled[i]['name'] == params['name']) {
-                this.seled.splice(i, 1)
-                this.selOption.emit(this.seled)
-                this.selRole = '000'
-                break
-            }
-        }
-        for (let j = 0; j < this.selTableInfo.length; j++) {
-            if (this.selTableInfo[j]['name'] == params['name']) {
-                this.selTableInfo.splice(j, 1)
-                break
-            }
-        }
     }
 
     ngOnChanges() {
+        this.getAttrnameAsTh()
+        this.selectData = []
+        for (let ins of this.data.instance) {
+            if (ins.private_selected) {
+                this.selectData.push(ins)
 
-        console.log(this.all)
-        //带过来的数据默认显示
-        if (this.seled != undefined && this.seled != []) {
-            for (let sel of this.seled) {
-                for (let allInfo of this.all) {
-                    if (sel.name == allInfo.name) {
-                        this.selTableInfo.push(allInfo)
+            }
+        }
+        let emitData = {}
+        emitData = {
+            id: this.data.ralationshipID,
+            data: this.selectData
+        }
+        this.dataSubmit.emit(emitData)
+        this.dataShown = this.data
+    }
+
+    //获取当前模型的属性作为表头
+    getAttrnameAsTh() {
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.data.ralationshipModuleID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                for (let th of data.data) {
+                    this.allTh.push(th.attributesName)
+                }
+            }
+        })
+    }
+
+    //选中列表中的数据
+    select(data: any) {
+        //选中的 如果已经在selectData中则去除 不在则push
+        this.listShow = false
+        if (this.selectData.length == 0) {
+            this.selectData.push(data)
+            for (let ins of this.data.instance) {
+                if (ins.private_id == data.private_id) {
+                    ins.private_selected = true
+                }
+            }
+        } else {
+            for (let i = 0; i < this.selectData.length; i++) {
+                if (this.selectData[i]['名称'] == data['名称']) {
+                    this.selectData.splice(i, 1)
+                    for (let ins of this.data.instance) {
+                        if (ins.private_id == data.private_id) {
+                            ins.private_selected = false
+                        }
                     }
-
+                    break
+                } else if (i == this.selectData.length - 1 && this.selectData[i]['名称'] != data['名称']) {
+                    this.selectData.push(data)
+                    for (let ins of this.data.instance) {
+                        if (ins.private_id == data.private_id) {
+                            ins.private_selected = true
+                        }
+                    }
+                    break
                 }
             }
         }
-
-        if (this.all != undefined && this.all.length > 0 && this.seled != []) {
-
-            let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.all[0].moduleID
-            // this.moduleID = data.moduleID
-            //发请求返回实例属性名 allTh为当前关联模型的表头
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data.code == '000000') {
-                    for (let ins of data.data) {
-                        this.allTh.push(ins.attributesName)
-                    }
-                    return
-                }
+        let emitData = {}
+        emitData = {
+            id: this.data.ralationshipID,
+            data: this.selectData
+        }
+        this.dataSubmit.emit(emitData)
+    }
+    //移除选中项
+    remove(i: any, data: any) {
+        this.selectData.splice(i, 1)
+        for (let ins of this.data.instance) {
+            if (ins.private_id == data.private_id) {
+                ins.private_selected = false
+            }
+        }
+        let emitData = {}
+        emitData = {
+            id: this.data.ralationshipID,
+            data: this.selectData
+        }
+        this.dataSubmit.emit(emitData)
+    }
+    //获取焦点展示列表
+    show() {
+        this.listShow = true
+        this.search()
+    }
+    //鼠标离开隐藏列表
+    fade() {
+        this.listShow = false
+        this.search()
+    }
+    search(str?: any) {
+        if (str != undefined && str.length != 0) {
+            let ins = new Array
+            ins = this.data.instance
+            let ins2 = new Array
+            ins2 = ins.filter((val: any) => {
+                return val['名称'].toUpperCase().indexOf(str.toUpperCase()) != -1;
             })
-
+            this.dataShown.instance = ins2
+        } else {
+            this.dataShown = this.data
         }
-        //ins id变化查实例数据展示在表格
-
     }
 
-    //过滤已经筛选的tabs
-    selectTabs() {
-        let arr = []
-        for (let sel of this.seled) {
-            for (let allInfo of this.all) {
-                if (sel.name == allInfo.name) {
-                    arr.push(allInfo)
-                }
-
-            }
+    //双击展示改row详细信息 传ins信息给父 private_id  名称
+    showDetail(data: any) {
+        let param = {
+            ID: data.private_id,
+            名称: data['名称'],
+            moduleID: data.private_moduleID
         }
+        this.insChange.emit(param)
 
-        return arr
-    }
-
-    //显示实例数据
-    showDetail(row: any) {
-        this.selIns.emit(row)
     }
 }

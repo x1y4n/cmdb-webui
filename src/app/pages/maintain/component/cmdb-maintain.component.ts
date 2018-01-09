@@ -47,6 +47,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     groupDescription: string;
     //维护组ID
     maintainGroupID : number;
+    //是否维护组成员
+    isGroupMember: boolean = false;
+    //编辑或新增维护组标识
+    isEditGroup: string;
 
     //用户列表
     userList: any = [];
@@ -98,7 +102,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             "hideMethod": "fadeOut"
         }
         this.selectUserList = [];
-        this.labelList = [{"name":"集中交易系统","id":1},{"name":"易阳指","id":2},{"name":"恒生PB","id":3},{"name":"迅投PB","id":4}];
+        this.labelList = [];
         this.selectLabelList = [];
         this.selected = 0;
         this.isDetail = false;
@@ -159,6 +163,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     }
     resertAdding(index: number) {
         if(index == 1){
+            this.isEditGroup = '新建维护组';
             this.isSubmit = 0;
             ComponentsSelect2.init();
             this.groupName = '';
@@ -168,6 +173,28 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             this.cIChangeNotice = false;
             this.newCIReviewed = false;
             this.cIChangeReviewed = false;
+        }else {
+            this.isEditGroup = '维护组管理';
+            for(let i in this.maintainGroups){
+                if(this.maintainGroups[i].maintainGroupID == this.maintainGroupID){
+                    this.isSubmit = 0;
+                    ComponentsSelect2.init();
+                    //恢复初始值
+                    console.log(this.maintainGroups[i].groupManagerID)
+                    $("#select2-single").val(this.userList[0].id).trigger('change');
+                    $("#select2-multiple1").val(this.userList[0].id).trigger('change')
+                    $("#select2-multiple2").val(this.labelList[0].labelID).trigger('change')
+                    this.groupName = this.maintainGroups[i].groupName;
+                    this.groupManagerID = this.maintainGroups[i].groupManagerID;
+                    this.groupDescription = this.maintainGroups[i].groupDescription;
+                    this.newCINotice = this.maintainGroups[i].newCINotice;
+                    this.cIChangeNotice = this.maintainGroups[i].cIChangeNotice;
+                    this.newCIReviewed = this.maintainGroups[i].newCIReviewed;
+                    this.cIChangeReviewed = this.maintainGroups[i].cIChangeReviewed;
+                    this.selectUserList =   [];
+                    this.selectLabelList = []; 
+                }
+            }
         }
     }
     addMaintainGroup() {
@@ -188,7 +215,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             this.isSubmit = 3;
         }
         this.selectUserList = $("#select2-multiple1").select2("data");
-        this.selectLabelList = $("#select2-multiple2").select2("data");
+        this.selectLabelList = $("#select2-multiple2").select2("data"); 
         let groupMember = "", label="";
         if(this.selectUserList.length>0){
             for(let i = 0; i<this.selectUserList.length-1; i++){
@@ -216,21 +243,35 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.maintainGroupInfo["newCIReviewed"] = this.newCIReviewed ? 1 : 0;
         this.maintainGroupInfo["cIChangeReviewed"] = this.cIChangeReviewed ? 1 : 0;
         if(this.isSubmit == 0){
-            let url = 'maintainGroup/addMaintainGroup.do?';
-            let param = "maintainGroupInfo="+JSON.stringify(this.maintainGroupInfo);
-            this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
-                if (data['code'] == '000000') {
-                    toastr["success"]("新建维护组成功", "维护组管理");
-                }else {
-                    toastr["error"](data['message'], "维护组管理")
-                }
-            })
+            if(this.isEditGroup = '新建维护组'){
+                let url = 'maintainGroup/addMaintainGroup.do?';
+                let param = "maintainGroupInfo="+JSON.stringify(this.maintainGroupInfo);
+                this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+                    if (data['code'] == '000000') {
+                        toastr["success"]("新建维护组成功", "新建维护组");
+                    }else {
+                        toastr["error"](data['message'], "新建维护组")
+                    }
+                })
+            }
+            if(this.isEditGroup = '维护组管理'){
+                let url = 'maintainGroup/modifyMaintainGroup.do?maintainGroupID=' + this.maintainGroupID;
+                let param = "maintainGroupInfo="+JSON.stringify(this.maintainGroupInfo);
+                this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+                    if (data['code'] == '000000') {
+                        toastr["success"]("维护组修改成功", "维护组管理");
+                    }else {
+                        toastr["error"](data['message'], "维护组管理")
+                    }
+                })
+            }
         }
     }
     //进入维护组详情页面
     showGroupDetail(groupID: number) {
         this.maintainGroupID = groupID;
         this.getTree();
+        this.checkGroupMember();
         if(this.isDetail){
             this.isDetail = false;
         }else{
@@ -238,6 +279,18 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }
     }
 
+    //判断当前用户是否属于所选维护组成员
+    checkGroupMember() {
+        let url =  'maintainGroup/checkGroupMember.do?maintainGroupID=' + this.maintainGroupID;
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.isGroupMember = data.data;
+            }else {
+                toastr["error"](data['message'], "维护组管理")
+            }
+        })
+    }
+   
 
     //取得资源管理树数据
     //获取模型组列表/根据关键字搜索    
@@ -279,25 +332,24 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
 
 
 
-    //第一层par收缩手撸方法 改变选中样式
+//第一层par收缩手撸方法 改变选中样式
     togglePar(index: any) {
-        this.selectParID = index
-        if (this.ulShowF1 == 0) {
-            this.ulShowF1 = 1
-        } else {
+        if (index == this.selectParID && this.ulShowF1 == 1) {
             this.ulShowF1 = 0
+        } else {
+            this.selectParID = index
+            this.ulShowF1 = 1
         }
     }
 
     //第二层tab收缩手撸方法 改变选中样式
     toggleTab(id2: any, id1: any) {
         this.selectParID = id1
-        this.selectCateID = id2
-        this.ulShowF1 = 1
-        if (this.ulShowF2 == 0) {
-            this.ulShowF2 = 1
-        } else {
+        if (this.selectCateID == id2 && this.ulShowF2 == 1) {
             this.ulShowF2 = 0
+        } else {
+            this.selectCateID = id2
+            this.ulShowF2 = 1
         }
         for (let i in this.tabs) {
             if (this.tabs[i].ParentCategoryID == id1) {
@@ -330,6 +382,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
 
     goBack(isDetail: boolean) {
         this.isDetail = isDetail;
+        this.isGroupMember = false;
     }
 
 

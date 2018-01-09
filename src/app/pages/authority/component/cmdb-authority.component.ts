@@ -563,13 +563,22 @@ export class CmdbAuthorityComponent implements OnChanges {
         })
     }
     //标签库over
+
     showOrNot(ind: string) {
         this.show = ind
         if (ind == '2') {
+            this.getInfoInRole(this.selectRole)
             this.selectRole = this.roleData[0]
             this.SearchShowOrNot = true
+        } else if (ind == '1') {
+            this.getUserInOrg(this.selectOrgID)
+            this.SearchShowOrNot = false
+        } else if (ind == '3') {
+            this.SearchShowOrNot = false
+            this.getLabelInGroup(this.selectTab)
         } else {
             this.SearchShowOrNot = false
+            this.getLabelInKind(this.selectKind)
         }
     }
 }
