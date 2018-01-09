@@ -149,7 +149,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 "email": "",
                 "loginname": "",
                 "mobile": "",
-                "password": "zork.8888",
+                "password": "123456",
                 "sessionID": "",
                 "sex": "",
                 "telphone": "",
