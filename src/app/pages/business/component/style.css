@@ -107,14 +107,14 @@
     margin: 8px
 }
 .legends{
-    font-size: initial;
-    margin-bottom: 24px;
-    padding: 6px;
+       margin-bottom: 24px;
     text-indent: 10px;
     position: relative;
-    top: 16px;
-    border-top: 1px solid #ccc;
     font-weight: 540;
+    height: 38px;
+    line-height: 38px;
+    background-color: white;
+    border-bottom: #eee 1px solid;
 }
 .chooseIcon{
     border: 3px solid #0077D2
@@ -172,8 +172,15 @@ td{
     cursor:pointer;zoom: 42%;position: absolute;right:80px;
 }
 .modal-div{
-    box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.17);
-    margin-bottom:10px
+       min-height: 200px;
+    width: 100%;
+    margin-bottom: 24px;
+    position: relative;
+    background: #FFFFFF;
+    box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);
+    color: black;
+    padding-bottom: 10px;
+    
 }
 .modal-div-title{
     box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: larger;
@@ -222,13 +229,14 @@ td{
 /*细节modal*/
 .detail-modal{
     text-align: center;
-    margin: 10px auto;
+    margin: 0px auto 24px;
     font-size: medium;
     padding-top: 10px;
     padding-bottom: 10px;
-    width: 80%;
+    width: 100%;
     background: #FFFFFF;
     box-shadow: 0px 1px 6px 0 rgba(0, 0, 0, 0.15);
+    overflow-x: auto
 }
 thead{
     background: #F9F9F9;

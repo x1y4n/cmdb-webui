@@ -71,7 +71,7 @@ th{
             border:1px solid #c2cad8;
             padding:4px;
             position:absolute;
-            z-index: 20000;
+            z-index: 9999999;
             background: #fff;
             width:200px
         }

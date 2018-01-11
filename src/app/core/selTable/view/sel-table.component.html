@@ -1,4 +1,4 @@
-<div class="portlet-body" style="padding:10px">
+<div class="portlet-body" style="padding:10px;">
     <div style="float:left" class="input-group" (mouseleave)="fade()">
         <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> {{data.ralationshipTypeName}}({{data.ralationshipModule}})</span>
         <div class='mr'>
@@ -27,12 +27,12 @@
         <table style="margin-top:5px;float:left" *ngIf='selectData && selectData.length>0'>
             <tbody>
                 <tr>
-                    <th></th>
+                    <th style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;width:50px">操作</th>
                     <th style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;" *ngFor='let th of allTh'>{{th}}</th>
                 </tr>
-                <tr *ngFor='let sel of selectData;let i= index' (dblclick)='showDetail(sel)' title="双击查看实例详情" style="cursor:pointer">
-                    <td> <img style="cursor:pointer;zoom: 42%" (click)='remove(i,sel)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"></td>
-                    <td *ngFor='let th of allTh'> {{sel[th]}}</td>
+                <tr *ngFor='let sel of selectData;let i= index' (dblclick)='showDetail(sel)' style="cursor:pointer">
+                    <td style="font-size: small;"> <img style="cursor:pointer;zoom: 42%" (click)='remove(i,sel)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"></td>
+                    <td style="font-size: small;" *ngFor='let th of allTh' [title]='sel[th]'> {{sel[th]}}</td>
                 </tr>
             </tbody>
         </table>

@@ -139,13 +139,13 @@ export class SelTableComponent implements OnInit, OnChanges {
     }
     search(str?: any) {
         if (str != undefined && str.length != 0) {
-            let ins = new Array
-            ins = this.data.instance
-            let ins2 = new Array
-            ins2 = ins.filter((val: any) => {
+            let ins = new Object
+            ins = this.data
+            let ins2 = new Object
+            ins2['instance'] = ins['instance'].filter((val: any) => {
                 return val['名称'].toUpperCase().indexOf(str.toUpperCase()) != -1;
             })
-            this.dataShown.instance = ins2
+            this.dataShown = ins2
         } else {
             this.dataShown = this.data
         }
@@ -153,12 +153,14 @@ export class SelTableComponent implements OnInit, OnChanges {
 
     //双击展示改row详细信息 传ins信息给父 private_id  名称
     showDetail(data: any) {
-        let param = {
-            ID: data.private_id,
-            名称: data['名称'],
-            moduleID: data.private_moduleID
-        }
-        this.insChange.emit(param)
+        data.ID = data.private_id
+        data.moduleID = data.private_moduleID
+        // let param = {
+        //     ID: data.private_id,
+        //     名称: data['名称'],
+        //     moduleID: data.private_moduleID
+        // }
+        this.insChange.emit(data)
 
     }
 }
