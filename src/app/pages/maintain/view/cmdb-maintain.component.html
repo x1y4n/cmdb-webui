@@ -20,14 +20,14 @@
                         {{ navTab }} 
                     </a>
                 </li>
-                <div *ngIf="isGroupMember" (click)="resertAdding(2)"  data-toggle="modal" data-target="#addMaintainGroupModal" style="margin-left:85%; color:#2D7AFF; width: 100px; ">
+                <div *ngIf="isGroupMember && selected == 0" (click)="resertAdding(2)"  data-toggle="modal" data-target="#addMaintainGroupModal" style="margin-left:85%; color:#2D7AFF; width: 100px; ">
                     <img style="padding-right:10px;zoom:30%; " src="../../../../../src/assets/img/lm/weihuzuguanli.png">
                     维护组管理
                 </div>
             </ul>
         </div>
     </div>
-    <div *ngIf="!isDetail" style="width:100%;" [style.height.px]="100+(pageHeight*0.5+20)*(maintainGroups.length%4>0?maintainGroups.length/4+1:maintainGroups.length/4)" >
+    <div *ngIf="!isDetail && selected == 0" style="width:100%;" [style.height.px]="100+(pageHeight*0.5+20)*(maintainGroups.length%4>0?maintainGroups.length/4+1:maintainGroups.length/4)" >
         <div class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index" [style.height.px]="pageHeight*0.5" [style.marginLeft.px]="i % 4 ==0 ? 0 :20" (click)="showGroupDetail(maintainGroup.maintainGroupID)">
             <div class="maintain-group-info1" [style.height.px]="pageHeight*0.1" [style.paddingTop.px]="pageHeight*0.04">{{maintainGroup.groupName}}</div>
             <div [style.height.px]="pageHeight*0.09" [style.paddingTop.px]="pageHeight*0.03">
@@ -49,7 +49,7 @@
         </div>
         <div style="height:100px; width:100%; background:#F0F2F5; float:left;"></div>
     </div>   
-    <div *ngIf="isDetail" class="divShadow" style="float:left;width:22%;height: 66%;margin-top: 20px;margin-right: 24px; background-color: #ffffff">
+    <div *ngIf="isDetail  && (selected == 0 || selected == 1)" class="divShadow" style="float:left;width:22%;height: 66%;margin-top: 20px;margin-right: 24px; background-color: #ffffff">
         <div style="overflow-y:auto;height:100%;overflow-x:hidden">
             <div class="page-sidebar-wrapper" style="height:100%">
                 <div class="page-sidebar" style="width: 100%;background-color:#ffffff;overflow-y: auto;">
@@ -112,7 +112,7 @@
             </div>
         </div>
         <div *ngIf="isDetail" style="float:left;width:74%;height:66%;margin-top: 20px; background-color: #ffffff">
-            <cmdb-maintain-table [maintainGroupID]='maintainGroupID' [isGroupMember]='isGroupMember' [tabInfo]='tabInfos' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>
+            <cmdb-maintain-table [selected]="selected" [maintainGroupID]='maintainGroupID' [isGroupMember]='isGroupMember' [tabInfo]='tabInfos' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>
         </div>    
 </div>
 
@@ -133,33 +133,17 @@
 			</div>
 			<div class="modal-body">
                 <div class="row" style="margin-bottom:10px;">
-					<div class="col-md-3 modal-text">维护组名称：</div>
-					<div class="col-md-9 ant-form-item-required" style="padding:0;">
+					<div class="col-md-3 modal-text ant-form-item-required">维护组名称：</div>
+					<div class="col-md-9" style="padding:0;">
                         <input placeholder="请输入维护组名称" [(ngModel)]="groupName"
                         name="keyword" style="width:85%;height:34px;"/>
                     </div>
 				</div>
-                <div class="row" *ngIf="isSubmit==1||isSubmit==3" style="margin-bottom:10px;">
-					<div class="col-md-3 modal-text"></div>
-					<div class="col-md-9" style="color:red; padding:0;">
-                    维护组名称不能为空
-                    </div>
-				</div>
                 <div class="row" style="margin-bottom:10px;">
-					<div class="col-md-3 modal-text">管理员：</div>
-					<div class="col-md-9 ant-form-item-required" style="padding:0;">
+					<div class="col-md-3 modal-text ant-form-item-required">管理员：</div>
+					<div class="col-md-9" style="padding:0;">
                         <div style="width:85%; float: left;">
-                            <select id="select2-single" class="form-control select2-multiple" multiple>
-                                <!--<option value="" ></option>-->
-                                <!--<ng-container *ngFor="let userItem of userList">
-                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
-                                        <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
-                                    </ng-container>
-                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')==-1">
-                                        <option  value="{{userItem.id}}">{{userItem.username}}</option>
-                                    </ng-container>
-                                </ng-container> 
-                                <select id="select2-multiple1" class="form-control select2-multiple" multiple>-->
+                            <select id="select2-multiple3" class="form-control select2-multiple">
                                 <ng-container *ngFor="let userItem of userList">
                                     <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
                                         <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
@@ -170,12 +154,6 @@
                                 </ng-container> 
                             </select>
 					    </div>
-                    </div>
-				</div>
-                <div class="row" *ngIf="isSubmit==2||isSubmit==3" style="margin-bottom:10px;">
-					<div class="col-md-3 modal-text"></div>
-					<div class="col-md-9" style="color:red; padding:0;">
-                    维护组管理员不能为空
                     </div>
 				</div>
                 <div class="row" style="margin-bottom:10px;">
@@ -209,10 +187,10 @@
                             <select id="select2-multiple2" class="form-control select2-multiple" multiple>
                                 <ng-container *ngFor="let labelItem of labelList">
                                     <ng-container *ngIf="selectLabelList && selectLabelList.indexOf(labelItem.labelName+'')>-1">
-                                        <option selected value="{{labelItem.labelName}}" >{{labelItem.labelName+'('+labelItem.labelKind+')'}}</option>
+                                        <option selected value="{{labelItem.labelID}}" >{{labelItem.labelName+'('+labelItem.labelKind+')'}}</option>
                                     </ng-container>
                                     <ng-container *ngIf="selectLabelList && selectLabelList.indexOf(labelItem.id+'')==-1">
-                                        <option  value="{{labelItem.labelName}}">{{labelItem.labelName+'('+labelItem.labelKind+')'}}</option>
+                                        <option  value="{{labelItem.labelID}}">{{labelItem.labelName+'('+labelItem.labelKind+')'}}</option>
                                     </ng-container>
                                 </ng-container> 
                             </select>
@@ -230,12 +208,12 @@
 					<div class="col-md-3 modal-text">是否审核：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed==true"/></div><div>新配置审批</div></div>
-                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed==true"/></div><div>配置变更通知</div></div>
+                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed==true"/></div><div>配置变更审核</div></div>
                     </div>
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button id="top_save" type="button" class="btn btn-default" data-dismiss="modal"  (click)="addMaintainGroup()" style="color:#ffffff;background-color:#0077D2">保存</button>
+				<button id="top_save" type="button" class="btn btn-default"  data-dismiss="modal" (click)="addMaintainGroup()" style="color:#ffffff;background-color:#0077D2">保存</button>
                 <button id="top_close" type="button" class="btn btn-default" data-dismiss="modal" style="color:#ffffff;background-color:#0077D2">取消</button>
 			</div>
 		</div>

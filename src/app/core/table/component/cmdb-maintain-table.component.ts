@@ -39,6 +39,9 @@ export class CmdbMaintainTableComponent implements OnInit {
     tabInfo: string
     @Input()
     maintainGroupID: number;
+    //tab页切换维护组和我的资源，0显示维护组实例列表，1显示我的实例列表
+    @Input()
+    selected: number;
 
     //高级搜索input
     showSel: boolean = false
@@ -84,6 +87,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     selectedIndex: number = 0
     //新增或选择已有标签
     isAddLabel: boolean = true;
+    //显示删除提示框
+    showRemoveInstanceDiv: number = -10000;
     // //上传完后发送标记给父刷新table
     // @Output()
     // uploadFlag: EventEmitter<any> = new EventEmitter<any>()
@@ -195,8 +200,13 @@ export class CmdbMaintainTableComponent implements OnInit {
     getInstanceListByGroupID() {
         if (this.tabInfo && this.tabInfo != '') {
             this.getAllRow();
-            let url = 'maintainGroup/getInstanceListByGroupID.do?moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID + '&pageNum=' + Number(this.selectPage)
-            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch
+            let url = '';
+            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch;
+            if( this.selected == 0) {
+                url = 'maintainGroup/getInstanceListByGroupID.do?moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID + '&pageNum=' + Number(this.selectPage);
+            } else if ( this.selected == 1) {
+                url = 'maintainGroup/getInstanceListByGroupMember.do?moduleID=' + this.tabInfo + '&pageNum=' + Number(this.selectPage);
+            }
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 // data = {
                 //         "code": "000000",
@@ -301,6 +311,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         $('#windowMask').on('click',function(){
             $('#windowMask').remove();
             ngthis.showChangeLabelDiv = -1;
+            ngthis.showRemoveInstanceDiv = -10000;
         })
     }
     //点击×图标
@@ -329,7 +340,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //根据input框输入值获取自定义标签列表中的匹配项
     getLabelListByInput(event: any) {
-        if(event && event.code){
+        if(document.getElementById("subCustomLabelListDiv") && event && event.code){
             if(event.code == 'ArrowUp' && this.selectedIndex > 0){
                 this.selectedIndex -= 1;
                 document.getElementById("subCustomLabelListDiv").scrollTop -= 25;
@@ -344,6 +355,11 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.subCustomLabelList = [];
         this.customLabelList = [...this.tempcustomLabelList];
         if(this.newLabelName){
+            if(this.newLabelName.indexOf(",") >= 0){
+                this.newLabelName = "";
+                toastr["warning"]("实例标签名禁止使用逗号", "维护组管理");
+                return;
+            }
             for(let i in this.customLabelList){ 
                 if(this.customLabelList[i].labelName.indexOf(this.newLabelName)>=0){
                     for(let j in this.currentLable){
@@ -468,7 +484,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //申请加入维护组
     applyJoinGroup() {
-        let url = 'maintainGroup/applyJoinGroup.do?';
+        let url = 'maintainGroup/applyJoinGroup.do?maintainGroupID=' + this.maintainGroupID;
         let param = 'applyJoinReason=' + this.applyJoinReason;
         this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
             if (data["code"] == "000000") {
@@ -580,6 +596,20 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.getInstanceListByGroupID();
     }
 
+    //弹出删除实力确认框
+    clickRemoveInstanceButton(index: number) {
+        this.addWindowMask();
+        if(index != -1){
+            this.showRemoveInstanceDiv = index;
+        }else{
+            this.showRemoveInstanceDiv = -1;
+        }
+    }
+    cancelRemoveInstances() {
+        this.showRemoveInstanceDiv = -10000;
+        $('#windowMask').remove();
+    }
+
     //批量删除实例
     removeInstances(index: number) {
         let url = 'maintainGroup/removeInstances.do?maintainGroupID='+this.maintainGroupID
@@ -601,10 +631,17 @@ export class CmdbMaintainTableComponent implements OnInit {
                 }
             }
             param = 'instanceIDList=' + instanceIDs;
+            if(!instanceIDs){
+                toastr["error"]("请先勾选实例再删除", "提示：");
+                return;
+            }
         }
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
+                this.selmtID = [];
+                this.selectedInstanceList = [];
                 this.getInstanceListByGroupID();
+                this.cancelRemoveInstances();
                 toastr["success"]("删除实例成功", "提示：");
             } else {
                 toastr["error"](data['message'], "提示：");
@@ -619,6 +656,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //返回
     back() {
+        this.data = [];
         this.goBack.emit(false)
     }
 
@@ -633,7 +671,6 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.getInsRela()
         this.getTimeLineData()
         $('#rowDetail').modal('show')
-
     }
 
     //获取模型下数据
@@ -642,11 +679,9 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.attrData = data['data'];
-
             } else {
                 toastr["error"](data['message'], '提示：');
             }
-
         });
     }
 
@@ -668,13 +703,10 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.InsRela = data['data']
-
             } else {
                 toastr["error"](data['message'], '提示：');
-
             }
         })
-
     }
 
     //根据模型id查实例
@@ -683,12 +715,10 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.insAttrData = data['data']['resultSet'][0]
-
             } else {
                 toastr["error"](data['message'], '提示：');
             }
         })
-        // console.log(this.relaIns)
     }
 
     uploadFlag(flag: any) {
@@ -708,9 +738,6 @@ export class CmdbMaintainTableComponent implements OnInit {
             }
         })
     }
-
-
-
 
     //双击进去
     //获取所有关系分组
@@ -782,13 +809,10 @@ export class CmdbMaintainTableComponent implements OnInit {
                         }
                     }
                 }
-
             } else {
                 toastr["error"](data['message'], '提示：');
-
             }
         })
-
     }
 
     //获取模型下数据 获取th
@@ -798,20 +822,14 @@ export class CmdbMaintainTableComponent implements OnInit {
             if (data["code"] == "000000") {
                 this.attrData = data['data'];
                 if (relaID != undefined) {
-
                     let obj = {}
                     this.allTh[relaID] = data['data']
                 }
-
             } else {
                 toastr["error"](data['message'], '提示：');
             }
-
         });
-        // this.data = data['data'];
     }
-
-
 
     //根据模型id查实例
     findInsByIds(moduleID: string, insID: string, relaID: string) {
@@ -823,9 +841,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 toastr["error"](data['message'], '提示：');
             }
         })
-        // console.log(this.relaIns)
     }
-
 
     //返回记住顺序
     backIns() {
@@ -849,23 +865,9 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     }
 
-
-
-    showDetails(row: any) {
-        // this.showDetail.emit(row)
-
-    }
-
-  
-    //认领过滤
-    maintainChange() {
-        // this.maintChange.emit(this.maintain)
-    }
-
     //移交选中的row
     checkRow(instanceID: any, i: number) {
         this.selmtIDs(instanceID, i)
-
     }
     //获取待移交id arr
     selmtIDs(id: string, index: number) {
@@ -932,7 +934,8 @@ export class CmdbMaintainTableComponent implements OnInit {
                 if (data['code'] == '000000') {
                     this.getInstanceListByGroupID();
                     toastr["success"]('移交成功', '提示：');
-                    this.selmtID = []
+                    this.selmtID = [];
+                    this.selectedInstanceList = [];
                 } else {
                     toastr["error"](data['message'], "提示：");
                 }
