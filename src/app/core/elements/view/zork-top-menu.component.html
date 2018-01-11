@@ -1,0 +1,102 @@
+<div class="hor-menu pull-right" style="margin-right:50px">
+    <ul class="nav navbar-nav">
+        <li class="classic-menu-dropdown" routerLinkActive="active">
+            <a data-hover="megamenu-dropdown" data-close-others="true">
+                <!--<img class="img-circle" src="/zorkdata/src/assets/layouts/layout/img/avatar.png" />-->
+                <!--<span class="username username-hide-on-mobile"> {{trueName}} </span>-->
+                <span class="glyphicon glyphicon-user"></span>
+            </a>
+            <ul class="dropdown-menu pull-right">
+                <li>
+                    <a (click)="checkoutlog()">
+                        <i class="icon-key"></i>注销退出
+                    </a>
+                </li>
+                <li>
+                    <a href="#responsive" data-toggle="modal">
+                        <i class="icon-user"></i>修改密码
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <!--<li class="classic-menu-dropdown" routerLinkActive="active">
+            <a data-hover="megamenu-dropdown" data-close-others="true">
+                <i class="glyphicon glyphicon-cog"></i>
+            </a>
+            <ul class="dropdown-menu pull-right">
+                <li>
+                    <a >
+                        <i class="icon-docs"></i>应用程序
+                    </a>
+                </li>
+                <li>
+                    <a>
+                        <i class="icon-docs"></i>用户管理
+                    </a>
+                </li>
+                <li class="dropdown-submenu" routerLinkActive="active">
+                    <a>
+                        <i class="icon-docs"></i>系统
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a>
+                                <i class="icon-docs"></i>系统信息
+                            </a>
+                        </li>
+                        <li>
+                            <a>
+                                <i class="icon-docs"></i>系统配置
+                            </a>
+                        </li>
+                        <li>
+                            <a>
+                                <i class="icon-docs"></i>检测信息
+                            </a>
+                        </li>
+                        <li>
+                            <a>
+                                <i class="icon-docs"></i>运行日志
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </li>-->
+    </ul>
+</div>
+<!--修改密码模态框-->
+<div id="responsive" class="modal fade" style="display:none;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h4 class="modal-title">Change Password</h4>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-danger" style="display:none;">
+                    <button type="button" class="close" data-close="alert" (click)="closeAlert()"></button>
+                    <span> {{error}}. </span>
+                </div>
+                <div class="row">
+                    <div class="col-md-1">
+                    </div>
+                    <div class="col-md-10">
+                        <h4>修改密码 </h4>
+                        <p>
+                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="原密码..." [(ngModel)]="oldpassword" name="oldpassword"></p>
+                        <p>
+                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="新密码..." [(ngModel)]="newpassword" name="newpassword"></p>
+                        <p>
+                            <input type="password" class="form-control todo-taskbody-tasktitle" placeholder="确认密码..." [(ngModel)]="new2password" name="new2password"></p>
+                    </div>
+                    <div class="col-md-1">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn green" (click)="modifypassword()">确认修改</button>
+            </div>
+        </div>
+    </div>
+</div>
