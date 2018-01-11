@@ -1,0 +1,123 @@
+import { Component, OnInit, Renderer, EventEmitter, Input, Output } from '@angular/core';
+import { Router } from '@angular/router';
+import { CmdbService } from '../../service/cmdb-service.service';
+declare var config: any;
+declare var cookie: any;
+declare var Base64: any;
+declare var md5: any;
+@Component({
+
+    selector: 'zork-login',
+    templateUrl: './../view/zork-login.component.html',
+    host: { '(document:keyup)': 'onkey($event)' },   //监听页面的keyup事件
+})
+export class ZorkLoginComponent implements OnInit {
+    username: string = "";
+    password: string = "";
+    remember: any = false;
+    ishide: string = "";
+    error: string;
+    data: any;
+    user: any;
+    checklogin: any
+
+    @Output()
+    login: EventEmitter<boolean> = new EventEmitter<boolean>()
+    constructor(private service: CmdbService, private router: Router, private renderer: Renderer) {
+    }
+
+    ngOnInit() {
+        //显示上次的登陆信息
+        this.remember = false//new cookie().getCookieValue("remember") == '' ? false : new cookie().getCookieValue("remember");
+        this.username = new Base64().decode(new cookie().getCookieValue("loginuser"));
+        this.password = new Base64().decode(new cookie().getCookieValue("loginpass"));
+        console.log(this.username)
+    }
+
+    onkey(event: any) {
+        if (event.keyCode == 13) {
+            this.validationlogin();
+        }
+    }
+
+    validationlogin() {
+        if (this.username == '') {
+            this.error = "请输入用户名.";
+            this.openAlert();
+            document.getElementsByName("username")[0].focus();
+            return false;
+        }
+        if (this.password == '') {
+            this.error = "请输入密码.";
+            this.openAlert();
+            document.getElementsByName("password")[0].focus();
+            return false;
+        }
+
+        if (this.username.length > 0 && this.password.length > 0) {
+            this.setlogin();
+        }
+    }
+
+    setlogin() {
+        if (this.remember == true || this.remember == "true") {
+            new cookie().setCookie("loginuser", new Base64().encode(this.username), (7 * 24) * 60, "/");
+            new cookie().setCookie("loginpass", new Base64().encode(this.password), (7 * 24) * 60, "/");
+            new cookie().setCookie("remember", this.remember, (7 * 24) * 60, "/");
+        } else {
+            new cookie().deleteCookie("loginuser", "/");
+            new cookie().deleteCookie("loginpass", "/");
+            new cookie().deleteCookie("remember", "/");
+        }
+        let url = "user/login.do";
+        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password);
+        this.service.getloginInfo(url, false).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.data = data["data"];
+                new cookie().setCookie("roles", this.data["roles"], 30, "/");
+                new cookie().setCookie("userID", new Base64().encode((String)(this.data["id"])), 30, "/");
+                new cookie().setCookie("userName", new Base64().encode(this.data["loginname"]), 30, "/");
+                new cookie().setCookie("trueName", new Base64().encode(this.data["username"]), 30, "/");
+
+                //向routing 路由配置中/index传参UserID，并跳转
+                let link = ['/main', this.data["id"]];
+                this.router.navigate(link);
+
+            } else {
+                this.error = data["message"];
+                this.openAlert();
+            }
+        });
+
+
+        //为不在内网情况也能进入主菜单页面，暂时启用
+        //************************************************************************** */
+        // this.user = { "userID": "userID", "userName": "userName", "trueName": "trueName" }; 33
+        // console.log(this.user["userID"] + "--" + this.user["userName"] + "--" + this.user["trueName"]);
+
+        // new cookie().setCookie("userID", new Base64().encode("" + this.user["userID"]), 30, "/");
+        // new cookie().setCookie("userName", new Base64().encode(this.user["userName"]), 30, "/");
+        // new cookie().setCookie("trueName", new Base64().encode(this.user["trueName"]), 30, "/");
+
+        // //向routing 路由配置中/index传参UserID，并跳转
+        // let link = ['/main', this.user["userID"]];
+        // this.router.navigate(link);
+        //************************************************************************** */
+        //为不在内网情况也能进入主菜单页面，暂时启用
+
+    }
+
+    getUrl() {
+        return config.bizpcServer;
+    }
+
+    closeAlert() {
+        var alertInfo = document.getElementsByClassName("alert alert-danger");
+        this.renderer.setElementStyle(alertInfo[0], "display", "none");
+    }
+    openAlert() {
+        var alertInfo = document.getElementsByClassName("alert alert-danger");
+        this.renderer.setElementStyle(alertInfo[0], "display", "");
+    }
+
+}

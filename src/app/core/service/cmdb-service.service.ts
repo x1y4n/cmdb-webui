@@ -179,7 +179,7 @@ export class CmdbService {
         // headers.append("Cookie", 'JSESSIONID=' + this.session);
         return this.http
             // .get(config.mockServer + url + '')
-            .get(config.webServer + url, { headers: headers, withCredentials: true })
+            .get(config.webServer + encodeURI(url), { headers: headers, withCredentials: true })
             // .map(response=>{
             //     console.log(response)
             // })
@@ -211,7 +211,7 @@ export class CmdbService {
         var headers = new Headers();
         headers.append("Content-Type", "application/x-www-form-urlencoded");
         // headers.append("Cookie", 'JSESSIONID=' + this.session);
-        return this.http.post((config.webServer + url), params, { headers: headers, withCredentials: true })
+        return this.http.post((config.webServer + encodeURI(url)), encodeURI(params), { headers: headers, withCredentials: true })
             .map(response => this.loginError(response))
             .catch(this.handleError);
     }

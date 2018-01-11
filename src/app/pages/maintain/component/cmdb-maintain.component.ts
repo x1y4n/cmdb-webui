@@ -6,9 +6,6 @@ import { Subscription } from 'rxjs/Subscription';
 import { NgSwitch } from '@angular/common';
 import { Observable } from 'rxjs/Observable';
 import { CmdbMaintainTableComponent } from '../../../core/table/component/cmdb-maintain-table.component'
-import { CmdbGuageComponent } from '../../../core/chart/component/cmdb-guage.component'
-import { CmdbPieChartComponent } from '../../../core/chart/component/cmdb-pie-chart.component'
-import { CmdbFullPieChartComponent } from '../../../core/chart/component/cmdb-fullpie-chart.component'
 import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
@@ -118,6 +115,11 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
 
     showOrNot(index: number) {
         this.selected = index;
+        if(this.selected == 0 || this.selected == 1){
+            this.isDetail = true;
+        }else {
+            this.isDetail = false;
+        }
     }
 
     getMaintainGroupList() {
@@ -163,6 +165,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     }
     resertAdding(index: number) {
         if(index == 1){
+            $("#select2-multiple3").val("").trigger('change')
+            $("#select2-multiple1").val("").trigger('change')
+            $("#select2-multiple2").val("").trigger('change')
             this.isEditGroup = '新建维护组';
             this.isSubmit = 0;
             ComponentsSelect2.init();
@@ -180,10 +185,21 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                     this.isSubmit = 0;
                     ComponentsSelect2.init();
                     //恢复初始值
-                    console.log(this.maintainGroups[i].groupManagerID)
-                    $("#select2-single").val(this.userList[0].id).trigger('change');
-                    $("#select2-multiple1").val(this.userList[0].id).trigger('change')
-                    $("#select2-multiple2").val(this.labelList[0].labelID).trigger('change')
+                    $("#select2-multiple3").val(this.maintainGroups[i].groupManagerID).trigger('change');
+                    let tempUserArray: Array<any> = [];
+                    if(null != this.maintainGroups[i].userList && this.maintainGroups[i].userList.length>0){
+                        this.maintainGroups[i].userList.forEach(function(e: any){
+                            tempUserArray.push(e.id);
+                        });
+                    }
+                    $("#select2-multiple1").val(tempUserArray).trigger('change');
+                    let tempLabelArray: Array<any> = [];
+                    if(null != this.maintainGroups[i].labelList && this.maintainGroups[i].labelList.length>0){
+                        this.maintainGroups[i].labelList.forEach(function(e: any){
+                            tempLabelArray.push(e.labelID);
+                        });  
+                    }
+                    $("#select2-multiple2").val(tempLabelArray).trigger('change');
                     this.groupName = this.maintainGroups[i].groupName;
                     this.groupManagerID = this.maintainGroups[i].groupManagerID;
                     this.groupDescription = this.maintainGroups[i].groupDescription;
@@ -198,7 +214,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }
     }
     addMaintainGroup() {
-        let selectData = $("#select2-single").select2("data");
+        let selectData = $("#select2-multiple3").select2("data");
         if(selectData.length > 0){
             this.groupManagerID = selectData[0].id;
         } 
@@ -207,12 +223,18 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }
         if(!this.groupName && this.groupManagerID){
             this.isSubmit = 1;
+            toastr["warning"]("维护组名称不能为空", "维护组管理");
+            return;
         }
         if(this.groupName && !this.groupManagerID){
             this.isSubmit = 2;
+            toastr["warning"]("维护组管理员不能为空", "维护组管理");
+            return;
         }
         if(!this.groupName && !this.groupManagerID){
             this.isSubmit = 3;
+            toastr["warning"]("维护组名称和管理员不能为空", "维护组管理");
+            return;
         }
         this.selectUserList = $("#select2-multiple1").select2("data");
         this.selectLabelList = $("#select2-multiple2").select2("data"); 
@@ -243,22 +265,25 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.maintainGroupInfo["newCIReviewed"] = this.newCIReviewed ? 1 : 0;
         this.maintainGroupInfo["cIChangeReviewed"] = this.cIChangeReviewed ? 1 : 0;
         if(this.isSubmit == 0){
-            if(this.isEditGroup = '新建维护组'){
+            if(this.isEditGroup == '新建维护组'){
                 let url = 'maintainGroup/addMaintainGroup.do?';
                 let param = "maintainGroupInfo="+JSON.stringify(this.maintainGroupInfo);
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
+                        this.getMaintainGroupList();
                         toastr["success"]("新建维护组成功", "新建维护组");
                     }else {
                         toastr["error"](data['message'], "新建维护组")
                     }
                 })
             }
-            if(this.isEditGroup = '维护组管理'){
-                let url = 'maintainGroup/modifyMaintainGroup.do?maintainGroupID=' + this.maintainGroupID;
+            if(this.isEditGroup == '维护组管理'){
+                this.maintainGroupInfo["maintainGroupID"] = this.maintainGroupID;
+                let url = 'maintainGroup/modifyMaintainGroup.do?';
                 let param = "maintainGroupInfo="+JSON.stringify(this.maintainGroupInfo);
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
+                        this.getMaintainGroupList();
                         toastr["success"]("维护组修改成功", "维护组管理");
                     }else {
                         toastr["error"](data['message'], "维护组管理")

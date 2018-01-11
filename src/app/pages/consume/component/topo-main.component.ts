@@ -77,7 +77,7 @@ export class TopoMainComponent implements OnInit {
             type: 'POST',
             xhrFields:{withCredentials:true},
             url: config.webServer+'consumeGraph/queryConsumeGraph.do',
-            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted},
+            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":7 },
             success: function (data:any) {
                 if(data.data.code="000000"){
                 ngthis.topoGraphs = data.data.resultSet;

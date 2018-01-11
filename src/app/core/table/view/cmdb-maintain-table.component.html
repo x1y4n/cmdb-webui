@@ -14,39 +14,54 @@
         <div id="multiConditionSearch" style="margin-top: 16px; float:left; padding: 6px; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.2px;" (click)='multiSelect()'>
             高级搜索
         </div>
-        <div *ngIf="isGroupMember" style="margin-bottom:10px;float: right">
+        <div style="margin-bottom:10px;float: right">
             <div style="display:inline-block">
                 <div style="position: relative;top: 18px;width:5px">
                     <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
                 </div>
-                <img style="padding-left:10px;zoom:50%;border-left:1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
-                <img class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
-                    src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
-                <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
-                    <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
-                    <a style="margin-top: 5px;float: right;margin-right: 5px;" *ngIf='upFile' class="btn btn-sm blue-btn" (click)="uploadfile()">上传 </a>
-                    <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn btn-sm blue-btn" (click)="disUploadBtn()">取消 </a>
-                </div>
-                <img style="cursor:pointer;zoom:50%" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
-                <img class="resertMaintainGroup" (mouseup)='resertMaintainGroup()' (mousedown)='setModalTarget()' data-toggle="modal" data-target="#resertMaintainGroup" style="padding-left: 10px; cursor: pointer; zoom: 100%; border-left: 1px solid #2D7AFF;"
-                    src="../../../../../src/assets/img/lm/yijiao btn.png">
-                <img class="" (click)='removeInstances(-1)' style="padding-left: 5px; cursor: pointer; zoom: 50%;margin-right: 20px;"
-                src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                <button type="button" class="blue-btn" (click)='addInstanceWithinGroup()'>
-                    <img style="zoom: 25%; margin:0 10px 5px 10px; " src="../../../../../src/assets/img/lm/add.png">
-                    新增实例
-                </button>
-                <button type="button" class="blue-btn" (click)='back()'>返回</button>
-                <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height:fit-content;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
-                    <!--移交时选择所属维护圈-->
-                    <ul style="padding:0px; margin-bottom: 0px" id="mainM">
-                        <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
-                    </ul>
+                <div  *ngIf="isGroupMember">
+                    <img style="padding-left:10px;zoom:50%;border-left:1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
+                    <img class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
+                        src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
+                    <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
+                        <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
+                        <a style="margin-top: 5px;float: right;margin-right: 5px;" *ngIf='upFile' class="btn btn-sm blue-btn" (click)="uploadfile()">上传 </a>
+                        <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn btn-sm blue-btn" (click)="disUploadBtn()">取消 </a>
+                    </div>
+                    <img style="cursor:pointer;zoom:50%" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
+                    <img class="resertMaintainGroup" (mouseup)='resertMaintainGroup()' (mousedown)='setModalTarget()' data-toggle="modal" data-target="#resertMaintainGroup" style="padding-left: 10px; cursor: pointer; zoom: 100%; border-left: 1px solid #2D7AFF;"
+                        src="../../../../../src/assets/img/lm/yijiao btn.png">
+                    <img class="" (click)='clickRemoveInstanceButton(-1)' style="padding-left: 5px; cursor: pointer; zoom: 50%;margin-right: 20px;"
+                    src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                    <button type="button" class="blue-btn" (click)='addInstanceWithinGroup()'>
+                        <img style="zoom: 25%; margin:0 10px 5px 10px; " src="../../../../../src/assets/img/lm/add.png">
+                        新增实例
+                    </button>
+                    <button *ngIf="selected == 0" button type="button" class="blue-btn" (click)='back()'>返回</button>
+                    <div *ngIf='showRemoveInstanceDiv==-1' style="position: fixed !important; z-index:10001; margin-left:136px;">
+                        <div style="height: 18px; margin-top:-20px;"><div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div></div>
+                        <div style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-300px; margin-top:-180px; padding:20px; height: 200px; width: 300px;">
+                            <div style="float:left; width: 100%; padding:10px 10px 10px 100px;">
+                                <img style="zoom:100%;" src="../../../../../src/assets/img/lm/danger icon.png">
+                            </div>
+                            <div (click)="clearList()" style="float:left; margin:20px 0 20px 50px; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">确定要删除选中配置吗？</div>
+                            <div (click)="clearList()" style="float:left; height:36px; width:100%; ">
+                                <button type="button" class="btn btn-default" (click)="removeInstances(-1)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:20px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">确定</button>
+                                <button type="button" class="btn btn-default" (click)="cancelRemoveInstances(-1)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height:fit-content;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
+                        <!--移交时选择所属维护圈-->
+                        <ul style="padding:0px; margin-bottom: 0px" id="mainM">
+                            <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
             <div style="clear:both"></div>
         </div>
-        <div *ngIf="!isGroupMember" style="margin-top: 16px; float: right">
+        <div *ngIf="!isGroupMember && selected == 0" style="margin-top: 16px; float: right">
             <button type="button" class="blue-btn" data-toggle="modal" data-target="#applyJoinGroupModal" style="width:81px;">
                 申请加入
             </button>
@@ -81,11 +96,11 @@
                         <ng-container *ngIf='name=="标签"'>
                             <div *ngFor='let label of row[name]' style="float: left; background: #2D7AFF; margin: 2px; padding: 0 10px 0 10px; border-radius: 100px !important; height:25px; line-height:25px; text-align:center; font-size: 12px; color: #FFFFFF; letter-spacing: 0.17px;">{{label['labelName']}}</div>
                             <div style="float: left; ">
-                                <img *ngIf="showLableButtonIndex==i" style="zoom:30%;" (click)="changeLable(row[name],i)" src="../../../../../src/assets/img/lm/biaoqianbijian.png">
+                                <img *ngIf="showLableButtonIndex==i && isGroupMember" style="zoom:30%;" (click)="changeLable(row[name],i)" src="../../../../../src/assets/img/lm/biaoqianbijian.png">
                                 <img *ngIf="showLableButtonIndex!=i" style="zoom:30%;" src="../../../../../src/assets/img/lm/kongbai.png">
                                 <div *ngIf='showChangeLabelDiv==i' style="position: fixed !important; z-index:10001;">
-                                    <div style="height: 12px; "><div style="float:left; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top:none; border-bottom:  12px solid #FFFFFF; "></div></div>
-                                    <div style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-20px; padding:20px; width: 376px;">
+                                    <div style="height: 18px; margin-left:-12px; margin-top:-14px; "><div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div></div>
+                                    <div style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-388px; margin-top:-186px; padding:20px; width: 376px;">
                                         <div style="float:left; background:#F9F9F9; width: 328px; padding:10px;">
                                             <div *ngFor="let label2 of currentLable,let i=index"  style="background: #2D7AFF; margin: 2px; padding: 0 10px 0 10px; border-radius: 100px !important; float: left; height:25px; line-height:25px; text-align:center; font-size: 12px; color: #FFFFFF; letter-spacing: 0.17px;">
                                                 {{label2.labelName}}
@@ -106,7 +121,7 @@
                                         </div>
                                         <div (click)="clearList()" style="float:left; margin:20px 0 20px 0; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">按Enter键添加新标签</div>
                                         <div (click)="clearList()" style="float:left; height:36px; width:100%; ">
-                                            <button type="button" class="btn btn-default" (click)="saveInstanceLabel(data[i].InstanceID)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">保存</button>
+                                            <button type="button" class="btn btn-default" (click)="saveInstanceLabel(data[i].InstanceID)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:10px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">保存</button>
                                             <button type="button" class="btn btn-default" (click)="cancelSetInstanceLabel()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
                                         </div>
                                     </div>
@@ -116,8 +131,22 @@
                         <ng-container *ngIf='name!="标签"'>{{row[name]}}</ng-container>
                     </td>
                     <td *ngIf="isGroupMember">
-                        <button type="button" class="blue-btn" (click)='editInstance(i)' style="background:#4ECB73;  border:none;">编辑</button>
-                        <button type="button" class="blue-btn" (click)='removeInstances(i)' style="background:#F26363;  border:none;">删除</button>
+                        <div style="display: inline-block;"><button type="button" class="blue-btn" (click)='editInstance(i)' style="background:#4ECB73;  border:none;">编辑</button></div>
+                        <div style="display: inline-block;"><button type="button" class="blue-btn" (click)='clickRemoveInstanceButton(i)' style="background:#F26363;  border:none;">删除</button>
+                            <div *ngIf='showRemoveInstanceDiv==i' style="position: fixed !important; z-index:10001; margin-left: -9px; ">
+                                <div style="height: 18px; margin-top:-20px;"><div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div></div>
+                                <div style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-300px; margin-top:-180px; padding:20px; height: 200px; width: 300px;">
+                                    <div style="float:left; width: 100%; padding: 10px;">
+                                        <img style="zoom:100%;" src="../../../../../src/assets/img/lm/danger icon.png">
+                                    </div>
+                                    <div (click)="clearList()" style="float:left; margin:20px 0 20px 50px; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">确定要删除这个配置吗？</div>
+                                    <div (click)="clearList()" style="float:left; height:36px; width:100%; ">
+                                        <button type="button" class="btn btn-default" (click)="removeInstances(i)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:20px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">确定</button>
+                                        <button type="button" class="btn btn-default" (click)="cancelRemoveInstances()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </td>
                     <td *ngIf="!isGroupMember">
                         <button type="button" class="blue-btn" (click)='showDetails(row)'>查看</button>
