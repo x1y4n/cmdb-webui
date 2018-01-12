@@ -1610,93 +1610,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.insOrder = []
         this.selOptions = {}
         this.selRef = {}
-        // let url = 'ralationship/getModuleRalationshipList.do?selectedModuleID=' + this.tabInfos
-        // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-        //     if (data['code'] == '000000') {
-        //         this.editAttrInsRela = data['data']
-        //         for (let attIns of this.editAttrInsRela) {
-        //             let arr = []
-        //             if (attIns['instance'] == []) {
-        //                 this.saveInsArr[attIns['ralationshipID']] = ''
-        //                 attIns.instance = {
-        //                     data: {
-        //                         ID: ''
-        //                     }
-        //                 }
-
-        //             } else {
-        //                 for (let i = 0; i < attIns['instance'].length; i++) {
-        //                     arr[i] = attIns['instance'][i]['id']
-        //                     // attIns['instance']['data']['ID'] = attIns['instance'][i]['id']
-        //                     attIns.instance[i] = {
-        //                         data: {
-        //                             ID: attIns['instance'][i]['id']
-        //                         },
-        //                         name: attIns['instance'][i]['name'],
-        //                         ralationshipID: attIns['instance'][i]['ralationshipID']
-        //                     }
-        //                 }
-        //                 let id = attIns['ralationshipID']
-        //                 this.saveInsArr[id] = arr
-        //                 console.log(this.editAttrInsRela)
-        //             }
-        //         }
-        //     }
-        // })
-
-
-        //遍历出对应id下所有实例
-        // for (let i in this.relaData) {
-        //     let obj: object = {}
-        //     obj['id'] = this.relaData[i]['ralationshipID']
-        //     obj['name'] = this.relaData[i]['ralationshipModule']
-        //     this.findInsById(this.relaData[i]['ralationshipModuleID'], this.relaData[i]['ralationshipModule'], this.relaData[i]['ralationshipID'])
-        // }
-        // //遍历出所有关联模型的id和模型的1对V等关系。拿着id去查关联模型下所有实例,拿到实例的名字
-        // for (let i in this.relaData) {
-        //     let obj: object = {}
-        //     obj['id'] = this.relaData[i]['ralationshipID']
-        //     obj['name'] = this.relaData[i]['ralationshipModule']
-        //     this.findInsById(this.relaData[i]['ralationshipModuleID'], this.relaData[i]['ralationshipModule'], this.relaData[i]['ralationshipID'])
-        // }
-
-
-        // for (let i in this.data) {
-        //     this.editModuleIns[this.data[i]['instanceColumnName']] = []
-        //     if (this.data[i]['attributesType'] == 'OPTION') {
-        //         this.selOptions[this.data[i]['instanceColumnName']] = []
-        //     } else if (this.data[i]['attributesType'] == 'REFERENCE') {
-        //         this.selRef[this.data[i]['instanceColumnName']] = []
-        //     }
-        // }
-        // this.editModuleIns['instanceID'] = ''
-        // // this.selOptions[ins.instanceColumnName] = this.editModuleIns[ins.instanceColumnName]
-        // console.log(this.editModuleIns)
-
     }
 
-    //根据模型id查实例
-    findInsById(id: any, name: any, ralashipID: any) {
-        let url = 'instance/queryInstance.do?moduleID=' + id + '&pageSize=99999&pageNum=1'
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                var arr: any[] = []
-                for (let j in data['data']['resultSet']) {
-                    let obj: object = []
-                    obj['name'] = data['data']['resultSet'][j]['名称']
-                    obj['data'] = data['data']['resultSet'][j]
-                    obj['ralationshipID'] = ralashipID
-                    obj['moduleID'] = id
-                    arr[j] = obj
-                    obj = []
-                }
-                this.relaIns[name] = arr
-            } else {
-
-            }
-        })
-        console.log(this.relaIns)
-    }
+   
 
 
     //删除模型实例关系list
@@ -1912,7 +1828,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     if (arr['instance'].length > 0) {
                         let newArr = []
                         for (let insArr of arr['instance']) {
-                            //let param1 = curThis.findInsByIds(arr['ralationshipModuleID'], insArr['private_id'], arr.ralationshipID)
                             if (insArr['private_selected']) {
                                 newArr.push(insArr)
                             }
@@ -1933,18 +1848,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
 
-    //根据模型id查实例
-    // findInsByIds(moduleID: string, insID: string, relaID: string) {
-    //     let url = 'instance/queryInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&pageSize=99999&pageNum=1'
-    //     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-    //         if (data['code'] == '000000') {
-    //             this.selTableInfo[relaID] = data['data']['resultSet']
-    //         } else {
-    //             toastr["error"](data['message'], '提示：');
-    //         }
-    //     })
-    //     // console.log(this.relaIns)
-    // }
 
     //获取模型下数据 获取th
     getAttrData(moduleID: string, relaID?: string) {

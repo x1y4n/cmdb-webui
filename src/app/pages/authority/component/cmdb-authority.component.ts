@@ -170,10 +170,7 @@ export class CmdbAuthorityComponent implements OnChanges {
 
     }
     ngOnChanges() {
-        // this.getLabelInKind(this.selectKind)
-        // this.getLabelInGroup(this.selectTab)
-        // this.getInfoInRole(this.selectRole)
-        // this.getUserInOrg(this.selectOrgID)
+
     }
     //组织管理start
     //选择组织树节点 取当前组织下角色信息 传给子
@@ -191,31 +188,39 @@ export class CmdbAuthorityComponent implements OnChanges {
     newOrEditSys(ind: number) {
         this.saveNewOrEditSys = {}
         ind == 1 ? this.newOrEditSysState = '新建' : this.newOrEditSysState = '编辑'
-        if (ind == 1) {
-            this.saveNewOrEditSys = {
-                name: '',
-                organizationKind: '',
-                organizationCode: '',
-                parent: this.treeSelNode.id
-            }
+        console.log(this.treeSelNode)
+        if (JSON.stringify(this.treeSelNode) == "{}") {
+            toastr["warning"]('请先选择组织节点');
+            return
         } else {
-            this.saveNewOrEditSys = {
-                name: this.treeSelNode.text,
-                organizationKind: this.treeSelNode.original.organizationKind,
-                organizationCode: this.treeSelNode.original.organizationCode,
-                id: this.treeSelNode.id,
-                parent: this.treeSelNode.parent
+            $("#newOrEditSys").modal('show')
+            if (ind == 1) {
+                this.saveNewOrEditSys = {
+                    name: '',
+                    organizationKind: '',
+                    organizationCode: '',
+                    parent: this.treeSelNode.id
+                }
+            } else {
+                this.saveNewOrEditSys = {
+                    name: this.treeSelNode.text,
+                    organizationKind: this.treeSelNode.original.organizationKind,
+                    organizationCode: this.treeSelNode.original.organizationCode,
+                    id: this.treeSelNode.id,
+                    parent: this.treeSelNode.parent
+                }
             }
         }
     }
+
     saveSys() {
         let url = ''
         let param = ''
         if (this.saveNewOrEditSys.name == '') {
-            toastr["warning"]('组织名不可为空');
+            toastr["warning"]('组织名不可为空', '提示：');
             return
         } else if (this.saveNewOrEditSys.organizationCode == '') {
-            toastr["warning"]('组织编码不可为空');
+            toastr["warning"]('组织编码不可为空', '提示：');
             return
         }
         if (this.newOrEditSysState == '新建') {
@@ -230,13 +235,17 @@ export class CmdbAuthorityComponent implements OnChanges {
                 this.treeChange = Math.random()
                 this.saveNewOrEditSys = {}
                 $('#newOrEditSys').modal('hide')
-                toastr["success"]('保存成功');
+                toastr["success"]('保存成功', '提示：');
             } else {
                 toastr["error"](data.message, '提示：');
             }
         })
     }
     deleteSys() {
+        if (JSON.stringify(this.treeSelNode) == "{}") {
+            toastr['warning']('请先选择组织节点', '提示：')
+            return
+        }
         if (confirm('是否删除该组织')) {
             let url = 'authorityOrg/deleteOrganization.do?organizationID=' + this.treeSelNode.id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {

@@ -185,7 +185,7 @@
                                             <select class="form-control input-inline input-right3" [(ngModel)]='iconGroupID' (change)='getIcons()' name="iconGroupName">
                                                 <option *ngFor="let groupInfo of iconGroupInfo" [selected]="groupInfo['imageGroupID']==iconGrID" [value]="groupInfo['imageGroupID']"> {{groupInfo['imageGroupName']}} </option>
                                             </select>
-                                            <span class="span-input" style="display:inline-block;width:200px;position:relative;left: -130px"> 已选择图标：{{this.iconName}} </span>
+                                            <span class="span-input" style="display:inline-block;width:200px;position:relative;left: -110px"> 已选择图标：{{this.iconName}} </span>
                                         </div>
                                     </td>
                                 </tr>

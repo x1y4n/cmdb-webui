@@ -11,6 +11,7 @@ import { CmdbChartModule } from '../../core/chart/cmdb-chart.module';
 import { MultiselectModule } from '../../core/multiselect/multiselect.module';
 import { TimelineModule } from '../../core/timeline/timeline.module'
 
+
 @NgModule({
     imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, CmdbTableModule, CmdbChartModule, MultiselectModule, TimelineModule],
     exports: [CmdbStoreComponent],

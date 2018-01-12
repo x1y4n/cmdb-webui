@@ -28,12 +28,19 @@ export class CmdbAuthorityTableComponent implements OnInit {
     @Input()
     doShow: Array<boolean> = [false, false]
 
+    //是否显示序号
+    @Input()
+    showNum: boolean = true
+
     //编辑行的数据
     @Output()
     editRowData: EventEmitter<any> = new EventEmitter<any>()
     //删除行的数据
     @Output()
     removeRowData: EventEmitter<any> = new EventEmitter<any>()
+    //双击传递行数据
+    @Output()
+    showDetailChange: EventEmitter<any> = new EventEmitter<any>()
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -67,6 +74,10 @@ export class CmdbAuthorityTableComponent implements OnInit {
     //删除行
     removeRow(data: any) {
         this.removeRowData.emit(data)
+    }
+    //双击行
+    showDetails(data: any) {
+        this.showDetailChange.emit(data)
     }
 
 }
