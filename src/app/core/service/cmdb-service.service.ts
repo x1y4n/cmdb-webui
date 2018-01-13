@@ -110,13 +110,11 @@ export class CmdbService {
 
     //登陆过期跳转
     loginError(data: any) {
-        if (data._body.code != null) {
-            if (data._body.code == '000110') {
-                toastr["warning"]("登录已过期", "提示：");
-                this.router.navigate(["/", "login"]);
-            }
+        if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登陆！"}') {
+            toastr["warning"]("登录已过期", "提示：");
+            this.router.navigate(["/", "login"]);
         }
-        return data.json();
+        return
     }
 
     //登出时调用
