@@ -12,6 +12,7 @@ import { CmdbFullPieChartComponent } from '../../../core/chart/component/cmdb-fu
 import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
+import { CmdbAuthorityTableComponent } from '../../../core/table/component/cmdb-authority-table.component'
 enableProdMode();
 
 declare var $: any;
@@ -60,8 +61,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //表格数据
     data: Array<any> = []
-    //选中rowid name
-    selRowID: string = ''
+    //选中row name
     selRowName: string = ''
 
     //所有表头字段
@@ -83,8 +83,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     relaData: Array<any> = []
     //实例属性名称和值
     insAttrData: Array<any> = []
-    //detial显示rela 或 attr
-    attrOrRela: number = 0
+
     //实例关系
     InsRela: Array<any> = []
 
@@ -94,14 +93,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //所有关系分组
     allRelaGroup: Array<any> = []
-    //选中的row跳转实例详情
-    selModuleID: string = ''
-    insData: Array<any>[]
-    insOrder: Array<any> = []//记顺序
     ind: number = 0
-    selTableInfo: any = {}
-    allTh: any = []
-    newModuleInsRela: object = {}
     //新建模型实例tab页
     newModInsFlag: number = 1
 
@@ -114,6 +106,12 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     totalPage: number = 1
     pageLength: number = 10
     selectPage: number = 1
+
+
+    //保存结果
+    saveAllResult: Array<any> = []
+    //实例顺序名字
+    saveName: Array<any> = []
 
     ngOnInit() {
         this.getTree()
@@ -335,20 +333,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         }
     }
 
-    //子发送来的双击row的id
-    showDetail(row: any) {
-        this.selRowID = row.ModuleInstanceID
-        this.selRowName = row.ModuleName
-        console.log(this.selRowID)
-        this.attrOrRela = 0
-        this.getAttrData()
-        this.getAttrGroup()
-        this.findInsById()
-        this.getInsRela()
-        this.getTimeLineData()
-        $('#rowDetail').modal('show')
 
-    }
     //搜索关键字
     keyChange(keyChange: string) {
         this.keywords = keyChange
@@ -379,16 +364,74 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.curPage = 1
         this.getData()
     }
+    uploadFlag(flag: any) {
+        this.selectPage = 1
+        this.curPage = 1
+        this.getData()
+        this.getMaintainPie()
+        this.getLineCharts()
+
+    }
+
+
+
+    //点进去
+    //第一次双击row子发送的id ModuleInstanceID ModuleName
+    showDetail(row: any) {
+        this.ind = 0
+        this.selRowName = row['名称']
+        this.insAttrData = row
+        this.saveAllResult[this.ind] = {}
+        this.saveAllResult[this.ind] = {
+            insAttrData: '',
+            attrData: '',
+            InsRela: '',
+            timelineData: '',
+            allRelaGroup: '',
+        }
+        this.getAttrGroup()
+        //把结果保存
+        this.saveAllResult[this.ind]['insAttrData'] = row
+        this.saveAllResult[this.ind]['attrData'] = this.getAttrData(this.tabInfos)
+        this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos)
+        this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos)
+        this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID)
+        this.saveName.push(this.selRowName)
+        $('#rowDetail').modal('show')
+    }
+    //从第二次开始 row private_moduleID 名称
+    showDetails(row: any) {
+        this.newModInsFlag = 1
+        this.ind += 1
+        this.insAttrData = row
+        this.saveAllResult[this.ind] = {}
+        this.saveAllResult[this.ind] = {
+            insAttrData: '',
+            attrData: '',
+            InsRela: '',
+            timelineData: '',
+            allRelaGroup: '',
+        }
+        this.selRowName = row['名称']
+        this.saveName.push(this.selRowName)
+        this.saveAllResult[this.ind]['insAttrData'] = row
+        this.getAttrData(row.private_moduleID)
+        this.getAllRelaGroup(row.private_moduleID)
+        this.getInsRela(row.private_moduleID)
+        this.getTimeLineData(row.private_moduleID, row.private_id)
+    }
 
     //获取模型下数据
-    getAttrData() {
-        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos
+    getAttrData(moduleID: any) {
+        let arr = this.saveAllResult
+        let ind = this.ind
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-                this.attrData = data['data'];
-console.log('接aaaaaaaa');
-            } else {
-                toastr["error"](data['message'], '提示：');
+                this.attrData = data.data
+                arr[ind]['attrData'] = this.attrData
+                this.saveAllResult = arr
+                // return data.data
             }
 
         });
@@ -407,53 +450,51 @@ console.log('接aaaaaaaa');
         })
     }
 
-    //获取实例关系
-    getInsRela() {
-        let url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + this.selRowID
+    //获取当前模型全部实例关系
+    getInsRela(moduleID: string) {
+        let arr = this.saveAllResult
+        let ind = this.ind
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.InsRela = data['data']
-
-            } else {
-                toastr["error"](data['message'], '提示：');
-
+            if (data.code == '000000') {
+                let insRela = data.data
+                for (let ins of insRela) {
+                    //获取该实例的所有模型属性名
+                    let url2 = 'moduleAttributes/getAttributesList.do?moduleID=' + ins.ralationshipModuleID
+                    this.CmdbService.getDataByFullUrl(url2).subscribe(datas => {
+                        if (datas.code == '000000') {
+                            ins.thData = []
+                            for (let attrName of datas.data) {
+                                ins.thData.push({
+                                    name: attrName.attributesName,
+                                    value: attrName.attributesName
+                                })
+                            }
+                            this.InsRela = insRela
+                            arr[ind]['InsRela'] = this.InsRela
+                            this.saveAllResult = arr
+                            // return this.InsRela
+                        }
+                    })
+                }
             }
         })
-
     }
 
-    //根据模型id查实例
-    findInsById() {
-        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + this.selRowID + '&pageSize=99999&pageNum=1'
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.insAttrData = data['data']['resultSet'][0]
 
-            } else {
-                toastr["error"](data['message'], '提示：');
-            }
-        })
-        // console.log(this.relaIns)
-    }
-
-    uploadFlag(flag: any) {
-        this.selectPage = 1
-        this.curPage = 1
-        this.getData()
-        this.getMaintainPie()
-        this.getLineCharts()
-
-    }
 
     //获取时间轴数据
-    getTimeLineData() {
-        let url = 'warehouse/getRecord.do?moduleID=' + this.tabInfos + '&instanceID=' + this.selRowID
+    getTimeLineData(moduleID: string, instanceID: string) {
+        let ind = this.ind
+        let arr = this.saveAllResult
+        let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.timelineData = data['data']
+                this.timelineData = data.data
+                arr[ind]['timelineData'] = this.timelineData
+                this.saveAllResult = arr
+                // return data.data
 
-            } else {
-                toastr["error"](data['message'], '提示：');
             }
         })
     }
@@ -461,9 +502,10 @@ console.log('接aaaaaaaa');
 
 
 
-    //双击进去
-    //获取所有关系分组
+    //获取所有关系分组 带moduleid则只返回关系组下有实例的组
     getAllRelaGroup(moduleID?: string) {
+        let ind = this.ind
+        let arr = this.saveAllResult
         let url = ''
         if (moduleID && moduleID != undefined) {
             url = 'ralationshipGroup/getRalationshipGroupList.do?moduleID=' + moduleID
@@ -472,134 +514,38 @@ console.log('接aaaaaaaa');
         }
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.allRelaGroup = data['data']
-            }
-        })
-    }
-
-    //获取实例信息 双击后调用
-    getSelIns(data: any) {
-        this.newModInsFlag = 1
-        this.ind = 0
-        console.log(data)
-        this.insAttrData = data.data
-        this.getAttrDatas(data.moduleID)
-        this.getAllRelaGroup(data.moduleID)
-        let param = {
-            ID: data.data.ID,
-            名称: data.name,
-            moduleID: data.moduleID
-        }
-        this.getInsInfo(param)
-        this.insOrder.push(param)
-        this.ind += 1
-        $('#showInstance').modal('show')
-    }
-    //子发送来的双击row的id
-    clickInsInfo(data: any) {
-        let param = {
-            ID: data.ID,
-            名称: data['名称'],
-            moduleID: data.moduleID
-        }
-        this.insOrder.push(param)
-        this.ind += 1
-        this.getInsInfo(param)
-        this.getAllRelaGroup(data.moduleID)
-
-    }
-    //得到点进去的实例信息
-    getInsInfo(data: any) {
-        console.log(data)
-        this.selRowID = data.ID
-        this.selRowName = data['名称']
-        this.selModuleID = data.moduleID
-        console.log(this.selRowID)
-        this.getAttrGroup()
-        this.getInsRelas(this.selModuleID, this.selRowID)
-    }
-
-    //获取实例关系
-    getInsRelas(moduleID: string, insID: string) {
-        let curThis = this
-        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
-        curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                curThis.InsRela = data['data']
-                for (let arr of curThis.InsRela) {
-                    if (arr['instance'].length > 0) {
-                        for (let insArr of arr['instance']) {
-                            let param1 = curThis.findInsByIds(arr['ralationshipedRelaModuleID'], insArr['id'], arr.ralationshipID)
-                            let param2 = curThis.getAttrDatas(arr['ralationshipedRelaModuleID'], arr.ralationshipID)
-                        }
-                    }
-                }
-
-            } else {
-                toastr["error"](data['message'], '提示：');
+                this.allRelaGroup = data.data
+                arr[ind]['allRelaGroup'] = this.allRelaGroup
+                this.saveAllResult = arr
+                // return data['data']
 
             }
         })
-
     }
 
-    //获取模型下数据 获取th
-    getAttrDatas(moduleID: string, relaID?: string) {
-        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.attrData = data['data'];
-                if (relaID != undefined) {
-
-                    let obj = {}
-                    this.allTh[relaID] = data['data']
-                }
-
-            } else {
-                toastr["error"](data['message'], '提示：');
-            }
-
-        });
-        // this.data = data['data'];
-    }
-
-
-
-    //根据模型id查实例
-    findInsByIds(moduleID: string, insID: string, relaID: string) {
-        let url = 'instance/queryInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&pageSize=99999&pageNum=1'
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.selTableInfo[relaID] = data['data']['resultSet']
-            } else {
-                toastr["error"](data['message'], '提示：');
-            }
-        })
-        // console.log(this.relaIns)
-    }
 
 
     //返回记住顺序
     backIns() {
-        if (this.ind < 0) {
-            return
-        }
-        //判断顺序变量长度
-
-        if (this.ind == 0) {
-            this.getAllRelaGroup(this.tabInfos)
-            $('#showInstance').modal('hide')
-            this.newModInsFlag = 1
-            this.ind = 0
-
-        } else {
-            this.ind = this.ind - 1
-            this.getInsInfo(this.insOrder[this.ind - 1])
-            this.getAllRelaGroup(this.insOrder[this.ind - 1]['moduleID'])
-            this.insOrder.splice(this.ind - 1, 2)
-        }
-
+        this.newModInsFlag = 1
+        this.ind = this.ind - 1
+        this.selRowName = this.saveName[this.ind]
+        this.saveName.splice(this.ind + 1, 1)
+        this.insAttrData = this.saveAllResult[this.ind]['insAttrData']
+        this.attrData = this.saveAllResult[this.ind]['attrData']
+        this.InsRela = this.saveAllResult[this.ind]['InsRela']
+        this.timelineData = this.saveAllResult[this.ind]['timelineData']
+        this.allRelaGroup = this.saveAllResult[this.ind]['allRelaGroup']
+        this.saveAllResult.splice(this.ind + 1, 1)
     }
+
+    //关闭模态框的时候清空所有数据
+    closeModal() {
+        this.ind = 0
+        this.saveAllResult = []
+        this.saveName = []
+    }
+
 
 
     ngOnChanges() {

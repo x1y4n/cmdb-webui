@@ -64,7 +64,7 @@
     border-bottom:2px #0077D2 solid;
 }
 .selectLi{
-    background-color:rgba(208, 208, 208, 0.22);
+    background-color:rgba(208, 208, 208, 0.25);
 }
 .file-in-btn{
     width:43px;
@@ -99,11 +99,17 @@
     top: 16px;
 }
 .modal-div{
-    box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;min-height:200px;width:100%;border:1px solid rgba(193, 187, 187, 0.31);
-    margin-bottom:10px
+    min-height: 200px;
+    width: 98%;
+    margin-bottom: 24px;
+    background: #FFFFFF;
+    box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10);
+    color: black;
+    padding-bottom: 10px;
 }
 .modal-div-title{
-    box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: larger;
+    background: #FFFFFF;
+box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10);height: 42px;margin-bottom:24px;line-height: 42px;font-size: larger;
 }
 .modal-title-span{
     display: inline-block;text-indent: 10px
@@ -125,11 +131,20 @@
 }
 .attr-span-left{
     display: inline-block;
-    width: 30%;
+    width: 150px;
     text-align: right;
 }
 .attr-span-right{
     display: inline-block;
-    width: 67%;
-    text-align: left;
+    width: 250px;
+    text-indent: 5px
+}
+td{
+    min-width: 80px;
+    max-width: 110px;
+    text-align:center;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

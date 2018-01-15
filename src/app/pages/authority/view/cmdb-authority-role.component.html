@@ -37,9 +37,13 @@
                     <div id="jstree2"></div>
                 </div>
                 <div class='modal-right'>
-                    <div class="modal-font"> 选择用户</div>
+                    <div class="modal-font" style="margin-bottom:10px"> 选择用户</div>
                     <div *ngFor='let user of allUser'>
+                        <!--<input type="checkbox" [value]='user.userid' (click)='selUsers(user)' [(ngModel)]='user.select' />{{user.username}}-->
+                        <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                         <input type="checkbox" [value]='user.userid' (click)='selUsers(user)' [(ngModel)]='user.select' />{{user.username}}
+                                                            <span></span>
+                                                        </label>
                     </div>
                 </div>
             </div>
@@ -67,7 +71,11 @@
                                         </span>
                 </div>
                 <div style="padding-left: 20px;padding-top: 10px;" *ngFor='let checkbox of checkTabData|navSearchPipe:labelSearch:"labelGroupName"'>
+                    <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                     <input type="checkbox" [value]='checkbox.labelGroupID' [(ngModel)]='checkbox.select' />{{checkbox.labelGroupName}}
+                                                            <span></span>
+                                                        </label>
+                    <!--<input type="checkbox" [value]='checkbox.labelGroupID' [(ngModel)]='checkbox.select' />{{checkbox.labelGroupName}}-->
                 </div>
             </div>
             <div class="modal-footer">
@@ -94,7 +102,11 @@
                                         </span>
                 </div>
                 <div style="padding-left: 20px;padding-top: 10px;" *ngFor='let checkbox of checkAttrData|navSearchPipe:attrSearch:"attributesGroupName"'>
+                    <!--<input type="checkbox" [value]='checkbox.attributesGroupID' [(ngModel)]='checkbox.select' />{{checkbox.attributesGroupName}}-->
+                    <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                     <input type="checkbox" [value]='checkbox.attributesGroupID' [(ngModel)]='checkbox.select' />{{checkbox.attributesGroupName}}
+                                                            <span></span>
+                                                        </label>
                 </div>
             </div>
             <div class="modal-footer">
@@ -121,7 +133,11 @@
                                         </span>
                 </div>
                 <div style="padding-left: 20px;padding-top: 10px;" *ngFor='let checkbox of checkRelaData|navSearchPipe:relaSearch:"ralationshipGroupName"'>
+                    <!--<input type="checkbox" [value]='checkbox.ralationshipGroupID' [(ngModel)]='checkbox.select' />{{checkbox.ralationshipGroupName}}-->
+                    <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                     <input type="checkbox" [value]='checkbox.ralationshipGroupID' [(ngModel)]='checkbox.select' />{{checkbox.ralationshipGroupName}}
+                                                            <span></span>
+                                                        </label>
                 </div>
             </div>
             <div class="modal-footer">

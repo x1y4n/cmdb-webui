@@ -184,11 +184,5 @@ export class CmdbTopMenuComponent implements OnInit {
         this.renderer.setElementStyle(alertInfo[0], "display", "");
     }
 
-    //重置密码
-    resetPassword() {
-        this.newpassword = '123456'
-        this.new2password = '123456'
-        toastr["success"]('重置密码为123456', '重置成功！');
 
-    }
 }
