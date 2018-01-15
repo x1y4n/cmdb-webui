@@ -186,6 +186,14 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             this.newOrEditData = JSON.parse(JSON.stringify(data))
         }
     }
+
+    //重置密码
+    resetPassword() {
+        this.newOrEditData.password = '123456'
+        toastr["success"]('重置密码为123456', '重置成功！');
+
+    }
+
     //移除行
     getRemoveRow(data: any) {
         if (confirm('确定删除该用户？')) {
@@ -208,6 +216,17 @@ export class CmdbAuthoritySysComponent implements OnChanges {
 
     //保存用户
     saveUser() {
+        //验证空
+        if (this.newOrEditData.username == '') {
+            toastr["warning"]('请填写正确姓名', '提示：');
+            return
+        } else if (this.newOrEditData.loginname == '') {
+            toastr["warning"]('请填写正确登陆', '提示：');
+            return
+        } else if (this.newOrEditData.password == '') {
+            toastr["warning"]('密码不可为空', '提示：');
+            return
+        }
         let url = ''
         if (this.state == '新建') {
             url = 'user/addUser.do?'
