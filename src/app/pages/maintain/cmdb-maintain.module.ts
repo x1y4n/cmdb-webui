@@ -9,10 +9,9 @@ import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { CmdbTableModule } from '../../core/table/cmdb-table.module';
 import { CmdbChartModule } from '../../core/chart/cmdb-chart.module';
 import { MultiselectModule } from '../../core/multiselect/multiselect.module';
-import { TimelineModule } from '../../core/timeline/timeline.module'
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, CmdbTableModule, CmdbChartModule, MultiselectModule, TimelineModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, CmdbTableModule, CmdbChartModule, MultiselectModule],
     exports: [CmdbMaintainComponent],
     declarations: [CmdbMaintainComponent],
     providers: [CmdbService],

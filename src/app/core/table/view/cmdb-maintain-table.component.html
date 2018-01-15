@@ -33,7 +33,7 @@
                         src="../../../../../src/assets/img/lm/yijiao btn.png">
                     <img class="" (click)='clickRemoveInstanceButton(-1)' style="padding-left: 5px; cursor: pointer; zoom: 50%;margin-right: 20px;"
                     src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                    <button type="button" class="blue-btn" (click)='addInstanceWithinGroup()'>
+                    <button type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(-1)'>
                         <img style="zoom: 25%; margin:0 10px 5px 10px; " src="../../../../../src/assets/img/lm/add.png">
                         新增实例
                     </button>
@@ -131,7 +131,7 @@
                         <ng-container *ngIf='name!="标签"'>{{row[name]}}</ng-container>
                     </td>
                     <td *ngIf="isGroupMember">
-                        <div style="display: inline-block;"><button type="button" class="blue-btn" (click)='editInstance(i)' style="background:#4ECB73;  border:none;">编辑</button></div>
+                        <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(i)' style="background:#4ECB73;  border:none;">编辑</button></div>
                         <div style="display: inline-block;"><button type="button" class="blue-btn" (click)='clickRemoveInstanceButton(i)' style="background:#F26363;  border:none;">删除</button>
                             <div *ngIf='showRemoveInstanceDiv==i' style="position: fixed !important; z-index:10001; margin-left: -9px; ">
                                 <div style="height: 18px; margin-top:-20px;"><div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div></div>
@@ -234,4 +234,9 @@
 			</div>
 		</div>
 	</div>
+</div>
+
+<!--新建编辑模型实例-->
+<div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true" >
+    <cmdb-instance-modify [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo" (closeModal)="closeEditModal($event)"></cmdb-instance-modify>
 </div>

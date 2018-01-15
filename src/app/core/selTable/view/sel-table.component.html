@@ -1,5 +1,5 @@
 <div class="portlet-body" style="padding:10px;">
-    <div style="float:left" class="input-group" (mouseleave)="fade()">
+    <div *ngIf='isRelationShipEditable' style="float:left" class="input-group" (mouseleave)="fade()">
         <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> {{data.ralationshipTypeName}}({{data.ralationshipModule}})</span>
         <div class='mr'>
             <div (click)="show()" style="width:200px" class="contain" #c>
@@ -20,6 +20,9 @@
             </ul>
         </div>
     </div>
+    <div *ngIf='!isRelationShipEditable' style="float:left" class="input-group" (mouseleave)="fade()">
+        <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> {{data.ralationshipTypeName}}({{data.ralationshipModule}})</span>
+    </div>
     <div style="clear:both"></div>
 
     <div>
@@ -27,11 +30,11 @@
         <table style="margin-top:5px;float:left" *ngIf='selectData && selectData.length>0'>
             <tbody>
                 <tr>
-                    <th style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;width:50px">操作</th>
+                    <th *ngIf='isRelationShipEditable' style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;width:50px">操作</th>
                     <th style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;" *ngFor='let th of allTh'>{{th}}</th>
                 </tr>
                 <tr *ngFor='let sel of selectData;let i= index' (dblclick)='showDetail(sel)' style="cursor:pointer">
-                    <td style="font-size: small;"> <img style="cursor:pointer;zoom: 42%" (click)='remove(i,sel)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"></td>
+                    <td *ngIf='isRelationShipEditable' style="font-size: small;"> <img style="cursor:pointer;zoom: 42%" (click)='remove(i,sel)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"></td>
                     <td style="font-size: small;" *ngFor='let th of allTh' [title]='sel[th]'> {{sel[th]}}</td>
                 </tr>
             </tbody>
