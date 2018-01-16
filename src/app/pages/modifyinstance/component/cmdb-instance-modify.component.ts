@@ -23,6 +23,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     //父组件点击编辑传入实例ID
     @Input()
     selectedInstanceID: number;
+    @Input()
+    isEdit: boolean;
     //是否当前实例，用于判断是否可编辑
     isCurrentInstance: boolean = true;
     //是否可编辑关系分组
@@ -61,16 +63,16 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     insRefData: any = {};
     //验证实例输入
     validInsFlag: string = '';
-    //新建模型实例tab页
+    //新增模型实例tab页
     newModInsFlag: number = 1;
     //所有下拉菜单数据数组 最终数据
     allOptionData: Array<any> = [];
     //模型关系数据
     relaData: Array<any> = [];
     allTh: any = [];
-    //编辑或新建实例flag 新建0 编辑1
+    //编辑或新增实例flag 新增0 编辑1
     title: string = '';
-    //保存新建编辑实例
+    //保存新增编辑实例
     saveInsArr: object = {};    
     //关闭弹框刷新实例列表，同时重置实例ID和模型ID
     @Output()
@@ -84,11 +86,15 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        if(this.selectedInstanceID != -1){
-            this.title = '编辑';
+        if(this.isEdit){
+            if(this.selectedInstanceID != -1){
+                this.title = '编辑';
+            } else {
+                this.title = '新增';
+                this.initEmptyData();
+            }
         } else {
-            this.title = '新建';
-            this.initEmptyData();
+            this.title = '查看'
         }
         if ((changes['selectedInstanceID'] != null) && this.selectedInstanceID != -1 && (changes['selectedInstanceID'].currentValue != changes['selectedInstanceID'].previousValue)) {
             this.initData();
@@ -105,7 +111,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.newModInsFlag = 1;
     }
 
-    //新建实例
+    //新增实例
     initEmptyData() {
         this.getAllModuleInfo();
         this.getAllRelaGroup();
@@ -143,7 +149,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     //改变Tab
     changeNewModInsFlag(ralationshipGroupID: number) {
         this.newModInsFlag = ralationshipGroupID;
-        if(ralationshipGroupID == 1 || !this.isCurrentInstance) {
+        if(ralationshipGroupID == 1 || !this.isCurrentInstance || !this.isEdit) {
             this.isRelationShipEditable = false;
         } else {
            for( let group of this.allRelaGroup){
@@ -175,14 +181,13 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         })
     }
 
-
     getAllModuleInfo() {
         let url = ''
         if (this.selectedInstanceID != -10000) {
             //编辑
             url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + this.selectedInstanceID
         } else {
-            //新建
+            //新增
             url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos
         }
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -288,7 +293,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         }
     }
    
-    //保存新建模型实例
+    //保存新增模型实例
     saveInstance() {
         let instanceAttributes: any = {};
         //首先将实例属性名称转换成实例字段名
@@ -317,15 +322,16 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
                 }
             }
         }
-        if (this.title == '新建') {
-            //新建实例
-            //发送请求保存新建的实例
-            let url = 'instance/addInstance.do?moduleID=' + this.tabInfos
+        if (this.title == '新增') {
+            //新增实例
+            //发送请求保存新增的实例
+            let url = 'maintainGroup//addInstance.do?moduleID=' + this.tabInfos + '&maintainGroupID=' + this.maintainGroupID
             let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("新增实例成功", "模型实例");
                     $('#NewOrEditModalInstance').modal('hide')
+                    this.removeInsOrder();
                 } else {
                     toastr["error"](data['message'], "模型实例");
                     return false
@@ -333,12 +339,13 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             })
         } else {
             //编辑实例
-            let url = '/maintainGroup/modifyInstance.do?moduleID=' + this.tabInfos + '&maintainGroupID=' + this.maintainGroupID
+            let url = 'maintainGroup/modifyInstance.do?moduleID=' + this.tabInfos + '&maintainGroupID=' + this.maintainGroupID
             let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("修改实例成功", "模型实例");
                     $('#NewOrEditModalInstance').modal('hide')
+                    this.removeInsOrder();
                     this.initData();
                 } else {
                     toastr["error"](data['message'], "模型实例");
