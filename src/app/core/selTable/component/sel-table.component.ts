@@ -28,6 +28,8 @@ export class SelTableComponent implements OnInit, OnChanges {
     //当前的全部moduleinfo
     @Input()
     data: any = {}
+    @Input()
+    isRelationShipEditable: boolean
 
     //编辑状态下已经关联的实例
     selectData: Array<any> = []

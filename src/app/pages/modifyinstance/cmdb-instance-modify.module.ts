@@ -1,0 +1,18 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { HttpModule } from '@angular/http';
+import { RouterModule } from '@angular/router';
+import { CmdbInstanceModifyComponent } from './component/cmdb-instance-modify.component'
+import { CmdbService } from '../../core/service/cmdb-service.service';
+import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
+import { MultiselectModule } from '../../core/multiselect/multiselect.module';
+import { SelTableModule } from '../../core/selTable/sel-table.module'
+
+@NgModule({
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, MultiselectModule, SelTableModule],
+    exports: [CmdbInstanceModifyComponent],
+    declarations: [CmdbInstanceModifyComponent],
+    providers: [CmdbService],
+})
+export class CmdbInstanceModifyModule { }

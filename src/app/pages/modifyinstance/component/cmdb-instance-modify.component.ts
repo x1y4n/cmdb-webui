@@ -1,0 +1,356 @@
+import {Component, OnInit, OnChanges, Input, EventEmitter, Output, SimpleChanges} from '@angular/core';
+import {CmdbService} from '../../../core/service/cmdb-service.service';
+import {Router, ActivatedRoute} from '@angular/router';
+import {NgSwitch} from '@angular/common';
+import {Observable} from 'rxjs/Observable';
+import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
+
+declare var toastr: any;
+declare var $: any;
+
+@Component({
+    selector: 'cmdb-instance-modify',
+    templateUrl: './../view/cmdb-instance-modyfy.component.html',
+    styleUrls: ['./style.css']
+})
+
+export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
+    constructor(private CmdbService: CmdbService, private router: Router){ }
+
+    //父组件点击编辑实例所属模型ID
+    @Input()
+    tabInfos: number;
+    //父组件点击编辑传入实例ID
+    @Input()
+    selectedInstanceID: number;
+    //是否当前实例，用于判断是否可编辑
+    isCurrentInstance: boolean = true;
+    //是否可编辑关系分组
+    isRelationShipEditable: boolean = false;
+    //暂存上一层实例模型ID和实例ID
+    lastInstanceInfo: Array<any> = [];
+    //所有关系分组
+    @Input()
+    allRelaGroup: Array<any> = [];
+    //模型属性分组
+    @Input()
+    attrGroup: Array<any> = [];
+    //实例所有属性、关系信息
+    allInfo: Array<any> = [];
+    //模型数据
+    data: Array<any> = [{
+        "attributesGroupID": 0,
+        "attributesGroupName": '',
+        "attributesID": 0,
+        "attributesName": '',
+        "attributesType": '',
+        "createTime": 0,
+        "createUser": '',
+        "instanceColumnName": '',
+        "isCode": false,
+        "isRequired": false,
+        "islabel": false,
+        "issable": true,
+        "length": '',
+        "level": '',
+        "moduleID": ''
+    }];
+    //实例编辑模型
+    editModuleIns: any = {};
+    //实例引用数据
+    insRefData: any = {};
+    //验证实例输入
+    validInsFlag: string = '';
+    //新建模型实例tab页
+    newModInsFlag: number = 1;
+    //所有下拉菜单数据数组 最终数据
+    allOptionData: Array<any> = [];
+    //模型关系数据
+    relaData: Array<any> = [];
+    allTh: any = [];
+    //编辑或新建实例flag 新建0 编辑1
+    title: string = '';
+    //保存新建编辑实例
+    saveInsArr: object = {};    
+    //关闭弹框刷新实例列表，同时重置实例ID和模型ID
+    @Output()
+    closeModal = new EventEmitter()
+    @Input()
+    maintainGroupID: number;
+    
+
+    ngOnInit() {
+
+    }
+
+    ngOnChanges(changes: SimpleChanges) {
+        if(this.selectedInstanceID != -1){
+            this.title = '编辑';
+        } else {
+            this.title = '新建';
+            this.initEmptyData();
+        }
+        if ((changes['selectedInstanceID'] != null) && this.selectedInstanceID != -1 && (changes['selectedInstanceID'].currentValue != changes['selectedInstanceID'].previousValue)) {
+            this.initData();
+        }
+    }
+
+    //初始化数据
+    initData() {
+        this.getAllModuleInfo();
+        this.getAllRelaGroup();
+        this.getAttrGroup();
+        this.getmoduleInstance();
+        this.getAttributesList();
+        this.newModInsFlag = 1;
+    }
+
+    //新建实例
+    initEmptyData() {
+        this.getAllModuleInfo();
+        this.getAllRelaGroup();
+        this.getAttrGroup();
+        this.getAttributesList();
+        this.newModInsFlag = 1;
+    }
+
+    //获取所有关系分组
+    getAllRelaGroup() {
+        let url = ''
+        if (this.tabInfos && this.tabInfos != undefined) {
+            url = 'ralationshipGroup/getRalationshipGroupList.do?moduleID=' + this.tabInfos
+        } else {
+            url = 'ralationshipGroup/getRalationshipGroupList.do'
+        }
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.allRelaGroup = data['data']
+            }
+        })
+    }
+
+    //属性分组方法
+    //获取模型属性分组
+    getAttrGroup() {
+        let url = 'attributesGroup/getAttributesGroup.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.attrGroup = data['data']
+            }
+        })
+    }
+
+    //改变Tab
+    changeNewModInsFlag(ralationshipGroupID: number) {
+        this.newModInsFlag = ralationshipGroupID;
+        if(ralationshipGroupID == 1 || !this.isCurrentInstance) {
+            this.isRelationShipEditable = false;
+        } else {
+           for( let group of this.allRelaGroup){
+               if(group.ralationshipGroupID == ralationshipGroupID){
+                    this.isRelationShipEditable = group.editable;
+               }
+           }
+        }
+    }
+
+    //根据模型ID获取属性列表
+    getAttributesList() {
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.data = data['data']
+                this.getOptionData();
+            }
+        })
+    }
+    
+    //获取模型实例数据表
+    getmoduleInstance() {
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + this.selectedInstanceID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.editModuleIns = data['data']['resultSet'][0];
+            }
+        })
+    }
+
+
+    getAllModuleInfo() {
+        let url = ''
+        if (this.selectedInstanceID != -10000) {
+            //编辑
+            url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + this.selectedInstanceID
+        } else {
+            //新建
+            url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos
+        }
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                this.allInfo = data.data
+            }
+        })
+    }
+
+    //返回上一层实例
+    showLastInstanceInfo() {
+        if(this.lastInstanceInfo.length>0) {
+            if(this.lastInstanceInfo.length == 1) {
+                this.isCurrentInstance = true;
+            } else {
+                this.isCurrentInstance = false;
+            }
+            this.selectedInstanceID = this.lastInstanceInfo[this.lastInstanceInfo.length-1].instanceID;
+            this.tabInfos = this.lastInstanceInfo[this.lastInstanceInfo.length-1].moduleID;
+            this.lastInstanceInfo.splice(this.lastInstanceInfo.length-1,1)
+            this.initData();
+        } 
+    }
+
+    getOptionData() {
+        for (let par of this.data) {
+            if (par.attributesType == 'OPTION') {
+                let url = 'moduleAttributes/getAttributesOption.do?attributesID=' + par.attributesID
+                this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                    if (data["code"] == "000000") {
+                        let obj: any = {}
+                        let str = data['data'][0]['Value']
+                        let arr1 = str.split(','); // [ab, c, de]
+                        obj[par.attributesName] = arr1  //obj---key:attributesName value:[aa,ss,dd]
+                        if (this.allOptionData.length > 0) {
+                            let flag: boolean = false
+                            for (let arrs of this.allOptionData) {
+                                if (arrs.hasOwnProperty(par.attributesName)) {
+                                    flag = true
+                                    break
+                                }
+                            }
+                            if (flag == false) {
+                                this.allOptionData.push(JSON.parse(JSON.stringify(obj)))
+                            }
+                        } else {
+                            this.allOptionData.push(JSON.parse(JSON.stringify(obj)))
+                        }
+                    } else {
+
+                    }
+                })
+            } else if (par.attributesType == 'REFERENCE') {
+                //实例取引用attrid发请求获取属性下引用模型中的实例                            
+                this.getInsRef(par)
+            }
+        }
+    }
+
+    //实例取引用attrid发请求获取属性下引用模型中的实例
+    getInsRef(attr: any) {
+        let url = 'moduleAttributes/getAttributesReference.do?attributesID=' + attr.attributesID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.insRefData[attr.attributesName] = data.data
+            }
+        })
+    }
+
+    //实例验证
+    validateIns(param: any, val: string) {
+        //验证数字
+        if (param.attributesType == 'INTEGER') {
+            ((/^[0-9]*$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+        } else {
+            ((/^-?\d+\.\d+$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+        }
+    }
+
+    //子发送来的双击row的id
+    clickInsInfo(data: any) {
+        this.lastInstanceInfo.push({instanceID:this.selectedInstanceID,moduleID:this.tabInfos});
+        if(data.private_id == this.lastInstanceInfo[0].instanceID && data.private_moduleID == this.lastInstanceInfo[0].moduleID) {
+            this.isCurrentInstance = true;
+        } else {
+            this.isCurrentInstance = false;
+        }
+        this.selectedInstanceID = data.private_id;
+        this.tabInfos = data.private_moduleID;
+        this.isCurrentInstance = false;
+        this.initData();
+    }
+
+    //获取selTable选中数据
+    getRelaData(data: any) {
+        if (data.data.length > 0) {
+            this.saveInsArr[data.id] = []
+            for (let obj of data.data) {
+                this.saveInsArr[data.id].push(obj.private_id)
+            }
+        } else {
+            this.saveInsArr[data.id] = []
+        }
+    }
+   
+    //保存新建模型实例
+    saveInstance() {
+        let instanceAttributes: any = {};
+        //首先将实例属性名称转换成实例字段名
+        for(let attribute of this.data) {
+            if(attribute.attributesType == 'REFERENCE'){
+                if(this.insRefData[attribute.attributesName].length>0){
+                    for(let ref of this.insRefData[attribute.attributesName]) {
+                        if(ref.Name == this.editModuleIns[attribute.attributesName]){
+                            instanceAttributes[attribute.instanceColumnName] = ref.ID
+                        }
+                    }
+                } else {
+                    instanceAttributes[attribute.instanceColumnName] = ''
+                }  
+            } else {
+                instanceAttributes[attribute.instanceColumnName] = this.editModuleIns[attribute.attributesName]
+            }
+        }
+        instanceAttributes['instanceID'] = this.editModuleIns['ID']
+        for (let rela of this.relaData) {
+            // 0 1v1  1 1vN  2 Nv1  3 NvN
+            if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
+                if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
+                    toastr["warning"]('该模型只能有一个实例与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型实例");
+                    return false
+                }
+            }
+        }
+        if (this.title == '新建') {
+            //新建实例
+            //发送请求保存新建的实例
+            let url = 'instance/addInstance.do?moduleID=' + this.tabInfos
+            let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr)
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data['code'] == '000000') {
+                    toastr["success"]("新增实例成功", "模型实例");
+                    $('#NewOrEditModalInstance').modal('hide')
+                } else {
+                    toastr["error"](data['message'], "模型实例");
+                    return false
+                }
+            })
+        } else {
+            //编辑实例
+            let url = '/maintainGroup/modifyInstance.do?moduleID=' + this.tabInfos + '&maintainGroupID=' + this.maintainGroupID
+            let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr)
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data['code'] == '000000') {
+                    toastr["success"]("修改实例成功", "模型实例");
+                    $('#NewOrEditModalInstance').modal('hide')
+                    this.initData();
+                } else {
+                    toastr["error"](data['message'], "模型实例");
+                }
+            })
+        }
+    }
+
+    // 不点返回，直接点右上角x，也需要清除记录
+    removeInsOrder() {
+        this.lastInstanceInfo = [];
+        this.isCurrentInstance = true;
+        this.closeModal.emit();
+    }    
+}

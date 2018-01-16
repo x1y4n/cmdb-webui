@@ -23,6 +23,8 @@ import { CmdbTreeModule } from './core/tree/cmdb-tree.module'
 import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
 import { SearchPipeModule } from './core/pipe/cmdb-filter.module'
 import { CmdbDropDownModule } from './core/dropdown/dropdown.module'
+import { CmdbInstanceModifyModule } from './pages/modifyinstance/cmdb-instance-modify.module'
+
 
 
 
@@ -52,7 +54,8 @@ import { CmdbDropDownModule } from './core/dropdown/dropdown.module'
         SimpleNavtModule,
         SelTableModule,
         SearchPipeModule,
-        CmdbDropDownModule
+        CmdbDropDownModule,
+        CmdbInstanceModifyModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],

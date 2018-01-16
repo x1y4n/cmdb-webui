@@ -115,7 +115,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
 
     showOrNot(index: number) {
         this.selected = index;
-        if(this.selected == 0 || this.selected == 1){
+        if(this.selected == 1){
             this.isDetail = true;
         }else {
             this.isDetail = false;
