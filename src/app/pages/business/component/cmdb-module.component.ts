@@ -191,7 +191,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取关系role
     allRelaRole: Array<any> = []
     //获取已关联的role
-    selRelaRole: Array<any> = []
+    selRelaRole: any = {}
 
     //类型名称
     typeName: string = ''
@@ -460,10 +460,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.allRelaGroup = data['data']
-                if (this.allRelaGroup.length > 0) {
-                    this.getAllRelaRole(this.allRelaGroup[0]['ralationshipGroupID'])
-                }
+                // if (this.allRelaGroup.length > 0) {
+                //     this.getAllRelaRole(this.allRelaGroup[0]['ralationshipGroupID'])
+                // }
+                this.selRelaGp = this.allRelaGroup[0]['ralationshipGroupID']
                 this.getAllRelaRole()
+                this.getRoleInRelaGp()
             }
         })
     }
@@ -484,29 +486,41 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //获取所有关系分组用的role
-    getAllRelaRole(id?: string) {
+    getAllRelaRole() {
         let url = ''
-        if (id == undefined) {
-            url = 'ralationshipGroup/getRole.do?'
+        url = 'ralationshipGroup/getRole.do?'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.allRelaRole = data['data']
+            }
+        })
+    }
+
+    //获取关系分组下role
+    getRoleInRelaGp() {
+        let roleData: any = {}
+        roleData = this.selRelaRole
+        for (let group of this.allRelaGroup) {
+            let url = 'ralationshipGroup/getRole.do?ralationshipGroupID=' + group.ralationshipGroupID
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
-                    this.allRelaRole = data['data']
+                    roleData[group.ralationshipGroupID] = data.data
+                    this.selRelaRole = roleData
                 }
             })
-        } else {
-            this.selRelaGp = id
-            url = 'ralationshipGroup/getRole.do?ralationshipGroupID=' + id
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    this.selRelaRole = data['data']
-                }
-            })
+
         }
     }
-    
+
+
+    //选择分组
+    changeRelaGp(id: string) {
+        this.selRelaGp = id
+    }
 
     //编辑关系分组
     editRelaGroup() {
+        this.selRelaRole = {}
         this.getAllRelaGroup()
     }
 
@@ -515,7 +529,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.newRelaGroup = true
     }
 
-    //保存属性组名
+    //保存关系组名
     saveRGN(ind: number, parm?: any) {
         let url = ''
         if (ind == 2) {
@@ -564,23 +578,33 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //保存关系分组
     saveRelaGp() {
-        //当前关系id
-        // let arr = []
-        // for (let role of this.selRole) {
+        //结果
+        let obj = {}
+        //遍历this.saveRole
+        let arrKey = Object.keys(this.selRelaRole)
+        //arrkey为属性组id数组
+        for (let arr of arrKey) {
+            obj[arr] = []
+            for (let arr2 of this.selRelaRole[arr]) {
+                obj[arr].push(arr2.RoleID)
+            }
+        }
+        // for (let role of this.saveRole) {
         //     arr.push(role.RoleID)
         // }
-        // let url = 'ralationshipGroup/modifyRalationshipGroup.do?ralationshipGroupID=' + this.selRelaGp
-        // let param = 'roleIDArray=' + arr.toString()
-        // this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-        //     if (data['code'] == '000000') {
-        //         toastr["success"]("关系分组修改成功", "关系分组");
-        //         $('#editRelaGroup').modal('hide')
-        //         this.getAllRelaGroup()
-        //         this.saveRole = []
-        //     } else {
-        //         toastr["error"](data['message'], "关系分组")
-        //     }
-        // })
+        let url = 'ralationshipGroup/modifyRalationshipGroup.do?'
+        let param = 'roleIDArray=' + JSON.stringify(obj)
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                toastr["success"]("关系分组修改成功", "关系分组");
+                $('#editRelaGroup').modal('hide')
+                this.getAllRelaGroup()
+                this.getRoleInRelaGp()
+                this.selRelaRole = {}
+            } else {
+                toastr["error"](data['message'], "关系分组")
+            }
+        })
     }
 
     //删除关系分组
@@ -591,6 +615,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 if (data['code'] == '000000') {
                     toastr["success"]("删除关系分组成功", "关系分组");
                     this.getAllRelaGroup()
+                    this.getRoleInRelaGp()
                 } else {
                     toastr["error"](data['message'], "关系分组");
                 }
@@ -1081,7 +1106,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //移除一行数据
     removeOptRow(ind: number) {
-        if (ind == 0) {
+        if (this.optionEdit.length < 2) {
             return
         } else {
             // this.optionData[this.optionName].splice(ind, 1)

@@ -298,23 +298,6 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
         }
     }
 
-    //右键tab操作
-    // rightClick(ind: number, tab: any) {
-    //     //1 第一层 ParentCategoryID
-    //     if (ind == 1) {
-    //         this.rightClickID = tab.ParentCategoryID
-    //         console.log(tab)
-    //     } else {
-    //         //2 第二层 CategoryID
-    //         this.rightClickID = tab.CategoryID
-    //         console.log(tab)
-    //     }
-    //     let curThis = this
-    //     document.addEventListener("click", function () {
-    //         curThis.rightClickID = '000'
-    //     });
-    // }
-
     //删除模型分组一二层
     deleteModule(id: string) {
         if (confirm('确定删除该模型分组吗')) {
@@ -468,6 +451,8 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.selectCateID = data.data['categoryID']
                         this.selectModelID = data.data['moduleID']
                         this.tabInfos = data.data['moduleID']
+                        this.ulShowF1 = 1
+                        this.ulShowF2 = 1
                         this.tabChange.emit(this.tabInfos)
                     } else {
                         toastr["error"](data['message'], "新建模型");
@@ -500,6 +485,8 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.selectCateID = data.data['categoryID']
                         this.selectModelID = data.data['moduleID']
                         this.tabInfos = data.data['moduleID']
+                        this.ulShowF1 = 1
+                        this.ulShowF2 = 1
                         this.tabChange.emit(this.tabInfos)
                     } else {
                         toastr["error"](data['message'], "新建模型");

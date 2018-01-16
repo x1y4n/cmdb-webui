@@ -155,6 +155,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         } else {
             this.selectPage = Number(selectPage);
         }
+        this.getData()
     }
 
     //取配置资源占比饼数据
@@ -379,6 +380,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //第一次双击row子发送的id ModuleInstanceID ModuleName
     showDetail(row: any) {
         this.ind = 0
+        this.newModInsFlag = 1
         this.selRowName = row['名称']
         this.insAttrData = row
         this.saveAllResult[this.ind] = {}
