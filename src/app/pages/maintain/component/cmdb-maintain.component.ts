@@ -43,7 +43,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     //维护组描述
     groupDescription: string;
     //维护组ID
-    maintainGroupID : number;
+    maintainGroupID : number = 0;
     //是否维护组成员
     isGroupMember: boolean = false;
     //编辑或新增维护组标识
@@ -53,6 +53,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     userList: any = [];
     //已选用户
     selectUserList: any;
+    //已选配置审核人员
+    allGroupMemberList: any = [];
+    //已选配置审核人员
+    selectReviewerList: any = [];
     //标签列表
     labelList: any;
     //已选标签
@@ -114,10 +118,14 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     }
 
     showOrNot(index: number) {
+        if(index == 1 || index == 2){
+            this.getTree();
+        }
         this.selected = index;
         if(this.selected == 1){
             this.isDetail = true;
         }else {
+            this.checkGroupMember();
             this.isDetail = false;
         }
     }
@@ -144,6 +152,17 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             }
         })
     }
+    getGroupMemberList() {
+        this.allGroupMemberList = [];
+        for(let maintainGroup of this.maintainGroups) {
+            if(maintainGroup.maintainGroupID == this.maintainGroupID) {
+                this.allGroupMemberList.push({id: maintainGroup.groupManagerID, name: maintainGroup.groupManagerTrueName});
+                for(let member of maintainGroup.userList) {
+                    this.allGroupMemberList.push({id: member.id, name: member.username});
+                }
+            }
+        }
+    }
     getLabelList() {
         let url =  'authorityLabel/getLabelByLabelGroupID.do'
         let param = 'labelKind=系统标签';
@@ -168,6 +187,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             $("#select2-multiple3").val("").trigger('change')
             $("#select2-multiple1").val("").trigger('change')
             $("#select2-multiple2").val("").trigger('change')
+            $("#select2-multiple4").val("").trigger('change')
             this.isEditGroup = '新建维护组';
             this.isSubmit = 0;
             ComponentsSelect2.init();
@@ -200,6 +220,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                         });  
                     }
                     $("#select2-multiple2").val(tempLabelArray).trigger('change');
+                    let tempReviewerArray: Array<any> = [];
+                    if(null != this.maintainGroups[i].reviewerList && this.maintainGroups[i].reviewerList.length>0){
+                        this.maintainGroups[i].reviewerList.forEach(function(e: any){
+                            tempReviewerArray.push(e.id);
+                        });  
+                    }
+                    $("#select2-multiple4").val(tempReviewerArray).trigger('change');
                     this.groupName = this.maintainGroups[i].groupName;
                     this.groupManagerID = this.maintainGroups[i].groupManagerID;
                     this.groupDescription = this.maintainGroups[i].groupDescription;
@@ -209,8 +236,19 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                     this.cIChangeReviewed = this.maintainGroups[i].cIChangeReviewed;
                     this.selectUserList =   [];
                     this.selectLabelList = []; 
+                    this.selectReviewerList = [];
                 }
             }
+        }
+        this.refreshMultiSelect(0);
+    }
+    //刷新多选框
+    refreshMultiSelect(index: number) {       
+        if((!this.newCIReviewed && this.cIChangeReviewed && index == 2) || (this.newCIReviewed && !this.cIChangeReviewed && index == 1) || (!this.newCIReviewed && !this.cIChangeReviewed && index == 0)) {
+            $("#select2-multiple4").val("").trigger('change')
+            $("#reviewerDiv").css("display","none");
+        } else {
+            $("#reviewerDiv").show();
         }
     }
     addMaintainGroup() {
@@ -238,7 +276,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }
         this.selectUserList = $("#select2-multiple1").select2("data");
         this.selectLabelList = $("#select2-multiple2").select2("data"); 
-        let groupMember = "", label="";
+        this.selectReviewerList = $("#select2-multiple4").select2("data");
+        let groupMember = "", label="", reviewer = "";
         if(this.selectUserList.length>0){
             for(let i = 0; i<this.selectUserList.length-1; i++){
                 groupMember += this.selectUserList[i].id + ",";
@@ -254,12 +293,19 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             index = this.selectLabelList[this.selectLabelList.length-1].text.indexOf('('+'系统标签'+')')>0?this.selectLabelList[this.selectLabelList.length-1].text.indexOf('('+'系统标签'+')'):this.selectLabelList[this.selectLabelList.length-1].text.indexOf('('+'应用标签'+')');
             label += this.selectLabelList[this.selectLabelList.length-1].text.substring(0,index);
         }
+        if(this.selectReviewerList.length>0 && (this.newCIReviewed || this.cIChangeReviewed)){
+            for(let i = 0; i<this.selectReviewerList.length-1; i++){
+                reviewer += this.selectReviewerList[i].id + ",";
+            }
+            reviewer += this.selectReviewerList[this.selectReviewerList.length-1].id;
+        }
         //拼接对象
         this.maintainGroupInfo["groupName"] = this.groupName;
         this.maintainGroupInfo["groupManagerID"] = this.groupManagerID;
         this.maintainGroupInfo["groupDescription"] = this.groupDescription;
         this.maintainGroupInfo["groupMember"] = groupMember;
         this.maintainGroupInfo["label"] = label;
+        this.maintainGroupInfo["reviewer"] = reviewer;
         this.maintainGroupInfo["newCINotice"] = this.newCINotice ? 1 : 0;
         this.maintainGroupInfo["cIChangeNotice"] = this.cIChangeNotice ? 1 : 0;
         this.maintainGroupInfo["newCIReviewed"] = this.newCIReviewed ? 1 : 0;
@@ -271,6 +317,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
+                        this.getGroupMemberList();
                         toastr["success"]("新建维护组成功", "新建维护组");
                     }else {
                         toastr["error"](data['message'], "新建维护组")
@@ -284,6 +331,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
+                        this.getGroupMemberList();
                         toastr["success"]("维护组修改成功", "维护组管理");
                     }else {
                         toastr["error"](data['message'], "维护组管理")
@@ -297,6 +345,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.maintainGroupID = groupID;
         this.getTree();
         this.checkGroupMember();
+        this.getGroupMemberList();
         if(this.isDetail){
             this.isDetail = false;
         }else{

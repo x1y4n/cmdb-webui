@@ -116,6 +116,8 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //选中待编辑实例
     selectedInstanceID: number = -10000;
+    //编辑或查看
+    isEdit: boolean = false;
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
@@ -130,8 +132,8 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.selData = {}
             this.mainMDiv = false
             $(".resertMaintainGroup").attr("data-target","");
-            this.getInstanceListByGroupID();
         }
+        this.getInstanceListByGroupID();
         toastr.options = {
             "closeButton": true,
             "debug": true,
@@ -157,6 +159,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             if( this.selected == 0) {
                 url = 'maintainGroup/getInstanceListByGroupID.do?moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID + '&pageNum=' + Number(this.selectPage);
             } else if ( this.selected == 1) {
+                this.isGroupMember = true;
                 url = 'maintainGroup/getInstanceListByGroupMember.do?moduleID=' + this.tabInfo + '&pageNum=' + Number(this.selectPage);
             }
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -382,7 +385,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //申请加入维护组
     applyJoinGroup() {
-        let url = 'maintainGroup/applyJoinGroup.do?maintainGroupID=' + this.maintainGroupID;
+        let url = 'maintainGroupMember/applyJoinGroup.do?maintainGroupID=' + this.maintainGroupID;
         let param = 'applyJoinReason=' + this.applyJoinReason;
         this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
             if (data["code"] == "000000") {
@@ -662,16 +665,24 @@ export class CmdbMaintainTableComponent implements OnInit {
         })
     }
 
-    //新增、编辑实例
+    //新增、编辑、查看实例
     editInstance(index: number) {
         if(index != -1) {
             this.selectedInstanceID = this.data[index].ModuleInstanceID;
         } else {
             this.selectedInstanceID = -1;
-        }  
+        }
+        this.isEdit = true;  
+    }
+
+    //显示
+    showDetails(index: number) {
+        this.editInstance(index);
+        this.isEdit = false;
     }
 
     closeEditModal(event:any) {
+        this.selectedInstanceID = -10000;
         this.getInstanceListByGroupID();
     }
 }

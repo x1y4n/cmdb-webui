@@ -163,7 +163,7 @@
                         name="keyword" style="width:85%;height:100px; resize:vertical;"></textarea>
                     </div>
 				</div>
-                 <div class="row" style="margin-bottom:10px;">
+                <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-3 modal-text">成员：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <div style="width:85%;"> 
@@ -200,15 +200,32 @@
                 <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-3 modal-text">通知订阅：</div>
 					<div class="col-md-9"  style="padding:0;">
-                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="newCINotice" checked="newCINotice==true"/></div><div>新配置通知</div></div>
-                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeNotice" checked="cIChangeNotice==true"/></div><div>配置变更通知</div></div>
+                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="newCINotice" checked="newCINotice"/></div><div>新配置通知</div></div>
+                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeNotice" checked="cIChangeNotice"/></div><div>配置变更通知</div></div>
                     </div>
 				</div>
                 <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-3 modal-text">是否审核：</div>
 					<div class="col-md-9"  style="padding:0;">
-                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed==true"/></div><div>新配置审批</div></div>
-                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed==true"/></div><div>配置变更审核</div></div>
+                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed" (click)="refreshMultiSelect(1)"/></div><div>新配置审批</div></div>
+                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed" (click)="refreshMultiSelect(2)"/></div><div>配置变更审核</div></div>
+                    </div>
+				</div>
+                <div class="row" id="reviewerDiv" style="margin-bottom:10px; display: none; ">
+					<div class="col-md-3 modal-text">审核人员：</div>
+					<div class="col-md-9"  style="padding:0;">
+                        <div style="width:85%;"> 
+                            <select id="select2-multiple4" class="form-control select2-multiple" multiple>
+                                <ng-container *ngFor="let reviewerItem of allGroupMemberList">
+                                    <ng-container *ngIf="selectReviewerList && selectReviewerList.indexOf(reviewerItem.id+'')>-1">
+                                        <option selected value="{{reviewerItem.id}}" >{{reviewerItem.name}}</option>
+                                    </ng-container>
+                                    <ng-container *ngIf="selectReviewerList && selectReviewerList.indexOf(reviewerItem.id+'')==-1">
+                                        <option  value="{{reviewerItem.id}}">{{reviewerItem.name}}</option>
+                                    </ng-container>
+                                </ng-container> 
+                            </select>
+                        </div>
                     </div>
 				</div>
 			</div>
