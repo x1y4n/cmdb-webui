@@ -131,7 +131,7 @@
 
                                             <button *ngIf='newCatBtn1' type="button" (click)='showNewCategory(1)' class='btn btn-sm blue-btn' style="margin-top: 6px;margin-left:  10px;">新建分层</button>
                                             <span *ngIf='showNewCat1' style="position: absolute;left: 380px;">
-                                        <input type="text" class="form-control input-inline input-right3" maxLength="6" style="left:  10px;" placeholder="请输入分层名称" name="categoryName" [(ngModel)]='ParentCategoryName' required="required"/>
+                                        <input type="text" class="form-control input-inline input-right3" maxLength="6" style="left:  10px;" placeholder="请输入6位内中英文数字和下划线" name="categoryName" [(ngModel)]='ParentCategoryName' required="required"/>
                                         <i class="glyphicon glyphicon-ok" style="margin-left: 20px;cursor:pointer;display:inline-block;color:#0077D2;margin-top: 8px;" (click)='newCategory(1)'></i>
                                         <i class="glyphicon glyphicon-remove" style="cursor:pointer;display:inline-block;color:#0077D2;margin-top: 8px;" (click)='cancelNewCategory(1)'></i>
                                         </span>
@@ -156,7 +156,7 @@
                                 </select>
                                             <button *ngIf='newCatBtn2' type="button" (click)='showNewCategory(2)' class='btn btn-sm blue-btn' style="margin-top: 6px;margin-left:  10px;">新建分组</button>
                                             <span *ngIf='showNewCat2' style="position: absolute;left: 380px;">
-                                        <input type="text" class="form-control input-inline input-right3" maxLength="6" style="left:  10px;" placeholder="请输入分组名称" name="categoryName" [(ngModel)]='categoryInfo.categoryName' required="required"/>
+                                        <input type="text" class="form-control input-inline input-right3" maxLength="6" style="left:  10px;" placeholder="请输入6位内中英文数字和下划线" name="categoryName" [(ngModel)]='categoryInfo.categoryName' required="required"/>
                                         <i class="glyphicon glyphicon-ok" style="margin-left:20px;cursor:pointer;display:inline-block;color:#0077D2;margin-top: 8px;" (click)='newCategory(2)'></i>
                                         <i class="glyphicon glyphicon-remove" style="cursor:pointer;color:#0077D2;margin-top: 8px;" (click)='cancelNewCategory(2)'></i>
                                         </span>
@@ -191,8 +191,8 @@
                                     <td colspan="4">
                                         <div class="row" style="height:230px;overflow-y:auto;overflow-x:hidden;padding-left:15px;padding-right:15px">
                                             <div *ngFor="let icon of iconInGroup" (click)='chooseIcon(icon.imageID,icon.imageName)' [id]='icon.imageID' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
-                                                style="margin-left:3px;width:100px;height:100px;border:1px solid #b3b3b3;text-align:center;cursor:pointer">
-                                                <img [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" style="height:98px" [src]="icon.imagePath" />
+                                                style="margin:5px 25px 25px 25px;width:50px;height:50px;border:1px solid #b3b3b3;text-align:center;cursor:pointer">
+                                                <img [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" style="height:48px" [src]="icon.imagePath" />
                                                 <p style="margin:5px auto"> {{icon['imageName']}} </p>
                                             </div>
                                         </div>

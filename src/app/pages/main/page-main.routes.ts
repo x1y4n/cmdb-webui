@@ -27,10 +27,10 @@ export const pageMainRoutes: Route[] = [{
         //redirectTo: 'module-main/1/ji-zhong-jiao-yi-xi-tong',
         //pathMatch: 'full'
     },
-    //  {
-    //     path: 'store-main',
-    //     component: StoreMainComponent
-    // }, 
+    {
+        path: 'store-main',
+        component: StoreMainComponent
+    },
     {
         path: 'rela-main',
         component: RelaMainComponent
@@ -42,17 +42,17 @@ export const pageMainRoutes: Route[] = [{
         path: 'authority-main',
         component: AuthorityMainComponent
     },
-        // {
-        //     path: 'help-main',
-        //     component: RelaMainComponent
-        // },
-        //  {       
-        //     path:'consume',
-        //     component:ConsumeMainComponent
-        // }, {       
-        //     path:'maintain',
-        //     component:MaintainMainComponent
-        // }
+    {
+        path: 'help-main',
+        component: RelaMainComponent
+    },
+    {
+        path: 'consume',
+        component: ConsumeMainComponent
+    }, {
+        path: 'maintain',
+        component: MaintainMainComponent
+    }
 
     ]
 
