@@ -50,7 +50,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
                 this.pageHeight = document.documentElement.clientHeight - 45
-               
+
             });
 
 
@@ -58,7 +58,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit() {
-      
+
     }
 
     //nav收缩展开
@@ -108,7 +108,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     {
         name: '帮助',
         // icon:'fa fa-tv',
-        link: 'authority-main'
+        link: 'help-main'
     }
     ]
 
@@ -145,7 +145,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     // }
 
 
- 
+
 
 
 }
