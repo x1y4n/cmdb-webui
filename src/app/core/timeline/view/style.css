@@ -3,5 +3,12 @@
     font-size: medium;
     font-weight: 600;
     color: #0077D2;
-
+    position: relative;
+    top: -6px;
+    left: 4px;
+}
+.tl-span{
+        display: inline-block;
+    height: 24px;
+    line-height: 24px;
 }

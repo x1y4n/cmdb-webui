@@ -396,7 +396,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.saveAllResult[this.ind]['insAttrData'] = row
         this.saveAllResult[this.ind]['attrData'] = this.getAttrData(this.tabInfos)
         this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos)
-        this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos)
+        this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID)
         this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID)
         this.saveName.push(this.selRowName)
         $('#rowDetail').modal('show')
@@ -419,7 +419,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.saveAllResult[this.ind]['insAttrData'] = row
         this.getAttrData(row.private_moduleID)
         this.getAllRelaGroup(row.private_moduleID)
-        this.getInsRela(row.private_moduleID)
+        this.getInsRela(row.private_moduleID, row.private_id)
         this.getTimeLineData(row.private_moduleID, row.private_id)
     }
 
@@ -453,13 +453,24 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
     //获取当前模型全部实例关系
-    getInsRela(moduleID: string) {
+    getInsRela(moduleID: string, insID: string) {
         let arr = this.saveAllResult
         let ind = this.ind
-        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 let insRela = data.data
+                for (let inss of data.data) {
+                    if (inss.instance.length > 0) {
+                        let arr = []
+                        for (let i = 0; i < inss.instance.length; i++) {
+                            if (inss.instance[i].private_selected) {
+                                arr.push(inss.instance[i])
+                            }
+                        }
+                        inss.instance = arr
+                    }
+                }
                 for (let ins of insRela) {
                     //获取该实例的所有模型属性名
                     let url2 = 'moduleAttributes/getAttributesList.do?moduleID=' + ins.ralationshipModuleID

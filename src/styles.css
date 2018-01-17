@@ -92,6 +92,9 @@ th{
     border: none
 }*/
 
-/*单选复选*/
+/*tab小标签*/
+.selected> li{
+    background-color: #0077D2
+}
 
 

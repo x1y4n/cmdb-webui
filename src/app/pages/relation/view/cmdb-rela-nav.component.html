@@ -23,7 +23,7 @@
 <!--新建关系-->
 <div class="modal fade" id="newRela" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content" style="position: relative;top: 70px;">
+        <div class="modal-content" style="position: relative;top: 70px;width: 400px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">新建关系</h4>
@@ -31,12 +31,9 @@
             <div class="modal-body">
                 <div class="input-group" style="margin-bottom:14px">
                     <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">关系名称</span>
-                    <input type="text" maxLength="4" style="height:33px;width:200px" name="newRela" (focus)='tip()' (blur)='hideTip()' [(ngModel)]='newRela.ralationshipTypeName'
+                    <input placeholder="请输入4位内中文" type="text" maxLength="4" style="height:33px;width:200px" name="newRela" [(ngModel)]='newRela.ralationshipTypeName'
                     />
-                    <span *ngIf='flag'>请输入中文且最大长度为4</span>
                 </div>
-                <!--<p>关系名称 <input type="text" maxLength="4" style="height:30px" name="newRela" (focus)='tip()' (blur)='hideTip()'
-                        [(ngModel)]='newRela.ralationshipTypeName' /><span *ngIf='flag'>只能输入汉字</span></p>-->
                 <div class="input-group">
                     <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">系统内置</span>
                     <input type="radio" style="width: 50px;display: inline-block;margin-left: -2px;margin-top: 10px;" name="isSystemDefined"

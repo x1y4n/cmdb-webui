@@ -142,7 +142,7 @@
                                     <td>
                                         <div class="input-group" style=" height:  34px">
                                             <span style="width:20px;height:34px;line-height:34px;float:left"><i style="color:red">*</i></span>                                            <span class="input-group-addon input-left4" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2;height:34px">                                          所属模型分组</span>
-                                            <select class="form-control input-inline input-right3" style="" [(ngModel)]='modelInfo.categoryID' name="categoryName">
+                                            <select class="form-control input-inline input-right3" [(ngModel)]='modelInfo.categoryID' name="categoryName">
                                                     <option value="">请选择模型分组</option>
                                                 <ng-container *ngFor="let category of categorys">
                                                 <ng-container *ngIf="category['ParentCategoryID']==ParentCategoryID">
@@ -189,10 +189,10 @@
                                 </tr>
                                 <tr>
                                     <td colspan="4">
-                                        <div class="row" style="height:230px;overflow-y:auto;overflow-x:hidden;padding-left:15px;padding-right:15px">
+                                        <div class="row" style="height:230px;overflow-y:auto;overflow-x:hidden;padding-left:10px;padding-right:5px">
                                             <div *ngFor="let icon of iconInGroup" (click)='chooseIcon(icon.imageID,icon.imageName)' [id]='icon.imageID' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
-                                                style="margin:5px 25px 25px 25px;width:50px;height:50px;border:1px solid #b3b3b3;text-align:center;cursor:pointer">
-                                                <img [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" style="height:48px" [src]="icon.imagePath" />
+                                                style="margin:5px 25px 25px 25px;width:45px;height:45px;border:1px solid #ececec;text-align:center;cursor:pointer">
+                                                <img [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" style="height:43px" [src]="icon.imagePath" />
                                                 <p style="margin:5px auto"> {{icon['imageName']}} </p>
                                             </div>
                                         </div>
