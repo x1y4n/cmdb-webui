@@ -42,17 +42,17 @@ export const pageMainRoutes: Route[] = [{
         path: 'authority-main',
         component: AuthorityMainComponent
     },
-    {
-        path: 'help-main',
-        component: RelaMainComponent
-    },
-    {
-        path: 'consume',
-        component: ConsumeMainComponent
-    }, {
-        path: 'maintain',
-        component: MaintainMainComponent
-    }
+    // {
+    //     path: 'help-main',
+    //     component: RelaMainComponent
+    // },
+    // {
+    //     path: 'consume',
+    //     component: ConsumeMainComponent
+    // }, {
+    //     path: 'maintain',
+    //     component: MaintainMainComponent
+    // }
 
     ]
 
