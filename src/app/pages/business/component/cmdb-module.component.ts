@@ -1269,6 +1269,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //拖动
     dragRow(ind: number) {  //起
+        if (ind == 0 || this.curRowID == 0) {
+            toastr["warning"]('名称必须至于首位，不可移动', "提示：");
+            return
+        }
         console.log('drag' + ind)//起的序号
         this.curRowID = ind
     }

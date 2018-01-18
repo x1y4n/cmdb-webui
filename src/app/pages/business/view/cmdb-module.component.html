@@ -246,14 +246,9 @@
                                 <td colspan="8" style="text-align:center;height:30px;line-height:30px;color:#949494">上下拖动调整属性排序</td>
                             </tr>
                             <tr draggable="true" *ngFor='let i=index;let row of datas' [style.cursor]="row.attributesName=='名称'?'not-allowed':'move'"
-                                (drag)='dragRow(i)' (drop)='dropRow(i)' (dragover)='dragoverRow(i)' style="text-align:center">
+                                (dblclick)='dragRow($event)' (drop)='dropRow(i)' (dragover)='dragoverRow(i)' style="text-align:center">
                                 <td style="width: 35px">
                                     <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                                    <!--<img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='upRow(row,i)' src="../../../../../src/assets/img/lm/ic_forward_48px.png">-->
-                                    <!--<img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='downRow(row,i)' src="../../../../../src/assets/img/lm/ic_forward_down48px.png">-->
-                                    <!--<i *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' style="cursor:pointer" class="glyphicon glyphicon-remove"> </i>
-                                    <i *ngIf="row.attributesName!='名称'" (click)='upRow(row,i)' style="cursor:pointer" class="glyphicon glyphicon-arrow-up"> </i>
-                                    <i *ngIf="row.attributesName!='名称'" (click)='downRow(row,i)' style="cursor:pointer" class="glyphicon glyphicon-arrow-down"> </i>-->
                                 </td>
                                 <td> <input style="width:90px" [disabled]="row.attributesName=='名称'" type='text' name='attributesName'
                                         maxLength="12" [(ngModel)]='row.attributesName' [title]='row.attributesName' (focus)='getPreName(row.attributesName,row.attributesType)'
@@ -297,10 +292,10 @@
             <div *ngIf='showOption||showReference' class="float-option">
                 <div class="float-title">
                     <div style="float:left;text-indent: 10px;">{{typeName}}类型</div>
-                    <div style="float:right;"> <i style="margin-right:10px;cursor:pointer;color:#ffffff" class="glyphicon glyphicon-remove" (click)='cancelOption()'></i></div>
+                    <!--<div style="float:right;"> <i style="margin-right:10px;cursor:pointer;color:#ffffff" class="glyphicon glyphicon-remove" (click)='cancelOption()'></i></div>-->
                 </div>
                 <!--下拉菜单-->
-                <div style="max-height:400px;overflow-y:auto" *ngIf='showOption'>
+                <div style="max-height:300px;overflow-y:auto" *ngIf='showOption'>
                     <p *ngFor='let opt of optionEdit;let k=index'>
                         <input style="margin-left: 10px;width:150px;margin-right:5px" type="text" [(ngModel)]='opt.value' name="{{optionName+k}}"
                             required="required" />
@@ -315,7 +310,7 @@
                     <option *ngFor='let info of allModuleInfo[optionName]' [selected]='attrModuleSel[optionName]==info.ModuleID' [value]='info.ModuleID'>{{info.ModuleName}}</option>
                 </select>
                 </div>
-                <!--<button type="submit" value="Submit" class="btn btn-primary btn-sm blue-btn" (click)='confOption()'> 确定 </button>-->
+                <button type="button" style="margin-left:12px;margin-bottom: 20px" class="blue-btn" (click)='cancelOption()'> 确定 </button>
                 <!--<button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancelOption()'> 取消 </button>-->
             </div>
         </div>
