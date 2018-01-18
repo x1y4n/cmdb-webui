@@ -30,15 +30,16 @@
 <!--新建图标组-->
 <div class="modal fade" id="newIconGounp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content" style="width:60%;position:  relative;top: 100px;left:  100px;">
+        <div class="modal-content" style="width:70%;position:  relative;top: 100px;left:  100px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">新建图标组</h4>
             </div>
-            <div class="modal-body">
+            <div class="modal-body" style=" padding: 35px">
                 <div class="input-group">
-                    <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">图标组名称：</span>
-                    <input type="text" maxLength="4" placeholder="请输入4位内中英文数字下划线" style="height:33px" [(ngModel)]='name' name="newIconGounp" />
+                    <span style="display:inline-block;font-size:16px;width:100px">图标组名称：</span>
+                    <input type="text" maxLength="4" placeholder="请输入4位内中英文数字下划线" style="height:34px;width:200px" [(ngModel)]='name' name="newIconGounp"
+                    />
                 </div>
                 <!--<label style="display:inline"> 图标组名称：</label>
                 <input [(ngModel)]='name' type="text" class="form-control" name="newIconGounp" />-->

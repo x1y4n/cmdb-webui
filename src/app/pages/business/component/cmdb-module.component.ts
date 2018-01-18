@@ -342,27 +342,28 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
 
-    //模型属性数据 不包括不可用
+    //模型实例数据 不包括不可用
     showData() {
+        this.moduleInstanceName = []
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
                 this.data = datas['data'];
+                //模型实例表头
+                for (let i in this.data) {
+                    this.moduleInstanceName.push(datas['data'][i].attributesName)
+                }
             }
         })
     }
 
     //显示模型属性数据 包括不可用
     showDatas() {
-        this.moduleInstanceName = []
         this.insRefData = {}
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos + '&includeDisabed=true'
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
                 this.datas = datas['data'];
-                for (let i in this.datas) {
-                    this.moduleInstanceName.push(datas['data'][i].attributesName)
-                }
                 this.allOptionData = []
                 this.refData = []
                 for (let par of datas['data']) {
@@ -1269,10 +1270,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //拖动
     dragRow(ind: number) {  //起
-        if (ind == 0 || this.curRowID == 0) {
-            toastr["warning"]('名称必须至于首位，不可移动', "提示：");
-            return
-        }
         console.log('drag' + ind)//起的序号
         this.curRowID = ind
     }
@@ -1286,13 +1283,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let curRow = this.datas.splice(this.curRowID, 1)
         //再把原本行插入新的位置
         this.datas.splice(ind, 0, curRow[0])
+        //向上拖
         for (let i = 0; i < this.datas.length; i++) {
             this.datas[i].level = (i + 1)
         }
 
     }
     dragoverRow(ind: number) {
-        console.log('dragover' + ind)
+        // console.log('dragover' + ind)
         event.preventDefault()
     }
 
@@ -1516,10 +1514,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取模型实例数据表
     getmoduleInstance() {
         //清空数组
-        // if (isNaN(this.selectPage)) {
-        //     return
-        // } else {
-        // this.moduleInstance = []
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {

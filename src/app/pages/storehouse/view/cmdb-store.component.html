@@ -115,8 +115,7 @@
                     <!--关系-->
                     <ng-container *ngIf='newModInsFlag!=1'>
                         <div style="height: 490px;width:100%;overflow-y:auto;background-color:initial;border:none ">
-                            <div style="background-color:white;text-align: center;margin: 0px
-                            auto 24px;font-size: medium;padding-top: 10px;padding-bottom: 10px;width: 98%; box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">
+                            <div class="rela-table">
                                 <ng-container *ngFor='let rela of InsRela'>
                                     <ng-container *ngIf='newModInsFlag==rela.ralationshipGroupID'>
                                         <span class="rela-spans">{{rela.ralationshipTypeName}}({{rela.ralationshipModule}})</span>

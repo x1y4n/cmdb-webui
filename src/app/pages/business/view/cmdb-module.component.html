@@ -246,7 +246,7 @@
                                 <td colspan="8" style="text-align:center;height:30px;line-height:30px;color:#949494">上下拖动调整属性排序</td>
                             </tr>
                             <tr draggable="true" *ngFor='let i=index;let row of datas' [style.cursor]="row.attributesName=='名称'?'not-allowed':'move'"
-                                (dblclick)='dragRow($event)' (drop)='dropRow(i)' (dragover)='dragoverRow(i)' style="text-align:center">
+                                (drag)='dragRow(i)' (drop)='dropRow(i)' (dragover)='dragoverRow(i)' style="text-align:center">
                                 <td style="width: 35px">
                                     <img style="cursor:pointer;zoom: 42%" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                 </td>

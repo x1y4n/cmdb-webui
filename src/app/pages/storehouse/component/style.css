@@ -162,3 +162,14 @@ td{
     margin-left: 10px;
     display: block;
 }
+.rela-table{
+        background-color: white;
+    text-align: center;
+    margin: 0px auto 0px;
+    font-size: medium;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    width: 100%;
+    box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);
+    height: 490px;
+}
