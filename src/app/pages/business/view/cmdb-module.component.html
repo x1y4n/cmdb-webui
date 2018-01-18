@@ -571,10 +571,12 @@
                                                 style="float:left">
                                         <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                             <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> <span *ngIf='row.isRequired' style="width:15px;color:red">*</span>
-                                            <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span>                                            {{row.attributesName}} :</span>
-                                            <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="12"
+                                            <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span> {{row.attributesName}}
+                                            :
+                                            </span>
+                                            <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="20"
                                                 *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" />
-                                            <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="12"
+                                            <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="20"
                                                 *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
                                                 type='text' [name]="row.instanceColumnName" />
                                             <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="18"
@@ -587,12 +589,14 @@
                                             />
                                             <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' [(ngModel)]='selOptions[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                                 [name]='row.instanceColumnName'>
+                                                <option value=""></option>
                                             <ng-container *ngFor='let opts of allOptionData'>
                                                 <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.instanceColumnName]==opt' >{{opt}}</option>
                                             </ng-container>
                                         </select>
                                             <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName]' class="form-control input-inline input-ins-right"
                                                 [name]='row.instanceColumnName'>
+                                                <option value=""></option>                                                
                                             <option *ngFor='let ref of insRefData[row.instanceColumnName]' [selected]='editModuleIns[row.instanceColumnName]==ref.ID' [value]='ref.ID'>{{ref.Name}}</option>
                                         </select>
                                             <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.instanceColumnName]'
@@ -605,7 +609,7 @@
                                              
                                             </span>
                                             </span>
-                                            <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
+                                            <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入数字类型数据</span>
                                             </span>
                                         </ng-container>
                                     </ng-container>

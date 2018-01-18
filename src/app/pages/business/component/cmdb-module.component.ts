@@ -1278,22 +1278,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             return
         }
         console.log('drop' + ind)
-        //落下的行信息
-        // let toRow = this.datas[ind]  
-        // let toLevel = this.datas[ind]['level']
-        // this.datas[ind]['level'] = this.datas[this.curRowID]['level']
-        // this.datas[ind] = this.datas[this.curRowID]
-        // this.datas[this.curRowID]['level'] = toLevel
-        // this.datas[this.curRowID] = toRow
-
         //落下时先移除原本行
         let curRow = this.datas.splice(this.curRowID, 1)
         //再把原本行插入新的位置
         this.datas.splice(ind, 0, curRow[0])
-        //从原本位置开始下面的level都加1
-        this.datas[ind]['level'] = ind + 1
-        for (let i = ind + 1; i < this.datas.length; i++) {
-            this.datas[i].level = i + 1
+        for (let i = 0; i < this.datas.length; i++) {
+            this.datas[i].level = (i + 1)
         }
 
     }
@@ -1833,9 +1823,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     if (curP == 1) {
                         this.curPage = 1
                         this.pageChange(1)
-                    } else if (ind % 10 == 0) {
+                    } else if (this.moduleInstance.length == 1) {
                         this.curPage = curP - 1
                         this.pageChange(curP - 1)
+                    } else {
+                        this.pageChange(curP)
                     }
                     this.showDatas()
                 } else {
@@ -1848,13 +1840,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //实例验证
     validateIns(param: any, val: string) {
-        console.log(param, val)
+        ((/^[0-9]*$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+
+        // console.log(param, val)
         //验证数字
-        if (param.attributesType == 'INTEGER') {
-            ((/^[0-9]*$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
-        } else {
-            ((/^-?\d+\.\d+$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
-        }
+        // if (param.attributesType == 'INTEGER') {
+        // } else {
+        // ((/^[0-9]*$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+        // }
     }
 
     //实例下拉菜单选择 key：instanceColumnName  value：选中value

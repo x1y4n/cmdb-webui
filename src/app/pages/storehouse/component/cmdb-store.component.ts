@@ -381,8 +381,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     showDetail(row: any) {
         this.ind = 0
         this.newModInsFlag = 1
-        this.selRowName = row['名称']
-        this.insAttrData = row
         this.saveAllResult[this.ind] = {}
         this.saveAllResult[this.ind] = {
             insAttrData: '',
@@ -391,16 +389,25 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             timelineData: '',
             allRelaGroup: '',
         }
-        this.getAttrGroup()
-        //把结果保存
-        this.saveAllResult[this.ind]['insAttrData'] = row
-        this.saveAllResult[this.ind]['attrData'] = this.getAttrData(this.tabInfos)
-        this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos)
-        this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID)
-        this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID)
-        this.saveName.push(this.selRowName)
-        $('#rowDetail').modal('show')
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=99999&pageNum=1&instanceID=' + row.ModuleInstanceID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                this.selRowName = data.data.resultSet[0]['名称']
+                this.insAttrData = data.data.resultSet[0]
+                this.getAttrGroup()
+                //把结果保存
+                this.saveAllResult[this.ind]['insAttrData'] = this.insAttrData
+                this.saveAllResult[this.ind]['attrData'] = this.getAttrData(this.tabInfos)
+                this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos)
+                this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID)
+                this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID)
+                this.saveName.push(this.selRowName)
+                $('#rowDetail').modal('show')
+            }
+        })
     }
+
+
     //从第二次开始 row private_moduleID 名称
     showDetails(row: any) {
         this.newModInsFlag = 1
