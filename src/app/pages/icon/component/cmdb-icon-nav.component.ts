@@ -138,8 +138,9 @@ export class CmdbIconNavComponent implements OnInit {
             })
         } else {
             //更新组名
-            let url = 'moduleImage/updateModuleImageGroupName.do?imageGroupID=' + this.editID + '&imageGroupName=' + this.name
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            let url = 'moduleImage/updateModuleImageGroupName.do?'
+            let param = 'imageGroupID=' + this.editID + '&imageGroupName=' + this.name
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     $('#editIconGounp').modal('hide')
                     toastr["success"]("修改组名成功", "图标组");

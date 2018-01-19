@@ -90,10 +90,10 @@ export class CmdbTableComponent implements OnInit {
     }
     ngOnChanges(changes: SimpleChanges) {
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
+            this.maintain = '0'
             this.keywords = ''
             this.showSel = false
             this.selData = {}
-            this.maintain = '0'
             this.selName = []
             this.data = []
             this.mainMDiv = false

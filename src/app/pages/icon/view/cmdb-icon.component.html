@@ -20,9 +20,9 @@
         </div>
         <div class="tab-content" style="text-align:center;">
             <div class="portlet-body" style="margin:0px;width:100%">
-                <div *ngFor='let icon of this.iconInUnit' style="margin-bottom:40px;width: 10%;float: left;margin-top:8px">
+                <div *ngFor='let icon of this.iconInUnit' style="margin-bottom:10px;width: 90px;float: left;padding-left:20px;padding-right:20px">
                     <div style="height:auto;width: 100%">
-                        <img [src]='icon.imagePath' style="height:auto;width:80%" />
+                        <img [src]='icon.imagePath' style="height:auto;width:98%" />
                     </div>
                     <p>{{icon['imageName']}}
                         <img *ngIf='tabInfo!=0' style="cursor:pointer;zoom: 42%" (click)='delIcon(icon.imageID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
@@ -46,7 +46,8 @@
             <div class="modal-body">
                 <div class="input-group">
                     <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">图标名称：</span>
-                    <input type="text" placeholder="图标名不超过4个字" maxLength="4" style="height:33px" [(ngModel)]='iconName' name="newIconName" />
+                    <input type="text" placeholder="请输入4位内中英文数字下划线" maxLength="4" style="height:33px;width: 200px;" [(ngModel)]='iconName' name="newIconName"
+                    />
                 </div>
             </div>
             <div>
@@ -63,7 +64,7 @@
                         <button type="button" class="btn btn-sm blue-btn" (click)="uploadIcon()">上传
                 </button>
                 </span>
-                <span style="display:block">请上传长宽比为1:1的图标</span>
+                <span style="display:block;padding-left: 16px;padding-top: 10px;padding-bottom:  10px;">请上传长宽比为1:1的图标</span>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal"> 取消 </button>

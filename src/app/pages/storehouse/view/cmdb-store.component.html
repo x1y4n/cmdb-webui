@@ -79,7 +79,7 @@
     </div>
 </div>
 <!--展示row细节-->
-<div class="modal fade" id="rowDetail" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+<div class="modal fade" id="rowDetail" tabindex="-1" role="dialog" data-backdrop='static' aria-hidden='true' aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="width:900px;height:650px">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -113,34 +113,40 @@
                         </div>
                     </div>
                     <!--关系-->
-                    <div style="height: 490px;width:100%;overflow-y:auto;background-color:initial;border:none ">
-                        <ng-container *ngFor='let rela of InsRela'>
-                            <div *ngIf='newModInsFlag==rela.ralationshipGroupID' style="background-color:white;text-align: center;margin: 0px
-                            auto 24px;font-size: medium;padding-top: 10px;padding-bottom: 10px;width: 98%; box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">
-                                <span class="rela-span ">{{selRowName}}{{rela.ralationshipLevelName=='上层关系'?'<--':'-->'}}{{rela.ralationshipTypeName}}{{rela.ralationshipLevelName=='上层关系'?'<--':'-->'}}{{rela.ralationshipModule}}</span><br/>
-                                <!--table-->
-                                <div style="width:100%;overflow-x:auto;margin-top:5px" *ngIf='rela.instance.length>0'>
-                                    <table style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; ">
-                                        <tbody>
-                                            <tr>
-                                                <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size:small; " *ngFor="let th of rela.thData">{{th.value}}</th>
-                                            </tr>
-                                            <tr (dblclick)='showDetails(ins)' style="cursor:pointer " *ngFor="let ins of rela.instance ">
-                                                <td style="font-size: small; " *ngFor='let th of rela.thData' [title]='ins[th.value]'> {{ins[th.value]}}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                    <!--<cmdb-authority-table [doShow]='doShow' [showNum]='false' [thData]='rela.thData' (showDetailChange)='showDetails($event)'
+                    <ng-container *ngIf='newModInsFlag!=1'>
+                        <div style="height: 490px;width:100%;overflow-y:auto;background-color:initial;border:none ">
+                            <div class="rela-table">
+                                <ng-container *ngFor='let rela of InsRela'>
+                                    <ng-container *ngIf='newModInsFlag==rela.ralationshipGroupID'>
+                                        <span class="rela-spans">{{rela.ralationshipTypeName}}({{rela.ralationshipModule}})</span>
+                                        <!--table-->
+                                        <div style="width:100%;overflow-x:auto;margin-bottom: 24px;">
+                                            <table style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
+                                                <tbody>
+                                                    <tr>
+                                                        <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 14px;height: 26px; " *ngFor="let th of rela.thData">{{th.value}}</th>
+                                                    </tr>
+                                                    <tr (dblclick)='showDetails(ins)' style="cursor:pointer " *ngFor="let ins of rela.instance">
+                                                        <!--<ng-container *ngIf='ins.private_selected'>-->
+                                                        <td style="font-size: 14px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; " *ngFor='let th of rela.thData'
+                                                            [title]='ins[th.value]'> {{ins[th.value]}}</td>
+                                                        <!--</ng-container>-->
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <!--<cmdb-authority-table [doShow]='doShow' [showNum]='false' [thData]='rela.thData' (showDetailChange)='showDetails($event)'
                                         [tableData]='rela.instance'></cmdb-authority-table>-->
-                                </div>
+                                        </div>
+                                    </ng-container>
+                                </ng-container>
                             </div>
-                        </ng-container>
-                    </div>
+                        </div>
+                    </ng-container>
                 </div>
                 <div style="float:right;width: 34%;overflow-y: hidden;height: 100% ">
                     <!--时间轴-->
-                    <div class="modal-div-title "><span style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px"
-                            (click)='attrOrRela=0'> 动态</span></div>
+                    <div class="modal-div-title ">
+                        <span style="font-size: medium;font-weight: 600;display:inline-block;margin-right:10px;margin-left:10px " (click)='attrOrRela=0'> 动态</span></div>
                     <div style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 490px;background-color:white;width:100%;overflow-y:auto;padding-top:10px; ">
                         <time-line [timelineData]='timelineData'></time-line>
                     </div>
