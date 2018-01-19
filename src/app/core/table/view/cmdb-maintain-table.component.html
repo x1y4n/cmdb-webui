@@ -21,19 +21,19 @@
                 </div>
                 <div  *ngIf="isGroupMember">
                     <img style="padding-left:10px;zoom:50%;border-left:1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
-                    <img class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
+                    <img *ngIf='selected == 0' class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
                         src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
                     <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
                         <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
                         <a style="margin-top: 5px;float: right;margin-right: 5px;" *ngIf='upFile' class="btn btn-sm blue-btn" (click)="uploadfile()">上传 </a>
                         <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn btn-sm blue-btn" (click)="disUploadBtn()">取消 </a>
                     </div>
-                    <img style="cursor:pointer;zoom:50%" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
+                    <img *ngIf='selected == 0' style="cursor:pointer;zoom:50%" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
                     <img class="resertMaintainGroup" (mouseup)='resertMaintainGroup()' (mousedown)='setModalTarget()' data-toggle="modal" data-target="#resertMaintainGroup" style="padding-left: 10px; cursor: pointer; zoom: 100%; border-left: 1px solid #2D7AFF;"
                         src="../../../../../src/assets/img/lm/yijiao btn.png">
                     <img class="" (click)='clickRemoveInstanceButton(-1)' style="padding-left: 5px; cursor: pointer; zoom: 50%;margin-right: 20px;"
                     src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                    <button type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(-1)'>
+                    <button *ngIf='selected == 0' type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(-1)'>
                         <img style="zoom: 25%; margin:0 10px 5px 10px; " src="../../../../../src/assets/img/lm/add.png">
                         新增实例
                     </button>
@@ -85,7 +85,7 @@
                     </td>
                     <td></td>
                 </tr>
-                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' (dblclick)="showDetails(i)" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
+                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' (dblclick)="showDetails(i)" style="cursor: pointer;" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID" />

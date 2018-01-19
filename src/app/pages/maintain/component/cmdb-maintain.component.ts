@@ -50,7 +50,11 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     isEditGroup: string;
 
     //用户列表
+    wholeUserList: any = [];
+    //除了管理员之外的
     userList: any = [];
+    //除了维护组其他成员之外的管理员可选人员列表
+    userListWithoutMember: any = [];
     //已选用户
     selectUserList: any;
     //已选配置审核人员
@@ -118,11 +122,15 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     }
 
     showOrNot(index: number) {
-        if(index == 1 || index == 2){
+        if(index == 0 || index == 1){
             this.getTree();
+            if(index == 0) {
+                this.getMaintainGroupList();
+            }
         }
         this.selected = index;
         if(this.selected == 1){
+            this.maintainGroupID = this.maintainGroups[0].maintainGroupID;
             this.isDetail = true;
         }else {
             this.checkGroupMember();
@@ -137,6 +145,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
             if (data['code'] == '000000') {
                 ngthis.maintainGroups =  data['data'].resultSet;
+                ngthis.selected = 0;
+                ngthis.isDetail = false;
+                this.keyword = '';
             }else {
                 toastr["error"](data['message'], "维护组管理")
             }
@@ -146,22 +157,87 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         let url =  'authorityRole/getUserByRoleID.do?'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.userList = data.data
+                this.wholeUserList = [...data.data];
+                this.userList = [...data.data];
+                this.userListWithoutMember = [...data.data];
             }else {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
     }
-    getGroupMemberList() {
-        this.allGroupMemberList = [];
-        for(let maintainGroup of this.maintainGroups) {
-            if(maintainGroup.maintainGroupID == this.maintainGroupID) {
-                this.allGroupMemberList.push({id: maintainGroup.groupManagerID, name: maintainGroup.groupManagerTrueName});
-                for(let member of maintainGroup.userList) {
-                    this.allGroupMemberList.push({id: member.id, name: member.username});
+    getMemberList() {
+        this.userList = [...this.wholeUserList];
+        let selectManager = $("#select2-multiple3").select2("data");
+        if(selectManager.length>0){
+            for(let i in  this.userList){
+                if(selectManager[0].id == this.userList[i].id){
+                    this.userList.splice(i,1);
                 }
             }
         }
+    }
+    getManagerList() {
+        this.userListWithoutMember = [...this.wholeUserList];
+        let selectUserList = $("#select2-multiple1").select2("data");
+        if(selectUserList.length>0){
+            for(let i in this.userListWithoutMember) {
+                for(let j in selectUserList) {
+                    if(this.userListWithoutMember[i].id == selectUserList[j].id) {
+                        this.userListWithoutMember.splice(i, 1, {id:null, name:null});
+                    }
+                }
+            }
+        }
+    }
+    //初始化成员
+    initMemberList() {
+        //初始化需要获取所有成员
+        if(this.allGroupMemberList.length==0){
+            let selectData = $("#select2-multiple3").select2("data");
+            if(selectData.length>0){
+                this.allGroupMemberList.push({id: selectData[0].id, name: selectData[0].text});
+            }
+            let selectUserList = $("#select2-multiple1").select2("data");
+            if(selectUserList.length>0){
+                for(let i = 0; i<selectUserList.length; i++){
+                    this.allGroupMemberList.push({id: selectUserList[i].id, name: selectUserList[i].text});
+                }
+            }
+        }
+    }
+    getGroupMemberList() {
+        this.initMemberList();
+        let selectData = $("#select2-multiple3").select2("data");
+        let selectUserList = $("#select2-multiple1").select2("data");
+        let tempList: any = [...this.allGroupMemberList];
+        if(selectData.length > 0){
+            selectUserList.push(selectData[0]);
+        }
+        if(selectUserList.length>0){
+            for(let i = 0; i<selectUserList.length; i++){
+                let k = -1;
+                if(this.allGroupMemberList.length > 0) {
+                    for(let j = 0; j < this.allGroupMemberList.length; j++){
+                        if(this.allGroupMemberList[j].id == selectUserList[i].id) {
+                            tempList.splice(j,1,null);
+                            k = i;
+                        }
+                    }
+                    if(k == -1) {
+                        this.allGroupMemberList.push({id: selectUserList[i].id, name: selectUserList[i].text});
+                    }
+                }
+            }
+            for (let obj of tempList) {
+                if(obj){
+                    for(let j = 0; j < this.allGroupMemberList.length; j++){
+                        if(this.allGroupMemberList[j].id == obj.id) {
+                            this.allGroupMemberList.splice(j,1,{id:null,name:null});
+                        }
+                    }
+                }
+            }
+        } 
     }
     getLabelList() {
         let url =  'authorityLabel/getLabelByLabelGroupID.do'
@@ -183,6 +259,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         })
     }
     resertAdding(index: number) {
+        let ngthis = this;
         if(index == 1){
             $("#select2-multiple3").val("").trigger('change')
             $("#select2-multiple1").val("").trigger('change')
@@ -192,7 +269,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             this.isSubmit = 0;
             ComponentsSelect2.init();
             this.groupName = '';
-            this.groupManagerID = '';
+            this.groupManagerID = '-1';
             this.groupDescription = '';
             this.newCINotice = true;
             this.cIChangeNotice = false;
@@ -220,13 +297,18 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                         });  
                     }
                     $("#select2-multiple2").val(tempLabelArray).trigger('change');
+                    
                     let tempReviewerArray: Array<any> = [];
                     if(null != this.maintainGroups[i].reviewerList && this.maintainGroups[i].reviewerList.length>0){
                         this.maintainGroups[i].reviewerList.forEach(function(e: any){
                             tempReviewerArray.push(e.id);
                         });  
                     }
-                    $("#select2-multiple4").val(tempReviewerArray).trigger('change');
+                    this.initMemberList();
+                    setTimeout(function(){
+                        $("#select2-multiple4").val(tempReviewerArray).trigger('change');
+                    },50)
+                    
                     this.groupName = this.maintainGroups[i].groupName;
                     this.groupManagerID = this.maintainGroups[i].groupManagerID;
                     this.groupDescription = this.maintainGroups[i].groupDescription;
@@ -245,7 +327,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     //刷新多选框
     refreshMultiSelect(index: number) {       
         if((!this.newCIReviewed && this.cIChangeReviewed && index == 2) || (this.newCIReviewed && !this.cIChangeReviewed && index == 1) || (!this.newCIReviewed && !this.cIChangeReviewed && index == 0)) {
-            $("#select2-multiple4").val("").trigger('change')
             $("#reviewerDiv").css("display","none");
         } else {
             $("#reviewerDiv").show();
@@ -317,7 +398,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
-                        this.getGroupMemberList();
                         toastr["success"]("新建维护组成功", "新建维护组");
                     }else {
                         toastr["error"](data['message'], "新建维护组")
@@ -331,7 +411,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
-                        this.getGroupMemberList();
                         toastr["success"]("维护组修改成功", "维护组管理");
                     }else {
                         toastr["error"](data['message'], "维护组管理")
@@ -345,7 +424,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.maintainGroupID = groupID;
         this.getTree();
         this.checkGroupMember();
-        this.getGroupMemberList();
         if(this.isDetail){
             this.isDetail = false;
         }else{

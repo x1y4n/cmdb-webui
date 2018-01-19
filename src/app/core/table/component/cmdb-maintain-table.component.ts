@@ -133,6 +133,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.mainMDiv = false
             $(".resertMaintainGroup").attr("data-target","");
         }
+        this.selectPage = 1;
         this.getInstanceListByGroupID();
         toastr.options = {
             "closeButton": true,
@@ -404,6 +405,18 @@ export class CmdbMaintainTableComponent implements OnInit {
         for(let i in this.selName){
             tempSelData[this.selName[i]] = this.selData[this.selName[i]]
         }
+        this.selectedData = [];
+        for(let i in this.data){
+            let row: any = {};
+            for(let j in this.selName){
+                if(this.selName[j] == '标签'){
+                    row[this.selName[j]] = this.data[i]['labelList']
+                }else{
+                    row[this.selName[j]] = this.data[i][this.selName[j]];
+                }
+            }
+            this.selectedData.push(row);
+        }
         this.selData = tempSelData;
     }
     //高级搜索
@@ -427,6 +440,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         } else {
             this.selectPage = Number(selectPage);
         }
+        this.getInstanceListByGroupID();
     }
     //取得所有表头给子组件
     getAllRow() {
@@ -600,7 +614,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //获取其他维护组列表
     getOtherMaintainGroup() {
-        let tempGroupItem = {groupID:'0',groupName:"仓库"};
+        let tempGroupItem = {groupID:'-1',groupName:"仓库"};
         this.otherMaintainGroupList = [];
         this.otherMaintainGroupList.push(tempGroupItem);
         for(let i in this.maintainGroupList){

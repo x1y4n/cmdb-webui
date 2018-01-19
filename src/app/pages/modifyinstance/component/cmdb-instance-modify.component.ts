@@ -192,7 +192,21 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         }
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
-                this.allInfo = data.data
+                this.allInfo = data.data;
+                for(let relaData of data.data){
+                    let selectData = []
+                    for (let ins of relaData.instance) {
+                        if (ins.private_selected) {
+                            selectData.push(ins)
+                        }
+                    }
+                    let emitData = {}
+                    emitData = {
+                        id: relaData.ralationshipID,
+                        data: selectData
+                    }
+                    this.getRelaData(emitData);
+                }
             }
         })
     }
