@@ -9,6 +9,7 @@ import { CmdbMaintainTableComponent } from '../../../core/table/component/cmdb-m
 import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
+import { CmdbMaintainContentComponent } from './cmdb-maintain-content.component'
 enableProdMode();
 
 declare var $: any;

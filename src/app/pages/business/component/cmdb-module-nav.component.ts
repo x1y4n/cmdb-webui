@@ -220,33 +220,8 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                     this.selectCateID = ''
                     this.selectModelID = ''
                 }
-                // for (let group of this.tabs) {
-                //     if (group['Children'] != []) {
-                //         //获取第一个组下的第一个模型id 第一组下没就找第二组
-                //         for (let modgroup of group['Children']) {
-                //             if (modgroup['Children'] != []) {
-                //                 this.tabInfos = ''
-                // this.tabInfos = modgroup['Children'][0]['moduleID']
-                // this.selectModelID = this.tabInfos
-                // this.ulShowF1 = 0
-                // this.ulShowF2 = 0
-                // this.selectCateID = modgroup.CategoryID
-                // this.selectParID = group.ParentCategoryID
-                // this.tabChange.emit(this.tabInfos)
-                // return
-                // }
-                // }
-                //     }
-                // }
-                // this.ulShowF1 = 0
-                // this.ulShowF2 = 0
-                // this.tabInfos = ''
-                // this.selectParID = ''
-                // this.selectCateID = ''
-                // this.selectModelID = ''
-                // this.keyword = ''
             } else {
-                console.log('接口不通啦')
+          
             }
 
         });
@@ -436,7 +411,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
                         $('#newOrEditModal').modal('hide')
-                        toastr["success"]("保存模型成功", "新建模型");
+                        toastr["success"]("保存模型成功", "提示：");
                         this.modelInfo = {}
                         this.iconSelID = ''
                         this.iconGrID = '0'
@@ -458,7 +433,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.tabChange.emit(this.tabInfos)
                         this.moduleInfoChange.emit(true);
                     } else {
-                        toastr["error"](data['message'], "新建模型");
+                        toastr["error"](data['message'], "提示：");
 
                     }
 
@@ -470,7 +445,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 let params = 'module=' + JSON.stringify(this.modelInfo)
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
-                        toastr["success"]("保存模型成功", "新建模型");
+                        toastr["success"]("保存模型成功", "提示：");
                         $('#newOrEditModal').modal('hide')
                         this.modelInfo = {}
                         this.iconSelID = ''
@@ -493,7 +468,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.tabChange.emit(this.tabInfos)
                         this.moduleInfoChange.emit(true);
                     } else {
-                        toastr["error"](data['message'], "新建模型");
+                        toastr["error"](data['message'], "提示：");
                     }
                 });
             }
