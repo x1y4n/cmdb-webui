@@ -24,3 +24,5 @@ src/app/**/*.shim.ts
 src/app/**/*.metadata.json
 /src/config.js
 /node_modules/*
+resource/global
+resource/layouts
