@@ -476,29 +476,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     //下载模板
     downLoadSimple() {
         let url = 'instance/downloadInstanceTemplate.do?inMaintainGroup=true&moduleID=' + this.tabInfo
-        this.CmdbService.getFileByFullUrl(url)
-            .subscribe(Response => {
-                if (Response['code'] == undefined) {
-                    var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
-                    var objectUrl = URL.createObjectURL(blob);
-                    var xhr = new XMLHttpRequest;
-                    xhr.responseType = 'blob';
-                    xhr.onload = function() {
-                        var recoveredBlob = xhr.response;
-                        var reader = new FileReader;
-                        reader.onload = function() {
-                            var blobAsDataUrl = reader.result;
-                            window.open(blobAsDataUrl)
-                        };
-                        reader.readAsDataURL(recoveredBlob);
-                    };
-                    xhr.open('GET', objectUrl);
-                    xhr.send();
-                    // window.open(objectUrl)
-                } else {
-                    toastr["error"](Response['message'], "下载模板提示：");
-                }
-            })
+        window.open(config.webServer+url);
     }
 
     //导入 

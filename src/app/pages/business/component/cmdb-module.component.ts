@@ -13,6 +13,7 @@ import { MultipleSearchComponent } from '../../../core/dropdown/component/multip
 
 declare var $: any;
 declare var toastr: any;
+declare var config: any;
 @Component({
 
     selector: 'cmdb-module',
@@ -1635,29 +1636,31 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     downLoadSimple(ind: number) {
         if (ind == 1) {
             let url = 'moduleAttributes/downloadAttribute.do'
-            this.CmdbService.getFileByFullUrl(url)
-                .subscribe(Response => {
-                    if (Response['code'] == undefined) {
-                        var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
-                        var objectUrl = URL.createObjectURL(blob);
-                        window.open(objectUrl)
-                    } else {
-                        toastr["error"](Response['message'], "下载模板提示：");
-                    }
-                })
+            window.open(config.webServer+url);
+            // this.CmdbService.getFileByFullUrl(url)
+            //     .subscribe(Response => {
+            //         if (Response['code'] == undefined) {
+            //             var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
+            //             var objectUrl = URL.createObjectURL(blob);
+            //             window.open(objectUrl)
+            //         } else {
+            //             toastr["error"](Response['message'], "下载模板提示：");
+            //         }
+            //     })
         } else {
             //实例
             let url = 'instance/downloadInstanceTemplate.do?moduleID=' + this.tabInfos
-            this.CmdbService.getFileByFullUrl(url)
-                .subscribe(Response => {
-                    if (Response['code'] == undefined) {
-                        var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
-                        var objectUrl = URL.createObjectURL(blob);
-                        window.open(objectUrl)
-                    } else {
-                        toastr["error"](Response['message'], "下载模板提示：");
-                    }
-                })
+            window.open(config.webServer+url);
+            // this.CmdbService.getFileByFullUrl(url)
+            //     .subscribe(Response => {
+            //         if (Response['code'] == undefined) {
+            //             var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
+            //             var objectUrl = URL.createObjectURL(blob);
+            //             window.open(objectUrl)
+            //         } else {
+            //             toastr["error"](Response['message'], "下载模板提示：");
+            //         }
+            //     })
         }
     }
 
