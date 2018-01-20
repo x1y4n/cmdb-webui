@@ -226,7 +226,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         } else if (this.newOrEditData.password == '') {
             toastr["warning"]('密码不可为空', '提示：');
             return
-        } else if (this.newOrEditData.email != '' && !(/^[A-Za-zd]+([-_.][A-Za-zd]+)*@([A-Za-zd]+[-.])+[A-Za-zd]{2,5}$/.test(this.newOrEditData.email))) {
+        } else if (this.newOrEditData.email != '' && !(/^[A-Za-z0-9\u4e00-\u9fa5]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/.test(this.newOrEditData.email))) {
             toastr["warning"]('请输入正确邮箱', '提示：');
             return
         } else if (this.newOrEditData.mobile != '' && !(/^1(3|4|5|7|8)\d{9}$/.test(this.newOrEditData.mobile))) {

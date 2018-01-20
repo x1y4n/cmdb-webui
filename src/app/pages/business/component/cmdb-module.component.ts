@@ -193,6 +193,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取已关联的role
     selRelaRole: any = {}
 
+
+    //显示浮动框
+    showFloatTip: number
     //类型名称
     typeName: string = ''
     //选择为下拉菜单时浮动框
@@ -247,7 +250,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     insFlag: string = ''
     title: string = ''
 
-
+    //是否可以拖动
+    draggable: boolean = true
 
     //当前模型所有信息
     allInfo: Array<any> = []
@@ -840,15 +844,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //接受子组件的选中raletionship
     getSelRale(event: any) {
-        // let arr = []
-        // if (event.length == 0) {
-        //     this.saveInsArr = {}
-        // } else {
-        //     for (let eve of event) {
-        //         arr.push(eve['data']['ID'])
-        //     }
-        //     this.saveInsArr[event[0]['ralationshipID']] = arr
-        // }
         this.saveRole = event
         console.log('in' + event)
     }
@@ -881,98 +876,92 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //@attributes @option @reference
     saveModelAttr() {
         //各种验证 checkFlag
-        let checkFlag = false
         let optionDatas: Array<any> = []
         for (let i in this.datas) {
             if (this.datas[i]['attributesName'] == '' || this.datas[i]['attributesName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.datas[i]['attributesName']))) {
                 toastr["warning"]("请输入正确的属性名", "新增属性");
                 document.getElementsByName("attributesName")[0].focus();
-                return checkFlag = false
+                return
             } else if (this.datas[i]['attributesType'] == '' || this.datas[i]['attributesType'] == undefined) {
                 toastr["warning"]("属性类型不可为空", "新增属性");
                 document.getElementsByName("attributesType")[0].focus();
-                return checkFlag = false
+                return
             } else if (this.datas[i].attributesType == 'OPTION') {
                 //判断类型为下拉菜单的属性 optionData不能为空
-                let empFlag = false
                 this.allOptionData.toString()
 
                 let opts = []
                 for (let opt of this.allOptionData) {
                     opts = []
-                    if (opt.hasOwnProperty(this.datas[i].attributesName) && opt[this.datas[i].attributesName] != []) {
-                        empFlag = true
-                        //把逗号都去掉
-                        for (let optss of opt[this.datas[i].attributesName]) {
-                            opts.push(optss.replace(",", "，"))
+                    if (opt.hasOwnProperty(this.datas[i].attributesName) && opt[this.datas[i].attributesName] != []) {// 有key且总value不为空
+                        for (let everyOpt of opt[this.datas[i].attributesName]) {
+                            //判断每一个下拉是否空
+                            if (everyOpt == '') {
+                                toastr["warning"]((this.datas[i].attributesName) + "的下拉菜单设置值不可为空", "新增属性");
+                                return
+                            }
                         }
-                        let objs = {}
-                        objs[this.datas[i].attributesName] = opts
-                        optionDatas.push(objs)
+                    } else {
+                        toastr["warning"]((this.datas[i].attributesName) + "的下拉菜单设置值不可为空", "新增属性");
+                        return
                     }
-                }
-                if (!empFlag) {
-                    toastr["warning"]("下拉菜单设置值不可为空", "新增属性");
-                    return checkFlag = false
+                    //把逗号都去掉
+                    for (let optss of opt[this.datas[i].attributesName]) {
+                        opts.push(optss.replace(new RegExp(/(,)/g), '，'))
+                    }
+                    let objs = {}
+                    objs[this.datas[i].attributesName] = opts
+                    optionDatas.push(objs)
                 }
             } else if (this.datas[i].attributesType == 'REFERENCE') {
                 //此处判断引用空值情况
                 let empFlag = false
                 for (let ref of this.refData) {
-                    if (ref.hasOwnProperty(this.datas[i].attributesName) && ref[this.datas[i].attributesName] != '') { // 有key且value不为空
-                        empFlag = true
+                    if (ref.hasOwnProperty(this.datas[i].attributesName) && ref[this.datas[i].attributesName] == '') { // 有key且总value不为空
+                        toastr["warning"]((this.datas[i].attributesName) + "的引用设置值不可为空", "新增属性");
+                        return
                     }
                 }
-                if (!empFlag) {
-                    toastr["warning"]("引用设置值不可为空", "新增属性");
-                    return checkFlag = false
+            }
+        }
+        let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 0
+        let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(this.refData)
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data["code"] == "000000") {
+                toastr["success"]("保存属性成功", "新增属性");
+                this.showData()
+                this.showDatas()
+                this.allOptionData = null
+                this.optionData = null
+                this.optionEdit = null
+                this.show = 1
+            } else if (data['code'] == '000002') {
+                //判断是否改动类型，确认修改类型后再发一次请求
+                if (confirm(data['message'])) {
+                    let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 1
+                    let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(this.refData)
+                    this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                        if (data['code'] == '000000') {
+                            toastr["success"]("保存属性成功", "新增属性");
+                            this.showDatas()
+                            this.showData()
+                            this.allOptionData = null
+                            this.optionData = null
+                            this.optionEdit = null
+                            this.show = 1
+                        } else {
+                            toastr["error"](data['message'], "新增属性");
+                        }
+                    })
+                } else {
+                    return false
                 }
             } else {
-                checkFlag = true
+                toastr["error"](data['message'], "新增属性");
             }
-
-        }
-        if (checkFlag = true) {
-            let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 0
-            let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(this.refData)
-            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                if (data["code"] == "000000") {
-                    toastr["success"]("保存属性成功", "新增属性");
-                    this.showData()
-                    this.showDatas()
-                    this.allOptionData = null
-                    this.optionData = null
-                    this.optionEdit = null
-                    this.show = 1
-                } else if (data['code'] == '000002') {
-                    //判断是否改动类型，确认修改类型后再发一次请求
-                    if (confirm(data['message'])) {
-                        let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 1
-                        let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(this.refData)
-                        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                            if (data['code'] == '000000') {
-                                toastr["success"]("保存属性成功", "新增属性");
-                                this.showDatas()
-                                this.showData()
-                                this.allOptionData = null
-                                this.optionData = null
-                                this.optionEdit = null
-                                this.show = 1
-                            } else {
-                                toastr["error"](data['message'], "新增属性");
-                            }
-                        })
-                    } else {
-                        return false
-                    }
-                } else {
-                    toastr["error"](data['message'], "新增属性");
-                }
-            })
-        } else {
-            return false
-        }
+        })
     }
+
 
     //删除行
     removeModelRow(sel: any) {
@@ -988,9 +977,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //当下拉框选择下拉菜单时候弹出框编辑选项信息 当选择引用时弹出下拉框
-    modChangeOpt(selData: any) {
+    modChangeOpt(selData: any, ind: number) {
+        this.showFloatTip = ind
         // console.log(selOpt)
         if (selData.attributesType == 'OPTION') {
+            if (selData.attributesName == '') {
+                toastr["warning"]("请输入属性名称", "提示：");
+                return
+            }
             this.typeName = '下拉菜单'
             this.showOption = true
             this.showReference = false
@@ -999,6 +993,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             // this.optionData[selData.attributesName] = ['']
             this.optionEdit = [{ value: '' }]
         } else if (selData.attributesType == 'REFERENCE') {
+            if (selData.attributesName == '') {
+                toastr["warning"]("请输入属性名称", "提示：");
+                return
+            }
             this.typeName = '引用'
             //判断是否新建
             this.showOption = false
@@ -1047,7 +1045,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //编辑opt
-    editOptOrRef(row: any) {
+    editOptOrRef(row: any, ind: number) {
+        this.showFloatTip = ind
         if (row.attributesType == 'OPTION') {
             this.typeName = '下拉菜单'
             this.optionName = row.attributesName
@@ -1153,6 +1152,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //取消浮动框 
     cancelOption() {
+        this.showFloatTip = null
         if (this.showOption) {
             this.showOption = false
             // this.optionData[this.optionName] = []
@@ -1186,6 +1186,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //获取原来attrname值
     getPreName(preName: string, type: string) {
+        //在获取焦点是移除拖动
+        this.draggable = false
         console.log(preName)
         if (type == 'OPTION') {
             this.attrPreName = preName
@@ -1197,6 +1199,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //获取现在attrname值
     getCurName(curName: string, type: string) {
+        //失去焦点添加拖动
+        this.draggable = true
         console.log(curName)
         if (type == 'OPTION') {
             for (let i = 0; i < this.allOptionData.length; i++) {
@@ -1677,6 +1681,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 this.allInfo = data.data
+                //如果不点击后面tab页会不初始化组件就会丢数据，所以先存一次原数据
+                let obj: any = {}
+                for (let relaDatas of data.data) {
+                    obj[relaDatas.ralationshipID] = []
+                    for (let insDatas of relaDatas.instance) {
+                        if (insDatas.private_selected) {
+                            obj[relaDatas.ralationshipID].push(insDatas.private_id)
+                        }
+                    }
+                }
+                this.saveInsArr = obj
             }
         })
     }
