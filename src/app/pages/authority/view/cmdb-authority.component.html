@@ -20,11 +20,11 @@
         <div style="height:99%" *ngIf='show==1'>
             <div class="portlet light bordered" style="margin-bottom: 0px;padding:0;float:left;width:25%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 98%;overflow:auto;">
                 <div><span class="tab-span">组织管理</span></div>
-                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='newOrEditSys(1)' class="btn btn-primary btn-sm blue-btn"
+                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='newOrEditSys(1)' class="blue-btn"
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
-                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='newOrEditSys(2)' class="btn btn-primary btn-sm blue-btn"
+                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='newOrEditSys(2)' class="blue-btn"
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
-                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='deleteSys()' class="btn btn-primary btn-sm blue-btn"
+                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='deleteSys()' class="blue-btn"
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
                 <jstree (treeSelNodeID)='getUserInOrg($event)' [treeChange]='treeChange' (treeSelNode)='getTreeSelNode($event)'></jstree>
             </div>
@@ -35,11 +35,11 @@
         <div style="height:99%" *ngIf='show==2'>
             <div class="portlet light bordered" style="margin-bottom: 0px;padding:0;float:left;width:25%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 98%;overflow:auto;">
                 <div><span class="tab-span">角色管理</span></div>
-                <button type="button" (click)='newOrEditRole(1)' data-target="#newOrEditRole" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                <button type="button" (click)='newOrEditRole(1)' data-target="#newOrEditRole" data-toggle="modal" class="blue-btn"
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
-                <button type="button" (click)='newOrEditRole(2)' data-target="#newOrEditRole" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                <button type="button" (click)='newOrEditRole(2)' data-target="#newOrEditRole" data-toggle="modal" class="blue-btn"
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
-                <button type="button" (click)='deleteRole()' class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
+                <button type="button" (click)='deleteRole()' class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
                 <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='roleData' [params]='rolePars' (keywordchange)='getRoleData($event)'
                     (selLiChange)='getInfoInRole($event)'></simple-nav>
             </div>
@@ -51,11 +51,11 @@
         <div style="height:99%" *ngIf='show==3'>
             <div class="portlet light bordered" style="margin-bottom: 0px;padding:0;float:left;width:25%;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 98%;overflow:auto;">
                 <div><span class="tab-span">标签管理</span></div>
-                <button type="button" (click)='newOrEditTab(1)' data-target="#newOrEditTab" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                <button type="button" (click)='newOrEditTab(1)' data-target="#newOrEditTab" data-toggle="modal" class="blue-btn"
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
-                <button type="button" (click)='newOrEditTab(2)' data-target="#newOrEditTab" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                <button type="button" (click)='newOrEditTab(2)' data-target="#newOrEditTab" data-toggle="modal" class="blue-btn"
                     style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 编辑 </button>
-                <button type="button" (click)='deleteTab()' class="btn btn-primary btn-sm blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
+                <button type="button" (click)='deleteTab()' class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 删除 </button>
 
                 <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='labelData' [params]='labelPars' (keywordchange)='getLabelData($event)'
                     (selLiChange)='getLabelInGroup($event)'></simple-nav>
@@ -91,8 +91,8 @@
                         name="organizationKind" [(ngModel)]='saveNewOrEditSys.organizationKind' required="required" /></p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel(3)'> 取消 </button>
-                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveSys()'> 保存 </button>
+                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel(3)'> 取消 </button>
+                <button type="button" class="blue-btn" (click)='saveSys()'> 保存 </button>
             </div>
         </div>
     </div>
@@ -115,8 +115,8 @@
                         required="required" /></p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel(1)'> 取消 </button>
-                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveRole()'> 保存 </button>
+                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel(1)'> 取消 </button>
+                <button type="button" class="blue-btn" (click)='saveRole()'> 保存 </button>
             </div>
         </div>
     </div>
@@ -139,8 +139,8 @@
                         required="required" /></p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancel(2)'> 取消 </button>
-                <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveTab()'> 保存 </button>
+                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel(2)'> 取消 </button>
+                <button type="button" class="blue-btn" (click)='saveTab()'> 保存 </button>
             </div>
         </div>
     </div>
