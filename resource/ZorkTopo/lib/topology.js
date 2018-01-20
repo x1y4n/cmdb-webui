@@ -1764,6 +1764,9 @@ twaver.Util.ext('TopologyEditor', Object, {
                     self.network.adjustBounds ({x:width*0.3,y:0,width:width,height:height})
                 }, 100)
             }
+            self.network.setMovableFunction(function(element){
+                element.getClassName()=='twaver.Node';
+            })
         }    
         if("small"==this.params.viewType){
             setTimeout(function () {
@@ -1772,7 +1775,10 @@ twaver.Util.ext('TopologyEditor', Object, {
                 var width = document.getElementById(self.params.divId).offsetWidth;
                 self.network.setZoom(width/networkSize.width>height/networkSize.height?height*0.71/networkSize.height:width*0.71/networkSize.width);
                 self.network.adjustBounds ({x:width*0.05,y:height*0.2,width:width*0.71,height:height*0.71}); 
-            }, 100);     
+            }, 100); 
+            self.network.setMovableFunction(function(element){
+                element.getClassName()=='twaver.Node';
+            })    
         }else if("viewModule" != this.params.viewType){
             this.network.setZoomDivVisible(false);
             setTimeout(function () {
@@ -2029,7 +2035,8 @@ twaver.Util.ext('TopologyEditor', Object, {
             link.setStyle('shadow.blur', 10);
             link.setStyle('shadow.xoffset', 6);
             link.setStyle('shadow.yoffset', 6);
-            link.setStyle('label.yoffset', -5);
+            link.setStyle('label.fill', true);
+            link.setStyle('label.fill.color', 'white');
             link.setStyle('label.color', '#226DDD');
             link.setStyle('link.width', 1);
             link.setStyle('outer.width', 0);
@@ -2070,6 +2077,8 @@ twaver.Util.ext('TopologyEditor', Object, {
             node.setStyle('shadow.blur', 10);
             node.setStyle('shadow.xoffset', 5);
             node.setStyle('shadow.yoffset', 5);
+            node.setStyle('label.fill', true);
+            node.setStyle('label.fill.color', 'white');
             element = node;
         }
 

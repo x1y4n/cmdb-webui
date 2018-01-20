@@ -1,8 +1,8 @@
 <div class="col-md-12" [style.height.px]="pageHeight+130" style="width:100%; padding-right:0; overflow-y:auto !important; overflow-x:hidden !important;">
     <div class="col-md-12" style="margin:30px 0 0 0 ; width:98.4%; height:100px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
-        <div class="col-md-12" style="margin:20px 0 0 26%;">
+        <div *ngIf='selected == 0 && !isDetail' class="col-md-12" style="margin:20px 0 0 26%;">
             <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 35%; height: 36px; padding:0;">
-                <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" name="keyword" 
+                <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" 
                 style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
                 <span> <img src="../../../../../src/assets/img/ic_search_black_24px.png"style="width: 7%; height: 89%; border: none" (click)="getMaintainGroupList()"></span>
             </div>
@@ -10,6 +10,13 @@
                 <button type="button" (click)="resertAdding(1)" data-toggle="modal" data-target="#addMaintainGroupModal" style="border:none; border-radius:2px !important; height: 25px; line-height:25px; width:81px;  background:#2D7AFF; font-size: 12px; color:#FFFFFF">
                     新建维护组
                 </button>
+            </div>
+        </div>
+        <div *ngIf='selected != 0 || isDetail' class="col-md-12" style="margin:20px 0 0 27%;">
+            <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 38%; height: 36px; padding:0;">
+                <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" 
+                style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
+                <span> <img src="../../../../../src/assets/img/ic_search_black_24px.png"style="width: 6%; height: 89%; border: none" (click)="getMaintainGroupList()"></span>
             </div>
         </div>
         <div class="tabbable-line" style="margin:69px 0 0 27%;">
@@ -20,7 +27,7 @@
                         {{ navTab }} 
                     </a>
                 </li>
-                <div *ngIf="isGroupMember && selected == 0" (click)="resertAdding(2)"  data-toggle="modal" data-target="#addMaintainGroupModal" style="margin-left:85%; color:#2D7AFF; width: 100px; ">
+                <div *ngIf="isDetail && isGroupMember && selected == 0 || selected == 1" (click)="resertAdding(2)"  data-toggle="modal" data-target="#addMaintainGroupModal" style="margin-left:85%; color:#2D7AFF; width: 100px; ">
                     <img style="padding-right:10px;zoom:30%; " src="../../../../../src/assets/img/lm/weihuzuguanli.png">
                     维护组管理
                 </div>
@@ -49,6 +56,7 @@
         </div>
         <div style="height:100px; width:100%; background:#F0F2F5; float:left;"></div>
     </div>   
+    <cmdb-maintain-content [selected]="selected" [isDetail]="isDetail" [maintainGroups]="maintainGroups"></cmdb-maintain-content>
     <div *ngIf="isDetail  && (selected == 0 || selected == 1)" class="divShadow" style="float:left;width:22%;height: 66%;margin-top: 20px;margin-right: 24px; background-color: #ffffff">
         <div style="overflow-y:auto;height:100%;overflow-x:hidden">
             <div class="page-sidebar-wrapper" style="height:100%">
@@ -111,7 +119,7 @@
                 </div>
             </div>
         </div>
-        <div *ngIf="isDetail" style="float:left;width:74%;height:66%;margin-top: 20px; background-color: #ffffff">
+        <div *ngIf="isDetail" style="float:left;width:74.5%;height:66%;margin-top: 20px; background-color: #ffffff">
             <cmdb-maintain-table [selected]="selected" [maintainGroupID]='maintainGroupID' [isGroupMember]='isGroupMember' [tabInfo]='tabInfos' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>
         </div>    
 </div>
@@ -139,16 +147,16 @@
                         name="keyword" style="width:85%;height:34px;"/>
                     </div>
 				</div>
-                <div class="row" style="margin-bottom:10px;">
+                <div class="row" style="margin-bottom:10px;" (mouseover)="getManagerList()" (mouseleave)="getGroupMemberList()">
 					<div class="col-md-3 modal-text ant-form-item-required">管理员：</div>
 					<div class="col-md-9" style="padding:0;">
                         <div style="width:85%; float: left;">
                             <select id="select2-multiple3" class="form-control select2-multiple">
-                                <ng-container *ngFor="let userItem of userList">
-                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
+                                <ng-container *ngFor="let userItem of userListWithoutMember">
+                                    <ng-container *ngIf="userItem.id && groupManagerID==userItem.id">
                                         <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
                                     </ng-container>
-                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')==-1">
+                                    <ng-container *ngIf="userItem.id && groupManagerID!=userItem.id">
                                         <option  value="{{userItem.id}}">{{userItem.username}}</option>
                                     </ng-container>
                                 </ng-container> 
@@ -163,13 +171,13 @@
                         name="keyword" style="width:85%;height:100px; resize:vertical;"></textarea>
                     </div>
 				</div>
-                <div class="row" style="margin-bottom:10px;">
+                <div class="row" style="margin-bottom:10px;" (mouseover)="getMemberList()" (mouseleave)="getGroupMemberList()">
 					<div class="col-md-3 modal-text">成员：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <div style="width:85%;"> 
                             <select id="select2-multiple1" class="form-control select2-multiple" multiple>
                                 <ng-container *ngFor="let userItem of userList">
-                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')>-1">
+                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.username+'')>-1">
                                         <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
                                     </ng-container>
                                     <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')==-1">
@@ -204,20 +212,20 @@
                         <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeNotice" checked="cIChangeNotice"/></div><div>配置变更通知</div></div>
                     </div>
 				</div>
-                <div class="row" style="margin-bottom:10px;">
+                <div class="row" style="margin-bottom:10px;" (click)="getGroupMemberList()">
 					<div class="col-md-3 modal-text">是否审核：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed" (click)="refreshMultiSelect(1)"/></div><div>新配置审批</div></div>
                         <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed" (click)="refreshMultiSelect(2)"/></div><div>配置变更审核</div></div>
                     </div>
 				</div>
-                <div class="row" id="reviewerDiv" style="margin-bottom:10px; display: none; ">
+                <div class="row" id="reviewerDiv" (mouseover)="getGroupMemberList()" style="margin-bottom:10px; display: none; ">
 					<div class="col-md-3 modal-text">审核人员：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <div style="width:85%;"> 
                             <select id="select2-multiple4" class="form-control select2-multiple" multiple>
                                 <ng-container *ngFor="let reviewerItem of allGroupMemberList">
-                                    <ng-container *ngIf="selectReviewerList && selectReviewerList.indexOf(reviewerItem.id+'')>-1">
+                                    <ng-container *ngIf="selectReviewerList && selectReviewerList.indexOf(reviewerItem.name+'')>-1">
                                         <option selected value="{{reviewerItem.id}}" >{{reviewerItem.name}}</option>
                                     </ng-container>
                                     <ng-container *ngIf="selectReviewerList && selectReviewerList.indexOf(reviewerItem.id+'')==-1">
