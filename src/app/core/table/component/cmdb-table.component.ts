@@ -8,6 +8,7 @@ import { Observable } from 'rxjs/Observable';
 import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
 declare var $: any;
 declare var toastr: any;
+declare var config: any;
 
 @Component({
     selector: 'cmdb-table',
@@ -266,16 +267,17 @@ export class CmdbTableComponent implements OnInit {
     //下载模板
     downLoadSimple() {
         let url = 'instance/downloadInstanceTemplate.do?moduleID=' + this.tabInfo
-        this.CmdbService.getFileByFullUrl(url)
-            .subscribe(Response => {
-                if (Response['code'] == undefined) {
-                    var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
-                    var objectUrl = URL.createObjectURL(blob);
-                    window.open(objectUrl)
-                } else {
-                    toastr["error"](Response['message'], "下载模板提示：");
-                }
-            })
+        window.open(config.webServer+url);
+        // this.CmdbService.getFileByFullUrl(url)
+        //     .subscribe(Response => {
+        //         if (Response['code'] == undefined) {
+        //             var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
+        //             var objectUrl = URL.createObjectURL(blob);
+        //             window.open(objectUrl)
+        //         } else {
+        //             toastr["error"](Response['message'], "下载模板提示：");
+        //         }
+        //     })
     }
 
     //导入 
