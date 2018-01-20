@@ -226,6 +226,15 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         } else if (this.newOrEditData.password == '') {
             toastr["warning"]('密码不可为空', '提示：');
             return
+        } else if (this.newOrEditData.email != '' && !(/^[A-Za-zd]+([-_.][A-Za-zd]+)*@([A-Za-zd]+[-.])+[A-Za-zd]{2,5}$/.test(this.newOrEditData.email))) {
+            toastr["warning"]('请输入正确邮箱', '提示：');
+            return
+        } else if (this.newOrEditData.mobile != '' && !(/^1(3|4|5|7|8)\d{9}$/.test(this.newOrEditData.mobile))) {
+            toastr["warning"]('请输入正确手机号码', '提示：');
+            return
+        } else if (this.newOrEditData.telphone != '' && !(/([0-9]{3,4}-)?[0-9]{7,8}/.test(this.newOrEditData.telphone))) {
+            toastr["warning"]('请输入正确电话', '提示：');
+            return
         }
         let url = ''
         if (this.state == '新建') {

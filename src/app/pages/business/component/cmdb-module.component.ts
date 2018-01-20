@@ -83,6 +83,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //接父组件传来的tabid
     @Input()
     tabInfos: any;
+    @Input()
+    isRefresh: boolean
 
     //属性列表为空时将编辑显示新建
     onlyNew: number = 1
@@ -290,7 +292,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
-        if (this.tabInfos && this.tabInfos != undefined && this.tabInfos != '') {
+        if (this.tabInfos && this.tabInfos != undefined && this.tabInfos != '' || this.isRefresh) {
             this.data = [{
                 "attributesGroupID": 0,
                 "attributesGroupName": '',
@@ -310,12 +312,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }]
             this.isOninit = 2
             this.moduleInstance = []
-            if (this.isClickNode) {
-                this.show = 2
-                this.isClickNode = false
-            } else {
-                this.show = 1
-            }
             this.newModInsFlag = 1
             this.relaTabFlag = 0
             this.topoGraphSelected = null
@@ -326,6 +322,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.showData()
             this.showDatas()
             this.cancelEdit()
+            if (this.isClickNode) {
+                this.show = 2
+                this.isClickNode = false
+            } else {
+                this.show = 1
+            }
             this.getModuleRale()
             this.getmoduleInstance()
             this.getAllModule()
@@ -336,33 +338,35 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.upFile2 = false
             this.selectPage = 1
             this.editRelaFlag = false
+            this.isRefresh = false;
         } else if (this.tabInfos == '' || this.tabInfos == undefined || !this.tabInfos) {
             this.isOninit = 1
         }
     }
 
 
-    //模型属性数据 不包括不可用
+    //模型实例数据 不包括不可用
     showData() {
+        this.moduleInstanceName = []
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
                 this.data = datas['data'];
+                //模型实例表头
+                for (let i in this.data) {
+                    this.moduleInstanceName.push(datas['data'][i].attributesName)
+                }
             }
         })
     }
 
     //显示模型属性数据 包括不可用
     showDatas() {
-        this.moduleInstanceName = []
         this.insRefData = {}
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos + '&includeDisabed=true'
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
                 this.datas = datas['data'];
-                for (let i in this.datas) {
-                    this.moduleInstanceName.push(datas['data'][i].attributesName)
-                }
                 this.allOptionData = []
                 this.refData = []
                 for (let par of datas['data']) {
@@ -460,12 +464,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.allRelaGroup = data['data']
-                // if (this.allRelaGroup.length > 0) {
-                //     this.getAllRelaRole(this.allRelaGroup[0]['ralationshipGroupID'])
-                // }
-                this.selRelaGp = this.allRelaGroup[0]['ralationshipGroupID']
-                this.getAllRelaRole()
-                this.getRoleInRelaGp()
+                if (this.allRelaGroup.length > 0) {
+                    this.selRelaGp = this.allRelaGroup[0]['ralationshipGroupID']
+                    this.getAllRelaRole()
+                    this.getRoleInRelaGp()
+                }
+                
             }
         })
     }
@@ -499,7 +503,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取关系分组下role
     getRoleInRelaGp() {
         let roleData: any = {}
-        roleData = this.selRelaRole
+        // roleData = this.selRelaRole
         for (let group of this.allRelaGroup) {
             let url = 'ralationshipGroup/getRole.do?ralationshipGroupID=' + group.ralationshipGroupID
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -521,6 +525,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //编辑关系分组
     editRelaGroup() {
         this.selRelaRole = {}
+        this.newRelaGroup = false
+        this.editRelaG = false
         this.getAllRelaGroup()
     }
 
@@ -531,11 +537,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //保存关系组名
     saveRGN(ind: number, parm?: any) {
-        let url = ''
+        let url = '', params = ''
         if (ind == 2) {
+            if (this.editRGName['RalationshipGroupName'] == '') {
+                toastr["warning"]('关系组名不可为空', "关系分组");
+                return
+            }
             //编辑保存
-            url = 'ralationshipGroup/modifyRalationshipGroupName.do?ralationshipGroupID=' + this.editRGName['RalationshipGroupID'] + '&ralationshipGroupName=' + this.editRGName['RalationshipGroupName']
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            url = 'ralationshipGroup/modifyRalationshipGroupName.do?'
+            params = 'ralationshipGroupID=' + this.editRGName['RalationshipGroupID'] + '&ralationshipGroupName=' + this.editRGName['RalationshipGroupName']
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("保存关系组名成功", "关系分组");
                     this.editRelaG = false
@@ -545,9 +556,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             })
         } else {
+            if (parm == '') {
+                toastr["warning"]('关系组名不可为空', "关系分组");
+                return
+            }
             //新建保存
-            url = 'ralationshipGroup/addRalationshipGroup.do?ralationshipGroupName=' + parm
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            url = 'ralationshipGroup/addRalationshipGroup.do?'
+            params = 'ralationshipGroupName=' + parm
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("保存关系组名成功", "关系分组");
                     this.newRelaGroup = false
@@ -663,7 +679,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取分组下role
     getRoleInAttrGp() {
         let roleData: any = {}
-        roleData = this.selRole
+        // roleData = this.selRole
         for (let group of this.attrGroup) {
             let url = 'attributesGroup/getRole.do?attributesGroupID=' + group.attributesGroupID
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -685,6 +701,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //编辑属性分组
     editAttrGroup() {
         this.selRole = {}
+        this.newAttrGroup = false
+        this.editAttrG = false
         this.getAttrGroup()
     }
 
@@ -695,11 +713,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //保存属性组名
     saveAGN(ind: number, parm?: any) {
-        let url = ''
+        let url = '', params = ''
         if (ind == 2) {
             //编辑保存
-            url = 'attributesGroup/modifyAttributesGroupName.do?attributesGroupID=' + this.editAGName['attributesGroupID'] + '&attributesGroupName=' + this.editAGName['attributesGroupName']
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (this.editAGName['attributesGroupName'] == '') {
+                toastr["warning"]('属性组名不可为空', "属性分组");
+                return
+            }
+            url = 'attributesGroup/modifyAttributesGroupName.do?'
+            params = 'attributesGroupID=' + this.editAGName['attributesGroupID'] + '&attributesGroupName=' + this.editAGName['attributesGroupName']
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]("保存属性组名成功", "属性分组");
                     this.selGp = this.editAGName['attributesGroupID']
@@ -712,19 +735,24 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             })
         } else {
-            //新建保存
-            url = 'attributesGroup/addAttributesGroup.do?attributesGroupName=' + parm
-        }
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                toastr["success"]("保存属性组名成功", "属性分组");
-                this.newAttrGroup = false
-                this.getAttrGroup()
-                this.getRoleInAttrGp()
-            } else {
-                toastr["error"](data['message'], "属性分组");
+            if (parm == '') {
+                toastr["warning"]('属性组名不可为空', "属性分组");
+                return
             }
-        })
+            //新建保存
+            url = 'attributesGroup/addAttributesGroup.do?'
+            params = '&attributesGroupName=' + parm
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data['code'] == '000000') {
+                    toastr["success"]("保存属性组名成功", "属性分组");
+                    this.newAttrGroup = false
+                    this.getAttrGroup()
+                    this.getRoleInAttrGp()
+                } else {
+                    toastr["error"](data['message'], "属性分组");
+                }
+            })
+        }
     }
 
     //编辑属性分组名
@@ -782,16 +810,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //删除属性分组
     delAGN(params: any) {
-        let url = 'attributesGroup/deleteAttributesGroup.do?attributesGroupID=' + params['attributesGroupID']
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                toastr["success"]("删除属性分组成功", "属性分组");
-                this.getAttrGroup()
-                this.getRoleInAttrGp()
-            } else {
-                toastr["error"](data['message'], "属性分组");
-            }
-        })
+        if (confirm('是否删除此属性分组')) {
+            let url = 'attributesGroup/deleteAttributesGroup.do?attributesGroupID=' + params['attributesGroupID']
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    toastr["success"]("删除属性分组成功", "属性分组");
+                    this.getAttrGroup()
+                    this.getRoleInAttrGp()
+                } else {
+                    toastr["error"](data['message'], "属性分组");
+                }
+            })
+        }
     }
     //属性分组结束
 
@@ -855,6 +885,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     saveModelAttr() {
         //各种验证 checkFlag
         let checkFlag = false
+        let optionDatas: Array<any> = []
         for (let i in this.datas) {
             if (this.datas[i]['attributesName'] == '' || this.datas[i]['attributesName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.datas[i]['attributesName']))) {
                 toastr["warning"]("请输入正确的属性名", "新增属性");
@@ -868,9 +899,19 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 //判断类型为下拉菜单的属性 optionData不能为空
                 let empFlag = false
                 this.allOptionData.toString()
+
+                let opts = []
                 for (let opt of this.allOptionData) {
+                    opts = []
                     if (opt.hasOwnProperty(this.datas[i].attributesName) && opt[this.datas[i].attributesName] != []) {
                         empFlag = true
+                        //把逗号都去掉
+                        for (let optss of opt[this.datas[i].attributesName]) {
+                            opts.push(optss.replace(",", "，"))
+                        }
+                        let objs = {}
+                        objs[this.datas[i].attributesName] = opts
+                        optionDatas.push(objs)
                     }
                 }
                 if (!empFlag) {
@@ -896,7 +937,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
         if (checkFlag = true) {
             let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 0
-            let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(this.allOptionData) + '&reference=' + JSON.stringify(this.refData)
+            let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(this.refData)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     toastr["success"]("保存属性成功", "新增属性");
@@ -910,7 +951,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     //判断是否改动类型，确认修改类型后再发一次请求
                     if (confirm(data['message'])) {
                         let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 1
-                        let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(this.allOptionData) + '&reference=' + JSON.stringify(this.refData)
+                        let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(this.refData)
                         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                             if (data['code'] == '000000') {
                                 toastr["success"]("保存属性成功", "新增属性");
@@ -1232,7 +1273,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //拖动
     dragRow(ind: number) {  //起
-        console.log('drag' + ind)
+        console.log('drag' + ind)//起的序号
         this.curRowID = ind
     }
     dropRow(ind: number) {  //落
@@ -1241,16 +1282,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             return
         }
         console.log('drop' + ind)
-        let toRow = this.datas[ind]
-        let toLevel = this.datas[ind]['level']
-        this.datas[ind]['level'] = this.datas[this.curRowID]['level']
-        this.datas[this.curRowID]['level'] = toLevel
-        this.datas[ind] = this.datas[this.curRowID]
-        this.datas[this.curRowID] = toRow
+        //落下时先移除原本行
+        let curRow = this.datas.splice(this.curRowID, 1)
+        //再把原本行插入新的位置
+        this.datas.splice(ind, 0, curRow[0])
+        //向上拖
+        for (let i = 0; i < this.datas.length; i++) {
+            this.datas[i].level = (i + 1)
+        }
 
     }
     dragoverRow(ind: number) {
-        console.log('dragover' + ind)
+        // console.log('dragover' + ind)
         event.preventDefault()
     }
 
@@ -1474,10 +1517,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取模型实例数据表
     getmoduleInstance() {
         //清空数组
-        // if (isNaN(this.selectPage)) {
-        //     return
-        // } else {
-        // this.moduleInstance = []
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
@@ -1785,9 +1824,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     if (curP == 1) {
                         this.curPage = 1
                         this.pageChange(1)
-                    } else if (ind % 10 == 1) {
+                    } else if (this.moduleInstance.length == 1) {
                         this.curPage = curP - 1
                         this.pageChange(curP - 1)
+                    } else {
+                        this.pageChange(curP)
                     }
                     this.showDatas()
                 } else {
@@ -1800,13 +1841,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //实例验证
     validateIns(param: any, val: string) {
-        console.log(param, val)
+        ((/^[0-9]*$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+
+        // console.log(param, val)
         //验证数字
-        if (param.attributesType == 'INTEGER') {
-            ((/^[0-9]*$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
-        } else {
-            ((/^-?\d+\.\d+$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
-        }
+        // if (param.attributesType == 'INTEGER') {
+        // } else {
+        // ((/^[0-9]*$/.test(val)) || val == '') ? this.validInsFlag = '' : this.validInsFlag = param.attributesID
+        // }
     }
 
     //实例下拉菜单选择 key：instanceColumnName  value：选中value

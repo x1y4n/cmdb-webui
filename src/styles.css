@@ -76,7 +76,7 @@ table th{
     font-family: 'PingFangSC-Medium';
     src: url('./fonts/PingFang-SC-Semibold.ttf');
 }
-body, div, input, label, select, option, textarea, button, fieldset, legend, span, td, li {
+body, div, input, label, select, option, textarea, button, fieldset, legend, span, td, li, h1, h2, h3, h4, h5, h6 {
     font-family: 'PingFangSC-Regular';
 }
 thead{
@@ -92,6 +92,9 @@ th{
     border: none
 }*/
 
-/*单选复选*/
+/*tab小标签*/
+.selected> li{
+    background-color: #0077D2
+}
 
 

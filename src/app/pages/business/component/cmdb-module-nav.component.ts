@@ -104,6 +104,8 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     //传递tab改变给父
     @Output()
     tabChange: EventEmitter<any> = new EventEmitter<any>()
+    @Output()
+    moduleInfoChange: EventEmitter<any> = new EventEmitter<any>()
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
@@ -454,6 +456,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.ulShowF1 = 1
                         this.ulShowF2 = 1
                         this.tabChange.emit(this.tabInfos)
+                        this.moduleInfoChange.emit(true);
                     } else {
                         toastr["error"](data['message'], "新建模型");
 
@@ -488,6 +491,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.ulShowF1 = 1
                         this.ulShowF2 = 1
                         this.tabChange.emit(this.tabInfos)
+                        this.moduleInfoChange.emit(true);
                     } else {
                         toastr["error"](data['message'], "新建模型");
                     }

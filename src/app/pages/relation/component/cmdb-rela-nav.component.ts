@@ -19,8 +19,7 @@ export class CmdbRelaNavComponent implements OnInit {
     //新建关系
     newRela: object = {}
 
-    //tip
-    flag: number = 0
+
 
     //页面监听
     pageHeight: number
@@ -69,13 +68,7 @@ export class CmdbRelaNavComponent implements OnInit {
         })
     }
 
-    //input提示
-    tip() {
-        this.flag = 1
-    }
-    hideTip() {
-        this.flag = 0
-    }
+
 
     //删除关系
     delRela(id: any) {

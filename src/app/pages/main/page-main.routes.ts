@@ -26,148 +26,35 @@ export const pageMainRoutes: Route[] = [{
         component: ModuleMainComponent
         //redirectTo: 'module-main/1/ji-zhong-jiao-yi-xi-tong',
         //pathMatch: 'full'
-    }, {
+    },
+    {
         path: 'store-main',
         component: StoreMainComponent
-    }, {
+    },
+    {
         path: 'rela-main',
         component: RelaMainComponent
     }, {
         path: 'icon-main',
         component: IconMainComponent
-    }, {
+    },
+    {
         path: 'authority-main',
         component: AuthorityMainComponent
-    }, {       
-        path:'consume',
-        component:ConsumeMainComponent
-    }, {       
-        path:'maintain',
-        component:MaintainMainComponent
+    },
+    // {
+    //     path: 'help-main',
+    //     component: RelaMainComponent
+    // },
+    {
+        path: 'consume',
+        component: ConsumeMainComponent
+    }, {
+        path: 'maintain',
+        component: MaintainMainComponent
     }
 
     ]
-    //     {
-    //         path: 'page-all',
-    //         component: PageAllComponent
-    //     }, {
-    //         path: 'alarm-main/:id',
-    //         component: AlarmRuleConfigComponent
-    //     }, {
-    //         path: 'index-define',
-    //         component: IndexDefineComponent
-    //     }, {
-    //         path: 'i-monitor',
-    //         component: IMonitorComponent,
-    //     }, {
-    //         path: 'conf-main/:id',
-    //         component: ConfMainComponent,
-    //         children: [{
-    //             path: '',
-    //             redirectTo: 'page-monitor',
-    //             pathMatch: 'full'
-    //         }, {
-    //             path: 'page-monitor',
-    //             children: [{
-    //                 path: '',
-    //                 redirectTo: 'page-monitor-system',
-    //                 pathMatch: 'full'
-    //             }, {
-    //                 path: 'page-monitor-system',
-    //                 component: PageMonitorSystemComponent
-    //             }, {
-    //                 path: 'page-monitor-metrics/:id',
-    //                 component: PageMonitorMetricsComponent
-    //             }, {
-    //                 path: 'page-monitor-Configuration/:params',
-    //                 component: MonitorConfiguration
-    //             }]
-    //         }]
-    // }, {
-    //     path: 'module-main/:id/:param',
-    //     component: ModuleMainComponent,
-    //     // children: [{
-    //             path: '',
-    //             redirectTo: 'business',
-    //             pathMatch: 'full'
-    //         }, {
-    //             path: 'overview',
-    //             component: PageOverviewComponent
-    //         }, {
-    //             path: 'alarm-main',
-    //             component: AlarmRuleConfigComponent
-    //         }, {
-    //             path: 'app-arch',
-    //             component: AppArchComponent
-    //         }, {
-    //             path: 'page-host',
-    //             component: HostComponentOutletComponent,
-    //             children: [{
-    //                 path: '',
-    //                 redirectTo: 'page-host-detail',
-    //                 pathMatch: 'full'
-    //             }, {
-    //                 path: 'host-list',
-    //                 component: PageHostComponent
-    //             },
-    //             {
-    //                 path: 'page-host-detail',
-    //                 component: PageHostDetailComponent
-    //             }, {
-    //                 path: 'page-metrics-history/:params',
-    //                 component: PageMetricHistoryComponent
-    //             }]
-    //         }, {
-    //             path: 'page-app-component',
-    //             component: HostComponentOutletComponent,
-    //             children: [{
-    //                 path: '',
-    //                 redirectTo: 'page-app-component-detail',
-    //                 pathMatch: 'full'
-    //             }, {
-    //                 path: 'component-list',
-    //                 component: PageAppComponentComponent
-    //             }
-    //                 , {
-    //                 path: 'page-app-component-detail',
-    //                 component: PageAppComponentDetailComponent
-    //             }, {
-    //                 path: 'page-metrics-history/:params',
-    //                 component: PageMetricHistoryComponent
-    //             }]
-    //         }, {
-    //             path: 'log',
-    //             component: PageLogComponent
-    //         }, {
-    //             path: 'business',
-    //             component: ModuleMainComponent
-    //         },
-    //         {
-    //             path: 'alarm',
-    //             component: AlarmConfigComponent
-    //         }]
-    //     }, {
-    //         path: 'page-network/:params',
-    //         // component: PageNetworkComponent,
-    //         children: [{
-    //             path: '',
-    //             redirectTo: 'log',
-    //             pathMatch: 'full'
-    //         }, {
-    //             path: 'log',
-    //             component: PageLogNetworkComponent
-    //         }, {
-    //             path: 'alarm',
-    //             component: PageAlarmNetworkComponent
-    //         }]
-    //     }, {
-    //         path: 'component/table',
-    //         component: PageTableComponent
-    // }
-    // ]
+
 },
-    // {
-    //     path:'module-main',
-    //     component:ModuleMainComponent
-    // }
 ]
