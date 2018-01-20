@@ -41,12 +41,14 @@
                                         />
                                         <select *ngSwitchCase="'OPTION'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
                                             [name]='row.attributesName'>
+                                            <option value=""></option>
                                             <ng-container *ngFor='let opts of allOptionData'>
                                                 <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.attributesName]==opt' >{{opt}}</option>
                                             </ng-container>
                                         </select>
                                         <select *ngSwitchCase="'REFERENCE'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
                                             [name]='row.attributesName'>
+                                            <option value=""></option>
                                             <option *ngFor='let ref of insRefData[row.attributesName]' [selected]='editModuleIns[row.attributesName]==ref.Name' [value]='ref.Name'>{{ref.Name}}</option>
                                         </select>
                                         <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.attributesName]'
@@ -86,12 +88,14 @@
                                         />
                                         <select disabled='disabled' *ngSwitchCase="'OPTION'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
                                             [name]='row.attributesName'>
+                                            <option value=""></option>
                                         <ng-container *ngFor='let opts of allOptionData'>
                                             <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.attributesName]==opt' >{{opt}}</option>
                                         </ng-container>
                                         </select>
                                         <select disabled='disabled' *ngSwitchCase="'REFERENCE'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
                                             [name]='row.attributesName'>
+                                            <option value=""></option>
                                             <option *ngFor='let ref of insRefData[row.attributesName]' [selected]='editModuleIns[row.attributesName]==ref.Name' [value]='ref.Name'>{{ref.Name}}</option>
                                         </select>
                                         <textarea disabled='disabled' *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.attributesName]'

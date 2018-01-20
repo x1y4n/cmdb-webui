@@ -83,6 +83,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //接父组件传来的tabid
     @Input()
     tabInfos: any;
+    @Input()
+    isRefresh: boolean
 
     //属性列表为空时将编辑显示新建
     onlyNew: number = 1
@@ -290,7 +292,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
-        if (this.tabInfos && this.tabInfos != undefined && this.tabInfos != '') {
+        if (this.tabInfos && this.tabInfos != undefined && this.tabInfos != '' || this.isRefresh) {
             this.data = [{
                 "attributesGroupID": 0,
                 "attributesGroupName": '',
@@ -310,12 +312,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }]
             this.isOninit = 2
             this.moduleInstance = []
-            if (this.isClickNode) {
-                this.show = 2
-                this.isClickNode = false
-            } else {
-                this.show = 1
-            }
             this.newModInsFlag = 1
             this.relaTabFlag = 0
             this.topoGraphSelected = null
@@ -326,6 +322,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.showData()
             this.showDatas()
             this.cancelEdit()
+            if (this.isClickNode) {
+                this.show = 2
+                this.isClickNode = false
+            } else {
+                this.show = 1
+            }
             this.getModuleRale()
             this.getmoduleInstance()
             this.getAllModule()
@@ -336,6 +338,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.upFile2 = false
             this.selectPage = 1
             this.editRelaFlag = false
+            this.isRefresh = false;
         } else if (this.tabInfos == '' || this.tabInfos == undefined || !this.tabInfos) {
             this.isOninit = 1
         }
@@ -461,12 +464,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.allRelaGroup = data['data']
-                // if (this.allRelaGroup.length > 0) {
-                //     this.getAllRelaRole(this.allRelaGroup[0]['ralationshipGroupID'])
-                // }
-                this.selRelaGp = this.allRelaGroup[0]['ralationshipGroupID']
-                this.getAllRelaRole()
-                this.getRoleInRelaGp()
+                if (this.allRelaGroup.length > 0) {
+                    this.selRelaGp = this.allRelaGroup[0]['ralationshipGroupID']
+                    this.getAllRelaRole()
+                    this.getRoleInRelaGp()
+                }
+                
             }
         })
     }

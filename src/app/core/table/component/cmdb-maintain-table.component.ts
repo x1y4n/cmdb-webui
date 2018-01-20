@@ -66,6 +66,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     goBack: EventEmitter<any> = new EventEmitter<any>()
     //鼠标当前位置在表格的行数
     showLableButtonIndex: number
+    //表格滚动高度
+    tableScrollTop: number
     //当前实例已有的标签列表
     currentLable: Array<any> = []
     //自定义标签列表
@@ -216,6 +218,10 @@ export class CmdbMaintainTableComponent implements OnInit {
             ngthis.showRemoveInstanceDiv = -10000;
         })
     }
+    //根据表格滚动高度动态设置气泡高度
+    autoScroll(event:any) {
+        this.tableScrollTop = $(event.target).scrollTop();
+    }
     //点击×图标
     disSelectLabel(index: number) {
         this.currentLable.splice(index,1);
@@ -290,6 +296,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //鼠标点击输入框切换显示状态
     subCustomLabelDisplay() {
+        document.getElementById("newLabelInput").focus(); 
         if(this.subCustomLabelList.length>0){
             this.subCustomLabelList = [];
         }else{
@@ -468,13 +475,26 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //下载模板
     downLoadSimple() {
-        let url = 'instance/downloadInstanceTemplate.do?moduleID=' + this.tabInfo
+        let url = 'instance/downloadInstanceTemplate.do?inMaintainGroup=true&moduleID=' + this.tabInfo
         this.CmdbService.getFileByFullUrl(url)
             .subscribe(Response => {
                 if (Response['code'] == undefined) {
                     var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
                     var objectUrl = URL.createObjectURL(blob);
-                    window.open(objectUrl)
+                    var xhr = new XMLHttpRequest;
+                    xhr.responseType = 'blob';
+                    xhr.onload = function() {
+                        var recoveredBlob = xhr.response;
+                        var reader = new FileReader;
+                        reader.onload = function() {
+                            var blobAsDataUrl = reader.result;
+                            window.open(blobAsDataUrl)
+                        };
+                        reader.readAsDataURL(recoveredBlob);
+                    };
+                    xhr.open('GET', objectUrl);
+                    xhr.send();
+                    // window.open(objectUrl)
                 } else {
                     toastr["error"](Response['message'], "下载模板提示：");
                 }
@@ -497,18 +517,18 @@ export class CmdbMaintainTableComponent implements OnInit {
         let formData = new FormData();
         formData.append('file', file, file.name);
         // 开始上传     
-        let url = 'instance/importInstance.do?moduleID=' + this.tabInfo + 'groupMaintainID=' + this.maintainGroupID
+        let url = 'instance/importInstance.do?inMaintainGroup=true&moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID
         this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
             if (data['code'] == '000000') {
                 //提醒父组件重新发请求获取数据
                 toastr["success"]("上传成功", "提示：");
+                this.getInstanceListByGroupID();
                 this.upFile = false
                 this.uploadDiv = false
             } else {
                 toastr["error"](data['message'], "提示：");
             }
         })
-        this.getInstanceListByGroupID();
     }
 
     //弹出删除实例确认框
