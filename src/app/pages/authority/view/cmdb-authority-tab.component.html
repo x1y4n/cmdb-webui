@@ -70,7 +70,7 @@
                                                 <i class="icon-magnifier"  style="cursor:pointer;color:#a2a2a2"></i>
                                         </span>
                     </div>
-                    <div style="height:334px;overflow:auto">
+                    <div style="height:300px;overflow:auto">
                         <div *ngFor='let checkbox of labelCheckbox|navSearchPipe:tabSearch:"labelName"'>
                             <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                         <input type="checkbox" (click)='selLabel(checkbox)' [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
