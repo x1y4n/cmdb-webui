@@ -577,6 +577,7 @@ export class CmdbAuthorityComponent implements OnChanges {
         this.show = ind
         if (ind == '2') {
             this.getInfoInRole(this.selectRole)
+            this.getInfoInRole('')
             this.selectRole = this.roleData[0]
             this.SearchShowOrNot = true
         } else if (ind == '1') {

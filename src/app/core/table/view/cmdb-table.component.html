@@ -21,8 +21,8 @@
                 <div style="position: relative;top: 18px;width:5px">
                     <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
                 </div>
-                <img style="zoom:50%" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
-                <img class="fileinput-new" (click)='upload()' data-provides="fileinput" style="cursor:pointer;zoom:50%;border-left:1px solid #0077D2"
+                <img style="zoom:50%" title="属性筛选" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
+                <img class="fileinput-new" (click)='upload()' title="上传" data-provides="fileinput" style="cursor:pointer;zoom:50%;border-left:1px solid #0077D2"
                     src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
                 <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
                     <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
@@ -37,7 +37,7 @@
                         <a *ngIf='upFile2' class="btn btn-sm blue-btn" (click)="uploadfile(2)">上传 </a>
                         <a href="javascript:;" class="close fileinput-exists" id="closeUpload2" (click)='disUploadBtn(2,false)' data-dismiss="fileinput"> </a>
                         </a-->
-                <img style="cursor:pointer;zoom:50%" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
+                <img style="cursor:pointer;zoom:50%" title="下载模板" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
                 <!--<img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_delete_48px.png">-->
 
                 <button type="button" class="blue-btn" (click)='multiSelect()'> 高级搜索 </button>

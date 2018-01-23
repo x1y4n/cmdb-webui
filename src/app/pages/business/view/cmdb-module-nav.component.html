@@ -19,7 +19,7 @@
                         </div>
                     </form>
                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
-                    <button type="button" (click)='newOrEditModal(1)' data-target="#newOrEditModal" data-toggle="modal" class="btn btn-primary btn-sm blue-btn"
+                    <button type="button" (click)='newOrEditModal(1)' data-target="#newOrEditModal" data-toggle="modal" class="blue-btn"
                         style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建模型 </button>
                     <div class="cleanfix"></div>
                 </li>
@@ -203,8 +203,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancelModel()'> 取消 </button>
-                    <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='saveModel()'> 保存 </button>
+                    <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancelModel()'> 取消 </button>
+                    <button type="button" class="blue-btn" (click)='saveModel()'> 保存 </button>
                 </div>
             </div>
         </div>
@@ -223,8 +223,8 @@
                         name="categoryName" [(ngModel)]='categoryName' required="required" />
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-primary btn-sm blue-btn" data-dismiss="modal" (click)='cancelNewCategory(1)'> 取消 </button>
-                    <button type="button" class="btn btn-primary btn-sm blue-btn" (click)='newCategory(1)'> 保存 </button>
+                    <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancelNewCategory(1)'> 取消 </button>
+                    <button type="button" class="blue-btn" (click)='newCategory(1)'> 保存 </button>
                 </div>
             </div>
         </div>
@@ -243,8 +243,8 @@
                         name="categoryName" [(ngModel)]="categoryInfo['categoryName']" required="required " />
                 </div>
                 <div class="modal-footer ">
-                    <button type="button " class="btn btn-primary btn-sm blue-btn " data-dismiss="modal " (click)='cancelNewCategory(2)'> 取消 </button>
-                    <button type="button " class="btn btn-primary btn-sm blue-btn " (click)='newCategory(2)'> 保存 </button>
+                    <button type="button " class="blue-btn " data-dismiss="modal " (click)='cancelNewCategory(2)'> 取消 </button>
+                    <button type="button " class="blue-btn " (click)='newCategory(2)'> 保存 </button>
                 </div>
             </div>
         </div>
