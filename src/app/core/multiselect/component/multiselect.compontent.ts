@@ -40,11 +40,11 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
         $(document).ready(function () {
             $('.mt-multiselect').multiselect({
                 templates: {
-                    button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown"></span>',
+                    button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown" style="opacity:0; width:25px; height:30px;"></span>',
                     // button: "<img src='resource/login/bg.png' data-toggle='dropdown'/>"
                 },
                 enableClickableOptGroups: true,
-
+                nonSelectedText: ''
             })
 
         });
@@ -82,18 +82,18 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
 
     ngOnChanges() {
         var curThis = this
-
-        setTimeout(() => {
-            $('.multiselect').css('width', '5px');
-            $('.multiselect').css('opacity', '0');
-            $('.multiselect').css('overflow', 'hidden');
+        if(this.allRow.length>0){
+            setTimeout(() => {
+            // $('.multiselect').css('width', '5px');
+            // $('.multiselect').css('opacity', '0');
+            // $('.multiselect').css('overflow', 'hidden');
             $('.mt-multiselect').multiselect('rebuild');
             this.initData()
             this.getData()
         }, 1000);
         let curSel: Array<any> = ['名称', '标签', '配置类型', '所属维护组', '更新时间']
         curThis.selected.emit(curSel)
-
         console.log(this.allRow)
+        }
     }
 }

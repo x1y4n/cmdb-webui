@@ -144,47 +144,29 @@
 					<div class="col-md-3 modal-text ant-form-item-required">维护组名称：</div>
 					<div class="col-md-9" style="padding:0;">
                         <input placeholder="请输入维护组名称" [(ngModel)]="groupName"
-                        name="keyword" style="width:85%;height:34px;"/>
-                    </div>
-				</div>
-                <div class="row" style="margin-bottom:10px;" (mouseover)="getManagerList()" (mouseleave)="getGroupMemberList()">
-					<div class="col-md-3 modal-text ant-form-item-required">管理员：</div>
-					<div class="col-md-9" style="padding:0;">
-                        <div style="width:85%; float: left;">
-                            <select id="select2-multiple3" class="form-control select2-multiple">
-                                <ng-container *ngFor="let userItem of userListWithoutMember">
-                                    <ng-container *ngIf="userItem.id && groupManagerID==userItem.id">
-                                        <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
-                                    </ng-container>
-                                    <ng-container *ngIf="userItem.id && groupManagerID!=userItem.id">
-                                        <option  value="{{userItem.id}}">{{userItem.username}}</option>
-                                    </ng-container>
-                                </ng-container> 
-                            </select>
-					    </div>
+                        name="keyword" style="width: 310px; height: 32px; line-height: 32px;"/>
                     </div>
 				</div>
                 <div class="row" style="margin-bottom:10px;">
-					<div class="col-md-3 modal-text">描述：</div>
-					<div class="col-md-9"  style="padding:0;">
-                        <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription"
-                        name="keyword" style="width:85%;height:100px; resize:vertical;"></textarea>
+					<div class="col-md-3 modal-text ant-form-item-required">管理员：</div>
+					<div class="col-md-9" style="padding:0;">
+                        <div style="width: 310px; float: left;">
+                            <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userListWithoutMember" [currentList]="selectManagerList" (getSelectedList)="getSelectManagerList($event)" (addItem)="addItem($event)" ></cmdb-multiselect>
+					    </div>
                     </div>
 				</div>
-                <div class="row" style="margin-bottom:10px;" (mouseover)="getMemberList()" (mouseleave)="getGroupMemberList()">
+                <div class="row" style="margin-bottom: 10px;">
+					<div class="col-md-3 modal-text">描述：</div>
+					<div class="col-md-9"  style="padding: 0;">
+                        <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription"
+                        name="keyword" style="width: 310px; height: 100px; resize:vertical;"></textarea>
+                    </div>
+				</div>
+                <div class="row" style="margin-bottom: 10px;">
 					<div class="col-md-3 modal-text">成员：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <div style="width:85%;"> 
-                            <select id="select2-multiple1" class="form-control select2-multiple" multiple>
-                                <ng-container *ngFor="let userItem of userList">
-                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.username+'')>-1">
-                                        <option selected value="{{userItem.id}}" >{{userItem.username}}</option>
-                                    </ng-container>
-                                    <ng-container *ngIf="selectUserList && selectUserList.indexOf(userItem.id+'')==-1">
-                                        <option  value="{{userItem.id}}">{{userItem.username}}</option>
-                                    </ng-container>
-                                </ng-container> 
-                            </select>
+                            <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userList" [currentList]="selectUserList" (getSelectedList)="getSelectUserList($event)" (addItem)="addItem($event)" [multiple]="true" ></cmdb-multiselect>
                         </div>
                     </div>
 				</div>
@@ -192,16 +174,7 @@
 					<div class="col-md-3 modal-text">所属标签：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <div style="width:85%;"> 
-                            <select id="select2-multiple2" class="form-control select2-multiple" multiple>
-                                <ng-container *ngFor="let labelItem of labelList">
-                                    <ng-container *ngIf="selectLabelList && selectLabelList.indexOf(labelItem.labelName+'')>-1">
-                                        <option selected value="{{labelItem.labelID}}" >{{labelItem.labelName+'('+labelItem.labelKind+')'}}</option>
-                                    </ng-container>
-                                    <ng-container *ngIf="selectLabelList && selectLabelList.indexOf(labelItem.id+'')==-1">
-                                        <option  value="{{labelItem.labelID}}">{{labelItem.labelName+'('+labelItem.labelKind+')'}}</option>
-                                    </ng-container>
-                                </ng-container> 
-                            </select>
+                            <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="labelList" [currentList]="selectLabelList" (getSelectedList)="getSelectLabelList($event)" (addItem)="addItem($event)" [multiple]="true" ></cmdb-multiselect>
                         </div>
                     </div>
 				</div>
@@ -219,20 +192,11 @@
                         <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed" (click)="refreshMultiSelect(2)"/></div><div>配置变更审核</div></div>
                     </div>
 				</div>
-                <div class="row" id="reviewerDiv" (mouseover)="getGroupMemberList()" style="margin-bottom:10px; display: none; ">
+                <div class="row" id="reviewerDiv" style="margin-bottom:10px; display: none; ">
 					<div class="col-md-3 modal-text">审核人员：</div>
 					<div class="col-md-9"  style="padding:0;">
                         <div style="width:85%;"> 
-                            <select id="select2-multiple4" class="form-control select2-multiple" multiple>
-                                <ng-container *ngFor="let reviewerItem of allGroupMemberList">
-                                    <ng-container *ngIf="selectReviewerList && selectReviewerList.indexOf(reviewerItem.name+'')>-1">
-                                        <option selected value="{{reviewerItem.id}}" >{{reviewerItem.name}}</option>
-                                    </ng-container>
-                                    <ng-container *ngIf="selectReviewerList && selectReviewerList.indexOf(reviewerItem.id+'')==-1">
-                                        <option  value="{{reviewerItem.id}}">{{reviewerItem.name}}</option>
-                                    </ng-container>
-                                </ng-container> 
-                            </select>
+                            <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="allGroupMemberList" [currentList]="selectReviewerList" (getSelectedList)="getSelectReviewerList($event)" (addItem)="addItem($event)" [multiple]="true" ></cmdb-multiselect>
                         </div>
                     </div>
 				</div>
