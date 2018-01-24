@@ -38,7 +38,7 @@
                 </div>
                 <div class='modal-right'>
                     <div class="modal-font" style="margin-bottom:10px"> 选择用户</div>
-                    <div style="height:380px;overflow:auto">
+                    <div style="height:330px;overflow:auto">
                         <div *ngFor='let user of allUser'>
                             <!--<input type="checkbox" [value]='user.userid' (click)='selUsers(user)' [(ngModel)]='user.select' />{{user.username}}-->
                             <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
@@ -64,7 +64,7 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">授权标签组</h4>
             </div>
-            <div class="modal-body" style="height:420px;overflow-y:  auto;">
+            <div class="modal-body" style="height:420px;overflow-y:  hidden;">
                 <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                     <input type="text" name='labelFilter' [(ngModel)]='labelSearch' class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
                         placeholder="请输入标签组名称">
@@ -72,7 +72,7 @@
                                                 <i class="icon-magnifier"  style="cursor:pointer;color:#a2a2a2"></i>
                                         </span>
                 </div>
-                <div style="height:400px;overflow:auto">
+                <div style="height:360px;overflow:auto">
                     <div style="padding-left: 20px;padding-top: 10px;" *ngFor='let checkbox of checkTabData|navSearchPipe:labelSearch:"labelGroupName"'>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                     <input type="checkbox" [value]='checkbox.labelGroupID' [(ngModel)]='checkbox.select' />{{checkbox.labelGroupName}}
@@ -96,7 +96,7 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">授权属性组</h4>
             </div>
-            <div class="modal-body" style="height:420px;overflow-y:  auto;">
+            <div class="modal-body" style="height:420px;overflow-y:  hidden;">
                 <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                     <input type="text" name='labelFilter' [(ngModel)]='attrSearch' class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
                         placeholder="请输入属性组名称">
@@ -104,7 +104,7 @@
                                                 <i class="icon-magnifier"  style="cursor:pointer;color:#a2a2a2"></i>
                                         </span>
                 </div>
-                <div style="height:400px;overflow:auto">
+                <div style="height:360px;overflow:auto">
                     <div style="padding-left: 20px;padding-top: 10px;" *ngFor='let checkbox of checkAttrData|navSearchPipe:attrSearch:"attributesGroupName"'>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                     <input type="checkbox" [value]='checkbox.attributesGroupID' [(ngModel)]='checkbox.select' />{{checkbox.attributesGroupName}}
@@ -128,7 +128,7 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">授权关系组</h4>
             </div>
-            <div class="modal-body" style="height:420px;overflow-y:  auto;">
+            <div class="modal-body" style="height:420px;overflow-y: hidden;">
                 <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                     <input type="text" name='labelFilter' [(ngModel)]='relaSearch' class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
                         placeholder="请输入关系组名称">
@@ -136,7 +136,7 @@
                                                 <i class="icon-magnifier"  style="cursor:pointer;color:#a2a2a2"></i>
                                         </span>
                 </div>
-                <div style="height:400px;overflow:auto">
+                <div style="height:360px;overflow:auto">
                     <div style="padding-left: 20px;padding-top: 10px;" *ngFor='let checkbox of checkRelaData|navSearchPipe:relaSearch:"ralationshipGroupName"'>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                     <input type="checkbox" [value]='checkbox.ralationshipGroupID' [(ngModel)]='checkbox.select' />{{checkbox.ralationshipGroupName}}

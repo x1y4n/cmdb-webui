@@ -10,13 +10,13 @@
 <div class="modal fade" style="overflow:hidden!important" id="newOrEditUser" data-backdrop='static' tabindex="-1" role="dialog"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
-        <div class="modal-content" style="width: 660px;position: relative;left: -100px;">
+        <div class="modal-content" style="width: 700px;position: relative;left: -100px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" (click)='cancel()' data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title" id="myModalLabel">{{state}}人员</h4>
             </div>
             <div class="modal-body" style="height: 340px;">
-                <div style="width:310px;float:left">
+                <div style="width:330px;float:left">
                     <div class="input-out-div"> <span class="input-left2"><span style="color:red">*</span> 姓名</span> <input type="text" class="form-control input-inline input-right2"
                             maxLength="8" placeholder="最长8位中英文" name="username" [(ngModel)]='newOrEditData.username' required="required"
                         /></div>
@@ -35,7 +35,7 @@
                     <div> <span class="input-left2"> <span style="visibility:hidden">*</span> 邮箱</span> <input type="text" class="form-control input-inline input-right2"
                             maxLength="20" name="email" [(ngModel)]='newOrEditData.email' /> </div>
                 </div>
-                <div style="width:310px;float:right">
+                <div style="width:330px;float:right">
                     <!--上传图片预览-->
                     <div style="height: 133px;width:  200px;margin-left:  110px;">
                         <div style="border: none;width:100px;height:100px" id="preview">
@@ -56,7 +56,7 @@
                             ">*</span> 地址</span> <input type="text " class="form-control input-inline input-right3 " name="address
                             " [(ngModel)]='newOrEditData.address' /></div>
                     <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden ">*</span> 备注</span>
-                        <textarea class="form-control input-inline " style="width: 518px;border: 1px solid rgba(0,0,0,0.20);
+                        <textarea class="form-control input-inline " style="width: 558px;border: 1px solid rgba(0,0,0,0.20);
                             " name="comment " [(ngModel)]='newOrEditData.comment'></textarea>
                     </div>
                 </div>
