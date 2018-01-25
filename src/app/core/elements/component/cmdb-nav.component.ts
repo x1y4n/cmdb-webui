@@ -76,10 +76,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         // icon:'fa fa-area-chart',
         link: 'front-page'
     }, {
-        name: '资源管理',
-        // icon:'fa fa-area-chart',
-        link: 'store-main'
-    }, {
         name: '维护管理',
         // icon:'fa fa-area-chart',
         link: 'maintain'
@@ -87,6 +83,10 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         name: '消费管理',
         // icon:'fa fa-area-chart',
         link: 'consume'
+    }, {
+        name: '资源管理',
+        // icon:'fa fa-area-chart',
+        link: 'store-main'
     }, {
         name: '模型管理',
         // icon:'fa fa-area-chart',
