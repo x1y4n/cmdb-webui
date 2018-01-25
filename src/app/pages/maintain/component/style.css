@@ -202,3 +202,6 @@
     color: rgba(0,0,0,0.80);
     letter-spacing: 0.23px; 
 }
+input,textarea {
+    border: 1px solid #c2cad8;
+}
