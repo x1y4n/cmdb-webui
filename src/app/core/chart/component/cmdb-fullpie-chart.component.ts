@@ -7,7 +7,7 @@ declare var $: any;
 @Component({
 
     selector: 'Cmdb-fullpie-chart',
-    templateUrl: './../view/Cmdb-fullpie-chart.component.html'
+    templateUrl: './../view/cmdb-fullpie-chart.component.html'
 
 })
 export class CmdbFullPieChartComponent implements OnInit, AfterViewInit, OnChanges {

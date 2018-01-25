@@ -6,26 +6,32 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
     templateUrl: '../view/multiple-search.component.html',
     styles: [`
         .list{
-            height:200px;
+            height:150px;
             overflow-y:auto;
         }
         .list>li{
             cursor:pointer;
-            margin:2px 0
+            margin:2px 0;
+            height:26px;
+            line-height:26px;
+            text-indent:10px
         }
         .list>li:hover{
-            background:#337ab7;
+            background:#4888ff;
             color:white;
         }     
         .selected{
             margin:20px 0 0 0
         }      
         .selected>li{
-            background:#337ab7;
-            color:white;
-            margin:5px;
-            padding:5px;
-            cursor:pointer
+           background: hsl(219, 100%, 64%);
+    color: white;
+    margin: 3px;
+    padding: 4px;
+    cursor: pointer;
+    float: left;
+    display: block;
+    font-size: 12px;
         }
         .contain{
             width:100%;

@@ -45,16 +45,16 @@
             </div>
             <div class="modal-body">
                 <div class="input-group">
-                    <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">图标名称：</span>
-                    <input type="text" placeholder="请输入4位内中英文数字下划线" maxLength="4" style="height:33px;width: 200px;" [(ngModel)]='iconName' name="newIconName"
-                    />
+                    <span style="display:inline-block;width:80px;font-size: 16px">图标名称：</span>
+                    <input placeholder="请输入4位内中英文数字下划线" type="text" maxLength="4" style="text-indent:10px;height:34px;width:230px" [(ngModel)]='iconName'
+                        name="newIconName" />
                 </div>
             </div>
             <div>
                 <a class="fileinput fileinput-new btn btn-sm" style="border:none;padding-left:4px;padding-top:5px;padding-bottom:2px;padding-right:4px;margin-bottom:0px"
                     data-provides="fileinput">
                                                             <span class="btn btn-file btn-xs" style="padding-left: 12px">
-                                                                <span class="btn btn-sm fileinput-new blue-btn"> 选择图标&nbsp;</span>
+                                                                <span class="btn fileinput-new blue-btn"> 选择图标&nbsp;</span>
                                                                 <!--<span class="fileinput-exists btn btn-sm blue-btn"> 修改&nbsp; </span>-->
                                                                 <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)"> </span>
                                                             <span class="fileinput-filename"> </span> &nbsp;
@@ -64,7 +64,7 @@
                         <button type="button" class="btn btn-sm blue-btn" (click)="uploadIcon()">上传
                 </button>
                 </span>
-                <span style="display:block;padding-left: 16px;padding-top: 10px;padding-bottom:  10px;">请上传长宽比为1:1的图标</span>
+                <span style="display:block;padding-top: 10px;padding-bottom:  10px;color: #a1a1a1;text-align:  center;">请上传长宽比为1:1的图标</span>
             </div>
             <div class="modal-footer">
                 <button type="button" class="blue-btn" data-dismiss="modal"> 取消 </button>

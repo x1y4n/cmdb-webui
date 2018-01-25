@@ -28,10 +28,13 @@
     background-color:rgba(208, 208, 208, 0.22);
 }
 .blue-btn{
-    background-color: #0077D2;
-    color: white;
-    padding: 2px 5px;
-    border: 1px solid #0077D2;
+    border: none;
+    border-radius: 2px !important;
+    height: 25px;
+    line-height: 25px;
+    background: #2D7AFF;
+    font-size: 12px;
+    color: #FFFFFF;
 }
 .page-sidebar .page-sidebar-menu>li:hover{
     background-color:rgba(231,231,231,0.75);

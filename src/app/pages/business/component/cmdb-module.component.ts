@@ -10,6 +10,7 @@ import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.co
 import 'rxjs/Observable';
 import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
 import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component'
+import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
 
 declare var $: any;
 declare var toastr: any;
@@ -222,6 +223,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //引用最终数据
     refData: Array<any> = []
 
+    doFlag: Number = Math.random()
 
     //实例下拉菜单最终数据
     selOptions: any = {}
@@ -451,6 +453,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.insRefData[attr.instanceColumnName] = data.data
+                //  {
+                // 	"ID": 11,
+                // 	"Name": "121212"
+                // },
             }
         })
     }
@@ -486,7 +492,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.getAllRelaRole()
                     this.getRoleInRelaGp()
                 }
-                
+
             }
         })
     }
@@ -1691,31 +1697,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     downLoadSimple(ind: number) {
         if (ind == 1) {
             let url = 'moduleAttributes/downloadAttribute.do'
-            window.open(config.webServer+url);
-            // this.CmdbService.getFileByFullUrl(url)
-            //     .subscribe(Response => {
-            //         if (Response['code'] == undefined) {
-            //             var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
-            //             var objectUrl = URL.createObjectURL(blob);
-            //             window.open(objectUrl)
-            //         } else {
-            //             toastr["error"](Response['message'], "下载模板提示：");
-            //         }
-            //     })
+            window.open(config.webServer + url);
         } else {
             //实例
             let url = 'instance/downloadInstanceTemplate.do?moduleID=' + this.tabInfos
-            window.open(config.webServer+url);
-            // this.CmdbService.getFileByFullUrl(url)
-            //     .subscribe(Response => {
-            //         if (Response['code'] == undefined) {
-            //             var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
-            //             var objectUrl = URL.createObjectURL(blob);
-            //             window.open(objectUrl)
-            //         } else {
-            //             toastr["error"](Response['message'], "下载模板提示：");
-            //         }
-            //     })
+            window.open(config.webServer + url);
         }
     }
 
@@ -1769,6 +1755,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.insOrder = []
         this.selOptions = {}
         this.selRef = {}
+        this.doFlag = Math.random()
     }
 
 
@@ -1863,6 +1850,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.insOrder = []
         this.selOptions = {}
         this.selRef = {}
+        this.doFlag = Math.random()
 
         for (let i in this.data) {
             this.editModuleIns[this.data[i]['instanceColumnName']] = ins[this.data[i]['attributesName']]
@@ -2098,4 +2086,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
+
+    editOptRow(value: any) {
+        console.log(value)
+    }
 }

@@ -42,12 +42,27 @@
 .nav nav-tabs>li>a{
     font-family: PingFangSC-Medium;
 }
-.blue-btn{
-    background-color: #0077D2;
-    color: white;
-    padding: 2px 5px;
-    border: 1px solid #0077D2;
-    margin-right: 12px
+
+button.blue-btn{
+     border: none;
+    border-radius: 2px !important;
+    height: 25px;
+    line-height: 25px;
+    background: #2D7AFF;
+    font-size: 12px;
+    color: #FFFFFF;
+}
+
+a.blue-btn{
+    border: none;
+    border-radius: 2px !important;
+    height: 25px;
+    line-height: 25px;
+    background: #2D7AFF;
+    font-size: 12px;
+    color: #FFFFFF;
+    padding-top: 4px;
+        margin-right: 4px;
 }
 .selIcon{
     border:2px #262626 solid;
@@ -282,13 +297,14 @@ thead{
             width: 100%
         }      
 .selected>li{
-     background: #0077D2;
+    background: hsl(219, 100%, 64%);
     color: white;
     margin: 3px;
     padding: 4px;
     cursor: pointer;
     float: left;
     display: block;
+        font-size: 12px;
         }
 
 

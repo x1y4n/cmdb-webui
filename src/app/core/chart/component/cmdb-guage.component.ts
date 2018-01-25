@@ -8,7 +8,7 @@ declare var echarts: any;
 @Component({
 
     selector: 'Cmdb-guage',
-    templateUrl: './../view/Cmdb-guage.component.html'
+    templateUrl: './../view/cmdb-guage.component.html'
 })
 export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
 
@@ -40,6 +40,9 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
     @Input()
     series2: Array<any> = []
 
+    // @Input()
+    // height: number
+
     constructor(private CmdbService: CmdbService) {
 
     }
@@ -51,12 +54,8 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
         curThis.myChart = echarts.init(document.getElementById(this.id));
         //指定图表的配置项和数据
 
-        // setTimeout(() => {
+
         this.initChart()
-        // }, 1000);
-        // window.addEventListener('resize', () => {
-        //     // this.initChart()
-        // })
 
     }
     initChart() {
@@ -66,23 +65,49 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
             return;
         }
         this.option = {
-            title: {
-                text: this.title
-            },
             tooltip: {
-                trigger: 'axis'
+                trigger: "axis"
+            },
+            title: {
+                text: "配置统计",
+                padding: [0, 0, 0, 10]
             },
             legend: {
-                data: ['已认领', '未认领']
+                data: ['已认领', '未认领'],
+                selectedMode: false
             },
             grid: {
                 left: '1%',
                 right: '1%',
                 bottom: '3%',
-                top: this.title == '' ? '5%' : '18%',
+                top: this.title == '' ? '5%' : '26%',
                 // top: '8%',
                 containLabel: true
             },
+            toolbox: {
+                show: !0,
+                feature: {
+                    mark: {
+                        show: 0
+                    },
+                    dataView: {
+                        show: 0,
+                        readOnly: !1
+                    },
+                    magicType: {
+                        show: 0,
+                    },
+                    restore: {
+                        show: !0,
+                        showTitle: 0
+                    },
+                    saveAsImage: {
+                        show: !0,
+                        showTitle: 0
+                    }
+                }
+            },
+            calculable: !0,
             xAxis: {
                 type: 'category',
                 data: this.xData,
@@ -92,9 +117,13 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 }
             },
             yAxis: {
-                type: 'value'
+                type: 'value',
+                splitLine: {
+                    lineStyle: {
+                        type: 'dotted'
+                    }
+                }
             },
-            // series: this.data
             series: [{
                 name: '已认领',
                 type: 'bar',
@@ -104,7 +133,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 data: this.series1,
                 itemStyle: {
                     normal: {
-                        color: '#037FD6'
+                        color: '#EE4CAD'
                     }
                 }
             }, {
@@ -116,11 +145,11 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 data: this.series2,
                 itemStyle: {
                     normal: {
-                        color: '#03A9F4'
+                        color: '#4074F1'
                     }
                 }
             }]
-        }
+        };
 
         curThis.myChart.setOption(this.option);
         this.initFinished = true;
@@ -132,29 +161,25 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
 
     ngOnInit() {
         let curThis = this
-        window.onresize = function () {
-            curThis.myChart.resize()
-        }
+        // window.onresize = function () {
+        //     curThis.myChart.resize()
+        // }
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                curThis.myChart.resize()
+            });
         this.CmdbService.getSize().subscribe(size => {
             this.myChart.resize()
         })
     }
     ngOnChanges(changes: SimpleChanges) {
         console.log(this.series1)
-        // setTimeout(() => {
         this.initChart()
-        // }, 3000);
-        // this.initChart()
+
 
     }
 
-    // Changes(changes: SimpleChanges) {
-    //     // if (changes['value'].currentValue != changes['value'].previousValue) {
-    //     //     if (this.option) {
-    //     this.myChart.setOption(this.option);
-    //     //         this.option.series[0].data[0].value = this.value;
-    //     //     }
-    //     // }
-    // }
 
 }
