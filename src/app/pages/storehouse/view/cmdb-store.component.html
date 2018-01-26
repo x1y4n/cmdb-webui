@@ -1,15 +1,6 @@
 <div class="portlet-body" style="height:100%;width:102%">
     <div style="height:100%">
-        <div class="divShadow" style="float:left;width:15%;height:30%;margin-right:24px">
-            <Cmdb-fullpie-chart [mainDatas]='mainData'></Cmdb-fullpie-chart>
-        </div>
-        <div class="divShadow" style="float:left;width:15%;height:30%;margin-right:24px">
-            <Cmdb-pie-chart></Cmdb-pie-chart>
-        </div>
-        <div class="divShadow" style="float:left;width: 63%;height:30%;overflow-x:auto;">
-            <Cmdb-guage [title]='title' [xData]='xDatas' [series1]='series1s' [series2]='series2s'></Cmdb-guage>
-        </div>
-        <div class="divShadow" style="float:left;width:22%;height: 66%;margin-top: 20px;margin-right: 24px;">
+        <div class="divShadow" style="float:left;width:22%;height: 97%;margin-top: 20px;margin-right: 24px;">
             <div style="overflow-y:auto;height:100%;overflow-x:hidden">
                 <div class="page-sidebar-wrapper" style="height:100%">
                     <div class="page-sidebar" style="width: 100%;background-color:#ffffff;overflow-y: auto;">
@@ -71,7 +62,7 @@
                 </div>
             </div>
         </div>
-        <div class="divShadow" style="float:left;width: 73%;height: 66%;overflow-y:auto;margin-top: 20px;margin-left: 4px;">
+        <div class="divShadow" style="float:left;width: 73%;height: 97%;overflow-y:auto;margin-top: 20px;margin-left: 4px;">
             <cmdb-table (uploadFlag)='uploadFlag($event)' (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)'
                 (selTitChange)='selTitChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
             <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
@@ -91,7 +82,7 @@
 
                     <div class="modal-div-title">
                         <div>
-                            <button *ngIf='ind!=0' style="float:right;margin: 10px;" type="button" class="btn btn-default btn-sm blue-btn" (click)='backIns()'> 返回 </button>
+                            <button *ngIf='ind!=0' style="float:right;margin: 10px;" type="button" class="blue-btn" (click)='backIns()'> 返回 </button>
                         </div>
                         <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;padding-bottom:  0px;height: 42px;padding-top:  0px;"> 基本属性 </span>
                         <span *ngFor='let relaTab of allRelaGroup' (click)='newModInsFlag=relaTab.ralationshipGroupID' [ngClass]="{'selRelaIns':newModInsFlag==relaTab.ralationshipGroupID}"

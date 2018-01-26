@@ -95,6 +95,9 @@ export class CmdbMaintainTableComponent implements OnInit {
     mainMDiv: boolean = false
     //表格显示数据
     selectedData: Array<any> = [];
+    //超级管理员不受权限限制
+    @Input() 
+    isAdmin: boolean;
     //判断用户是否属于当前维护组
     @Input()
     isGroupMember: boolean;
@@ -156,7 +159,6 @@ export class CmdbMaintainTableComponent implements OnInit {
     //查询当前维护组对应模型下的所有实例数据
     getInstanceListByGroupID() {
         if (this.tabInfo && this.tabInfo != '') {
-            this.getAllRow();
             let url = '';
             let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch;
             if( this.selected == 0) {
@@ -167,6 +169,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             }
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
+                    this.getAllRow();
                     this.keywords = ''
                     this.selectedData = []
                     this.totalPage = data['data'].pageCount
@@ -234,7 +237,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //在输入框点击Backspace时判断
     removeLastLabel() {
-        if(!this.newLabelName && !this.newLabelNameLast){
+        if(!this.newLabelName && !this.newLabelNameLast && this.currentLable.length > 0){
             if(this.currentLable[this.currentLable.length-1].labelKind == '系统标签' || this.currentLable[this.currentLable.length-1].labelKind == '应用标签' ){
                 toastr["warning"]("系统标签和应用标签无法删除！","维护组管理");
             }else{
@@ -452,9 +455,9 @@ export class CmdbMaintainTableComponent implements OnInit {
     //取得所有表头给子组件
     getAllRow() {
         let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfo
-        this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }]
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
+                this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }]
                 for (let i = 0; i < data['data'].length; i++) {
                     if("名称" != data['data'][i].attributesName){
                         this.allRow.push(data['data'][i])

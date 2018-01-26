@@ -17,6 +17,7 @@ import { CmdbMaintainModule } from './pages/maintain/cmdb-maintain.module';
 import { CmdbTableModule } from './core/table/cmdb-table.module'
 import { CmdbChartModule } from './core/chart/cmdb-chart.module'
 import { MultiselectModule } from './core/multiselect/multiselect.module'
+import { CmdbMultiSelectModule } from './core/cmdbmultiselect/cmdb-multiselect.module'
 import { TimelineModule } from './core/timeline/timeline.module'
 import { SelTableModule } from './core/selTable/sel-table.module'
 import { CmdbTreeModule } from './core/tree/cmdb-tree.module'
@@ -24,6 +25,7 @@ import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
 import { SearchPipeModule } from './core/pipe/cmdb-filter.module'
 import { CmdbDropDownModule } from './core/dropdown/dropdown.module'
 import { CmdbInstanceModifyModule } from './pages/modifyinstance/cmdb-instance-modify.module'
+import { CmdbFrontPageModule } from './pages/frontpage/cmdb-frontpage.module'
 
 
 
@@ -47,6 +49,7 @@ import { CmdbInstanceModifyModule } from './pages/modifyinstance/cmdb-instance-m
         CmdbTableModule,
         CmdbChartModule,
         MultiselectModule,
+        CmdbMultiSelectModule,
         TimelineModule,
         CmdbConsumeModule,
         CmdbMaintainModule,
@@ -55,7 +58,8 @@ import { CmdbInstanceModifyModule } from './pages/modifyinstance/cmdb-instance-m
         SelTableModule,
         SearchPipeModule,
         CmdbDropDownModule,
-        CmdbInstanceModifyModule
+        CmdbInstanceModifyModule,
+        CmdbFrontPageModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],

@@ -5,7 +5,7 @@
     </div>
     <!--<div [style.width]="c.offsetWidth" *ngIf="listShow" class="listbottom">-->
     <div [style.width]="c.offsetWidth" *ngIf="listShow" class="listbottom">
-        <input type="text" #i [style.width]="c.offsetWidth-10" (keyup)="search(i.value)">
+        <input type="text" #i [style.width]="c.offsetWidth-4" (keyup)="search(i.value)">
         <ul class="list-unstyled list" [style.width]="c.offsetWidth-10">
             <li *ngFor="let val of dataShown" (click)="select(val)">{{val[param1]}}</li>
         </ul>

@@ -72,9 +72,9 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
 
     @Input()
     tabs: any[] = [{
-        name: '资源总览',
+        name: '总览',
         // icon:'fa fa-area-chart',
-        link: 'store-main'
+        link: 'front-page'
     }, {
         name: '维护管理',
         // icon:'fa fa-area-chart',
@@ -83,6 +83,10 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         name: '消费管理',
         // icon:'fa fa-area-chart',
         link: 'consume'
+    }, {
+        name: '资源管理',
+        // icon:'fa fa-area-chart',
+        link: 'store-main'
     }, {
         name: '模型管理',
         // icon:'fa fa-area-chart',

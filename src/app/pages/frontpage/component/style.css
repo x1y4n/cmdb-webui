@@ -1,0 +1,12 @@
+.divShadow{
+    box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);
+    /*margin-right: 8px;margin-bottom: 24px;*/
+    background-color: #ffffff
+}
+.module-main{
+    padding:0px;
+    margin-right:0px
+}
+th{
+    text-align: center;
+}

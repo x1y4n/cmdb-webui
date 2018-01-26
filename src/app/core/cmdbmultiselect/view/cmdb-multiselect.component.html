@@ -1,0 +1,18 @@
+<div class="contain-main" [style.width.px]="outerWith" (mouseleave)="emitSelectedList()">
+    <div [style.width.px]="outerWith" (click)="showSubObjList($event)">
+        <div class="contain-current" *ngFor="let obj of currentList,let i=index">{{obj.name}}
+            <span *ngIf="obj.isRemovable && multiple" class="removableobj" (click)="remove(i)">×</span>
+        </div>
+        <input class="addOrSearchInput" placeholder="  请点击选择" type="text" [style.width.px]="outerWith*0.5" [style.height.px]="outerHeight" [style.lineHeight.px]="outerHeight" [(ngModel)]="newName" (keyup)="getObjListByInput($event)" (keydown.Backspace)="resertLastValue()" (keyup.Backspace)="removeLastLabel()" (keyup.enter)="addCoustomObj()"/>
+    </div>
+    <div *ngIf="subObjList.length>0" class="contain-addOrSearch">
+        <div class="subObjListDiv" [style.width.px]="outerWith">
+            <ul style="margin:0; padding:0;" [style.width.px]="outerWith"> 
+                <ng-container *ngFor="let obj of subObjList, let i=index">
+                    <li *ngIf="selectedIndex==i" [style.width.px]="outerWith" [style.height.px]="outerHeight" [style.lineHeight.px]="outerHeight" class="subObjList-selected" (click)="chooseObjFromList(obj)">{{obj.name}}</li>
+                    <li *ngIf="selectedIndex!=i" [style.width.px]="outerWith" [style.height.px]="outerHeight" [style.lineHeight.px]="outerHeight" class="subObjList-option" (click)="chooseObjFromList(obj)" (mouseover)="resertSelectedIndex(i)">{{obj.name}}</li>
+                </ng-container>
+            </ul>
+        </div>
+    </div>
+</div>

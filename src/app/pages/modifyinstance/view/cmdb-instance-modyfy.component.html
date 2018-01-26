@@ -11,7 +11,7 @@
                     <span (click)='changeNewModInsFlag(1)' class="ins-modal-span" [ngClass]="{'selRelaIns':newModInsFlag==1}"> 基本属性 </span>
                     <span *ngFor='let relaTab of allRelaGroup' class="ins-modal-span" (click)='changeNewModInsFlag(relaTab.ralationshipGroupID)' [ngClass]="{'selRelaIns':newModInsFlag==relaTab.ralationshipGroupID}"
                         [title]='relaTab.ralationshipGroupName'> {{relaTab.ralationshipGroupName}}</span>
-                    <span style="display:block; float:right; margin-top: 10px;"><button *ngIf="!isCurrentInstance" type="button" class="btn btn-default btn-sm blue-btn" (click)='showLastInstanceInfo()'> 返回 </button></span>
+                    <span style="display:block; float:right; margin-top: 10px;"><button *ngIf="!isCurrentInstance" type="button" class="blue-btn" (click)='showLastInstanceInfo()'> 返回 </button></span>
                 </div>
                 <div style="clear: both; "></div>
                 <div style="overflow-y:auto;height:500px">
@@ -130,8 +130,8 @@
             </form>
         </div>
         <div class="modal-footer">
-            <button *ngIf='isCurrentInstance && isEdit' type="button" class="btn btn-default btn-sm blue-btn" data-dismiss="modal" (click)='removeInsOrder()'> 取消 </button>
-            <button *ngIf='isCurrentInstance && isEdit' type="submit" value="Submit" class="btn btn-default btn-sm blue-btn" (click)='saveInstance()'> 保存 </button>
+            <button *ngIf='isCurrentInstance && isEdit' type="button" class="blue-btn" data-dismiss="modal" (click)='removeInsOrder()'> 取消 </button>
+            <button *ngIf='isCurrentInstance && isEdit' type="submit" value="Submit" class="blue-btn" (click)='saveInstance()'> 保存 </button>
         </div>
     </div>
 </div>
