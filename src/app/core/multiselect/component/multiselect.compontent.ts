@@ -37,37 +37,21 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
 
     }
     initData() {
-        $(document).ready(function () {
-            $('.mt-multiselect').multiselect({
-                templates: {
-                    button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown" style="opacity:0; width:25px; height:30px;"></span>',
-                    // button: "<img src='resource/login/bg.png' data-toggle='dropdown'/>"
-                },
-                enableClickableOptGroups: true,
-                nonSelectedText: ''
-            })
+        // $(document).ready(function () {
+        $('.mt-multiselect').multiselect({
+            templates: {
+                button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown" style="opacity:0; width:25px; height:30px;"></span>',
+                // button: "<img src='resource/login/bg.png' data-toggle='dropdown'/>"
+            },
+            enableClickableOptGroups: true,
+            nonSelectedText: ''
+        })
 
-        });
-        window.onload = function () {
-            $('.mt-multiselect').multiselect({
-                templates: {
-                    button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown" style="opacity:0; width:25px; height:30px;"></span>',
-                    // button: "<img src='resource/login/bg.png' data-toggle='dropdown'/>"
-                },
-                enableClickableOptGroups: true,
-                nonSelectedText: ''
-            })
-        }
+        // });
+
     }
 
     ngAfterViewInit() {
-        // this.initData()
-        // this.getData()
-        // setTimeout(() => {
-        //     $('.mt-multiselect').multiselect('rebuild');
-        // }, 1000);
-
-        // this.cdr.detectChanges();
 
     }
     getData() {
