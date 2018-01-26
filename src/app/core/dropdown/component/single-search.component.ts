@@ -94,19 +94,38 @@ export class SingleSearchComponent implements OnChanges, OnInit {
     ngOnChanges(changes: SimpleChanges) {
         let dataChange: SimpleChange = changes['data'];
         let flagChange: SimpleChange = changes['doFlag'];
-        if (!dataChange || changes['data'].currentValue != changes['data'].previousValue) {
-            this.dataShown = this.data;
+        let selChange: SimpleChange = changes['selectedDate'];
+        if (!dataChange || dataChange.currentValue == undefined || dataChange.currentValue == dataChange.previousValue) {
+            if (!flagChange) {
+                //保存或者刚进来
+                return
+            }
+            if (this.data == undefined) {
+                return
+            }
         }
-        if (!flagChange || changes['doFlag'].currentValue != changes['doFlag'].previousValue) {
+        //编辑 dataChange
+        if (!flagChange || flagChange.currentValue != flagChange.previousValue) {
             if (this.selectedDate == '' || this.selectedDate == undefined) {
                 this.title = this.tit
             } else {
-                for (let row of this.data) {
-                    if (row[this.param2] == this.selectedDate) {
-                        this.title = row[this.param1]
+                if (this.param1 == '' && this.param2 == '') {
+                    for (let row of this.data) {
+                        if (row == this.selectedDate) {
+                            this.title = row
+                        }
+                    }
+                } else {
+                    for (let row of this.data) {
+                        if (row[this.param2] == this.selectedDate) {
+                            this.title = row[this.param1]
+                        }
                     }
                 }
             }
+        } else if (!selChange || selChange.currentValue != selChange.previousValue) {
+            //选择选项
+            this.title = this.selectedDate
         }
     }
 
@@ -131,7 +150,9 @@ export class SingleSearchComponent implements OnChanges, OnInit {
 
     //获取焦点展示列表
     show() {
-        this.listShow = true
+        setTimeout(() => {
+            this.listShow = true
+        }, 500)
     }
     //鼠标离开隐藏列表
     fade() {

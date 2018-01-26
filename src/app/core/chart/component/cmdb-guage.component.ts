@@ -124,12 +124,18 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                     }
                 }
             },
+            dataZoom: [
+                {
+                    type: 'inside'
+                }
+            ],
             series: [{
                 name: '已认领',
                 type: 'bar',
                 legendHoverLink: true,
                 stack: '1',
-                barMaxWidth: 60,//最大宽度
+                barMinWidth: 36,//最大宽度
+                barCategoryGap: '40%',
                 data: this.series1,
                 itemStyle: {
                     normal: {

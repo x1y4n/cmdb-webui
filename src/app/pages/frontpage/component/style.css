@@ -10,3 +10,19 @@
 th{
     text-align: center;
 }
+.td-width{
+    max-width: 140px;
+    text-align: center;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.td-width2{
+    max-width: 87px;
+    text-align: center;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
