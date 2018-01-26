@@ -95,6 +95,9 @@ export class CmdbMaintainTableComponent implements OnInit {
     mainMDiv: boolean = false
     //表格显示数据
     selectedData: Array<any> = [];
+    //超级管理员不受权限限制
+    @Input() 
+    isAdmin: boolean;
     //判断用户是否属于当前维护组
     @Input()
     isGroupMember: boolean;

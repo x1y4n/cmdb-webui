@@ -73,10 +73,16 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     cIChangeNotice: boolean;
     newCIReviewed: boolean;
     cIChangeReviewed: boolean;
+    //是否点击关闭维护组
+    isClickCloseGroup: boolean = false;
     //维护组所有信息对象
     maintainGroupInfo: any = {};
     //维护组详情切换判断
     isDetail: boolean;
+    //是否当前维护组管理员
+    isMaintainGroupManager: boolean;
+    //是否具有超级管理员角色
+    isAdmin: boolean;
 
     //导航内容
     tabs: Array<any>
@@ -126,12 +132,16 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         if(index == 0 || index == 1){
             this.getTree();
             if(index == 0) {
+                this.isMaintainGroupManager = false;
+                this.checkAdmin();
                 this.getMaintainGroupList();
             }
         }
         this.selected = index;
         if(this.selected == 1){
             this.maintainGroupID = this.maintainGroups[0].maintainGroupID;
+            this.isMaintainGroupManager = false;
+            this.checkAdmin();
             this.isDetail = true;
         }else {
             this.checkGroupMember();
@@ -268,9 +278,21 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                     this.selectUserList.push({id: obj.id, name: obj.username});
                 }
                 this.selectLabelList = [];
+                let tempNum = 0;
+                let tempIsRemovable = true;
                 for(let j in this.maintainGroups[i].labelList) {
-                    this.selectLabelList.push({id: this.maintainGroups[i].labelList[j].labelID, name: this.maintainGroups[i].labelList[j].labelName, isRemovable: this.maintainGroups[i].groupName == this.maintainGroups[i].labelList[j].labelName ? false : true});
+                    if(this.maintainGroups[i].groupName == this.maintainGroups[i].labelList[j].labelName){
+                        tempNum = Number(j);
+                        tempIsRemovable = false;
+                    } else {
+                        tempIsRemovable = true;
+                    }
+                    this.selectLabelList.push({id: this.maintainGroups[i].labelList[j].labelID, name: this.maintainGroups[i].labelList[j].labelName, isRemovable: tempIsRemovable});
                 }
+                let tempLableList =  [...this.selectLabelList];
+                this.selectLabelList.splice(tempNum, 1, tempLableList[0]);
+                this.selectLabelList.splice(0, 1, tempLableList[tempNum]);
+                this,
                 this.selectReviewerList = [];
                 for(let obj of this.maintainGroups[i].reviewerList) {
                     this.selectReviewerList.push({id: obj.id, name: obj.username});
@@ -299,7 +321,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             this.newCIReviewed = false;
             this.cIChangeReviewed = false;
         }
-        this.refreshUserList();
+        this.refreshUserList(-1);
         console.log(JSON.stringify(this.userList))
         this.refreshMultiSelect(0);
     }
@@ -393,17 +415,33 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }
     }
     //进入维护组详情页面
-    showGroupDetail(groupID: number) {
+    showGroupDetail(groupID: number, isGroupManager: boolean) {
         this.maintainGroupID = groupID;
+        this.isMaintainGroupManager = isGroupManager;
         this.getTree();
         this.checkGroupMember();
+        this.checkAdmin();
         if(this.isDetail){
             this.isDetail = false;
         }else{
             this.isDetail = true;
         }
     }
-
+    //判断当前用户是否超级管理员
+    checkAdmin() {
+        let url =  'maintainGroup/checkAdmin.do?';
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                if(data.data['isAdmin'] == true) {
+                    this.isAdmin = true;
+                } else {
+                    this.isAdmin = false;
+                }
+            }else {
+                toastr["error"](data['message'], "维护组管理")
+            }
+        })
+    }
     //判断当前用户是否属于所选维护组成员
     checkGroupMember() {
         let url =  'maintainGroup/checkGroupMember.do?maintainGroupID=' + this.maintainGroupID;
@@ -534,6 +572,39 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         // this.currentList = tempCurList;
     }
 
+    closeMaintainGroup() {
+        this.addWindowMask();
+        if(!this.isClickCloseGroup) {
+            this.isClickCloseGroup = true;
+        } else {
+            this.isClickCloseGroup = false;
+        }
+    }
+    confirmCloseGroup() {
+        let url =  'maintainGroup/closeMaintainGroup.do?maintainGroupID=' + this.maintainGroupID;
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            this.cancelCloseGroup();
+            if (data['code'] == '000000') {
+                toastr["success"]("维护组已关闭", "维护组管理")
+            }else {
+                toastr["error"](data['message'], "维护组管理")
+            }
+        })
+        this.getMaintainGroupList();
+    }
+    cancelCloseGroup() {
+        this.isClickCloseGroup = false;
+        $('#windowMask').remove();
+    }
+    //添加遮罩层
+    addWindowMask() {
+        let ngthis = this;
+        let mask = '<div id="windowMask" unselectable="on" style="display:display;background:#000;filter:alpha(opacity=10);opacity:0.3;left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:10000;"></div>';
+        $('body').append(mask);
+        $('#windowMask').on('click',function(){
+            ngthis.cancelCloseGroup();
+        })
+    }
 
 }
 
