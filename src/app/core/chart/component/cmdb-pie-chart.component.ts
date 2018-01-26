@@ -6,7 +6,7 @@ declare var echarts: any;
 @Component({
 
     selector: 'Cmdb-pie-chart',
-    templateUrl: './../view/Cmdb-pie-chart.component.html'
+    templateUrl: './../view/cmdb-pie-chart.component.html'
 
 })
 export class CmdbPieChartComponent implements OnInit, AfterViewInit, OnChanges {

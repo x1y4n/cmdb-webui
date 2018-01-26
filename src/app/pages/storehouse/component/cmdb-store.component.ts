@@ -50,15 +50,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //传选中模型id给子
     tabInfos: string = ''
 
-    //配置资源占比饼数据
-    mainData: Array<any> = []
-
-    //lineCharts图数据
-    xDatas: Array<any> = []
-    series1s: Array<any> = []
-    series2s: Array<any> = []
-    title: string = '配置统计'
-
     //表格数据
     data: Array<any> = []
     //选中row name
@@ -116,8 +107,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     ngOnInit() {
         this.getTree()
         this.selectPage = 1
-        this.getMaintainPie()
-        this.getLineCharts()
         this.getData()
 
 
@@ -158,44 +147,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.getData()
     }
 
-    //取配置资源占比饼数据
-    getMaintainPie() {
-        let url = 'warehouse/countWarehouseInstance.do'
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.mainData = [
-                    { name: '已认领', value: data["data"]['maintain'] },
-                    { name: '未认领', value: data["data"]['notMaintain'] }
-                ]
-            } else {
-                toastr["error"](data['message'], '提示：');
-            }
-        });
-    }
-
-    //取第三个图linecharts数据
-    getLineCharts() {
-        let url = 'warehouse/analyzeObject.do'
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                let xDatas = []
-                let series1s = []
-                let series2s = []
-                for (let datas of data['data']) {
-                    xDatas.push(datas['moduleName'])
-                    series1s.push(datas['instance']['maintain'])
-                    series2s.push(datas['instance']['notMaintain'])
-                }
-                this.xDatas = xDatas;
-                this.series1s = series1s;
-                this.series2s = series2s;
-                console.log(this.xDatas)
-                console.log(this.series1s)
-                console.log(this.series2s)
-            } else {
-            }
-        });
-    }
 
     //取得表格数据 params:moduleID maintain  keyword advancedSearch
     getData() {
@@ -369,8 +320,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.selectPage = 1
         this.curPage = 1
         this.getData()
-        this.getMaintainPie()
-        this.getLineCharts()
 
     }
 
@@ -571,8 +520,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     ngOnChanges() {
         this.getTree()
         this.getData()
-        this.getMaintainPie()
-        this.getLineCharts()
 
         // this.getAllRow()
     }

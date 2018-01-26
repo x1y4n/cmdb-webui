@@ -25,7 +25,7 @@ import { CmdbInstanceModifyModule } from '../../pages/modifyinstance/cmdb-instan
 
 
 @NgModule({
-    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule,CmdbConsumeModule, CmdbMaintainModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule, CmdbInstanceModifyModule],
+    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule, CmdbConsumeModule, CmdbMaintainModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule, CmdbInstanceModifyModule],
     exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, MaintainMainComponent, StoreMainComponent, AuthorityMainComponent],
     declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, MaintainMainComponent, StoreMainComponent, AuthorityMainComponent],
     providers: []

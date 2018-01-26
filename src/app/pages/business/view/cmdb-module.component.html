@@ -22,23 +22,23 @@
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
-                        <a *ngIf='onlyNew==1' class="btn btn-default btn-sm blue-btn" (click)="showOrNot(4)">
+                        <a *ngIf='onlyNew==1' class="blue-btn btn" (click)="showOrNot(4)">
                     编辑
                 </a>
-                        <a *ngIf='onlyNew==2' class="btn btn-default btn-sm blue-btn" (click)="showOrNot(4)">
+                        <a *ngIf='onlyNew==2' class="blue-btn btn" (click)="showOrNot(4)">
                     新建
                 </a>
-                        <a class="btn btn-default btn-sm blue-btn" (click)="exportModule(1)">
+                        <a class="blue-btn btn" (click)="exportModule(1)">
                     导出
                 </a>
-                        <a class="btn btn-default btn-sm blue-btn" (click)="downLoadSimple(1)">
+                        <a class="blue-btn btn" (click)="downLoadSimple(1)">
                     下载模板
                 </a>
-                        <a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top:0px;margin-left:-3px" data-provides="fileinput">
+                        <a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top: 0px;margin-left:-3px" data-provides="fileinput">
                                                             <span class="btn btn-file btn-xs" style="padding:0px;border:none">
-                                                                <a class="btn btn-sm fileinput-new blue-btn" style="cursor:pointer"> 导入</a>
+                                                                <a class="btn fileinput-new blue-btn btn" style="cursor:pointer"> 导入</a>
                         <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(1,true,$event)">                        </span>
-                        <a *ngIf='upFile1' class="btn btn-sm blue-btn" (click)="uploadfile(1)">上传 </a>
+                        <a *ngIf='upFile1' class="btn btn-sm blue-btn btn" (click)="uploadfile(1)">上传 </a>
                         <a href="javascript:;" class="close fileinput-exists" id="closeUpload1" (click)='disUploadBtn(1,false)' data-dismiss="fileinput"> </a>
                         </a>
                     </div>
@@ -67,12 +67,27 @@
                                 </td>
                                 <td> {{row.attributesGroupName}} </td>
                                 <!--<td> {{row.level}} </td>-->
-                                <td> <input type='checkbox' name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
-                                        [disabled]='show==1' /> </td>
-                                <td> <input type='checkbox' name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true'
-                                        [disabled]='show==1' /> </td>
-                                <td> <input type='checkbox' name='issable' [(ngModel)]='row.issable' checked='row.issable==true'
-                                        [disabled]='show==1' /> </td>
+                                <td>
+                                    <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                       <input type='checkbox' name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
+                                        [disabled]='show==1' />
+                                                            <span></span>
+                                                        </label>
+                                </td>
+                                <td>
+                                    <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                       <input type='checkbox' name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true'
+                                        [disabled]='show==1' /> 
+                                                            <span></span>
+                                                        </label>
+
+                                    <td>
+                                        <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                      <input type='checkbox' name='issable' [(ngModel)]='row.issable' checked='row.issable==true'
+                                        [disabled]='show==1' /> 
+                                                            <span></span>
+                                                        </label>
+                                    </td>
                             </tr>
                         </tbody>
                     </table>
@@ -85,16 +100,16 @@
             <div class="portlet-title">
                 <div class="caption" style="float:right;font-size:14px;">
                     <div class="actions">
-                        <a class="btn btn-default btn-sm blue-btn" data-toggle="modal" data-target="#newRelaModal" (click)='newRela()'>
+                        <a class="blue-btn btn" data-toggle="modal" data-target="#newRelaModal" (click)='newRela()'>
                     新建
                 </a>
                     </div>
                 </div>
                 <div style="float:right;padding-top:10px;font-size:14px">
-                    <a *ngIf='relaTabFlag==2' class="btn btn-default btn-sm blue-btn" (click)='relaTab(1)'>
+                    <a *ngIf='relaTabFlag==2' class="blue-btn btn" (click)='relaTab(1)'>
                     切换到表格界面
                 </a>
-                    <a *ngIf='relaTabFlag==1' class="btn btn-default btn-sm blue-btn" (click)='relaTab(2)'>
+                    <a *ngIf='relaTabFlag==1' class="blue-btn btn" (click)='relaTab(2)'>
                     切换到图形界面
                 </a>
                 </div>
@@ -136,12 +151,14 @@
                                     </select>
                                 </td>
                                 <td> {{data.limitCoditionName}} </td>
-                                <td> <a *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' class="btn btn-default btn-sm blue-btn"
-                                        (click)="editMouRela(data)" style="margin-right:4px"> 编辑</a>
-                                    <a *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="deleteMouRela(data.ralationshipID)"> 删除</a>
-                                    <a *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="cancelMouRela(data.ralationshipID)"
-                                        style="margin-right:4px"> 取消</a>
-                                    <a *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class="btn btn-default btn-sm blue-btn" (click)="saveMouRela(data)"> 保存</a></td>
+                                <td><img *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 45%"
+                                        (click)="editMouRela(data)" src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                                    <img *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 45%" (click)="deleteMouRela(data.ralationshipID)"
+                                        src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                    <i *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class=" glyphicon glyphicon-remove " style="cursor:pointer;color:#0077D2;zoom:110%"
+                                        (click)="cancelMouRela(data.ralationshipID)"></i>
+                                    <i *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class=" glyphicon glyphicon-ok" style="cursor:pointer;color:#0077D2;zoom:110%"
+                                        (click)="saveMouRela(data)"></i>
                             </tr>
                         </tbody>
                     </table>
@@ -158,20 +175,20 @@
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
-                        <a class="btn btn-default btn-sm blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)="newModalInstance()">
+                        <a class="blue-btn btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)="newModalInstance()">
                     新增
                 </a>
-                        <a class="btn btn-default btn-sm blue-btn" (click)="exportModule(2)">
+                        <a class="blue-btn btn" (click)="exportModule(2)">
                     导出
                 </a>
-                        <a class="btn btn-default btn-sm blue-btn" (click)="downLoadSimple(2)">
+                        <a class="blue-btn btn" (click)="downLoadSimple(2)">
                     下载模板
                 </a>
-                        <a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top:0px;margin-left:-3px" data-provides="fileinput">
+                        <a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top: 0px;margin-left:-3px" data-provides="fileinput">
                                                             <span class="btn btn-file btn-xs" style="padding:0px;border:none">
-                                                                <a class="btn btn-sm fileinput-new blue-btn" style="cursor:pointer"> 导入</a>
+                                                                <a class="btn fileinput-new blue-btn btn" style="cursor:pointer"> 导入</a>
                         <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(2,true,$event)">                        </span>
-                        <a *ngIf='upFile2' class="btn btn-sm blue-btn" (click)="uploadfile(2)">上传 </a>
+                        <a *ngIf='upFile2' class="btn btn-sm blue-btn btn" (click)="uploadfile(2)">上传 </a>
                         <a href="javascript:;" class="close fileinput-exists" id="closeUpload2" (click)='disUploadBtn(2,false)' data-dismiss="fileinput"> </a>
                         </a>
                     </div>
@@ -213,13 +230,13 @@
             <div class="portlet-title">
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
-                        <a class="btn btn-default btn-sm blue-btn" (click)="addNewAttr()">
+                        <a class="blue-btn btn" (click)="addNewAttr()">
                     新增
                 </a>
-                        <a class="btn btn-default btn-sm blue-btn" (click)="saveModelAttr()">
+                        <a class="blue-btn btn" (click)="saveModelAttr()">
                     保存
                 </a>
-                        <a class="btn btn-default btn-sm blue-btn" (click)="cancelEdit()">
+                        <a class="blue-btn btn" (click)="cancelEdit()">
                     取消
                 </a>
                     </div>
@@ -281,27 +298,40 @@
                                 </select>
                                         </td>
                                         <td style="width:80px"> <input type='text' name='level' style="width:70px" [(ngModel)]='row.level' disabled/>                                            </td>
-                                        <td> <input [disabled]="row.attributesName=='名称'" type='checkbox' name='isRequired' [(ngModel)]='row.isRequired'
-                                                checked='row.isRequired==true' /> </td>
-                                        <td> <input [disabled]="row.attributesName=='名称'" type='checkbox' name='islabel' [(ngModel)]='row.islabel'
-                                                checked='row.islabel==true' /> </td>
-                                        <td> <input [disabled]="row.attributesName=='名称'" type='checkbox' name='issable' [(ngModel)]='row.issable'
-                                                checked='row.issable==true' /> </td>
+                                        <td>
+                                            <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                      <input [disabled]="row.attributesName=='名称'" type='checkbox' name='isRequired' [(ngModel)]='row.isRequired'
+                                                checked='row.isRequired==true' />
+                                                            <span></span>
+                                                        </label>
+                                        </td>
+                                        <td>
+                                            <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                       <input [disabled]="row.attributesName=='名称'" type='checkbox' name='islabel' [(ngModel)]='row.islabel'
+                                                checked='row.islabel==true' />
+                                                            <span></span>
+                                                        </label>
+                                        </td>
+                                        <td>
+                                            <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                     <input [disabled]="row.attributesName=='名称'" type='checkbox' name='issable' [(ngModel)]='row.issable'
+                                                checked='row.issable==true' />
+                                                            <span></span>
+                                                        </label>
+                                        </td>
                                     </tr>
                                     <tr style="background-color:#f3f4f6" draggable="false" *ngIf='showFloatTip==i'>
-                                        <td> <button type="button" class="blue-btn" (click)='cancelOption() '> 确定 </button>
-                                        </td>
                                         <!--下拉菜单-->
                                         <ng-container *ngIf='showOption '>
                                             <td colspan="7">
                                                 <div style="display:inline-block;width:100%;text-align: left;text-indent: 15%;padding-top:0px">
                                                     <span style="font-size:16px;position:relative;top:4px">请输入下拉菜单设置值： </span>
-                                                    <input style="margin-left: 10px;width:150px;margin-right:5px" type="text" name="optionName" [(ngModel)]='options' required="required"
-                                                    />
-                                                    <i style="cursor:pointer;color:#0077D2;margin-left: 10px;display:inline" class="glyphicon glyphicon-ok" (click)='addOptRow()'></i>
+                                                    <input style="margin-left: 10px;width:150px;margin-right:5px" placeholder="按回车添加" type="text" name="optionName" [(ngModel)]='options'
+                                                        (keyup.enter)='addOptRow()' required="required" />
+                                                    <!--<i style="cursor:pointer;color:#0077D2;margin-left: 10px;display:inline" class="glyphicon glyphicon-ok"></i>-->
                                                 </div>
                                                 <ul *ngIf='optionEdit!=[]' class="list-unstyled list-inline selected">
-                                                    <li *ngFor='let opt of optionEdit;let k=index'><i class="fa fa-remove" (click)='removeOptRow(k)'></i>{{opt.value}}</li>
+                                                    <li #Opt *ngFor='let opt of optionEdit;let k=index'><i class="fa fa-remove" (click)='removeOptRow(k)'></i><span (click)='editOptRow(Opt.value)'>{{opt.value}}</span></li>
                                                 </ul>
                                             </td>
                                         </ng-container>
@@ -313,8 +343,12 @@
                                                     [(ngModel)]='attrModuleSel[optionName] '>
                     <option *ngFor='let info of allModuleInfo[optionName] '  [value]='info.ModuleID '>{{info.ModuleName}}</option>
                 </select>
+                                                <!--<single-search [data]='insRefData[row.instanceColumnName]' [doFlag]='doFlag' [selectedDate]='selRef[row.instanceColumnName]'
+                                                    [param1]="'Name'" (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>-->
                                             </td>
                                         </ng-container>
+                                        <td> <button type="button" class="blue-btn" (click)='cancelOption() '> 确定 </button>
+                                        </td>
                                     </tr>
                                 </ng-container>
                             </tbody>
@@ -378,7 +412,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="blue-btn" data-dismiss="modal"> 取消 </button>
-                    <button type="submit" value="Submit" class="blue-btn" (click)='saveAttrGp() '> 保存 </button>
+                    <button type="submit" value="Submit" class="blue-btn " (click)='saveAttrGp() '> 保存 </button>
                 </div>
             </div>
         </div>
@@ -436,8 +470,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="blue-btn" data-dismiss="modal"> 取消 </button>
-                    <button type="submit" value="Submit" class="blue-btn" (click)='saveRelaGp() '> 保存 </button>
+                    <button type="button" class="blue-btn " data-dismiss="modal"> 取消 </button>
+                    <button type="submit" value="Submit" class="blue-btn " (click)='saveRelaGp() '> 保存 </button>
                 </div>
             </div>
         </div>
@@ -536,9 +570,6 @@
                                                 <!--<option value="">-->
                                                 <option *ngFor='let modu of allModule ' [value]="modu.moduleName">
                                             </datalist>
-                                            <!--<select [(ngModel)]='newRelaData.ralationshipModuleID ' class="form-control input-inline input-right" name="ralationshipModule">
-                                        <option *ngFor='let modu of allModule ' [value]="modu.moduleID"> {{modu.moduleName}} </option>
-                                    </select>-->
                                         </div>
                                     </td>
                                 </tr>
@@ -553,8 +584,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
-                    <button type="button" class="btn btn-default btn-sm blue-btn" (click)='saveRela() '> 保存 </button>
+                    <button type="button" class="blue-btn " data-dismiss="modal"> 取消 </button>
+                    <button type="button" class="blue-btn " (click)='saveRela() '> 保存 </button>
                 </div>
             </div>
         </div>
@@ -583,13 +614,13 @@
                                     <legend style="font-size: medium" class="legends">{{gp.attributesGroupName}}</legend>
                                     <ng-container *ngFor='let row of this.data '>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
-                                            <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING ' ? '730px ' :row.attributesType === 'TEXT ' ? '740px ':'365px ' }"
+                                            <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px ' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                 style="float:left">
                                         <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                             <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> <span *ngIf='row.isRequired ' style="width:15px;color:red">*</span>
                                             <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span> {{row.attributesName}}:
                                             </span>
-                                            <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="20"
+                                            <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="50"
                                                 *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" />
                                             <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="20"
                                                 *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=' '" (blur)="validateIns(row,text.value)"
@@ -602,26 +633,43 @@
                                             <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
                                                 style="width: 585px;position: relative;top: -2px;float: left;" type='text ' [name]="row.instanceColumnName"
                                             />
-                                            <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row) ' [(ngModel)]='selOptions[row.instanceColumnName] ' class="form-control input-inline input-ins-right"
-                                                [name]='row.instanceColumnName'>
+                                            <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' style="height: 34px;margin-bottom:  5px;" [(ngModel)]='selOptions[row.instanceColumnName] '
+                                                class="form-control input-inline input-ins-right" [name]='row.instanceColumnName'>
                                                 <option value=""></option>
                                             <ng-container *ngFor='let opts of allOptionData '>
                                                 <option *ngFor='let opt of opts[row.attributesName] ' [value]='opt' [selected]='editModuleIns[row.instanceColumnName]==opt ' >{{opt}}</option>
                                             </ng-container>
-                                        </select>
-                                            <select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName] ' class="form-control input-inline input-ins-right"
+                                            </select>
+
+                                            <!--<ng-container *ngSwitchCase="'OPTION'">
+                                                <ng-container *ngFor='let opts of allOptionData'>
+                                                    <single-search [data]='opts[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag' [selectedDate]='selOptions[row.instanceColumnName]'
+                                                        [param1]="''" (dataSubmit)='selOptions[row.instanceColumnName]=$event'></single-search>
+                                                </ng-container>
+                                            </ng-container>-->
+
+                                            <!--<select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName] ' class="form-control input-inline input-ins-right"
                                                 [name]='row.instanceColumnName '>
                                                 <option value=""></option>                                                
                                             <option *ngFor='let ref of insRefData[row.instanceColumnName]' [selected]='editModuleIns[row.instanceColumnName]==ref.ID ' [value]='ref.ID '>{{ref.Name}}</option>
-                                        </select>
+                                        </select>-->
+                                            <ng-container *ngSwitchCase="'REFERENCE'">
+                                                <single-search [data]='insRefData[row.instanceColumnName]' [tit]="'请选择实例'" [param2]="'ID'" [doFlag]='doFlag' [selectedDate]='selRef[row.instanceColumnName]'
+                                                    [param1]="'Name'" (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>
+                                            </ng-container>
                                             <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.instanceColumnName] '
                                                 cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
-                                            <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
-                                        是<input value='是'  
+                                            <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px;position:  relative;top: 6px;">
+                                                 <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 是
+                                                             <input value='是'  
                                             [(ngModel)]='editModuleIns[row.instanceColumnName] ' type='radio' [name]="row.instanceColumnName"/> 
-                                        否<input type='radio' value='否' style='width: 30px;display: inline-block;margin-left:-2px;margin-top: 10px; '
+                                                            <span></span>
+                                            </label>
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 否
+                                                            <input type='radio' value='否' style='width: 30px;display: inline-block;margin-left:-2px;margin-top: 10px; '
                                              [name]="row.instanceColumnName"  [(ngModel)]='editModuleIns[row.instanceColumnName] '/>
-                                             
+                                                            <span></span>
+                                                        </label>
                                             </span>
                                             </span>
                                             <span *ngIf='validInsFlag==row.attributesID ' style="padding-left: 100px;color:red">请输入数字类型数据</span>
@@ -636,7 +684,7 @@
                                     <ng-container *ngIf='newModInsFlag==relaTab.ralationshipGroupID '>
                                         <div *ngFor='let info of allInfo;let i=index '>
                                             <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
-                                                <sel-table [data]='info ' [isRelationShipEditable]=true (insChange)='clickInsInfo($event)' (dataSubmit)='getRelaData($event) '></sel-table>
+                                                <sel-table [data]='info' [isRelationShipEditable]=true (insChange)='clickInsInfo($event)' (dataSubmit)='getRelaData($event) '></sel-table>
                                             </div>
                                         </div>
                                     </ng-container>
@@ -646,8 +694,8 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default btn-sm blue-btn" data-dismiss="modal"> 取消 </button>
-                    <button type="submit" value="Submit" class="btn btn-default btn-sm blue-btn" (click)='saveInstance() '> 保存 </button>
+                    <button type="button" class="blue-btn " data-dismiss="modal"> 取消 </button>
+                    <button type="submit" value="Submit" class="blue-btn " (click)='saveInstance() '> 保存 </button>
                 </div>
             </div>
         </div>
@@ -664,7 +712,7 @@
                 <div class="modal-body" style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
                     <div style="margin-bottom: 24px;background: #FFFFFF;box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10)">
                         <div>
-                            <button style="float:right;margin: 10px;" type="button" class="btn btn-default btn-sm blue-btn" (click)='backIns() '> 返回 </button>
+                            <button style="float:right;margin: 10px;" type="button" class="blue-btn" (click)='backIns() '> 返回 </button>
                         </div>
                         <span (click)='newModInsFlag=1 ' [ngClass]="{'selRelaIns ':newModInsFlag==1}" style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
                         <span *ngFor='let relaTab of allRelaGroup ' (click)='newModInsFlag=relaTab.ralationshipGroupID' [ngClass]="{'selRelaIns ':newModInsFlag==relaTab.ralationshipGroupID}"

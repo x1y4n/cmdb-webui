@@ -4,7 +4,7 @@ import { ModuleMainComponent } from './component/module-main.component';
 import { CmdbModuleNavComponent } from '../business/component/cmdb-module-nav.component';
 import { RelaMainComponent } from './component/rela-main.component';
 import { IconMainComponent } from './component/icon-main.component';
-
+import { CmdbFrontPageComponent } from '../frontpage/component/cmdb-frontpage.component'
 import { StoreMainComponent } from './component/store-main.component';
 import { ConsumeMainComponent } from './component/consume-main.component';
 import { MaintainMainComponent } from './component/maintain-main.component';
@@ -46,6 +46,10 @@ export const pageMainRoutes: Route[] = [{
     //     path: 'help-main',
     //     component: RelaMainComponent
     // },
+    {
+        path: 'front-page',
+        component: CmdbFrontPageComponent
+    },
     {
         path: 'consume',
         component: ConsumeMainComponent
