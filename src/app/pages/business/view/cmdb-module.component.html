@@ -69,21 +69,21 @@
                                 <!--<td> {{row.level}} </td>-->
                                 <td>
                                     <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                       <input type='checkbox' name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
+                       <input type='checkbox' style="cursor:not-allowed" name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
                                         [disabled]='show==1' />
                                                             <span></span>
                                                         </label>
                                 </td>
                                 <td>
                                     <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                       <input type='checkbox' name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true'
+                       <input type='checkbox' style="cursor:not-allowed" name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true'
                                         [disabled]='show==1' /> 
                                                             <span></span>
                                                         </label>
 
                                     <td>
                                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                      <input type='checkbox' name='issable' [(ngModel)]='row.issable' checked='row.issable==true'
+                      <input type='checkbox' style="cursor:not-allowed" name='issable' [(ngModel)]='row.issable' checked='row.issable==true'
                                         [disabled]='show==1' /> 
                                                             <span></span>
                                                         </label>
@@ -339,12 +339,17 @@
                                         <ng-container *ngIf='showReference'>
                                             <td colspan="7" style="text-align: left;text-indent: 15%;padding-top:0px">
                                                 <span style="font-size:16px;position:relative;top:4px">请选择引用的模型： </span>
+
+
+                                                <!--<single-search [data]='allModuleInfo[optionName]' [tit]="'请选择模型'" [param2]="'ModuleID'" [doFlag]='doFlag' [selectedDate]='attrModuleSel[optionName]'
+                                                    [param1]="'ModuleName'" (dataSubmit)='chooseRef()'></single-search>-->
+
+
                                                 <select class="input-inline" style="height: 30px;width: 180px;margin-top: 6px" name="referenceName" (change)='chooseRef() '
                                                     [(ngModel)]='attrModuleSel[optionName] '>
                     <option *ngFor='let info of allModuleInfo[optionName] '  [value]='info.ModuleID '>{{info.ModuleName}}</option>
                 </select>
-                                                <!--<single-search [data]='insRefData[row.instanceColumnName]' [doFlag]='doFlag' [selectedDate]='selRef[row.instanceColumnName]'
-                                                    [param1]="'Name'" (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>-->
+
                                             </td>
                                         </ng-container>
                                         <td> <button type="button" class="blue-btn" (click)='cancelOption() '> 确定 </button>
@@ -633,26 +638,12 @@
                                             <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
                                                 style="width: 585px;position: relative;top: -2px;float: left;" type='text ' [name]="row.instanceColumnName"
                                             />
-                                            <select *ngSwitchCase="'OPTION'" (change)='changeOpt(row)' style="height: 34px;margin-bottom:  5px;" [(ngModel)]='selOptions[row.instanceColumnName] '
-                                                class="form-control input-inline input-ins-right" [name]='row.instanceColumnName'>
-                                                <option value=""></option>
-                                            <ng-container *ngFor='let opts of allOptionData '>
-                                                <option *ngFor='let opt of opts[row.attributesName] ' [value]='opt' [selected]='editModuleIns[row.instanceColumnName]==opt ' >{{opt}}</option>
+                                            <!--下拉菜单-->
+                                            <ng-container *ngSwitchCase="'OPTION'">
+                                                <single-search [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag' [selectedDate]='selOptions[row.instanceColumnName]'
+                                                    [param1]="''" (dataSubmit)='selOptions[row.instanceColumnName]=$event'></single-search>
                                             </ng-container>
-                                            </select>
-
-                                            <!--<ng-container *ngSwitchCase="'OPTION'">
-                                                <ng-container *ngFor='let opts of allOptionData'>
-                                                    <single-search [data]='opts[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag' [selectedDate]='selOptions[row.instanceColumnName]'
-                                                        [param1]="''" (dataSubmit)='selOptions[row.instanceColumnName]=$event'></single-search>
-                                                </ng-container>
-                                            </ng-container>-->
-
-                                            <!--<select *ngSwitchCase="'REFERENCE'" (change)='changeRef(row)' [(ngModel)]='selRef[row.instanceColumnName] ' class="form-control input-inline input-ins-right"
-                                                [name]='row.instanceColumnName '>
-                                                <option value=""></option>                                                
-                                            <option *ngFor='let ref of insRefData[row.instanceColumnName]' [selected]='editModuleIns[row.instanceColumnName]==ref.ID ' [value]='ref.ID '>{{ref.Name}}</option>
-                                        </select>-->
+                                            <!--引用-->
                                             <ng-container *ngSwitchCase="'REFERENCE'">
                                                 <single-search [data]='insRefData[row.instanceColumnName]' [tit]="'请选择实例'" [param2]="'ID'" [doFlag]='doFlag' [selectedDate]='selRef[row.instanceColumnName]'
                                                     [param1]="'Name'" (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>
