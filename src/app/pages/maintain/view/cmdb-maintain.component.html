@@ -12,7 +12,7 @@
                 </button>
             </div>
         </div>
-        <div *ngIf='(selected != 0 || isDetail) && isAdmin' class="col-md-12" style="margin:20px 0 0 26%;">
+        <div *ngIf='(selected == 0 && isDetail) && isAdmin' class="col-md-12" style="margin:20px 0 0 26%;">
             <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 35%; height: 36px; padding:0;">
                 <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" 
                 style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
@@ -37,7 +37,7 @@
                 </div>
             </div>
         </div>
-        <div *ngIf='(selected != 0 || isDetail) && !isAdmin' class="col-md-12" style="margin:20px 0 0 27%;">
+        <div *ngIf='(selected != 0 && !isDetail) || (selected == 1 && isDetail)' class="col-md-12" style="margin:20px 0 0 27%;">
             <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 38%; height: 36px; padding:0;">
                 <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" 
                 style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 

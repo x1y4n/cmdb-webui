@@ -21,7 +21,7 @@
                 </div>
                 <div  *ngIf="isGroupMember || isAdmin" [style.marginRight.px]='selected==0?0:60'>
                     <img style="padding-left:10px;zoom:50%;border-left:1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
-                    <img *ngIf='selected == 0 || isAdmin' class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
+                    <img *ngIf='selected == 0' class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
                         src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
                     <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
                         <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
