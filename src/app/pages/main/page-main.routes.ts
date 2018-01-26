@@ -19,7 +19,7 @@ export const pageMainRoutes: Route[] = [{
     component: PageMainComponent,
     children: [{
         path: '',
-        redirectTo: 'business',
+        redirectTo: 'front-page',
         pathMatch: 'full'
     }, {
         path: 'business',
@@ -44,7 +44,7 @@ export const pageMainRoutes: Route[] = [{
     },
     // {
     //     path: 'help-main',
-    //     component: RelaMainComponent
+    //     component: 
     // },
     {
         path: 'front-page',

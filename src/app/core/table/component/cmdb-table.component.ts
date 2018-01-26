@@ -119,11 +119,18 @@ export class CmdbTableComponent implements OnInit {
     }
 
     //根据表头查数据 0-查询数据
-    getSelData(event: any) {
-        //写默认显示的表头
-
-        console.log(event)
-        this.selName = event
+    getSelData(event: Array<any>) {
+        //写默认显示的表头 不可以移除名称 一定是第一个是名称
+        if (event.indexOf('名称') == -1) {
+            //不存在名称了
+            this.selName.concat('名称', ...event)
+        } else {
+            //存在名称移到第一位
+            let index = event.indexOf('名称')
+            event.splice(index, 1)
+            event.splice(0, 0, '名称')
+            this.selName = event
+        }
         let params = {
             flag: 0,
             datas: event
@@ -267,17 +274,7 @@ export class CmdbTableComponent implements OnInit {
     //下载模板
     downLoadSimple() {
         let url = 'instance/downloadInstanceTemplate.do?moduleID=' + this.tabInfo
-        window.open(config.webServer+url);
-        // this.CmdbService.getFileByFullUrl(url)
-        //     .subscribe(Response => {
-        //         if (Response['code'] == undefined) {
-        //             var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
-        //             var objectUrl = URL.createObjectURL(blob);
-        //             window.open(objectUrl)
-        //         } else {
-        //             toastr["error"](Response['message'], "下载模板提示：");
-        //         }
-        //     })
+        window.open(config.webServer + url);
     }
 
     //导入 

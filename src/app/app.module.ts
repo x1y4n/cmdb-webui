@@ -59,7 +59,7 @@ import { CmdbFrontPageModule } from './pages/frontpage/cmdb-frontpage.module'
         SearchPipeModule,
         CmdbDropDownModule,
         CmdbInstanceModifyModule,
-        CmdbFrontPageModule
+        CmdbFrontPageModule,
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],

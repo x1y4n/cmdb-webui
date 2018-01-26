@@ -21,7 +21,7 @@
                 </div>
                 <div  *ngIf="isGroupMember || isAdmin" [style.marginRight.px]='selected==0?0:60'>
                     <img style="padding-left:10px;zoom:50%;border-left:1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
-                    <img *ngIf='selected == 0 || isAdmin' class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
+                    <img *ngIf='selected == 0' class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
                         src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
                     <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
                         <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
@@ -85,7 +85,7 @@
                     </td>
                     <td></td>
                 </tr>
-                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' (dblclick)="showDetails(i)" style="cursor: pointer;" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
+                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' style="cursor: pointer;" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID" />
@@ -185,7 +185,7 @@
 	</div>
 </div>
 
-<!--新增实例弹框-->
+<!--移交模型实例弹框-->
 <div class="modal fade" id="resertMaintainGroup" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;">
 		<div class="modal-content">

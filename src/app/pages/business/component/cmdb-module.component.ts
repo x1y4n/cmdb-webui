@@ -208,7 +208,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     optionData: object = {}
     optionEdit: Array<any> = []
     //所有下拉菜单数据数组 最终数据
-    allOptionData: Array<any> = []
+    allOptionData: any = {}
     //属性名字 optionData的key
     optionName: string = ''
     //属性名称修改前的值
@@ -386,30 +386,24 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
                 this.datas = datas['data'];
-                this.allOptionData = []
+                this.allOptionData = {}
                 this.refData = []
                 for (let par of datas['data']) {
                     if (par.attributesType == 'OPTION') {
                         let url = 'moduleAttributes/getAttributesOption.do?attributesID=' + par.attributesID
                         this.CmdbService.getDataByFullUrl(url).subscribe(datass => {
                             if (datass["code"] == "000000") {
-                                let obj: any = {}
+                                // let obj: any = {}
                                 let str = datass['data'][0]['Value']
                                 let arr1 = str.split(','); // [ab, c, de]
-                                obj[par.attributesName] = arr1  //obj---key:attributesName value:[aa,ss,dd]
-                                if (this.allOptionData.length > 0) {
+                                // obj[par.attributesName] = arr1  //obj---key:attributesName value:[aa,ss,dd]
+                                if (this.allOptionData != {}) {
                                     let flag: boolean = false
-                                    for (let arrs of this.allOptionData) {
-                                        if (arrs.hasOwnProperty(par.attributesName)) {
-                                            flag = true
-                                            break
-                                        }
-                                    }
-                                    if (flag == false) {
-                                        this.allOptionData.push(JSON.parse(JSON.stringify(obj)))
+                                    if (!this.allOptionData.hasOwnProperty(par.attributesName)) {
+                                        this.allOptionData[par.attributesName] = arr1
                                     }
                                 } else {
-                                    this.allOptionData.push(JSON.parse(JSON.stringify(obj)))
+                                    this.allOptionData[par.attributesName] = arr1
                                 }
                                 console.log(this.allOptionData)
                             } else {
@@ -874,6 +868,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //新建属性定义
     addNewAttr() {
+        for (let i = 0; i < this.datas.length; i++) {
+            if (this.datas[i].attributesName == '') {
+                toastr["warning"]("第" + `${i + 1}` + '条属性名不可为空', "提示:");
+                return
+            }
+        }
         let obj = {
             "attributesName": '',
             "instanceColumnName": ' ',
@@ -921,32 +921,31 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
             if (this.datas[i].attributesType == 'OPTION') {
                 //验证非空 二是去除后来改变属性类型的属性
-                this.allOptionData.toString()
+                // this.allOptionData.toString()
                 let opts = []
-                for (let opt of this.allOptionData) {
-                    opts = []
-                    if (!opt.hasOwnProperty(this.datas[i].attributesName)) {
-                        continue
-                    } else if (opt[this.datas[i].attributesName].length == 0) {
-                        toastr["warning"]((this.datas[i].attributesName) + "的下拉菜单设置值不可为空", "新增属性");
-                        return
-                    } else {// 有key且总value不为空
-                        for (let everyOpt of opt[this.datas[i].attributesName]) {
-                            //判断每一个下拉是否空
-                            if (everyOpt == '') {
-                                toastr["warning"]((this.datas[i].attributesName) + "的下拉菜单设置值不可为空", "新增属性");
-                                return
-                            }
+                opts = []
+                if (!this.allOptionData.hasOwnProperty(this.datas[i].attributesName)) {
+                    continue
+                } else if (this.allOptionData[this.datas[i].attributesName].length == 0) {
+                    toastr["warning"]((this.datas[i].attributesName) + "的下拉菜单设置值不可为空", "新增属性");
+                    return
+                } else {// 有key且总value不为空
+                    for (let everyOpt of this.allOptionData[this.datas[i].attributesName]) {
+                        //判断每一个下拉是否空
+                        if (everyOpt == '') {
+                            toastr["warning"]((this.datas[i].attributesName) + "的下拉菜单设置值不可为空", "新增属性");
+                            return
                         }
-                        //把逗号都去掉
-                        for (let optss of opt[this.datas[i].attributesName]) {
-                            opts.push(optss.replace(new RegExp(/(,)/g), '，'))
-                        }
-                        let objs = {}
-                        objs[this.datas[i].attributesName] = opts
-                        optionDatas.push(objs)
                     }
+                    //把逗号都去掉
+                    for (let optss of this.allOptionData[this.datas[i].attributesName]) {
+                        opts.push(optss.replace(new RegExp(/(,)/g), '，'))
+                    }
+                    let objs = {}
+                    objs[this.datas[i].attributesName] = opts
+                    optionDatas.push(objs)
                 }
+
             } else if (this.datas[i].attributesType == 'REFERENCE') {
                 //此处判断引用空值情况
                 let empFlag = false
@@ -965,7 +964,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 toastr["success"]("保存属性成功", "新增属性");
                 this.showData()
                 this.showDatas()
-                this.allOptionData = null
+                this.allOptionData = {}
                 this.optionData = null
                 this.optionEdit = null
                 this.show = 1
@@ -999,10 +998,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //删除行
     removeModelRow(sel: any) {
-        for (let i = 0; i < this.allOptionData.length; i++) {
-            if (this.allOptionData[i].hasOwnProperty(sel.attributesName))
-                this.allOptionData.splice(i, 1)
+
+        if (this.allOptionData.hasOwnProperty(sel.attributesName)) {
+            delete this.allOptionData[sel.attributesName]
         }
+
         this.datas.splice(sel['level'] - 1, 1)
         this.datas.forEach(function (arr, i) {
             arr['level'] = i + 1
@@ -1067,12 +1067,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     return
                 }
             }
-            for (let j = 0; j < this.allOptionData.length; j++) {
-                if (this.allOptionData[j].hasOwnProperty(selData.attributesName)) {
-                    this.allOptionData.splice(j, 1)
-                    return
-                }
+
+            if (this.allOptionData.hasOwnProperty(selData.attributesName)) {
+                delete this.allOptionData[selData.attributesName]
+                return
             }
+
 
         }
 
@@ -1109,19 +1109,19 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.showReference = false
             this.showOption = true
             this.optionEdit = []
-            for (let data of this.allOptionData) {
-                if (data.hasOwnProperty(row.attributesName)) {
-                    //ii:["grrrrr", "ttttt"]
-                    let obj = {}
-                    for (let i = 0; i < data[this.optionName].length; i++) {
-                        let newObj = new Object()
-                        newObj['value'] = data[this.optionName][i]
-                        this.optionEdit.push(newObj)
-                    }
-                    return
-                }
 
+            if (this.allOptionData.hasOwnProperty(row.attributesName)) {
+                //ii:["grrrrr", "ttttt"]
+                let obj = {}
+                for (let i = 0; i < this.allOptionData[this.optionName].length; i++) {
+                    let newObj = new Object()
+                    newObj['value'] = this.allOptionData[this.optionName][i]
+                    this.optionEdit.push(newObj)
+                }
+                return
             }
+
+
 
             //如果allOptionData中没有名称对应数据 发请求get 新建属性没有这种情况 只能是已有属性 发请求获取已有数据
             //获取已经有的下拉菜单自定义内容
@@ -1214,17 +1214,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 arr.push(obj.value)
             }
             // this.optionData[this.optionName] = []
-            for (let obj of this.allOptionData) {
-                if (obj.hasOwnProperty(this.optionName)) {
-                    //已经存在的arr替换
-                    obj[this.optionName] = arr
-                    return
-                }
+
+            if (this.allOptionData.hasOwnProperty(this.optionName)) {
+                //已经存在的arr替换
+                this.allOptionData[this.optionName] = arr
+                return
+
             }
             //不存在的push
-            let obj1: any = {}
-            obj1[this.optionName] = arr
-            this.allOptionData.push(obj1)
+            this.allOptionData[this.optionName] = arr
             // 引用
         } else if (this.showReference) {
             if (this.attrModuleSel[this.optionName] == '') {
@@ -1260,14 +1258,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.draggable = true
         console.log(curName)
         if (type == 'OPTION') {
-            for (let i = 0; i < this.allOptionData.length; i++) {
-                if (this.allOptionData[i].hasOwnProperty(this.attrPreName)) {
-                    let obj: any = {}
-                    obj[curName] = this.allOptionData[i][this.attrPreName]
-                    this.allOptionData.push(obj)
-                    this.allOptionData.splice(i, 1)
-                }
+            if (this.allOptionData.hasOwnProperty(this.attrPreName)) {
+                let obj: any = {}
+                this.allOptionData[curName] = this.allOptionData[this.attrPreName]
+                delete this.allOptionData[this.attrPreName]
             }
+
         } else if (type == 'REFERENCE') {
             this.optionName = curName
             if (this.attrPreName == '') {
@@ -1851,7 +1847,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.selOptions = {}
         this.selRef = {}
         this.doFlag = Math.random()
-
+        this.editModuleIns['instanceID'] = ins.ID
         for (let i in this.data) {
             this.editModuleIns[this.data[i]['instanceColumnName']] = ins[this.data[i]['attributesName']]
             if (this.data[i]['attributesType'] == 'OPTION') {
@@ -1865,7 +1861,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             }
         }
-        this.editModuleIns['instanceID'] = ins.ID
+
         // this.selOptions[ins.instanceColumnName] = this.editModuleIns[ins.instanceColumnName]
         console.log(this.editModuleIns)
     }
