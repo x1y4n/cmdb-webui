@@ -19,9 +19,9 @@
                 <div style="position: relative; margin-left: 5px; top: 25px; width: 25px; height: 25px; ">
                     <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
                 </div>
-                <div  *ngIf="isGroupMember" [style.marginRight.px]='selected==0?0:60'>
+                <div  *ngIf="isGroupMember || isAdmin" [style.marginRight.px]='selected==0?0:60'>
                     <img style="padding-left:10px;zoom:50%;border-left:1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
-                    <img *ngIf='selected == 0' class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
+                    <img *ngIf='selected == 0 || isAdmin' class="fileinput-new" (click)='upload()' data-provides="fileinput" style="padding-left:5px; cursor:pointer;zoom:50%;border-left:1px solid #2D7AFF"
                         src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
                     <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
                         <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
@@ -61,7 +61,7 @@
             </div>
             <div style="clear:both"></div>
         </div>
-        <div *ngIf="!isGroupMember && selected == 0" style="margin-top: 16px; float: right">
+        <div *ngIf="!isGroupMember && selected == 0 && !isAdmin" style="margin-top: 16px; float: right">
             <button type="button" class="blue-btn" data-toggle="modal" data-target="#applyJoinGroupModal" style="width:81px;">
                 申请加入
             </button>
@@ -85,7 +85,7 @@
                     </td>
                     <td></td>
                 </tr>
-                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' (dblclick)="showDetails(i)" style="cursor: pointer;" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
+                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' style="cursor: pointer;" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID" />
@@ -101,7 +101,7 @@
                                 <img *ngIf="showLableButtonIndex==i && isGroupMember" style="zoom:30%;" (click)="changeLable(row[name],i)" src="../../../../../src/assets/img/lm/biaoqianbijian.png">
                                 <img *ngIf="showLableButtonIndex!=i" style="zoom:30%;" src="../../../../../src/assets/img/lm/kongbai.png">
                                 <div *ngIf='showChangeLabelDiv==i' style="position: fixed !important; z-index:10001;">
-                                    <div [style.marginTop.px]='-14-tableScrollTop' style="height: 18px; margin-left:-12px;"><div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div></div>
+                                    <div [style.marginTop.px]='-16-tableScrollTop' style="height: 18px; margin-left:-12px; margin-top: -16px;"><div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div></div>
                                     <div style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-388px; margin-top:-186px; padding:20px; width: 376px;">
                                         <div style="float:left; background:#F9F9F9; width: 328px; padding:10px;" (click)="subCustomLabelDisplay()">
                                             <div *ngFor="let label2 of currentLable,let i=index" style="background: #2D7AFF; margin: 2px; padding: 0 6px 0 6px; border-radius: 8px !important; float: left; height:20px; line-height:20px; text-align:center; font-size: 14px; -webkit-transform: scale(0.84,0.84); transform: scale(0.84,0.84); color: #FFFFFF; letter-spacing: 0.17px;">
@@ -185,7 +185,7 @@
 	</div>
 </div>
 
-<!--新增实例弹框-->
+<!--移交模型实例弹框-->
 <div class="modal fade" id="resertMaintainGroup" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;">
 		<div class="modal-content">
