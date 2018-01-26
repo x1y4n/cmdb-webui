@@ -268,32 +268,34 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     }
     resertAdding(index: number) {
         this.isEditGroup = '维护组管理';
+        this.selectManagerList = [];
+        this.selectUserList = [];
+        this.selectLabelList = [];
+        this.selectReviewerList = [];
         for(let i in this.maintainGroups){
             if(this.maintainGroups[i].maintainGroupID == this.maintainGroupID){
                 this.isSubmit = 0;
                 //恢复初始值
                 this.selectManagerList = [{id:this.maintainGroups[i].groupManagerID, name:this.maintainGroups[i].groupManagerTrueName}];
-                this.selectUserList = [];
                 for(let obj of this.maintainGroups[i].userList) {
                     this.selectUserList.push({id: obj.id, name: obj.username});
                 }
-                this.selectLabelList = [];
                 let tempNum = 0;
                 let tempIsRemovable = true;
-                for(let j in this.maintainGroups[i].labelList) {
-                    if(this.maintainGroups[i].groupName == this.maintainGroups[i].labelList[j].labelName){
-                        tempNum = Number(j);
-                        tempIsRemovable = false;
-                    } else {
-                        tempIsRemovable = true;
+                if(this.maintainGroups[i].labelList) {
+                    for(let j in this.maintainGroups[i].labelList) {
+                        if(this.maintainGroups[i].groupName == this.maintainGroups[i].labelList[j].labelName){
+                            tempNum = Number(j);
+                            tempIsRemovable = false;
+                        } else {
+                            tempIsRemovable = true;
+                        }
+                        this.selectLabelList.push({id: this.maintainGroups[i].labelList[j].labelID, name: this.maintainGroups[i].labelList[j].labelName, isRemovable: tempIsRemovable});
                     }
-                    this.selectLabelList.push({id: this.maintainGroups[i].labelList[j].labelID, name: this.maintainGroups[i].labelList[j].labelName, isRemovable: tempIsRemovable});
+                    let tempLableList =  [...this.selectLabelList];
+                    this.selectLabelList.splice(tempNum, 1, tempLableList[0]);
+                    this.selectLabelList.splice(0, 1, tempLableList[tempNum]);
                 }
-                let tempLableList =  [...this.selectLabelList];
-                this.selectLabelList.splice(tempNum, 1, tempLableList[0]);
-                this.selectLabelList.splice(0, 1, tempLableList[tempNum]);
-                this,
-                this.selectReviewerList = [];
                 for(let obj of this.maintainGroups[i].reviewerList) {
                     this.selectReviewerList.push({id: obj.id, name: obj.username});
                 }
@@ -307,10 +309,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             }
         }
         if(index == 1){
-            this.selectManagerList = [];
-            this.selectUserList = [];
-            this.selectLabelList = [];
-            this.selectReviewerList = [];
             this.isEditGroup = '新建维护组';
             this.isSubmit = 0;
             this.groupName = '';

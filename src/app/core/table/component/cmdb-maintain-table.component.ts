@@ -401,6 +401,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
             if (data["code"] == "000000") {
                 toastr["success"]("申请已成功提交", "提示：");
+                this.back();
             } else {
                 toastr["error"](data['message'], '提示：');
             }

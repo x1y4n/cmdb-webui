@@ -343,7 +343,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
-                    toastr["success"]("新增实例成功", "模型实例");
+                    toastr["success"](data['message'], "模型实例");
                     $('#NewOrEditModalInstance').modal('hide')
                     this.removeInsOrder();
                 } else {
@@ -357,7 +357,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
-                    toastr["success"]("修改实例成功", "模型实例");
+                    toastr["success"](data['message'], "模型实例");
                     $('#NewOrEditModalInstance').modal('hide')
                     this.removeInsOrder();
                     this.initData();

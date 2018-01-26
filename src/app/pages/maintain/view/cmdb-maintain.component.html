@@ -28,16 +28,16 @@
                         <div style="float:left; width: 100%; padding: 10px 40% 10px 40%;">
                             <img style="zoom:100%;" src="../../../../../src/assets/img/lm/danger icon.png">
                         </div>
-                        <div style="float:left; margin:20px 0 20px 50px; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">确定要关闭当前维护圈吗？</div>
+                        <div style="float:left; margin:10px 0 20px 30px; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">确定要关闭当前维护组吗？</div>
                         <div style="float:left; height:36px; width:100%; ">
                             <button type="button" class="btn btn-default" (click)="confirmCloseGroup()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:20px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">确定</button>
-                            <button type="button" class="btn btn-default" (click)="cancelCloseGroup()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
+                            <button type="button" class="btn btn-default" (click)="cancelCloseGroup()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:70px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div *ngIf='(selected != 0 && !isDetail) || (selected == 1 && isDetail)' class="col-md-12" style="margin:20px 0 0 27%;">
+        <div *ngIf='(selected != 0 && !isDetail) || ((selected == 0 && isDetail && !isAdmin) || (selected == 1 && isDetail) )' class="col-md-12" style="margin:20px 0 0 27%;">
             <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 38%; height: 36px; padding:0;">
                 <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" 
                 style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
