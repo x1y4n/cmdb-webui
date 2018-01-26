@@ -3,7 +3,7 @@
 </div>
 <!-- 待审批实例模块视图 -->
 <div *ngIf="!isDetail && selected==2" style="width:100%;">
-  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 565px; background-color:#fff; margin-top:150px">
+  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 565px; background-color:#fff; margin-top:150px" (click)="boxPosition($event)" >
     <div class="dropdown" style="background-color:white;height:56px; padding: 11px;position: relative;">
       <div class="pull-left dropdown" (click)="openList()" style="height:34px; border:1px solid rgba(0,0,0,0.2);cursor:pointer; line-height:34px; font-size:16px; color:rgba(0,0,0,0.6);border-radius:4px!important;padding:0 0 0 24px; letter-spacing: 0.23px; width: 235px;"> 
         {{chooseTitle}}
@@ -13,7 +13,7 @@
         </div>
       </div>
       <ul class="" *ngIf="displayList" style="background-color: #fff;width:235px; position: absolute;top:45px;border: 1px solid rgba(0,0,0,.2);padding-left:0;cursor:pointer;z-index:10001">
-        <li  (click)="getChooseList(-1, '全部')" style="list-style: none;font-size:16px;padding-left:24px;">
+        <li  (click)="getChooseList('', '全部')" style="list-style: none;font-size:16px;padding-left:24px;">
             <a href="javascript:;"  style="color:rgba(0,0,0,0.6);">全部</a>
         </li>
         <li *ngFor="let item of groupList" (click)="getChooseList(item.maintainGroupID, item.groupName)" style="list-style: none;font-size:16px;padding-left:24px;">
@@ -23,8 +23,26 @@
       </ul>
       <div id="windowMask" *ngIf="displayList" (click)="windowMask()" style="display:display;background:#000;filter:alpha(opacity=10);opacity:0;left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:10000;"></div>
       <div class="pull-right" style="padding: 3px">
-        <button class="btn btn-default" (click)="ifAgree(0,paramId)" style="background-color:#2D7AFF;color: white;height: 28px;line-height:1">同意</button>
-        <button class="btn btn-default" (click)="ifagree(1,paramId)" style="background-color:#2D7AFF;color: white;height: 28px;line-height:1">拒绝</button>
+        <button class="btn btn-default" (click)="ifAgree(1,paramId)" style="background-color:#2D7AFF;color: white;height: 28px;line-height:1">同意</button>
+        <button class="btn btn-default" (click)="ifAgree(0,paramId)" type="button" data-toggle="modal" data-target="#myModal" style="background-color:#2D7AFF;color: white;height: 28px;line-height:1">拒绝</button>
+        <div *ngIf="selected==2" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header" style="background-color: rgb(58, 110, 255)">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel" style="color: white">拒绝理由</h4>
+              </div>
+              <div class="modal-body">
+                <textarea name="" id="" cols="30" rows="10" class="form-control" style="height:103px" [(ngModel)]="reason" ></textarea>
+                <span>{{reason}}</span>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+                <button type="button" class="btn btn-primary"  data-dismiss="modal" (click)="disAgree(reason, paramId)">提交</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="portlet-body" style="padding-top:0px;overflow:auto">
@@ -50,7 +68,7 @@
           <tr style="background-color:#fff" *ngFor="let item of instanceList, let i = index">
             <td style="text-align: center;">
               <label>
-                <input type="checkbox" value="" [checked]="selectAll==1" (change)="selItem(item.instanceId)"> 
+                <input type="checkbox" value="" [checked]="selectAll==1" (change)="selItem(item.configReviewedID)"> 
               </label>
             </td>
             <td style="text-align: center;">0{{i + 1}}</td>
@@ -89,23 +107,14 @@
              <a href="javascript:;" (click)="showDetail(item.changeStr,i)" style="position:relative;overflow:hidden;text-overflow:ellipsis;white-space: nowrap;">
                详情
              </a>
-             <div *ngIf="detail==i" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
+             <div *ngIf="detail==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
                 <div style="width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
-                <div [style.bottom.px]="i==6?-44:-44*(6-i)" style="width:400px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
-                  <div style="width:100%;height:60px;background-color:#0077D2">
-                    <a href="javascript:;" class="pull-left" style="height:100%;display:block;color:white;font-size:20px;line-height:60px;padding-left:24px;">{{item.configName}}</a>
+                <div [style.bottom.px]="i==6?-44:-44*(6-i)" (click)="flag=false" style="width:400px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
+                  <div style="width:100%;height:44px;background-color:#0077D2">
+                    <a href="javascript:;" class="pull-left" style="height:100%;display:block;color:white;font-size:16px;line-height:44px;padding-left:24px;">{{item.configName}}</a>
                   </div>
                   <div style="height:514px;">
-                    <!-- {{item.changeStr}} -->
-                    
-                    <!-- <ul style="padding-left: 0">
-                      <li *ngFor="let key of detailList; let j = index">
-                        <span style="width:50%;text-align: right;display:inline-block">{{key[0]}}  :  </span>
-                       
-                        <span style="width:48%;text-align: left;display:inline-block">{{key[1]}}</span>
-                      </li>
-                    </ul> -->
-                    <table class="table table-hover">
+                    <table class="table table-hover table-content">
                       <thead>
                         <tr>
                             <th style="text-align: center;width:30%;">操作类型</th>
@@ -135,7 +144,7 @@
 </div>
 
 <!-- 维护动态模块页面 -->
-<div *ngIf="!isDetail && selected==3" style="width:100%;">
+<div *ngIf="!isDetail && selected==3" style="width:100%;" (click)="boxPosition($event)">
   <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 565px;; margin-top:150px">
     <div style="width:274px;float:left;height:100%;background-color:white;position:relative;">
       <div style="width:100%;padding:20px;height:74px;position: relative;">
@@ -147,7 +156,7 @@
           </div>
         </div>
         <ul class="" *ngIf="displayList" style="background-color: #fff;width:235px; position: absolute;top:54px;border: 1px solid rgba(0,0,0,.2);padding-left:0;cursor:pointer;z-index:10001">
-          <li  (click)="getChooseList(-1, '全部')" style="list-style: none;font-size:16px;padding-left:24px;">
+          <li  (click)="getChooseList('', '全部')" style="list-style: none;font-size:16px;padding-left:24px;">
               <a href="javascript:;"  style="color:rgba(0,0,0,0.6);">全部</a>
           </li>
           <li *ngFor="let item of groupList" (click)="getChooseList(item.maintainGroupID, item.groupName)" style="list-style: none;font-size:16px;padding-left:24px;">
@@ -159,19 +168,19 @@
       </div>
       <div>
         <ul class="state" style="padding-left:0">
-          <li (click)="relationship(1)" [class]="sel==1?'active':''" style="padding-left:24px">
+          <li (click)="chooseActive(1)" [class]="sel==1?'active':''" style="padding-left:24px">
             <a href="javascript:;" style="color:rgba(0,0,0,.8)" >
               <img src="../../../../assets/img/lm/xitong icon.png" alt="">
               <span>关系动态</span>
             </a>
           </li>
-          <li (click)="instance(2)" [class]="sel==2?'active':''" style="padding-left:24px">
+          <li (click)="chooseActive(2)" [class]="sel==2?'active':''" style="padding-left:24px">
             <a href="javascript:;" style="color:rgba(0,0,0,.8)" >
               <img src="../../../../assets/img/lm/xitong icon.png" alt="">
               <span>实例动态</span>
             </a>
           </li>
-          <li (click)="member(3)" [class]="sel==3?'active':''" style="padding-left:24px">
+          <li (click)="chooseActive(3)" [class]="sel==3?'active':''" style="padding-left:24px">
             <a href="javascript:;" style="color:rgba(0,0,0,.8)" >
               <img src="../../../../assets/img/lm/xitong icon.png" alt="">
               <span>成员动态</span>
@@ -207,7 +216,7 @@
           <tr style="background-color:#fff" *ngFor="let item of stateList, let i = index">
             <td style="text-align: center;" *ngIf="sel==3">
               <label>
-                <input type="checkbox" value="" [checked]="selectAll==1" (change)="selItem(item.instanceId, selectAll)"> 
+                <input type="checkbox" value="" [checked]="selectAll==1" (change)="selItem(item.configReviewedID, selectAll)"> 
               </label>
             </td>
             <td style="text-align: center;">0{{i + 1}}</td>
@@ -220,54 +229,45 @@
             <td style="text-align: center;">{{item.userName}}</td>
             <td style="text-align: center;">{{item.time}}</td>
             <td style="text-align: center; color:#3A88FF" *ngIf="sel==3">
-              <a href="javascript:;" >同意</a>
+              <a href="javascript:;" (click)="memberAgree(1, item.memberRecordID)" >同意</a>
               <span style="padding: 0 3px">|</span>
-              <a href="javascript:;">拒绝</a>
+              <a href="javascript:;" type="button" data-toggle="modal" data-target="#myModal" (click)="memReject(i)">拒绝</a>
+              <div *ngIf="selected==3 && n===i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                <div class="modal-dialog" role="document">
+                  <div class="modal-content">
+                    <div class="modal-header" style="background-color: rgb(58, 110, 255)">
+                      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                      <h4 class="modal-title" id="myModalLabel" style="color: white">拒绝理由</h4>
+                    </div>
+                    <div class="modal-body">
+                      <textarea name="" id="" cols="30" rows="10" class="form-control" style="height:103px" [(ngModel)]="reason" ></textarea>
+                      <span>{{reason}}</span>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+                      <button type="button" class="btn btn-primary"  data-dismiss="modal" (click)="memberDisAgree(0, item.memberRecordID, reason)">提交</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </td>
             <td  >
                 <a href="javascript:;" (click)="getDescription(item.moduleInstanceID, i, item.moduleID)" style="position:relative;">
-                   
-                    {{item.description}}
-                  </a>
-              <div *ngIf="detailDescription==i" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
+                  <div *ngFor="let item of item.description.split('，')" style="text-align: center; ">
+                    <ng-container *ngIf="item">
+                      {{item.split("由").join("：").split("改为").join("-->")}}
+                    </ng-container>  
+                  </div>
+                </a>
+              <div *ngIf="detailDescription==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
                 <div style="width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
-                <div [style.bottom.px]="i==6?-44:-44*(5-i)" style="width:600px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
+                <div [style.bottom.px]="i==6?-44:-44*(5-i)" (click)="flag=false" style="width:600px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
                   <div style="width:100%;height:44px;background-color:#0077D2">
                     <a href="javascript:;" class="pull-left" style="height:100%;display:block;color:white;font-size:16px;line-height:44px;padding-left:24px;">{{item.configName}}</a>
                   </div>
                   <div style="padding:0;height:314px;overflow:auto;">
-                   
-                    <!-- <div  *ngFor='let data of timelineData' style="width:100%;padding-left:10px;">
-                        <div style="width:35%;float:left">
-                            <img style="zoom:80%;position: relative;left: 110px;top:-5px" src="../../../../assets/img/lm/time.png" />
-                            <div style="padding-top:15px">
-                                <span style="word-wrap:break-word">{{data.time}}</span>
-                            </div>
-                        </div>
-                        <div style="float:left;padding-left:8px;border-left:1px solid #0077D2;width: 63%;padding-top:10px;">
-                            <div class="tl-right-title" *ngIf="sel==2">{{data.content}}</div>
-                            <div class="tl-right-title" *ngIf="sel==1">{{data.state}}</div>
-                            <span>名称：{{data.instanceName}}</span><br/>
-                            <span style="word-break:break-all">动态描述：{{data.description}}</span>
-                            <div style="width:100%;">
-                                <table class="table table-hover">
-                                    <thead>
-                                      <tr>
-                                          <th style="text-align: center;width:50%;">操作类型</th>
-                                          <th style="text-align: center;width:50%;">操作内容</th>
-                                      </tr>
-                                    </thead>
-                                    <tbody>
-                                      <tr *ngFor="let key of detailList;let j=index">
-                                        <td style="text-align: center;">{{key[0]}}</td>
-                                        <td style="text-align: center;">{{key[1]}}</td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                            </div>
-                        </div>
-                    </div> -->
-                    <table class="table table-hover table-content">
+                    <!-- <p *ngIf="sel==3">{{data.description}}</p> -->
+                    <table class="table table-hover table-content" *ngIf="sel==1 || sel==2">
                       <thead>
                         <tr>
                           <th style="text-align: center;">时间</th>
@@ -281,7 +281,13 @@
                           <td style="text-align: center;">{{data.time}}</td>
                           <td *ngIf="sel==1" style="text-align: center;">{{data.state}}</td>
                           <td *ngIf="sel==2" style="text-align: center;">{{data.content}}</td>
-                          <td style="text-align: center;">{{data.description.split("由").join("：").split("改为").join("-->")}}</td>
+                          <td style="text-align: center;">
+                            <div *ngFor="let item of data.description.split('，')" style="text-align: left; ">
+                              <ng-container *ngIf="item">
+                                {{item.split("由").join("：").split("改为").join("-->")}}
+                              </ng-container>  
+                            </div>
+                          </td>
                         </tr>
                       </tbody>
                     </table>
@@ -373,7 +379,7 @@
           <td style="text-align: center;">集中交易维护组</td>
           <td style="text-align: center;">张三</td>
           <td style="text-align: center;">
-            <span style="width:37px;height:17px;display:inline-block;background-color:#2D7AFF;border-radius:12px!important;color:white;font-size:12px;">标签01</span>
+            <span style="height:17px;display:inline-block;padding:0 5px;background-color:#2D7AFF;border-radius:12px!important;color:white;font-size:12px;">标签123123</span>
           </td>
           
           <td style="text-align: center; color:#3A88FF">
