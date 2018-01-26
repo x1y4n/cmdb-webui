@@ -142,6 +142,7 @@ export class CmdbMaintainContentComponent implements OnInit {
             this.activeTitle = "按照维护组进行筛选";
             this.chooseActive(1);
             this.getActiveList();
+            this.getDropDownList()
         }
         
         
@@ -150,9 +151,7 @@ export class CmdbMaintainContentComponent implements OnInit {
     pageChange(event:any){
         if(this.currentPage!=event){
             this.currentPage = event;
-            console.log(this.currentPage)
             if(this.selected == 2) {
-                console.log(this.endPage + "endapege")
                 this.getGroupList(this.maintainGroupID);
             }else {
                 let url;
@@ -162,7 +161,6 @@ export class CmdbMaintainContentComponent implements OnInit {
             }
             
         }
-        console.log(this.currentPage)
     }
 
 
@@ -178,16 +176,21 @@ export class CmdbMaintainContentComponent implements OnInit {
                         })
                         this.maintainGroupID = this.allgroupListID(this.groupList);
                         this.getGroupList(this.maintainGroupID);
-                        console.log(data.data)
                     }
                     if(this.selected == 3) {
                         let arr = data.data.resultSet
-                        this.groupList = arr.filter(function(v:any, i: number) {
-                            return v.inThisGroup == true;
-                        })
+                        if(this.sel == 1 || this.sel == 2) {
+                            this.groupList = arr.filter(function(v:any, i: number) {
+                                return v.inThisGroup == true;
+                            })
+                        }else if(this.sel == 3) {
+                            this.groupList = arr.filter(function(v:any, i: number) {
+                                return v.isReviewer == true;
+                            })
+                        }
+                        
+                        
                         this.maintainGroupID = this.allgroupListID(this.groupList);
-                       console.log(this.groupList)
-                    //    this.judgment()
                         this.getActiveList();
                     }
                 }else { 
@@ -200,10 +203,14 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     allgroupListID(arr: Array<any>) {
         let arrlist: Array<any> = [];
-        arr.forEach(function(v, i) {
-            arrlist.push(v.maintainGroupID)
-        })
-        return arrlist.toString();
+        if(arr.length !== 0) {
+            arr.forEach(function(v, i) {
+                arrlist.push(v.maintainGroupID)
+            })
+            return arrlist.toString();
+        }else {
+            return -1;
+        }
     }
 
     //
@@ -213,7 +220,6 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.instanceList = data.data.resultSet;
-                // console.log(data)
                 this.pageLength = data.data.pageCount;
             }else { 
                 toastr["error"](data['message'], "维护组管理")
@@ -236,18 +242,16 @@ export class CmdbMaintainContentComponent implements OnInit {
         }else {
             this.paramId = [];
         }
-        console.log(this.paramId);
     }
 
     //选中表格某行
     selItem(id:number, sele: number) {
-            if(this.paramId.indexOf(id) !== -1) {
-                let n = this.paramId.indexOf(id);
-                this.paramId.splice(n, 1)
-            }else{
-                this.paramId.push(id);
-            }
-        console.log(this.paramId);
+        if(this.paramId.indexOf(id) !== -1) {
+            let n = this.paramId.indexOf(id);
+            this.paramId.splice(n, 1)
+        }else{
+            this.paramId.push(id);
+        }
     }
 
     //单行同意和拒绝按钮
@@ -256,8 +260,6 @@ export class CmdbMaintainContentComponent implements OnInit {
         let url = "maintainGroup/reviewConfig.do";
         let param;
         if(agree == 1) {
-            console.log(id)
-            // alert("hehe")
             param = "configReviewedID=" + id.toString() + "&agree=" + agree ;
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
@@ -269,13 +271,10 @@ export class CmdbMaintainContentComponent implements OnInit {
             })
         }else {
             if(typeof id !== "number") {
-                console.log(id)
                 this.listID = id.toString();
             }else {
                 this.reject = 1;
                 this.listID = id;
-                
-                console.log(id)
             }
             this.reason = "";
         }
@@ -283,10 +282,8 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     listID: any;
     disAgree(str: string, id:any) {
-        console.log(id, str)
         let url = "maintainGroup/reviewConfig.do";
         let param = "configReviewedID=" + this.listID + "&agree=0&description=" + str;
-        console.log(this.listID)
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 // alert(data.data)
@@ -296,24 +293,6 @@ export class CmdbMaintainContentComponent implements OnInit {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
-    }
-
-    //单行拒绝按钮
-    disagreeItem(id: number) {
-        alert("拒绝了" + id);
-    }
-
-    //多选同意按钮
-    mulAgree(idString: Array<any>) {
-        if(idString.length === 0) {
-            alert("请选择实例！")
-        }else {
-            idString = this.arrayUnique(idString)
-            //todo 这里写请求的数据代码
-            
-            alert("同意了" + idString.join(","))
-        }
-        
     }
 
     //多选拒绝按钮
@@ -343,7 +322,6 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.showOrNot = num;
         this.detail = num;
         this.flag = true;
-        // console.log(info)
         let arr = info.split("，")
         for(let i = 0, len = arr.length; i < len; i++) {
             if(arr[i].indexOf("由") > -1) {
@@ -351,24 +329,19 @@ export class CmdbMaintainContentComponent implements OnInit {
             }else {
                 arr[i] = arr[i].split("：");
             }
-            
         }
         this.detailList = arr;
-        console.log(this.detailList)
     }
 
     //出现遮罩层
     bodyMask(num: number) {
         this.showOrNot = -1;
         this.flag = false;
-
         if(this.selected == 3) {
             this.detailDescription = -1;
-            console.log( this.detailDescription)
         }else {
             this.detail = -1;
         }
-        console.log(this.flag)
     }
 
     //显示遮罩层
@@ -414,8 +387,8 @@ export class CmdbMaintainContentComponent implements OnInit {
     chooseActive(order: number) {
         this.sel = order;
         this.currentPage = 1;
-        console.log(this.sel)
-        this.getActiveList()
+        this.getDropDownList()
+        this.getActiveList();
     }
 
     getActiveList() {
@@ -437,7 +410,6 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.showOrNot = num;
         this.detailDescription = num;
         this.flag = true;
-        console.log(moduleID, id)
         let url;
         if(this.sel == 1) {
             url = "maintainGroup/getRelationshipRecordByID.do"
@@ -488,11 +460,10 @@ export class CmdbMaintainContentComponent implements OnInit {
     }
 
     memberDisAgree(agr: number, memberRecordID: number, reason: string) {
-        // console.log(agr, memberRecordID, reason);
         let url = "maintainGroupMember/reviewJoinGroup.do";
         let param;
         if(agr == 0) {
-            param = "memberRecordID=" + memberRecordID + "&agree=" + agr + "description=" + reason;
+            param = "memberRecordID=" + memberRecordID + "&agree=" + agr + "&description=" + reason;
         }
         
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
@@ -506,16 +477,10 @@ export class CmdbMaintainContentComponent implements OnInit {
 
 
     boxPosition(e: any) {
-        // e.stopPropagation();
-        console.log(this.boxPositionY + "前" + this.flag)
         if(this.flag) {
             if(this.detail !== -1 || this.detailDescription !== -1) {
                 this.boxPositionY = e.clientY;
-                // alert(this.boxPositionY + "进去了")
-                console.log(this.boxPositionY + "后")
-                
             }
         }
-        
     }
 }
