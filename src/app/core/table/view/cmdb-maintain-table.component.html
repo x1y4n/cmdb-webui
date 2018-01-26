@@ -85,7 +85,7 @@
                     </td>
                     <td></td>
                 </tr>
-                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' (dblclick)="showDetails(i)" style="cursor: pointer;" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
+                <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' style="cursor: pointer;" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID" />
@@ -185,7 +185,7 @@
 	</div>
 </div>
 
-<!--新增实例弹框-->
+<!--移交模型实例弹框-->
 <div class="modal fade" id="resertMaintainGroup" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;">
 		<div class="modal-content">
