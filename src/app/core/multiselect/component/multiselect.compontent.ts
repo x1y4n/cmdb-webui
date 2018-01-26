@@ -48,7 +48,8 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
         })
 
         // });
-
+        $(".btn-group>.dropdown-menu").css('height', '150px')
+        $(".btn-group>.dropdown-menu").css('overflow-y', 'auto')
     }
 
     ngAfterViewInit() {
