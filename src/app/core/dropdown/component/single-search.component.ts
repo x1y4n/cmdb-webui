@@ -95,6 +95,7 @@ export class SingleSearchComponent implements OnChanges, OnInit {
         let dataChange: SimpleChange = changes['data'];
         let flagChange: SimpleChange = changes['doFlag'];
         let selChange: SimpleChange = changes['selectedDate'];
+        this.dataShown = this.data
         if (!dataChange || dataChange.currentValue == undefined || dataChange.currentValue == dataChange.previousValue) {
             if (!flagChange) {
                 //保存或者刚进来
@@ -152,7 +153,7 @@ export class SingleSearchComponent implements OnChanges, OnInit {
     show() {
         setTimeout(() => {
             this.listShow = true
-        }, 500)
+        }, 200)
     }
     //鼠标离开隐藏列表
     fade() {

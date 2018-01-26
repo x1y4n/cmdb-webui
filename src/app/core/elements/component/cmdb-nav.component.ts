@@ -112,7 +112,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     {
         name: '帮助',
         // icon:'fa fa-tv',
-        link: 'help-main'
+        // link: 'help-main'
     }
     ]
 

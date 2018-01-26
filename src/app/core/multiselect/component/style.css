@@ -1,5 +1,9 @@
-.btn-mutils{
+.btn-group>.multiselect{
     width:5px;
     opacity: 0;
     overflow: hidden
+}
+ul.dropdown-menu{
+    height:150px;
+    overflow-y: auto
 }

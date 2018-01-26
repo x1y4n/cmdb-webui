@@ -26,8 +26,8 @@
                     src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
                 <div *ngIf='uploadDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;height: 68px;width: 185px;position: absolute;border: 1px solid #ccc;background-color: white;margin-left: 28px;">
                     <input class="btn btn-sm" style="width: 183px;" type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(true,$event)">
-                    <a style="margin-top: 5px;float: right;margin-right: 5px;" *ngIf='upFile' class="btn btn-sm blue-btn" (click)="uploadfile()">上传 </a>
-                    <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn btn-sm blue-btn" (click)="disUploadBtn()">取消 </a>
+                    <a style="margin-top: 5px;float: right;margin-right: 5px;" *ngIf='upFile' class="btn blue-btn" (click)="uploadfile()">上传 </a>
+                    <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn blue-btn" (click)="disUploadBtn()">取消 </a>
                     <!--<a href="javascript:;" class="close fileinput-exists" id="closeUpload" (click)='disUploadBtn(false)' data-dismiss="fileinput"> </a>-->
                 </div>
                 <!--<a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top:0px;margin-left:-3px" data-provides="fileinput">

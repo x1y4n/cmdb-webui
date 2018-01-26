@@ -48,7 +48,16 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
             })
 
         });
-
+        window.onload = function () {
+            $('.mt-multiselect').multiselect({
+                templates: {
+                    button: '<span class="multiselect dropdown-toggle" data-toggle="dropdown" style="opacity:0; width:25px; height:30px;"></span>',
+                    // button: "<img src='resource/login/bg.png' data-toggle='dropdown'/>"
+                },
+                enableClickableOptGroups: true,
+                nonSelectedText: ''
+            })
+        }
     }
 
     ngAfterViewInit() {
@@ -69,11 +78,14 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
         $('.mt-multiselect').multiselect('select', '所属维护组', true);
         $('.mt-multiselect').multiselect('select', '更新时间', true);
         $('.mt-multiselect').multiselect().on('change', function (option: any) {
-            // this.changeSel()
             let curSel: Array<any> = []
             this.selOption = $('.mt-multiselect option:selected')
             for (let sel of this.selOption) {
                 curSel.push(sel.value)
+            }
+            if (curSel.indexOf('名称') == -1) {
+                let arr = curSel
+                curSel.splice(0, 0, '名称')
             }
             curThis.selected.emit(curSel)
         })
@@ -82,18 +94,18 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
 
     ngOnChanges() {
         var curThis = this
-        if(this.allRow.length>0){
+        if (this.allRow.length > 0) {
             setTimeout(() => {
-            // $('.multiselect').css('width', '5px');
-            // $('.multiselect').css('opacity', '0');
-            // $('.multiselect').css('overflow', 'hidden');
-            $('.mt-multiselect').multiselect('rebuild');
-            this.initData()
-            this.getData()
-        }, 1000);
-        let curSel: Array<any> = ['名称', '标签', '配置类型', '所属维护组', '更新时间']
-        curThis.selected.emit(curSel)
-        console.log(this.allRow)
+                // $('.multiselect').css('width', '5px');
+                // $('.multiselect').css('opacity', '0');
+                // $('.multiselect').css('overflow', 'hidden');
+                $('.mt-multiselect').multiselect('rebuild');
+                this.initData()
+                this.getData()
+            }, 1000);
+            let curSel: Array<any> = ['名称', '标签', '配置类型', '所属维护组', '更新时间']
+            curThis.selected.emit(curSel)
+            console.log(this.allRow)
         }
     }
 }
