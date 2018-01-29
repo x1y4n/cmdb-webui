@@ -144,8 +144,6 @@ export class CmdbMaintainContentComponent implements OnInit {
             this.getActiveList();
             this.getDropDownList()
         }
-        
-        
     }
 
     pageChange(event:any){
@@ -188,8 +186,6 @@ export class CmdbMaintainContentComponent implements OnInit {
                                 return v.isReviewer == true;
                             })
                         }
-                        
-                        
                         this.maintainGroupID = this.allgroupListID(this.groupList);
                         this.getActiveList();
                     }
@@ -254,7 +250,7 @@ export class CmdbMaintainContentComponent implements OnInit {
         }
     }
 
-    //单行同意和拒绝按钮
+    //单行或多行同意按钮
     ifAgree(agree:number, id: any) {
         // alert(agree)
         let url = "maintainGroup/reviewConfig.do";
@@ -264,7 +260,8 @@ export class CmdbMaintainContentComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"](data['message'], "维护组管理")
-                    this.getGroupList("1,2,3,4,5,6,7");
+                    this.paramId = []
+                    this.getGroupList(this.maintainGroupID);
                 }else { 
                     toastr["error"](data['message'], "维护组管理")
                 }
@@ -293,17 +290,6 @@ export class CmdbMaintainContentComponent implements OnInit {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
-    }
-
-    //多选拒绝按钮
-    mulDisagree(idString: Array<any>) {
-        
-        if(idString.length === 0) {
-            alert("请选择实例！")
-        }else {
-            //todo 这里写请求的数据代码
-            alert("拒绝了" + idString.join(","))
-        }
     }
 
     //去掉数组中的重复元素
@@ -378,7 +364,6 @@ export class CmdbMaintainContentComponent implements OnInit {
                 // this.judgment()
                 this.getActiveList();
                 this.getGroupList(id); 
-
             }
            
         }
@@ -449,6 +434,7 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 toastr["success"](data['message'], "维护组管理")
+                this.chooseActive(3)
             }else { 
                 toastr["error"](data['message'], "维护组管理")
             }
@@ -469,8 +455,9 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 toastr["success"](data['message'], "维护组管理")
+                this.chooseActive(3)
             }else { 
-                toastr["error"](data['message'], "维护组管理")
+                toastr["error"](data['message'], "维护组管理")          
             }
         })
     }
