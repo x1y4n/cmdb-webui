@@ -309,6 +309,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             }
         }
         if(index == 1){
+            this.selectManagerList = [];
+            this.selectUserList = [];
+            this.selectLabelList = [];
+            this.selectReviewerList = [];
             this.isEditGroup = '新建维护组';
             this.isSubmit = 0;
             this.groupName = '';
@@ -320,7 +324,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             this.cIChangeReviewed = false;
         }
         this.refreshUserList(-1);
-        console.log(JSON.stringify(this.userList))
         this.refreshMultiSelect(0);
     }
     //刷新多选框

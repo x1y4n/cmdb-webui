@@ -6,8 +6,8 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
     templateUrl: '../view/single-search.component.html',
     styles: [`
         .list{
-            height:150px;
-            overflow-y:auto;
+            height:140px;
+            overflow-y:auto;margin-bottom:
         }
         .list>li{
             cursor:pointer;
@@ -21,7 +21,7 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
             color:white;
         }     
         .contain{
-            width:220px;
+            width:100%;
             min-height:34px;
             border:1px solid #c2cad8;
             position:relative;
@@ -50,16 +50,19 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
         }
         .mr{
             position:relative;
-            left:110px
+            left:118px
         }
         .tit{
-        height: 32px;
+    height: 32px;
     padding-top: 6px;
     color: #666;
-    width: 280px;
-    text-align: left;
+    width: 220px;
+    text-indent: -100px;
     position: inherit;
-    left: -100px;
+        }
+        .empty-x{
+            margin-right: 18px;
+    margin-top: -9px;
         }
     `]
 })
@@ -89,7 +92,12 @@ export class SingleSearchComponent implements OnChanges, OnInit {
     @Input()
     doFlag: Number
 
+    @Input()
+    width: string = ''
     title: string = ''
+
+    //是否显示x
+    showX: boolean = false
 
     ngOnChanges(changes: SimpleChanges) {
         let dataChange: SimpleChange = changes['data'];
@@ -159,6 +167,7 @@ export class SingleSearchComponent implements OnChanges, OnInit {
     fade() {
         this.listShow = false
         this.search()
+        this.showX = false
     }
     search(str?: any) {
         if (this.param1 != '' && this.param2 != '') {
@@ -177,6 +186,20 @@ export class SingleSearchComponent implements OnChanges, OnInit {
             } else {
                 this.dataShown = this.data
             }
+        }
+    }
+
+    empty() {
+        if (this.param1 == '' && this.param2 == '') {
+            //不带参数的arr
+            this.title = this.tit
+            this.selectedDate = ''
+            this.dataSubmit.emit(this.selectedDate)
+        } else {
+            // 带参数的obj
+            this.title = this.tit
+            this.selectedDate = ''
+            this.dataSubmit.emit(this.selectedDate)
         }
     }
 }

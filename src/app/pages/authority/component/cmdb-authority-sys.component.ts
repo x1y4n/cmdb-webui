@@ -217,11 +217,11 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     //保存用户
     saveUser() {
         //验证空
-        if (this.newOrEditData.username == '') {
-            toastr["warning"]('请填写正确姓名', '提示：');
+        if (this.newOrEditData.username == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.newOrEditData.username))) {
+            toastr["warning"]('姓名必填且为中英文数字下划线', '提示：');
             return
-        } else if (this.newOrEditData.loginname == '') {
-            toastr["warning"]('请填写正确登陆', '提示：');
+        } else if (this.newOrEditData.loginname == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.newOrEditData.loginname))) {
+            toastr["warning"]('姓名必填且为中英文数字下划线', '提示：');
             return
         } else if (this.newOrEditData.password == '') {
             toastr["warning"]('密码不可为空', '提示：');

@@ -63,3 +63,17 @@
 .span-input{
     margin: 8px
 }
+.icon-name{
+    font-size: 12px;
+    max-width: 80px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.icon-delete{
+    cursor:pointer;zoom: 40%;display:block;margin:auto;    
+    position: absolute;
+    top: -2px;
+    right: 0px;
+    border: 1px rgba(45, 122, 255, 0.24) solid;
+}

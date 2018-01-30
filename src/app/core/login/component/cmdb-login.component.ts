@@ -117,6 +117,7 @@ export class CmdbLoginComponent implements OnInit {
                 new cookie().setCookie("password", this.data["password"], 30, "/");
                 new cookie().setCookie("img", this.data["imagePath"], 30, "/");
                 new cookie().setCookie("trueName", this.data["username"], 30, "/");
+                this.getIsAdmin()
 
                 // new cookie().setCookie("sessionID", this.data["sessionID"], 30, "/");
 
@@ -129,6 +130,9 @@ export class CmdbLoginComponent implements OnInit {
                 this.openAlert();
             }
         });
+
+
+
 
 
         //为不在内网情况也能进入主菜单页面，暂时启用
@@ -148,8 +152,14 @@ export class CmdbLoginComponent implements OnInit {
 
     }
 
-    getUrl() {
-        return config.bizpcServer;
+    //获取是否为管理员身份 存进cookies
+    getIsAdmin() {
+        let url = 'maintainGroup/checkAdmin.do'
+        this.service.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                new cookie().setCookie("isAdmin", data.data["isAdmin"], 30, "/");
+            }
+        })
     }
 
     closeAlert() {

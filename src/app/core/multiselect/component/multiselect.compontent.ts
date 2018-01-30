@@ -70,6 +70,7 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
             }
             if (curSel.indexOf('名称') == -1) {
                 let arr = curSel
+                $('.mt-multiselect').multiselect('select', '名称', true);
                 curSel.splice(0, 0, '名称')
             }
             curThis.selected.emit(curSel)

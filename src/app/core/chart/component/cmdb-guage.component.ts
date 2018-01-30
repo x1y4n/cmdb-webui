@@ -86,6 +86,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
             },
             toolbox: {
                 show: !0,
+                showTitle: 0,
                 feature: {
                     mark: {
                         show: 0

@@ -20,6 +20,7 @@
 .removableobj {
     font-size: 14px; 
     letter-spacing: 0.17px;
+    cursor: pointer;
 }
 .contain-addOrSearch {
     margin: 0; 
