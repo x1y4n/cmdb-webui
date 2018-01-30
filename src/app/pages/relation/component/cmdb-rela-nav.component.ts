@@ -24,11 +24,15 @@ export class CmdbRelaNavComponent implements OnInit {
     //页面监听
     pageHeight: number
 
+
+    //是否超级管理员
+    isSuperAdmin: string = 'false'
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
 
     ngOnInit() {
+        this.isSuperAdmin = this.CmdbService.getIsAdmin()
         this.getAllRela()
         this.pageHeight = document.documentElement.clientHeight - 105
 

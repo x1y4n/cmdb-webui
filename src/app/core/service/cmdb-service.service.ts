@@ -95,19 +95,15 @@ export class CmdbService {
             }
         }
     }
-    // //取得cookie中session
-    // getSessionID() {
-    //     // return new Promise(function (resolve, reject) {
-    //     let arrCookie = document.cookie.split("; ")
-    //     for (let i in arrCookie) {
-    //         let arr = arrCookie[i].split('=')
-    //         if (arr[0] == 'sessionID') {
-    //             return this.session = arr[1]
-    //             // resolve(arr[1])
-    //         }
-    //     }
-    //     // })
-    // }
+    getIsAdmin() {
+        let arrCookie = document.cookie.split("; ")
+        for (let i in arrCookie) {
+            let arr = arrCookie[i].split('=')
+            if (arr[0] == 'isAdmin') {
+                return arr[1]
+            }
+        }
+    }
 
     //登陆过期跳转
     loginError(data: any) {

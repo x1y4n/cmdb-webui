@@ -18,10 +18,10 @@
             <div class="modal-body" style="height: 340px;">
                 <div style="width:330px;float:left">
                     <div class="input-out-div"> <span class="input-left2"><span style="color:red">*</span> 姓名</span> <input type="text" class="form-control input-inline input-right2"
-                            maxLength="8" placeholder="最长8位中英文" name="username" [(ngModel)]='newOrEditData.username' required="required"
+                            maxLength="20" placeholder="20位内首位不能为数字" name="username" [(ngModel)]='newOrEditData.username' required="required"
                         /></div>
                     <div class="input-out-div"> <span class="input-left2"><span style="color:red">*</span> 登录名</span>
-                        <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="最长8位中英文" name="loginname" [(ngModel)]='newOrEditData.loginname'
+                        <input type="text" class="form-control input-inline input-right2" maxLength="20" placeholder="20位内首位不能为数字" name="loginname" [(ngModel)]='newOrEditData.loginname'
                             required="required" /></div>
                     <div class="input-out-div"> <span class="input-left2"><span style="visibility:hidden">*</span> 性别</span>
                         <select class="form-control input-inline input-right2" [(ngModel)]='newOrEditData.sex' name="sex">

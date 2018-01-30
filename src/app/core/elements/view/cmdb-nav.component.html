@@ -1,4 +1,4 @@
-<div *ngIf='navShowOrNot==true' class="page-sidebar" style="height:96%;background-color:#3A88FF;width:226px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">
+<div *ngIf='navShowOrNot' class="page-sidebar" style="height:96%;background-color:#3A88FF;width:226px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">
     <!--<div *ngIf='navShowOrNot==true' class="page-sidebar" [style.height.px]='pageHeight' style="background-color:#3A88FF;width:226px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">-->
     <ul class="page-sidebar-menu" data-keep-expanded="false" style="padding-top: 20px">
         <!--<li>
@@ -44,7 +44,7 @@
 </div>
 
 <!--收缩后-->
-<div *ngIf='navShowOrNot==false' class="page-sidebar" [style.height.px]='pageHeight' style="background-color:#3A88FF;width:60px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">
+<div *ngIf='!navShowOrNot' class="page-sidebar" [style.height.px]='pageHeight' style="background-color:#3A88FF;width:60px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">
     <ul class="page-sidebar-menu" data-keep-expanded="false" style="padding-top: 20px">
         <li>
             <!-- SIDEBAR USERPIC -->
@@ -53,7 +53,7 @@
             <!-- END SIDEBAR USERPIC -->
             <!-- SIDEBAR USER TITLE -->
             <div class="profile-usertitle" style="margin-top:50px">
-                <span (click)='navToggle(true)'> <img style="zoom: 55%;margin-bottom: 20px" src="../../../../../src/assets/img/lm/right btn.png"></span>
+                <span (click)='navToggle(true)'> <img style="cursor:pointer;zoom: 55%;margin-bottom: 20px" src="../../../../../src/assets/img/lm/right btn.png"></span>
             </div>
         </li>
         <li *ngFor="let tab of tabs" class="nav-item" name="Foot" routerLinkActive="active">

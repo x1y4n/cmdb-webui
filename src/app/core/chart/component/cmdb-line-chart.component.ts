@@ -98,6 +98,7 @@ export class CmdbLineComponent implements OnInit, AfterViewInit, OnChanges {
                 },
             ],
             toolbox: {
+                showTitle: 0,
                 show: !0,
                 feature: {
                     restore: {
