@@ -426,8 +426,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                                 this.allModuleInfo[par.attributesName] = datas['data']
                                 for (let findId of datas['data']) {
                                     if (findId.selected == 1) {
-                                        obj[par.attributesName] = findId['ModuleID'].toString()
-                                        this.refData.push(obj)
+                                        let flag: boolean = false
+                                        for (let ref of this.refData) {
+                                            if (ref.hasOwnProperty(par.attributesName)) {
+                                                flag = true
+                                            }
+                                        }
+                                        if (!flag) {
+                                            obj[par.attributesName] = findId['ModuleID'].toString()
+                                            this.refData.push(obj)
+                                        }
                                     }
                                 }
 
@@ -956,16 +964,34 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             } else if (this.datas[i].attributesType == 'REFERENCE') {
                 //此处判断引用空值情况
                 let empFlag = false
+                let flag = false
                 for (let ref of this.refData) {
+                    if (ref.hasOwnProperty(this.datas[i].attributesName)) {
+                        flag = true
+                    }
                     if (ref.hasOwnProperty(this.datas[i].attributesName) && ref[this.datas[i].attributesName] == '') { // 有key且总value不为空
-                        toastr["warning"]((this.datas[i].attributesName) + "的引用设置值不可为空", "提示：");
-                        return
+                        flag = false
+                        break
+                    }
+                }
+                if (!flag) {
+                    toastr["warning"]((this.datas[i].attributesName) + "的引用设置值不可为空", "提示：");
+                    return
+                }
+            }
+        }
+        let refdatas: Array<any> = []
+        for (let i in this.datas) {
+            if (this.datas[i].attributesType == 'REFERENCE') {
+                for (let ref of this.refData) {
+                    if (ref.hasOwnProperty(this.datas[i].attributesName)) {
+                        refdatas.push(ref)
                     }
                 }
             }
         }
         let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 0
-        let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(this.refData)
+        let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(refdatas)
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data["code"] == "000000") {
                 toastr["success"]("保存属性成功", "提示：");
@@ -979,7 +1005,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 //判断是否改动类型，确认修改类型后再发一次请求
                 if (confirm(data['message'])) {
                     let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 1
-                    let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(this.refData)
+                    let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(refdatas)
                     this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                         if (data['code'] == '000000') {
                             toastr["success"]("保存属性成功", "提示：");
@@ -1091,6 +1117,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             toastr["warning"]("下拉菜单设置值不可为空", "提示：");
             return
         }
+        if (this.showOption) {
+            toastr["warning"]("请先确定下拉菜单设置值", "提示：");
+            return
+        } else if (this.showReference) {
+            toastr["warning"]("请先确定引用设置值", "提示：");
+            return
+        }
         this.optionEdit.push({ value: this.options })
         this.options = ''
     }
@@ -1193,7 +1226,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //选择引用模型 判断refData中有没有这个key
-    chooseRef() {
+    chooseRef(id: string) {
+        this.attrModuleSel[this.optionName] = id
         for (let ref of this.refData) {
             if (ref.hasOwnProperty(this.optionName)) {
                 ref[this.optionName] = this.attrModuleSel[this.optionName]
@@ -1209,6 +1243,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         // this.optionData[this.optionName].splice(ind, 1)
         this.optionEdit.splice(ind, 1)
     }
+
     //保存浮动框 
     cancelOption() {
         this.showFloatTip = null
@@ -1232,17 +1267,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.allOptionData[this.optionName] = arr
             // 引用
         } else if (this.showReference) {
-            if (this.attrModuleSel[this.optionName] == '') {
-                toastr["warning"]("引用设置值不可为空", "提示：");
-                return
-            }
-            this.showReference = false
-            // for(let obj of this.refData){
-            //     if(obj.hasOwnProperty(this.optionName)){
-
-            //     }
+            // if (this.attrModuleSel[this.optionName] == '') {
+            //     toastr["warning"]("引用设置值不可为空", "提示：");
+            //     this.showReference = true
+            //     return
             // }
-            // console.log(this.attrModuleSel)
+            this.showReference = false
             console.log(this.refData)
         }
     }
@@ -1264,6 +1294,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         //失去焦点添加拖动
         this.draggable = true
         console.log(curName)
+        // for (let data of this.datas) {
+        //     if (data.attributesName == curName) {
+        //         toastr["warning"]('属性名称不可重复', "提示：");
+        //         return
+        //     }
+        // }
         if (type == 'OPTION') {
             if (this.allOptionData.hasOwnProperty(this.attrPreName)) {
                 let obj: any = {}

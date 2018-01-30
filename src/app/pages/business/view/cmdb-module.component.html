@@ -340,26 +340,24 @@
                                         </ng-container>
                                         <!--引用-->
                                         <ng-container *ngIf='showReference'>
-                                            <td colspan="7" style="text-align: left;text-indent: 15%;padding-top:0px">
-                                                <span style="font-size:16px;position:relative;top:4px">请选择引用的模型： </span>
+                                            <td colspan="7" style="text-align: left;text-indent: 15%;padding:0px">
+                                                <span style="font-size:16px;position:relative;top: 16px;">已选择引用的模型： </span>
 
-                                                <!--<div style="position:relative;height:200px">
-                                                    <div>
-                                                        <context-searchmenu [width]="'220px'" [height]="'100px'" [data]='allModuleInfo[optionName]' [param2]="'ModuleID'" [doFlag]='doFlag'
-                                                            [selectedDate]='attrModuleSel[optionName]' [param1]="'ModuleName'"
-                                                            (dataSubmit)='chooseRef()'></context-searchmenu>
-                                                    </div>
-                                                </div>-->
+                                                <div style="position:  relative;top: -16px;">
+                                                    <context-searchmenu [width]="'220px'" [height]="'108'" [data]='allModuleInfo[optionName]' [param2]="'ModuleID'" [doFlag]='doFlag'
+                                                        [selectedDate]='attrModuleSel[optionName]' [param1]="'ModuleName'" (dataSubmit)='chooseRef($event)'></context-searchmenu>
+                                                </div>
 
 
+                                                <!--
                                                 <select class="input-inline" style="height: 30px;width: 180px;margin-top: 6px" name="referenceName" (change)='chooseRef() '
                                                     [(ngModel)]='attrModuleSel[optionName] '>
                     <option *ngFor='let info of allModuleInfo[optionName] '  [value]='info.ModuleID '>{{info.ModuleName}}</option>
-                </select>
+                </select>-->
 
                                             </td>
                                         </ng-container>
-                                        <td> <button type="button" class="blue-btn" (click)='cancelOption() '> 确定 </button>
+                                        <td style="padding-bottom:0px;padding-top:10px"> <button type="button" class="blue-btn" (click)='cancelOption() '> 确定 </button>
                                         </td>
                                     </tr>
                                 </ng-container>
