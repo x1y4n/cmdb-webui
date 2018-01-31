@@ -60,6 +60,7 @@ import { CmdbFrontPageModule } from './pages/frontpage/cmdb-frontpage.module'
         CmdbDropDownModule,
         CmdbInstanceModifyModule,
         CmdbFrontPageModule,
+
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],

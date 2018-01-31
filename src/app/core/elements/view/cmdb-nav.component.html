@@ -30,7 +30,7 @@
         </li>
     </ul>
     <ul class="page-sidebar-menu ul-bottom1" id="preUl" data-keep-expanded="false">
-        <li *ngFor="let tab of tabss" class="nav-item" name="Foot" routerLinkActive="active">
+        <li *ngFor="let tab of tabss" class="nav-item" name="Foot" (click)='openPage(tab.name)' routerLinkActive="active">
             <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                 <div style="color: white" [ngSwitch]="tab.name">
                     <img style="height:20px;width:20px" *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
