@@ -883,6 +883,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //新建属性定义
     addNewAttr() {
+        if (this.showOption) {
+            toastr["warning"]("请先确定下拉菜单设置值", "提示：");
+            return
+        } else if (this.showReference) {
+            toastr["warning"]("请先确定引用设置值", "提示：");
+            return
+        }
         for (let i = 0; i < this.datas.length; i++) {
             if (this.datas[i].attributesName == '') {
                 toastr["warning"]("第" + `${i + 1}` + '条属性名不可为空', "提示:");
@@ -1113,17 +1120,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //增加一行row
     addOptRow() {
-        if (this.options == '') {
-            toastr["warning"]("下拉菜单设置值不可为空", "提示：");
-            return
-        }
-        if (this.showOption) {
-            toastr["warning"]("请先确定下拉菜单设置值", "提示：");
-            return
-        } else if (this.showReference) {
-            toastr["warning"]("请先确定引用设置值", "提示：");
-            return
-        }
+
         this.optionEdit.push({ value: this.options })
         this.options = ''
     }
