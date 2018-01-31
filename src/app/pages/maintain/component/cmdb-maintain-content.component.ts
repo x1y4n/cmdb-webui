@@ -134,6 +134,7 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     ngOnChanges() {
         this.currentPage = 1;
+        // alert("hehe")
         if(this.selected == 2) {
             this.chooseTitle = "按照维护组进行筛选";
             this.getDropDownList()
@@ -149,13 +150,11 @@ export class CmdbMaintainContentComponent implements OnInit {
     pageChange(event:any){
         if(this.currentPage!=event){
             this.currentPage = event;
+            console.log("hehe")
             if(this.selected == 2) {
                 this.getGroupList(this.maintainGroupID);
             }else {
-                let url;
-                let param;
                 this.getActiveList();
-                this.getdata(url, param)
             }
             
         }
@@ -186,6 +185,8 @@ export class CmdbMaintainContentComponent implements OnInit {
                                 return v.isReviewer == true;
                             })
                         }
+                        
+                        
                         this.maintainGroupID = this.allgroupListID(this.groupList);
                         this.getActiveList();
                     }
@@ -250,7 +251,7 @@ export class CmdbMaintainContentComponent implements OnInit {
         }
     }
 
-    //单行或多行同意按钮
+    //单行同意和拒绝按钮
     ifAgree(agree:number, id: any) {
         // alert(agree)
         let url = "maintainGroup/reviewConfig.do";
@@ -364,6 +365,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                 // this.judgment()
                 this.getActiveList();
                 this.getGroupList(id); 
+
             }
            
         }
@@ -391,7 +393,11 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.getdata(url, param)
     }
 
-    getDescription(id:number, num: number, moduleID: number) {
+    getDescription(id:any, num: number, moduleID: any) {
+        if(id == null || moduleID == null) {
+            
+            return false;
+        }
         this.showOrNot = num;
         this.detailDescription = num;
         this.flag = true;
@@ -401,8 +407,9 @@ export class CmdbMaintainContentComponent implements OnInit {
         }
         if(this.sel == 2) {
              url = "maintainGroup/getConfigRecordByID.do";
+             
         }
-        
+        console.log(id, moduleID)
         let param = "moduleID="+ moduleID +"&moduleInstanceID=" + id;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
@@ -457,7 +464,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                 toastr["success"](data['message'], "维护组管理")
                 this.chooseActive(3)
             }else { 
-                toastr["error"](data['message'], "维护组管理")          
+                toastr["error"](data['message'], "维护组管理")
             }
         })
     }
