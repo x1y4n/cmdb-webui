@@ -119,12 +119,11 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     //nav  show or not 
     //nav收缩通知echarts resize
     navToggle(flag: boolean) {
-        this.navShowOrNot = flag
         this.navTog.emit(flag)
         setTimeout(() => {
-
+            this.navShowOrNot = flag
             this.CmdbService.setSize(Math.random().toString())
-        }, 100)
+        }, 0)
     }
 
     //登出

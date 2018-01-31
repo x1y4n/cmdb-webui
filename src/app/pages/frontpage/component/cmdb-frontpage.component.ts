@@ -151,6 +151,12 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tableDatas = data.data
+                for (let row of data.data) {
+                    if (row.description.charAt(row.description.length - 1) == '，') {
+                        row.description = row.description.substr(0, row.description.length - 1);
+                    }
+
+                }
             } else {
             }
         });

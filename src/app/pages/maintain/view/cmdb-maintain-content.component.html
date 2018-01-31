@@ -261,10 +261,12 @@
             </td>
             <td  >
                 <a href="javascript:;" (click)="getDescription(item.moduleInstanceID, i, item.moduleID)" style="position:relative;">
-                  <div *ngFor="let item of item.description.split('，')" style="text-align: center; ">
-                    <ng-container *ngIf="item">
-                      {{item.split("由").join("：").split("改为").join("-->")}}
-                    </ng-container>  
+                  <div *ngIf="item.description!==null">
+                      <div *ngFor="let item of item.description.split('，')" style="text-align: center; ">
+                          <ng-container *ngIf="item">
+                            {{item.split("由").join("：").split("改为").join("-->")}}
+                          </ng-container>  
+                        </div>
                   </div>
                 </a>
               <div *ngIf="detailDescription==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">

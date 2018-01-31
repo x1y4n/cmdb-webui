@@ -49,6 +49,9 @@ export class CmdbIconComponent implements OnInit {
     iconInUnit: Array<any>
 
 
+    //hover显示垃圾桶
+    showDeleteID: string = ''
+
     //图片改动后发送给父
     @Output()
     iconChange: EventEmitter<any> = new EventEmitter<any>()

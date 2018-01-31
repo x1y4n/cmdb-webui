@@ -90,6 +90,7 @@ export class CmdbTopMenuComponent implements OnInit {
         new cookie().deleteCookie("sessionID", "/");
         new cookie().deleteCookie("password", "/");
         new cookie().deleteCookie("img", "/");
+        new cookie().deleteCookie("isAdmin", "/");
         this.router.navigate(["/", "login"]);
     }
 
