@@ -30,7 +30,7 @@
                         (click)='togglePar(tab1.ParentCategoryID)'>
                         <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
                         <span class="title">{{tab1.ParentCategoryName}}</span>
-                        <img *ngIf='hoverID==tab1.ParentCategoryID' class="iconss" (click)='deleteModule(tab1.ParentCategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                        <img *ngIf='hoverID==tab1.ParentCategoryID' class="iconss" (click)='deleteModule(1,tab1.ParentCategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                         <span class="arrow"></span>
                     </a>
                     <!--tab2第二层-->
@@ -40,7 +40,7 @@
                                 (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
                                 <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
                                 <span class="title">{{tab2.CategoryName}}</span>
-                                <img *ngIf='hoverID==tab2.CategoryID' class="iconss" (click)='deleteModule(tab2.CategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                <img *ngIf='hoverID==tab2.CategoryID' class="iconss" (click)='deleteModule(2,tab2.CategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                 <span class="arrow"></span>
                                 <!--<div *ngIf='rightClickID == tab2.CategoryID'  class="rightclick-div" [id]='tab2.CategoryID'>
                                         <div class="right-div-in" (click)='deleteModule(tab2.CategoryID)'> 删除分组</div>

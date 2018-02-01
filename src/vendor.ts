@@ -42,6 +42,7 @@ import "./assets/global/plugins/select2/css/select2-bootstrap.min.css"
 import "./assets/global/plugins/bootstrap-toastr/toastr.min.css"
 import "./assets/ZorkTopo/css/base.css"
 import "./assets/global/plugins/jstree/dist/themes/default/style.min.css"
+import "./assets/global/plugins/bootstrap-sweetalert/sweetalert.css"
 
 
 
