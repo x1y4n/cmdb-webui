@@ -42,12 +42,14 @@ export class AppComponent implements OnInit {
             // let link = ['/main', 160];
             // this.router.navigate(link);
         }
-        // $(document).on("show.bs.modal", ".modal", function () {
-        //     $('.modal').attr('draggable', 'true')
-        //     // $(".modal").draggable();
-        //     $(".modal").css("overflow-y", "scroll");
-        //     // 防止出现滚动条，出现的话，你会把滚动条一起拖着走的
-        // });
+
+        $(document).on("show.bs.modal", ".modal", function () {
+            $('.draggable-modal').draggable()
+            $('.draggable-modal').css("overflow", "hidden");
+        })
+
+
+
 
     }
 }
