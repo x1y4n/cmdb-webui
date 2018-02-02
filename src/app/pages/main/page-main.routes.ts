@@ -11,7 +11,7 @@ import { MaintainMainComponent } from './component/maintain-main.component';
 import { ZorkPagingComponent } from '../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../core/topology/component/zork-topo.component';
 import { AuthorityMainComponent } from './component/authority-main.component'
-import { PermissionGuard } from './permissionGuard'
+// import { PermissionGuard } from './permissionGuard'
 
 
 
@@ -21,11 +21,6 @@ export const pageMainRoutes: Route[] = [{
     children: [{
         path: '',
         redirectTo: 'front-page',
-        // canActivate: [PermissionGuard],
-        pathMatch: 'full'
-    }, {
-        path: '',
-        redirectTo: 'maintain',
         // canActivate: [PermissionGuard],
         pathMatch: 'full'
     }, {

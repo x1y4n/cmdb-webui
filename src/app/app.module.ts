@@ -26,6 +26,7 @@ import { SearchPipeModule } from './core/pipe/cmdb-filter.module'
 import { CmdbDropDownModule } from './core/dropdown/dropdown.module'
 import { CmdbInstanceModifyModule } from './pages/modifyinstance/cmdb-instance-modify.module'
 import { CmdbFrontPageModule } from './pages/frontpage/cmdb-frontpage.module'
+// import { PermissionGuard } from './pages/main/permissionGuard'
 
 
 
