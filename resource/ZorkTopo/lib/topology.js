@@ -189,22 +189,27 @@ function getRelationshipNum(curInstanceID,topologyJson){
     var relationshipNums = null;
     var moduleID = parseInt(curInstanceID.split("_")[0]);
     var instanceID = parseInt(curInstanceID.split("_")[1]);
-    $.ajax({
-        type: 'post',
-        xhrFields:{withCredentials:true},
-        url: config.webServer+'consumeGraph/getRelationshipLevel.do',
-        data: {"instanceID":instanceID,"moduleID":moduleID,"topologyJson":topologyJson},
-        async:false,
-        success: function (data) {
-            if (data.code == "000000") {
-                relationshipNums = data.data;
-            } else {
-                alertMsg(data.message);
-            }
-        },
-        dataType: 'json'
-    });
-    return relationshipNums;
+    if(instanceID-instanceID != 0) {
+        alertMsg("当前节点未关联模型实例，不存在任何关系！");
+        return;
+    } else {
+        $.ajax({
+            type: 'post',
+            xhrFields:{withCredentials:true},
+            url: config.webServer+'consumeGraph/getRelationshipLevel.do',
+            data: {"instanceID":instanceID,"moduleID":moduleID,"topologyJson":topologyJson},
+            async:false,
+            success: function (data) {
+                    if (data.code == "000000") {
+                        relationshipNums = data.data;
+                    } else {
+                        alertMsg(data.message);
+                    }
+                },
+                dataType: 'json'
+            });
+        return relationshipNums;
+    }
 }
 
 //获取当前实例对应层级的所有关系数据
@@ -1715,8 +1720,8 @@ twaver.Util.ext('TopologyEditor', Object, {
         var distance_y = parseFloat(canvasSize.height)/2-(max_y+min_y)/2;
         for(var i=0;i<datas.datas.length;i++){
             if(datas.datas[i].class=='twaver.Node'){
-                datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*2;
-                datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*2;
+                datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*1.5;
+                datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*1.5;
             }
         }
         new twaver.JsonSerializer(self.box).deserialize(JSON.stringify(datas));
@@ -1775,7 +1780,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 var height = document.getElementById(self.params.divId).offsetHeight;
                 var width = document.getElementById(self.params.divId).offsetWidth;
                 self.network.setZoom(width/networkSize.width>height/networkSize.height?height*0.1/networkSize.height:width*0.1/networkSize.width);
-                self.network.adjustBounds ({x:width*0.05,y:height*0.2,width:width*0.71,height:height*0.71}); 
+                self.network.adjustBounds ({x:width*0.14,y:height*0.14,width:width*0.71,height:height*0.71}); 
             }, 100); 
             self.network.setMovableFunction(function(element){
                 element.getClassName()=='twaver.Node';
@@ -2038,20 +2043,21 @@ twaver.Util.ext('TopologyEditor', Object, {
             link.setStyle('shadow.yoffset', 6);
             link.setStyle('label.fill', true);
             link.setStyle('label.fill.color', 'white');
-            link.setStyle('label.color', '#226DDD');
+            link.setStyle('label.color', 'black');
             link.setStyle('link.width', 1);
             link.setStyle('outer.width', 0);
-            link.setStyle('arrow.from.color', '#226DDD');
+            link.setStyle('arrow.from.color', 'black');
             link.setStyle('arrow.from.width', 12);
             link.setStyle('arrow.from.height', 5);
-            link.setStyle('arrow.to.color', '#226DDD');
+            link.setStyle('arrow.to.color', 'black');
             link.setStyle('arrow.to.width', 12);
             link.setStyle('arrow.to.height', 5);
             link.setStyle('curve_type', 'bundle');
             link.setStyle('link.bundle.expanded', true);
             link.setStyle('link.bundle.gap', 10);
-            link.setStyle('link.color', '#226DDD');
-            link.setToolTip(item.limitCoditionName)
+            link.setStyle('link.color', 'black');
+            link.setToolTip(item.limitCoditionName);
+            link.setStyle('link.type','parallel');
             // link.setStyle('link.pattern', [6, 6]);
             // link.setStyle('link.flow', true);
             // link.setStyle('link.color', 'twaver.Util.randomColor()');
@@ -2080,6 +2086,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             node.setStyle('shadow.yoffset', 5);
             node.setStyle('label.fill', true);
             node.setStyle('label.fill.color', 'white');
+            node.setStyle('label.yoffset', 15);
             element = node;
         }
 
@@ -2187,7 +2194,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         // demo.Util.addToogleButton(this.toolbar, 'changeFontProperty', 'changeFontProperty', self);
 
         //addLinkButton
-        self.addLinkButton(this.toolbar,'arc');
+        self.addLinkButton(this.toolbar,'parallel');
         //Change Link Type
         demo.Util.addToogleButton(this.toolbar, 'changeLinkType', 'changeLinkType', self);
         //Change FontOrLink Color
@@ -2235,6 +2242,8 @@ twaver.Util.ext('TopologyEditor', Object, {
             var nodes = this.network.getSelectionModel().getSelection().toArray();
             nodes.forEach(function (node,index) {
                 node.setStyle('link.color', type);
+                node.setStyle('arrow.from.color', type);
+                node.setStyle('arrow.to.color', type);
             })
             break;
             case 'changeLinkPattern':
@@ -2311,18 +2320,20 @@ twaver.Util.ext('TopologyEditor', Object, {
                 link.setToNode(toNode);
                 link.setStyle('label.fill', true);
                 link.setStyle('label.fill.color', 'white');
-                link.setStyle('label.color', '#226DDD');
+                link.setStyle('label.color', 'black');
                 link.setName('自定义');
                 link.setStyle('shadow.blur', 10);
                 link.setStyle('shadow.xoffset', 5);
                 link.setStyle('shadow.yoffset', 5);
                 link.setStyle('link.width', 1);
-                link.setStyle('link.color', '#226DDD');
+                link.setStyle('link.color', 'black');
                 link.setStyle('outer.width', 0);
-                link.setStyle('arrow.from.color', '#226DDD');
-                link.setStyle('arrow.to.color', '#226DDD');
+                link.setStyle('arrow.from.color', 'black');
+                link.setStyle('arrow.to.color', 'black');
                 link.setStyle('curve_type', 'bundle');
                 link.setStyle('arrow.to', true);
+                link.setStyle('link.type','parallel');
+                link.setStyle('link.looped.gap',20);
                 return link;
             });
         }, false);
