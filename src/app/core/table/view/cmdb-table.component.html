@@ -42,7 +42,7 @@
 
                 <button type="button" class="blue-btn" (click)='multiSelect()'> 高级搜索 </button>
                 <button [disabled]="maintain=='1'||selmtID==[]" type="button" class="blue-btn" (click)='setMaintainGroup()'> 认领 </button>
-                <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;height:fit-content;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
+                <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;max-height:158px;overflow-y:auto;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
                     <!--认领时选择所属维护圈-->
                     <ul style="padding:0px; margin-bottom: 0px" id="mainM">
                         <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
