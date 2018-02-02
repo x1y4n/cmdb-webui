@@ -164,7 +164,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     this.selectPage = data['data'].pageNum
                     this.data = data['data']['resultSet']
                 } else {
-                    toastr["error"](data['message'], '提示：');
+                  
                 }
             });
         }
@@ -185,7 +185,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 console.log('allrow' + this.allRow)
 
             } else {
-                toastr["error"](data['message'], '提示：');
+                
             }
         });
     }
@@ -224,7 +224,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.selectModelID = ''
                 this.keyword = ''
             } else {
-                toastr["error"](data['message'], '提示：');
+                
             }
 
         });
