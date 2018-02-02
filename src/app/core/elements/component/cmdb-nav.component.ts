@@ -153,7 +153,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     //帮助
     openPage(param: string) {
         if (param == '帮助') {
-            window.open('resource/helper/国泰ICMDB- 使用手册（V1.3-180117）.pdf')
+            window.open('resource/helper/ICMDB-guidebook.pdf')
         }
     }
 
