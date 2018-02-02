@@ -58,6 +58,9 @@ export class CmdbLoginComponent implements OnInit {
     //当前url
     curUrl: string = ''
 
+    //是否超级管理员 0不是
+    isSuperAdmin: number = 0
+
     @Output()
     login: EventEmitter<boolean> = new EventEmitter<boolean>()
     constructor(private service: CmdbService, private router: Router, private renderer: Renderer) {
@@ -117,7 +120,13 @@ export class CmdbLoginComponent implements OnInit {
                 new cookie().setCookie("password", this.data["password"], 30, "/");
                 new cookie().setCookie("img", this.data["imagePath"], 30, "/");
                 new cookie().setCookie("trueName", this.data["username"], 30, "/");
-                this.getIsAdmin()
+                //获取是否为管理员身份 存进cookies                
+                let url = 'maintainGroup/checkAdmin.do'
+                this.service.getDataByFullUrl(url).subscribe(data => {
+                    if (data.code == '000000') {
+                        new cookie().setCookie("isAdmin", data.data["isAdmin"], 30, "/");
+                    }
+                })
 
                 // new cookie().setCookie("sessionID", this.data["sessionID"], 30, "/");
 
@@ -152,15 +161,6 @@ export class CmdbLoginComponent implements OnInit {
 
     }
 
-    //获取是否为管理员身份 存进cookies
-    getIsAdmin() {
-        let url = 'maintainGroup/checkAdmin.do'
-        this.service.getDataByFullUrl(url).subscribe(data => {
-            if (data.code == '000000') {
-                new cookie().setCookie("isAdmin", data.data["isAdmin"], 30, "/");
-            }
-        })
-    }
 
     closeAlert() {
         var alertInfo = document.getElementsByClassName("alert alert-danger");

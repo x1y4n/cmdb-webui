@@ -165,7 +165,7 @@
 
 <!--以下内容为弹框部分-->
 <!--申请加入维护组弹框-->
-<div class="modal fade" id="applyJoinGroupModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+<div class="modal fade draggable-modal" id="applyJoinGroupModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;">
 		<div class="modal-content">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -186,7 +186,7 @@
 </div>
 
 <!--移交模型实例弹框-->
-<div class="modal fade" id="resertMaintainGroup" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+<div class="modal fade draggable-modal" id="resertMaintainGroup" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;">
 		<div class="modal-content">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -239,6 +239,6 @@
 </div>
 
 <!--新建编辑模型实例-->
-<div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true" >
+<div *ngIf="selectedInstanceID!=-10000" class="modal fade draggable-modal" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true" >
     <cmdb-instance-modify [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo" (closeModal)="closeEditModal($event)"></cmdb-instance-modify>
 </div>

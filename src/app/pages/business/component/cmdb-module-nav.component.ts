@@ -6,7 +6,8 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 declare let config: any;
 declare var toastr: any;
-declare var $: any
+declare var $: any;
+declare var swal: any
 @Component({
     selector: 'cmdb-module-nav',
     templateUrl: './../view/cmdb-module-nav.component.html',
@@ -221,7 +222,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                     this.selectModelID = ''
                 }
             } else {
-          
+
             }
 
         });
@@ -276,21 +277,36 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     }
 
     //删除模型分组一二层
-    deleteModule(id: string) {
-        if (confirm('确定删除该模型分组吗')) {
-            let url = 'module/deleteModuleCategory.do?categoryID=' + id
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data["code"] == "000000") {
-                    toastr["success"]("删除分组成功", "提示：");
-                    this.searchModel()
+    deleteModule(ind: number, id: string) {
+        let curThis = this
+        let name = ''
+        ind == 1 ? name = '分层' : name = '分组'
+        swal({
+            title: '确定删除此' + name + '吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'module/deleteModuleCategory.do?categoryID=' + id
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data["code"] == "000000") {
+                            swal("删除成功", "", "success");
+                            curThis.searchModel()
+                        } else {
+                            swal("删除失败", data.message, "error");
+                        }
+                    });
                 } else {
-                    toastr["error"](data.message, "提示：");
+                    return
                 }
-
             });
-        } else {
-            return
-        }
     }
 
     //获取模型分组列表
@@ -411,7 +427,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
                         $('#newOrEditModal').modal('hide')
-                        toastr["success"]("保存模型成功", "提示：");
+                        swal("保存模型成功", "", "success")
                         this.modelInfo = {}
                         this.iconSelID = ''
                         this.iconGrID = '0'
@@ -433,7 +449,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.tabChange.emit(this.tabInfos)
                         this.moduleInfoChange.emit(true);
                     } else {
-                        toastr["error"](data['message'], "提示：");
+                        swal("保存失败", data['message'], "error")
 
                     }
 
@@ -445,7 +461,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 let params = 'module=' + JSON.stringify(this.modelInfo)
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
-                        toastr["success"]("保存模型成功", "提示：");
+                        swal("保存模型成功", "", "success")
                         $('#newOrEditModal').modal('hide')
                         this.modelInfo = {}
                         this.iconSelID = ''
@@ -468,7 +484,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.tabChange.emit(this.tabInfos)
                         this.moduleInfoChange.emit(true);
                     } else {
-                        toastr["error"](data['message'], "提示：");
+                        swal("保存失败", data['message'], "error")
                     }
                 });
             }
@@ -532,14 +548,14 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 let params = 'category=' + JSON.stringify(obj)
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
-                        toastr["success"]("新建成功", "模型分层");
+                        swal("新建成功", "模型分层", "success")
                         this.categoryInfo = {}
                         this.showNewCat1 = false
                         this.newCatBtn1 = true
                         this.getCategory()
                         this.searchModel()
                     } else {
-                        toastr["error"](data['message'], "模型分层");
+                        swal("新建失败", data['message'], "error")
                     }
 
                 });
@@ -554,14 +570,14 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 let params = 'category=' + JSON.stringify(obj)
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
-                        toastr["success"]("新建成功", "模型分组");
+                        swal("新建成功", "模型分组", "success")
                         this.categoryInfo = {}
                         this.showNewCat2 = false
                         this.newCatBtn2 = true
                         this.getCategory()
                         this.searchModel()
                     } else {
-                        toastr["error"](data['message'], "模型分组");
+                        swal("新建失败", data['message'], "error")
                     }
 
                 });
@@ -572,25 +588,41 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
     //删除model
     delModel(params: any) {
-        if (confirm('确定删除此模型吗？')) {
-            let url = 'module/deleteModule.do?moduleID=' + params
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data["code"] == "000000") {
-                    toastr["success"]("删除成功", "模型分组");
-                    this.searchModel()
-                    this.ulShowF1 = 0
-                    this.ulShowF2 = 0
-                    this.selectParID = ''
-                    this.selectCateID = ''
-                    this.selectModelID = ''
-                    this.tabInfos = ''
-                    this.tabChange.emit(this.tabInfos)
+        let curThis = this
+        swal({
+            title: '确定删除此模型吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'module/deleteModule.do?moduleID=' + params
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data["code"] == "000000") {
+                            swal("删除成功", "", "success");
+                            curThis.searchModel()
+                            curThis.ulShowF1 = 0
+                            curThis.ulShowF2 = 0
+                            curThis.selectParID = ''
+                            curThis.selectCateID = ''
+                            curThis.selectModelID = ''
+                            curThis.tabInfos = ''
+                            curThis.tabChange.emit(curThis.tabInfos)
+                        } else {
+                            swal("删除失败", data.message, "error");
+                        }
+                    });
                 } else {
-                    toastr["error"](data['message'], "模型分组");
+                    return
                 }
-
             });
-        }
+
     }
 
     //获取所有icon组

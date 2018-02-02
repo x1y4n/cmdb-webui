@@ -21,6 +21,7 @@ import { CmdbStoreModule } from '../storehouse/cmdb-store.module';
 import { CmdbAuthoritytModule } from '../authority/cmdb-authority.module'
 import { AuthorityMainComponent } from './component/authority-main.component'
 import { CmdbInstanceModifyModule } from '../../pages/modifyinstance/cmdb-instance-modify.module';
+import { PermissionGuard } from './permissionGuard'
 
 
 
@@ -28,6 +29,6 @@ import { CmdbInstanceModifyModule } from '../../pages/modifyinstance/cmdb-instan
     imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule, CmdbConsumeModule, CmdbMaintainModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule, CmdbInstanceModifyModule],
     exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, MaintainMainComponent, StoreMainComponent, AuthorityMainComponent],
     declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, MaintainMainComponent, StoreMainComponent, AuthorityMainComponent],
-    providers: []
+    providers: [PermissionGuard]
 })
 export class PageMainModule { }

@@ -23,23 +23,24 @@
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
                         <a *ngIf='onlyNew==1' class="blue-btn btn" (click)="showOrNot(4)">
-                    编辑
-                </a>
+                            编辑
+                        </a>
                         <a *ngIf='onlyNew==2' class="blue-btn btn" (click)="showOrNot(4)">
-                    新建
-                </a>
+                            新建
+                        </a>
                         <a class="blue-btn btn" (click)="exportModule(1)">
-                    导出
-                </a>
+                            导出
+                        </a>
                         <a class="blue-btn btn" (click)="downLoadSimple(1)">
-                    下载模板
-                </a>
+                            下载模板
+                        </a>
                         <a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top: 0px;margin-left:-3px" data-provides="fileinput">
-                                                            <span class="btn btn-file btn-xs" style="padding:0px;border:none">
-                                                                <a class="btn fileinput-new blue-btn btn" style="cursor:pointer"> 导入</a>
-                        <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(1,true,$event)">                        </span>
-                        <a *ngIf='upFile1' class="btn btn-sm blue-btn btn" (click)="uploadfile(1)">上传 </a>
-                        <a href="javascript:;" class="close fileinput-exists" id="closeUpload1" (click)='disUploadBtn(1,false)' data-dismiss="fileinput"> </a>
+                            <span class="btn btn-file btn-xs" style="padding:0px;border:none">
+                                <a class="btn fileinput-new blue-btn btn" style="cursor:pointer"> 导入</a>
+                                <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(1,true,$event)"> </span>
+                            <a *ngIf='upFile1' class="btn btn-sm blue-btn btn" (click)="uploadfile(1)">上传 </a>
+                            <a href="javascript:;" class="close fileinput-exists" id="closeUpload1" (click)='disUploadBtn(1,false)' data-dismiss="fileinput">
+                            </a>
                         </a>
                     </div>
                 </div>
@@ -69,24 +70,24 @@
                                 <!--<td> {{row.level}} </td>-->
                                 <td>
                                     <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                       <input type='checkbox' style="cursor:not-allowed" name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
-                                        [disabled]='show==1' />
-                                                            <span></span>
-                                                        </label>
+                                        <input type='checkbox' style="cursor:not-allowed" name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
+                                            [disabled]='show==1' />
+                                        <span></span>
+                                    </label>
                                 </td>
                                 <td>
                                     <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                       <input type='checkbox' style="cursor:not-allowed" name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true'
-                                        [disabled]='show==1' /> 
-                                                            <span></span>
-                                                        </label>
+                                        <input type='checkbox' style="cursor:not-allowed" name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true' [disabled]='show==1'
+                                        />
+                                        <span></span>
+                                    </label>
 
                                     <td>
                                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                      <input type='checkbox' style="cursor:not-allowed" name='issable' [(ngModel)]='row.issable' checked='row.issable==true'
-                                        [disabled]='show==1' /> 
-                                                            <span></span>
-                                                        </label>
+                                            <input type='checkbox' style="cursor:not-allowed" name='issable' [(ngModel)]='row.issable' checked='row.issable==true' [disabled]='show==1'
+                                            />
+                                            <span></span>
+                                        </label>
                                     </td>
                             </tr>
                         </tbody>
@@ -101,17 +102,17 @@
                 <div class="caption" style="float:right;font-size:14px;">
                     <div class="actions">
                         <a class="blue-btn btn" data-toggle="modal" data-target="#newRelaModal" (click)='newRela()'>
-                    新建
-                </a>
+                            新建
+                        </a>
                     </div>
                 </div>
                 <div style="float:right;padding-top:10px;font-size:14px">
                     <a *ngIf='relaTabFlag==2' class="blue-btn btn" (click)='relaTab(1)'>
-                    切换到表格界面
-                </a>
+                        切换到表格界面
+                    </a>
                     <a *ngIf='relaTabFlag==1' class="blue-btn btn" (click)='relaTab(2)'>
-                    切换到图形界面
-                </a>
+                        切换到图形界面
+                    </a>
                 </div>
             </div>
             <div *ngIf='relaTabFlag==1' class="portlet-body" style="padding:0px">
@@ -124,8 +125,10 @@
                                 <th style="text-align:center"> 关联模型名称 </th>
                                 <th style="text-align:center"> 上下层关系 </th>
                                 <th style="text-align:center"> 关系类型 </th>
-                                <th style="text-align:center"> 关系分组<i title="编辑关系分组" style="cursor:pointer;color:#0077D2;position:  relative;top: 1px;left:  2px;"
-                                        data-toggle="modal" data-target="#editRelaGroup" (click)='editRelaGroup()' class="icon-settings"></i></th>
+                                <th style="text-align:center"> 关系分组
+                                    <i title="编辑关系分组" style="cursor:pointer;color:#0077D2;position:  relative;top: 1px;left:  2px;" data-toggle="modal" data-target="#editRelaGroup"
+                                        (click)='editRelaGroup()' class="icon-settings"></i>
+                                </th>
                                 <th style="text-align:center"> 限制条件 </th>
                                 <th> </th>
                             </tr>
@@ -179,20 +182,21 @@
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
                         <a class="blue-btn btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)="newModalInstance()">
-                    新增
-                </a>
+                            新增
+                        </a>
                         <a class="blue-btn btn" (click)="exportModule(2)">
-                    导出
-                </a>
+                            导出
+                        </a>
                         <a class="blue-btn btn" (click)="downLoadSimple(2)">
-                    下载模板
-                </a>
+                            下载模板
+                        </a>
                         <a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top: 0px;margin-left:-3px" data-provides="fileinput">
-                                                            <span class="btn btn-file btn-xs" style="padding:0px;border:none">
-                                                                <a class="btn fileinput-new blue-btn btn" style="cursor:pointer"> 导入</a>
-                        <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(2,true,$event)">                        </span>
-                        <a *ngIf='upFile2' class="btn btn-sm blue-btn btn" (click)="uploadfile(2)">上传 </a>
-                        <a href="javascript:;" class="close fileinput-exists" id="closeUpload2" (click)='disUploadBtn(2,false)' data-dismiss="fileinput"> </a>
+                            <span class="btn btn-file btn-xs" style="padding:0px;border:none">
+                                <a class="btn fileinput-new blue-btn btn" style="cursor:pointer"> 导入</a>
+                                <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(2,true,$event)"> </span>
+                            <a *ngIf='upFile2' class="btn btn-sm blue-btn btn" (click)="uploadfile(2)">上传 </a>
+                            <a href="javascript:;" class="close fileinput-exists" id="closeUpload2" (click)='disUploadBtn(2,false)' data-dismiss="fileinput">
+                            </a>
                         </a>
                     </div>
                 </div>
@@ -234,14 +238,14 @@
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
                         <a class="blue-btn btn" (click)="addNewAttr()">
-                    新增
-                </a>
+                            新增
+                        </a>
                         <a class="blue-btn btn" (click)="saveModelAttr()">
-                    保存
-                </a>
+                            保存
+                        </a>
                         <a class="blue-btn btn" (click)="cancelEdit()">
-                    取消
-                </a>
+                            取消
+                        </a>
                     </div>
                 </div>
             </div>
@@ -254,8 +258,10 @@
                                     <th style="text-align:center;width: 35px"> 操作 </th>
                                     <th style="text-align:center"> 属性名称 </th>
                                     <th style="text-align:center;width: 120px;"> 属性类型 </th>
-                                    <th style="text-align:center"> 属性分组<i title="编辑属性分组" style="cursor:pointer;color:#0077D2;position:  relative;top: 1px;left:  2px;"
-                                            data-toggle="modal" data-target="#editAttrGroup" (click)='editAttrGroup()' class="icon-settings"></i></th>
+                                    <th style="text-align:center"> 属性分组
+                                        <i title="编辑属性分组" style="cursor:pointer;color:#0077D2;position:  relative;top: 1px;left:  2px;" data-toggle="modal" data-target="#editAttrGroup"
+                                            (click)='editAttrGroup()' class="icon-settings"></i>
+                                    </th>
                                     <th style="text-align:center;width:80px"> 属性排序 </th>
                                     <th style="text-align:center"> 是否必填 </th>
                                     <th style="text-align:center"> 是否标签 </th>
@@ -272,23 +278,24 @@
                                         <td style="width: 35px">
                                             <img style="cursor:pointer;zoom: 42%" title="移除属性" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                         </td>
-                                        <td> <input style="width:90px" [disabled]="row.attributesName=='名称'" type='text' name='attributesName'
-                                                maxLength="12" [(ngModel)]='row.attributesName' [title]='row.attributesName'
-                                                (focus)='getPreName(row.attributesName,row.attributesType)' (blur)='getCurName(row.attributesName,row.attributesType)'
-                                                required="required" /> </td>
+                                        <td>
+                                            <input style="width:90px" [disabled]="row.attributesName=='名称'" type='text' name='attributesName' maxLength="12" [(ngModel)]='row.attributesName'
+                                                [title]='row.attributesName' (focus)='getPreName(row.attributesName,row.attributesType)'
+                                                (blur)='getCurName(row.attributesName,row.attributesType)' required="required"
+                                            /> </td>
                                         <td>
                                             <select [disabled]="row.attributesName=='名称'" class="input-inline" style="height:25px;width: 80px;" (change)='modChangeOpt(row,i)'
                                                 name='attributesType' [(ngModel)]='row.attributesType'>
-                                    <option value="STRING">短文本</option>
-                                    <option value="LONGSTRING">长文本</option>
-                                    <option value="INTEGER">整数</option>
-                                    <option value="DECIMAL">小数</option>
-                                    <option value="TEXT">文章</option>
-                                    <option value="BOOLEAN">布尔</option>
-                                    <option value="DATE">日期</option>
-                                    <option value="OPTION">下拉菜单</option>
-                                    <option value="REFERENCE">引用</option>                                                                        
-                                </select>
+                                                <option value="STRING">短文本</option>
+                                                <option value="LONGSTRING">长文本</option>
+                                                <option value="INTEGER">整数</option>
+                                                <option value="DECIMAL">小数</option>
+                                                <option value="TEXT">文章</option>
+                                                <option value="BOOLEAN">布尔</option>
+                                                <option value="DATE">日期</option>
+                                                <option value="OPTION">下拉菜单</option>
+                                                <option value="REFERENCE">引用</option>
+                                            </select>
                                             <i class="glyphicon glyphicon-edit" [style.visibility]="row.attributesType=='OPTION'||row.attributesType=='REFERENCE'?'visible':'hidden'"
                                                 style="color:#0077D2;width: 20px;cursor: pointer;float: right;margin-top: 4px;"
                                                 (click)='editOptOrRef(row,i)'></i>
@@ -297,30 +304,31 @@
                                         <td>
                                             <select [disabled]="row.attributesName=='名称'" style="height:25px" class="input-inline" [(ngModel)]='row.attributesGroupID'
                                                 name='attrGroup'>
-                                    <option *ngFor='let attr of attrGroup'  [value]='attr.attributesGroupID'>{{attr.attributesGroupName}}</option>                                 
-                                </select>
+                                                <option *ngFor='let attr of attrGroup' [value]='attr.attributesGroupID'>{{attr.attributesGroupName}}</option>
+                                            </select>
                                         </td>
-                                        <td style="width:80px"> <input type='text' name='level' style="width:70px" [(ngModel)]='row.level' disabled/>                                            </td>
+                                        <td style="width:80px">
+                                            <input type='text' name='level' style="width:70px" [(ngModel)]='row.level' disabled/> </td>
                                         <td style="text-overflow: unset">
                                             <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                      <input [disabled]="row.attributesName=='名称'" type='checkbox' name='isRequired' [(ngModel)]='row.isRequired'
-                                                checked='row.isRequired==true' />
-                                                            <span></span>
-                                                        </label>
-                                        </td>
-                                        <td style="text-overflow: unset">
-                                            <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                       <input [disabled]="row.attributesName=='名称'" type='checkbox' name='islabel' [(ngModel)]='row.islabel'
-                                                checked='row.islabel==true' />
-                                                            <span></span>
-                                                        </label>
+                                                <input [disabled]="row.attributesName=='名称'" type='checkbox' name='isRequired' [(ngModel)]='row.isRequired' checked='row.isRequired==true'
+                                                />
+                                                <span></span>
+                                            </label>
                                         </td>
                                         <td style="text-overflow: unset">
                                             <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                     <input [disabled]="row.attributesName=='名称'" type='checkbox' name='issable' [(ngModel)]='row.issable'
-                                                checked='row.issable==true' />
-                                                            <span></span>
-                                                        </label>
+                                                <input [disabled]="row.attributesName=='名称'" type='checkbox' name='islabel' [(ngModel)]='row.islabel' checked='row.islabel==true'
+                                                />
+                                                <span></span>
+                                            </label>
+                                        </td>
+                                        <td style="text-overflow: unset">
+                                            <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                                                <input [disabled]="row.attributesName=='名称'" type='checkbox' name='issable' [(ngModel)]='row.issable' checked='row.issable==true'
+                                                />
+                                                <span></span>
+                                            </label>
                                         </td>
                                     </tr>
                                     <tr style="background-color:#f3f4f6" draggable="false" *ngIf='showFloatTip==i'>
@@ -334,7 +342,10 @@
                                                     <!--<i style="cursor:pointer;color:#0077D2;margin-left: 10px;display:inline" class="glyphicon glyphicon-ok"></i>-->
                                                 </div>
                                                 <ul *ngIf='optionEdit!=[]' class="list-unstyled list-inline selected">
-                                                    <li #Opt *ngFor='let opt of optionEdit;let k=index'><i class="fa fa-remove" (click)='removeOptRow(k)'></i><span (click)='editOptRow(Opt.value)'>{{opt.value}}</span></li>
+                                                    <li #Opt *ngFor='let opt of optionEdit;let k=index'>
+                                                        <i class="fa fa-remove" (click)='removeOptRow(k)'></i>
+                                                        <span (click)='editOptRow(Opt.value)'>{{opt.value}}</span>
+                                                    </li>
                                                 </ul>
                                             </td>
                                         </ng-container>
@@ -357,7 +368,8 @@
 
                                             </td>
                                         </ng-container>
-                                        <td style="padding-bottom:0px;padding-top:10px"> <button type="button" class="blue-btn" (click)='cancelOption() '> 确定 </button>
+                                        <td style="padding-bottom:0px;padding-top:10px">
+                                            <button type="button" class="blue-btn" (click)='cancelOption() '> 确定 </button>
                                         </td>
                                     </tr>
                                 </ng-container>
@@ -371,11 +383,13 @@
 
 
     <!--编辑属性分组-->
-    <div class="modal fade" id="editAttrGroup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade draggable-modal" id="editAttrGroup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="width:600px;height:560px">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                     <h4 class="modal-title">编辑属性分组</h4>
                 </div>
                 <div class="modal-body" style="height: 430px;width:100%;">
@@ -385,28 +399,31 @@
                             <ul>
                                 <li *ngFor='let group of attrGroup' style="border-left: none;cursor:pointer" [ngClass]="{'selectLi ':selGp == group.attributesGroupID}"
                                     class="mt-list-item" (click)='changeGp(group.attributesGroupID) ' [value]='group.attributesGroupID '>
-                                    <span> {{group.attributesGroupName}} 
-                                    <!--<i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group) ' ></i>
+                                    <span> {{group.attributesGroupName}}
+                                        <!--<i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group) ' ></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group) '></i></span>-->
-                                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delAGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editAGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                                        <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delAGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                        <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editAGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
                                     </span>
                                 </li>
                                 <li class="mt-list-item" style="border-left: none">
                                     <span>
-                                                <a  style="text-decoration: none;font-size: small;border: 1px solid;padding: 4px;font-weight: 500;background-color: #0077D2;color:  white;" (click)='addAttrGroup() '>添加属性分组</a>
-                                            </span>
+                                        <a style="text-decoration: none;font-size: small;border: 1px solid;padding: 4px;font-weight: 500;background-color: #0077D2;color:  white;"
+                                            (click)='addAttrGroup() '>添加属性分组</a>
+                                    </span>
                                 </li>
                                 <li *ngIf='newAttrGroup'>
                                     <span>
-                                        <input #text class="form-control input-inline" placeholder="10位中英文数字下划线" style="width: 65%;margin-left: 6px;border:#0077D2 1px solid" maxlength="10" type='text' />
-                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-ok" (click)='saveAGN(1,text.value)' ></i>
-                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-remove" (click)='newAttrGroup=false ' ></i>                                        
-                                        </span>
+                                        <input #text class="form-control input-inline" placeholder="10位中英文数字下划线" style="width: 65%;margin-left: 6px;border:#0077D2 1px solid"
+                                            maxlength="10" type='text' />
+                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-ok" (click)='saveAGN(1,text.value)'></i>
+                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-remove" (click)='newAttrGroup=false '></i>
+                                    </span>
                                 </li>
                                 <li *ngIf='editAttrG '>
-                                    <span> 
-                                        <input [(ngModel)]='editAGName.attributesGroupName' placeholder="10位中英文数字下划线" style="width:65%;margin-left:6px;border:1px solid #0077D2" class="form-control input-inline" maxlength="10" type='text'/>
+                                    <span>
+                                        <input [(ngModel)]='editAGName.attributesGroupName' placeholder="10位中英文数字下划线" style="width:65%;margin-left:6px;border:1px solid #0077D2"
+                                            class="form-control input-inline" maxlength="10" type='text' />
                                         <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-ok" (click)='saveAGN(2)'></i>
                                         <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-remove" (click)='cancelEditAGN() '></i>
                                     </span>
@@ -430,11 +447,13 @@
 
 
     <!--编辑关系分组-->
-    <div class="modal fade" id="editRelaGroup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade draggable-modal" id="editRelaGroup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="width:600px;height:560px">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                     <h4 class="modal-title">编辑关系分组</h4>
                 </div>
                 <div class="modal-body" style="height: 430px;width:100%;">
@@ -444,28 +463,31 @@
                             <ul>
                                 <li *ngFor='let group of allRelaGroup' style="border-left: none;cursor:pointer" [ngClass]="{'selectLi ':selRelaGp == group.ralationshipGroupID}"
                                     class="mt-list-item" (click)='changeRelaGp(group.ralationshipGroupID) ' [value]='group.ralationshipGroupName '>
-                                    <span> {{group.ralationshipGroupName}} 
-                                    <!--<i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group) ' ></i>
+                                    <span> {{group.ralationshipGroupName}}
+                                        <!--<i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group) ' ></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group) '></i></span>-->
-                                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delRGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editRGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                                        <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delRGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                        <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editRGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
                                     </span>
                                 </li>
                                 <li class="mt-list-item" style="border-left: none">
                                     <span>
-                                                <a  style="text-decoration: none;font-size: small;border: 1px solid;padding: 4px;font-weight: 500;background-color: #0077D2;color:  white;" (click)='addRelaGroup() '>添加关系分组</a>
-                                            </span>
+                                        <a style="text-decoration: none;font-size: small;border: 1px solid;padding: 4px;font-weight: 500;background-color: #0077D2;color:  white;"
+                                            (click)='addRelaGroup() '>添加关系分组</a>
+                                    </span>
                                 </li>
                                 <li *ngIf='newRelaGroup'>
                                     <span>
-                                        <input #text class="form-control input-inline" placeholder="10位中英文数字下划线" style="width: 65%;margin-left: 6px;border:#0077D2 1px solid" maxlength="12" type='text' />
-                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-ok" (click)='saveRGN(1,text.value)' ></i>
-                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-remove" (click)='newRelaGroup=false ' ></i>                                        
-                                        </span>
+                                        <input #text class="form-control input-inline" placeholder="10位中英文数字下划线" style="width: 65%;margin-left: 6px;border:#0077D2 1px solid"
+                                            maxlength="12" type='text' />
+                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-ok" (click)='saveRGN(1,text.value)'></i>
+                                        <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-remove" (click)='newRelaGroup=false '></i>
+                                    </span>
                                 </li>
                                 <li *ngIf='editRelaG'>
-                                    <span> 
-                                        <input [(ngModel)]='editRGName.RalationshipGroupName' placeholder="10位中英文数字下划线" style="width:65%;margin-left:6px;border:1px solid #0077D2" class="form-control input-inline" maxlength="12" type='text'/>
+                                    <span>
+                                        <input [(ngModel)]='editRGName.RalationshipGroupName' placeholder="10位中英文数字下划线" style="width:65%;margin-left:6px;border:1px solid #0077D2"
+                                            class="form-control input-inline" maxlength="12" type='text' />
                                         <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-ok" (click)='saveRGN(2)'></i>
                                         <i style="cursor:pointer;color:#0077D2" class="glyphicon glyphicon-remove" (click)='cancelEditRGN() '></i>
                                     </span>
@@ -489,11 +511,13 @@
 
 
     <!--新建关系-->
-    <div class="modal fade" id="newRelaModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal fade draggable-modal" id="newRelaModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                     <h4 class="modal-title" id="myModalLabel">新建模型关系</h4>
                 </div>
                 <div class="modal-body">
@@ -504,22 +528,27 @@
                                     <td>
                                         <div class="input-group" style="width:500px">
                                             <span class="modal-span-left"> 模型关系：</span>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;"> 一对多
-                                                            <input type="radio" style='width: 30px;display: inline-block;margin-left: -2px;margin-top:10px' [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="1" /> 
-                                                            <span></span>
-                                                        </label>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;"> 一对一
-                                                            <input type="radio"  [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="0" [checked]="checked" /> 
-                                                            <span></span>
-                                                        </label>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;"> 多对多
-                                                            <input type="radio"  [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="3" />
-                                                            <span></span>
-                                                        </label>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;"> 多对一
-                                                             <input type="radio"  [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="2" />
-                                                            <span></span>
-                                                        </label>
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                                一对多
+                                                <input type="radio" style='width: 30px;display: inline-block;margin-left: -2px;margin-top:10px' [(ngModel)]='newRelaData.limitCodition '
+                                                    name="limitCodition" [value]="1" />
+                                                <span></span>
+                                            </label>
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                                一对一
+                                                <input type="radio" [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="0" [checked]="checked" />
+                                                <span></span>
+                                            </label>
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                                多对多
+                                                <input type="radio" [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="3" />
+                                                <span></span>
+                                            </label>
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                                多对一
+                                                <input type="radio" [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="2" />
+                                                <span></span>
+                                            </label>
                                         </div>
                                     </td>
                                 </tr>
@@ -527,15 +556,15 @@
                                     <td>
                                         <div class="input-group" style="float:right;margin-right: 132px;">
                                             <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  0px;"> 系统内置
-                                                            <input [disabled]="isSuperAdmin=='false'" type="radio"  name="isSystemDefined"
-                                                [(ngModel)]='newRelaData.isSystemDefined ' value='true' />
-                                                            <span></span>
-                                                        </label>
+                                                <input [disabled]="isSuperAdmin=='false'" type="radio" name="isSystemDefined" [(ngModel)]='newRelaData.isSystemDefined '
+                                                    value='true' />
+                                                <span></span>
+                                            </label>
                                             <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 120px;margin-bottom:  0px;"> 非系统内置
-                                                            <input  [disabled]="isSuperAdmin=='false'" type="radio"  name="isSystemDefined"
-                                                [(ngModel)]='newRelaData.isSystemDefined ' [checked]="checked" value='false'/>
-                                                            <span></span>
-                                                        </label>
+                                                <input [disabled]="isSuperAdmin=='false'" type="radio" name="isSystemDefined" [(ngModel)]='newRelaData.isSystemDefined '
+                                                    [checked]="checked" value='false' />
+                                                <span></span>
+                                            </label>
                                         </div>
                                     </td>
                                 </tr>
@@ -545,9 +574,9 @@
                                             <span class="modal-span-left">上下层关系：</span>
                                             <select style="padding-left: 22px" class="form-control input-inline input-right" [(ngModel)]='newRelaData.ralationshipLevel '
                                                 name="ralationshipType">
-                                        <option value="0"> 上层模型 </option>
-                                        <option value="1"> 下层模型 </option>
-                                    </select>
+                                                <option value="0"> 上层模型 </option>
+                                                <option value="1"> 下层模型 </option>
+                                            </select>
                                         </div>
                                     </td>
                                 </tr>
@@ -557,8 +586,8 @@
                                             <span class="modal-span-left">关系分组：</span>
                                             <select style="padding-left: 22px" class="form-control input-inline input-right" [(ngModel)]='newRelaData.ralationshipGroupID '
                                                 name="ralationshipGroupName">
-                                        <option *ngFor='let relaGp of allRelaGroup ' [value]="relaGp.ralationshipGroupID"> {{relaGp.ralationshipGroupName}}</option>
-                                    </select>
+                                                <option *ngFor='let relaGp of allRelaGroup ' [value]="relaGp.ralationshipGroupID"> {{relaGp.ralationshipGroupName}}</option>
+                                            </select>
                                         </div>
                                     </td>
                                 </tr>
@@ -568,8 +597,8 @@
                                             <span class="modal-span-left">关系类型：</span>
                                             <select style="padding-left: 22px" class="form-control input-inline input-right" [(ngModel)]='newRelaData.ralationshipTypeID '
                                                 name="ralationshipType">
-                                        <option *ngFor='let rela of allRelaData ' [value]="rela.ralationshipTypeID"> {{rela.ralationshipTypeName}} </option>
-                                    </select>
+                                                <option *ngFor='let rela of allRelaData ' [value]="rela.ralationshipTypeID"> {{rela.ralationshipTypeName}} </option>
+                                            </select>
                                         </div>
                                     </td>
                                 </tr>
@@ -602,7 +631,9 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="width: 800px;height:700px;position: relative;left: -100px;">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                     <h4 class="modal-title">{{title}}模型实例</h4>
                 </div>
                 <div class="modal-body" style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
@@ -621,49 +652,59 @@
                                         <ng-container [ngSwitch]="row.attributesGroupName">
                                             <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px ' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                 style="float:left">
-                                        <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
-                                            <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> <span *ngIf='row.isRequired ' style="width:15px;color:red">*</span>
-                                            <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span> {{row.attributesName}}:
-                                            </span>
-                                            <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="50"
-                                                *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" />
-                                            <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="20"
-                                                *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=' '" (blur)="validateIns(row,text.value)"
-                                                type='text' [name]="row.instanceColumnName" />
-                                            <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="18"
-                                                *ngSwitchCase="'DECIMAL'" (focus)="validInsFlag=' '" (blur)="validateIns(row,text.value)"
-                                                type='text' [name]="row.instanceColumnName" />
-                                            <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' *ngSwitchCase="'DATE'"
-                                                type='date' [name]="row.instanceColumnName" />
-                                            <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
-                                                style="width: 585px;position: relative;top: -2px;float: left;" type='text ' [name]="row.instanceColumnName"
-                                            />
-                                            <!--下拉菜单-->
-                                            <ng-container *ngSwitchCase="'OPTION'">
-                                                <single-search [width]="'220px'" [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag'
-                                                    [selectedDate]='selOptions[row.instanceColumnName]' [param1]="''" (dataSubmit)='selOptions[row.instanceColumnName]=$event'></single-search>
-                                            </ng-container>
-                                            <!--引用-->
-                                            <ng-container *ngSwitchCase="'REFERENCE'">
-                                                <single-search [width]="'220px'" [data]='insRefData[row.instanceColumnName]' [tit]="'请选择实例'" [param2]="'ID'" [doFlag]='doFlag'
-                                                    [selectedDate]='selRef[row.instanceColumnName]' [param1]="'Name'" (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>
-                                            </ng-container>
-                                            <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.instanceColumnName] '
-                                                cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
-                                            <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px;position:  relative;top: 6px;">
-                                                 <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 是
-                                                             <input value='是'  
-                                            [(ngModel)]='editModuleIns[row.instanceColumnName] ' type='radio' [name]="row.instanceColumnName"/> 
-                                                            <span></span>
-                                            </label>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 否
-                                                            <input type='radio' value='否' style='width: 30px;display: inline-block;margin-left:-2px;margin-top: 10px; '
-                                             [name]="row.instanceColumnName"  [(ngModel)]='editModuleIns[row.instanceColumnName] '/>
+                                                <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
+                                                    <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'>
+                                                        <span *ngIf='row.isRequired ' style="width:15px;color:red">*</span>
+                                                        <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span> {{row.attributesName}}:
+                                                    </span>
+                                                    <!-- 短文本 -->
+                                                    <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="50"
+                                                        *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName"
+                                                    />
+                                                    <!-- 整数 -->
+                                                    <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="20"
+                                                        *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=' '" (blur)="validateIns(row,text.value)"
+                                                        type='text' [name]="row.instanceColumnName" />
+                                                    <!-- 小数 -->
+                                                    <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="18"
+                                                        *ngSwitchCase="'DECIMAL'" (focus)="validInsFlag=' '" (blur)="validateIns(row,text.value)"
+                                                        type='text' [name]="row.instanceColumnName" />
+                                                    <!-- 日期 -->
+                                                    <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' *ngSwitchCase="'DATE'"
+                                                        type='date' [name]="row.instanceColumnName" />
+                                                    <!-- 长文本 -->
+                                                    <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
+                                                        style="width: 585px;position: relative;top: -2px;float: left;left: 8px;"
+                                                        type='text ' [name]="row.instanceColumnName" />
+                                                    <!--下拉菜单-->
+                                                    <ng-container *ngSwitchCase="'OPTION'">
+                                                        <single-search [width]="'220px'" [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag'
+                                                            [selectedDate]='selOptions[row.instanceColumnName]' [param1]="''"
+                                                            (dataSubmit)='selOptions[row.instanceColumnName]=$event'></single-search>
+                                                    </ng-container>
+                                                    <!--引用-->
+                                                    <ng-container *ngSwitchCase="'REFERENCE'">
+                                                        <single-search [width]="'220px'" [data]='insRefData[row.instanceColumnName]' [tit]="'请选择实例'" [param2]="'ID'" [doFlag]='doFlag'
+                                                            [selectedDate]='selRef[row.instanceColumnName]' [param1]="'Name'"
+                                                            (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>
+                                                    </ng-container>
+                                                    <!-- 文章 -->
+                                                    <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;left: 8px;" [(ngModel)]='editModuleIns[row.instanceColumnName] '
+                                                        cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
+                                                    <!-- 布尔 -->
+                                                    <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px;position:  relative;top: 6px;">
+                                                        <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 是
+                                                            <input value='是' [(ngModel)]='editModuleIns[row.instanceColumnName] ' type='radio' [name]="row.instanceColumnName" />
                                                             <span></span>
                                                         </label>
-                                            </span>
-                                            </span>
-                                            <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'数字':'整数'}}类型数据</span>
+                                                        <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 否
+                                                            <input type='radio' value='否' style='width: 30px;display: inline-block;margin-left:-2px;margin-top: 10px; ' [name]="row.instanceColumnName"
+                                                                [(ngModel)]='editModuleIns[row.instanceColumnName] ' />
+                                                            <span></span>
+                                                        </label>
+                                                    </span>
+                                                </span>
+                                                <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'数字':'整数'}}类型数据</span>
                                             </span>
                                         </ng-container>
                                     </ng-container>
@@ -697,7 +738,9 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="width:900px;height:650px;position: relative;left: -100px;">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)='removeInsOrder()'><span aria-hidden="true">&times;</span></button>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)='removeInsOrder()'>
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                     <h4 class="modal-title">{{selRowName}}</h4>
                 </div>
                 <div class="modal-body" style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
@@ -705,7 +748,8 @@
                         <div>
                             <button style="float:right;margin: 10px;" type="button" class="blue-btn" (click)='backIns() '> 返回 </button>
                         </div>
-                        <span (click)='newModInsFlag=1 ' [ngClass]="{'selRelaIns ':newModInsFlag==1}" style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px"> 基本属性 </span>
+                        <span (click)='newModInsFlag=1 ' [ngClass]="{'selRelaIns ':newModInsFlag==1}" style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px">
+                            基本属性 </span>
                         <span *ngFor='let relaTab of allRelaGroup ' (click)='newModInsFlag=relaTab.ralationshipGroupID' [ngClass]="{'selRelaIns ':newModInsFlag==relaTab.ralationshipGroupID}"
                             style="font-weight: 600;font-size: medium;cursor:pointer;display:inline-block;padding:8px;margin-right:10px"
                             [title]='relaTab.ralationshipGroupName '> {{relaTab.ralationshipGroupName}}</span>
@@ -714,7 +758,9 @@
                     <ng-container *ngIf='newModInsFlag==1 '>
                         <div style="height: 522px;width:100%;overflow-y:auto">
                             <div *ngFor='let group of attrGroup ' class="modal-div">
-                                <div style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;"><span style="line-height:34px;font-size: medium;">{{group.attributesGroupName}}</span></div>
+                                <div style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;">
+                                    <span style="line-height:34px;font-size: medium;">{{group.attributesGroupName}}</span>
+                                </div>
                                 <ng-container *ngFor='let row of nextAttrData '>
                                     <ng-container [ngSwitch]="row.attributesGroupName">
                                         <div class="attr-div" *ngSwitchCase="group.attributesGroupName">

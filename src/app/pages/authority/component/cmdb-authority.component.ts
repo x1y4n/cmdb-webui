@@ -8,6 +8,8 @@ import { SimpleNavComponent } from '../../../core/simpNav/component/simple-nav.c
 declare let config: any;
 declare var toastr: any;
 declare var $: any
+declare var swal: any
+
 @Component({
     selector: 'cmdb-authority',
     templateUrl: './../view/cmdb-authority.component.html',
@@ -235,9 +237,9 @@ export class CmdbAuthorityComponent implements OnChanges {
                 this.treeChange = Math.random()
                 this.saveNewOrEditSys = {}
                 $('#newOrEditSys').modal('hide')
-                toastr["success"]('保存成功', '提示：');
+                swal("保存成功", "", "success");
             } else {
-                toastr["error"](data.message, '提示：');
+                swal("保存失败", data.message, "error")
             }
         })
     }
@@ -251,10 +253,10 @@ export class CmdbAuthorityComponent implements OnChanges {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data.code == '000000') {
                     this.treeChange = Math.random()
-                    toastr["success"]('删除成功');
+                    swal("删除成功", "", "success");
                     this.treeChange = Math.random()
                 } else {
-                    toastr["error"](data.message, '提示：')
+                    swal("删除失败", data.message, "error");
                 }
             })
         }
@@ -334,30 +336,46 @@ export class CmdbAuthorityComponent implements OnChanges {
     }
 
     deleteRole() {
-        if (confirm('确认要删除该角色吗')) {
-            let url = 'authorityRole/deleteRole.do?roleID=' + this.selectRole.roleID
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    toastr["success"]('删除成功');
-                    let url = 'authorityRole/getRoleList.do?keyword=' + ''
-                    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        let curThis = this
+        swal({
+            title: '确认要删除该角色吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'authorityRole/deleteRole.do?roleID=' + curThis.selectRole.roleID
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                         if (data['code'] == '000000') {
-                            this.roleData = data.data
-                            this.selectRole = this.roleData[0]
-                            this.getUserInRole(this.roleData[0])
-                            this.getAttrInRole(this.roleData[0])
-                            this.getTabInRole(this.roleData[0])
-                            this.getRelaInRole(this.roleData[0])
+                            swal("删除成功", "", "success");
+                            let url = 'authorityRole/getRoleList.do?keyword=' + ''
+                            curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                                if (data['code'] == '000000') {
+                                    curThis.roleData = data.data
+                                    curThis.selectRole = curThis.roleData[0]
+                                    curThis.getUserInRole(curThis.roleData[0])
+                                    curThis.getAttrInRole(curThis.roleData[0])
+                                    curThis.getTabInRole(curThis.roleData[0])
+                                    curThis.getRelaInRole(curThis.roleData[0])
+                                }
+                            })
+
+
+                        } else {
+                            swal("删除失败", data.message, "error");
+
                         }
                     })
-
-
                 } else {
-                    toastr["error"](data.message, '提示：');
-
+                    return
                 }
             })
-        }
     }
     cancel(ind: number) {
         if (ind == 1) {
@@ -381,12 +399,12 @@ export class CmdbAuthorityComponent implements OnChanges {
         }
         this.CmdbService.postDataByFullUrl(url, 'roleInfo=' + JSON.stringify(this.saveNewOrEditRole)).subscribe(data => {
             if (data['code'] == '000000') {
-                toastr["success"]('保存成功');
+                swal("保存成功", "", "success");
                 this.getRoleData()
                 $('#newOrEditRole').modal('hide')
                 this.getInfoInRole(this.selectRole)
             } else {
-                toastr["error"](data.message, '提示：');
+                swal("保存失败", data.message, "error")
 
             }
         })
@@ -521,39 +539,52 @@ export class CmdbAuthorityComponent implements OnChanges {
         }
         this.CmdbService.postDataByFullUrl(url, 'labelGroupInfo=' + JSON.stringify(this.saveNewOrEditTab)).subscribe(data => {
             if (data['code'] == '000000') {
-                toastr["success"]('保存成功');
+                swal("保存成功", "", "success");
                 this.getLabelData()
                 $('#newOrEditTab').modal('hide')
                 this.getLabelInGroup(this.selectTab)
             } else {
-                toastr["error"](data.message, '提示：');
+                swal("保存失败", data.message, "error")
 
             }
         })
     }
     //删除标签组
     deleteTab() {
-        if (confirm('确认删除该标签组?')) {
-            let url = 'authorityLabel/deleteLabelGroup.do?labelGroupID=' + this.selectTab.labelGroupID
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    toastr["success"]('删除成功');
-                    let url = 'authorityLabel/getLabelGroupList.do?keyword=' + ''
-                    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        let curThis = this
+        swal({
+            title: '确定删除此标签组吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'authorityLabel/deleteLabelGroup.do?labelGroupID=' + curThis.selectTab.labelGroupID
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                         if (data['code'] == '000000') {
-                            this.labelData = data.data
-                            this.selectTab = this.labelData[0]
-                            this.getLabelInGroup(this.labelData[0].labelGroupID)
+                            swal("删除成功", "", "success");
+                            let url = 'authorityLabel/getLabelGroupList.do?keyword=' + ''
+                            curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                                if (data['code'] == '000000') {
+                                    curThis.labelData = data.data
+                                    curThis.selectTab = curThis.labelData[0]
+                                    curThis.getLabelInGroup(curThis.labelData[0].labelGroupID)
+                                }
+                            })
+                        } else {
+                            swal("删除失败", data.message, "error");
                         }
                     })
-
-
                 } else {
-                    toastr["error"](data.message, '提示：');
-
+                    return
                 }
-            })
-        }
+            });
     }
 
     //标签管理over
