@@ -9,6 +9,8 @@ declare var Base64: any;
 declare var md5: any;
 declare var $: any;
 declare let toastr: any;
+declare let swal: any;
+
 
 @Component({
 
@@ -161,11 +163,11 @@ export class CmdbTopMenuComponent implements OnInit {
             let param = 'userInfo=' + JSON.stringify(userInfo)
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data.code == '000000') {
-                    toastr["success"]('密码修改成功，请重新登录', '提示：');
+                    swal("密码修改成功", "请重新登录", "success");
                     $("#responsive1").modal("hide")
                     this.router.navigate(["/", "login"]);
                 } else {
-                    toastr["error"](data.message, '提示：');
+                    swal("密码修改失败", data.message, "error")
                 }
             });
         }

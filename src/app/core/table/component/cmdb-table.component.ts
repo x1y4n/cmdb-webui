@@ -9,6 +9,7 @@ import { MultiselectComponent } from '../../../core/multiselect/component/multis
 declare var $: any;
 declare var toastr: any;
 declare var config: any;
+declare var swal: any;
 
 @Component({
     selector: 'cmdb-table',
@@ -177,8 +178,10 @@ export class CmdbTableComponent implements OnInit {
         }
         this.selTitChange.emit(params)
     }
-    //认领过滤
+    //认领过滤 切换认领状态时清空认领id数组的数据
     maintainChange() {
+        let ids = ''
+        this.selmtID = []
         this.maintChange.emit(this.maintain)
     }
 
@@ -221,7 +224,7 @@ export class CmdbTableComponent implements OnInit {
         let params = 'instanceID=' + this.selmtID
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {
-                toastr["success"]('认领成功', '提示：');
+                swal("认领成功", "", "success");
                 this.selmtID = []
                 //提醒父组件重新发请求获取数据
                 this.uploadFlag.emit(Math.random())
@@ -237,7 +240,7 @@ export class CmdbTableComponent implements OnInit {
                     }
                 })
             } else {
-                toastr["error"](data['message'], "提示：");
+                swal("认领失败", data.message, "error");
                 $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
                 this.selmtID = []
             }
@@ -250,14 +253,14 @@ export class CmdbTableComponent implements OnInit {
         let params = 'instanceID=' + this.selmtID
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {
-                toastr["success"]('认领成功', '提示：');
+                swal("认领成功", "", "success");
                 //提醒父组件重新发请求获取数据
                 this.mainMDiv = false
                 this.uploadFlag.emit(Math.random())
                 this.selmtID = []
 
             } else {
-                toastr["error"](data['message'], "提示：");
+                swal("认领失败", data.message, "error");
                 $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
                 this.selmtID = []
             }
@@ -306,11 +309,11 @@ export class CmdbTableComponent implements OnInit {
             if (data['code'] == '000000') {
                 //提醒父组件重新发请求获取数据
                 this.uploadFlag.emit(Math.random())
-                toastr["success"]("上传成功", "提示：");
+                swal("上传成功", "", "success");
                 this.upFile = false
                 this.uploadDiv = false
             } else {
-                toastr["error"](data['message'], "提示：");
+                swal("上传失败", data.message, "error");
 
                 // $('#closeUpload').click()
             }

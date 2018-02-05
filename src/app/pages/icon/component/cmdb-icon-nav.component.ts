@@ -4,8 +4,8 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
-
 declare var $: any;
+declare var swal: any;
 declare var toastr: any;
 @Component({
     selector: 'cmdb-icon-nav',
@@ -126,13 +126,13 @@ export class CmdbIconNavComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     $('#newIconGounp').modal('hide')
-                    toastr["success"]("新建图标组成功", "图标组");
+                    swal("保存成功", "", "success");
                     this.getAllIcon()
                     this.tabClick(this.iconInfo['tabInfo'])
                     this.name = ''
                 } else {
                     $('#newIconGounp').modal('hide')
-                    toastr["error"](data['message'], "图标组");
+                    swal("保存失败", data.message, "error")
                     this.name = ''
                 }
             })
@@ -143,14 +143,14 @@ export class CmdbIconNavComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     $('#editIconGounp').modal('hide')
-                    toastr["success"]("修改组名成功", "图标组");
+                    swal("保存成功", "", "success");
                     this.getAllIcon()
                     this.tabClick(this.iconInfo['tabInfo'])
                     this.name = ''
                     this.editID = ''
                 } else {
                     $('#editIconGounp').modal('hide')
-                    toastr["error"](data['message'], "图标组");
+                    swal("保存失败", data.message, "error")
                     this.name = ''
                     this.editID = ''
                 }
@@ -160,20 +160,34 @@ export class CmdbIconNavComponent implements OnInit {
 
     //删除icon组
     delIconName(id: string) {
-        if (confirm('确定要删除该图标组')) {
-            let url = 'moduleImage/delModuleImageGroup.do?imageGroupID=' + id
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    toastr["success"]("删除组成功", "图标组");
-                    this.getAllIcon()
-                    this.tabClick(this.iconInfo['tabInfo'])
+        let curThis = this
+        swal({
+            title: '确定删除此图标组吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'moduleImage/delModuleImageGroup.do?imageGroupID=' + id
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data['code'] == '000000') {
+                            swal("删除成功", "", "success");
+                            curThis.getAllIcon()
+                            curThis.tabClick(this.iconInfo['tabInfo'])
+                        } else {
+                            swal("删除失败", data.message, "error");
+                        }
+                    })
                 } else {
-                    toastr["error"](data['message'], "图标组");
+                    return
                 }
-            })
-        } else {
-            return false
-        }
+            });
     }
 
     //新建组

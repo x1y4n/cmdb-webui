@@ -32,6 +32,9 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     //nav收缩
     navShowOrNot: boolean = true
 
+    //是否超级管理员 1是
+    isAdmin: number = 0
+
     //下部ul样式
     // ulBottom: boolean = true
 
@@ -53,6 +56,70 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
 
             });
 
+        setTimeout(() => {
+            let arrCookie = document.cookie.split("; ")
+            for (let i in arrCookie) {
+                let arr = arrCookie[i].split('=')
+                if (arr[0] == 'isAdmin') {
+                    arr[1] == 'true' ? this.isAdmin = 1 : this.isAdmin = 0
+                }
+            }
+            this.tabs = [{
+                name: '总览',
+                // icon:'fa fa-area-chart',
+                link: 'front-page',
+                show: true
+            }, {
+                name: '维护管理',
+                // icon:'fa fa-area-chart',
+                link: 'maintain',
+                show: true
+            }, {
+                name: '消费管理',
+                // icon:'fa fa-area-chart',
+                link: 'consume',
+                show: true
+
+            }, {
+                name: '资源管理',
+                // icon:'fa fa-area-chart',
+                link: 'store-main',
+                show: true
+            }, {
+                name: '模型管理',
+                // icon:'fa fa-area-chart',
+                link: 'business',
+                show: true
+            }
+            ]
+            this.tabss = [{
+                name: '关系类型管理',
+                // icon:'fa fa-tv',
+                link: 'rela-main',
+                show: this.isAdmin == 1 ? true : false
+            },
+            {
+                name: '图标管理',
+                // icon:'fa fa-tv',
+                link: 'icon-main',
+                show: this.isAdmin == 1 ? true : false
+            },
+            {
+                name: '权限管理',
+                // icon:'fa fa-tv',
+                link: 'authority-main',
+                show: this.isAdmin == 1 ? true : false
+            },
+            {
+                name: '帮助',
+                // icon:'fa fa-tv',
+                // link: 'help-main'
+                show: true
+            }
+            ]
+
+        }, 200);
+
 
 
     }
@@ -70,52 +137,9 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     @Input()
     id: any
 
-    @Input()
-    tabs: any[] = [{
-        name: '总览',
-        // icon:'fa fa-area-chart',
-        link: 'front-page'
-    }, {
-        name: '维护管理',
-        // icon:'fa fa-area-chart',
-        link: 'maintain'
-    }, {
-        name: '消费管理',
-        // icon:'fa fa-area-chart',
-        link: 'consume'
-    }, {
-        name: '资源管理',
-        // icon:'fa fa-area-chart',
-        link: 'store-main'
-    }, {
-        name: '模型管理',
-        // icon:'fa fa-area-chart',
-        link: 'business'
-    }
-    ]
+    tabs: Array<any> = []
 
-    tabss: any[] = [{
-        name: '关系类型管理',
-        // icon:'fa fa-tv',
-        link: 'rela-main'
-    },
-    {
-        name: '图标管理',
-        // icon:'fa fa-tv',
-        link: 'icon-main'
-    },
-    {
-        name: '权限管理',
-        // icon:'fa fa-tv',
-        link: 'authority-main'
-    },
-    {
-        name: '帮助',
-        // icon:'fa fa-tv',
-        // link: 'help-main'
-    }
-    ]
-
+    tabss: Array<any> = []
     //nav  show or not 
     //nav收缩通知echarts resize
     navToggle(flag: boolean) {
@@ -126,26 +150,12 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         }, 0)
     }
 
-    //登出
-    // checkoutlog() {
-    //     if (confirm('确定要退出系统吗？')) {
-    //         this.outlogin()
-    //     }
-    // }
-
-    // outlogin() {
-    //     let url = "user/logout.do";
-    //     this.CmdbService.getData(url).subscribe((data: any) => {
-    //         if (data["code"] == "000000") {
-    //         } else {
-    //         }
-    //     });
-    //     new cookie().deleteCookie("userID", "/");
-    //     new cookie().deleteCookie("userName", "/");
-    //     new cookie().deleteCookie("trueName", "/");
-    //     new cookie().deleteCookie("sessionID", "/");
-    //     this.router.navigate(["/", "login"]);
-    // }
+    //帮助
+    openPage(param: string) {
+        if (param == '帮助') {
+            window.open('resource/helper/ICMDB-guidebook.pdf')
+        }
+    }
 
 
 

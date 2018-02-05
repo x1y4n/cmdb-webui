@@ -4,7 +4,7 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
-
+declare var swal: any;
 declare var $: any;
 declare var toastr: any;
 @Component({
@@ -76,21 +76,36 @@ export class CmdbRelaNavComponent implements OnInit {
 
     //删除关系
     delRela(id: any) {
-        if (confirm('确定要删除该关系吗？')) {
-            let url = 'ralationship/deleteRalationshipType.do?'
-            let param = 'ralationshipTypeID=' + id
-            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                if (data['code'] == '000000') {
-                    toastr["success"]("删除关系成功", "模型关系");
-                    this.getAllRela()
-                } else {
-                    toastr["error"](data['message'], "模型关系");
+        let curThis = this
+        swal({
+            title: '确定删除此模型吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'ralationship/deleteRalationshipType.do?'
+                    let param = 'ralationshipTypeID=' + id
+                    curThis.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                        if (data['code'] == '000000') {
+                            swal("删除成功", "", "success");
+                            curThis.getAllRela()
+                        } else {
+                            swal("删除失败", data.message, "error");
 
+                        }
+                    })
+
+                } else {
+                    return
                 }
-            })
-        } else {
-            return false
-        }
+            });
     }
 
     //新建关系
@@ -113,11 +128,10 @@ export class CmdbRelaNavComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     $("#newRela").modal('hide')
-                    toastr["success"]("新建关系成功", "模型关系");
+                    swal("保存成功", "", "success");
                     this.getAllRela()
                 } else {
-                    toastr["error"](data['message'], "提示：");
-
+                    swal("保存失败", data.message, "error")
                 }
             })
         }

@@ -8,6 +8,8 @@ import { Subscription } from 'rxjs/Subscription';
 declare var config: any;
 declare var $: any;
 declare var toastr: any;
+declare var swal: any;
+
 
 @Component({
     selector: 'cmdb-icon',
@@ -177,7 +179,7 @@ export class CmdbIconComponent implements OnInit {
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 if (data['code'] == '000000') {
                     $('#newIconUpload').modal('hide')
-                    toastr["success"]("上传成功", "图标");
+                    swal("上传成功", "", "success");
                     this.getAllIcon()
                     this.iconName = ''
                     this.upIcon = false
@@ -190,7 +192,7 @@ export class CmdbIconComponent implements OnInit {
                     this.iconChange.emit(change)
                 } else {
                     $('#newIconUpload').modal('hide')
-                    toastr["error"](data['message'], "图标");
+                    swal("上传失败", data.message, "error")
                     this.iconName = ''
                     $('#closeUpIcon').click()
                     this.checkIconType = false
@@ -202,22 +204,38 @@ export class CmdbIconComponent implements OnInit {
 
     //删除单个图标
     delIcon(id: string) {
-        if (confirm('确定要删除该图标吗？')) {
-            let url = 'moduleImage/delModuleImage.do?imageID=' + id
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    toastr["success"]("图标删除成功", "图标");
-                    this.getAllIcon()
-                    let change = {
-                        tabInfo: this.tabInfo,
-                        flag: Math.random()
-                    }
-                    this.iconChange.emit(change)
+        let curThis = this
+        swal({
+            title: '确定删除此图标吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'moduleImage/delModuleImage.do?imageID=' + id
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data['code'] == '000000') {
+                            swal("删除成功", "", "success");
+                            curThis.getAllIcon()
+                            let change = {
+                                tabInfo: curThis.tabInfo,
+                                flag: Math.random()
+                            }
+                            curThis.iconChange.emit(change)
+                        } else {
+                            swal("删除失败", data.message, "error");
+                        }
+                    })
                 } else {
-                    toastr["error"](data['message'], "图标");
+                    return
                 }
-            })
-        }
+            });
     }
 
 }

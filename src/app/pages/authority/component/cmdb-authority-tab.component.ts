@@ -7,6 +7,8 @@ import { Subscription } from 'rxjs/Subscription';
 declare let config: any;
 declare var toastr: any;
 declare var $: any
+declare var swal: any
+
 @Component({
     selector: 'cmdb-authority-tab',
     templateUrl: './../view/cmdb-authority-tab.component.html',
@@ -174,11 +176,11 @@ export class CmdbAuthorityTabComponent implements OnChanges {
         let params = 'labelGroupID=' + this.labelGroup.labelGroupID + '&arrayID=' + arr
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
-                toastr["success"]('保存成功')
+                swal("保存成功", "", "success");
                 $('#matchLabel').modal('hide')
                 this.changes.emit(this.labelGroup)
             } else {
-                toastr["error"]('提示：');
+                swal("保存失败", data.message, "error")
             }
         })
     }
@@ -285,26 +287,42 @@ export class CmdbAuthorityTabComponent implements OnChanges {
         let params = 'labelGroupID=' + this.labelGroup.labelGroupID + '&arrayPrivilege=' + dataArr
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
-                toastr["success"]('保存成功');
+                swal("保存成功", "", "success");
             } else {
-                toastr["error"](data.message, '提示：');
+                swal("保存失败", data.message, "error")
             }
         })
     }
 
     //移除标签
     getRemoveRow(datas: any) {
-        if (confirm('确认移除该标签？')) {
-            let url = 'authorityLabel/removeLabelFromLabelGroup.do?'
-            let params = 'labelGroupID=' + this.labelGroup.labelGroupID + '&arrayID=' + datas.labelID
-            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                if (data.code == '000000') {
-                    toastr["success"]("移除成功", "提示：");
-                    this.changes.emit(this.labelGroup)
+        let curThis = this
+        swal({
+            title: '确认移除该标签？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'authorityLabel/removeLabelFromLabelGroup.do?'
+                    let params = 'labelGroupID=' + curThis.labelGroup.labelGroupID + '&arrayID=' + datas.labelID
+                    curThis.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                        if (data.code == '000000') {
+                            swal("移除成功", "", "success");
+                            curThis.changes.emit(curThis.labelGroup)
+                        } else {
+                            swal("移除失败", data.message, "error")
+                        }
+                    })
                 } else {
-                    toastr["error"](data.message, "提示：");
+                    return
                 }
-            })
-        }
+            });
     }
 }

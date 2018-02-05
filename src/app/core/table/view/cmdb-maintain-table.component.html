@@ -111,11 +111,11 @@
                                             <div style="margin: 10px 0 0 0; width:100%; height:25px; clear: both; ">
                                                 <input id="newLabelInput" type="text" [(ngModel)]="newLabelName" (keyup)="getLabelListByInput($event)" (keydown.Backspace)="resertLastValue()" (keyup.Backspace)="removeLastLabel()" (keyup.enter)="addCoustomLable()"
                                                     style="border: none; outline:none; background:transparent; width:100%; height:25px; line-height:25px; font-size: 12px; letter-spacing: 0.17px;"/>
-                                                <div id="subCustomLabelListDiv" *ngIf="subCustomLabelList.length>0" style="float:left; position: fixed !important; z-index:10002; margin: 0; min-width: 120px; max-height:250px; overflow-y: auto !important; background: #bebebe; border-radius: 2px !important; ">
+                                                <div id="subCustomLabelListDiv" *ngIf="subCustomLabelList.length>0" style="float:left; position: fixed !important; z-index:10002; margin: 0; min-width: 120px; max-height:250px; overflow-y: auto !important; background: white; border-radius: 2px !important; ">
                                                     <ul style="margin:0; padding:0;">
                                                         <ng-container *ngFor="let label3 of subCustomLabelList, let i=index">
                                                         <li *ngIf="selectedIndex==i" class="subCustomLabelList" (click)="chooseLabelFromList(label3)" style="background:#2D7AFF; padding:0 20px 0 20px;  margin:0; list-style: none; height:25px; line-height:25px; font-size: 12px; color:white; letter-spacing: 0.17px;">{{label3}}</li>
-                                                        <li *ngIf="selectedIndex!=i" class="subCustomLabelList" (click)="chooseLabelFromList(label3)" (mouseover)="resertSelectedIndex(i)" style="padding:0 20px 0 20px;  margin:0; list-style: none; height:25px; line-height:25px; font-size: 12px; color:white; letter-spacing: 0.17px;">{{label3}}</li>
+                                                        <li *ngIf="selectedIndex!=i" class="subCustomLabelList" (click)="chooseLabelFromList(label3)" (mouseover)="resertSelectedIndex(i)" style="padding:0 20px 0 20px;  margin:0; list-style: none; height:25px; line-height:25px; font-size: 12px; color:black; letter-spacing: 0.17px;">{{label3}}</li>
                                                         </ng-container>
                                                     </ul>
                                                 </div>
@@ -165,7 +165,7 @@
 
 <!--以下内容为弹框部分-->
 <!--申请加入维护组弹框-->
-<div class="modal fade" id="applyJoinGroupModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+<div class="modal fade draggable-modal" id="applyJoinGroupModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;">
 		<div class="modal-content">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -186,7 +186,7 @@
 </div>
 
 <!--移交模型实例弹框-->
-<div class="modal fade" id="resertMaintainGroup" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+<div class="modal fade draggable-modal" id="resertMaintainGroup" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;">
 		<div class="modal-content">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -239,6 +239,6 @@
 </div>
 
 <!--新建编辑模型实例-->
-<div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true" >
+<div *ngIf="selectedInstanceID!=-10000" class="modal fade draggable-modal" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true" >
     <cmdb-instance-modify [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo" (closeModal)="closeEditModal($event)"></cmdb-instance-modify>
 </div>

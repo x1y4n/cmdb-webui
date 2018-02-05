@@ -7,6 +7,8 @@ import { Subscription } from 'rxjs/Subscription';
 declare let config: any;
 declare var toastr: any;
 declare var $: any
+declare var swal: any
+
 @Component({
     selector: 'cmdb-authority-tabstory',
     templateUrl: './../view/cmdb-authority-tabstory.component.html',
@@ -106,10 +108,10 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
             let url = 'authorityLabel/deleteLabel.do?labelID=' + datas.labelID
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data.code == '000000') {
-                    toastr["success"]('删除成功');
+                    swal("删除成功", "", "success");
                     this.changes.emit(this.selectKind)
                 } else {
-                    toastr["error"](data.message, '提示：');
+                    swal("删除失败", data.message, "error");
                 }
             })
         }
@@ -131,11 +133,11 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
         }
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
-                toastr["success"]('保存成功');
+                swal("保存成功", "", "success");
                 $('#newOrEditLabel').modal('hide')
                 this.changes.emit(this.selectKind)
             } else {
-                toastr["error"](data.message, '提示：');
+                swal("保存失败", data.message, "error")
             }
         })
     }

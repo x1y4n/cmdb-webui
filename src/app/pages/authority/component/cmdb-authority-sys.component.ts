@@ -11,6 +11,8 @@ declare var $: any
 declare var Base64: any;
 declare var md5: any;
 declare var cookie: any
+declare var swal: any
+
 @Component({
     selector: 'cmdb-authority-sys',
     templateUrl: './../view/cmdb-authority-sys.component.html',
@@ -196,22 +198,38 @@ export class CmdbAuthoritySysComponent implements OnChanges {
 
     //移除行
     getRemoveRow(data: any) {
-        if (confirm('确定删除该用户？')) {
-            //是否当前用户
-            if (this.CmdbService.getUserID() == data.id) {
-                toastr["warning"]('不可删除当前用户');
-                return
-            }
-            let url = 'user/deleteUserByUserID.do?id=' + data.id
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    toastr["success"]('删除成功');
-                    this.getTableData()
+        let curThis = this
+        swal({
+            title: '确定删除此用户吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    //是否当前用户
+                    if (curThis.CmdbService.getUserID() == data.id) {
+                        toastr["warning"]('不可删除当前用户');
+                        return
+                    }
+                    let url = 'user/deleteUserByUserID.do?id=' + data.id
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data['code'] == '000000') {
+                            swal("删除成功", "", "success");
+                            curThis.getTableData()
+                        } else {
+                            swal("删除失败", data.message, "error");
+                        }
+                    })
                 } else {
-                    toastr["error"](data['message'], '提示：');
+                    return
                 }
-            })
-        }
+            });
     }
 
     //保存用户
@@ -299,15 +317,15 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                     });
                 } else if (curUserFlag && passChangeFlag) {
                     //当前用户修改密码要重新登陆
-                    toastr["success"]("保存成功,请重新登陆");
+                    swal("保存成功", "请重新登陆", "success");
                     this.router.navigate(["/", "login"]);
                     return
                 }
-                toastr["success"]("保存成功");
+                swal("保存成功", "", "success");
                 this.getTableData()
             } else {
                 // $('#newIconUpload').modal('hide')
-                toastr["error"](data['message'], "提示：");
+                swal("保存失败", data.message, "error")
             }
         })
     }

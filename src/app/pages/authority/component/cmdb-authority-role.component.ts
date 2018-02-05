@@ -7,6 +7,8 @@ import { Subscription } from 'rxjs/Subscription';
 declare let config: any;
 declare var toastr: any;
 declare var $: any
+declare var swal: any
+
 @Component({
     selector: 'cmdb-authority-role',
     templateUrl: './../view/cmdb-authority-role.component.html',
@@ -372,13 +374,13 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         }
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
-                toastr["success"]('保存成功');
+                swal("保存成功", "", "success");
                 this.changes.emit(JSON.parse(JSON.stringify(this.role)))
                 $('#useringTab').modal('hide')
                 $('#useringAttr').modal('hide')
                 $('#useringRela').modal('hide')
             } else {
-                toastr["error"](data.message, '提示：');
+                swal("保存失败", data.message, "error")
 
             }
         })
@@ -452,12 +454,12 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         let params = 'roleID=' + this.role.roleID + '&type=user&arrayID=' + arr
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
-                toastr["success"]('保存成功');
+                swal("保存成功", "", "success");
                 $('#matchUser').modal('hide')
                 this.changes.emit(this.role)
                 this.allUser = []
             } else {
-                toastr["error"](data.message, '提示：');
+                swal("保存失败", data.message, "error")
             }
         })
     }
@@ -579,10 +581,10 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             let params = 'roleID=' + this.role.roleID + '&type=' + type + '&arrayID=' + datas[param]
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data.code == '000000') {
-                    toastr["success"]("移除成功", "提示：");
+                    swal("移除成功", "", "success");
                     this.changes.emit(this.role)
                 } else {
-                    toastr["error"](data.message, "提示：");
+                    swal("移除失败", data.message, "error")
                 }
             })
         }

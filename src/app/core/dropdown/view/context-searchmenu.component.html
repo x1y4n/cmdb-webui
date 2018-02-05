@@ -1,0 +1,11 @@
+<input class="position-rel" [ngStyle]="{'top.px':-height*0.5}" type="text" [(ngModel)]='keyword' (keyup)="search()">
+<div class="listbottom" [style.width]="width" [ngStyle]="{'height.px':height}">
+    <ul [ngStyle]="{'height.px':height-7}" class="list-unstyled list">
+        <ng-container *ngIf="param1==''">
+            <li *ngFor="let val of dataShown" (click)="select(val)">{{val}}</li>
+        </ng-container>
+        <ng-container *ngIf="param1!=''">
+            <li *ngFor="let val of dataShown" (click)="select(val)">{{val[param1]}}</li>
+        </ng-container>
+    </ul>
+</div>
