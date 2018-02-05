@@ -50,7 +50,10 @@
         <thead>
           <tr style="background-color:#f9f9f9">
             <th style="text-align: center; width:5%">
-              <input type="checkbox" (change)="selectedCol(allSelect)">
+              <label class="rememberme check mt-checkbox " style="margin-top: 10px;">
+                <input type="checkbox" value="" name="remember" (change)="selectedCol(allSelect)">
+                <span></span>
+              </label>
             </th>
             <th style="text-align: center;width:6%">序号</th>
             <th style="text-align: center;width:10%">实例名称</th>
@@ -67,8 +70,9 @@
         <tbody>
           <tr style="background-color:#fff" *ngFor="let item of instanceList, let i = index">
             <td style="text-align: center;">
-              <label>
-                <input type="checkbox" value="" [checked]="selectAll==1" (change)="selItem(item.configReviewedID)"> 
+              <label class="rememberme check mt-checkbox " style="margin-top: 10px;">
+                <input type="checkbox" value="" name="remember" [checked]="selectAll==1" (change)="selItem(item.configReviewedID)"> 
+                <span></span>
               </label>
             </td>
             <td style="text-align: center;">0{{i + 1}}</td>
@@ -196,11 +200,14 @@
           placeholder="请输入搜索关键字">
           <button style="background-color:white;border:none;outline:none;" ><img src="../../../../assets/img/ic_search_black_24px.png" alt=""></button>
       </div>
-      <table class="table table-hover">
+      <table class="table table-hover" style="table-layout:fixed">
         <thead>
           <tr style="background-color:#f9f9f9">
             <th style="text-align: center; width:5%" *ngIf="sel==3" >
-              <input type="checkbox" (click)="selectedCol(allSelect)">
+              <label class="rememberme check mt-checkbox " style="margin-top: 10px;">
+                <input type="checkbox" name="remember" />
+                <span></span>
+              </label>
             </th>
             <th style="text-align: center;width:8%">序号</th>
             <th *ngIf="sel==2 || sel==1" style="text-align: center;width:15%">实例名称</th>
@@ -218,8 +225,9 @@
         <tbody>
           <tr style="background-color:#fff" *ngFor="let item of stateList, let i = index">
             <td style="text-align: center;" *ngIf="sel==3">
-              <label>
-                <input type="checkbox" value="" [checked]="selectAll==1" (change)="selItem(item.configReviewedID, selectAll)"> 
+              <label class="rememberme check mt-checkbox " style="margin-top: 10px;">
+                <input type="checkbox" name="remember" />
+                <span></span>
               </label>
             </td>
             <td style="text-align: center;">0{{i + 1}}</td>
@@ -248,7 +256,7 @@
                         </div>
                         <div class="modal-body">
                           <textarea name="" id="" cols="30" rows="10" class="form-control" style="height:103px" [(ngModel)]="reason" ></textarea>
-                          <span>{{reason}}</span>
+                         
                         </div>
                         <div class="modal-footer">
                           <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
@@ -259,14 +267,16 @@
                   </div>
               </div>
             </td>
-            <td  >
+            <td>
                 <a href="javascript:;" (click)="getDescription(item.moduleInstanceID, i, item.moduleID)" style="position:relative;">
-                  <div *ngIf="item.description!==null">
-                      <div *ngFor="let item of item.description.split('，')" style="text-align: center; ">
-                          <ng-container *ngIf="item">
-                            {{item.split("由").join("：").split("改为").join("-->")}}
-                          </ng-container>  
-                        </div>
+                  <div *ngIf="item.description==null" style="width:94%;">无</div>
+                  <div *ngIf="item.description!==null" style="width:94%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">
+                    {{item.description}}
+                      <!-- <div *ngFor="let item of item.description.split('，')" style="text-align: center; ">
+                          <ng-container *ngIf="item"> -->
+                            <!-- {{item.split("由").join("：").split("改为").join("")}}  -->
+                          <!-- </ng-container>   -->
+                        <!-- </div> -->
                   </div>
                 </a>
               <div *ngIf="detailDescription==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
@@ -292,10 +302,15 @@
                           <td *ngIf="sel==1" style="text-align: center;">{{data.state}}</td>
                           <td *ngIf="sel==2" style="text-align: center;">{{data.content}}</td>
                           <td style="text-align: center;">
-                            <div *ngFor="let item of data.description.split('，')" style="text-align: left; ">
-                              <ng-container *ngIf="item">
-                                {{item.split("由").join("：").split("改为").join("-->")}}
-                              </ng-container>  
+                            <div *ngIf="data.description==''" style="text-align:left;">
+                              无
+                            </div>
+                            <div *ngIf="data.description!==''">
+                                <div *ngFor="let item of data.description.split('，')" style="text-align: left; ">
+                                    <ng-container *ngIf="item">
+                                      {{item.split("由").join("：")}}
+                                    </ng-container>  
+                                  </div>
                             </div>
                           </td>
                         </tr>

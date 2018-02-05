@@ -142,8 +142,8 @@ export class CmdbMaintainContentComponent implements OnInit {
         if(this.selected == 3) {
             this.activeTitle = "按照维护组进行筛选";
             this.chooseActive(1);
-            this.getActiveList();
-            this.getDropDownList()
+            // this.getActiveList();
+            // this.getDropDownList()
         }
     }
 
@@ -358,11 +358,9 @@ export class CmdbMaintainContentComponent implements OnInit {
                 
                 //todo 存在bug, 待解决
                 this.getDropDownList()
-                // this.judgment()
                 this.getActiveList();
             }else {
                 this.maintainGroupID = id
-                // this.judgment()
                 this.getActiveList();
                 this.getGroupList(id); 
 
@@ -375,7 +373,7 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.sel = order;
         this.currentPage = 1;
         this.getDropDownList()
-        this.getActiveList();
+        // this.getActiveList();
     }
 
     getActiveList() {
