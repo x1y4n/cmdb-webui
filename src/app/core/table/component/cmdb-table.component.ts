@@ -178,8 +178,10 @@ export class CmdbTableComponent implements OnInit {
         }
         this.selTitChange.emit(params)
     }
-    //认领过滤
+    //认领过滤 切换认领状态时清空认领id数组的数据
     maintainChange() {
+        let ids = ''
+        this.selmtID = []
         this.maintChange.emit(this.maintain)
     }
 
