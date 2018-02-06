@@ -2,6 +2,7 @@ import { Component, AfterViewInit, OnInit, Input,Output,EventEmitter, OnChanges,
 // import { GUIDGenerator } from '../../common/guid.generator'
 declare var config:any;
 declare var TopologyEditor: any;
+declare var $: any;
 @Component({
     
     selector: 'zork-topo',
@@ -26,7 +27,9 @@ export class ZorkTopoComponent implements OnInit {
     moduleOrInstance:string;
 
     @Input()
-    indicator:any
+    indicator:any;
+
+    width: number;
 
     ngOnInit() {
         if('instance'==this.moduleOrInstance&&this.topoGraphSelected.consumeGraphID){
@@ -35,6 +38,9 @@ export class ZorkTopoComponent implements OnInit {
         if('module'==this.moduleOrInstance && null != this.topoGraphSelected){
             this.id = 'moduleRelationshipDiv';
         }
+
+        
+        
     }
 
     ngAfterViewInit() {
@@ -53,6 +59,7 @@ export class ZorkTopoComponent implements OnInit {
                 };
                 this.topologyEditor.init(params);
             }
+            this.width = $(".topo-pic-box").height();
     }
 
     changeSelectedModule(){
