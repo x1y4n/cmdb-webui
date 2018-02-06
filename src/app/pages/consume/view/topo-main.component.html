@@ -27,35 +27,69 @@
         </div>
     </div>
     <div class="col-md-12"  style="margin:10px 0 20px 0; height:90%; width:98.4%; padding:10px 10px 0 10px;background-color:#fff;"> 
-        <div class="col-md-3" *ngFor="let topoGraph of topoGraphs" style="height:50%; padding: 10px; "  (mouseover)="showDeleteTopoDiv($event)" (mouseleave)="showDeleteTopoDiv($event)">
-            <div style="height:20%; width: 100%; background-color:white;position: relative;background-color:#F9F9F9">
-                <div style=" width: 100%; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50);position: absolute;top:50%;transform: translateY(-50%); letter-spacing: 0.34px;">
-                    {{topoGraph.consumeGraphName}}
+        <div style="width:100%;height:100%;" *ngIf="selected==2 && whichSel==1">
+            <div class="col-md-3" *ngFor="let key of [1,2,3];let i = index;"  style="height:50%; padding: 10px; ">
+                <div style="height:20%; width: 100%; background-color:white;position: relative;background-color:#F9F9F9">
+                    <div style=" width: 100%; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50);position: absolute;top:50%;transform: translateY(-50%); letter-spacing: 0.34px;">
+                        行情系统运维
+                    </div>
                 </div>
-            </div>
-            <div style=" height:55%;  background-color: rgba(0,0,0,0.03);" (click)="showTopoDetail(topoGraph)" >
-                <zork-topo [topoGraphSelected]="topoGraph" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
-            </div>
-            <div style="height:25%;background-color:#F9F9F9">
-                 <div class="deleteTopoDiv" style="float:left; display:none; padding:8px 0 0 20px ;">
-                    <span><img style="width:20%; height:20%;" src="../../../../../src/assets/img/ic_create_48px.png" 
-                            data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('2',topoGraph)"/></span>
-                    <span><img style="width:20%; height:20%;" src="../../../../../src/assets/img/ic_delete_48px.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
+                <div style=" height:55%;  background-color:#F9F9F9" (click)="intoConumeList()">
+                    <div class="col-md-12" style="height:100%;">
+                        <div style="height: 90%; width: 50%; margin: 0 0 0 25%; padding: 0px; background-color: white; border-radius: 50% !important; overflow: hidden;">
+                            <img src="">
+                        </div>
+                    </div>
                 </div>
-                <div class="topoLableDiv" *ngFor="let lable of topoGraph.consumeGraphName.split('a')" style="float:left; ">
-                    <div style="height:20px;line-height:20px; transform: scale(0.83333) ;padding:0 8px 4px 8px; border:none; border-radius:4px !important; background:#007DD5; margin:3px 0 0 0; font-family: PingFangSC-Medium; font-size: 12px; color:  #FFFFFF; letter-spacing: 0.23px;">{{lable}}</div>
-                </div>
-                <br>
-                <div style="width:100%; margin:12px 8px 0 0;text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;">
-                   管理员：{{topoGraph.modifyUser}}
+                <div style="height:25%;background-color:#F9F9F9;overflow:hidden">
+                    <ul class="user-message" style="padding:0 20%;height:100%;position:relative">
+                        <li style="float:left">
+                            <img src="../../../../assets/img/ic_person_black_24px.png" alt="">
+                            <p>金星</p>
+                        </li>
+                        <li style="position:absolute;left:50%;transform:translateX(-50%);">
+                            <img src="../../../../assets/img/ic_visibility_black_24px.png" alt="">
+                            <p>6</p>
+                        </li>
+                        <li style="float:right">
+                            <img src="../../../../assets/img/ic_people_black_24px.png" alt="">
+                            <p>5</p>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
-        <div class="col-md-3"  style="height:50%; padding: 10px; "
-              data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('1')">
-            <div style="text-align:center; height:100%; background-color:#f9f9f9;display:flex;justify-content:center;align-item:center;">
-                <div style="padding-top:20%;"><img src="../../../../../src/assets/img/ic_add_black_24px.png"/></div>
-                <!--<div>新建拓扑图</div>-->
+        <div style="width:100%;height:100%;" *ngIf="selected!==2">
+            <div class="col-md-3" *ngFor="let topoGraph of topoGraphs" style="height:50%; padding: 10px; "  (mouseover)="showDeleteTopoDiv($event)" (mouseleave)="showDeleteTopoDiv($event)">
+                <div style="height:20%; width: 100%; background-color:white;position: relative;background-color:#F9F9F9">
+                    <div style=" width: 100%; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50);position: absolute;top:50%;transform: translateY(-50%); letter-spacing: 0.34px;">
+                        {{topoGraph.consumeGraphName}}
+                    </div>
+                </div>
+                <div style=" height:55%;  background-color: rgba(0,0,0,0.03);" (click)="showTopoDetail(topoGraph)" >
+                    <zork-topo [topoGraphSelected]="topoGraph" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
+                </div>
+                <div style="height:25%;background-color:#F9F9F9">
+                    <div class="deleteTopoDiv" style="float:left; display:none; padding:8px 0 0 20px ;">
+                        <span><img style="width:20%; height:20%;" src="../../../../../src/assets/img/ic_create_48px.png" 
+                                data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('2',topoGraph)"/></span>
+                        <span><img style="width:20%; height:20%;" src="../../../../../src/assets/img/ic_delete_48px.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
+                    </div>
+                    <div class="topoLableDiv" *ngFor="let lable of topoGraph.consumeGraphName.split('a')" style="float:left; ">
+                        <div style="height:20px;line-height:20px; transform: scale(0.83333) ;padding:0 8px 4px 8px; border:none; border-radius:4px !important; background:#007DD5; margin:3px 0 0 0; font-family: PingFangSC-Medium; font-size: 12px; color:  #FFFFFF; letter-spacing: 0.23px;">{{lable}}</div>
+                    </div>
+                    <br>
+                    <div style="width:100%; margin:12px 8px 0 0;text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;">
+                        管理员：{{topoGraph.modifyUser}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3" *ngIf="selected==3" style="height:50%; padding: 10px; "
+                    data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('1')">
+                <div style="text-align:center; height:100%; background-color:#f9f9f9;display:flex;justify-content:center;align-items:center;">
+                    <div><img src="../../../../../src/assets/img/ic_add_black_24px.png"/></div>
+                    <!--<div>新建拓扑图</div>-->
+                </div>
             </div>
         </div>
         <div *ngIf="topoGraphs" class="col-md-6" style="margin-left:10%;padding: 0; ">
@@ -69,7 +103,7 @@
             <div _ngcontent-c4="" style="float:left;height:33px; width:4px; margin:0 5px 0 10px; background:#007BD4;"></div>
             {{type=='view'?'显示视图':'编辑视图'}}:{{topoName}}   
             <div *ngIf="type=='view'" style="float:right;">
-                <button type="button" (click)="editTopology()" class="btn btn-info" style="height:28px; background:#007BD4;line-height: 1">编 辑</button>
+                <button type="button" (click)="editTopology()" *ngIf="selected==3" class="btn btn-info" style="height:28px; background:#007BD4;line-height: 1">编 辑</button>
                 <button type="button" (click)="cancelSaveTopology()" class="btn btn-info" style="height:28px;  background:#007BD4;line-height: 1">返 回</button>
             </div>
             <div *ngIf="type=='edit'||type=='new'" style="float:right;">
@@ -89,7 +123,7 @@
 </div>
 
 <!--新建拓扑图时拓扑图属性弹框-->
-<div class="modal fade draggable-modal" id="addTopoModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
+<div class="modal fade" id="addTopoModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;">
 		<div class="modal-content">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -113,8 +147,9 @@
                 <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-2">标签：</div>
 					<div class="col-md-7">
-                    <input class="form-control input-large" placeholder="请选择或创建" [(ngModel)]="topoLable"
-                       name="keywords" style="width:90%;height:34px;"/>
+                        <input class="form-control input-large" placeholder="请选择或创建" [(ngModel)]="topoLable"
+                        name="keywords" style="width:90%;height:34px;"/>
+                        <!-- <cmdb-multiselect [currentList]="currentList" [totalList]="totalList" [outerWith]="outerWith" [outerHeight]="outerHeight" [multiple]="multiple" ></cmdb-multiselect> -->
                     </div>
 				</div>
                 <div class="row" style="margin-bottom:10px;">

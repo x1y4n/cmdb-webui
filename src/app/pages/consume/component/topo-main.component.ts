@@ -38,6 +38,8 @@ export class TopoMainComponent implements OnInit {
     //页面高度自适应
     pageHeight: number;
 
+    whichSel: number = 1;
+
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
     ngOnInit() {
@@ -80,8 +82,9 @@ export class TopoMainComponent implements OnInit {
             data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":7 },
             success: function (data:any) {
                 if(data.data.code="000000"){
-                ngthis.topoGraphs = data.data.resultSet;
-                ngthis.endPage=ngthis.pageLength = ngthis.topoGraphs.length;
+                    ngthis.endPage = ngthis.pageLength = data.data.pageCount
+                    ngthis.topoGraphs = data.data.resultSet;
+                    // ngthis.endPage = ngthis.topoGraphs.length;
                 }
                 ngthis.keywords = '';
             },
@@ -181,13 +184,16 @@ export class TopoMainComponent implements OnInit {
 
     //鼠标放置在标题上显示编辑和删除拓扑图按钮
     showDeleteTopoDiv(event:any){
-        if(event.type=="mouseover"){
-            $(event.target).find(".topoLableDiv").css("display","none");
-            $(event.target).find(".deleteTopoDiv").show();
-        }else{
-            $(event.target).find(".deleteTopoDiv").css("display","none");
-            $(event.target).find(".topoLableDiv").show();
+        if(this.selected == 3) {
+            if(event.type=="mouseover"){
+                $(event.target).find(".topoLableDiv").css("display","none");
+                $(event.target).find(".deleteTopoDiv").show();
+            }else{
+                $(event.target).find(".deleteTopoDiv").css("display","none");
+                $(event.target).find(".topoLableDiv").show();
+            }
         }
+        
     }
 
     pageChange(event:any){
@@ -218,8 +224,18 @@ export class TopoMainComponent implements OnInit {
         })
     }
     
+    
     ngOnChanges(){
         
+        
     }   
+
+    //新增函数
+    intoConumeList(id: number) {
+        this.whichSel = 2;
+        
+    }
+
+    // currentList: Array<any> = ["标签", "小标签", "中标签", "下标签", "BBC", ""]
        
 }
