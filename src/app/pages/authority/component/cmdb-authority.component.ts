@@ -248,18 +248,34 @@ export class CmdbAuthorityComponent implements OnChanges {
             toastr['warning']('请先选择组织节点', '提示：')
             return
         }
-        if (confirm('是否删除该组织')) {
-            let url = 'authorityOrg/deleteOrganization.do?organizationID=' + this.treeSelNode.id
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data.code == '000000') {
-                    this.treeChange = Math.random()
-                    swal("删除成功", "", "success");
-                    this.treeChange = Math.random()
+        let curThis = this
+        swal({
+            title: '是否删除该组织？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'authorityOrg/deleteOrganization.do?organizationID=' + curThis.treeSelNode.id
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data.code == '000000') {
+                            curThis.treeChange = Math.random()
+                            swal("删除成功", "", "success");
+                            curThis.treeChange = Math.random()
+                        } else {
+                            swal("删除失败", data.message, "error");
+                        }
+                    })
                 } else {
-                    swal("删除失败", data.message, "error");
+                    return
                 }
-            })
-        }
+            });
     }
     //获取树选中节点
     getTreeSelNode(datas: any) {
@@ -328,6 +344,10 @@ export class CmdbAuthorityComponent implements OnChanges {
             this.saveNewOrEditRole['roleName'] = ''
             this.saveNewOrEditRole['comment'] = ''
         } else {
+            if (this.selectRole.roleName == '超级管理员') {
+                toastr["warning"]('超级管理员不可为编辑', '提示：');
+                return
+            }
             this.newOrEditRoleState = '编辑'
             this.saveNewOrEditRole['roleID'] = this.selectRole.roleID
             this.saveNewOrEditRole['comment'] = this.selectRole.comment
@@ -336,6 +356,10 @@ export class CmdbAuthorityComponent implements OnChanges {
     }
 
     deleteRole() {
+        if (this.selectRole.roleName == '超级管理员') {
+            toastr["warning"]('超级管理员不可为删除', '提示：');
+            return
+        }
         let curThis = this
         swal({
             title: '确认要删除该角色吗？',

@@ -74,9 +74,25 @@ export class CmdbTopMenuComponent implements OnInit {
     }
     //登出
     checkoutlog() {
-        if (confirm('确定要退出系统吗？')) {
-            this.outlogin()
-        }
+        let curThis = this
+        swal({
+            title: '确定要退出系统吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: true,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    curThis.outlogin()
+                } else {
+                    return
+                }
+            });
     }
 
     outlogin() {

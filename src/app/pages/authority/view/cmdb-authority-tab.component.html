@@ -12,7 +12,8 @@
     <div>
         <!--标签组详情-->
         <div *ngIf='show==1'>
-            <button type="button" (click)="btnFun1()" data-toggle="modal" class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> {{btn1}}</button>
+            <button type="button" (click)="btnFun1()" data-toggle="modal" class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                {{btn1}}</button>
 
             <cmdb-authority-table (removeRowData)='getRemoveRow($event)' [doShow]='doShow' [thData]='thData' [tableData]='tableData'></cmdb-authority-table>
         </div>
@@ -21,12 +22,13 @@
             <div *ngFor='let check of checkboxData'>
                 <!--<input type="checkbox" [(ngModel)]='check.select' />{{check.name}}-->
                 <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                                    <input type="checkbox"  class="checkboxes" [(ngModel)]='check.select' />{{check.name}}
-                                                            <span></span>
-                                                        </label>
+                    <input type="checkbox" class="checkboxes" [(ngModel)]='check.select' />{{check.name}}
+                    <span></span>
+                </label>
             </div>
             <div>
-                <button style="margin-top: 50px;float: right;margin-right: 50px;" type="button" class="blue-btn" (click)='savePrivilege()'> 保存 </button>
+                <button style="margin-top: 50px;float: right;margin-right: 50px;" type="button" class="blue-btn" (click)='savePrivilege()'>
+                    保存 </button>
             </div>
         </div>
     </div>
@@ -37,7 +39,9 @@
     <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 30px;">
         <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
                 <h4 class="modal-title" id="myModalLabel">关联标签</h4>
             </div>
             <div class="modal-body" style="height:420px">
@@ -46,17 +50,20 @@
                     <ul class="page-sidebar-menu ul-menu" style="margin-top: 15px;height:85%;list-style:  none;padding-left:  5px;">
                         <li class="nav-item menu-li" (click)="selectedLi('系统标签')" style='height: 34px;line-height: 34px;padding-left: 10px;' [ngClass]="{'selectLi':selNavTabstory =='系统标签'}">
                             <a style=" text-decoration:  none;color:  black;" class="nav-link nav-toggle menu-a">
-                                <span class="title">系统标签</span> <span class="arrow"></span>
+                                <span class="title">系统标签</span>
+                                <span class="arrow"></span>
                             </a>
                         </li>
                         <li class="nav-item menu-li" (click)="selectedLi('应用标签')" style='height: 34px;line-height: 34px;padding-left: 10px;' [ngClass]="{'selectLi':selNavTabstory =='应用标签'}">
                             <a style=" text-decoration:  none;color:  black;" class="nav-link nav-toggle menu-a">
-                                <span class="title">应用标签</span> <span class="arrow"></span>
+                                <span class="title">应用标签</span>
+                                <span class="arrow"></span>
                             </a>
                         </li>
                         <li class="nav-item menu-li" (click)="selectedLi('自定义标签')" style='height: 34px;line-height: 34px;padding-left: 10px;' [ngClass]="{'selectLi':selNavTabstory =='自定义标签'}">
                             <a style=" text-decoration:  none;color:  black;" class="nav-link nav-toggle menu-a">
-                                <span class="title">自定义标签</span> <span class="arrow"></span>
+                                <span class="title">自定义标签</span>
+                                <span class="arrow"></span>
                             </a>
                         </li>
                     </ul>
@@ -64,18 +71,18 @@
                 <div class='modal-right'>
                     <div class="modal-font" style="margin-bottom:10px"> 选择标签</div>
                     <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;margin-bottom:  10px;">
-                        <input type="text" name='tabFilter' [(ngModel)]='tabSearch' class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
+                        <input maxlength="14" type="text" name='tabFilter' [(ngModel)]='tabSearch' class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
                             placeholder="请输入标签名称">
                         <span class="input-group-addon input-circle-right">
-                                                <i class="icon-magnifier"  style="cursor:pointer;color:#a2a2a2"></i>
-                                        </span>
+                            <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
+                        </span>
                     </div>
                     <div style="height:300px;overflow:auto">
                         <div *ngFor='let checkbox of labelCheckbox|navSearchPipe:tabSearch:"labelName"'>
                             <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                        <input type="checkbox" (click)='selLabel(checkbox)' [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
-                                                            <span></span>
-                                                        </label>
+                                <input type="checkbox" (click)='selLabel(checkbox)' [(ngModel)]='checkbox.select' />{{checkbox.labelName}}
+                                <span></span>
+                            </label>
                         </div>
                     </div>
                 </div>

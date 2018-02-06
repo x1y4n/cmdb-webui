@@ -3,20 +3,20 @@
         <div style="width:30%;margin-bottom:10px;float: left;margin-top: 11px;">
             <form>
                 <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                    <input name="keywords" [(ngModel)]='keywords' type="text" class="form-control input-circle-left" (keyup.enter)='sinSelect()'
+                    <input name="keywords" maxlength="20" [(ngModel)]='keywords' type="text" class="form-control input-circle-left" (keyup.enter)='sinSelect()'
                         style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入实例名称">
                     <span class="input-group-addon input-circle-right">
-                                                <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
-                                        </span>
+                        <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
+                    </span>
                 </div>
             </form>
         </div>
         <div style="margin-bottom:10px;float: right">
             <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='maintain' (change)='maintainChange()'
                 name="maintain">
-                                            <option value="0">未认领配置数据</option>
-                                            <option value="1">已认领配置数据</option>
-                                </select>
+                <option value="0">未认领配置数据</option>
+                <option value="1">已认领配置数据</option>
+            </select>
             <div style="display:inline-block">
                 <div style="position: relative;top: 18px;width:5px">
                     <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
@@ -69,17 +69,21 @@
             </thead>
             <tbody>
                 <tr *ngIf='showSel'>
-                    <td style="min-width:64px"><button type="button" class="blue-btn" (click)='select()'> 查询 </button></td>
-                    <td *ngFor='let name of selName'>
-                        <input class="form-control" type="text" name="selData" [(ngModel)]='selData[name]' />
+                    <td style="min-width:64px">
+                        <button type="button" class="blue-btn" (click)='select()'> 查询 </button>
+                    </td>
+                    <td *ngFor='let name of selName' [ngStyle]="{'width':name=='更新时间'?'174px':'auto'}">
+                        <input class="form-control search-input" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}" [type]="name=='更新时间'?'date':'text'"
+                            name="selData" [(ngModel)]='selData[name]' />
                     </td>
                 </tr>
                 <tr style="cursor:pointer" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row)">
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                                                            <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value)' [disabled]='maintain==1'  [value]="row.InstanceID" />
-                                                            <span></span>
-                                                        </label>
+                            <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value)' [disabled]='maintain==1' [value]="row.InstanceID"
+                            />
+                            <span></span>
+                        </label>
                     </td>
                     <td *ngFor='let name of selName' [title]='row[name]'>{{row[name]}}</td>
                 </tr>

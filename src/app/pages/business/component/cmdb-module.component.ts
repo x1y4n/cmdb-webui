@@ -900,19 +900,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     return
                 }
             });
-
-        // if (confirm('是否删除此属性分组')) {
-        //     let url = 'attributesGroup/deleteAttributesGroup.do?attributesGroupID=' + params['attributesGroupID']
-        //     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-        //         if (data['code'] == '000000') {
-        //             toastr["success"]("删除属性分组成功", "属性分组");
-        //             this.getAttrGroup()
-        //             this.getRoleInAttrGp()
-        //         } else {
-        //             toastr["error"](data['message'], "属性分组");
-        //         }
-        //     })
-        // }
     }
     //属性分组结束
 
@@ -1063,7 +1050,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 swal("保存属性成功", "", "success");
                 this.showData()
                 this.showDatas()
-                this.allOptionData = {}
+                // this.allOptionData = {}
                 this.optionData = null
                 this.optionEdit = null
                 this.show = 1
@@ -1090,7 +1077,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                                     swal("保存属性成功", "", "success");
                                     curThis.showDatas()
                                     curThis.showData()
-                                    curThis.allOptionData = null
+                                    // curThis.allOptionData = null
                                     curThis.optionData = null
                                     curThis.optionEdit = null
                                     curThis.show = 1
@@ -1102,26 +1089,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             return
                         }
                     });
-
-                // if (confirm(data['message'])) {
-                //     let url = 'moduleAttributes/modifyAttributes.do?moduleID=' + this.tabInfos + '&confirm=' + 1
-                //     let params = '&attributes=' + JSON.stringify(this.datas) + '&option=' + JSON.stringify(optionDatas) + '&reference=' + JSON.stringify(refdatas)
-                //     this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                //         if (data['code'] == '000000') {
-                //             toastr["success"]("保存属性成功", "提示：");
-                //             this.showDatas()
-                //             this.showData()
-                //             this.allOptionData = null
-                //             this.optionData = null
-                //             this.optionEdit = null
-                //             this.show = 1
-                //         } else {
-                //             toastr["error"](data['message'], "提示：");
-                //         }
-                //     })
-                // } else {
-                //     return false
-                // }
             } else {
                 swal("保存失败", data.message, "error")
             }
@@ -1865,51 +1832,36 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //删除模型实例关系list
-    delIns(id: number) {
-        let curThis = this
-        swal({
-            title: '确定删除此实例吗',
-            // text: "You will not be able to recover this imaginary file!",
-            type: "warning",
-            showCancelButton: true,
-            confirmButtonClass: "btn-danger",
-            confirmButtonText: "确定",
-            cancelButtonText: "取消",
-            closeOnConfirm: false,
-            closeOnCancel: true
-        },
-            function (isConfirm: any) {
-                if (isConfirm) {
-                    let url = 'instance/deleteInstance.do?moduleID' + curThis.tabInfos + '&instanceID=' + id
-                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                        if (data['code'] == '000000') {
-                            swal("删除实例成功", "", "success");
-                            console.log(curThis.curPage)
-                            curThis.pageChange(curThis.curPage)
-                        } else {
-                            swal("删除失败", data.message, "error");
-                        }
-                    })
-                } else {
-                    return
-                }
-            });
-        // if (confirm('确定删除此实例吗?')) {
-        //     let url = 'instance/deleteInstance.do?moduleID' + this.tabInfos + '&instanceID=' + id
-        //     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-        //         if (data['code'] == '000000') {
-        //             swal("删除实例成功", "", "success");
-        //             console.log(this.curPage)
-        //             this.pageChange(this.curPage)
-        //         } else {
-        //             swal("删除失败", data.message, "error");
-        //         }
-        //     })
+    // delIns(id: number) {
+    //     let curThis = this
+    //     swal({
+    //         title: '确定删除此实例吗',
+    //         // text: "You will not be able to recover this imaginary file!",
+    //         type: "warning",
+    //         showCancelButton: true,
+    //         confirmButtonClass: "btn-danger",
+    //         confirmButtonText: "确定",
+    //         cancelButtonText: "取消",
+    //         closeOnConfirm: false,
+    //         closeOnCancel: true
+    //     },
+    //         function (isConfirm: any) {
+    //             if (isConfirm) {
+    //                 let url = 'instance/deleteInstance.do?moduleID' + curThis.tabInfos + '&instanceID=' + id
+    //                 curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+    //                     if (data['code'] == '000000') {
+    //                         swal("删除实例成功", "", "success");
+    //                     } else {
+    //                         swal("删除失败", data.message, "error");
+    //                     }
+    //                 })
+    //             } else {
+    //                 return
+    //             }
+    //         });
 
-        // }
-
-        console.log(id)
-    }
+    //     console.log(id)
+    // }
     //保存新建模型实例
     saveInstance(ind: number) {
         let curP = this.selectPage
@@ -2006,7 +1958,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let curP = this.selectPage
         let curThis = this
         swal({
-            title: '确定删除此模型吗？',
+            title: '确定删除此实例吗？',
             // text: "You will not be able to recover this imaginary file!",
             type: "warning",
             showCancelButton: true,
@@ -2021,7 +1973,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + id
                     curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                         if (data['code'] == '000000') {
-                            toastr["success"]("删除实例成功", "模型实例");
+                            swal("删除实例成功", "", "success");
                             if (curP == 1) {
                                 curThis.curPage = 1
                                 curThis.pageChange(1)
@@ -2033,7 +1985,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             }
                             curThis.showDatas()
                         } else {
-                            toastr["error"](data['message'], "模型实例");
+                            swal("删除失败", data.message, "error");
                             return false
                         }
                     })
@@ -2042,30 +1994,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             });
 
-
-
-
-        // if (confirm('确定删除该实例？')) {
-        //     let url = 'instance/deleteInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + id
-        //     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-        //         if (data['code'] == '000000') {
-        //             toastr["success"]("删除实例成功", "模型实例");
-        //             if (curP == 1) {
-        //                 this.curPage = 1
-        //                 this.pageChange(1)
-        //             } else if (this.moduleInstance.length == 1) {
-        //                 this.curPage = curP - 1
-        //                 this.pageChange(curP - 1)
-        //             } else {
-        //                 this.pageChange(curP)
-        //             }
-        //             this.showDatas()
-        //         } else {
-        //             toastr["error"](data['message'], "模型实例");
-        //             return false
-        //         }
-        //     })
-        // }
     }
 
     //实例验证

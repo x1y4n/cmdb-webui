@@ -91,6 +91,9 @@ export class CmdbTableComponent implements OnInit {
 
     }
     ngOnChanges(changes: SimpleChanges) {
+        if (changes['allRow']) {
+            this.maintain = '0'
+        }
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.maintain = '0'
             this.keywords = ''
