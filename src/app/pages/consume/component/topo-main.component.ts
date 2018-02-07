@@ -76,7 +76,8 @@ export class TopoMainComponent implements OnInit {
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
-            url: config.webServer+'consumeGraph/queryConsumeGraph.do',
+            // url: config.webServer+'consumeGraph/queryConsumeGraph.do',
+            url: config.webServer+'consumeGraph/getConsumeGraphList.do',
             data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":7 },
             success: function (data:any) {
                 if(data.data.code="000000"){
@@ -205,7 +206,8 @@ export class TopoMainComponent implements OnInit {
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
-            url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+            // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+            url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
             data:{"consumeGraphID":consumeGraphID},
             dataType:'json',
             success:function(data:any){

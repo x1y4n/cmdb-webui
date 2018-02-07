@@ -1,4 +1,4 @@
-<div class="col-md-12" [style.height.px]="pageHeight+130" style="width:100%; padding-right:0; overflow-y:auto !important; overflow-x:hidden !important;">
+<div class="col-md-12" style="width:100%; height:100%; padding-right:0;">
     <div class="col-md-12" style="margin:30px 0 0 0 ; width:98.4%; height:100px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
         <div *ngIf='selected == 0 && !isDetail' class="col-md-12" style="margin:20px 0 0 26%;">
             <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 35%; height: 36px; padding:0;">
@@ -74,15 +74,17 @@
             </div>
             <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.02">
                 <div class="maintain-group-info2">
-                    实例动态数：{{maintainGroup.memberRecordCount+maintainGroup.relationshipRecordCount}}
+                    实例动态数：{{maintainGroup.configRecordCount}}
                 </div>
             </div>
             <div class="maintain-group-info3" [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.03">管理员：{{maintainGroup.groupManagerTrueName}}</div>
         </div>
         <div style="height:100px; width:100%; background:#F0F2F5; float:left;"></div>
     </div>   
-    <cmdb-maintain-content [selected]="selected" [isDetail]="isDetail" [maintainGroups]="maintainGroups"></cmdb-maintain-content>
-    <div *ngIf="isDetail  && (selected == 0 || selected == 1)" class="divShadow" style="float:left;width:22%;height: 66%;margin-top: 20px;margin-right: 24px; background-color: #ffffff">
+    <div *ngIf="selected != 0 && selected != 1" style="height: 82%;">
+        <cmdb-maintain-content [selected]="selected" [isDetail]="isDetail" [maintainGroups]="maintainGroups"></cmdb-maintain-content>
+    </div>
+    <div *ngIf="isDetail  && (selected == 0 || selected == 1)" class="divShadow" style="float:left;width:22%;height: 82%;margin-top: 20px;margin-right: 24px; background-color: #ffffff">
         <div style="overflow-y:auto;height:100%;overflow-x:hidden">
             <div class="page-sidebar-wrapper" style="height:100%">
                 <div class="page-sidebar" style="width: 100%;background-color:#ffffff;overflow-y: auto;">
@@ -117,7 +119,7 @@
                                     <!--tab2第二层-->
                                     <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
-                                            <a style="text-decoration:none;color:#555;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
+                                            <a style="text-decoration:none;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                                                 (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
                                             <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
                                             <span class="title">{{tab2.CategoryName}}</span>
@@ -144,7 +146,7 @@
                 </div>
             </div>
         </div>
-        <div *ngIf="isDetail" style="float:left;width:74.5%;height:66%;margin-top: 20px; background-color: #ffffff">
+        <div *ngIf="isDetail" style="float:left;width:74.5%;height:82%;margin-top: 20px; background-color: #ffffff">
             <cmdb-maintain-table [selected]="selected" [maintainGroupID]='maintainGroupID' [isAdmin]="isAdmin" [isGroupMember]='isGroupMember' [tabInfo]='tabInfos' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>
         </div>    
 </div>

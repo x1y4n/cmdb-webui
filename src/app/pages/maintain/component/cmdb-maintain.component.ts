@@ -157,7 +157,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 ngthis.maintainGroups =  data['data'].resultSet;
                 ngthis.selected = 0;
                 ngthis.isDetail = false;
-                this.keyword = '';
+                // this.keyword = '';
             }else {
                 toastr["error"](data['message'], "维护组管理")
             }
@@ -197,7 +197,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         if(this.selectUserList.length>0){
             for(let i in tempUserList) {
                 for(let j in this.selectUserList) {
-                    if(tempUserList[i].id == this.selectUserList[j].id || tempUserList[i].id == this.selectManagerList[0].id) {
+                    if(tempUserList[i].id == this.selectUserList[j].id || (this.selectManagerList.length > 0 && tempUserList[i].id == this.selectManagerList[0].id)) {
                         tempUserList.splice(Number(i), 1, {id:null, name:null});
                     }
                 }

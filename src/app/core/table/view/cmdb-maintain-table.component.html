@@ -92,7 +92,7 @@
                             <span></span>
                         </label>
                     </td>
-                    <td *ngFor='let name of selName'>
+                    <td *ngFor='let name of selName'  [title]='row[name]'>
                         <ng-container *ngIf='name=="标签"'>
                             <div *ngFor='let label of row[name]' style="float: left; height:16px; background: #2D7AFF; margin: 2px; padding: 0 4px 0 4px; border-radius: 8px !important;">
                                 <span style="float: left; height:16px; line-height:16px; text-align:center; font-size: 12px; -webkit-transform: scale(0.84,0.84); transform: scale(0.84,0.84); color: #FFFFFF; letter-spacing: 0.17px; display: block;">{{label['labelName']}}</span>
