@@ -11,14 +11,15 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
         }
         .list>li{
             cursor:pointer;
-            margin:2px 0;
+            margin:5px 0;
             height:26px;
             line-height:26px;
             text-indent:10px
         }
         .list>li:hover{
-            background:#4888ff;
-            color:white;
+            background: #7a9ed8;
+            color: white;
+            border: 1px solid #6587b5;
         }     
         .contain{
             width:100%;
@@ -40,7 +41,7 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
             width:100%
         }
         .listbottom>input{
-            height:34px;
+            height:32px;
             width:100%
         }
         .contain>span{

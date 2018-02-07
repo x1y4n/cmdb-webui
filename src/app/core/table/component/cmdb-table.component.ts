@@ -91,6 +91,9 @@ export class CmdbTableComponent implements OnInit {
 
     }
     ngOnChanges(changes: SimpleChanges) {
+        if (changes['allRow']) {
+            this.maintain = '0'
+        }
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.maintain = '0'
             this.keywords = ''
@@ -178,8 +181,10 @@ export class CmdbTableComponent implements OnInit {
         }
         this.selTitChange.emit(params)
     }
-    //认领过滤
+    //认领过滤 切换认领状态时清空认领id数组的数据
     maintainChange() {
+        let ids = ''
+        this.selmtID = []
         this.maintChange.emit(this.maintain)
     }
 

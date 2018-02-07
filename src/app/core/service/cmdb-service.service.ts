@@ -7,6 +7,7 @@ declare var config: any;
 declare let toastr: any;
 declare let cookie: any;
 declare var $: any;
+declare var swal: any
 @Injectable()
 
 export class CmdbService {
@@ -109,7 +110,7 @@ export class CmdbService {
     //登陆过期跳转
     loginError(data: any) {
         if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登陆！"}') {
-            toastr["warning"]("登录已过期", "提示：");
+            swal("登陆过期", "请重新登录", "error")
             this.router.navigate(["/", "login"]);
             $('.modal-backdrop').remove();
             return false

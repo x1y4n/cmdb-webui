@@ -16,7 +16,7 @@ import { AuthorityMainComponent } from './component/authority-main.component'
 
 
 export const pageMainRoutes: Route[] = [{
-    path: 'main/:id',
+    path: 'main',
     component: PageMainComponent,
     children: [{
         path: '',
