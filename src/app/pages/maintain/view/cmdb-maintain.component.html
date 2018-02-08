@@ -1,4 +1,4 @@
-<div class="col-md-12" style="width:100%; height:100%; padding-right:0;">
+<div class="col-md-12" style="width:100%;height:100%; padding-right:0;">
     <div class="col-md-12" style="margin:30px 0 0 0 ; width:98.4%; height:100px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
         <div *ngIf='selected == 0 && !isDetail' class="col-md-12" style="margin:20px 0 0 26%;">
             <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 35%; height: 36px; padding:0;">
@@ -59,30 +59,34 @@
             </ul>
         </div>
     </div>
-    <div *ngIf="!isDetail && selected == 0" style="width:100%;" [style.height.px]="100+(pageHeight*0.5+20)*(maintainGroups.length%4>0?maintainGroups.length/4+1:maintainGroups.length/4)" >
-        <div class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index" [style.height.px]="pageHeight*0.4" [style.marginLeft.px]="i % 4 ==0 ? 0 :20" (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
-            <div class="maintain-group-info1" [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.04">{{maintainGroup.groupName}}</div>
-            <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.02">
-                <div class="maintain-group-info2">
+    <div *ngIf="!isDetail && selected == 0" class="maintaingroup-scrollbar" style="width:100%; clear:both; overflow-y: auto !important;" [style.height.px]="pageHeight-100">
+        <div class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index" [style.height.px]="pageHeight*0.45" [style.marginLeft.px]="i % 4 ==0 ? 0 :20" (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
+            <div class="maintain-group-info1" [style.height.px]="pageHeight*0.10" [style.paddingTop.px]="pageHeight*0.045">{{maintainGroup.groupName}}</div>
+            <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.019">
+                <div class="maintain-group-info2" style="background-color: #7FDB5C;">
                     已有实例数：{{maintainGroup.instanceCount}}
                 </div>
             </div>
-            <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.02">
-                <div class="maintain-group-info2">
+            <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.019">
+                <div class="maintain-group-info2" style="background-color: #FDD13C;">
                     待审实例数：{{maintainGroup.reviewPendingCount}}
                 </div>
             </div>
-            <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.02">
-                <div class="maintain-group-info2">
+            <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.019">
+                <div class="maintain-group-info2" style="background-color: #F78459;">
                     实例动态数：{{maintainGroup.configRecordCount}}
                 </div>
             </div>
-            <div class="maintain-group-info3" [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.03">管理员：{{maintainGroup.groupManagerTrueName}}</div>
+            <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.019">
+                <div class="maintain-group-info3" style="background-color: #F4F5F6;">
+                    管理员：{{maintainGroup.groupManagerTrueName}}
+                </div>
+            </div>
         </div>
-        <div style="height:100px; width:100%; background:#F0F2F5; float:left;"></div>
+        <div style="height:100px; width:100%; background:#F0F2F5; clear:both;"></div>
     </div>   
     <div *ngIf="selected != 0 && selected != 1" style="height: 82%;">
-        <cmdb-maintain-content [selected]="selected" [isDetail]="isDetail" [maintainGroups]="maintainGroups"></cmdb-maintain-content>
+        <cmdb-maintain-content [pageHeight]="pageHeight" [selected]="selected" [isDetail]="isDetail" [maintainGroups]="maintainGroups"></cmdb-maintain-content>
     </div>
     <div *ngIf="isDetail  && (selected == 0 || selected == 1)" class="divShadow" style="float:left;width:22%;height: 82%;margin-top: 20px;margin-right: 24px; background-color: #ffffff">
         <div style="overflow-y:auto;height:100%;overflow-x:hidden">

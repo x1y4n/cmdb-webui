@@ -1,9 +1,9 @@
 <div *ngIf="!isDetail && selected==1" style="width:100%;">
-  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 100%; background-color:white; margin-top:150px"></div>
+  <div [style.height.px]="pageHeight*0.8" style="width: 98.4%; background-color:white; margin-top:150px"></div>
 </div>
 <!-- 待审批实例模块视图 -->
 <div *ngIf="!isDetail && selected==2" style="width:100%;">
-  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 100%; background-color:#fff; margin-top:150px" (click)="boxPosition($event)" >
+  <div [style.height.px]="pageHeight*0.8" style="width: 98.4%; background-color:#fff; margin-top:150px" (click)="boxPosition($event)" >
     <div class="dropdown" style="background-color:white;height:56px; padding: 11px;position: relative;">
       <div class="pull-left dropdown" (click)="openList()" style="height:34px; border:1px solid rgba(0,0,0,0.2);cursor:pointer; line-height:34px; font-size:16px; color:rgba(0,0,0,0.6);border-radius:4px!important;padding:0 0 0 24px; letter-spacing: 0.23px; width: 235px;"> 
         {{chooseTitle}}
@@ -149,7 +149,7 @@
 
 <!-- 维护动态模块页面 -->
 <div *ngIf="!isDetail && selected==3" style="width:100%;" (click)="boxPosition($event)">
-  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 100%;; margin-top:150px">
+  <div [style.height.px]="pageHeight*0.8" style="width: 98.4%; margin-top:150px">
     <div style="width:274px;float:left;height:100%;background-color:white;position:relative;">
       <div style="width:100%;padding:20px;height:74px;position: relative;">
         <div class="pull-left dropdown" (click)="openList()" style="height:34px; border:1px solid rgba(0,0,0,0.2);cursor:pointer; line-height:34px; font-size:16px; color:rgba(0,0,0,0.6);border-radius:4px!important;padding:0 0 0 24px; letter-spacing: 0.23px; width: 235px;"> 
@@ -336,7 +336,7 @@
 
 <!-- 自动发现模块页面 -->
 <div *ngIf="!isDetail && selected==4" style="width:100%;">
-  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 100%; background-color:white; margin-top:150px">
+  <div [style.height.px]="pageHeight*0.8" style="width: 98.4%; background-color:white; margin-top:150px">
     <div>
       <div style="padding:20px;">
         <input type="text" style="padding-left:10px;width:180px;height:32px;border-radius:4px!important;border:1px solid rgba(0,0,0,.2);" placeholder="请输入搜索关键字">
