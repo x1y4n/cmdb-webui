@@ -23,9 +23,12 @@ export class CmdbLogoComponent implements OnInit {
 
     ngOnInit() {
 
-        this.service.getSize().subscribe(size => {
-            this.flag == 1 ? this.flag = 2 : this.flag = 1
-            console.log('bianhua' + this.flag)
+        this.service.getSizeInTime().subscribe(size => {
+            let logos = document.getElementById("logos")
+            logos.style.width = (this.flag == 1) ? '0px' : '226px'
+            setTimeout(() => {
+                this.flag == 1 ? this.flag = 2 : this.flag = 1
+            }, 0);
         })
         // this.tempWidth = this.width;
         // this.resizeEvent = document.createEvent('Event');
