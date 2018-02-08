@@ -1098,15 +1098,44 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //删除行
     removeModelRow(sel: any) {
+        //如果改行未键入名字 则直接删除
+        if (sel.attributesName == '') {
+            if (this.allOptionData.hasOwnProperty(sel.attributesName)) {
+                delete this.allOptionData[sel.attributesName]
+            }
 
-        if (this.allOptionData.hasOwnProperty(sel.attributesName)) {
-            delete this.allOptionData[sel.attributesName]
+            this.datas.splice(sel['level'] - 1, 1)
+            this.datas.forEach(function (arr, i) {
+                arr['level'] = i + 1
+            })
+        } else {
+            let curThis = this
+            swal({
+                title: '确定删除此属性吗？',
+                text: "属性类型会清空所有该模型实例下的当前属性值，是否确认修改？",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                closeOnConfirm: true,
+                closeOnCancel: true
+            },
+                function (isConfirm: any) {
+                    if (isConfirm) {
+                        if (curThis.allOptionData.hasOwnProperty(sel.attributesName)) {
+                            delete curThis.allOptionData[sel.attributesName]
+                        }
+
+                        curThis.datas.splice(sel['level'] - 1, 1)
+                        curThis.datas.forEach(function (arr, i) {
+                            arr['level'] = i + 1
+                        })
+                    } else {
+                        return
+                    }
+                });
         }
-
-        this.datas.splice(sel['level'] - 1, 1)
-        this.datas.forEach(function (arr, i) {
-            arr['level'] = i + 1
-        })
 
     }
 
@@ -1284,7 +1313,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //选择引用模型 判断refData中有没有这个key
     chooseRef(id: string) {
-        this.attrModuleSel[this.optionName] = id
         for (let ref of this.refData) {
             if (ref.hasOwnProperty(this.optionName)) {
                 ref[this.optionName] = this.attrModuleSel[this.optionName]
@@ -1388,6 +1416,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //拖动
     dragRow(ind: number) {  //起
+        // if(this.showReference||this.showOption){
+        //     toastr["warning"]('请先', "提示：");
+
+        // }
         console.log('drag' + ind)//起的序号
         this.curRowID = ind
     }
