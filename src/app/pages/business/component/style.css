@@ -391,3 +391,27 @@ thead {
     margin: 15px;
     list-style: none;
 }
+
+/* 引用属性浮动框 */
+
+.ref-float {
+    width: 360px;
+    height: 74px;
+    position: absolute;
+    z-index: 9999;
+    padding: 10px;
+    border: 1px solid #96c2f1;
+    background: #eff7ff;
+    box-shadow: #666 0px 0px 10px;
+}
+
+/* 下拉菜单属性浮动框 */
+
+.opt-float {
+    position: absolute;
+    z-index: 9999;
+    padding: 10px;
+    border: 1px solid #96c2f1;
+    background: #eff7ff;
+    box-shadow: #666 0px 0px 10px;
+}

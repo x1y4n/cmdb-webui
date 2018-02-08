@@ -251,7 +251,7 @@
             </div>
             <div>
                 <div class="portlet-body" style="padding:0px">
-                    <div class="table-scrollable" style="border:none">
+                    <div class="table-scrollable" style="border:none;padding-bottom: 68px;">
                         <table class="table table-hover" id="editAttrTab">
                             <thead>
                                 <tr style="text-align:center">
@@ -274,7 +274,7 @@
                                 </tr>
                                 <ng-container *ngFor='let i=index;let row of datas'>
                                     <tr [draggable]="draggable" (drag)='dragRow(i)' (drop)='dropRow(i)' (dragover)='dragoverRow(i)' [style.cursor]="row.attributesName=='名称'?'not-allowed':'move'"
-                                        style="text-align:center">
+                                        style="text-align:center;position:relative">
                                         <td style="width: 35px">
                                             <img style="cursor:pointer;zoom: 42%" title="移除属性" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                         </td>
@@ -283,7 +283,7 @@
                                                 [title]='row.attributesName' (focus)='getPreName(row.attributesName,row.attributesType)'
                                                 (blur)='getCurName(row.attributesName,row.attributesType)' required="required"
                                             /> </td>
-                                        <td>
+                                        <td (mouseleave)='cancelOption()' (mouseenter)='editOptOrRef(row,i)' style="overflow:visible;position:relative">
                                             <select [disabled]="row.attributesName=='名称'" class="input-inline" style="height:25px;width: 80px;" (change)='modChangeOpt(row,i)'
                                                 name='attributesType' [(ngModel)]='row.attributesType'>
                                                 <option value="STRING">短文本</option>
@@ -296,10 +296,30 @@
                                                 <option value="OPTION">下拉菜单</option>
                                                 <option value="REFERENCE">引用</option>
                                             </select>
-                                            <i class="glyphicon glyphicon-edit" [style.visibility]="row.attributesType=='OPTION'||row.attributesType=='REFERENCE'?'visible':'hidden'"
-                                                style="color:#0077D2;width: 20px;cursor: pointer;float: right;margin-top: 4px;"
-                                                (click)='editOptOrRef(row,i)'></i>
-
+                                            <!-- 下拉菜单 -->
+                                            <div class="opt-float" *ngIf='showOption&&rowInd==i'>
+                                                <div style="text-indent: 2%">
+                                                    <span style="font-size:16px">请输入下拉菜单设置值： </span>
+                                                    <input style="width:150px;" placeholder="按回车添加" type="text" name="optionName" [(ngModel)]='options' (keyup.enter)='addOptRow()'
+                                                        required="required" />
+                                                    <!--<i style="cursor:pointer;color:#0077D2;margin-left: 10px;display:inline" class="glyphicon glyphicon-ok"></i>-->
+                                                </div>
+                                                <ul *ngIf='optionEdit!=[]' class="list-unstyled list-inline selected">
+                                                    <li #Opt *ngFor='let opt of optionEdit;let k=index'>
+                                                        <i class="fa fa-remove" (click)='removeOptRow(k)'></i>
+                                                        <span (click)='editOptRow(Opt.value)'>{{opt.value}}</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <!--引用-->
+                                            <!-- <div class="ref-float" *ngIf='true'> -->
+                                            <div class="ref-float" *ngIf='showReference&&rowInd==i'>
+                                                <span style="font-size:16px;position:relative;top: 5px;">请选择引用的模型： </span>
+                                                <select class="input-inline" style="height: 30px;width: 180px;margin-top: 6px;" name="referenceName" (change)='chooseRef() '
+                                                    [(ngModel)]='attrModuleSel[optionName] '>
+                                                    <option *ngFor='let info of allModuleInfo[optionName] ' [value]='info.ModuleID '>{{info.ModuleName}}</option>
+                                                </select>
+                                            </div>
                                         </td>
                                         <td>
                                             <select [disabled]="row.attributesName=='名称'" style="height:25px" class="input-inline" [(ngModel)]='row.attributesGroupID'
@@ -331,44 +351,14 @@
                                             </label>
                                         </td>
                                     </tr>
-                                    <tr style="background-color:#f3f4f6" draggable="false" *ngIf='showFloatTip==i'>
-                                        <!--下拉菜单-->
-                                        <ng-container *ngIf='showOption '>
-                                            <td colspan="7">
-                                                <div style="display:inline-block;width:100%;text-align: left;text-indent: 15%;padding-top:0px">
-                                                    <span style="font-size:16px;position:relative;top:4px">请输入下拉菜单设置值： </span>
-                                                    <input style="margin-left: 10px;width:150px;margin-right:5px" placeholder="按回车添加" type="text" name="optionName" [(ngModel)]='options'
-                                                        (keyup.enter)='addOptRow()' required="required" />
-                                                    <!--<i style="cursor:pointer;color:#0077D2;margin-left: 10px;display:inline" class="glyphicon glyphicon-ok"></i>-->
-                                                </div>
-                                                <ul *ngIf='optionEdit!=[]' class="list-unstyled list-inline selected">
-                                                    <li #Opt *ngFor='let opt of optionEdit;let k=index'>
-                                                        <i class="fa fa-remove" (click)='removeOptRow(k)'></i>
-                                                        <span (click)='editOptRow(Opt.value)'>{{opt.value}}</span>
-                                                    </li>
-                                                </ul>
-                                            </td>
-                                        </ng-container>
-                                        <!--引用-->
-                                        <ng-container *ngIf='showReference'>
-                                            <td colspan="7" style="text-align: left;text-indent: 15%;padding:0px">
-                                                <span style="font-size:16px;position:relative;top: 5px;">请选择引用的模型： </span>
+                                    <!-- <tr style="background-color:#f3f4f6" draggable="false" *ngIf='showFloatTip==i'> -->
+                                    <!--下拉菜单-->
 
-                                                <!-- <div style="position:  relative;top: -16px;">
-                                                    <context-searchmenu [width]="'220px'" [height]="'108'" [data]='allModuleInfo[optionName]' [param2]="'ModuleID'" [doFlag]='doFlag'
-                                                        [selectedDate]='attrModuleSel[optionName]' [param1]="'ModuleName'" (dataSubmit)='chooseRef($event)'></context-searchmenu>
-                                                </div> -->
-                                                <select class="input-inline" style="height: 30px;width: 180px;margin-top: 6px;" name="referenceName" (change)='chooseRef() '
-                                                    [(ngModel)]='attrModuleSel[optionName] '>
-                                                    <option *ngFor='let info of allModuleInfo[optionName] ' [value]='info.ModuleID '>{{info.ModuleName}}</option>
 
-                                                </select>
-                                            </td>
-                                        </ng-container>
-                                        <td style="padding-top:10px">
+                                    <!-- <td style="padding-top:10px">
                                             <button type="button" class="blue-btn" (click)='cancelOption() '> 确定 </button>
                                         </td>
-                                    </tr>
+                                    </tr> -->
                                 </ng-container>
                             </tbody>
                         </table>

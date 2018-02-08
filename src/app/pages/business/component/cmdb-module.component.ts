@@ -223,6 +223,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     attrModuleSel: any = {}
     //引用最终数据
     refData: Array<any> = []
+    //当为引用 下拉菜单时 行数
+    rowInd: number = null
 
     doFlag: Number = Math.random()
 
@@ -1142,13 +1144,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //当下拉框选择下拉菜单时候弹出框编辑选项信息 当选择引用时弹出下拉框
     modChangeOpt(selData: any, ind: number) {
         this.draggable = false
-        if (this.showOption) {
-            toastr["warning"]("请先确定下拉菜单设置值", "提示：");
-            return
-        } else if (this.showReference) {
-            toastr["warning"]("请先确定引用设置值", "提示：");
-            return
-        }
+        this.rowInd = ind
+        // if (this.showOption) {
+        //     toastr["warning"]("请先确定下拉菜单设置值", "提示：");
+        //     return
+        // } else if (this.showReference) {
+        //     toastr["warning"]("请先确定引用设置值", "提示：");
+        //     return
+        // }
         if (selData.attributesName == '') {
             toastr["warning"]("请输入属性名称", "提示：");
             return
@@ -1218,20 +1221,23 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //编辑opt
     editOptOrRef(row: any, ind: number) {
-        this.draggable = false
-        if (this.showOption) {
-            toastr["warning"]("请先确定下拉菜单设置值", "提示：");
-            return
-        } else if (this.showReference) {
-            toastr["warning"]("请先确定引用设置值", "提示：");
+        if (row.attributesType != 'OPTION' && row.attributesType != 'REFERENCE') {
             return
         }
+        this.rowInd = ind
+        this.draggable = false
+        // if (this.showOption) {
+        //     toastr["warning"]("请先确定下拉菜单设置值", "提示：");
+        //     return
+        // } else if (this.showReference) {
+        //     toastr["warning"]("请先确定引用设置值", "提示：");
+        //     return
+        // }
         if (row.attributesType == 'OPTION') {
             this.showFloatTip = ind
             this.typeName = '下拉菜单'
             this.options = ''
             this.optionName = row.attributesName
-            // this.cancelOption()
             this.showReference = false
             this.showOption = true
             this.optionEdit = []
