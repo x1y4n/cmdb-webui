@@ -132,6 +132,9 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     @Output()
     navTog: EventEmitter<any> = new EventEmitter<any>()
 
+    // 显示文字 滑动收缩美观问题
+    showSpan: boolean = true
+
     @Input()
     url: string
     @Input()
@@ -143,11 +146,21 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     //nav  show or not 
     //nav收缩通知echarts resize
     navToggle(flag: boolean) {
-        this.navTog.emit(flag)
+        this.CmdbService.setSizeInTime(Math.random().toString())
+        this.showSpan = !flag ? false : true
+        let nav1 = document.getElementById("nav1");
+        let preUl = document.getElementById("preUl")
+        nav1.style.width = flag ? '226px' : '0px'
+        preUl.style.width = flag ? '226px' : '0px'
         setTimeout(() => {
+            this.navTog.emit(flag)
             this.navShowOrNot = flag
-            this.CmdbService.setSize(Math.random().toString())
+
         }, 0)
+        setTimeout(() => {
+            //延迟发布给页面 发布的是变化后的值
+            this.CmdbService.setSize(Math.random().toString())
+        }, 400)
     }
 
     //帮助

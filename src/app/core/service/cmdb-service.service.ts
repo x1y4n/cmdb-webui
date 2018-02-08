@@ -19,9 +19,12 @@ export class CmdbService {
     //修改后的用户名
     changeUsername: string = ''
 
-    //发布nav收缩 相应组件订阅
+    //发布nav收缩 相应组件订阅 延迟被发布
     private navSubject: Subject<string> = new Subject()
     private navObservable: Observable<string> = this.navSubject.asObservable()
+    //发布nav收缩 相应组件订阅 立刻被发布
+    private logoSubject: Subject<string> = new Subject()
+    private logoObservable: Observable<string> = this.navSubject.asObservable()
 
 
     //发布当前用户信息 相应组建订阅
@@ -39,6 +42,13 @@ export class CmdbService {
     }
     getSize() {
         return this.navObservable
+    }
+
+    setSizeInTime(size: string) {
+        this.logoSubject.next(size)
+    }
+    getSizeInTime() {
+        return this.logoObservable
     }
 
     setUser(user: string) {
