@@ -151,21 +151,26 @@
     text-align: center;
 }
 .maintain-group-info2{
-    height:38px; 
-    line-height: 38px;
+    height:32px; 
+    line-height: 32px;
     margin: 0 10% 0 10%; 
     padding-left: 8%; 
-    background: #3A88FF; 
-    border-radius: 2px !important; 
+    border-radius: 100px !important; 
     font-family: PingFangSC-Regular; 
     font-size: 16px; 
     color: #FFFFFF;
     letter-spacing: 0.23px; 
 }
 .maintain-group-info3{
+    height:32px; 
+    line-height: 32px;
     font-family: PingFangSC-Regular; 
-    font-size: 14px; 
+    font-size: 16px; 
     color: rgba(0,0,0,0.80);
+    background-color: #F4F5F6;
+    margin: 0 10% 0 10%;
+    padding-left: 8%;
+    border-radius: 100px !important;
     letter-spacing: 0.23px; 
     text-align: center;
 }
@@ -204,4 +209,8 @@
 }
 input,textarea {
     border: 1px solid #c2cad8;
+}
+
+.maintaingroup-scrollbar::-webkit-scrollbar {
+    display:none
 }

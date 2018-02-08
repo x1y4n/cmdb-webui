@@ -67,6 +67,8 @@ export class CmdbMaintainContentComponent implements OnInit {
     endPage: number;
     @Input()
     pageLength: number;
+    @Input()
+    pageHeight: number;
 
     //控制拒绝按钮弹出框的变量
     reject: number;
