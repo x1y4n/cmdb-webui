@@ -2,6 +2,7 @@ import { Component, AfterViewInit, OnInit, Input,Output,EventEmitter, OnChanges,
 // import { GUIDGenerator } from '../../common/guid.generator'
 declare var config:any;
 declare var TopologyEditor: any;
+declare var $: any;
 @Component({
     
     selector: 'zork-topo',
@@ -26,7 +27,9 @@ export class ZorkTopoComponent implements OnInit {
     moduleOrInstance:string;
 
     @Input()
-    indicator:any
+    indicator:any;
+
+    width: number;
 
     ngOnInit() {
         if('instance'==this.moduleOrInstance&&this.topoGraphSelected.consumeGraphID){
@@ -35,6 +38,9 @@ export class ZorkTopoComponent implements OnInit {
         if('module'==this.moduleOrInstance && null != this.topoGraphSelected){
             this.id = 'moduleRelationshipDiv';
         }
+
+        
+        
     }
 
     ngAfterViewInit() {
@@ -45,6 +51,8 @@ export class ZorkTopoComponent implements OnInit {
                     element.removeChild(element.childNodes[0])
                 }
                 var params = {
+                    consumeGraphID: this.topoGraphSelected.consumeGraphID,
+                    groupID: this.topoGraphSelected.groupID,
                     divId: this.id,  //承载页面的Div id
                     viewType:this.type,//显示页面的类型，small，view，edit,new
                     topoGraphSelected: this.topoGraphSelected.topologyJson,//拓扑图信息
@@ -53,6 +61,10 @@ export class ZorkTopoComponent implements OnInit {
                 };
                 this.topologyEditor.init(params);
             }
+            if($(".topo-pic-box")) {
+                this.width = $(".topo-pic-box").height();
+            }
+            
     }
 
     changeSelectedModule(){

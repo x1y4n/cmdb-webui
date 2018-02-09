@@ -72,7 +72,7 @@
         <table class="table table-striped table-hover">
             <thead>
                 <tr style="background-color:#eaeaea">
-                    <th></th>
+                    <th *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)"></th>
                     <th *ngFor='let sel of selName'>{{sel}}</th>
                     <th>操作</th>
                 </tr>
@@ -80,13 +80,14 @@
             <tbody>
                 <tr *ngIf='showSel'>
                     <td style="min-width:64px"><button type="button" class="blue-btn" (click)='select()'> 查询 </button></td>
-                    <td *ngFor='let name of selName'>
-                        <input class="form-control" type="text" name="selData" [(ngModel)]='selData[name]' />
+                     <td *ngFor='let name of selName' [ngStyle]="{'width':name=='更新时间'?'174px':'auto'}">
+                        <input class="form-control search-input" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}" [type]="name=='更新时间'?'date':'text'"
+                            name="selData" [(ngModel)]='selData[name]' />
                     </td>
                     <td></td>
                 </tr>
                 <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' style="cursor: pointer;" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
-                    <td>
+                    <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID" />
                             <span></span>

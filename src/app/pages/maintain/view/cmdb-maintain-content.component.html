@@ -230,7 +230,7 @@
                 <span></span>
               </label>
             </td>
-            <td style="text-align: center;">0{{i + 1}}</td>
+            <td style="text-align: center;">{{i+1}}</td>
             <!-- <td *ngIf="sel==3"  style="text-align: center;">{{item.memberName}}</td> -->
               <td  *ngIf="sel==1 || sel==2" style="text-align: center;">{{item.instanceName}}</td>
               <td *ngIf="sel==3"  style="text-align: center;">{{item.memberName}}</td>
@@ -242,7 +242,7 @@
             <td *ngIf="sel==2" style="text-align: center;">{{item.content}}</td>
             <td *ngIf="sel==1" style="text-align: center;">{{item.state}}</td>
             <td style="text-align: center; color:#3A88FF" *ngIf="sel==3">
-              <span *ngIf="item.state!=='待审批'">已同意</span>
+              <span *ngIf="item.state!=='待审批'" style="color: balck;">已审核</span>
               <div *ngIf="item.state=='待审批'">
                   <a href="javascript:;" (click)="memberAgree(1, item.memberRecordID)" >同意</a>
                   <span style="padding: 0 3px">|</span>
@@ -281,7 +281,7 @@
                 </a>
               <div *ngIf="detailDescription==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
                 <div style="width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
-                <div [style.bottom.px]="i==6?-44:-44*(5-i)" (click)="flag=false" style="width:600px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
+                <div [style.bottom.px]="i<=4?-28*(9-i):-44" (click)="flag=false" style="width:600px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
                   <div style="width:100%;height:44px;background-color:#0077D2">
                     <a href="javascript:;" class="pull-left" style="height:100%;display:block;color:white;font-size:16px;line-height:44px;padding-left:24px;">{{item.configName}}</a>
                   </div>
