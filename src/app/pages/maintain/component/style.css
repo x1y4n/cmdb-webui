@@ -150,7 +150,11 @@
     letter-spacing: 0.23px; 
     text-align: center;
 }
-.maintain-group-info2{
+.maintain-group-info1:hover {
+    color: #0077D2;
+    cursor: pointer;
+}
+.maintain-group-info2, .maintain-group-info22{
     height:32px; 
     line-height: 32px;
     margin: 0 10% 0 10%; 
@@ -160,6 +164,10 @@
     font-size: 16px; 
     color: #FFFFFF;
     letter-spacing: 0.23px; 
+}
+.maintain-group-info2:hover {
+    box-shadow: 4px 4px 4px rgba(0,0,0,0.80);
+    cursor: pointer;
 }
 .maintain-group-info3{
     height:32px; 

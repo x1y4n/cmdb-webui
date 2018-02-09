@@ -242,7 +242,7 @@
             <td *ngIf="sel==2" style="text-align: center;">{{item.content}}</td>
             <td *ngIf="sel==1" style="text-align: center;">{{item.state}}</td>
             <td style="text-align: center; color:#3A88FF" *ngIf="sel==3">
-              <span *ngIf="item.state!=='待审批'">已同意</span>
+              <span *ngIf="item.state!=='待审批'" style="color: balck;">已审核</span>
               <div *ngIf="item.state=='待审批'">
                   <a href="javascript:;" (click)="memberAgree(1, item.memberRecordID)" >同意</a>
                   <span style="padding: 0 3px">|</span>
