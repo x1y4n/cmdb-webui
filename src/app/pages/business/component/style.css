@@ -1,9 +1,11 @@
-.page-sidebar .page-sidebar-menu>li:hover>a{
-     background-color:rgba(231,231,231,0.75);
-    color:#637185;
+.page-sidebar .page-sidebar-menu>li:hover>a {
+    background-color: rgba(231, 231, 231, 0.75);
+    color: #637185;
 }
+
 /*第二层*/
-.page-sidebar .page-sidebar-menu>li>ul>li>a{
+
+.page-sidebar .page-sidebar-menu>li>ul>li>a {
     text-decoration: none;
     color: #555;
     display: inline-block;
@@ -12,24 +14,29 @@
     padding-bottom: 8px;
     padding-left: 5px;
 }
-.page-sidebar .page-sidebar-menu>li>ul>li>a:hover{
-    background-color:rgba(231,231,231,0.75);
-    color:#637185;
+
+.page-sidebar .page-sidebar-menu>li>ul>li>a:hover {
+    background-color: rgba(231, 231, 231, 0.75);
+    color: #637185;
 }
+
 /*第三层*/
-.page-sidebar .page-sidebar-menu>li>ul>li>ul>li>a{
+
+.page-sidebar .page-sidebar-menu>li>ul>li>ul>li>a {
     width: 70%;
     padding-top: 8px;
-    color: #555;    
+    color: #555;
     padding-bottom: 8px;
     padding-left: 5px;
 }
-.page-sidebar .page-sidebar-menu>li>ul>li>ul>li:hover{
-       background-color:rgba(231,231,231,0.75);
-    color:#637185;
+
+.page-sidebar .page-sidebar-menu>li>ul>li>ul>li:hover {
+    background-color: rgba(231, 231, 231, 0.75);
+    color: #637185;
 }
-.nav-top-font{
-    color: rgba(0,0,0,0.50);
+
+.nav-top-font {
+    color: rgba(0, 0, 0, 0.50);
     letter-spacing: 0.29px;
     border-left: 2px solid #0077D2;
     text-indent: 5px;
@@ -38,13 +45,15 @@
     padding-left: 8px;
     margin-left: 10px;
     margin-top: 16px;
-    margin-bottom: 18px;}
-.nav nav-tabs>li>a{
+    margin-bottom: 18px;
+}
+
+.nav nav-tabs>li>a {
     font-family: PingFangSC-Medium;
 }
 
-button.blue-btn{
-     border: none;
+button.blue-btn {
+    border: none;
     border-radius: 2px !important;
     height: 25px;
     line-height: 25px;
@@ -53,7 +62,7 @@ button.blue-btn{
     color: #FFFFFF;
 }
 
-a.blue-btn{
+a.blue-btn {
     border: none;
     border-radius: 2px !important;
     height: 25px;
@@ -62,40 +71,60 @@ a.blue-btn{
     font-size: 12px;
     color: #FFFFFF;
     padding-top: 4px;
-        margin-right: 4px;
+    margin-right: 4px;
 }
-.selIcon{
-    border:2px #262626 solid;
+
+.selIcon {
+    border: 2px #262626 solid;
 }
-.selRelaIns{
-    border-bottom:2px #0077D2 solid;
+
+.selRelaIns {
+    border-bottom: 2px #0077D2 solid;
 }
-.selectLi{
-    background-color:rgba(208, 208, 208, 0.25);
+
+.selectLi {
+    background-color: rgba(208, 208, 208, 0.25);
 }
-.file-in-btn{
-    width:43px;
-    padding:0px;
-    margin-bottom:0px;
-    margin-right:10px;
-    padding-top:1px
+
+.file-in-btn {
+    width: 43px;
+    padding: 0px;
+    margin-bottom: 0px;
+    margin-right: 10px;
+    padding-top: 1px
 }
-.input-left{
-    min-width:98px;height: 34px;color: white;padding-top: 10px
+
+.input-left {
+    min-width: 98px;
+    height: 34px;
+    color: white;
+    padding-top: 10px
 }
-.input-left2{
-    min-width:118px;height: 34px;color: white;padding-top: 10px
+
+.input-left2 {
+    min-width: 118px;
+    height: 34px;
+    color: white;
+    padding-top: 10px
 }
-.input-left4{
-        background-color: #0077D2;
+
+.input-left4 {
+    background-color: #0077D2;
     border: none;
     height: 34px;
-    float: left;    min-width:118px;height: 34px;color: white;padding-top: 10px
+    float: left;
+    min-width: 118px;
+    height: 34px;
+    color: white;
+    padding-top: 10px
 }
-.input-right{
-    width: 420px;margin-left: -2px
+
+.input-right {
+    width: 420px;
+    margin-left: -2px
 }
-.input-left-span{
+
+.input-left-span {
     float: left;
     padding-left: 0px;
     padding-right: 0px;
@@ -115,37 +144,44 @@ a.blue-btn{
     text-overflow: ellipsis;
     font-size: 16px;
 }
-.input-right2{
-    width: 200px;margin-left: -2px
+
+.input-right2 {
+    width: 200px;
+    margin-left: -2px
 }
-.input-right3{
+
+.input-right3 {
     width: 240px
 }
-.input-ins-right{
+
+.input-ins-right {
     margin-left: 8px;
-    width: 220px;margin-bottom:5px; 
+    width: 220px;
+    margin-bottom: 5px;
     top: -2px
 }
 
-.span-input{
+.span-input {
     margin: 8px
 }
-.legends{
-       margin-bottom: 24px;
+
+.legends {
+    margin-bottom: 24px;
     text-indent: 10px;
     position: relative;
     font-weight: 540;
     height: 38px;
     line-height: 38px;
     border-bottom: #eee 1px solid;
-   background-color:#fafafa;
+    background-color: #fafafa;
 }
-.chooseIcon{
+
+.chooseIcon {
     border: 3px solid #0077D2
 }
 
-.float-option{
-width: 220px;
+.float-option {
+    width: 220px;
     min-height: 140px;
     border: 1px solid #0077D2;
     background-color: white;
@@ -155,32 +191,36 @@ width: 220px;
     margin-top: -34px;
     margin-left: 122px;
 }
-.float-title{
+
+.float-title {
     width: 100%;
     height: 30px;
     background-color: #0077D2;
     color: white;
     line-height: 30px
 }
-td{
+
+td {
     min-width: 80px;
     max-width: 110px;
-    text-align:center;
+    text-align: center;
     word-break: keep-all;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.table-scrollable th{
-    min-width: 80px;    
+
+.table-scrollable th {
+    min-width: 80px;
     max-width: 118px;
     word-break: keep-all;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;   
-    text-align:center;
+    text-overflow: ellipsis;
+    text-align: center;
 }
-.rightclick-div{
+
+.rightclick-div {
     position: absolute;
     z-index: 999;
     border: 1px solid #0077D2;
@@ -188,73 +228,108 @@ td{
     background-color: #0077D2;
     color: white;
 }
-.right-div-in{
-        width: 100%;
+
+.right-div-in {
+    width: 100%;
     padding: 5px 10px;
     border-bottom: 1px solid white;
 }
-.iconss{
-    cursor:pointer;zoom: 42%;position: absolute;right:80px;
+
+.iconss {
+    cursor: pointer;
+    zoom: 42%;
+    position: absolute;
+    right: 80px;
 }
-.modal-div{
-       min-height: 200px;
+
+.modal-div {
+    /* min-height: 200px; */
     width: 100%;
     margin-bottom: 24px;
     position: relative;
     background: #FFFFFF;
-    box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);
+    box-shadow: 0px 0px 8px 0 rgba(0, 0, 0, 0.10);
     color: black;
     padding-bottom: 10px;
-    
 }
-.modal-div-title{
-    box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;border: 1px solid rgba(193, 187, 187, 0.31);height: 36px;margin-bottom:10px;line-height: 36px;font-size: larger;
-}
-.modal-title-span{
-    display: inline-block;text-indent: 10px
 
+summary {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    outline: 0;
 }
-.span-tab{
-    display: inline-block;margin: 5px 5px;
-    padding-right:10px
+
+.modal-div-title {
+    box-shadow: 2px 2px 4px 0 rgba(0, 0, 0, 0.10);
+    ;
+    border: 1px solid rgba(193, 187, 187, 0.31);
+    height: 36px;
+    margin-bottom: 10px;
+    line-height: 36px;
+    font-size: larger;
 }
-.span-title{
-    line-height:34px;display: inline-block;font-size: larger;font-weight: 600;padding: 2px 15px 2px 15px;cursor: pointer
+
+.modal-title-span {
+    display: inline-block;
+    text-indent: 10px
 }
-.active-title{
+
+.span-tab {
+    display: inline-block;
+    margin: 5px 5px;
+    padding-right: 10px
+}
+
+.span-title {
+    line-height: 34px;
+    display: inline-block;
+    font-size: larger;
+    font-weight: 600;
+    padding: 2px 15px 2px 15px;
+    cursor: pointer
+}
+
+.active-title {
     border-bottom: 2px solid #0077D2;
-    
 }
-.attr-div{    
+
+.attr-div {
     margin: 15px auto;
 }
-.attr-span-left{
+
+.attr-span-left {
     display: inline-block;
     width: 250px;
     text-align: right;
     font-size: 16px
 }
-.attr-span-right{
+
+.attr-span-right {
     display: inline-block;
     width: 550px;
     text-indent: 5px;
-    font-size: 16px    
+    font-size: 16px
 }
 
 /*模型实例新建修改modal*/
-.ins-modal-span{
-        cursor: pointer;
+
+.ins-modal-span {
+    cursor: pointer;
     font-weight: 600;
     display: inline-block;
     padding: 8px;
     margin-right: 10px;
     font-family: PingFangSC-Regular;
     font-size: 16px;
-    color: rgba(0,0,0,0.80);
+    color: rgba(0, 0, 0, 0.80);
     letter-spacing: 0.23px;
 }
+
 /*细节modal*/
-.detail-modal{
+
+.detail-modal {
     text-align: center;
     margin: 0px auto 24px;
     font-size: medium;
@@ -265,13 +340,15 @@ td{
     box-shadow: 0px 1px 6px 0 rgba(0, 0, 0, 0.15);
     overflow-x: auto
 }
-thead{
+
+thead {
     background: #F9F9F9;
 }
 
 /*模态框关系span*/
-.rela-spans{
-        color: #FFFFFF;
+
+.rela-spans {
+    color: #FFFFFF;
     width: 180px;
     background-color: #0077D2;
     border: 1px solid #0077D2;
@@ -281,9 +358,9 @@ thead{
     display: block;
 }
 
-
 /*新建模型关系模态框*/
-.modal-span-left{
+
+.modal-span-left {
     font-size: 16px;
     width: 120px;
     float: left;
@@ -292,12 +369,12 @@ thead{
     text-align: left;
 }
 
+.selected {
+    margin: 5px 0 0 0;
+    width: 100%
+}
 
-.selected{
-            margin:5px 0 0 0;
-            width: 100%
-        }      
-.selected>li{
+.selected>li {
     background: hsl(219, 100%, 64%);
     color: white;
     margin: 3px;
@@ -305,7 +382,12 @@ thead{
     cursor: pointer;
     float: left;
     display: block;
-        font-size: 12px;
-        }
+    font-size: 12px;
+}
 
-
+.add-list-item {
+    /* 新增分组的li */
+    border-left: none;
+    margin: 15px;
+    list-style: none;
+}

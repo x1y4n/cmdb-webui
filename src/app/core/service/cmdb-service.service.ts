@@ -7,6 +7,7 @@ declare var config: any;
 declare let toastr: any;
 declare let cookie: any;
 declare var $: any;
+declare var swal: any
 @Injectable()
 
 export class CmdbService {
@@ -15,13 +16,15 @@ export class CmdbService {
 
     session: string
 
-
     //修改后的用户名
     changeUsername: string = ''
 
-    //发布nav收缩 相应组件订阅
+    //发布nav收缩 相应组件订阅 延迟被发布
     private navSubject: Subject<string> = new Subject()
     private navObservable: Observable<string> = this.navSubject.asObservable()
+    //发布nav收缩 相应组件订阅 立刻被发布
+    private logoSubject: Subject<string> = new Subject()
+    private logoObservable: Observable<string> = this.navSubject.asObservable()
 
 
     //发布当前用户信息 相应组建订阅
@@ -39,6 +42,13 @@ export class CmdbService {
     }
     getSize() {
         return this.navObservable
+    }
+
+    setSizeInTime(size: string) {
+        this.logoSubject.next(size)
+    }
+    getSizeInTime() {
+        return this.logoObservable
     }
 
     setUser(user: string) {
@@ -109,8 +119,9 @@ export class CmdbService {
     //登陆过期跳转
     loginError(data: any) {
         if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登陆！"}') {
-            toastr["warning"]("登录已过期", "提示：");
+            swal("登陆过期", "请重新登录", "error")
             this.router.navigate(["/", "login"]);
+            toastr.clear([toastr]);
             $('.modal-backdrop').remove();
             return false
         }

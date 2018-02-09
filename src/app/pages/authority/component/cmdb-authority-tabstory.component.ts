@@ -32,7 +32,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
     doShow: Array<boolean> = [true, true]
     //传给table信息 表头 内容
     thData: Array<any> = [{
-        name: '标签姓名',
+        name: '标签名',
         value: 'labelName'
     }, {
         name: '标签规则',
@@ -104,17 +104,33 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
 
     //删除 标签 labelID
     getRemoveRow(datas: any) {
-        if (confirm('确认删除该标签吗？')) {
-            let url = 'authorityLabel/deleteLabel.do?labelID=' + datas.labelID
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data.code == '000000') {
-                    swal("删除成功", "", "success");
-                    this.changes.emit(this.selectKind)
+        let curThis = this
+        swal({
+            title: '确认删除该标签吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'authorityLabel/deleteLabel.do?labelID=' + datas.labelID
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data.code == '000000') {
+                            swal("删除成功", "", "success");
+                            curThis.changes.emit(curThis.selectKind)
+                        } else {
+                            swal("删除失败", data.message, "error");
+                        }
+                    })
                 } else {
-                    swal("删除失败", data.message, "error");
+                    return
                 }
-            })
-        }
+            });
     }
     //保存 标签
     saveLabel() {

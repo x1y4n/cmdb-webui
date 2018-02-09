@@ -76,6 +76,7 @@ export class TopoMainComponent implements OnInit {
     getConsumeGraphList(){
         if(this.selected !== 2) {
             this.topoGraphs = null;
+<<<<<<< .mine
             let ngthis = this;
             console.log(this.level)
             let pageNum
@@ -103,6 +104,35 @@ export class TopoMainComponent implements OnInit {
         }else {
             this.getMaintainGroupList()
         }
+=======
+        $.ajax({
+            type: 'POST',
+            xhrFields:{withCredentials:true},
+            // url: config.webServer+'consumeGraph/queryConsumeGraph.do',
+            url: config.webServer+'consumeGraph/getConsumeGraphList.do',
+            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":7 },
+            success: function (data:any) {
+                if(data.data.code="000000"){
+                ngthis.topoGraphs = data.data.resultSet;
+                ngthis.endPage=ngthis.pageLength = ngthis.topoGraphs.length;
+                }
+                ngthis.keywords = '';
+            },
+            dataType: 'json'
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+>>>>>>> .theirs
     }
 
     //新增一条拓扑图信息
@@ -258,7 +288,8 @@ export class TopoMainComponent implements OnInit {
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
-            url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+            // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+            url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
             data:{"consumeGraphID":consumeGraphID},
             dataType:'json',
             success:function(data:any){

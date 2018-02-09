@@ -99,6 +99,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     ulShowF2: number = 0
     //传选中模型id给子
     tabInfos: string = ''
+    maintainGroupString: string = ''
 
     // currentList: any = [{id:0,name:'零零零'}]
     // currentList2: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'}]
@@ -129,9 +130,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     }
 
     showOrNot(index: number) {
+        this.maintainGroupID = -999;
         if(index == 0 || index == 1){
-            this.getTree();
             if(index == 0) {
+                this.getTree();
                 this.isMaintainGroupManager = false;
                 this.checkAdmin();
                 this.getMaintainGroupList();
@@ -139,6 +141,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }
         this.selected = index;
         if(this.selected == 1){
+            this.getTree();
             this.maintainGroupID = this.maintainGroups[0].maintainGroupID;
             this.isMaintainGroupManager = false;
             this.checkAdmin();
@@ -147,6 +150,15 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             this.checkGroupMember();
             this.isDetail = false;
         }
+    }
+    getMaintainGroupString() {
+        this.maintainGroupString = '';
+        for(let maintainGroup of this.maintainGroups) {
+            if(maintainGroup.inThisGroup) {
+                this.maintainGroupString += maintainGroup.maintainGroupID + ',';
+            }
+        }
+        this.maintainGroupString.substring(0,this.maintainGroupString.lastIndexOf(',') - 1);
     }
     getMaintainGroupList() {
         let ngthis = this;
@@ -157,7 +169,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 ngthis.maintainGroups =  data['data'].resultSet;
                 ngthis.selected = 0;
                 ngthis.isDetail = false;
-                this.keyword = '';
+                this.getMaintainGroupString();
+                // this.keyword = '';
             }else {
                 toastr["error"](data['message'], "维护组管理")
             }
@@ -197,7 +210,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         if(this.selectUserList.length>0){
             for(let i in tempUserList) {
                 for(let j in this.selectUserList) {
-                    if(tempUserList[i].id == this.selectUserList[j].id || tempUserList[i].id == this.selectManagerList[0].id) {
+                    if(tempUserList[i].id == this.selectUserList[j].id || (this.selectManagerList.length > 0 && tempUserList[i].id == this.selectManagerList[0].id)) {
                         tempUserList.splice(Number(i), 1, {id:null, name:null});
                     }
                 }
@@ -394,6 +407,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
+                        $('#addMaintainGroupModal').modal('toggle');
                         toastr["success"]("新建维护组成功", "新建维护组");
                     }else {
                         toastr["error"](data['message'], "新建维护组")
@@ -407,6 +421,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
+                        $('#addMaintainGroupModal').modal('toggle');
                         toastr["success"]("维护组修改成功", "维护组管理");
                     }else {
                         toastr["error"](data['message'], "维护组管理")
@@ -427,6 +442,20 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }else{
             this.isDetail = true;
         }
+    }
+    //进入对应维护组待审实例列表页面
+    showReviewList(groupID: number, isGroupManager: boolean) {
+        this.maintainGroupID = groupID;
+        this.isMaintainGroupManager = isGroupManager;
+        this.selected = 2;
+        this.isDetail = false;
+    }
+    //进入维护组实例动态详情页面
+    showConfigRecordList(groupID: number, isGroupManager: boolean) {
+        this.maintainGroupID = groupID;
+        this.isMaintainGroupManager = isGroupManager;
+        this.selected = 3;
+        this.isDetail = false;
     }
     //判断当前用户是否超级管理员
     checkAdmin() {
@@ -460,7 +489,14 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     //获取模型组列表/根据关键字搜索    
     getTree(tabKeyword?: string) {
         (tabKeyword == '' || tabKeyword == undefined) ? this.tabKeyword = '' : this.tabKeyword = tabKeyword;
-        let url = 'module/getModuleLsit.do?keyword=' + this.tabKeyword
+        let maintainGrouoID = '';
+        if(this.selected == 0) {
+            maintainGrouoID = this.maintainGroupID + '';
+        }
+        if(this.selected == 1) {
+            maintainGrouoID = this.maintainGroupString;
+        }
+        let url = 'module/getModuleLsit.do?keyword=' + this.tabKeyword + '&maintainGroupID=' + maintainGrouoID;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
@@ -547,6 +583,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     goBack(isDetail: boolean) {
         this.isDetail = isDetail;
         this.isGroupMember = false;
+        this.maintainGroupID = -999;
+        this.getMaintainGroupList();
     }
     getSelectManagerList(currentList: any) {
         this.selectManagerList = currentList;

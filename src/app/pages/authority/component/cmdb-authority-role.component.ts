@@ -122,7 +122,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         }
         this.showOrNot(1)
         this.showTree()
-
+        this.curUserID = this.CmdbService.getUserID()
     }
     ngOnChanges() {
         this.allUser = []
@@ -576,17 +576,33 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             param = 'ralationshipGroupID'
             tip = '关系组'
         }
-        if (confirm('确认移除该' + tip)) {
-            let url = 'authorityRole/removeAuthorityFromRole.do?'
-            let params = 'roleID=' + this.role.roleID + '&type=' + type + '&arrayID=' + datas[param]
-            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                if (data.code == '000000') {
-                    swal("移除成功", "", "success");
-                    this.changes.emit(this.role)
+        let curThis = this
+        swal({
+            title: '确认移除该' + tip + '?',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'authorityRole/removeAuthorityFromRole.do?'
+                    let params = 'roleID=' + curThis.role.roleID + '&type=' + type + '&arrayID=' + datas[param]
+                    curThis.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                        if (data.code == '000000') {
+                            swal("移除成功", "", "success");
+                            curThis.changes.emit(curThis.role)
+                        } else {
+                            swal("移除失败", data.message, "error")
+                        }
+                    })
                 } else {
-                    swal("移除失败", data.message, "error")
+                    return
                 }
-            })
-        }
+            });
     }
 }

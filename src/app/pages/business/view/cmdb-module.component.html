@@ -352,23 +352,20 @@
                                         <!--引用-->
                                         <ng-container *ngIf='showReference'>
                                             <td colspan="7" style="text-align: left;text-indent: 15%;padding:0px">
-                                                <span style="font-size:16px;position:relative;top: 16px;">请选择引用的模型： </span>
+                                                <span style="font-size:16px;position:relative;top: 5px;">请选择引用的模型： </span>
 
-                                                <div style="position:  relative;top: -16px;">
+                                                <!-- <div style="position:  relative;top: -16px;">
                                                     <context-searchmenu [width]="'220px'" [height]="'108'" [data]='allModuleInfo[optionName]' [param2]="'ModuleID'" [doFlag]='doFlag'
                                                         [selectedDate]='attrModuleSel[optionName]' [param1]="'ModuleName'" (dataSubmit)='chooseRef($event)'></context-searchmenu>
-                                                </div>
-
-
-                                                <!--
-                                                <select class="input-inline" style="height: 30px;width: 180px;margin-top: 6px" name="referenceName" (change)='chooseRef() '
+                                                </div> -->
+                                                <select class="input-inline" style="height: 30px;width: 180px;margin-top: 6px;" name="referenceName" (change)='chooseRef() '
                                                     [(ngModel)]='attrModuleSel[optionName] '>
-                    <option *ngFor='let info of allModuleInfo[optionName] '  [value]='info.ModuleID '>{{info.ModuleName}}</option>
-                </select>-->
+                                                    <option *ngFor='let info of allModuleInfo[optionName] ' [value]='info.ModuleID '>{{info.ModuleName}}</option>
 
+                                                </select>
                                             </td>
                                         </ng-container>
-                                        <td style="padding-bottom:0px;padding-top:10px">
+                                        <td style="padding-top:10px">
                                             <button type="button" class="blue-btn" (click)='cancelOption() '> 确定 </button>
                                         </td>
                                     </tr>
@@ -397,6 +394,11 @@
                     <div class="mt-element-list" style="width:48%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
                         <div class="mt-list-container list-simple ext-1">
                             <ul>
+                                <li class="add-list-item" style="border-left: none">
+                                    <span>
+                                        <a class="btn blue-btn" (click)='addAttrGroup() '>添加属性分组</a>
+                                    </span>
+                                </li>
                                 <li *ngFor='let group of attrGroup' style="border-left: none;cursor:pointer" [ngClass]="{'selectLi ':selGp == group.attributesGroupID}"
                                     class="mt-list-item" (click)='changeGp(group.attributesGroupID) ' [value]='group.attributesGroupID '>
                                     <span> {{group.attributesGroupName}}
@@ -404,12 +406,6 @@
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group) '></i></span>-->
                                         <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delAGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                         <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editAGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
-                                    </span>
-                                </li>
-                                <li class="mt-list-item" style="border-left: none">
-                                    <span>
-                                        <a style="text-decoration: none;font-size: small;border: 1px solid;padding: 4px;font-weight: 500;background-color: #0077D2;color:  white;"
-                                            (click)='addAttrGroup() '>添加属性分组</a>
                                     </span>
                                 </li>
                                 <li *ngIf='newAttrGroup'>
@@ -461,6 +457,11 @@
                     <div class="mt-element-list" style="width:48%;border:#0077D2 1px solid;height:400px;float:left;overflow-y:auto;overflow-x:hidden">
                         <div class="mt-list-container list-simple ext-1">
                             <ul>
+                                <li class="add-list-item" style="border-left: none">
+                                    <span>
+                                        <a class="btn blue-btn" (click)='addRelaGroup() '>添加关系分组</a>
+                                    </span>
+                                </li>
                                 <li *ngFor='let group of allRelaGroup' style="border-left: none;cursor:pointer" [ngClass]="{'selectLi ':selRelaGp == group.ralationshipGroupID}"
                                     class="mt-list-item" (click)='changeRelaGp(group.ralationshipGroupID) ' [value]='group.ralationshipGroupName '>
                                     <span> {{group.ralationshipGroupName}}
@@ -468,12 +469,6 @@
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group) '></i></span>-->
                                         <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delRGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                         <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editRGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
-                                    </span>
-                                </li>
-                                <li class="mt-list-item" style="border-left: none">
-                                    <span>
-                                        <a style="text-decoration: none;font-size: small;border: 1px solid;padding: 4px;font-weight: 500;background-color: #0077D2;color:  white;"
-                                            (click)='addRelaGroup() '>添加关系分组</a>
                                     </span>
                                 </li>
                                 <li *ngIf='newRelaGroup'>
@@ -757,19 +752,19 @@
                     <!--属性-->
                     <ng-container *ngIf='newModInsFlag==1 '>
                         <div style="height: 522px;width:100%;overflow-y:auto">
-                            <div *ngFor='let group of attrGroup ' class="modal-div">
-                                <div style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;">
+                            <details *ngFor='let group of attrGroup ' class="modal-div" open>
+                                <summary style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;">
                                     <span style="line-height:34px;font-size: medium;">{{group.attributesGroupName}}</span>
-                                </div>
-                                <ng-container *ngFor='let row of nextAttrData '>
+                                </summary>
+                                <content *ngFor='let row of nextAttrData '>
                                     <ng-container [ngSwitch]="row.attributesGroupName">
                                         <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
                                             <span class="attr-span-left">{{row.attributesName}}:</span>
                                             <span class="attr-span-right">{{insAttrData[row.attributesName]}}</span>
                                         </div>
                                     </ng-container>
-                                </ng-container>
-                            </div>
+                                </content>
+                            </details>
                         </div>
                     </ng-container>
                     <!--关系-->

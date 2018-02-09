@@ -238,7 +238,7 @@ demo.Util = {
         var imageName = demo.Util.getImageName(url);
         registeredImages.push(imageName);
         image.onload = function () {
-            twaver.Util.registerImage(imageName, image, image.width/2, image.height/2, svg === true);
+            twaver.Util.registerImage(imageName, image, 50, 50, svg === true);
             image.onload = null;
             for (var i = 1; i < views.length; i++) {
                 var view = views[i];

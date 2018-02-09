@@ -72,7 +72,7 @@
         <table class="table table-striped table-hover">
             <thead>
                 <tr style="background-color:#eaeaea">
-                    <th></th>
+                    <th *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)"></th>
                     <th *ngFor='let sel of selName'>{{sel}}</th>
                     <th>操作</th>
                 </tr>
@@ -80,19 +80,20 @@
             <tbody>
                 <tr *ngIf='showSel'>
                     <td style="min-width:64px"><button type="button" class="blue-btn" (click)='select()'> 查询 </button></td>
-                    <td *ngFor='let name of selName'>
-                        <input class="form-control" type="text" name="selData" [(ngModel)]='selData[name]' />
+                     <td *ngFor='let name of selName' [ngStyle]="{'width':name=='更新时间'?'174px':'auto'}">
+                        <input class="form-control search-input" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}" [type]="name=='更新时间'?'date':'text'"
+                            name="selData" [(ngModel)]='selData[name]' />
                     </td>
                     <td></td>
                 </tr>
                 <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' style="cursor: pointer;" (mouseover)='showLabelButton(i)' (mouseleave)='resertLableButton()'>
-                    <td>
+                    <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID" />
                             <span></span>
                         </label>
                     </td>
-                    <td *ngFor='let name of selName'>
+                    <td *ngFor='let name of selName'  [title]='row[name]'>
                         <ng-container *ngIf='name=="标签"'>
                             <div *ngFor='let label of row[name]' style="float: left; height:16px; background: #2D7AFF; margin: 2px; padding: 0 4px 0 4px; border-radius: 8px !important;">
                                 <span style="float: left; height:16px; line-height:16px; text-align:center; font-size: 12px; -webkit-transform: scale(0.84,0.84); transform: scale(0.84,0.84); color: #FFFFFF; letter-spacing: 0.17px; display: block;">{{label['labelName']}}</span>
