@@ -1225,6 +1225,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             return
         }
         this.rowInd = ind
+
         this.draggable = false
         // if (this.showOption) {
         //     toastr["warning"]("请先确定下拉菜单设置值", "提示：");
