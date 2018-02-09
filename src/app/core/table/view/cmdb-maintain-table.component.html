@@ -240,6 +240,6 @@
 </div>
 
 <!--新建编辑模型实例-->
-<div *ngIf="selectedInstanceID!=-10000" class="modal fade draggable-modal" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true" >
+<div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true" >
     <cmdb-instance-modify [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo" (closeModal)="closeEditModal($event)"></cmdb-instance-modify>
 </div>
