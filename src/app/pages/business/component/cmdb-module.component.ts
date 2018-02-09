@@ -1224,7 +1224,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         if (row.attributesType != 'OPTION' && row.attributesType != 'REFERENCE') {
             return
         }
-        this.rowInd = ind
+
         this.draggable = false
         // if (this.showOption) {
         //     toastr["warning"]("请先确定下拉菜单设置值", "提示：");
@@ -1234,6 +1234,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         //     return
         // }
         if (row.attributesType == 'OPTION') {
+            if (this.rowInd == ind && this.showOption) {
+                return
+            }
+            this.rowInd = ind
             this.showFloatTip = ind
             this.typeName = '下拉菜单'
             this.options = ''
@@ -1271,6 +1275,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             })
         } else {
+            if (this.rowInd == ind && this.showReference) {
+                return
+            }
             //编辑ref 显示所有模型名称 查询的情况：
             // 1 新建属性不带id  
             // 2 新建后第二次改动 从refData中取value  
