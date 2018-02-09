@@ -1272,7 +1272,7 @@ demo.Util = {
             }
         }
     },
-    addDbButton(ele, self){
+    addDbButton(ele, self) {
         
         var params = self.params
         console.log(params)
@@ -1302,6 +1302,7 @@ demo.Util = {
             "opacity": "0"
         })
         
+
         
         $(ele).on("click", ".share-topo", function() {
             $.ajax({
@@ -1309,7 +1310,7 @@ demo.Util = {
                 xhrFields:{withCredentials:true},
                 type: "post",
                 data: {
-
+                    inThisGroup: true,
                     pageSize: 9999
                 },
                 success: function(data) {
@@ -1324,22 +1325,36 @@ demo.Util = {
                             right: "0",
                             opacity: "1"
                         }, 500);
-                        var select = "<div style='height: 44px; background-color:rgb(58, 110, 255);width:100%;color:white;font-size:14px;line-height:44px;text-align:center;'>分享</div><div style='padding:20px 10%;width: 100%;'><select id='e9'>" 
+                        var select = "<div style='height: 44px; background-color:rgb(58, 110, 255);width:100%;color:white;font-size:14px;line-height:44px;text-align:center;'>分享至维护组</div><div style='padding:20px 10%;width: 100%;'><select id='e9'>" 
                         for(var i = 0; i < arr.length; i++) {
                             data.push({id: arr[i].maintainGroupID, tag: arr[i].groupName})
                             select += "<option data-id=" + arr[i].maintainGroupID +" value='" + arr[i].maintainGroupID +"'>" + arr[i].groupName + "</option>"
                         }
                         select += "</select></div>" + "<div class='pull-right' style='width:40%;padding:20px 0;'>" + btnBox + "</div>"
                         $(box).html(select);
+                        
                         $("#e9").select2({
                             width: "100%",
                             multiple: true,
-                            
+                            initSelection: function(element, callback) {
+                                var id = [];
+                                var arrlist = arr.filter(function(v, i) {
+                                    return params.groupID.indexOf(v.maintainGroupID) > -1
+                                });
+                                
+                                for(var i = 0; i < arrlist.length; i++) {
+                                    id.push({id: arrlist[i].maintainGroupID, text: arrlist[i].groupName})
+                                }
+                                var data = id
+                                callback(data)
+                            }
                         });
                     }
                 },
                 dataType: "json"
             })
+            // $("#e9").select2("data", id)
+            
         })
 
         $(ele).on("click", ".close-box", function() {
@@ -1350,13 +1365,27 @@ demo.Util = {
             })
         })
         $(ele).on("click", ".send-share-message", function() {
-            var paramID = $("#e9").select2("val")
-            console.log(paramID.toString())
-            $(box).stop().animate({
-                right: "-400"
-            }, 500, function() {
-                $(box).hide()
+            // alert("hehe")
+            var paramID = $("#e9").select2("val");
+            $.ajax({
+                url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
+                type: "post",
+                xhrFields:{withCredentials:true},
+                data: {"consumeGraphID": params.consumeGraphID, "groupID": paramID.join(",")},
+                success: function (e) {
+                    if (e.code == '000000') {
+                        alertMsg('分享成功！');
+                        
+                    }
+                    else alertMsg(e.message);
+
+                },
             })
+            $(box).stop().animate({
+                            right: "-400"
+                        }, 500, function() {
+                            $(box).hide()
+                        })
         })
 
         
@@ -1373,13 +1402,25 @@ demo.Util = {
         })
         
         $(ele).on("click", ".send-publish-message", function() {
-            alert("成功发布id:" + params.divId + ",类型为:" + params.viewType);
+            $.ajax({
+                url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
+                type: "post",
+                xhrFields:{withCredentials:true},
+                data: {"isIssued": 1, "consumeGraphID": params.consumeGraphID},
+                success: function (e) {
+                    if (e.code == '000000') {
+                        alertMsg('发布成功！');
+                        
+                    }
+                    else alertMsg(e.message);
+
+                },
+            })
             $(box).stop().animate({
                 right: "-400"
             }, 500, function() {
                 $(box).hide()
             })
-            
         })
         ele.appendChild(box)
         // $(box)[0].appendChild(buttonDiv)
@@ -1884,8 +1925,11 @@ twaver.Util.ext('TopologyEditor', Object, {
         if("small"==this.params.viewType){
             setTimeout(function () {
                 var networkSize = self.network.getCanvasSize ();
-                var height = document.getElementById(self.params.divId).offsetHeight;
-                var width = document.getElementById(self.params.divId).offsetWidth;
+                if( document.getElementById(self.params.divId) ) {
+                    var height = document.getElementById(self.params.divId).offsetHeight;
+                    var width = document.getElementById(self.params.divId).offsetWidth;
+                }
+                
                 self.network.setZoom(width/networkSize.width>height/networkSize.height?height*0.71/networkSize.height:width*0.71/networkSize.width);
                 self.network.adjustBounds ({x:width*0.05,y:height*0.2,width:width*0.71,height:height*0.71}); 
             }, 100); 
@@ -2306,12 +2350,8 @@ twaver.Util.ext('TopologyEditor', Object, {
         //Change Link Pattern
         demo.Util.addToogleButton(this.toolbar, 'changeLinkPattern', 'changeLinkPattern', self);
 
-        setTimeout(() => {
-            demo.Util.addDbButton(this.toolbar, self)
-        }, 1000)
+        setTimeout(() => { demo.Util.addDbButton(this.toolbar, self) }, 800)
 
-        
-        
         console.log(this.toolbar)
 
         this.editModeBtns.push(demo.Util.addButton(this.toolbar, 'Create Group', 'group_icon', function () { self.createGroup(); }));
@@ -2555,11 +2595,11 @@ twaver.Util.ext('TopologyEditor', Object, {
 				"    <ul class=\"navMenu\" style=\"display:"+displayModuleList+"\">\n" ;
         var tempHtml = '';
             for(var i=0; i < moduleList.length; i++){
-                tempHtml += "<li> <a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span>"+moduleList[i].ParentCategoryName+"("+moduleList[i].Children.length+")</span> <span class=\"arrow\"></span> </a>\n" +
+                tempHtml += "<li> <a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span>"+moduleList[i].ParentCategoryName+"</span> <span class=\"arrow\"></span> </a>\n" +
                             "        <ul class=\"sub-menu\" style=\"font-size: 14px\">\n" ;
                 //以下部分为四层树菜单
                 for(var j=0; j < moduleList[i].Children.length; j++){
-                    tempHtml +=  "<li><a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span class=\"arrow\"></span><span id=\""+moduleList[i].ParentCategoryName+"_"+moduleList[i].Children[j].CategoryID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].CategoryName+"("+moduleList[i].Children[j].Children.length+")</span></a>" +
+                    tempHtml +=  "<li><a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span class=\"arrow\"></span><span id=\""+moduleList[i].ParentCategoryName+"_"+moduleList[i].Children[j].CategoryID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].CategoryName+"</span></a>" +
                             "        <ul class=\"sub-menu\">\n";
                     for(var k=0; k < moduleList[i].Children[j].Children.length; k++){
                         tempHtml +=  "<li><a href=\"javascript:; \" style=\"font-size:14px;\"  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"

@@ -129,12 +129,10 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.displayList = false;
         this.selectAll = 0;
         this.currentPage = 1;
-        this.pageLength = 7;
     }
 
     ngOnChanges() {
         this.currentPage = 1;
-        // alert("hehe")
         if(this.selected == 2) {
             this.chooseTitle = "按照维护组进行筛选";
             this.getDropDownList()
@@ -142,8 +140,6 @@ export class CmdbMaintainContentComponent implements OnInit {
         if(this.selected == 3) {
             this.activeTitle = "按照维护组进行筛选";
             this.chooseActive(1);
-            // this.getActiveList();
-            // this.getDropDownList()
         }
     }
 
@@ -162,7 +158,7 @@ export class CmdbMaintainContentComponent implements OnInit {
 
 
     getDropDownList() {
-        let url = "maintainGroup//getMaintainGroupList.do"
+        let url = "maintainGroup/getMaintainGroupList.do?pageSize=9999"
         if(this.selected) {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
@@ -213,11 +209,12 @@ export class CmdbMaintainContentComponent implements OnInit {
     //
     getGroupList(id:any) {
         let url = "maintainGroup/getConfigReviewList.do";
-        let param = "maintainGroupID=" + id + "&pageSize=6&pageNum=" + this.currentPage;
+        let param = "maintainGroupID=" + id + "&pageSize=10&pageNum=" + this.currentPage;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.instanceList = data.data.resultSet;
-                this.pageLength = data.data.pageCount;
+                var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
+                this.endPage = this.pageLength = pageNum;
             }else { 
                 toastr["error"](data['message'], "维护组管理")
             }
@@ -373,7 +370,6 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.sel = order;
         this.currentPage = 1;
         this.getDropDownList()
-        // this.getActiveList();
     }
 
     getActiveList() {
@@ -387,7 +383,7 @@ export class CmdbMaintainContentComponent implements OnInit {
         if(this.sel == 3) {
             url = "maintainGroup/getMemberReviewList.do";
         }
-        let param =  "maintainGroupID=" + this.maintainGroupID + "&pageSize=5&pageNum=" + this.currentPage ;
+        let param =  "maintainGroupID=" + this.maintainGroupID + "&pageSize=10&pageNum=" + this.currentPage ;
         this.getdata(url, param)
     }
 
@@ -422,7 +418,8 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.stateList = data.data.resultSet;
-                this.pageLength = data.data.pageCount;
+                 var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
+                 this.endPage = this.pageLength = pageNum;
             }else { 
                 toastr["error"](data['message'], "维护组管理")
             }

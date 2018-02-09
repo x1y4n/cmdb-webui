@@ -51,6 +51,8 @@ export class ZorkTopoComponent implements OnInit {
                     element.removeChild(element.childNodes[0])
                 }
                 var params = {
+                    consumeGraphID: this.topoGraphSelected.consumeGraphID,
+                    groupID: this.topoGraphSelected.groupID,
                     divId: this.id,  //承载页面的Div id
                     viewType:this.type,//显示页面的类型，small，view，edit,new
                     topoGraphSelected: this.topoGraphSelected.topologyJson,//拓扑图信息
@@ -59,7 +61,10 @@ export class ZorkTopoComponent implements OnInit {
                 };
                 this.topologyEditor.init(params);
             }
-            this.width = $(".topo-pic-box").height();
+            if($(".topo-pic-box")) {
+                this.width = $(".topo-pic-box").height();
+            }
+            
     }
 
     changeSelectedModule(){
