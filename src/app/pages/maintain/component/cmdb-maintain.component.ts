@@ -394,6 +394,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
+                        $('#addMaintainGroupModal').modal('toggle');
                         toastr["success"]("新建维护组成功", "新建维护组");
                     }else {
                         toastr["error"](data['message'], "新建维护组")
@@ -407,6 +408,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
+                        $('#addMaintainGroupModal').modal('toggle');
                         toastr["success"]("维护组修改成功", "维护组管理");
                     }else {
                         toastr["error"](data['message'], "维护组管理")

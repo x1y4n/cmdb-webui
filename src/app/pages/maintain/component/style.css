@@ -169,7 +169,7 @@
     color: rgba(0,0,0,0.80);
     background-color: #F4F5F6;
     margin: 0 10% 0 10%;
-    padding-left: 8%;
+    /*padding-left: 8%;*/
     border-radius: 100px !important;
     letter-spacing: 0.23px; 
     text-align: center;
