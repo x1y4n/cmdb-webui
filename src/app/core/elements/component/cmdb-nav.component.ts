@@ -144,9 +144,13 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
 
     tabss: Array<any> = []
     //nav  show or not 
+    // nav收缩发给父组件标记
+    @Output()
+    navToggleFlag: EventEmitter<any> = new EventEmitter<any>()
     //nav收缩通知echarts resize
     navToggle(flag: boolean) {
-        this.CmdbService.setSizeInTime(Math.random().toString())
+        //发给logo
+        this.navToggleFlag.emit(Math.random())
         this.showSpan = !flag ? false : true
         let nav1 = document.getElementById("nav1");
         let preUl = document.getElementById("preUl")

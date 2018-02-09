@@ -1,7 +1,6 @@
 import { Component, OnInit, AfterViewInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../service/cmdb-service.service';
-
 declare var $: any;
 declare var echarts: any;
 
@@ -35,6 +34,9 @@ export class CmdbLineComponent implements OnInit, AfterViewInit, OnChanges {
     @Input()
     datas: Array<any> = []
     series: Array<any> = []
+
+    //是否选择
+    selected: any = {}
 
     colors: Array<any> = ['#CF3B36', '#36A0CF', '#3C36CF']
 
@@ -74,7 +76,8 @@ export class CmdbLineComponent implements OnInit, AfterViewInit, OnChanges {
                 trigger: "axis"
             },
             legend: {
-                data: this.legend
+                data: this.legend,
+                selected: this.selected
             },
             grid: {
                 left: '5%',
@@ -140,9 +143,26 @@ export class CmdbLineComponent implements OnInit, AfterViewInit, OnChanges {
             series: this.series
         }
 
+        // let ecConfig = require('echarts/config');
+        // curThis.myChart.on(ecConfig.EVENT.MAP_SELECTED, function (param: any) {
+        //     var selected = param.selected;
+        // })
+
+
+        // curThis.myChart.on('legendselectchanged', function () {
+        //     let arr: Array<any> = []
+        //     for (let len of curThis.legend) {
+        //         arr.push(curThis.option.legend.selected[len])
+        //     }
+        //     // curThis.option.legend.selected.
+        //     if (arr.indexOf(true) == -1) {
+        //         curThis.option.legend.selected[curThis.legend[0]] = true
+        //         curThis.myChart.clear()
+        //         curThis.myChart.setOption(this.option);
+        //     }
+        // })
         curThis.myChart.setOption(this.option);
         this.initFinished = true;
-
     }
 
 
@@ -163,7 +183,8 @@ export class CmdbLineComponent implements OnInit, AfterViewInit, OnChanges {
             this.myChart.resize()
         })
 
-        console.log(this.xData)
+
+
     }
 
     //处理数据
@@ -194,6 +215,9 @@ export class CmdbLineComponent implements OnInit, AfterViewInit, OnChanges {
             return
         } else {
             this.sortData(this.datas)
+        }
+        for (let len of this.legend) {
+            this.selected[len] = true
         }
         this.initChart()
     }
