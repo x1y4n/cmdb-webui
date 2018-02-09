@@ -4,6 +4,7 @@ import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 declare var $: any;
 declare var config: any;
+declare var toastr:any;
 @Component({
     
     selector: 'topo-main',
@@ -53,8 +54,8 @@ export class TopoMainComponent implements OnInit {
         this.level = 1;
         this.deleted = false;
         this.getConsumeGraphList();
+        // this.getMaintainGroupList()
         this.pageHeight = document.documentElement.clientHeight - 80
-
         // 页面监听
         Observable.fromEvent(window, 'resize')
             .debounceTime(100) // 以免频繁处理
@@ -73,23 +74,35 @@ export class TopoMainComponent implements OnInit {
 
     //根据关键字查询满足条件的拓扑图列表
     getConsumeGraphList(){
-        this.topoGraphs = null;
-        let ngthis = this;
-        $.ajax({
-            type: 'POST',
-            xhrFields:{withCredentials:true},
-            url: config.webServer+'consumeGraph/queryConsumeGraph.do',
-            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":7 },
-            success: function (data:any) {
-                if(data.data.code="000000"){
-                    ngthis.endPage = ngthis.pageLength = data.data.pageCount
-                    ngthis.topoGraphs = data.data.resultSet;
-                    // ngthis.endPage = ngthis.topoGraphs.length;
-                }
-                ngthis.keywords = '';
-            },
-            dataType: 'json'
-        });
+        if(this.selected !== 2) {
+            this.topoGraphs = null;
+            let ngthis = this;
+            console.log(this.level)
+            let pageNum
+            if(this.selected == 1) {
+                pageNum = 8;
+            }else {
+                pageNum = 7;
+            }
+            $.ajax({
+                type: 'POST',
+                xhrFields:{withCredentials:true},
+                url: config.webServer+'consumeGraph/getConsumeGraphList.do',
+                data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":pageNum },
+                success: function (data:any) {
+                    // if(data.data.code="000000"){
+                        console.log(data.data)
+                        ngthis.endPage = ngthis.pageLength = data.data.pageCount
+                        ngthis.topoGraphs = data.data.resultSet;
+                        // ngthis.endPage = ngthis.topoGraphs.length;
+                    // }
+                    ngthis.keywords = '';
+                },
+                dataType: 'json'
+            });
+        }else {
+            this.getMaintainGroupList()
+        }
     }
 
     //新增一条拓扑图信息
@@ -109,14 +122,24 @@ export class TopoMainComponent implements OnInit {
         if(this.isSubmit == 0){
             document.getElementById("top_close").click();
             let url:string, data:any;
+            let labelString: string = "";
+            for(let i = 0; i < this.currentLable.length; i++) {
+                if(i == 0) {
+                    labelString += this.currentLable[0].labelName;
+                }else {
+                    labelString += "," + this.currentLable[i].labelName
+                }
+               
+            }
             //提交数据，保存成功后将生成的拓扑图信息返回（与编辑时获取的拓扑图信息相比只有拓扑JSON是空的）
             if(this.consumeGraphID){
                 url = config.webServer+'consumeGraph/modifyConsumeGraph.do';
-                data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription,"topoLable":this.topoLable};
+                data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription,"label":labelString};
                 this.consumeGraphID = null;
             }else{
+                console.log("xia")
                 url = config.webServer+'consumeGraph/addConsumeGraph.do';
-                data = {"consumeGraphName":this.topoName,"description":this.topoDiscription,"topoLable":this.topoLable};
+                data = {"consumeGraphName":this.topoName,"description":this.topoDiscription,"label": labelString};
             }
             $.ajax({
                 type: 'POST',
@@ -134,6 +157,7 @@ export class TopoMainComponent implements OnInit {
                     }else{
                         alert(data.message);
                     }
+                    ngthis.currentLable = []
                 },
                 dataType: 'json'
             });
@@ -144,8 +168,13 @@ export class TopoMainComponent implements OnInit {
     showOrNot(state: number) {
         this.selected = state;
         this.level = state;
+        if(state !== 2) {
+            this.whichSel = 1;
+        }
         this.getConsumeGraphList();
+        console.log(this.level)
     }
+   
 
     //点击编辑按钮
     editTopology(){
@@ -174,11 +203,26 @@ export class TopoMainComponent implements OnInit {
         this.topoName = null;
         this.topoDiscription = null;
         this.editType = editType;
+        this.currentLable = [];
+        this.selectedIndex = 0;
+        this.subCustomLabelList = []
         if(editType=='2'&&null!=topoInfo){
             this.topoName = topoInfo.consumeGraphName;
             // this.topoLable = topoInfo.Lable;
             this.topoDiscription = topoInfo.description;
             this.consumeGraphID = topoInfo.consumeGraphID;
+            if(topoInfo.label !== "") {
+                for(let i = 0; i < topoInfo.label.split(",").length; i++) {
+                    let obj = {}
+                    obj["labelName"] = topoInfo.label.split(",")[i]
+                    this.currentLable.push(obj)
+                }
+                console.log(this.currentLable)
+            }
+            
+        }
+        if(this.selected == 3) {
+            this.getCoustomLableList()
         }
     }
 
@@ -201,6 +245,9 @@ export class TopoMainComponent implements OnInit {
             this.currentPage = event;
             console.log("currentPage="+this.currentPage);
             this.getConsumeGraphList();
+            // if(this.selected == 2) 
+                this.getMaintainGroupList()
+            
         }
         
     }
@@ -227,15 +274,244 @@ export class TopoMainComponent implements OnInit {
     
     ngOnChanges(){
         
-        
     }   
 
-    //新增函数
-    intoConumeList(id: number) {
+
+    //小组新增的代码
+    maintainGroupList: Array<any> = [];
+    getMaintainGroupList() {
+
+        let ngthis = this;
+        $.ajax({
+            url: config.webServer + "maintainGroup/getMaintainGroupList.do",
+            xhrFields:{withCredentials:true},
+            type: "post",
+            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"pageSize":8, "inThisGroup": true},
+            success: function(data: any) {
+                console.log(data.pageCount)
+                ngthis.endPage = ngthis.pageLength = data.data.pageCount;
+                ngthis.maintainGroupList = data.data;
+            },
+            dataType: 'json'
+        })
+    }
+
+    
+
+
+    
+     intoConumeList(id: number) {
         this.whichSel = 2;
+        let ngthis = this;
+        $.ajax({
+            type: 'POST',
+            xhrFields:{withCredentials:true},
+            url: config.webServer+'consumeGraph/getConsumeGraphList.do',
+            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":2,"isDeleted":ngthis.deleted,"pageSize":7,"groupID":id },
+            success: function (data:any) {
+                if(data.data.code="000000"){
+                    ngthis.endPage = ngthis.pageLength = data.data.pageCount
+                    ngthis.topoGraphs = data.data.resultSet;
+                    // ngthis.endPage = ngthis.topoGraphs.length;
+                }
+                ngthis.keywords = '';
+            },
+            dataType: 'json'
+        });
+    }
+    //新增函数
+
+
+
+
+    subCustomLabelDisplay() {
+        console.log(this.subCustomLabelList)        
+        document.getElementById("newLabelInput").focus(); 
+        if(this.subCustomLabelList.length>0){
+            this.subCustomLabelList = [];
+        }else{
+            this.getLabelListByInput(null);
+        }
+        console.log(this.subCustomLabelList)
+        //这是保存
+        // let url = 'consumeGraph/modifyConsumeGraph.do?';
+        // let labelNames = '';
+        // for(let i in this.currentLable){
+        //     if(Number(i)<this.currentLable.length-1){
+        //         labelNames += this.currentLable[i].labelName + ',';
+        //     }else{
+        //         labelNames += this.currentLable[i].labelName;
+        //     }
+        // }
+        // let param = 'label=' + labelNames + "&consumeGraphID="+ this.consumeGraphID
+        // this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+        //     if (data.code == '000000') {
+        //         // this.cancelSetInstanceLabel();
+        //         // this.getInstanceListByGroupID();
+        //         toastr["success"]("保存实例标签成功", "提示：");
+        //     } else {
+        //         toastr["error"](data.message, '提示：');
+        //     }
+        // })
         
     }
 
-    // currentList: Array<any> = ["标签", "小标签", "中标签", "下标签", "BBC", ""]
-       
+    disSelectLabel(index: number) {
+        this.currentLable.splice(index,1);
+        this.getCoustomLableList();
+        this.clearList();
+        
+    }
+
+    getCoustomLableList() {
+        let url =  'authorityLabel/getLabelByLabelGroupID.do'
+        let param = 'labelKind=消费组标签';
+        this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.customLabelList = data['data']
+                this.tempcustomLabelList = [...this.customLabelList]
+                console.log( this.customLabelList, this.tempcustomLabelList)
+            }else {
+                toastr["error"](data['message'], "维护组管理")
+            }
+        })
+    }
+
+    getLabelListByInput(event: any) {
+        if(document.getElementById("subCustomLabelListDiv") && event && event.code){
+            if(event.code == 'ArrowUp' && this.selectedIndex > 0){
+                this.selectedIndex -= 1;
+                document.getElementById("subCustomLabelListDiv").scrollTop -= 25;
+            }else if(event.code == 'ArrowDown' && this.selectedIndex < this.subCustomLabelList.length - 1){
+                this.selectedIndex += 1;
+                document.getElementById("subCustomLabelListDiv").scrollTop += 25;
+            }else if(event.code != 'Enter'){
+                this.selectedIndex = 0;
+                document.getElementById("subCustomLabelListDiv").scrollTop = 0;
+            }   
+        }
+        this.subCustomLabelList = [];
+        this.customLabelList = [...this.tempcustomLabelList];
+        if(this.newLabelName){
+            if(this.newLabelName.indexOf(",") >= 0){
+                this.newLabelName = "";
+                toastr["warning"]("实例标签名禁止使用逗号", "维护组管理");
+                return;
+            }
+            for(let i in this.customLabelList){ 
+                if(this.customLabelList[i].labelName.indexOf(this.newLabelName)>=0){
+                    for(let j in this.currentLable){
+                        if(this.currentLable[j].labelName == this.customLabelList[i].labelName){
+                            this.customLabelList.splice(Number(i),1,"");
+                        }
+                    }
+                }else{
+                    this.customLabelList.splice(Number(i),1,"");
+                }
+            }
+        }else{
+            for(let i in this.customLabelList){
+                for(let j in this.currentLable){
+                    if(this.currentLable[j].labelName == this.customLabelList[i].labelName){
+                        this.customLabelList.splice(Number(i),1,"");
+                    }
+                }
+            }
+        }
+        for(let i in this.customLabelList){
+            if(this.customLabelList[i]){
+                this.subCustomLabelList.push(this.customLabelList[i].labelName);
+            }
+        }
+    }
+
+    resertLastValue() {
+        this.newLabelNameLast = this.newLabelName;
+    }
+
+    removeLastLabel() {
+        if(!this.newLabelName && !this.newLabelNameLast && this.currentLable.length > 0){
+            if(this.currentLable[this.currentLable.length-1].labelKind == '系统标签' || this.currentLable[this.currentLable.length-1].labelKind == '应用标签' ){
+                toastr["warning"]("系统标签和应用标签无法删除！","维护组管理");
+            }else{
+                this.currentLable.splice(this.currentLable.length-1,1);
+            }
+        }
+        this.getLabelListByInput(null);
+        
+    }
+
+    addCoustomLable() {
+        this.isAddLabel = true;
+        for(let i in this.subCustomLabelList){
+            if(this.newLabelName == this.subCustomLabelList[i]){
+                this.selectedIndex = Number(i);
+                this.isAddLabel = false;
+            }
+            if(!this.newLabelName){
+                this.isAddLabel = false;
+            }
+        }
+        if(!this.isAddLabel){
+            this.currentLable.push({"labelName":this.subCustomLabelList[this.selectedIndex],"labelID":"","labelKind":"消费组标签"});
+            this.newLabelName = "";
+            this.getLabelListByInput(null);
+        }else if(this.newLabelName){
+            let url = 'authorityLabel/addLabel.do?'
+            let newLableInfo  = {"description": "",
+                    "labelKind": "消费组标签",
+                    "labelName": this.newLabelName,
+                    "rule": ""}
+            let param = 'labelInfo=' + JSON.stringify(newLableInfo)
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                if (data.code == '000000') {
+                    this.subCustomLabelList.push(this.newLabelName);
+                    this.currentLable.push({"labelName":this.newLabelName,"labelID":"","labelKind":"消费组标签"});
+                    this.tempcustomLabelList.push({"labelName":this.newLabelName,"labelID":"","labelKind":"消费组标签"});
+                    this.newLabelName = "";
+                    this.getLabelListByInput(null);
+                } else {
+                    toastr["error"](data.message, '提示：');
+                }
+            })
+        } 
+        
+    }
+
+    chooseLabelFromList(label: string) {
+        for(let i in this.customLabelList){
+            if(this.customLabelList[i].labelName == label){
+                this.currentLable.push(this.customLabelList[i])
+            }
+        }
+        this.subCustomLabelDisplay();
+    }
+
+    resertSelectedIndex(index: number) {
+        this.selectedIndex = index;
+    }
+    clearList() {
+        this.subCustomLabelList = [];
+    }
+
+    goback() {
+        this.whichSel = 1;
+        // this.selected = 2;
+        console.log("hehe")
+        this.getMaintainGroupList()
+    }
+
+    
+    width: number;
+    newLabelNameLast: string;
+    tempcustomLabelList: Array<any> = []
+    hadChoosedTag: Array<any> = [];
+    subCustomLabelList: Array<any> = [];
+    SelectTagList: boolean = false;
+    selectedIndex: number;
+    addTopolabel: string = ""; 
+    currentLable: Array<any> = [];
+    newLabelName: string;
+    isAddLabel: boolean = true;
+    customLabelList: Array<any> = []
 }
