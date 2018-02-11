@@ -19,6 +19,9 @@ export class PageMainComponent implements OnInit {
 
     userid: string;
 
+    //nav收缩传递标志
+    navToggle: any
+
     //传递navstyle
     navChange: boolean = true
     constructor(private route: ActivatedRoute) {
@@ -29,6 +32,9 @@ export class PageMainComponent implements OnInit {
         this.navChange = navChange
     }
 
+    navToggleFlag(navToggleFlag: any) {
+        this.navToggle = navToggleFlag
+    }
     ngOnInit() {
 
         // this.route.firstChild.params.subscribe(params => {

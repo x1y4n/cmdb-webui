@@ -90,6 +90,9 @@ export class CmdbAuthorityComponent implements OnChanges {
     }, {
         labelKindName: '自定义标签',
         labelKindID: '自定义标签'
+    }, {
+        labelKindName: '消费组标签',
+        labelKindID: '消费组标签'
     }]
     allLabelPars: Array<any> = ['labelKindName', 'labelKindID']
     //当前选中标签分类

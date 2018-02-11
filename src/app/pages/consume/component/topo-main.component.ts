@@ -258,7 +258,8 @@ export class TopoMainComponent implements OnInit {
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
-            url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+            // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+            url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
             data:{"consumeGraphID":consumeGraphID},
             dataType:'json',
             success:function(data:any){

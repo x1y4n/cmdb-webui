@@ -67,6 +67,8 @@ export class CmdbMaintainContentComponent implements OnInit {
     endPage: number;
     @Input()
     pageLength: number;
+    @Input()
+    pageHeight: number;
 
     //控制拒绝按钮弹出框的变量
     reject: number;
@@ -103,8 +105,9 @@ export class CmdbMaintainContentComponent implements OnInit {
     sel: number = 1;
 
     stateList: Array<any>;
-
-    maintainGroupID: any = 1;
+    @Input()
+    groupID: number;
+    maintainGroupID: any;
 
     description: any = "";
 
@@ -146,7 +149,6 @@ export class CmdbMaintainContentComponent implements OnInit {
     pageChange(event:any){
         if(this.currentPage!=event){
             this.currentPage = event;
-            console.log("hehe")
             if(this.selected == 2) {
                 this.getGroupList(this.maintainGroupID);
             }else {
@@ -185,6 +187,20 @@ export class CmdbMaintainContentComponent implements OnInit {
                         
                         this.maintainGroupID = this.allgroupListID(this.groupList);
                         this.getActiveList();
+                    }
+                    if(this.groupID != -999) {
+                        for (let item of this.groupList) {
+                            if(this.groupID == item.maintainGroupID) {
+                                this.getChooseList(this.groupID, item.groupName);
+                                if(this.selected == 2) {
+                                    this.getGroupList([this.groupID]);
+                                }
+                                if(this.selected == 3) {
+                                    this.sel = 2;
+                                    this.getActiveList();
+                                } 
+                            }
+                        }
                     }
                 }else { 
                     toastr["error"](data['message'], "维护组管理")

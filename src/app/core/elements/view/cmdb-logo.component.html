@@ -1,15 +1,10 @@
-<div class="page-logo" [ngStyle]="{'width':flag==1?'226px':'60px'}" style="padding: 0px;height: 62px;background-color:#3A6EFF">
-    <a>
-        <!--<img style="width:150px;height:50px" src="/cmdb-webui/dist/resource/img/logo.svg" />-->
-        <img *ngIf='flag==1' style="width:auto;height:50px;margin:10px;zoom:85%" src="../../../../../src/assets/img/lm/logo+text.png"
-        />
-        <img *ngIf='flag==2' style="width:auto;height:50px;margin:10px;zoom:80%" src="../../../../../src/assets/img/lm/zhongchang logo.png"
-        />
-
-    </a>
-    <!--<div class="menu-toggler sidebar-toggler">
-        <a (click)="toggleLogo()">
-            <img [attr.title]="open == true ? '隐藏' : '显示'" src="/zorkdata/src/assets/layouts/layout/img/sidebar_toggler_icon_darkblue.png">
-        </a>
-    </div>-->
+<div class="page-logo slide-nav" id="logos" style="width:226px;padding: 0px;height: 62px;background-color:#3A6EFF">
+    <div>
+        <img style="height:50px;margin:8px;zoom:85%;width: 78%" src="../../../../../src/assets/img/lm/logo+text.png" />
+    </div>
+</div>
+<div *ngIf='flag==2' class="page-logo" style="width:60px;padding: 0px;height: 62px;background-color:#3A6EFF">
+    <div>
+        <img style="width:auto;height:50px;margin:7px;zoom:85%" src="../../../../../src/assets/img/lm/zhongchang logo.png" />
+    </div>
 </div>

@@ -1,9 +1,9 @@
 <div *ngIf="!isDetail && selected==1" style="width:100%;">
-  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 565px; background-color:white; margin-top:150px"></div>
+  <div [style.height.px]="pageHeight*0.8" style="width: 98.4%; background-color:white; margin-top:150px"></div>
 </div>
 <!-- 待审批实例模块视图 -->
 <div *ngIf="!isDetail && selected==2" style="width:100%;">
-  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 565px; background-color:#fff; margin-top:150px" (click)="boxPosition($event)" >
+  <div [style.height.px]="pageHeight*0.8" style="width: 98.4%; background-color:#fff; margin-top:150px" (click)="boxPosition($event)" >
     <div class="dropdown" style="background-color:white;height:56px; padding: 11px;position: relative;">
       <div class="pull-left dropdown" (click)="openList()" style="height:34px; border:1px solid rgba(0,0,0,0.2);cursor:pointer; line-height:34px; font-size:16px; color:rgba(0,0,0,0.6);border-radius:4px!important;padding:0 0 0 24px; letter-spacing: 0.23px; width: 235px;"> 
         {{chooseTitle}}
@@ -25,7 +25,7 @@
       <div class="pull-right" style="padding: 3px">
         <button class="btn btn-default" (click)="ifAgree(1,paramId)" style="background-color:#2D7AFF;color: white;height: 28px;line-height:1">同意</button>
         <button class="btn btn-default" (click)="ifAgree(0,paramId)" type="button" data-toggle="modal" data-target="#myModal" style="background-color:#2D7AFF;color: white;height: 28px;line-height:1">拒绝</button>
-        <div *ngIf="selected==2" class="modal fade draggable-modal" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div *ngIf="selected==2" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
           <div class="modal-dialog" role="document">
             <div class="modal-content">
               <div class="modal-header" style="background-color: rgb(58, 110, 255)">
@@ -88,7 +88,7 @@
               <span style="padding: 0 3px">|</span>
               <span  type="button" data-toggle="modal" data-target="#myModal" style="color:#337ab7" (click)="ifAgree(0,item.configReviewedID,i)">拒绝</span>
               <!-- Modal -->
-              <div *ngIf="reject==i" class="modal fade draggable-modal" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+              <div *ngIf="reject==i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                 <div class="modal-dialog" role="document">
                   <div class="modal-content">
                     <div class="modal-header" style="background-color: rgb(58, 110, 255)">
@@ -149,7 +149,7 @@
 
 <!-- 维护动态模块页面 -->
 <div *ngIf="!isDetail && selected==3" style="width:100%;" (click)="boxPosition($event)">
-  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 565px;; margin-top:150px">
+  <div [style.height.px]="pageHeight*0.8" style="width: 98.4%; margin-top:150px">
     <div style="width:274px;float:left;height:100%;background-color:white;position:relative;">
       <div style="width:100%;padding:20px;height:74px;position: relative;">
         <div class="pull-left dropdown" (click)="openList()" style="height:34px; border:1px solid rgba(0,0,0,0.2);cursor:pointer; line-height:34px; font-size:16px; color:rgba(0,0,0,0.6);border-radius:4px!important;padding:0 0 0 24px; letter-spacing: 0.23px; width: 235px;"> 
@@ -242,12 +242,12 @@
             <td *ngIf="sel==2" style="text-align: center;">{{item.content}}</td>
             <td *ngIf="sel==1" style="text-align: center;">{{item.state}}</td>
             <td style="text-align: center; color:#3A88FF" *ngIf="sel==3">
-              <span *ngIf="item.state!=='待审批'">已同意</span>
+              <span *ngIf="item.state!=='待审批'" style="color: balck;">已审核</span>
               <div *ngIf="item.state=='待审批'">
                   <a href="javascript:;" (click)="memberAgree(1, item.memberRecordID)" >同意</a>
                   <span style="padding: 0 3px">|</span>
                   <a href="javascript:;" type="button" data-toggle="modal" data-target="#myModal" (click)="memReject(i)">拒绝</a>
-                  <div *ngIf="selected==3 && n===i" class="modal fade draggable-modal" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                  <div *ngIf="selected==3 && n===i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                     <div class="modal-dialog" role="document">
                       <div class="modal-content">
                         <div class="modal-header" style="background-color: rgb(58, 110, 255)">
@@ -336,7 +336,7 @@
 
 <!-- 自动发现模块页面 -->
 <div *ngIf="!isDetail && selected==4" style="width:100%;">
-  <div [style.height.px]="pageHeight*0.5" style="width: 98.4%;height: 565px; background-color:white; margin-top:150px">
+  <div [style.height.px]="pageHeight*0.8" style="width: 98.4%; background-color:white; margin-top:150px">
     <div>
       <div style="padding:20px;">
         <input type="text" style="padding-left:10px;width:180px;height:32px;border-radius:4px!important;border:1px solid rgba(0,0,0,.2);" placeholder="请输入搜索关键字">

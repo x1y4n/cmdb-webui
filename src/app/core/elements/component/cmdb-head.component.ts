@@ -15,11 +15,15 @@ export class CmdbHeadComponent implements OnInit {
     id: any
     userid: any
 
+    //父传递来nav标志
+    @Input()
+    navToggle: any
+
     constructor(private service: CmdbService) {
     }
 
     ngOnInit() {
         this.userid = new Base64().decode(new cookie().getCookieValue("userID"))
-       
+
     }
 }
