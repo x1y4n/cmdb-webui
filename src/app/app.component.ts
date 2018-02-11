@@ -42,14 +42,5 @@ export class AppComponent implements OnInit {
             // let link = ['/main', 160];
             // this.router.navigate(link);
         }
-
-        $(document).on("show.bs.modal", ".modal", function () {
-            $('.draggable-modal').draggable()
-            $('.draggable-modal').css("overflow", "hidden");
-        })
-
-
-
-
     }
 }

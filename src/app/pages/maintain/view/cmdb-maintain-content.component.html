@@ -25,7 +25,7 @@
       <div class="pull-right" style="padding: 3px">
         <button class="btn btn-default" (click)="ifAgree(1,paramId)" style="background-color:#2D7AFF;color: white;height: 28px;line-height:1">同意</button>
         <button class="btn btn-default" (click)="ifAgree(0,paramId)" type="button" data-toggle="modal" data-target="#myModal" style="background-color:#2D7AFF;color: white;height: 28px;line-height:1">拒绝</button>
-        <div *ngIf="selected==2" class="modal fade draggable-modal" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div *ngIf="selected==2" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
           <div class="modal-dialog" role="document">
             <div class="modal-content">
               <div class="modal-header" style="background-color: rgb(58, 110, 255)">
@@ -88,7 +88,7 @@
               <span style="padding: 0 3px">|</span>
               <span  type="button" data-toggle="modal" data-target="#myModal" style="color:#337ab7" (click)="ifAgree(0,item.configReviewedID,i)">拒绝</span>
               <!-- Modal -->
-              <div *ngIf="reject==i" class="modal fade draggable-modal" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+              <div *ngIf="reject==i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                 <div class="modal-dialog" role="document">
                   <div class="modal-content">
                     <div class="modal-header" style="background-color: rgb(58, 110, 255)">
@@ -247,7 +247,7 @@
                   <a href="javascript:;" (click)="memberAgree(1, item.memberRecordID)" >同意</a>
                   <span style="padding: 0 3px">|</span>
                   <a href="javascript:;" type="button" data-toggle="modal" data-target="#myModal" (click)="memReject(i)">拒绝</a>
-                  <div *ngIf="selected==3 && n===i" class="modal fade draggable-modal" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                  <div *ngIf="selected==3 && n===i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                     <div class="modal-dialog" role="document">
                       <div class="modal-content">
                         <div class="modal-header" style="background-color: rgb(58, 110, 255)">

@@ -140,7 +140,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 data: this.series1,
                 itemStyle: {
                     normal: {
-                        color: '#EE4CAD'
+                        color: '#4074F1'
                     }
                 }
             }, {
@@ -152,7 +152,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 data: this.series2,
                 itemStyle: {
                     normal: {
-                        color: '#4074F1'
+                        color: '#EE4CAD'
                     }
                 }
             }]
