@@ -403,6 +403,8 @@ thead {
     border: 1px solid #96c2f1;
     background: #eff7ff;
     box-shadow: #666 0px 0px 10px;
+    top: -2px;
+    left: 100px;
 }
 
 /* 下拉菜单属性浮动框 */
@@ -411,8 +413,11 @@ thead {
     position: absolute;
     z-index: 9999;
     padding: 10px;
+    padding-right: 20px;
     border: 1px solid #96c2f1;
     background: #eff7ff;
     box-shadow: #666 0px 0px 10px;
-    padding-bottom: 28px
+    padding-bottom: 28px;
+    top: -2px;
+    left: 100px;
 }

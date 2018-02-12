@@ -250,7 +250,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         } else if (this.newOrEditData.mobile != '' && !(/^1(3|4|5|7|8)\d{9}$/.test(this.newOrEditData.mobile))) {
             toastr["warning"]('请输入正确手机号码', '提示：');
             return
-        } else if (this.newOrEditData.telphone != '' && !(/([0-9]{3,4}-)?[0-9]{7,8}/.test(this.newOrEditData.telphone))) {
+        } else if (this.newOrEditData.telphone != '' && !(/^(([0\+]\d{2,3}-)?(0\d{2,3})-)(\d{7,8})(-(\d{3,}))?$/.test(this.newOrEditData.telphone))) {
             toastr["warning"]('请输入正确电话', '提示：');
             return
         }

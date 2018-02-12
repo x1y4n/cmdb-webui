@@ -1367,11 +1367,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.allOptionData[this.optionName] = arr
             // 引用
         } else if (this.showReference) {
-            // if (this.attrModuleSel[this.optionName] == '') {
-            //     toastr["warning"]("引用设置值不可为空", "提示：");
-            //     this.showReference = true
-            //     return
-            // }
             this.showReference = false
             console.log(this.refData)
         }
@@ -1394,12 +1389,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         //失去焦点添加拖动
         this.draggable = true
         console.log(curName)
-        // for (let data of this.datas) {
-        //     if (data.attributesName == curName) {
-        //         toastr["warning"]('属性名称不可重复', "提示：");
-        //         return
-        //     }
-        // }
         if (type == 'OPTION') {
             if (this.allOptionData.hasOwnProperty(this.attrPreName)) {
                 let obj: any = {}
@@ -1875,40 +1864,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.doFlag = Math.random()
     }
 
-
-
-
-    //删除模型实例关系list
-    // delIns(id: number) {
-    //     let curThis = this
-    //     swal({
-    //         title: '确定删除此实例吗',
-    //         // text: "You will not be able to recover this imaginary file!",
-    //         type: "warning",
-    //         showCancelButton: true,
-    //         confirmButtonClass: "btn-danger",
-    //         confirmButtonText: "确定",
-    //         cancelButtonText: "取消",
-    //         closeOnConfirm: false,
-    //         closeOnCancel: true
-    //     },
-    //         function (isConfirm: any) {
-    //             if (isConfirm) {
-    //                 let url = 'instance/deleteInstance.do?moduleID' + curThis.tabInfos + '&instanceID=' + id
-    //                 curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
-    //                     if (data['code'] == '000000') {
-    //                         swal("删除实例成功", "", "success");
-    //                     } else {
-    //                         swal("删除失败", data.message, "error");
-    //                     }
-    //                 })
-    //             } else {
-    //                 return
-    //             }
-    //         });
-
-    //     console.log(id)
-    // }
     //保存新建模型实例
     saveInstance(ind: number) {
         let curP = this.selectPage

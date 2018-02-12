@@ -367,12 +367,13 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             this.iconGroupID = tab.imageGroupID
             this.getCategory()
             this.getIconGroup()
+            let index = tab.moduleName.lastIndexOf('(')
             this.modelInfo = {
                 "imageID": tab.imageID,
                 "isUsable": tab.isUsable,
                 "isSystemDefined": tab.isSystemDefined,
                 "moduleNum": tab.moduleNum,
-                "moduleName": tab.moduleName,
+                "moduleName": tab.moduleName.slice(0, index),
                 "moduleID": tab.moduleID,
                 "categoryID": tab.categoryID,
                 "parentID": tab.parentID
@@ -387,6 +388,31 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             }
         }
 
+    }
+
+    //模型编码生成方法
+    modNum() {
+        console.log(this.modelInfo)
+        let url = ''
+        let param = ''
+        if (this.modelInfo['moduleName'] == '') {
+            swal("获取模型编码失败", '请输入模型名称', "error")
+        }
+        if (!this.modelInfo.hasOwnProperty('moduleID')) {
+            //新建
+            url = 'module/getModuleNum.do?'
+            param = 'moduleName=' + this.modelInfo['moduleName']
+        } else {
+            url = 'module/getModuleNum.do?'
+            param = 'moduleName=' + this.modelInfo['moduleName'] + '&moduleID=' + this.modelInfo['moduleID']
+        }
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data.code == '000000') {
+                this.modelInfo['moduleNum'] = data.data
+            } else {
+                swal("获取模型编码失败", data['message'], "error")
+            }
+        })
     }
 
     //验证用户输入

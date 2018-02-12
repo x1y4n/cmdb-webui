@@ -70,6 +70,8 @@ export class CmdbTableComponent implements OnInit {
     selmtID: Array<any> = []
     //所属维护组为多个时
     mainMGroup: Array<any> = []
+    //所选维护组id
+    selMainID: string = ''
     //显示隐藏的div
     mainMDiv: boolean = false
 
@@ -216,9 +218,9 @@ export class CmdbTableComponent implements OnInit {
     //点击认领
     setMaintainGroup() {
         let curThis = this
-        document.addEventListener("click", function () {
-            curThis.mainMDiv = false
-        });
+        // document.addEventListener("click", function () {
+        //     $('#maintain').modal('hide')
+        // });
         if (!this.selmtID || this.selmtID.length == 0) {
             toastr["warning"]('请勾选需要认领的实例', '提示：');
             return
@@ -234,8 +236,7 @@ export class CmdbTableComponent implements OnInit {
             } else if (data['code'] == '000002') {
                 //如果该人属于多个维护组 发请求得到该人所属组信息供选择
                 //先显示隐藏的div
-                this.mainMDiv = true
-                toastr["warning"](data['message'], '提示：');
+                $('#maintain').modal('show')
                 let url2 = 'maintainGroupMember/getMaintainGroup.do'
                 this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
                     if (data['code'] == '000000') {
@@ -243,29 +244,29 @@ export class CmdbTableComponent implements OnInit {
                     }
                 })
             } else {
-                swal("认领失败", data.message, "error");
-                $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
-                this.selmtID = []
+                swal("认领失败", data.message, "error")
             }
         })
     }
 
     //选择所属的维护圈子
     chooseGroup(id: string) {
-        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id
+        this.selMainID = id
+    }
+    //保存所属的维护圈
+    saveGroup() {
+        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + this.selMainID
         let params = 'instanceID=' + this.selmtID
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {
                 swal("认领成功", "", "success");
                 //提醒父组件重新发请求获取数据
-                this.mainMDiv = false
+                $('#maintain').modal('hide')
                 this.uploadFlag.emit(Math.random())
                 this.selmtID = []
-
+                this.selMainID = ''
             } else {
                 swal("认领失败", data.message, "error");
-                $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
-                this.selmtID = []
             }
         })
     }
