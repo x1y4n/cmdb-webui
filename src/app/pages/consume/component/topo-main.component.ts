@@ -76,7 +76,6 @@ export class TopoMainComponent implements OnInit {
     getConsumeGraphList(){
         if(this.selected !== 2) {
             this.topoGraphs = null;
-<<<<<<< .mine
             let ngthis = this;
             console.log(this.level)
             let pageNum
@@ -93,7 +92,7 @@ export class TopoMainComponent implements OnInit {
                 success: function (data:any) {
                     // if(data.data.code="000000"){
                         console.log(data.data)
-                        ngthis.endPage = ngthis.pageLength = data.data.pageCount
+                        ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                         ngthis.topoGraphs = data.data.resultSet;
                         // ngthis.endPage = ngthis.topoGraphs.length;
                     // }
@@ -104,35 +103,6 @@ export class TopoMainComponent implements OnInit {
         }else {
             this.getMaintainGroupList()
         }
-=======
-        $.ajax({
-            type: 'POST',
-            xhrFields:{withCredentials:true},
-            // url: config.webServer+'consumeGraph/queryConsumeGraph.do',
-            url: config.webServer+'consumeGraph/getConsumeGraphList.do',
-            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":7 },
-            success: function (data:any) {
-                if(data.data.code="000000"){
-                ngthis.topoGraphs = data.data.resultSet;
-                ngthis.endPage=ngthis.pageLength = ngthis.topoGraphs.length;
-                }
-                ngthis.keywords = '';
-            },
-            dataType: 'json'
-        });
-
-
-
-
-
-
-
-
-
-
-
-
->>>>>>> .theirs
     }
 
     //新增一条拓扑图信息
@@ -224,7 +194,12 @@ export class TopoMainComponent implements OnInit {
         this.type = 'small';
         this.currentPage = 1;
         this.topoGraphSelected = null;
-        this.getConsumeGraphList();
+        if(this.selected == 2) {
+            this.intoConumeList(this.thisGroupID)
+        }else {
+            this.getConsumeGraphList();
+        }
+        
     }
 
     //重置是否可提交标记
@@ -304,7 +279,6 @@ export class TopoMainComponent implements OnInit {
     
     
     ngOnChanges(){
-        
     }   
 
 
@@ -330,9 +304,10 @@ export class TopoMainComponent implements OnInit {
     
 
 
-    
+    thisGroupID: number;
      intoConumeList(id: number) {
         this.whichSel = 2;
+        this.thisGroupID = id;
         let ngthis = this;
         $.ajax({
             type: 'POST',
@@ -341,7 +316,12 @@ export class TopoMainComponent implements OnInit {
             data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":2,"isDeleted":ngthis.deleted,"pageSize":7,"groupID":id },
             success: function (data:any) {
                 if(data.data.code="000000"){
-                    ngthis.endPage = ngthis.pageLength = data.data.pageCount
+                    if(data.data.pageCount == 0) {
+                        ngthis.endPage = ngthis.pageLength = 1;
+                    }else {
+                        ngthis.endPage = ngthis.pageLength = data.data.pageCount
+                    }
+                   
                     ngthis.topoGraphs = data.data.resultSet;
                     // ngthis.endPage = ngthis.topoGraphs.length;
                 }

@@ -318,7 +318,7 @@ demo.Util = {
         }else {
             src = '../../../../../src/assets/img/toolbar/more.png';
         }
-        var buttonHtml = '<div id=\"'+name+'Div\" style=\"width:25px; height:30px; float:left;\"><img style=\"width:25px; height:30px;\" src=\"'+src+'\"/></div>';
+        var buttonHtml = '<div id=\"'+name+'Div\" style=\"width:25px; height:30px;line-height:30px; float:left;\"><img style=\"width:25px;\" src=\"'+src+'\"/></div>';
         if(!hasImage){
             buttonHtml = '<div id=\"'+name+'Div\" style=\"height:30px; float:left; margin-top:6px; font-family: '+actionType[0]+'; font-size: 14px; color: rgba(0,0,0,0.60);\">'+actionType[0]+'</div>';
             if(actionType == demo.FONT_COLOR || actionType == demo.LINK_COLOR){
@@ -360,9 +360,9 @@ demo.Util = {
                         +'                   \n<ul style="list-style: none; background-color:transparent; margin: 0; padding: 0;">';
                 for(var i = 0; i < actionType.length; i++){
                     if(hasImage){
-                        toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:'+divWidth+'; height:30px; background: white; margin: 0; padding: 0;" onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
-                            +'                       \n<span style="width:30px; height:30px; background: none;  margin: 0; padding: 0; ">'
-                            +'                      \n<img style="width:30px; height:30px; " src="../../../../../src/assets/img/toolbar/'+actionType[i]+name+'.png"/>'
+                        toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:'+divWidth+'; height:30px; line-height:30px;background: white; margin: 0; padding: 0;" onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
+                            +'                       \n<span style="width:30px; height:30px; background: none;  margin: 0; padding-left: 10px; ">'
+                            +'                      \n<img style="width:20px; " src="../../../../../src/assets/img/toolbar/'+actionType[i]+name+'.png"/>'
                             +'                     \n</span>'
                             +'                   \n<span style="background: none;  margin: 0; padding-left: 10px; font-family: PingFangSC-Medium; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                             +'                 \n</li>';
@@ -1332,98 +1332,125 @@ demo.Util = {
                         }
                         select += "</select></div>" + "<div class='pull-right' style='width:40%;padding:20px 0;'>" + btnBox + "</div>"
                         $(box).html(select);
+                        var id = [];
+                        var arrlist = arr.filter(function(v, i) {
+                            return params.groupID.indexOf(v.maintainGroupID) > -1
+                        });
                         
-                        $("#e9").select2({
+                        for(var i = 0; i < arrlist.length; i++) {
+                            id.push(arrlist[i].maintainGroupID)
+                        }
+                        var oMuneIcon = $("#e9").select2({
                             width: "100%",
                             multiple: true,
-                            initSelection: function(element, callback) {
-                                var id = [];
-                                var arrlist = arr.filter(function(v, i) {
-                                    return params.groupID.indexOf(v.maintainGroupID) > -1
-                                });
-                                
-                                for(var i = 0; i < arrlist.length; i++) {
-                                    id.push({id: arrlist[i].maintainGroupID, text: arrlist[i].groupName})
-                                }
-                                var data = id
-                                callback(data)
-                            }
                         });
+                        oMuneIcon.val(id).trigger("change")
                     }
                 },
                 dataType: "json"
             })
-            // $("#e9").select2("data", id)
-            
         })
 
         $(ele).on("click", ".close-box", function() {
-            $(box).stop().animate({
-                right: "-400"
-            }, 500, function() {
+            $(box).stop().animate({ right: "-400"}, 500, function() {
                 $(box).hide()
             })
         })
         $(ele).on("click", ".send-share-message", function() {
             // alert("hehe")
             var paramID = $("#e9").select2("val");
-            $.ajax({
-                url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
-                type: "post",
-                xhrFields:{withCredentials:true},
-                data: {"consumeGraphID": params.consumeGraphID, "groupID": paramID.join(",")},
-                success: function (e) {
-                    if (e.code == '000000') {
-                        alertMsg('分享成功！');
+            // console.log(paramID);
+            swal({
+                title: '确定要分享吗？',
+                // text: "You will not be able to recover this imaginary file!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-info",
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                animation: "slide-from-top",
+                closeOnConfirm: true,
+                closeOnCancel: true
+            },
+                function (isConfirm) {
+                    
+                    console.log(isConfirm)
+                    if(isConfirm) {
+                        $.ajax({
+                            url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
+                            type: "post",
+                            xhrFields:{withCredentials:true},
+                            data: {"consumeGraphID": params.consumeGraphID, "groupID": paramID.join(",")},
+                            success: function (e) {
+                                
+                                console.log(e.code)
+                                console.log("分享成功了")
+                                if (e.code == '000000') {
+                                    swal("分享成功", "请继续操作！", "success");
+                                    console.log("分享成功了")
+                                    // window.setTimeout(reload, 700)
+                                    
+                                } else {
+                                    swal("分享失败", "请继续操作！", "error")
+                                }
+                                $(box).stop().animate({right: "-400"}, 500, function() {
+                                    $(box).hide()
+                                })
+                            },
+                            dataType: "json"
+                        })
+                       
                         
                     }
-                    else alertMsg(e.message);
-
-                },
-            })
-            $(box).stop().animate({
-                            right: "-400"
-                        }, 500, function() {
-                            $(box).hide()
-                        })
+                })
         })
 
         
 
         $(ele).on("click", ".publish-topo", function() {
-            var btnBox = "<div style='height: 44px; background-color:rgb(58, 110, 255);width:100%;color:white;font-size:14px;line-height:44px;text-align:center;'>发布</div>" +
-            "<div><p style='padding-left:10px;font-size:14px;'>是否确认发布？</p><div class='pull-right' style='width:40%;padding:20px 0;'><button class='btn btn-info close-box' data-topoid='topoID' style='height:28px; margin:0 10px;background:#007BD4;line-height: 1'>取消</button>" +
-            "<button  class='btn btn-info send-publish-message' data-topoid='topoID' style='height:28px; background:#007BD4;line-height: 1'>确定</button></div></div>"
-            $(box).html(btnBox);
-            $(box).show().stop().animate({
-                right: "0",
-                opacity: "1"
-            }, 500);
-        })
-        
-        $(ele).on("click", ".send-publish-message", function() {
-            $.ajax({
-                url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
-                type: "post",
-                xhrFields:{withCredentials:true},
-                data: {"isIssued": 1, "consumeGraphID": params.consumeGraphID},
-                success: function (e) {
-                    if (e.code == '000000') {
-                        alertMsg('发布成功！');
+            if($(box)) {
+                $(box).stop().animate({right: "-400"}, 500, function() {
+                    $(box).hide()
+                })
+            }
+           
+            swal({
+                title: '确定要发布吗？',
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                closeOnConfirm: true,
+                closeOnCancel: true
+            },
+                function (isConfirm) {
+                    if(isConfirm) {
+                        $.ajax({
+                            url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
+                            type: "post",
+                            xhrFields:{withCredentials:true},
+                            data: {"isIssued": 1, "consumeGraphID": params.consumeGraphID},
+                            success: function (e) {
+                                if (e.code == '000000') {
+                                    swal("发布成功", "请继续操作！", "success")
+                                } else {
+                                    swal("发布失败", "请继续操作！", "success")
+                                }
+                                $(box).stop().animate({right: "-400"}, 500, function() {
+                                    $(box).hide()
+                                })
+                            },
+                            dataType: "json"
+                        })
                         
+                       
                     }
-                    else alertMsg(e.message);
-
-                },
-            })
-            $(box).stop().animate({
-                right: "-400"
-            }, 500, function() {
-                $(box).hide()
-            })
+                    
+                })
+            
         })
         ele.appendChild(box)
-        // $(box)[0].appendChild(buttonDiv)
         return buttonDiv;
     },
 };
