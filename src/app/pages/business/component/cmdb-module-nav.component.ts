@@ -209,6 +209,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                                     this.selectCateID = modgroup.CategoryID
                                     this.selectParID = group.ParentCategoryID
                                     this.tabChange.emit(this.tabInfos)
+                                    return
                                 }
                             }
                         }
@@ -396,7 +397,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
         let url = ''
         let param = ''
         if (this.modelInfo['moduleName'] == '') {
-            swal("获取模型编码失败", '请输入模型名称', "error")
+            return
         }
         if (!this.modelInfo.hasOwnProperty('moduleID')) {
             //新建

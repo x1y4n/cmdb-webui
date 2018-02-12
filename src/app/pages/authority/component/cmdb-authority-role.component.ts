@@ -122,7 +122,6 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         }
         this.showOrNot(1)
         this.showTree()
-        this.curUserID = this.CmdbService.getUserID()
     }
     ngOnChanges() {
         this.allUser = []

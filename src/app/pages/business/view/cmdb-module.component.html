@@ -251,7 +251,7 @@
             </div>
             <div>
                 <div class="portlet-body" style="padding:0px">
-                    <div class="table-scrollable" style="border:none;padding-bottom: 68px;">
+                    <div class="table-scrollable" style="border:none;padding-bottom: 120px;">
                         <table class="table table-hover" id="editAttrTab">
                             <thead>
                                 <tr style="text-align:center">
@@ -296,7 +296,7 @@
                                                 <option value="OPTION">下拉菜单</option>
                                                 <option value="REFERENCE">引用</option>
                                             </select>
-                                            <!-- 下拉菜单 -->
+                                            <!-- 下拉菜单  -->
                                             <div class="opt-float" *ngIf='showOption&&rowInd==i'>
                                                 <div style="text-indent: 2%">
                                                     <span style="font-size:16px">请输入下拉菜单设置值： </span>
@@ -304,12 +304,14 @@
                                                         required="required" />
                                                     <!--<i style="cursor:pointer;color:#0077D2;margin-left: 10px;display:inline" class="glyphicon glyphicon-ok"></i>-->
                                                 </div>
-                                                <ul *ngIf='optionEdit!=[]' class="list-unstyled list-inline selected">
-                                                    <li #Opt *ngFor='let opt of optionEdit;let k=index'>
-                                                        <i class="fa fa-remove" (click)='removeOptRow(k)'></i>
-                                                        <span (click)='editOptRow(Opt.value)'>{{opt.value}}</span>
-                                                    </li>
-                                                </ul>
+                                                <div style="padding-bottom: 28px;max-height: 120px;    overflow-y: auto;">
+                                                    <ul *ngIf='optionEdit!=[]' class="list-unstyled list-inline selected">
+                                                        <li #Opt *ngFor='let opt of optionEdit;let k=index'>
+                                                            <i class="fa fa-remove" (click)='removeOptRow(k)'></i>
+                                                            <span (click)='editOptRow(Opt.value)'>{{opt.value}}</span>
+                                                        </li>
+                                                    </ul>
+                                                </div>
                                             </div>
                                             <!--引用-->
                                             <!-- <div class="ref-float" *ngIf='true'> -->
