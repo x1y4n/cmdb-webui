@@ -36,10 +36,17 @@
     list-style: none;
     padding: 8px 6px;
     border: 1px solid #eee;
+    text-align: center;
 }
 
 #mainM li:hover {
-    background-color: #ddd;
+    background-color: rgba(0, 119, 210, 0.16);
+    font-weight: bold;
+    box-shadow: 0px 0px 1px #0077D2;
+}
+
+.selMainLi {
+    background-color: rgba(0, 119, 210, 0.4);
     font-weight: bold;
     box-shadow: 0px 0px 1px #0077D2;
 }

@@ -11,7 +11,7 @@
                     <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
                     <form>
                         <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                            <input maxlength="10" #text type="text" (keyup.enter)='searchModel(text.value)' class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
+                            <input maxlength="10" #text type="text" (keyup)='searchModel(text.value)' class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
                                 placeholder="请输入模型名称">
                             <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
                                 <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
@@ -100,9 +100,22 @@
                                             </span>
                                             <span class="input-group-addon input-left4" style="background-color:#0077D2;border: none">模型名称</span>
                                             <input class="form-control input-inline input-right3" style="" placeholder="请输入8位内中英文数字和下划线" type="text" name='moduleName'
-                                                (focus)='flag1=true' (blur)='flag1=false' maxLength="8" [(ngModel)]='modelInfo.moduleName'
-                                                required="required" />
+                                                (blur)='modNum()' maxLength="8" [(ngModel)]='modelInfo.moduleName' required="required"
+                                            />
                                             <!--<span class="span-input" style="display:inline-block;" *ngIf='flag1'>请输入8位内中英文数字和下划线</span>-->
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="input-group" style=" height:  34px">
+                                            <span style="width:20px;height:34px;line-height:34px;float:left">
+                                                <i style="color:red">*</i>
+                                            </span>
+                                            <span class="input-group-addon input-left4" style="background-color:#0077D2;border: none">模型编号</span>
+                                            <input disabled class="form-control input-inline input-right3" [(ngModel)]='modelInfo.moduleNum' type="text" name='moduleNum'
+                                                required="required" />
+                                            <!--<span class="span-input" style="display:inline-block;" *ngIf='flag2'>请输入16位内字母数字和下划线</span>-->
                                         </div>
                                     </td>
                                 </tr>
@@ -171,20 +184,6 @@
                                     <td>
                                         <div class="input-group" style=" height:  34px">
                                             <span style="width:20px;height:34px;line-height:34px;float:left">
-                                                <i style="visibility:hidden">*</i>
-                                            </span>
-                                            <span class="input-group-addon input-left4" style="background-color:#0077D2;border: none">模型编号</span>
-                                            <input class="form-control input-inline input-right3" placeholder="请输入16位内字母数字和下划线" [(ngModel)]='modelInfo.moduleNum' maxLength="16"
-                                                (focus)='flag2=true' (blur)='flag2=false' type="text" name='moduleNum' required="required"
-                                            />
-                                            <!--<span class="span-input" style="display:inline-block;" *ngIf='flag2'>请输入16位内字母数字和下划线</span>-->
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="input-group" style=" height:  34px">
-                                            <span style="width:20px;height:34px;line-height:34px;float:left">
                                                 <i style="color:red">*</i>
                                             </span>
                                             <span class="input-group-addon input-left4" style="background-color:#0077D2;border: none">模型图标</span>
@@ -192,7 +191,7 @@
                                                 <option *ngFor="let groupInfo of iconGroupInfo" [selected]="groupInfo['imageGroupID']==iconGrID" [value]="groupInfo['imageGroupID']">
                                                     {{groupInfo['imageGroupName']}} </option>
                                             </select>
-                                            <span class="span-input" style="display:inline-block;width:200px;position:relative;left: -40px"> 已选择图标：{{this.iconName}} </span>
+                                            <span class="span-input" style="display:inline-block;width: 300px;text-align:  left;"> 已选择图标：{{this.iconName}} </span>
                                         </div>
                                     </td>
                                 </tr>
@@ -200,9 +199,9 @@
                                     <td colspan="4">
                                         <div class="row" style="height:230px;overflow-y:auto;overflow-x:hidden;padding-left:10px;padding-right:5px">
                                             <div *ngFor="let icon of iconInGroup" (click)='chooseIcon(icon.imageID,icon.imageName)' [id]='icon.imageID' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
-                                                style="margin:5px 25px 25px 25px;width:45px;height:45px;border:1px solid #ececec;text-align:center;cursor:pointer">
-                                                <img [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" style="height:43px" [src]="icon.imagePath" />
-                                                <p style="margin:5px auto"> {{icon['imageName']}} </p>
+                                                style="width: 95px;height:45px;border: none;text-align:center;cursor:pointer;">
+                                                <img style="height:43px" [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" [src]="icon.imagePath" />
+                                                <p style="margin:5px auto;width:  100%;"> {{icon['imageName']}} </p>
                                             </div>
                                         </div>
                                     </td>

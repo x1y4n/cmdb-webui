@@ -12,7 +12,7 @@ import { TimelineComponent } from '../../../core/timeline/component/timeline.com
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
 import { CmdbMaintainContentComponent } from './cmdb-maintain-content.component'
 enableProdMode();
-
+declare var swal: any;
 declare var $: any;
 declare var toastr: any;
 declare var config: any;
@@ -44,7 +44,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     //维护组描述
     groupDescription: string;
     //维护组ID
-    maintainGroupID : number = 0;
+    maintainGroupID: number = 0;
     //是否维护组成员
     isGroupMember: boolean = false;
     //编辑或新增维护组标识
@@ -126,13 +126,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.getLabelList();
     }
     ngOnChanges() {
-       
+
     }
 
     showOrNot(index: number) {
         this.maintainGroupID = -999;
-        if(index == 0 || index == 1){
-            if(index == 0) {
+        if (index == 0 || index == 1) {
+            if (index == 0) {
                 this.getTree();
                 this.isMaintainGroupManager = false;
                 this.checkAdmin();
@@ -140,48 +140,48 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             }
         }
         this.selected = index;
-        if(this.selected == 1){
+        if (this.selected == 1) {
             this.getTree();
             this.maintainGroupID = this.maintainGroups[0].maintainGroupID;
             this.isMaintainGroupManager = false;
             this.checkAdmin();
             this.isDetail = true;
-        }else {
+        } else {
             this.checkGroupMember();
             this.isDetail = false;
         }
     }
     getMaintainGroupString() {
         this.maintainGroupString = '';
-        for(let maintainGroup of this.maintainGroups) {
-            if(maintainGroup.inThisGroup) {
+        for (let maintainGroup of this.maintainGroups) {
+            if (maintainGroup.inThisGroup) {
                 this.maintainGroupString += maintainGroup.maintainGroupID + ',';
             }
         }
-        this.maintainGroupString.substring(0,this.maintainGroupString.lastIndexOf(',') - 1);
+        this.maintainGroupString.substring(0, this.maintainGroupString.lastIndexOf(',') - 1);
     }
     getMaintainGroupList() {
         let ngthis = this;
         let url = 'maintainGroup/getMaintainGroupList.do?';
         let param = "keyword=" + this.keyword + "&pageSize=" + 9999;
-        this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
-                ngthis.maintainGroups =  data['data'].resultSet;
+                ngthis.maintainGroups = data['data'].resultSet;
                 ngthis.selected = 0;
                 ngthis.isDetail = false;
                 this.getMaintainGroupString();
                 // this.keyword = '';
-            }else {
+            } else {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
     }
     getUserList() {
-        let url =  'authorityRole/getUserByRoleID.do?'
+        let url = 'authorityRole/getUserByRoleID.do?'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.wholeUserList = data.data;
-            }else {
+            } else {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
@@ -189,85 +189,85 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     getMemberList() {
         this.userList = [];
         let tempUserList = [...this.wholeUserList];
-        if(this.selectManagerList.length>0){
-            for(let i in tempUserList) {
-                for(let j in this.selectManagerList) {
-                    if(tempUserList[i].id == this.selectManagerList[j].id || tempUserList[i].id == this.selectManagerList[0].id) {
-                        tempUserList.splice(Number(i), 1, {id:null, name:null});
+        if (this.selectManagerList.length > 0) {
+            for (let i in tempUserList) {
+                for (let j in this.selectManagerList) {
+                    if (tempUserList[i].id == this.selectManagerList[j].id || tempUserList[i].id == this.selectManagerList[0].id) {
+                        tempUserList.splice(Number(i), 1, { id: null, name: null });
                     }
                 }
             }
         }
-        for(let obj of tempUserList) {
-            if(obj.id != null) {
-                this.userList.push({id: obj.id, name: obj.username});
+        for (let obj of tempUserList) {
+            if (obj.id != null) {
+                this.userList.push({ id: obj.id, name: obj.username });
             }
         }
     }
     getManagerList() {
         this.userListWithoutMember = [];
         let tempUserList = [...this.wholeUserList];
-        if(this.selectUserList.length>0){
-            for(let i in tempUserList) {
-                for(let j in this.selectUserList) {
-                    if(tempUserList[i].id == this.selectUserList[j].id || (this.selectManagerList.length > 0 && tempUserList[i].id == this.selectManagerList[0].id)) {
-                        tempUserList.splice(Number(i), 1, {id:null, name:null});
+        if (this.selectUserList.length > 0) {
+            for (let i in tempUserList) {
+                for (let j in this.selectUserList) {
+                    if (tempUserList[i].id == this.selectUserList[j].id || (this.selectManagerList.length > 0 && tempUserList[i].id == this.selectManagerList[0].id)) {
+                        tempUserList.splice(Number(i), 1, { id: null, name: null });
                     }
                 }
             }
         }
-        for(let obj of tempUserList) {
-            if(obj.id != null) {
-                this.userListWithoutMember.push({id: obj.id, name: obj.username});
+        for (let obj of tempUserList) {
+            if (obj.id != null) {
+                this.userListWithoutMember.push({ id: obj.id, name: obj.username });
             }
         }
     }
     getGroupMemberList() {
         this.allGroupMemberList = [];
-        if(this.selectManagerList.length > 0) {
+        if (this.selectManagerList.length > 0) {
             this.allGroupMemberList.push(this.selectManagerList[0]);
         }
-        for(let obj of this.selectUserList) {
+        for (let obj of this.selectUserList) {
             this.allGroupMemberList.push(obj);
         }
-        for(let i = 0; i < this.selectReviewerList.length; i++) {
+        for (let i = 0; i < this.selectReviewerList.length; i++) {
             let k = 0;
             for (let obj of this.allGroupMemberList) {
-                if(this.selectReviewerList[i].id != obj.id) {
+                if (this.selectReviewerList[i].id != obj.id) {
                     k++;
                 }
             }
-            if(k == this.allGroupMemberList.length) {
-                this.selectReviewerList.splice(i,1);
+            if (k == this.allGroupMemberList.length) {
+                this.selectReviewerList.splice(i, 1);
                 i--;
             }
         }
     }
     getLabelList() {
         let tempList: Array<any> = [];
-        let url =  'authorityLabel/getLabelByLabelGroupID.do'
+        let url = 'authorityLabel/getLabelByLabelGroupID.do'
         let param = 'labelKind=系统标签';
-        this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
-                for(let obj of data['data']) {
+                for (let obj of data['data']) {
                     tempList.push(obj);
                 }
                 param = 'labelKind=应用标签';
-                this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+                this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
-                        for(let obj of data['data']) {
+                        for (let obj of data['data']) {
                             tempList.push(obj);
                         }
                         this.labelList = [];
-                        for(let j in tempList) {
-                            this.labelList.push({id: tempList[j].labelID, name: tempList[j].labelName});
-                        } 
-                    }else {
-                        toastr["error"](data['message'], "维护组管理")
+                        for (let j in tempList) {
+                            this.labelList.push({ id: tempList[j].labelID, name: tempList[j].labelName });
+                        }
+                    } else {
+                        // toastr["error"](data['message'], "维护组管理")
                     }
                 })
-            }else {
-                toastr["error"](data['message'], "维护组管理")
+            } else {
+                // toastr["error"](data['message'], "维护组管理")
             }
         })
     }
@@ -275,7 +275,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.getManagerList();
         this.getMemberList();
         this.getGroupMemberList();
-        if(index != 0) {
+        if (index != 0) {
             this.getLabelList();
         }
     }
@@ -285,32 +285,32 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.selectUserList = [];
         this.selectLabelList = [];
         this.selectReviewerList = [];
-        for(let i in this.maintainGroups){
-            if(this.maintainGroups[i].maintainGroupID == this.maintainGroupID){
+        for (let i in this.maintainGroups) {
+            if (this.maintainGroups[i].maintainGroupID == this.maintainGroupID) {
                 this.isSubmit = 0;
                 //恢复初始值
-                this.selectManagerList = [{id:this.maintainGroups[i].groupManagerID, name:this.maintainGroups[i].groupManagerTrueName}];
-                for(let obj of this.maintainGroups[i].userList) {
-                    this.selectUserList.push({id: obj.id, name: obj.username});
+                this.selectManagerList = [{ id: this.maintainGroups[i].groupManagerID, name: this.maintainGroups[i].groupManagerTrueName }];
+                for (let obj of this.maintainGroups[i].userList) {
+                    this.selectUserList.push({ id: obj.id, name: obj.username });
                 }
                 let tempNum = 0;
                 let tempIsRemovable = true;
-                if(this.maintainGroups[i].labelList) {
-                    for(let j in this.maintainGroups[i].labelList) {
-                        if(this.maintainGroups[i].groupName == this.maintainGroups[i].labelList[j].labelName){
+                if (this.maintainGroups[i].labelList) {
+                    for (let j in this.maintainGroups[i].labelList) {
+                        if (this.maintainGroups[i].groupName == this.maintainGroups[i].labelList[j].labelName) {
                             tempNum = Number(j);
                             tempIsRemovable = false;
                         } else {
                             tempIsRemovable = true;
                         }
-                        this.selectLabelList.push({id: this.maintainGroups[i].labelList[j].labelID, name: this.maintainGroups[i].labelList[j].labelName, isRemovable: tempIsRemovable});
+                        this.selectLabelList.push({ id: this.maintainGroups[i].labelList[j].labelID, name: this.maintainGroups[i].labelList[j].labelName, isRemovable: tempIsRemovable });
                     }
-                    let tempLableList =  [...this.selectLabelList];
+                    let tempLableList = [...this.selectLabelList];
                     this.selectLabelList.splice(tempNum, 1, tempLableList[0]);
                     this.selectLabelList.splice(0, 1, tempLableList[tempNum]);
                 }
-                for(let obj of this.maintainGroups[i].reviewerList) {
-                    this.selectReviewerList.push({id: obj.id, name: obj.username});
+                for (let obj of this.maintainGroups[i].reviewerList) {
+                    this.selectReviewerList.push({ id: obj.id, name: obj.username });
                 }
                 this.groupName = this.maintainGroups[i].groupName;
                 this.groupManagerID = this.maintainGroups[i].groupManagerID;
@@ -321,7 +321,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 this.cIChangeReviewed = this.maintainGroups[i].cIChangeReviewed;
             }
         }
-        if(index == 1){
+        if (index == 1) {
             this.selectManagerList = [];
             this.selectUserList = [];
             this.selectLabelList = [];
@@ -340,54 +340,54 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.refreshMultiSelect(0);
     }
     //刷新多选框
-    refreshMultiSelect(index: number) {       
-        if((!this.newCIReviewed && this.cIChangeReviewed && index == 2) || (this.newCIReviewed && !this.cIChangeReviewed && index == 1) || (!this.newCIReviewed && !this.cIChangeReviewed && index == 0)) {
-            $("#reviewerDiv").css("display","none");
+    refreshMultiSelect(index: number) {
+        if ((!this.newCIReviewed && this.cIChangeReviewed && index == 2) || (this.newCIReviewed && !this.cIChangeReviewed && index == 1) || (!this.newCIReviewed && !this.cIChangeReviewed && index == 0)) {
+            $("#reviewerDiv").css("display", "none");
         } else {
             $("#reviewerDiv").show();
         }
     }
     addMaintainGroup() {
-        if(this.selectManagerList.length > 0){
+        if (this.selectManagerList.length > 0) {
             this.groupManagerID = this.selectManagerList[0].id;
-        } 
-        if(this.groupName && this.groupManagerID){
+        }
+        if (this.groupName && this.groupManagerID) {
             this.isSubmit = 0;
         }
-        if(!this.groupName && this.groupManagerID){
+        if (!this.groupName && this.groupManagerID) {
             this.isSubmit = 1;
             toastr["warning"]("维护组名称不能为空", "维护组管理");
             return;
         }
-        if(this.groupName && !this.groupManagerID){
+        if (this.groupName && !this.groupManagerID) {
             this.isSubmit = 2;
             toastr["warning"]("维护组管理员不能为空", "维护组管理");
             return;
         }
-        if(!this.groupName && !this.groupManagerID){
+        if (!this.groupName && !this.groupManagerID) {
             this.isSubmit = 3;
             toastr["warning"]("维护组名称和管理员不能为空", "维护组管理");
             return;
         }
-        let groupMember = "", label="", reviewer = "";
-        if(this.selectUserList.length>0){
-            for(let i = 0; i<this.selectUserList.length-1; i++){
+        let groupMember = "", label = "", reviewer = "";
+        if (this.selectUserList.length > 0) {
+            for (let i = 0; i < this.selectUserList.length - 1; i++) {
                 groupMember += this.selectUserList[i].id + ",";
             }
-            groupMember += this.selectUserList[this.selectUserList.length-1].id;
+            groupMember += this.selectUserList[this.selectUserList.length - 1].id;
         }
-        if(this.selectLabelList.length>0){
+        if (this.selectLabelList.length > 0) {
             let index = 0;
-            for(let i = 0; i<this.selectLabelList.length-1; i++){
+            for (let i = 0; i < this.selectLabelList.length - 1; i++) {
                 label += this.selectLabelList[i].name + ",";
             }
-            label += this.selectLabelList[this.selectLabelList.length-1].name;
+            label += this.selectLabelList[this.selectLabelList.length - 1].name;
         }
-        if(this.selectReviewerList.length>0 && (this.newCIReviewed || this.cIChangeReviewed)){
-            for(let i = 0; i<this.selectReviewerList.length-1; i++){
+        if (this.selectReviewerList.length > 0 && (this.newCIReviewed || this.cIChangeReviewed)) {
+            for (let i = 0; i < this.selectReviewerList.length - 1; i++) {
                 reviewer += this.selectReviewerList[i].id + ",";
             }
-            reviewer += this.selectReviewerList[this.selectReviewerList.length-1].id;
+            reviewer += this.selectReviewerList[this.selectReviewerList.length - 1].id;
         }
         //拼接对象
         this.maintainGroupInfo["groupName"] = this.groupName;
@@ -400,31 +400,31 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.maintainGroupInfo["cIChangeNotice"] = this.cIChangeNotice ? 1 : 0;
         this.maintainGroupInfo["newCIReviewed"] = this.newCIReviewed ? 1 : 0;
         this.maintainGroupInfo["cIChangeReviewed"] = this.cIChangeReviewed ? 1 : 0;
-        if(this.isSubmit == 0){
-            if(this.isEditGroup == '新建维护组'){
+        if (this.isSubmit == 0) {
+            if (this.isEditGroup == '新建维护组') {
                 let url = 'maintainGroup/addMaintainGroup.do?';
-                let param = "maintainGroupInfo="+JSON.stringify(this.maintainGroupInfo);
-                this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+                let param = "maintainGroupInfo=" + JSON.stringify(this.maintainGroupInfo);
+                this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
                         $('#addMaintainGroupModal').modal('toggle');
-                        toastr["success"]("新建维护组成功", "新建维护组");
-                    }else {
-                        toastr["error"](data['message'], "新建维护组")
+                        swal("保存成功", "", "success");
+                    } else {
+                        swal("保存失败", data.message, "error")
                     }
                 })
             }
-            if(this.isEditGroup == '维护组管理'){
+            if (this.isEditGroup == '维护组管理') {
                 this.maintainGroupInfo["maintainGroupID"] = this.maintainGroupID;
                 let url = 'maintainGroup/modifyMaintainGroup.do?';
-                let param = "maintainGroupInfo="+JSON.stringify(this.maintainGroupInfo);
-                this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+                let param = "maintainGroupInfo=" + JSON.stringify(this.maintainGroupInfo);
+                this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList();
                         $('#addMaintainGroupModal').modal('toggle');
-                        toastr["success"]("维护组修改成功", "维护组管理");
-                    }else {
-                        toastr["error"](data['message'], "维护组管理")
+                        swal("保存成功", "", "success");
+                    } else {
+                        swal("保存失败", data.message, "error")
                     }
                 })
             }
@@ -437,9 +437,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.getTree();
         this.checkGroupMember();
         this.checkAdmin();
-        if(this.isDetail){
+        if (this.isDetail) {
             this.isDetail = false;
-        }else{
+        } else {
             this.isDetail = true;
         }
     }
@@ -459,41 +459,41 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     }
     //判断当前用户是否超级管理员
     checkAdmin() {
-        let url =  'maintainGroup/checkAdmin.do?';
+        let url = 'maintainGroup/checkAdmin.do?';
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                if(data.data['isAdmin'] == true) {
+                if (data.data['isAdmin'] == true) {
                     this.isAdmin = true;
                 } else {
                     this.isAdmin = false;
                 }
-            }else {
+            } else {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
     }
     //判断当前用户是否属于所选维护组成员
     checkGroupMember() {
-        let url =  'maintainGroup/checkGroupMember.do?maintainGroupID=' + this.maintainGroupID;
+        let url = 'maintainGroup/checkGroupMember.do?maintainGroupID=' + this.maintainGroupID;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.isGroupMember = data.data;
-            }else {
+            } else {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
     }
-   
+
 
     //取得资源管理树数据
     //获取模型组列表/根据关键字搜索    
     getTree(tabKeyword?: string) {
         (tabKeyword == '' || tabKeyword == undefined) ? this.tabKeyword = '' : this.tabKeyword = tabKeyword;
         let maintainGrouoID = '';
-        if(this.selected == 0) {
+        if (this.selected == 0) {
             maintainGrouoID = this.maintainGroupID + '';
         }
-        if(this.selected == 1) {
+        if (this.selected == 1) {
             maintainGrouoID = this.maintainGroupString;
         }
         let url = 'module/getModuleLsit.do?keyword=' + this.tabKeyword + '&maintainGroupID=' + maintainGrouoID;
@@ -532,7 +532,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
 
 
 
-//第一层par收缩手撸方法 改变选中样式
+    //第一层par收缩手撸方法 改变选中样式
     togglePar(index: any) {
         if (index == this.selectParID && this.ulShowF1 == 1) {
             this.ulShowF1 = 0
@@ -613,20 +613,20 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
 
     closeMaintainGroup() {
         this.addWindowMask();
-        if(!this.isClickCloseGroup) {
+        if (!this.isClickCloseGroup) {
             this.isClickCloseGroup = true;
         } else {
             this.isClickCloseGroup = false;
         }
     }
     confirmCloseGroup() {
-        let url =  'maintainGroup/closeMaintainGroup.do?maintainGroupID=' + this.maintainGroupID;
+        let url = 'maintainGroup/closeMaintainGroup.do?maintainGroupID=' + this.maintainGroupID;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             this.cancelCloseGroup();
             if (data['code'] == '000000') {
-                toastr["success"]("维护组已关闭", "维护组管理")
-            }else {
-                toastr["error"](data['message'], "维护组管理")
+                swal("关闭成功", "", "success");
+            } else {
+                swal("关闭失败", data.message, "error")
             }
         })
         this.getMaintainGroupList();
@@ -640,7 +640,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         let ngthis = this;
         let mask = '<div id="windowMask" unselectable="on" style="display:display;background:#000;filter:alpha(opacity=10);opacity:0.3;left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:10000;"></div>';
         $('body').append(mask);
-        $('#windowMask').on('click',function(){
+        $('#windowMask').on('click', function () {
             ngthis.cancelCloseGroup();
         })
     }

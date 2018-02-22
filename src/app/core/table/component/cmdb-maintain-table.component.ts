@@ -74,6 +74,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     customLabelList: Array<any> = []
     //暂存自定义标签列表
     tempcustomLabelList: Array<any> = []
+    //是否点击标签输入/显示区域
+    isClearList: boolean = false;
     //显示增减标签对话框
     showChangeLabelDiv: number = -1
     //标签输入框绑定值
@@ -300,10 +302,12 @@ export class CmdbMaintainTableComponent implements OnInit {
     //鼠标点击输入框切换显示状态
     subCustomLabelDisplay() {
         document.getElementById("newLabelInput").focus(); 
-        if(this.subCustomLabelList.length>0){
+        if(this.subCustomLabelList.length>0 || (this.isClearList && this.subCustomLabelList.length == 0)){
             this.subCustomLabelList = [];
+            this.isClearList = false;
         }else{
             this.getLabelListByInput(null);
+            this.isClearList = true;
         }
     }
     clearList() {
@@ -392,6 +396,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     cancelSetInstanceLabel() {
         $('#windowMask').remove();
         this.showChangeLabelDiv = -1;
+        this.isClearList = true;
     }
 
     //申请加入维护组
@@ -446,6 +451,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //分页
     pageChange(selectPage: any) {
+        this.selectedInstanceList = [];
         if (selectPage == undefined) {
             this.selectPage = 1
         } else {
