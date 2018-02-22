@@ -34,7 +34,7 @@
               </div>
               <div class="modal-body">
                 <textarea name="" id="" cols="30" rows="10" class="form-control" style="height:103px" [(ngModel)]="reason" ></textarea>
-                <span>{{reason}}</span>
+                
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
@@ -193,7 +193,7 @@
         </ul>
       </div>
     </div>
-    <div style="overflow:hidden;height:100%;background-color:white; margin-left:294px;">
+    <div style="overflow:auto;height:100%;background-color:white; margin-left:294px;">
       <div style="height:74px;width:100%;padding:24px">
           <input type="text" style="padding-left:10px;width:180px;height:32px;border-radius:4px!important;border:1px solid rgba(0,0,0,.2);"
           
@@ -270,7 +270,7 @@
             <td>
                 <a href="javascript:;" (click)="getDescription(item.moduleInstanceID, i, item.moduleID)" style="position:relative;">
                   <div *ngIf="item.description==null" style="width:94%;">无</div>
-                  <div *ngIf="item.description!==null" style="width:94%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">
+                  <div *ngIf="item.description!==null" title="{{item.description}}" style="width:94%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">
                     {{item.description}}
                       <!-- <div *ngFor="let item of item.description.split('，')" style="text-align: center; ">
                           <ng-container *ngIf="item"> -->
