@@ -195,33 +195,33 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-                if (this.keyword != '') {
-                    for (let group of this.tabs) {
-                        if (group['Children'] != []) {
-                            //获取第一个组下的第一个模型id 第一组下没就找第二组
-                            for (let modgroup of group['Children']) {
-                                if (modgroup['Children'] != []) {
-                                    this.tabInfos = ''
-                                    this.tabInfos = modgroup['Children'][0]['moduleID']
-                                    this.selectModelID = this.tabInfos
-                                    this.ulShowF1 = 1
-                                    this.ulShowF2 = 1
-                                    this.selectCateID = modgroup.CategoryID
-                                    this.selectParID = group.ParentCategoryID
-                                    this.tabChange.emit(this.tabInfos)
-                                    return
-                                }
+                // if (this.keyword != '') {
+                for (let group of this.tabs) {
+                    if (group['Children'] != []) {
+                        //获取第一个组下的第一个模型id 第一组下没就找第二组
+                        for (let modgroup of group['Children']) {
+                            if (modgroup['Children'] != []) {
+                                this.tabInfos = ''
+                                this.tabInfos = modgroup['Children'][0]['moduleID']
+                                this.selectModelID = this.tabInfos
+                                this.ulShowF1 = 1
+                                this.ulShowF2 = 1
+                                this.selectCateID = modgroup.CategoryID
+                                this.selectParID = group.ParentCategoryID
+                                this.tabChange.emit(this.tabInfos)
+                                return
                             }
                         }
                     }
-                } else {
-                    this.ulShowF1 = 0
-                    this.ulShowF2 = 0
-                    this.tabInfos = ''
-                    this.selectParID = ''
-                    this.selectCateID = ''
-                    this.selectModelID = ''
                 }
+                // } else {
+                //     this.ulShowF1 = 0
+                //     this.ulShowF2 = 0
+                //     this.tabInfos = ''
+                //     this.selectParID = ''
+                //     this.selectCateID = ''
+                //     this.selectModelID = ''
+                // }
             } else {
 
             }

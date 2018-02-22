@@ -3,7 +3,8 @@
         <div class="nav-top-font"> 图标管理</div>
         <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;list-style: none">
             <li class="sidebar-search-wrapper">
-                <button data-toggle="modal" href="#newIconGounp" (click)="newIconName()" type="button" style="margin:15px" class="blue-btn"> 新建组 </button>
+                <button data-toggle="modal" href="#newIconGounp" (click)="newIconName()" type="button" style="margin:15px" class="blue-btn">
+                    新建组 </button>
                 <div class="cleanfix"></div>
                 <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
                 <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
@@ -12,8 +13,8 @@
             </li>
             <li *ngFor='let icon of this.allIcon' class="nav-item" [ngClass]="{'selectLi':selectID == icon.imageGroupID}" style='list-style:circle;padding-right: 15px'>
                 <a style="text-decoration:none;color:#637185;border-top:none;display:inline-block;width:75%" (click)='tabClick(icon.imageGroupID)'>
-                                            <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
-                                        </a>
+                    <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
+                </a>
                 <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" (click)='delIconName(icon.imageGroupID)'
                     src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                 <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" data-toggle="modal" data-target="#editIconGounp"
@@ -32,7 +33,9 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="width:70%;position:  relative;top: 100px;left:  100px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
                 <h4 class="modal-title">新建图标组</h4>
             </div>
             <div class="modal-body" style=" padding: 35px">
@@ -57,16 +60,18 @@
 <!--编辑图标组-->
 <div class="modal fade" id="editIconGounp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
-        <div class="modal-content" style="width:60%;position:  relative;top: 100px;left:  100px;">
+        <div class="modal-content" style="width:70%;position:  relative;top: 100px;left:  100px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
                 <h4 class="modal-title"> 修改组名</h4>
             </div>
-            <div class="modal-body">
+            <div class="modal-body" style=" padding: 35px">
                 <div class="input-group">
-                    <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2">图标组名称：</span>
-                    <input type="text" maxLength="4" [(ngModel)]='name' placeholder="组名不超过4个字" style="height:33px" [(ngModel)]='name' name="updateIconGounp"
-                    />
+                    <span style="display:inline-block;font-size:16px;width:100px">图标组名称：</span>
+                    <input type="text" maxLength="4" [(ngModel)]='name' placeholder="请输入4位内中英文数字下划线" style="height:34px;width:200px" [(ngModel)]='name'
+                        name="updateIconGounp" />
                 </div>
                 <!--<label style="display:inline"> 图标组名称：
                        <input [(ngModel)]='name' type="text"  class="form-control" name="updateIconGounp"/>
