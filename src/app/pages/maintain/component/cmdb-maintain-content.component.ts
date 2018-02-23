@@ -119,6 +119,10 @@ export class CmdbMaintainContentComponent implements OnInit {
     boxPositionY: number = 0;
 
     flag: boolean = false;
+
+    keyWord: string = "";
+
+    pageSize: number;
     constructor(private CmdbService: CmdbService) { }
 
 
@@ -400,7 +404,7 @@ export class CmdbMaintainContentComponent implements OnInit {
         if (this.sel == 3) {
             url = "maintainGroup/getMemberReviewList.do";
         }
-        let param = "maintainGroupID=" + this.maintainGroupID + "&pageSize=10&pageNum=" + this.currentPage;
+        let param = "maintainGroupID=" + this.maintainGroupID + "&pageSize=10&pageNum=" + this.currentPage + "&keyword=" + this.keyWord;
         this.getdata(url, param)
     }
 
@@ -437,6 +441,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                 this.stateList = data.data.resultSet;
                 var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
                 this.endPage = this.pageLength = pageNum;
+                this.pageSize = data.pageSize
             } else {
                 // toastr["error"](data['message'], "维护组管理")
             }
@@ -479,6 +484,12 @@ export class CmdbMaintainContentComponent implements OnInit {
                 swal("操作失败", data.message, "error")
             }
         })
+    }
+
+   
+    searchKeyWord() {
+        this.getActiveList()
+        // this.keyWord = "";
     }
 
 

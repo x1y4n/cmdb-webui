@@ -1359,52 +1359,24 @@ demo.Util = {
             })
         })
         $(ele).on("click", ".send-share-message", function() {
-            // alert("hehe")
             var paramID = $("#e9").select2("val");
-            // console.log(paramID);
-            swal({
-                title: '确定要分享吗？',
-                // text: "You will not be able to recover this imaginary file!",
-                type: "warning",
-                showCancelButton: true,
-                confirmButtonClass: "btn-info",
-                confirmButtonText: "确定",
-                cancelButtonText: "取消",
-                animation: "slide-from-top",
-                closeOnConfirm: true,
-                closeOnCancel: true
-            },
-                function (isConfirm) {
-                    
-                    console.log(isConfirm)
-                    if(isConfirm) {
-                        $.ajax({
-                            url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
-                            type: "post",
-                            xhrFields:{withCredentials:true},
-                            data: {"consumeGraphID": params.consumeGraphID, "groupID": paramID.join(",")},
-                            success: function (e) {
-                                
-                                console.log(e.code)
-                                console.log("分享成功了")
-                                if (e.code == '000000') {
-                                    swal("分享成功", "请继续操作！", "success");
-                                    console.log("分享成功了")
-                                    // window.setTimeout(reload, 700)
-                                    
-                                } else {
-                                    swal("分享失败", "请继续操作！", "error")
-                                }
-                                $(box).stop().animate({right: "-400"}, 500, function() {
-                                    $(box).hide()
-                                })
-                            },
-                            dataType: "json"
-                        })
-                       
-                        
+            $.ajax({
+                url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
+                type: "post",
+                xhrFields:{withCredentials:true},
+                data: {"consumeGraphID": params.consumeGraphID, "groupID": paramID.join(",")},
+                success: function (e) {
+                    if (e.code == '000000') {
+                        swal("分享成功", "请继续操作！", "success")
+                    } else {
+                        swal("分享失败", "请继续操作！", "error")
                     }
-                })
+                    $(box).stop().animate({right: "-400"}, 500, function() {
+                        $(box).hide()
+                    })
+                },
+                dataType: "json"
+            })
         })
 
         
@@ -1420,13 +1392,14 @@ demo.Util = {
                 title: '确定要发布吗？',
                 type: "warning",
                 showCancelButton: true,
-                confirmButtonClass: "btn-danger",
+                confirmButtonClass: "btn-info",
                 confirmButtonText: "确定",
                 cancelButtonText: "取消",
-                closeOnConfirm: true,
+                closeOnConfirm: false,
                 closeOnCancel: true
             },
                 function (isConfirm) {
+                    // swal("你是真皮", "真皮沙发啊啊", "success")
                     if(isConfirm) {
                         $.ajax({
                             url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
@@ -1435,13 +1408,15 @@ demo.Util = {
                             data: {"isIssued": 1, "consumeGraphID": params.consumeGraphID},
                             success: function (e) {
                                 if (e.code == '000000') {
-                                    swal("发布成功", "请继续操作！", "success")
+                                    // console.log("发布成功")
+                                    // alert("发布成功")
+                                    setTimeout(function() {
+                                        swal("发布成功", "请继续操作！", "success")
+                                    }, 0)
+                                    
                                 } else {
                                     swal("发布失败", "请继续操作！", "success")
                                 }
-                                $(box).stop().animate({right: "-400"}, 500, function() {
-                                    $(box).hide()
-                                })
                             },
                             dataType: "json"
                         })
@@ -1544,7 +1519,7 @@ demo.ALIGN_TYPE_ZH = ['左对齐', '右对齐', '顶部对齐', '底部对齐', 
 demo.LAYOUT_TYPE = ['round', 'hierarchic', 'symmetry'];
 demo.LAYOUT_TYPE_ZH = ['环形布局', '层级布局', '有机布局'];
 demo.FONT_TYPE = ['Arial', 'Courier New', 'Georgia', 'Helvetica', 'Impact', 'Lucida Console', 'Monaco', 'Tahoma', 'Time News Roman', 'Trebuchet MS', 'Verdana', '微软雅黑', '宋体', '黑体'];
-demo.FONT_SIZE = ['10px', '12px', '14px', '16px', '18px', '24px', '30px', '36px'];
+demo.FONT_SIZE = ['12px', '14px', '16px', '18px', '24px', '30px', '36px'];
 demo.FONT_COLOR = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'black', 'grey', 'pink'];
 demo.FONT_PROPERTY = ['left', 'right', 'top', 'bottom', 'horizontalcenter', 'verticalcenter', 'leftright',];
 demo.LINK_PROPERTY = ['left', 'right', 'top', 'bottom', 'horizontalcenter', 'verticalcenter', 'leftright',];
