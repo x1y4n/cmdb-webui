@@ -32,15 +32,12 @@ export class ZorkTopoComponent implements OnInit {
     width: number;
 
     ngOnInit() {
-        if('instance'==this.moduleOrInstance&&this.topoGraphSelected.consumeGraphID){
+        if('instance' == this.moduleOrInstance && this.topoGraphSelected.consumeGraphID){
             this.id = this.topoGraphSelected.consumeGraphID;
         }
-        if('module'==this.moduleOrInstance && null != this.topoGraphSelected){
+        if(('module' == this.moduleOrInstance || 'viewInstance' == this.moduleOrInstance) && null != this.topoGraphSelected){
             this.id = 'moduleRelationshipDiv';
         }
-
-        
-        
     }
 
     ngAfterViewInit() {

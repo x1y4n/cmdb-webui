@@ -123,8 +123,19 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //选中待编辑实例
     selectedInstanceID: number = -10000;
+    //选中实例名称
+    selectedInstanceName: string = '';
     //编辑或查看
     isEdit: boolean = false;
+
+    //实例拓扑
+    topoGraphSelected: any = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":[{"id":"module_48","parent":null,"image":"/icons/21_137.png","state":"0","element":"node","name":"web服务器"},{"id":"module_53","parent":null,"image":"/icons/12_128.png","state":"0","element":"node","name":"win10"},{"id":"link%%47","name":"应用","arrow":"01","style":null,"from":"module_48","to":"module_53","element":"link","limitCoditionName":"一对一"},{"id":"module_56","parent":null,"image":"/icons/APPFuWuQi_40.png","state":"0","element":"node","name":"tomcat"},{"id":"link%%57","name":"访问","arrow":"01","style":null,"from":"module_48","to":"module_56","element":"link","limitCoditionName":"一对一"},{"id":"module_3","parent":null,"image":"/icons/APPFuWuQi_40.png","state":"0","element":"node","name":"D楼机房"},{"id":"link%%60","name":"部署","arrow":"01","style":null,"from":"module_48","to":"module_3","element":"link","limitCoditionName":"一对多"},{"id":"module_49","parent":null,"image":"/icons/Router.png","state":"0","element":"node","name":"testq"},{"id":"link%%61","name":"应用","arrow":"01","style":null,"from":"module_48","to":"module_49","element":"link","limitCoditionName":"多对一"},{"id":"module_1","parent":null,"image":"/icons/APPFuWuQi_40.png","state":"0","element":"node","name":"app服务器6"},{"id":"link%%77","name":"连接","arrow":"01","style":null,"from":"module_48","to":"module_1","element":"link","limitCoditionName":"一对一"},{"id":"module_67","parent":null,"image":"/icons/Server.png","state":"0","element":"node","name":"demo"},{"id":"link%%92","name":"连接","arrow":"01","style":null,"from":"module_48","to":"module_67","element":"link","limitCoditionName":"多对多"},{"id":"link%%106","name":"访问","arrow":"01","style":null,"from":"module_48","to":"module_3","element":"link","limitCoditionName":"一对一"},{"id":"module_57","parent":null,"image":"/icons/Server.png","state":"0","element":"node","name":"KCBP"},{"id":"link%%119","name":"调用","arrow":"01","style":null,"from":"module_48","to":"module_57","element":"link","limitCoditionName":"一对一"},{"id":"module_58","parent":null,"image":"/icons/01_117.png","state":"0","element":"node","name":"KCXP"},{"id":"link%%120","name":"访问","arrow":"01","style":null,"from":"module_48","to":"module_58","element":"link","limitCoditionName":"一对多"},{"id":"module_65","parent":null,"image":"/icons/APPFuWuQi_40.png","state":"0","element":"node","name":"mysql"},{"id":"link%%123","name":"包含","arrow":"01","style":null,"from":"module_48","to":"module_65","element":"link","limitCoditionName":"一对一"}],"moduleOrInstance":"module"}
+    //
+    indicator: any;
+    //显示类型：缩略图/查看/编辑/实例拓扑
+    type: string = 'viewInstance';
+    //实例拓扑/模型拓扑标记
+    moduleOrInstance:string = 'viewInstance';
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
@@ -685,6 +696,11 @@ export class CmdbMaintainTableComponent implements OnInit {
                 toastr["error"](data['message'], "提示：");
             }
         })
+    }
+
+    //展示实例拓扑关系
+    showInstanceTopo(index: number) {
+        this.selectedInstanceName = this.data[index].名称;
     }
 
     //新增、编辑、查看实例

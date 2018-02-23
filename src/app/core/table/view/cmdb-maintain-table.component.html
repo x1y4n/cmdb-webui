@@ -6,7 +6,7 @@
                     <input name="keywords" [(ngModel)]='keywords' type="text" class="form-control input-circle-left" (keyup.enter)='getInstanceListByGroupID()'
                         style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入关键字">
                     <span class="input-group-addon input-circle-right">
-                            <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
+                            <i class="icon-magnifier" (click)='getInstanceListByGroupID()' style="color:#a2a2a2"></i>
                     </span>
                 </div>
             </form>
@@ -134,6 +134,7 @@
                         <ng-container *ngIf='name!="标签"'>{{row[name]}}</ng-container>
                     </td>
                     <td *ngIf="isGroupMember">
+                        <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' style="background:#2D7AFF;  border:none;">拓扑</button></div>
                         <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(i)' style="background:#4ECB73;  border:none;">编辑</button></div>
                         <div style="display: inline-block;"><button type="button" class="blue-btn" (click)='clickRemoveInstanceButton(i)' style="background:#F26363;  border:none;">删除</button>
                             <div *ngIf='showRemoveInstanceDiv==i' style="position: fixed !important; z-index:10001; margin-left: -9px; ">
@@ -152,7 +153,8 @@
                         </div>
                     </td>
                     <td *ngIf="!isGroupMember">
-                        <button type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='showDetails(i)'>查看</button>
+                        <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' style="background:#2D7AFF;  border:none;">拓扑</button></div>
+                        <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='showDetails(i)' style="background:#4ECB73;  border:none;">查看</button></div>
                     </td>
                 </tr>
             </tbody>
@@ -242,4 +244,22 @@
 <!--新建编辑模型实例-->
 <div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true" >
     <cmdb-instance-modify [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo" (closeModal)="closeEditModal($event)"></cmdb-instance-modify>
+</div>
+
+<!--模型实例拓扑-->
+<div *ngIf="selectedInstanceName" class="modal fade" id="moduleInstanceTopology" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  aria-hidden="true" >
+    <div class="modal-dialog" style="height:80%; width:70%; margin:5% 15% 5% 15%;padding:0;">
+		<div class="modal-content" style="height: 100%;">
+			<div class="modal-header" style="color: #ffffff; background-color: #0077D2; height: 10%;">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+				<h4 class="modal-title" id="myModalLabel">实例{{selectedInstanceName}}关系拓扑</h4>
+			</div>
+			<div class="modal-body" style="height: 80%;">
+                <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
+            </div>
+			<div class="modal-footer" style="height: 10%;">
+                <button id="top_close" type="button" class="blue-btn" data-dismiss="modal">关闭</button>
+			</div>
+        </div>
+    </div>
 </div>
