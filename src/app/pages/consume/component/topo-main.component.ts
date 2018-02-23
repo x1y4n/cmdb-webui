@@ -347,35 +347,16 @@ export class TopoMainComponent implements OnInit {
         });
     }
 
-    subCustomLabelDisplay() {
-        console.log(this.subCustomLabelList)        
+    flag: boolean = true;
+
+    subCustomLabelDisplay() {  
+        this.flag = false;
         document.getElementById("newLabelInput").focus(); 
         if(this.subCustomLabelList.length>0){
             this.subCustomLabelList = [];
         }else{
             this.getLabelListByInput(null);
         }
-        console.log(this.subCustomLabelList)
-        //这是保存
-        // let url = 'consumeGraph/modifyConsumeGraph.do?';
-        // let labelNames = '';
-        // for(let i in this.currentLable){
-        //     if(Number(i)<this.currentLable.length-1){
-        //         labelNames += this.currentLable[i].labelName + ',';
-        //     }else{
-        //         labelNames += this.currentLable[i].labelName;
-        //     }
-        // }
-        // let param = 'label=' + labelNames + "&consumeGraphID="+ this.consumeGraphID
-        // this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-        //     if (data.code == '000000') {
-        //         // this.cancelSetInstanceLabel();
-        //         // this.getInstanceListByGroupID();
-        //         toastr["success"]("保存实例标签成功", "提示：");
-        //     } else {
-        //         toastr["error"](data.message, '提示：');
-        //     }
-        // })
         
     }
 
@@ -505,9 +486,12 @@ export class TopoMainComponent implements OnInit {
         for(let i in this.customLabelList){
             if(this.customLabelList[i].labelName == label){
                 this.currentLable.push(this.customLabelList[i])
+                // this.subCustomLabelList = [];
+                console.log(this.subCustomLabelList)
             }
         }
         this.subCustomLabelDisplay();
+        
     }
 
     resertSelectedIndex(index: number) {
@@ -526,7 +510,14 @@ export class TopoMainComponent implements OnInit {
     }
 
     listFade() {
-        this.subCustomLabelList = []
+    //     this.subCustomLabelList = []
+    }
+
+    removeDownLst() {
+        if(this.subCustomLabelList.length > 0 && this.flag) {
+            this.subCustomLabelList = [];
+        }
+        this.flag = true;
     }
 
 

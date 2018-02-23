@@ -93,11 +93,11 @@
                     <!--<div>新建拓扑图</div>-->
                 </div>
             </div>
-            <div *ngIf="topoGraphs" class="col-md-6" style="margin-left:10%;padding: 0; ">
-                <zork-paging  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
-            </div>
+            
         </div>
-          
+        <div *ngIf="topoGraphs" class="col-md-6" style="margin-left:10%;padding: 0; ">
+            <zork-paging  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
+        </div>
     </div>        
 </div>
 <div *ngIf="topoGraphSelected" class="col-md-12"  [style.height.px]="pageHeight" style="width:100%; background-color:#F6F6F6; padding:0; overflow:auto !important;">
@@ -128,7 +128,7 @@
 <!--新建拓扑图时拓扑图属性弹框-->
 <div class="modal fade" id="addTopoModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;min-width:450px;">
-		<div class="modal-content">
+		<div class="modal-content" (click)="removeDownLst()">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
 				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
 				<h4 class="modal-title" id="myModalLabel">{{editType=='1'?'新建拓扑图':editType=='2'?'修改拓扑图':'删除拓扑图'}}</h4>
