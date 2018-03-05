@@ -1,5 +1,5 @@
 <div class="portlet light bordered" style="float:right;width:73%;margin-bottom:  24px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 98%;overflow:auto;">
-    <button type="button" (click)="newOrEditLabels(' ',1)" data-target="#newOrEditLabel" data-toggle="modal" class="blue-btn"
+    <button type="button" (click)="newOrEditLabels(' ',1)" data-target="#newOrEditLabel" data-toggle="modal" class="new-btn"
         style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建标签 </button>
 
     <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='LabelInKind' (editRowData)='newOrEditLabels($event)'
@@ -12,21 +12,34 @@
     <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
         <div class="modal-content" style="width: 500px;position: relative;left: -100px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
                 <h4 class="modal-title" id="myModalLabel">{{state}}标签</h4>
             </div>
             <div class="modal-body">
-                <div class="modal-input-div"><span style="color:red">*</span><span class="modal-span-left">标签名称</span><input type="text" class="form-control input-inline input-right2"
-                        maxLength="8" placeholder="请输入8位中英文数字下划线" name="labelName" [(ngModel)]='newOrEditLabel.labelName' required="required"
-                    /></div>
-                <div class="modal-input-div"><span style="visibility:hidden">*</span><span class="modal-span-left">标签规则</span><textarea style="width: 350px;border: 1px solid rgba(0,0,0,0.20);"
-                        type="text" class="form-control input-inline" name="rule" [(ngModel)]='newOrEditLabel.rule'></textarea></div>
-                <div class="modal-input-div"><span style="visibility:hidden">*</span><span class="modal-span-left">备注</span><textarea style="width: 350px;border: 1px solid rgba(0,0,0,0.20);"
-                        type="text" class="form-control input-inline" name="description" [(ngModel)]='newOrEditLabel.description'></textarea></div>
+                <div class="modal-input-div">
+                    <span style="color:red">*</span>
+                    <span class="modal-span-left">标签名称</span>
+                    <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="请输入8位中英文数字下划线" name="labelName"
+                        [(ngModel)]='newOrEditLabel.labelName' required="required" />
+                </div>
+                <div class="modal-input-div">
+                    <span style="visibility:hidden">*</span>
+                    <span class="modal-span-left">标签规则</span>
+                    <textarea style="width: 350px;border: 1px solid rgba(0,0,0,0.20);" type="text" class="form-control input-inline" name="rule"
+                        [(ngModel)]='newOrEditLabel.rule'></textarea>
+                </div>
+                <div class="modal-input-div">
+                    <span style="visibility:hidden">*</span>
+                    <span class="modal-span-left">备注</span>
+                    <textarea style="width: 350px;border: 1px solid rgba(0,0,0,0.20);" type="text" class="form-control input-inline" name="description"
+                        [(ngModel)]='newOrEditLabel.description'></textarea>
+                </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
-                <button type="button" class="blue-btn" (click)='saveLabel()'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="new-btn" (click)='saveLabel()'> 保存 </button>
             </div>
         </div>
     </div>

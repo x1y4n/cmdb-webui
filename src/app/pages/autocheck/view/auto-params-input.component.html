@@ -1,0 +1,42 @@
+<table style="width:90%;margin:0 auto">
+    <thead>
+        <th>参数名称</th>
+        <th>数据类型</th>
+        <th>默认值</th>
+        <th>必选</th>
+        <th>描述</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <input type='text' />
+            </td>
+            <td>
+                <select class="input-inline" style="height:25px;width: 80px;">
+                    <option value="STRING">短文本</option>
+                    <option value="LONGSTRING">长文本</option>
+                    <option value="INTEGER">整数</option>
+                    <option value="DECIMAL">小数</option>
+                    <option value="TEXT">文章</option>
+                    <option value="BOOLEAN">布尔</option>
+                    <option value="DATE">日期</option>
+                    <option value="OPTION">下拉菜单</option>
+                    <option value="REFERENCE">引用</option>
+                </select>
+            </td>
+            <td>
+                <input type='text' />
+            </td>
+            <td>
+                <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                    <input type='checkbox' />
+                    <span></span>
+                </label>
+            </td>
+            <td>
+                <input type='text' />
+                <button type="button" (click)='addParam(2)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: #2D7AFF;font-size: 14px;color: #FFFFFF;"> + </button>
+            </td>
+        </tr>
+    </tbody>
+</table>

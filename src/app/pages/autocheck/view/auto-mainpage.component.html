@@ -1,0 +1,13 @@
+<div [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float: right; width: 98%; margin-right: 24px">
+    <div class="tabbable-line" style="background-color: #ffffff;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;margin-bottom:24px">
+        <ul class="nav nav-tabs">
+            <!-- routerLinkActive，表示路由激活的时候，谈价active类样式 -->
+            <li *ngFor='let tab of tabs' routerLinkActive="active">
+                <a [routerLink]="tab.link" data-toggle="tab"> {{tab.name}} </a>
+            </li>
+        </ul>
+    </div>
+    <div class="tab-content" [style.height.px]="tabHeight" style="width:100%">
+        <router-outlet></router-outlet>
+    </div>
+</div>

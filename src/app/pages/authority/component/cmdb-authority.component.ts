@@ -224,9 +224,6 @@ export class CmdbAuthorityComponent implements OnChanges {
         if (this.saveNewOrEditSys.name == '') {
             toastr["warning"]('组织名不可为空', '提示：');
             return
-        } else if (this.saveNewOrEditSys.organizationCode == '') {
-            toastr["warning"]('组织编码不可为空', '提示：');
-            return
         }
         if (this.newOrEditSysState == '新建') {
             url = 'authorityOrg/addOrganization.do?'
@@ -291,6 +288,7 @@ export class CmdbAuthorityComponent implements OnChanges {
     //获取role下四个tab数据
     getInfoInRole(data: any) {
         this.selectRole = data
+        // this.getRoleData('')
         this.getUserInRole(data)
         this.getAttrInRole(data)
         this.getTabInRole(data)
@@ -305,7 +303,7 @@ export class CmdbAuthorityComponent implements OnChanges {
             param = keyword
         } else {
             url = 'authorityRole/getRoleList.do?'
-            param = ''
+            param = '';
         }
         this.CmdbService.postDataByFullUrl(url, 'keyword=' + param).subscribe(data => {
             if (data['code'] == '000000') {
@@ -428,7 +426,6 @@ export class CmdbAuthorityComponent implements OnChanges {
         this.CmdbService.postDataByFullUrl(url, 'roleInfo=' + JSON.stringify(this.saveNewOrEditRole)).subscribe(data => {
             if (data['code'] == '000000') {
                 swal("保存成功", "", "success");
-                $('#newOrEditRole').modal('hide')
                 this.getRoleData()
                 $('#newOrEditRole').modal('hide')
                 this.getInfoInRole(this.selectRole)

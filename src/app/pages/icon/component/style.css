@@ -1,17 +1,18 @@
-.nav-top-font{
-    color: rgba(0,0,0,0.50);
+.nav-top-font {
+    color: rgba(0, 0, 0, 0.50);
     letter-spacing: 0.29px;
     border-left: 2px solid #0077D2;
     text-indent: 5px;
     font-weight: 500;
     font-size: medium;
     padding-left: 8px;
-    margin-left: 10px;  
-    margin-top: 10px; 
-    height: auto;  
+    margin-left: 10px;
+    margin-top: 10px;
+    height: auto;
 }
-.nav-top-font2{
-    color: rgba(0,0,0,0.50);
+
+.nav-top-font2 {
+    color: rgba(0, 0, 0, 0.50);
     letter-spacing: 0.29px;
     text-indent: 5px;
     font-weight: 500;
@@ -24,54 +25,63 @@
     padding-bottom: 0;
     padding-top: 0;
 }
-.selectLi{
-    background-color:rgba(208, 208, 208, 0.22);
+
+.selectLi {
+    background-color: rgba(208, 208, 208, 0.22);
 }
-.blue-btn{
-    border: none;
-    border-radius: 2px !important;
-    height: 25px;
-    line-height: 25px;
-    background: #2D7AFF;
-    font-size: 12px;
-    color: #FFFFFF;
+
+.page-sidebar .page-sidebar-menu>li:hover {
+    background-color: rgba(231, 231, 231, 0.75);
+    color: #637185;
 }
-.page-sidebar .page-sidebar-menu>li:hover{
-    background-color:rgba(231,231,231,0.75);
-    color:#637185;
+
+.page-sidebar .page-sidebar-menu>li:hover>a {
+    background-color: rgba(231, 231, 231, 0.75);
+    color: #637185;
 }
-.page-sidebar .page-sidebar-menu>li:hover>a{
-    background-color:rgba(231,231,231,0.75);
-    color:#637185;
+
+.file-in-btn {
+    width: 43px;
+    padding: 0px;
+    margin-bottom: 0px;
+    margin-right: 10px;
+    padding-top: 1px
 }
-.file-in-btn{
-    width:43px;
-    padding:0px;
-    margin-bottom:0px;
-    margin-right:10px;
-    padding-top:1px
+
+.input-left {
+    width: 110px;
+    height: 34px;
+    color: white;
+    padding-top: 10px
 }
-.input-left{
-    width: 110px;height: 34px;color: white;padding-top: 10px
+
+.input-right {
+    width: 420px;
+    margin-left: -2px
 }
-.input-right{
-    width: 420px;margin-left: -2px
+
+.input-right2 {
+    width: 200px;
+    margin-left: -2px
 }
-.input-right2{
-    width: 200px;margin-left: -2px
-}
-.span-input{
+
+.span-input {
     margin: 8px
 }
-.icon-name{
+
+.icon-name {
     font-size: 12px;
     max-width: 80px;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
 }
-.icon-delete{
-    cursor:pointer;zoom: 40%;display:block;margin:auto;    
+
+.icon-delete {
+    cursor: pointer;
+    zoom: 40%;
+    display: block;
+    margin: auto;
     position: absolute;
     top: -2px;
     right: 0px;

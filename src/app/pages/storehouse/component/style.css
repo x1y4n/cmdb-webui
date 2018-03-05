@@ -63,16 +63,6 @@
     font-family: PingFangSC-Medium;
 }
 
-.blue-btn {
-    border: none;
-    border-radius: 2px !important;
-    height: 25px;
-    line-height: 25px;
-    background: #2D7AFF;
-    font-size: 12px;
-    color: #FFFFFF;
-}
-
 .selIcon {
     border: 2px #262626 solid;
 }
@@ -193,10 +183,15 @@ summary {
 }
 
 .attr-span-right {
-    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    position: relative;
+    top: 5px;
     width: 250px;
     text-indent: 5px;
     font-size: 16px;
+    display: inline-block;
 }
 
 td {
@@ -232,4 +227,30 @@ td {
     width: 100%;
     box-shadow: 2px 2px 4px 0 rgba(0, 0, 0, 0.10);
     height: 490px;
+}
+
+/* 页内维护组选择小框 */
+
+.mainM-div {
+    box-shadow: 0px 0px 1px #0077D2;
+    float: right;
+    max-height: 300px;
+    overflow-y: auto;
+    width: 195px;
+    position: absolute;
+    background-color: white;
+    right: 8px;
+    z-index: 9999;
+    border: 1px solid #a5b6c8;
+    background: #eef3f7;
+    font-size: 14px;
+    top: 35px;
+}
+
+.mainM-div li {
+    cursor: pointer;
+}
+
+.mainM-div li:hover {
+    background-color: #d7e0e8
 }

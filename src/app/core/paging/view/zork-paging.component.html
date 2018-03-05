@@ -1,13 +1,29 @@
 <div class="dataTables_wrapper" style="padding-right:20px">
     <div class="dataTables_paginate paging_bootstrap_full_number" id="sample_1_paginate">
         <ul class="pagination dis_select" style="visibility: visible;">
-            <li [class.disabled]="currPage == begin"><a (click)="toBegin()" title="First"><<</a></li>
-            <li [class.disabled]="currPage == begin"><a (click)="pre()" title="Prev"><</a></li>
-            <li *ngFor="let num of getPageNums()" [ngClass]="setClasses(num)">
-                <a (click)="pageClick(num)"><font>{{num}}</font></a>
+            <li [class.disabled]="currPage == begin">
+                <a (click)="toBegin()" title="First">
+                    <<</a>
             </li>
-            <li [class.disabled]="currPage == end" class="next"><a (click)="next()" title="Next"><font>></font></a></li>
-            <li [class.disabled]="currPage == end" class="next"><a (click)="toEnd()" title="Last"><font>>></font></a></li>
+            <li [class.disabled]="currPage == begin">
+                <a (click)="pre()" title="Prev">
+                    <</a>
+            </li>
+            <li *ngFor="let num of getPageNums()" [ngClass]="setClasses(num)">
+                <a (click)="pageClick(num)">
+                    <font>{{num}}</font>
+                </a>
+            </li>
+            <li [class.disabled]="currPage == end" class="next">
+                <a (click)="next()" title="Next">
+                    <font>></font>
+                </a>
+            </li>
+            <li [class.disabled]="currPage == end" class="next">
+                <a (click)="toEnd()" title="Last">
+                    <font>>></font>
+                </a>
+            </li>
         </ul>
     </div>
 </div>

@@ -84,7 +84,7 @@
 
                     <div class="modal-div-title">
                         <div>
-                            <button *ngIf='ind!=0' style="float:right;margin: 10px;" type="button" class="blue-btn" (click)='backIns()'> 返回 </button>
+                            <button *ngIf='ind!=0' style="float:right;margin: 10px;" type="button" class="template-btn" (click)='backIns()'> 返回 </button>
                         </div>
                         <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;padding-bottom:  0px;height: 42px;padding-top:  0px;">
                             基本属性 </span>
@@ -102,7 +102,7 @@
                                 <ng-container [ngSwitch]="row.attributesGroupName ">
                                     <div class="attr-div " *ngSwitchCase="group.attributesGroupName ">
                                         <span class="attr-span-left ">{{row.attributesName}}:</span>
-                                        <span class="attr-span-right ">{{insAttrData[row.attributesName]}}</span>
+                                        <span [title]='insAttrData[row.attributesName]' class="attr-span-right ">{{insAttrData[row.attributesName]}}</span>
                                     </div>
                                 </ng-container>
                             </content>
@@ -117,7 +117,7 @@
                                         <span class="rela-spans">{{rela.ralationshipTypeName}}({{rela.ralationshipModule}})</span>
                                         <!--table-->
                                         <div style="width:100%;overflow-x:auto;margin-bottom: 24px;">
-                                            <table style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
+                                            <table class="table-hover" style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
                                                 <tbody>
                                                     <tr>
                                                         <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 14px;height: 26px; " *ngFor="let th of rela.thData">{{th.value}}</th>
@@ -141,9 +141,18 @@
                 </div>
                 <div style="float:right;width: 34%;overflow-y: hidden;height: 100% ">
                     <!--时间轴-->
-                    <div class="modal-div-title ">
+                    <div style="position:relative" class="modal-div-title ">
                         <span style="font-size: medium;font-weight: 600;display:inline-block;margin-right:10px;margin-left:10px " (click)='attrOrRela=0'>
                             动态</span>
+                        <div *ngIf='selRow["所属维护组"]==null||selRow["所属维护组"]==""' style="position:  absolute;top: 0px;right:  10px;" (mouseleave)='mainMDiv=false'>
+                            <button style="float:right;margin: 10px;" type="button" class="new-btn" (click)='maintain()'> 认领 </button>
+                            <!--认领时选择所属维护圈-->
+                            <div *ngIf='mainMDiv' class="mainM-div">
+                                <ul style="padding:0px;margin-bottom: 0px;text-align:  center;" id="mainM">
+                                    <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                     <div style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 490px;background-color:white;width:100%;overflow-y:auto;padding-top:10px; ">
                         <time-line [timelineData]='timelineData'></time-line>

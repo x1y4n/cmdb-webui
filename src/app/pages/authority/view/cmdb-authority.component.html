@@ -22,12 +22,12 @@
                 <div>
                     <span class="tab-span">组织管理</span>
                 </div>
-                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='newOrEditSys(1)' class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
-                新建 </button>
-                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='newOrEditSys(2)' class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
-                编辑 </button>
-                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='deleteSys()' class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
-                删除 </button>
+                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='newOrEditSys(1)' class="new-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    新建 </button>
+                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='newOrEditSys(2)' class="edit-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    编辑 </button>
+                <button [disabled]='treeSelNode=="undefined"' type="button" (click)='deleteSys()' class="delete-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    删除 </button>
                 <jstree (treeSelNodeID)='getUserInOrg($event)' [treeChange]='treeChange' (treeSelNode)='getTreeSelNode($event)'></jstree>
             </div>
             <cmdb-authority-sys [selectOrgID]='selectOrgID' (changes)='getInfoInRole($event)' [userInOrg]='userInOrg'></cmdb-authority-sys>
@@ -39,12 +39,12 @@
                 <div>
                     <span class="tab-span">角色管理</span>
                 </div>
-                <button type="button" (click)='newOrEditRole(1)' data-target="#newOrEditRole" data-toggle="modal" class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
-                新建 </button>
-                <button type="button" (click)='newOrEditRole(2)' class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
-                编辑 </button>
-                <button type="button" (click)='deleteRole()' class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
-                删除 </button>
+                <button type="button" (click)='newOrEditRole(1)' data-target="#newOrEditRole" data-toggle="modal" class="new-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    新建 </button>
+                <button type="button" (click)='newOrEditRole(2)' class="edit-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    编辑 </button>
+                <button type="button" (click)='deleteRole()' class="delete-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    删除 </button>
                 <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='roleData' [params]='rolePars' (keywordchange)='getRoleData($event)'
                     (selLiChange)='getInfoInRole($event)'></simple-nav>
             </div>
@@ -58,12 +58,12 @@
                 <div>
                     <span class="tab-span">标签管理</span>
                 </div>
-                <button type="button" (click)='newOrEditTab(1)' data-target="#newOrEditTab" data-toggle="modal" class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
-                新建 </button>
-                <button type="button" (click)='newOrEditTab(2)' data-target="#newOrEditTab" data-toggle="modal" class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
-                编辑 </button>
-                <button type="button" (click)='deleteTab()' class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
-                删除 </button>
+                <button type="button" (click)='newOrEditTab(1)' data-target="#newOrEditTab" data-toggle="modal" class="new-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    新建 </button>
+                <button type="button" (click)='newOrEditTab(2)' data-target="#newOrEditTab" data-toggle="modal" class="edit-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    编辑 </button>
+                <button type="button" (click)='deleteTab()' class="delete-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    删除 </button>
 
                 <simple-nav [SearchShowOrNot]='SearchShowOrNot' [datas]='labelData' [params]='labelPars' (keywordchange)='getLabelData($event)'
                     (selLiChange)='getLabelInGroup($event)'></simple-nav>
@@ -97,25 +97,25 @@
                 <p>
                     <span style="color:red">*</span>
                     <span class="modal-span-left"> 组织名 </span>
-                    <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="请输入8位内中英文数字下划线"
-                        name="name" [(ngModel)]='saveNewOrEditSys.name' required="required" />
+                    <input type="text" class="form-control input-inline input-right2" maxLength="12" placeholder="请输入12位内中英文数字下划线" name="name"
+                        [(ngModel)]='saveNewOrEditSys.name' required="required" />
                 </p>
                 <p>
-                    <span style="color:red">*</span>
+                    <span style="visibility:hidden">*</span>
                     <span class="modal-span-left"> 组织编码 </span>
-                    <input type="text" class="form-control input-inline input-right2" name="organizationCode"
-                        [(ngModel)]='saveNewOrEditSys.organizationCode' required="required" />
+                    <input type="text" class="form-control input-inline input-right2" name="organizationCode" [(ngModel)]='saveNewOrEditSys.organizationCode'
+                        required="required" />
                 </p>
                 <p>
                     <span style="visibility:hidden">*</span>
                     <span class="modal-span-left"> 组织类型 </span>
-                    <input type="text" class="form-control input-inline input-right2" name="organizationKind"
-                        [(ngModel)]='saveNewOrEditSys.organizationKind' required="required" />
+                    <input type="text" class="form-control input-inline input-right2" name="organizationKind" [(ngModel)]='saveNewOrEditSys.organizationKind'
+                        required="required" />
                 </p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel(3)'> 取消 </button>
-                <button type="button" class="blue-btn" (click)='saveSys()'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal" (click)='cancel(3)'> 取消 </button>
+                <button type="button" class="new-btn" (click)='saveSys()'> 保存 </button>
             </div>
         </div>
     </div>
@@ -135,8 +135,8 @@
                 <p>
                     <span style="color:red">*</span>
                     <span class="modal-span-left">角色名</span>
-                    <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="请输入8位内中英文数字下划线"
-                        name="username" [(ngModel)]='saveNewOrEditRole.roleName' required="required" />
+                    <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="请输入8位内中英文数字下划线" name="username"
+                        [(ngModel)]='saveNewOrEditRole.roleName' required="required" />
                 </p>
                 <p>
                     <span style="visibility:hidden">*</span>
@@ -146,8 +146,8 @@
                 </p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel(1)'> 取消 </button>
-                <button type="button" class="blue-btn" (click)='saveRole()'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal" (click)='cancel(1)'> 取消 </button>
+                <button type="button" class="new-btn" (click)='saveRole()'> 保存 </button>
             </div>
         </div>
     </div>
@@ -167,8 +167,8 @@
                 <p>
                     <span style="color:red">*</span>
                     <span class="modal-span-left">标签组名</span>
-                    <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="请输入8位内中英文数字下划线"
-                        name="username" [(ngModel)]='saveNewOrEditTab.labelGroupName' required="required" />
+                    <input type="text" class="form-control input-inline input-right2" maxLength="8" placeholder="请输入8位内中英文数字下划线" name="username"
+                        [(ngModel)]='saveNewOrEditTab.labelGroupName' required="required" />
                 </p>
                 <p>
                     <span style="visibility:hidden">*</span>
@@ -178,8 +178,8 @@
                 </p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel(2)'> 取消 </button>
-                <button type="button" class="blue-btn" (click)='saveTab()'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal" (click)='cancel(2)'> 取消 </button>
+                <button type="button" class="new-btn" (click)='saveTab()'> 保存 </button>
             </div>
         </div>
     </div>

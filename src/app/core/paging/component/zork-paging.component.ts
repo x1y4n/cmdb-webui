@@ -43,7 +43,9 @@ export class ZorkPagingComponent implements OnInit, OnChanges {
     getPageNums(): number[] {
         let a: any[] = [];
         for (let i = this.beginNum; i <= this.endNum; i++) {
-            a.push(i);
+            if (Math.abs(i - this.currPage) < 3) {
+                a.push(i);
+            }
         }
         return a;
     }
