@@ -1,5 +1,6 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CmdbService } from '../../../core/service/cmdb-service.service'
 declare var CodeMirror: any
 declare var $: any
 @Component({
@@ -21,6 +22,10 @@ export class AutoFrontDetailComponent implements OnInit {
     shellKey: string = '';
 
     // 第一步
+    //脚本分组
+    groupInfo: string = '147'
+    //全部脚本数据
+    allShellData: Array<any> = []
     // 是否显示已选择机器div
     showMachine: boolean = false;
 
@@ -45,11 +50,29 @@ export class AutoFrontDetailComponent implements OnInit {
         }
     ];
     // 给表传选择脚本 表头
-    shellth: Array<any> = [];
+    shellth: Array<any> = [
+        {
+            name: '脚本名称',
+            param: 'name'
+        }, {
+            name: '脚本类型',
+            param: 'type'
+        }, {
+            name: '执行账号',
+            param: 'account'
+        }, {
+            name: '超时时长',
+            param: 'timeout'
+        }, {
+            name: '描述',
+            param: 'description'
+        }
+    ];
 
     constructor(
         private route: ActivatedRoute,
-        private router: Router
+        private router: Router,
+        private cmdbService: CmdbService
     ) {
 
     }
@@ -76,6 +99,17 @@ export class AutoFrontDetailComponent implements OnInit {
 
 
     // 第一步执行规则开始
+    //获取脚本全部信息
+    getShellData() {
+        let url = 'autoFindInstance/queryAutoScript.do?'
+        let param = 'groupInfo=' + this.groupInfo
+        this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.allShellData = data.data
+            }
+        })
+    }
+
     // 脚本预览
     preview() {
 

@@ -121,6 +121,14 @@
                         </span>
                     </div>
                 </form>
+                <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='groupInfo' (change)='getShellData()'
+                name="maintain">
+                <option value="147">全部分组</option>
+                <option value="148">硬件资源类</option>
+                <option value="149">网络资源类</option>
+                <option value="150">业务中间件</option>
+                <option value="151">应用中间件</option>                
+            </select>
                 <auto-select-table [th]='shellth' [multiple]='false'></auto-select-table>
 
 
