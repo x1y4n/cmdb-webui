@@ -44,13 +44,13 @@ export const pageMainRoutes: Route[] = [{
         path: 'authority-main',
         component: AuthorityMainComponent
     },
-    {
-        path: 'auto-main',
-        component: AutoMainComponent,
-        children: [
-            ...cmdbAutoCheckRoutes
-        ]
-    },
+    // {
+    //     path: 'auto-main',
+    //     component: AutoMainComponent,
+    //     children: [
+    //         ...cmdbAutoCheckRoutes
+    //     ]
+    // },
     {
         path: 'front-page',
         component: CmdbFrontPageComponent
