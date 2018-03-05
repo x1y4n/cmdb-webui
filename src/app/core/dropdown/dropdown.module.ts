@@ -4,10 +4,11 @@ import { FormsModule } from '@angular/forms'
 import { MultipleSearchComponent } from './component/multiple-search.component'
 import { SingleSearchComponent } from './component/single-search.component'
 import { ContextSearchMenuComponent } from './component/context-searchmenu.component'
+import { SingleSearchTwoComponent } from './component/single-search-two.component'
 @NgModule({
     imports: [CommonModule, FormsModule],
-    exports: [MultipleSearchComponent, SingleSearchComponent, ContextSearchMenuComponent],
-    declarations: [MultipleSearchComponent, SingleSearchComponent, ContextSearchMenuComponent],
+    exports: [MultipleSearchComponent, SingleSearchComponent, ContextSearchMenuComponent, SingleSearchTwoComponent],
+    declarations: [MultipleSearchComponent, SingleSearchComponent, ContextSearchMenuComponent, SingleSearchTwoComponent],
     providers: [],
 })
 export class CmdbDropDownModule {

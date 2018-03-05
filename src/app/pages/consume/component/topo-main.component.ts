@@ -42,6 +42,8 @@ export class TopoMainComponent implements OnInit {
 
     whichSel: number = 1;
 
+    bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
+
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
     ngOnInit() {
@@ -268,21 +270,37 @@ export class TopoMainComponent implements OnInit {
     //删除拓扑图
     deleteConsumeGraph(consumeGraphID:number){
         let ngthis = this;
-        $.ajax({
-            type: 'POST',
-            xhrFields:{withCredentials:true},
-            // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
-            url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
-            data:{"consumeGraphID":consumeGraphID},
-            dataType:'json',
-            success:function(data:any){
-                if(data.code=='000000'){
-                    ngthis.getConsumeGraphList();
-                    alert('删除成功！');
+        swal({
+            title: '确定要发布吗？',
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-info",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+               if(isConfirm) { 
+                   
+                    $.ajax({
+                        type: 'POST',
+                        xhrFields:{withCredentials:true},
+                        // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+                        url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
+                        data:{"consumeGraphID":consumeGraphID},
+                        dataType:'json',
+                        success:function(data:any){
+                            if(data.code=='000000'){
+                                ngthis.getConsumeGraphList();
+                                swal("删除成功", "请继续操作！", "success")
+                            }
+                            else swal("删除失败", "请继续操作！", "error");
+                        }
+                    })
                 }
-                else alert(data.message);
             }
-        })
+        )
     }
     
     

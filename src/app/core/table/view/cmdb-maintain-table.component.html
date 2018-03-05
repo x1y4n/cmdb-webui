@@ -134,7 +134,7 @@
                         <ng-container *ngIf='name!="标签"'>{{row[name]}}</ng-container>
                     </td>
                     <td *ngIf="isGroupMember">
-                        <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' style="background:#2D7AFF;  border:none;">拓扑</button></div>
+                        <!-- <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' style="background:#2D7AFF;  border:none;">拓扑</button></div> -->
                         <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(i)' style="background:#4ECB73;  border:none;">编辑</button></div>
                         <div style="display: inline-block;"><button type="button" class="blue-btn" (click)='clickRemoveInstanceButton(i)' style="background:#F26363;  border:none;">删除</button>
                             <div *ngIf='showRemoveInstanceDiv==i' style="position: fixed !important; z-index:10001; margin-left: -9px; ">
@@ -258,7 +258,7 @@
                 <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
             </div>
 			<div class="modal-footer" style="height: 10%;">
-                <button id="top_close" type="button" class="blue-btn" data-dismiss="modal">关闭</button>
+                <button id="top_close" type="button" class="blue-btn" data-dismiss="modal" (closeModal)="closeEditModal($event)">关闭</button>
 			</div>
         </div>
     </div>

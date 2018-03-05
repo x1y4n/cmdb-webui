@@ -30,7 +30,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     //搜索维护组关键字
     keyword: string = '';
     //导航栏内容
-    navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态', '自动发现'];
+    navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态'];
     //维护组列表
     maintainGroups: any = [];
     //navTabs选中序号
@@ -44,7 +44,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     //维护组描述
     groupDescription: string;
     //维护组ID
-    maintainGroupID: number = 0;
+    maintainGroupID: any = 0;
     //是否维护组成员
     isGroupMember: boolean = false;
     //编辑或新增维护组标识
@@ -452,10 +452,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     }
     //进入维护组实例动态详情页面
     showConfigRecordList(groupID: number, isGroupManager: boolean) {
-        this.maintainGroupID = groupID;
-        this.isMaintainGroupManager = isGroupManager;
-        this.selected = 3;
+        
+        // this.selected = 3;
+        this.showOrNot(3)
         this.isDetail = false;
+        this.maintainGroupID = groupID;
+        // this.isMaintainGroupManager = isGroupManager;
+        
     }
     //判断当前用户是否超级管理员
     checkAdmin() {
@@ -484,6 +487,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         })
     }
 
+    reMoveInstance() {
+        this.getTree(this.tabKeyword)
+    }
 
     //取得资源管理树数据
     //获取模型组列表/根据关键字搜索    
@@ -634,6 +640,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     cancelCloseGroup() {
         this.isClickCloseGroup = false;
         $('#windowMask').remove();
+    }
+
+    changeMaintainGroupIDed(id: any) {
+        this.maintainGroupID = id;
     }
     //添加遮罩层
     addWindowMask() {
