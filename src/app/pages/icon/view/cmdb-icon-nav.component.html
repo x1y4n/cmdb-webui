@@ -15,7 +15,7 @@
                 <a style="text-decoration:none;color:#637185;border-top:none;display:inline-block;width:75%" (click)='tabClick(icon.imageGroupID)'>
                     <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
                 </a>
-                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" (click)='delIconName(icon.imageGroupID)'
+                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 15px;cursor:pointer;zoom: 55%;float:right;" (click)='delIconName(icon.imageGroupID)'
                     src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                 <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" data-toggle="modal" data-target="#editIconGounp"
                     (click)='editIconName(icon.imageGroupID,icon.imageGroupName)' src="../../../../../src/assets/img/lm/ic_create_48px.png">

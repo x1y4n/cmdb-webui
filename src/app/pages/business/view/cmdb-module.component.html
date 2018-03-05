@@ -158,7 +158,7 @@
                                     <ng-container *ngIf="isSuperAdmin=='true'||!data.isSystemDefined">
                                         <img *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 45%" (click)="editMouRela(data)"
                                             src="../../../../../src/assets/img/lm/ic_create_48px.png">
-                                        <img *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 45%" (click)="deleteMouRela(data.ralationshipID)"
+                                        <img *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 53%" (click)="deleteMouRela(data.ralationshipID)"
                                             src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                         <i *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class=" glyphicon glyphicon-remove " style="cursor:pointer;color:#0077D2;zoom:110%"
                                             (click)="cancelMouRela(data.ralationshipID)"></i>
@@ -292,7 +292,7 @@
                                     <tr [draggable]="draggable" (drag)='dragRow(i)' (drop)='dropRow(i)' (dragover)='dragoverRow(i)' [style.cursor]="row.attributesName=='名称'?'not-allowed':'move'"
                                         style="text-align:center;position:relative">
                                         <td style="width: 35px">
-                                            <img style="cursor:pointer;zoom: 42%" title="移除属性" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                            <img style="cursor:pointer;zoom: 53%" title="移除属性" *ngIf="row.attributesName!='名称'" (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                         </td>
                                         <td>
                                             <input style="width:90px" [disabled]="row.attributesName=='名称'" type='text' name='attributesName' maxLength="12" [(ngModel)]='row.attributesName'
@@ -412,7 +412,7 @@
                                     <span> {{group.attributesGroupName}}
                                         <!--<i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group) ' ></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group) '></i></span>-->
-                                        <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delAGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                        <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 53%;float:right" (click)='delAGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                         <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editAGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
                                     </span>
                                 </li>
@@ -475,7 +475,7 @@
                                     <span> {{group.ralationshipGroupName}}
                                         <!--<i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group) ' ></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group) '></i></span>-->
-                                        <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='delRGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                        <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 53%;float:right" (click)='delRGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                         <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right" (click)='editRGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
                                     </span>
                                 </li>
