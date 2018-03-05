@@ -1,4 +1,4 @@
-<div *ngIf="null==topoGraphSelected" class="col-md-12" [style.height.px]="pageHeight" style="width:100%; background-color:#F0F2F5; padding-right:0; overflow:auto !important;">
+<div *ngIf="null==topoGraphSelected" class="col-md-12" [style.height.px]="pageHeight" style="width:100%; background-color:#F0F2F5; padding-right:0;overflow-y:auto!important;">
     <div class="col-md-12" style="margin:20px 0 10px 0 ; width:98.4%; height:88px; background-color:white;padding:0;">
         <div style="margin:10px 0 0 35%; border: 1px solid rgba(48,59,66,0.6); border-radius:4px !important; width: 30%; height: 36%; padding:0;">
             <input placeholder="请输入拓扑图名称、实例名称、创建人关键字" [(ngModel)]="keywords" name="keywords" 
@@ -93,10 +93,11 @@
                     <!--<div>新建拓扑图</div>-->
                 </div>
             </div>
+            
         </div>
         <div *ngIf="topoGraphs" class="col-md-6" style="margin-left:10%;padding: 0; ">
             <zork-paging  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
-        </div>  
+        </div>
     </div>        
 </div>
 <div *ngIf="topoGraphSelected" class="col-md-12"  [style.height.px]="pageHeight" style="width:100%; background-color:#F6F6F6; padding:0; overflow:auto !important;">
@@ -127,7 +128,7 @@
 <!--新建拓扑图时拓扑图属性弹框-->
 <div class="modal fade" id="addTopoModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
 	<div class="modal-dialog" style="width:30%;min-width:450px;">
-		<div class="modal-content">
+		<div class="modal-content" (click)="removeDownLst()">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
 				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
 				<h4 class="modal-title" id="myModalLabel">{{editType=='1'?'新建拓扑图':editType=='2'?'修改拓扑图':'删除拓扑图'}}</h4>
@@ -149,7 +150,7 @@
                 <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-2">标签：</div>
 					<div class="col-md-7">
-                        <div style="float:left; background: #FFFFFF; border-radius: 2px !important;  width: 100%;">
+                        <div style="float:left; background: #FFFFFF; border-radius: 2px !important;  width: 100%;" (mouseleave)="listFade()">
                             <div style="float:left; background:#fff; width: 320px; padding:3px;border:1px solid #c2cad8;" (click)="subCustomLabelDisplay()">
                                 <div *ngFor="let label2 of currentLable, let i = index" style="background: #eee;cursor:pointer;margin: 2px; padding: 0 6px 0 6px; border-radius: 2px !important; float: left; height:20px; line-height:20px; text-align:center; font-size: 14px; -webkit-transform: scale(0.84,0.84); transform: scale(0.84,0.84);letter-spacing: 0.17px;">
                                     {{label2.labelName}}

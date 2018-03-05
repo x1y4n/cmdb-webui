@@ -5,6 +5,7 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 declare var $: any;
 declare var config: any;
 declare var toastr:any;
+declare var swal: any;
 @Component({
     
     selector: 'topo-main',
@@ -101,7 +102,16 @@ export class TopoMainComponent implements OnInit {
                 dataType: 'json'
             });
         }else {
-            this.getMaintainGroupList()
+            if(this.whichSel == 2) {
+                let id = +localStorage.getItem("groupID");
+                // alert(id)
+                // console.log(this.currentPage)
+               
+                this.getGroupConsumeList(id);
+            }else {
+                this.getMaintainGroupList();
+            }
+            
         }
     }
 
@@ -153,9 +163,10 @@ export class TopoMainComponent implements OnInit {
                             ngthis.topoGraphSelected = data.data;
                         }
                         ngthis.getConsumeGraphList();
-                        alert("保存成功！")                        
+                        // alert("保存成功！")    
+                        swal("保存成功", "请继续操作！", "success")                    
                     }else{
-                        alert(data.message);
+                        swal("保存失败", "请继续操作！", "error")
                     }
                     ngthis.currentLable = []
                 },
@@ -250,9 +261,6 @@ export class TopoMainComponent implements OnInit {
             this.currentPage = event;
             console.log("currentPage="+this.currentPage);
             this.getConsumeGraphList();
-            // if(this.selected == 2) 
-                this.getMaintainGroupList()
-            
         }
         
     }
@@ -305,15 +313,25 @@ export class TopoMainComponent implements OnInit {
 
 
     thisGroupID: number;
-     intoConumeList(id: number) {
+    intoConumeList(id: number) {
         this.whichSel = 2;
         this.thisGroupID = id;
+        localStorage.setItem("groupID", id + '')
+        localStorage.setItem("pageCur", this.currentPage + '')
+        this.currentPage = 1;
+        this.getGroupConsumeList(this.thisGroupID)
+
+    }
+    //新增函数
+    
+    getGroupConsumeList(id:number) {
         let ngthis = this;
+        // id = +localStorage.getItem("groupID")
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
             url: config.webServer+'consumeGraph/getConsumeGraphList.do',
-            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":2,"isDeleted":ngthis.deleted,"pageSize":7,"groupID":id },
+            data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":2,"isDeleted":ngthis.deleted,"pageSize":8,"groupID":id },
             success: function (data:any) {
                 if(data.data.code="000000"){
                     if(data.data.pageCount == 0) {
@@ -321,49 +339,24 @@ export class TopoMainComponent implements OnInit {
                     }else {
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount
                     }
-                   
                     ngthis.topoGraphs = data.data.resultSet;
-                    // ngthis.endPage = ngthis.topoGraphs.length;
                 }
                 ngthis.keywords = '';
             },
             dataType: 'json'
         });
     }
-    //新增函数
 
+    flag: boolean = true;
 
-
-
-    subCustomLabelDisplay() {
-        console.log(this.subCustomLabelList)        
+    subCustomLabelDisplay() {  
+        this.flag = false;
         document.getElementById("newLabelInput").focus(); 
         if(this.subCustomLabelList.length>0){
             this.subCustomLabelList = [];
         }else{
             this.getLabelListByInput(null);
         }
-        console.log(this.subCustomLabelList)
-        //这是保存
-        // let url = 'consumeGraph/modifyConsumeGraph.do?';
-        // let labelNames = '';
-        // for(let i in this.currentLable){
-        //     if(Number(i)<this.currentLable.length-1){
-        //         labelNames += this.currentLable[i].labelName + ',';
-        //     }else{
-        //         labelNames += this.currentLable[i].labelName;
-        //     }
-        // }
-        // let param = 'label=' + labelNames + "&consumeGraphID="+ this.consumeGraphID
-        // this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-        //     if (data.code == '000000') {
-        //         // this.cancelSetInstanceLabel();
-        //         // this.getInstanceListByGroupID();
-        //         toastr["success"]("保存实例标签成功", "提示：");
-        //     } else {
-        //         toastr["error"](data.message, '提示：');
-        //     }
-        // })
         
     }
 
@@ -493,9 +486,12 @@ export class TopoMainComponent implements OnInit {
         for(let i in this.customLabelList){
             if(this.customLabelList[i].labelName == label){
                 this.currentLable.push(this.customLabelList[i])
+                // this.subCustomLabelList = [];
+                console.log(this.subCustomLabelList)
             }
         }
         this.subCustomLabelDisplay();
+        
     }
 
     resertSelectedIndex(index: number) {
@@ -507,12 +503,24 @@ export class TopoMainComponent implements OnInit {
 
     goback() {
         this.whichSel = 1;
+        this.currentPage = +localStorage.getItem("pageCur");
         // this.selected = 2;
         console.log("hehe")
         this.getMaintainGroupList()
     }
 
-    
+    listFade() {
+    //     this.subCustomLabelList = []
+    }
+
+    removeDownLst() {
+        if(this.subCustomLabelList.length > 0 && this.flag) {
+            this.subCustomLabelList = [];
+        }
+        this.flag = true;
+    }
+
+
     width: number;
     newLabelNameLast: string;
     tempcustomLabelList: Array<any> = []
