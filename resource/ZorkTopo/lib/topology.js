@@ -1288,8 +1288,8 @@ demo.Util = {
             "padding": "8px"
         })
         // buttonDiv.style.backgroundColor = "red"
-        var btn = "<button class='btn btn-info share-topo' data-topoid='topoID' style='height:28px; margin:0 10px;background:#007BD4;line-height: 1'>分享</button>" +
-        "<button  class='btn btn-info publish-topo' data-topoid='topoID' style='height:28px; background:#007BD4;line-height: 1'>发布</button>"
+        var btn = "<button class='export-btn share-topo' data-topoid='topoID' style='margin-right:20px'>分享</button>" +
+        "<button  class='push-btn publish-topo' data-topoid='topoID'>发布</button>"
         $(buttonDiv).html(btn)
         ele.appendChild(buttonDiv); 
         var box = document.createElement("div");
