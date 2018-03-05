@@ -51,7 +51,7 @@
                                 <tbody>
                                     <tr *ngFor='let row of tableDatas;let i=index'>
                                         <td>{{i+1}}</td>
-                                        <td>{{row.instanceName}}</td>
+                                        <td [title]='row.instanceName' class="td-width2">{{row.instanceName}}</td>
                                         <td [title]='row.description' class="td-width">{{row.description}}</td>
                                         <td [title]='row.time' class="td-width2">{{row.time}}</td>
                                         <td>{{row.userName}}</td>

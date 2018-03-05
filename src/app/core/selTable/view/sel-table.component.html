@@ -34,7 +34,7 @@
                     <th style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;" *ngFor='let th of allTh'>{{th}}</th>
                 </tr>
                 <tr *ngFor='let sel of selectData;let i= index' (dblclick)='showDetail(sel)' style="cursor:pointer">
-                    <td *ngIf='isRelationShipEditable' style="font-size: small;"> <img style="cursor:pointer;zoom: 42%" (click)='remove(i,sel)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"></td>
+                    <td *ngIf='isRelationShipEditable' style="font-size: small;"> <img style="cursor:pointer;zoom: 55%" (click)='remove(i,sel)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"></td>
                     <td style="font-size: small;" *ngFor='let th of allTh' [title]='sel[th]'> {{sel[th]}}</td>
                 </tr>
             </tbody>

@@ -74,7 +74,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
             },
             legend: {
                 data: ['已认领', '未认领'],
-                selectedMode: false
+                // selectedMode: false
             },
             grid: {
                 left: '1%',
@@ -135,7 +135,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 type: 'bar',
                 legendHoverLink: true,
                 stack: '1',
-                barMinWidth: 36,//最大宽度
+                barMinWidth: 36, // 最大宽度
                 barCategoryGap: '40%',
                 data: this.series1,
                 itemStyle: {
@@ -148,7 +148,7 @@ export class CmdbGuageComponent implements OnInit, AfterViewInit, OnChanges {
                 type: 'bar',
                 legendHoverLink: true,
                 stack: '1',
-                barMaxWidth: 60,//最大宽度                
+                barMaxWidth: 60, // 最大宽度                
                 data: this.series2,
                 itemStyle: {
                     normal: {

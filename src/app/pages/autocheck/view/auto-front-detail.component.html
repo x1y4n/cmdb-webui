@@ -1,0 +1,130 @@
+<!-- 新建编辑任务界面 -->
+<div class="portlet" id="tab_1" style="margin-bottom:0px;height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
+    <div class="portlet-title">
+    </div>
+    <div class="portlet-body" style="padding:0px;width:100%">
+        <div>我是详情 {{id}}</div>
+        <cmdb-step [stepInd]='stepInd'></cmdb-step>
+        <!-- 三个步骤 -->
+        <!-- 第一步 -->
+        <div *ngIf='stepInd==0'>
+            <!-- 脚本信息 -->
+            <div class="row" style="width:90%;margin:0 auto">
+                <div class="col-lg-5 col-md-5 col-sm-6">脚本名称：
+                    <span></span>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">脚本类型：
+                    <span></span>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-6">脚本：
+                    <button type="button" (click)='preview()' class="blue-btn" data-toggle="modal" data-target="#preview" style="display:inline-block">预览脚本 </button>
+                    <button type="button" (click)='searchShell()' class="blue-btn" data-toggle="modal" data-target="#chooseShell" style="display:inline-block">选择脚本 </button>
+                    <button type="button" class="blue-btn" style="display:inline-block">脚本库 </button>
+                </div>
+                <div class="col-lg-9 col-md-9 col-sm-12">脚本描述：
+                    <span></span>
+                </div>
+            </div>
+            <!-- 参数设置 -->
+            <div>
+                <span>输入参数</span>
+                <auto-params-input></auto-params-input>
+            </div>
+            <div>
+                <span>输出参数</span>
+                <auto-params-input></auto-params-input>
+
+            </div>
+            <!-- 运行规则 -->
+            <div>
+                <span>运行规则</span>
+                <hr/> 这里有个选时间的东西
+                <cron></cron>
+            </div>
+        </div>
+        <!-- 第二步 -->
+        <div *ngIf='stepInd==1'>
+            <div style="position:relative">
+                <form style="width:250px;float:left">
+                    <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                        <input maxlength="15" [(ngModel)]='keyword' type="text" name="searchMachine" (keyup)='searchMachine()' class="form-control input-circle-left"
+                            style="cursor:text;background-color:#ffffff;color:#a2a2a2" placeholder="请输入机器信息">
+                        <span (click)='searchMachine()' class="input-group-addon input-circle-right">
+                            <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
+                        </span>
+                    </div>
+                </form>
+                <div (mouseleave)='showMachine=false'>
+                    <button style="float:right" type="button" (mouseenter)='viewMachine()' class="blue-btn">已选择机器</button>
+                    <div *ngIf='showMachine' class="machine-div">
+                    </div>
+                </div>
+            </div>
+            <div style="clear:both"></div>
+            <auto-select-table [th]='th' [multiple]='true'></auto-select-table>
+        </div>
+        <!-- 第三步 -->
+        <div *ngIf='stepInd==2'>
+            <div>
+                <span>下发执行反馈</span>
+                <hr/>
+
+            </div>
+        </div>
+
+        <button *ngIf='stepInd==0' type="button" routerLink='../../auto-frontpage' class="blue-btn">取消 </button>
+        <button *ngIf='stepInd!=2&&stepInd!=1' type="button" (click)='nextStep()' class="blue-btn">下一步 </button>
+        <button *ngIf='stepInd==1' type="button" (click)='nextStep()' class="blue-btn">保存并提交 </button>
+        <button *ngIf='stepInd!=0' type="button" (click)='preStep()' class="blue-btn">上一步 </button>
+        <button *ngIf='stepInd==2' type="button" routerLink='../../auto-frontpage' class="blue-btn">完成 </button>
+    </div>
+</div>
+
+
+
+<!-- 预览脚本 -->
+<div class="modal fade" id="preview" tabindex="-1" role="dialog" data-backdrop='static ' aria-hidden='true ' aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="width:900px;height:650px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title">预览脚本</h4>
+            </div>
+            <div class="modal-body" style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
+
+                <codeMirror></codeMirror>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 选择脚本 -->
+<div class="modal fade" id="chooseShell" tabindex="-1" role="dialog" data-backdrop='static ' aria-hidden='true ' aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="width:900px;height:650px;position: relative;left: -100px;">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title">选择脚本</h4>
+            </div>
+            <div class="modal-body" style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
+                <form style="width:250px;float:left">
+                    <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                        <input maxlength="15" [(ngModel)]='shellKey' type="text" name="searchShell" (keyup)='searchShell()' class="form-control input-circle-left"
+                            style="cursor:text;background-color:#ffffff;color:#a2a2a2" placeholder="请输入脚本信息">
+                        <span (click)='searchShell()' class="input-group-addon input-circle-right">
+                            <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
+                        </span>
+                    </div>
+                </form>
+                <auto-select-table [th]='shellth' [multiple]='false'></auto-select-table>
+
+
+            </div>
+        </div>
+    </div>
+</div>

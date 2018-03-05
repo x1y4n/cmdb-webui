@@ -14,7 +14,7 @@ import { TimelineComponent } from '../../../core/timeline/component/timeline.com
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
 import { CmdbAuthorityTableComponent } from '../../../core/table/component/cmdb-authority-table.component'
 enableProdMode();
-
+declare var swal: any
 declare var $: any;
 declare var toastr: any
 @Component({
@@ -54,6 +54,14 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     data: Array<any> = []
     //选中row name
     selRowName: string = ''
+    //选中row
+    selRow: any = {}
+    //是否显示选择维护组
+    mainMDiv: boolean = false
+    //所选择的维护圈
+    selMainID: string = ''
+    //所属维护圈
+    mainMGroup: Array<any> = []
 
     //所有表头字段
     allRow: Array<any> = []
@@ -164,7 +172,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     this.selectPage = data['data'].pageNum
                     this.data = data['data']['resultSet']
                 } else {
-                  
+
                 }
             });
         }
@@ -185,7 +193,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 console.log('allrow' + this.allRow)
 
             } else {
-                
+
             }
         });
     }
@@ -224,7 +232,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.selectModelID = ''
                 this.keyword = ''
             } else {
-                
+
             }
 
         });
@@ -330,6 +338,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     showDetail(row: any) {
         this.ind = 0
         this.newModInsFlag = 1
+        this.selRow = row
         this.saveAllResult[this.ind] = {}
         this.saveAllResult[this.ind] = {
             insAttrData: '',
@@ -370,10 +379,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             timelineData: '',
             allRelaGroup: '',
         }
-        this.selRowName = row['名称']
-        this.saveName.push(this.selRowName)
-        this.saveAllResult[this.ind]['insAttrData'] = row
-        this.getAttrData(row.private_moduleID)
+        this.selRowName = row['名称'];
+        this.saveName.push(this.selRowName);
+        this.saveAllResult[this.ind]['insAttrData'] = row;
+        this.getAttrData(row.private_moduleID);
         this.getAllRelaGroup(row.private_moduleID)
         this.getInsRela(row.private_moduleID, row.private_id)
         this.getTimeLineData(row.private_moduleID, row.private_id)
@@ -515,7 +524,51 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.saveName = []
     }
 
+    //点进详情页时候认领
+    maintain() {
+        let url = 'warehouse/setMaintainGroup.do?'
+        let params = 'instanceID=' + this.selRow.InstanceID
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data['code'] == '000000') {
+                swal("认领成功", "", "success");
+                this.getData()
+                this.selRow.InstanceID = ''
+                $('#rowDetail').modal('hide')
+            } else if (data['code'] == '000002') {
+                //如果该人属于多个维护组 发请求得到该人所属组信息供选择
+                //先显示隐藏的div
+                this.mainMDiv = true
+                let url2 = 'maintainGroupMember/getMaintainGroup.do'
+                this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
+                    if (data['code'] == '000000') {
+                        this.mainMGroup = data['data']
+                    }
+                })
+            } else {
+                swal("认领失败", data.message, "error")
+            }
+        })
+    }
 
+
+    //选择所属的维护圈子
+    chooseGroup(id: string) {
+        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id
+        let params = 'instanceID=' + this.selRow.InstanceID
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data['code'] == '000000') {
+                swal("认领成功", "", "success");
+                //提醒父组件重新发请求获取数据
+                this.mainMDiv = false
+                this.selRow.InstanceID = ''
+                this.selMainID = ''
+                this.getData()
+                $('#rowDetail').modal('hide')
+            } else {
+                swal("认领失败", data.message, "error");
+            }
+        })
+    }
 
     ngOnChanges() {
         this.getTree()

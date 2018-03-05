@@ -12,13 +12,31 @@ import { ZorkTopoModule } from '../../core/topology/zork-topo.module';
 import { MultiselectModule } from '../../core/multiselect/multiselect.module';
 import { CmdbAuthorityTableComponent } from './component/cmdb-authority-table.component';
 import { CmdbInstanceModifyModule } from '../../pages/modifyinstance/cmdb-instance-modify.module'
+import { AutoSelectTableComponent } from './component/auto-select-table.component'
+import { AutoDetailTableComponent } from './component/auto-detail-table.component'
 
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, MultiselectModule, CmdbInstanceModifyModule],
-    exports: [CmdbTableComponent, CmdbAuthorityTableComponent, CmdbMaintainTableComponent],
-    declarations: [CmdbTableComponent, CmdbAuthorityTableComponent, CmdbMaintainTableComponent],
+    imports: [CommonModule,
+        RouterModule,
+        FormsModule,
+        HttpModule,
+        ZorkPagingModule,
+        FileUploadModule,
+        ZorkTopoModule,
+        MultiselectModule,
+        CmdbInstanceModifyModule],
+    exports: [CmdbTableComponent,
+        CmdbAuthorityTableComponent,
+        CmdbMaintainTableComponent,
+        AutoSelectTableComponent,
+        AutoDetailTableComponent],
+    declarations: [CmdbTableComponent,
+        CmdbAuthorityTableComponent,
+        CmdbMaintainTableComponent,
+        AutoSelectTableComponent,
+        AutoDetailTableComponent],
     providers: [CmdbService],
 })
 export class CmdbTableModule { }

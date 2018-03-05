@@ -14,6 +14,8 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
     tabInfos: any
     isRefresh: boolean
 
+    refreshTree: number
+
     constructor(private activatedRoute: ActivatedRoute) { }
 
     ngOnInit() {
@@ -32,10 +34,9 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
     moduleInfoChange(isRefresh: boolean) {
         this.isRefresh = isRefresh;
     }
-    // getStyles() {
-    //     let styles: any = {
-    //         'min-height': window.innerHeight - 119 + 'px'
-    //     }
-    //     return styles;
-    // }
+
+    //实例数据改动 树刷新
+    instanceChange(num: number) {
+        this.refreshTree = num
+    }
 }

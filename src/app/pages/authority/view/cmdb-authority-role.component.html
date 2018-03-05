@@ -16,7 +16,7 @@
         </ul>
     </div>
     <div>
-        <button type="button" (click)="btnFun1()" data-toggle="modal" class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+        <button type="button" (click)="btnFun1()" data-toggle="modal" class="pass-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
             {{btn1}}</button>
 
         <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='tableData' (removeRowData)='getRemoveRow($event)'></cmdb-authority-table>
@@ -53,8 +53,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancelMatchUser()'> 取消 </button>
-                <button type="button" class="blue-btn" (click)='saveMatchUser()'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal" (click)='cancelMatchUser()'> 取消 </button>
+                <button type="button" class="new-btn" (click)='saveMatchUser()'> 保存 </button>
             </div>
         </div>
     </div>
@@ -87,8 +87,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
-                <button type="button" class="blue-btn" (click)='save()'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="new-btn" (click)='save()'> 保存 </button>
             </div>
         </div>
     </div>
@@ -121,8 +121,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
-                <button type="button" class="blue-btn" (click)='save()'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="new-btn" (click)='save()'> 保存 </button>
             </div>
         </div>
     </div>
@@ -155,8 +155,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
-                <button type="button" class="blue-btn" (click)='save()'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal" (click)='cancel()'> 取消 </button>
+                <button type="button" class="new-btn" (click)='save()'> 保存 </button>
             </div>
         </div>
     </div>
