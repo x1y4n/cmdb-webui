@@ -346,7 +346,7 @@ export class CmdbAuthorityComponent implements OnChanges {
             this.saveNewOrEditRole['comment'] = ''
         } else {
             if (this.selectRole.roleName == '超级管理员') {
-                toastr["warning"]('超级管理员不可为编辑', '提示：');
+                toastr["warning"]('超级管理员不可编辑', '提示：');
                 return
             }
             this.newOrEditRoleState = '编辑'
@@ -359,7 +359,7 @@ export class CmdbAuthorityComponent implements OnChanges {
 
     deleteRole() {
         if (this.selectRole.roleName == '超级管理员') {
-            toastr["warning"]('超级管理员不可为删除', '提示：');
+            toastr["warning"]('超级管理员不可删除', '提示：');
             return
         }
         let curThis = this

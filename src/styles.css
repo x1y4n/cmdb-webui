@@ -345,3 +345,7 @@ a.cancel-btn {
 a.btn:hover {
     color: #ffffff
 }
+
+button:focus {
+    border: none
+}
