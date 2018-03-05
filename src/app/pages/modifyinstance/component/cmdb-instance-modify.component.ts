@@ -4,6 +4,7 @@ import {Router, ActivatedRoute} from '@angular/router';
 import {NgSwitch} from '@angular/common';
 import {Observable} from 'rxjs/Observable';
 import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
+// import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
 
 declare var toastr: any;
 declare var $: any;
@@ -259,6 +260,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
                 this.getInsRef(par)
             }
         }
+        console.log(this.allOptionData)
     }
 
     //实例取引用attrid发请求获取属性下引用模型中的实例

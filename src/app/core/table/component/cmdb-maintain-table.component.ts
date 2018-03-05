@@ -11,6 +11,8 @@ declare var $: any;
 declare var toastr: any;
 declare var config: any;
 declare var ComponentsSelect2: any;
+declare var TopologyEditor: any;
+declare var twaver:any;
 @Component({
     selector: 'cmdb-maintain-table',
     templateUrl: './../view/cmdb-maintain-table.component.html',
@@ -64,6 +66,10 @@ export class CmdbMaintainTableComponent implements OnInit {
     //选中认领状态传给父
     @Output()
     goBack: EventEmitter<any> = new EventEmitter<any>()
+    @Output()
+    reMoveInstance: EventEmitter<any> = new EventEmitter<any>();
+
+    showRemove: boolean
     //鼠标当前位置在表格的行数
     showLableButtonIndex: number
     //表格滚动高度
@@ -128,22 +134,33 @@ export class CmdbMaintainTableComponent implements OnInit {
     //编辑或查看
     isEdit: boolean = false;
 
+    // topoShow: boolean = false;
     //实例拓扑
-    topoGraphSelected: any = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":[{"id":"module_48","parent":null,"image":"/icons/21_137.png","state":"0","element":"node","name":"web服务器"},{"id":"module_53","parent":null,"image":"/icons/12_128.png","state":"0","element":"node","name":"win10"},{"id":"link%%47","name":"应用","arrow":"01","style":null,"from":"module_48","to":"module_53","element":"link","limitCoditionName":"一对一"},{"id":"module_56","parent":null,"image":"/icons/APPFuWuQi_40.png","state":"0","element":"node","name":"tomcat"},{"id":"link%%57","name":"访问","arrow":"01","style":null,"from":"module_48","to":"module_56","element":"link","limitCoditionName":"一对一"},{"id":"module_3","parent":null,"image":"/icons/APPFuWuQi_40.png","state":"0","element":"node","name":"D楼机房"},{"id":"link%%60","name":"部署","arrow":"01","style":null,"from":"module_48","to":"module_3","element":"link","limitCoditionName":"一对多"},{"id":"module_49","parent":null,"image":"/icons/Router.png","state":"0","element":"node","name":"testq"},{"id":"link%%61","name":"应用","arrow":"01","style":null,"from":"module_48","to":"module_49","element":"link","limitCoditionName":"多对一"},{"id":"module_1","parent":null,"image":"/icons/APPFuWuQi_40.png","state":"0","element":"node","name":"app服务器6"},{"id":"link%%77","name":"连接","arrow":"01","style":null,"from":"module_48","to":"module_1","element":"link","limitCoditionName":"一对一"},{"id":"module_67","parent":null,"image":"/icons/Server.png","state":"0","element":"node","name":"demo"},{"id":"link%%92","name":"连接","arrow":"01","style":null,"from":"module_48","to":"module_67","element":"link","limitCoditionName":"多对多"},{"id":"link%%106","name":"访问","arrow":"01","style":null,"from":"module_48","to":"module_3","element":"link","limitCoditionName":"一对一"},{"id":"module_57","parent":null,"image":"/icons/Server.png","state":"0","element":"node","name":"KCBP"},{"id":"link%%119","name":"调用","arrow":"01","style":null,"from":"module_48","to":"module_57","element":"link","limitCoditionName":"一对一"},{"id":"module_58","parent":null,"image":"/icons/01_117.png","state":"0","element":"node","name":"KCXP"},{"id":"link%%120","name":"访问","arrow":"01","style":null,"from":"module_48","to":"module_58","element":"link","limitCoditionName":"一对多"},{"id":"module_65","parent":null,"image":"/icons/APPFuWuQi_40.png","state":"0","element":"node","name":"mysql"},{"id":"link%%123","name":"包含","arrow":"01","style":null,"from":"module_48","to":"module_65","element":"link","limitCoditionName":"一对一"}],"moduleOrInstance":"module"}
+    // topoGraphSelected: any = "";
     //
+    // topoGraphSelected: any = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":[{"parent":"72_49_1","image":"APPFuWuQi_40","upModuleName":"ming","level":1,"name":"演示AAAAAAA","derection":"up","id":"1_58","state":"","element":"node","upInstanceID":49},{"parent":"72_49_49","image":"Router","upModuleName":"ming","level":1,"name":"ew","derection":"up","id":"49_11","state":"","element":"node","upInstanceID":49},{"arrow":"10","level":1,"name":"连接","style":"","from":"72_49","id":"link584","to":"1_58","element":"link"},{"arrow":"10","level":1,"name":"包含","style":"","from":"72_49","id":"link585","to":"49_11","element":"link"}],"moduleOrInstance":"module"};
+
+    topoGraphSelected: any = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":[],"moduleOrInstance":"module"};    ;
+    // topoGraphSelected: any = "";
     indicator: any;
     //显示类型：缩略图/查看/编辑/实例拓扑
     type: string = 'viewInstance';
     //实例拓扑/模型拓扑标记
     moduleOrInstance:string = 'viewInstance';
+
+    topologyEditor = new TopologyEditor();
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
 
     ngOnInit() {
-
+        
     }
     ngOnChanges(changes: SimpleChanges) {
+        if(changes["selectedInstanceName"]) {
+            this.showInstanceTopo(this.n)
+        }
+
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.keywords = ''
             this.showSel = false
@@ -576,6 +593,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 this.selectedInstanceList = [];
                 this.getInstanceListByGroupID();
                 this.cancelRemoveInstances();
+                this.reMoveInstance.emit(false)
                 toastr["success"]("删除实例成功", "提示：");
             } else {
                 toastr["error"](data['message'], "提示：");
@@ -698,9 +716,45 @@ export class CmdbMaintainTableComponent implements OnInit {
         })
     }
 
+    n: number
     //展示实例拓扑关系
     showInstanceTopo(index: number) {
         this.selectedInstanceName = this.data[index].名称;
+        let ngthis = this
+        console.log(this.data[index])
+        let moduleID = this.data[index].ModuleID;
+        let instanceID = this.data[index].ModuleInstanceID;
+        let url = "instance/queryInstance.do?moduleID=" + moduleID + "&instanceID=" + instanceID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                console.log(data)
+                var imagePath = data.data.resultSet[0].imagePath
+                var topoJson = {"id":moduleID + "_" + instanceID,"level":0,"parent":'',"image":imagePath,"state":"0","element":"node","name":this.selectedInstanceName}
+                this.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":topoJson,"moduleOrInstance":"module"}
+                console.log(this.topoGraphSelected)
+                // this.CmdbService.getDataByFullUrl(url).subscribe()
+                $.ajax({
+                        type: 'POST',
+                        xhrFields:{withCredentials:true},
+                        url:config.webServer+'consumeGraph/getCurInstanceRelation.do',
+                        data:{"moduleID":moduleID,"instanceID":instanceID,"num":1,"derection":"up"},
+                        success:function(data: any){
+                            if(data.code=="000000"){
+                                let returnJson = data.data;
+                                returnJson.unshift(topoJson)
+                                ngthis.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":returnJson,"moduleOrInstance":"module"};                    
+                                console.log(ngthis.topoGraphSelected)
+                                // ngthis.topoShow = true;
+                                // ngthis.selectedInstanceName = ngthis.data[index].名称;
+                                // ngthis.showOut = !ngthis.showOut
+                            }
+                        },
+                        dataType:'json'
+                    }) 
+            }
+        })
+        console.log(this.topoGraphSelected)
+      
     }
 
     //新增、编辑、查看实例
@@ -720,6 +774,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     closeEditModal(event:any) {
+        // this.topoShow = false;
         this.selectedInstanceID = -10000;
         this.getInstanceListByGroupID();
     }

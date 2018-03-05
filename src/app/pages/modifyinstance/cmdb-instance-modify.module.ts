@@ -7,10 +7,11 @@ import { CmdbInstanceModifyComponent } from './component/cmdb-instance-modify.co
 import { CmdbService } from '../../core/service/cmdb-service.service';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { MultiselectModule } from '../../core/multiselect/multiselect.module';
-import { SelTableModule } from '../../core/selTable/sel-table.module'
+import { SelTableModule } from '../../core/selTable/sel-table.module';
+import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module'
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, MultiselectModule, SelTableModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, MultiselectModule, SelTableModule, CmdbDropDownModule],
     exports: [CmdbInstanceModifyComponent],
     declarations: [CmdbInstanceModifyComponent],
     providers: [CmdbService],
