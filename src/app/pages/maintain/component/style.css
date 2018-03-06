@@ -166,7 +166,7 @@
     letter-spacing: 0.23px; 
 }
 .maintain-group-info2:hover {
-    box-shadow: 4px 4px 4px rgba(0,0,0,0.80);
+    box-shadow: 4px 4px 4px rgba(0,0,0,0.30);
     cursor: pointer;
 }
 .maintain-group-info3{
