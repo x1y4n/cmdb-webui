@@ -82,7 +82,7 @@
             <td style="text-align: center;">{{item.userName}}</td>
             <td style="text-align: center;">{{item.time}}</td>
             
-            <td style="text-align: center; color:#3A88FF">
+            <td style="text-align: center; color:var(--bule-style)">
               <a href="javascript:;" (click)="ifAgree(1,item.configReviewedID)">同意</a>
               <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-sm">Small modal</button> -->
               <span style="padding: 0 3px">|</span>
@@ -242,7 +242,7 @@
               <td style="text-align: center;">{{item.time}}</td>
               <td *ngIf="sel==2" style="text-align: center;">{{item.content}}</td>
               <td *ngIf="sel==1" style="text-align: center;">{{item.state}}</td>
-              <td style="text-align: center; color:#3A88FF" *ngIf="sel==3">
+              <td style="text-align: center; color:var(--bule-style)" *ngIf="sel==3">
                 <span *ngIf="item.state!=='待审批'" style="color: balck;">已审核</span>
                 <div *ngIf="item.state=='待审批'">
                     <a href="javascript:;" (click)="memberAgree(1, item.memberRecordID)" >同意</a>
