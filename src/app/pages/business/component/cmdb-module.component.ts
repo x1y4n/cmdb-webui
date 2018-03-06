@@ -1695,7 +1695,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取模型实例数据表
     getmoduleInstance() {
         //清空数组
-        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.moduleInst = data['data']

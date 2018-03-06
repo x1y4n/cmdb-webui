@@ -162,7 +162,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             this.selectPage = 1
         }
         if (this.tabInfos && this.tabInfos != '') {
-            let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.tabInfos + '&maintain=' + this.maintian + '&pageNum=' + Number(this.selectPage)
+            let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.tabInfos + '&maintain=' + this.maintian + '&pageNum=' + Number(this.selectPage) + '&pageSize=18'
             let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
