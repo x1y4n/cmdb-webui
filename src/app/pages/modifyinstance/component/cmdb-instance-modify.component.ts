@@ -110,10 +110,11 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.getAllRelaGroup();
         this.getAttrGroup();
         // if(this.selectedInstanceID == -1) {
-        //     this.getmoduleInstance();
+        //    
         // }else {
         //     this.editModuleIns = this.previceObject;
         // }
+        this.getmoduleInstance();
         this.getAttributesList();
         this.newModInsFlag = 1;
         // console.log(this.previceObject)
