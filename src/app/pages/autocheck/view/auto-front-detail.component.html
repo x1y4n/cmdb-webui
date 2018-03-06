@@ -11,35 +11,36 @@
             <!-- 脚本信息 -->
             <div class="row" style="width:90%;margin:0 auto">
                 <div class="col-lg-5 col-md-5 col-sm-6">脚本名称：
-                    <span></span>
+                    <span>{{selectShell.name}}</span>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-6">脚本类型：
-                    <span></span>
+                    <span>{{selectShell.type}}</span>
                 </div>
                 <div class="col-lg-3 col-md-3 col-sm-6">脚本：
-                    <button type="button" (click)='preview()' class="blue-btn" data-toggle="modal" data-target="#preview" style="display:inline-block">预览脚本 </button>
+                    <button type="button" (click)='preview(selectShell.content)' class="blue-btn" data-toggle="modal" data-target="#preview"
+                        style="display:inline-block">预览脚本 </button>
                     <button type="button" (click)='searchShell()' class="blue-btn" data-toggle="modal" data-target="#chooseShell" style="display:inline-block">选择脚本 </button>
                     <button type="button" class="blue-btn" style="display:inline-block">脚本库 </button>
                 </div>
                 <div class="col-lg-9 col-md-9 col-sm-12">脚本描述：
-                    <span></span>
+                    <span>{{selectShell.description}}</span>
                 </div>
             </div>
             <!-- 参数设置 -->
             <div>
                 <span>输入参数</span>
-                <auto-params-input></auto-params-input>
+                <auto-params-input (dataChange)='shellArgs' [datas]='selectShellInfo["args"]'></auto-params-input>
             </div>
             <div>
                 <span>输出参数</span>
-                <auto-params-input></auto-params-input>
+                <auto-params-input (dataChange)='shellOutputArgs' [datas]='selectShellInfo["outputArgs"]'></auto-params-input>
 
             </div>
             <!-- 运行规则 -->
             <div>
                 <span>运行规则</span>
                 <hr/> 这里有个选时间的东西
-                <cron></cron>
+                <cron (cronChange)='cronTime' [schedule]='cronTime'></cron>
             </div>
         </div>
         <!-- 第二步 -->
@@ -94,7 +95,7 @@
             </div>
             <div class="modal-body" style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
 
-                <codeMirror></codeMirror>
+                <codeMirror [shellPreview]='shellPreview'></codeMirror>
 
             </div>
         </div>
@@ -122,16 +123,16 @@
                     </div>
                 </form>
                 <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='groupInfo' (change)='getShellData()'
-                name="maintain">
-                <option value="147">全部分组</option>
-                <option value="148">硬件资源类</option>
-                <option value="149">网络资源类</option>
-                <option value="150">业务中间件</option>
-                <option value="151">应用中间件</option>                
-            </select>
-                <auto-select-table [th]='shellth' [multiple]='false'></auto-select-table>
+                    name="maintain">
+                    <option value="147">全部分组</option>
+                    <option value="148">硬件资源类</option>
+                    <option value="149">网络资源类</option>
+                    <option value="150">业务中间件</option>
+                    <option value="151">应用中间件</option>
+                </select>
+                <auto-select-table [th]='shellth' [datas]='allShellData' (selectChange)='selectChange($event)' [multiple]='false'></auto-select-table>
 
-
+                <button type="button" class="blue-btn" (click)='confirmShell()'>确定 </button>
             </div>
         </div>
     </div>

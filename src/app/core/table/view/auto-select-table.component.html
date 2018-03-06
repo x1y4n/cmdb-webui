@@ -3,8 +3,8 @@
     <thead>
         <tr style="background-color:#eaeaea">
             <th>
-                <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                    <input type="checkbox" class="checkboxes" name="machines" (change)='checkRow("all")' />
+                <label *ngIf='multiple' class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                    <input type="checkbox" class="checkboxes" name="checkboxs" (change)='checkRow("all")' />
                     <span></span>
                 </label>
             </th>
@@ -13,19 +13,17 @@
         </tr>
     </thead>
     <tbody>
-        <tr class="odd gradeX">
+        <tr *ngFor='let i=index;let data of datas' class="odd gradeX">
             <td>
                 <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                    <input type="checkbox" name="machine" class="checkboxes" (change)='checkRow()' />
+                    <input type="checkbox" name="checkbox" class="checkboxes" [(ngModel)]='data.select' (change)='checkRow(data)' />
                     <span></span>
                 </label>
             </td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td></td>
+            <td>{{i+1}}</td>
+            <ng-container *ngFor='let h of th'>
+                <td>{{data[h.param]}}</td>
+            </ng-container>
         </tr>
     </tbody>
 </table>

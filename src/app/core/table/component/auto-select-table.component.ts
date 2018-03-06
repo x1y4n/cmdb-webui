@@ -26,6 +26,14 @@ export class AutoSelectTableComponent implements OnInit {
     @Input()
     multiple: boolean
 
+    //表格数据
+    @Input()
+    datas: Array<any> = []
+
+    //选中数据传给父
+    @Output()
+    selectChange: EventEmitter<any> = new EventEmitter<any>()
+
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
@@ -48,15 +56,42 @@ export class AutoSelectTableComponent implements OnInit {
         }
     }
     ngOnChanges(changes: SimpleChanges) {
-
+        //拼接表格数据添加select字段
+        for (let data of this.datas) {
+            data.select = false
+        }
     }
 
-    // 选中机器 @parm:'all' 全选
-    checkRow(parm?: string) {
-        if (parm == 'all') {
+    // 选中 @parm:'all' 全选
+    checkRow(row: any) {
+        if (row == 'all') {
             // 全选
+            for (let data of this.datas) {
+                data.select = true
+            }
+            this.selectChange.emit(this.datas)
             console.log('全选')
         } else {
+            if (this.multiple) {
+                //多选
+                let arr = []
+                for (let data of this.datas) {
+                    if (data.select) {
+                        arr.push(data)
+                    }
+                }
+                this.selectChange.emit(arr)
+            } else {
+                //单选
+                for (let data of this.datas) {
+                    if (data.id == row.id) {
+                        data.select = true
+                        this.selectChange.emit(row)
+                    } else {
+                        data.select = false
+                    }
+                }
+            }
             // 拼数据  { name: '', selected: false, id: 1 }
         }
     }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { OnDestroy, OnChanges, Input, EventEmitter, Output, SimpleChanges, Component, OnInit, AfterViewInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 @Component({
     selector: 'auto-params-input',
@@ -7,6 +7,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class AutoParamsInputComponent implements OnInit {
 
+    //传入参数
+    @Input()
+    datas: Array<any> = []
+
+    @Output()
+    dataChange: EventEmitter<any> = new EventEmitter<any>()
 
     constructor(private route: ActivatedRoute) {
 
@@ -14,9 +20,13 @@ export class AutoParamsInputComponent implements OnInit {
 
     ngOnInit() {
 
-
-
     }
+    //改变文字后 传给父
+    emitChange() {
+        this.dataChange.emit(this.datas)
+    }
+
+
     //添加输入输出参数 1 输入 2 输出
     addParam(flag: number) {
 

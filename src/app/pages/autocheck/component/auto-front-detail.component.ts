@@ -1,7 +1,9 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { OnDestroy, OnChanges, Input, EventEmitter, Output, SimpleChanges, Component, OnInit, AfterViewInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service'
-declare var CodeMirror: any
+import { CodeMirrorComponent } from '../../../core/codeMirror/component/codeMirror.component'
+import { sharedStylesheetJitUrl } from '@angular/compiler';
 declare var $: any
 @Component({
     selector: 'auto-front-detail',
@@ -28,6 +30,20 @@ export class AutoFrontDetailComponent implements OnInit {
     allShellData: Array<any> = []
     // 是否显示已选择机器div
     showMachine: boolean = false;
+    //选中的脚本信息
+    selectShell: any = {}
+    //选中脚本的配置信息
+    selectShellInfo: any = {}
+    //脚本预览
+    shellPreview: string = ''
+
+    //AutoParamsInputComponent传来的脚本输入输出参数信息
+    shellArgs: Array<any> = []
+    shellOutputArgs: Array<any> = []
+
+
+    //传给cron时间
+    cronTime: string = '********'
 
     // 第二步
 
@@ -79,8 +95,8 @@ export class AutoFrontDetailComponent implements OnInit {
 
     ngOnInit() {
         this.id = this.route.params['value']['id']
-
-
+        this.groupInfo = '147'
+        this.getShellData()
     }
 
     // 下一步 用数字统计执行到哪一步
@@ -110,13 +126,32 @@ export class AutoFrontDetailComponent implements OnInit {
         })
     }
 
-    // 脚本预览
-    preview() {
+    //table传来的选中脚本信息
+    selectChange(row: any) {
+        this.selectShell = row
+        console.log(row)
+    }
 
+    // 脚本预览
+    preview(shell: any) {
+        this.shellPreview = shell;
     }
     // 获取 搜索脚本列表
     searchShell() {
         console.log(this.shellKey)
+    }
+
+    //确认脚本
+    confirmShell() {
+        $('#chooseShell').modal('hide')
+        let url = 'autoFindInstance/queryAutoScriptByID.do?'
+        let param = 'id=' + this.selectShell.id
+        this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.selectShellInfo = data.data
+            }
+        })
+
     }
     // 第一步执行规则结束
 

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnChanges, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 declare var CodeMirror: any
 declare var $: any
@@ -9,7 +9,11 @@ declare var $: any
 })
 export class CronComponent implements OnInit {
 
+    @Input()
     schedule: string
+
+    @Output()
+    cronChange: EventEmitter<any> = new EventEmitter<any>()
 
     constructor(
         private route: ActivatedRoute,
@@ -24,6 +28,7 @@ export class CronComponent implements OnInit {
         let curThis = this;
         window.addEventListener("storage", function () {
             curThis.schedule = sessionStorage['cronTime']
+            curThis.cronChange.emit(curThis.schedule)
         });
 
     }
