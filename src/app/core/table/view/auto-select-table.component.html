@@ -4,7 +4,7 @@
         <tr style="background-color:#eaeaea">
             <th>
                 <label *ngIf='multiple' class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                    <input type="checkbox" class="checkboxes" name="checkboxs" (change)='checkRow("all")' />
+                    <input type="checkbox" [(ngModel)]='allCheck' class="checkboxes" name="checkboxs" (change)='checkRow("all")' />
                     <span></span>
                 </label>
             </th>

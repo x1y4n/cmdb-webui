@@ -26,6 +26,9 @@ export class AutoSelectTableComponent implements OnInit {
     @Input()
     multiple: boolean
 
+    //全选
+    allCheck: boolean = false
+
     //表格数据
     @Input()
     datas: Array<any> = []
@@ -63,14 +66,20 @@ export class AutoSelectTableComponent implements OnInit {
     }
 
     // 选中 @parm:'all' 全选
-    checkRow(row: any) {
+    checkRow(row?: any) {
         if (row == 'all') {
             // 全选
-            for (let data of this.datas) {
-                data.select = true
+            if (this.allCheck) {
+                for (let data of this.datas) {
+                    data.select = true
+                    this.selectChange.emit(this.datas)
+                }
+            } else {
+                for (let data of this.datas) {
+                    data.select = false
+                    this.selectChange.emit([])
+                }
             }
-            this.selectChange.emit(this.datas)
-            console.log('全选')
         } else {
             if (this.multiple) {
                 //多选

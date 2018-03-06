@@ -24,11 +24,13 @@ export class CronComponent implements OnInit {
 
     ngOnInit() {
 
-        $('#ifm').css('height', '360px')
+        $('#cron').css('height', '0px')
         let curThis = this;
+        sessionStorage['cronTime'] = '* * * * * ?'
         window.addEventListener("storage", function () {
             curThis.schedule = sessionStorage['cronTime']
             curThis.cronChange.emit(curThis.schedule)
+            $('#cron').css('height', '0px')
         });
 
     }
@@ -36,13 +38,9 @@ export class CronComponent implements OnInit {
 
     //时间控件展示与隐藏
     showTime() {
-        // $('#ifm').css('height', '360px')
+        $('#cron').css('height', '360px')
     }
-    //cron时间选择
-    getCron() {
 
-        // $('#ifm').css('height', '0px')
-    }
 
 
 }

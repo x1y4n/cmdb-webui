@@ -59,3 +59,12 @@ th, td {
 .slide-btn:hover {
     background-color: #bfd1eb
 }
+
+.tit {
+    height: 32px;
+    padding-top: 6px;
+    color: #666;
+    width: 220px;
+    text-indent: 20px;
+    position: inherit;
+}

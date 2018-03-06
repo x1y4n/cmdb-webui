@@ -62,7 +62,18 @@
                 </div>
             </div>
             <div style="clear:both"></div>
-            <auto-select-table [th]='th' [multiple]='true'></auto-select-table>
+            <div style="position:fixed;height:200px">
+                <single-search [width]="'220px'" [data]='machineGroup' [tit]="'请选择机器分组'" [param2]="'maintainGroupID'" [doFlag]='doFlag' [selectedDate]='machineGp'
+                    [param1]="'groupName'" (dataSubmit)='searchMachine($event)'></single-search>
+            </div>
+            <!-- <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='machineGp' (change)='searchMachine()'
+                name="machineGroup">
+                <option value="">全部分组</option>
+                <option value="-1">未认领机器组</option>
+                <option *ngFor='let group of machineGroup' [value]="group.maintainGroupID">{{group.groupName}}</option>
+            </select> -->
+            <auto-select-table (selectChange)='selectMachineChange($event)' [datas]='machineData' [th]='th' [multiple]='true'></auto-select-table>
+            <zork-paging [end]='1' [length]='1' [currPage]='1' (change)='pageChange($event)'></zork-paging>
         </div>
         <!-- 第三步 -->
         <div *ngIf='stepInd==2'>
@@ -76,7 +87,7 @@
         <button *ngIf='stepInd==0' type="button" routerLink='../../auto-frontpage' class="blue-btn">取消 </button>
         <button *ngIf='stepInd!=2&&stepInd!=1' type="button" (click)='nextStep()' class="blue-btn">下一步 </button>
         <button *ngIf='stepInd==1' type="button" (click)='nextStep()' class="blue-btn">保存并提交 </button>
-        <button *ngIf='stepInd!=0' type="button" (click)='preStep()' class="blue-btn">上一步 </button>
+        <button *ngIf='stepInd!=0' type="button" (click)='preStep(1)' class="blue-btn">上一步 </button>
         <button *ngIf='stepInd==2' type="button" routerLink='../../auto-frontpage' class="blue-btn">完成 </button>
     </div>
 </div>
@@ -130,7 +141,7 @@
                     <option value="150">业务中间件</option>
                     <option value="151">应用中间件</option>
                 </select>
-                <auto-select-table [th]='shellth' [datas]='allShellData' (selectChange)='selectChange($event)' [multiple]='false'></auto-select-table>
+                <auto-select-table [th]='shellth' [datas]='allShellData' (selectChange)='selectShellChange($event)' [multiple]='false'></auto-select-table>
 
                 <button type="button" class="blue-btn" (click)='confirmShell()'>确定 </button>
             </div>

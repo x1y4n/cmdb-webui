@@ -46,23 +46,30 @@ export class AutoFrontDetailComponent implements OnInit {
     cronTime: string = '********'
 
     // 第二步
-
+    //所有维护组 即机器分组
+    machineGroup: Array<any> = []
+    //选中机器分组
+    machineGp: any = {}
+    //所有机器列表
+    machineData: Array<any> = []
+    //所选机器列表
+    selectMachine: Array<any> = []
     // 第三步
 
     // 给表传选择机器表头
-    th: [
+    th: Array<any> = [
         {
             name: '机器名称',
             param: 'hostName'
         }, {
             name: 'IP',
-            param: 'iP'
+            param: 'ip'
         }, {
             name: '所属系统',
             param: 'appSystem'
         }, {
             name: 'CI编号',
-            param: 'cICode'
+            param: 'ciCode'
         }
     ];
     // 给表传选择脚本 表头
@@ -95,20 +102,29 @@ export class AutoFrontDetailComponent implements OnInit {
 
     ngOnInit() {
         this.id = this.route.params['value']['id']
-        this.groupInfo = '147'
-        this.getShellData()
+
+        this.groupInfo = '147' // 脚本分组
+        this.getShellData() // 脚本列表
+
+        this.machineGp = ''  // 机器分组
+        this.getMachineGroup()
+        this.searchMachine() //机器列表
     }
 
     // 下一步 用数字统计执行到哪一步
     nextStep() {
         if (this.stepInd == 1) {
-            console.log('保存并提交啦')
+
         }
         this.stepInd += 1
     }
 
     // 上一步
-    preStep() {
+    preStep(ind?: number) {
+        if (ind == 1) {
+            //返回上一步时带出storage中时间
+            this.cronTime = sessionStorage['cronTime']
+        }
         this.stepInd -= 1
     }
 
@@ -127,7 +143,7 @@ export class AutoFrontDetailComponent implements OnInit {
     }
 
     //table传来的选中脚本信息
-    selectChange(row: any) {
+    selectShellChange(row: any) {
         this.selectShell = row
         console.log(row)
     }
@@ -141,7 +157,7 @@ export class AutoFrontDetailComponent implements OnInit {
         console.log(this.shellKey)
     }
 
-    //确认脚本
+    //确认选择的脚本
     confirmShell() {
         $('#chooseShell').modal('hide')
         let url = 'autoFindInstance/queryAutoScriptByID.do?'
@@ -158,7 +174,47 @@ export class AutoFrontDetailComponent implements OnInit {
     // 第二步选择机器开始
     // 第二步查询 搜索机器列表
     searchMachine() {
+        console.log(this.machineGp)
         console.log(this.keyword)
+        let url = 'autoFindPCList/queryAutoFindPCList.do?'
+        let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp
+        this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data.code = '000000') {
+                this.machineData = data.data
+            }
+        })
+    }
+    //获取所有机器分组 即维护组
+    getMachineGroup() {
+        this.machineGroup = [{
+            maintainGroupID: '',
+            groupName: '全部分组'
+        }, {
+            maintainGroupID: '-1',
+            groupName: '未分组机器'
+        }]
+        let url = 'maintainGroup/getMaintainGroupList.do?pageSize=999999'
+        this.cmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                for (let group of data.data['resultSet']) {
+                    this.machineGroup.push({
+                        maintainGroupID: group.maintainGroupID,
+                        groupName: group.groupName
+                    })
+                }
+            }
+        })
+    }
+    //机器列表页分页
+    pageChange(selectPage: any) {
+        this.searchMachine();
+
+    }
+
+    //table传来的选中机器信息
+    selectMachineChange(row: any) {
+        this.selectMachine = row
+        console.log(row)
     }
     // 查看已选机器
     viewMachine() {
