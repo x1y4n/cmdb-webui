@@ -621,12 +621,14 @@ export class CmdbAuthorityComponent implements OnChanges {
     getLabelInKind(datas: any) {
         let url = 'authorityLabel/getLabelByLabelGroupID.do?'
         let param = 'labelKind=' + datas.labelKindName
-        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.LabelInKind = data.data
-                this.selectKind = datas
-            }
-        })
+        if (datas.labelKindName != undefined) {
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                if (data['code'] == '000000') {
+                    this.LabelInKind = data.data
+                    this.selectKind = datas
+                }
+            })
+        }
     }
     //标签库over
 
@@ -645,6 +647,7 @@ export class CmdbAuthorityComponent implements OnChanges {
             this.getLabelInGroup(this.selectTab)
         } else {
             this.SearchShowOrNot = false
+            this.selectKind = { labelKindName: '系统标签', labelKindID: '系统标签' }
             this.getLabelInKind(this.selectKind)
         }
     }

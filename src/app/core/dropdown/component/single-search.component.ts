@@ -101,11 +101,14 @@ export class SingleSearchComponent implements OnChanges, OnInit {
     showX: boolean = false
 
     ngOnChanges(changes: SimpleChanges) {
+        if (this.selectedDate == '') {
+            this.title = this.tit
+        }
         let dataChange: SimpleChange = changes['data'];
         let flagChange: SimpleChange = changes['doFlag'];
         let selChange: SimpleChange = changes['selectedDate'];
         this.dataShown = this.data
-        console.log("记好了"+this.data)
+        console.log("记好了" + this.data)
         if (!dataChange || dataChange.currentValue == undefined || dataChange.currentValue == dataChange.previousValue) {
             if (!flagChange) {
                 //保存或者刚进来

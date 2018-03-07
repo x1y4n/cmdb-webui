@@ -236,7 +236,7 @@
                                         </label>
                                     </td>
                                 </ng-container>
-                                <td style="overflow:unset;padding-left: 0px;padding-right:  0px;width:  50px;"> {{(moduleInst['currPage']-1)*10+i+1}} </td>
+                                <td style="overflow:unset;padding-left: 0px;padding-right:  0px;width:  50px;"> {{(moduleInst['currPage']-1)*16+i+1}} </td>
                                 <td *ngFor='let name of this.moduleInstanceName' [title]='cont[name]'> {{cont[name]}} </td>
                             </tr>
                             <!--</ng-container>-->
@@ -729,10 +729,10 @@
                     </form>
                 </div>
                 <div class="modal-footer">
+                    <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance()' style="background-color:red">
+                        删除 </button>
                     <button type="button" class="cancel-btn " data-dismiss="modal"> 取消 </button>
                     <button type="submit" value="Submit" class="new-btn " (click)='saveInstance() '> 保存 </button>
-                    <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance()' style="background-color:red">
-                        删除该实例 </button>
                 </div>
             </div>
         </div>

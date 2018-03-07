@@ -130,6 +130,7 @@ export class CmdbAuthorityTabComponent implements OnChanges {
     }
     ngOnChanges() {
         this.showOrNot('1')
+        this.getPrivilege()
         // this.getLabelInKind(this.selNavTabstory)
     }
     //切换tab
@@ -262,18 +263,22 @@ export class CmdbAuthorityTabComponent implements OnChanges {
         for (let check of this.checkboxData) {
             check.select = false
         }
-        let url = 'authorityLabel/getPrivilegeByLabelGroupID.do?labelGroupID=' + this.labelGroup.labelGroupID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data.code == '000000') {
-                for (let curData of data.data) {
-                    for (let arr of this.checkboxData) {
-                        if (curData.privilege == arr.value) {
-                            arr.select = true
+        if (this.labelGroup.labelGroupID != undefined) {
+            let labelGroup = this.labelGroup
+            let url = 'authorityLabel/getPrivilegeByLabelGroupID.do?labelGroupID=' + this.labelGroup.labelGroupID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data.code == '000000') {
+                    this.labelGroup = labelGroup
+                    for (let curData of data.data) {
+                        for (let arr of this.checkboxData) {
+                            if (curData.privilege == arr.value) {
+                                arr.select = true
+                            }
                         }
                     }
                 }
-            }
-        })
+            })
+        }
     }
     //保存功能授权checkbox 格式 arrayPrivilege=['new','edit']
     savePrivilege() {
