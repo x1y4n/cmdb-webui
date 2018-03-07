@@ -47,7 +47,11 @@ export class SimpleNavComponent implements OnChanges {
         this.keyword = ''
         if (this.datas && this.datas != []) {
             this.selId = this.datas[0][this.par2]
+            this.selRow = this.datas[0]
+            this.selLiChange.emit(this.datas[0])
         }
+
+
     }
     ngOnChanges() {
         this.par1 = this.params[0]//name
