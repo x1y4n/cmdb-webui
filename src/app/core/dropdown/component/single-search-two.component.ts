@@ -77,7 +77,7 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
     listShow: boolean = false
 
     @Input()
-    selectedDate: string = ''//存放选中数据
+    selectedDate: any = ''//存放选中数据
 
     @Input()
     param1: string = ''
@@ -86,9 +86,11 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
     @Input()
     tit: string = ''
 
-    @Input()
-    allOptionData: any;
-    insRefData: string;
+    @Input() attrName: any;
+    // @Input() allOptionData: any;
+    @Input() insRefData: string;
+
+    @Input() attributesType: string;
 
     dataShown: any
 
@@ -97,7 +99,7 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
 
     @Input()
     width: string = ''
-    title: string = ''
+    title: any = ''
 
     //是否显示x
     showX: boolean = false
@@ -107,9 +109,8 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
         let flagChange: SimpleChange = changes['doFlag'];
         let selChange: SimpleChange = changes['selectedDate'];
         // this.data = this.allOptionData
-        this.dataShown = this.allOptionData
-        console.log(this.allOptionData)
-        console.log("记好了"+this.data)
+        
+        this.dataShown = this.data
         if (!dataChange || dataChange.currentValue == undefined || dataChange.currentValue == dataChange.previousValue) {
             if (!flagChange) {
                 //保存或者刚进来
@@ -120,6 +121,7 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
             }
         }
         //编辑 dataChange
+        
         if (!flagChange || flagChange.currentValue != flagChange.previousValue) {
             if (this.selectedDate == '' || this.selectedDate == undefined) {
                 this.title = this.tit
@@ -128,6 +130,9 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
                     for (let row of this.data) {
                         if (row == this.selectedDate) {
                             this.title = row
+                        }
+                        if(row.Name == this.selectedDate) {
+                            this.title = row.Name
                         }
                     }
                 } else {
@@ -145,22 +150,38 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
     }
 
     ngOnInit() {
-
+        // console.log(this.selectedDate)
     }
     //选中列表中的数据
     select(data: any) {
         this.listShow = false
         if (this.param1 == '' && this.param2 == '') {
             //不带参数的arr
-            this.title = data
-            this.selectedDate = data
+            
+            // this.selectedDate = data
+            if(this.attributesType == "OPTION") {
+                this.selectedDate = data
+            }
+            if(this.attributesType == "REFERENCE"){
+                this.selectedDate = data.Name
+                // console.log(data)
+            }
+            this.title = this.selectedDate
             this.dataSubmit.emit(this.selectedDate)
         } else {
             // 带参数的obj
             this.title = data[this.param1]
-            this.selectedDate = data[this.param2]
+            // this.selectedDate = data[this.param2]
+            if(this.attributesType == "OPTION") {
+                this.selectedDate = data[this.param2]
+            }
+            if(this.attributesType == "REFERENCE"){
+                this.selectedDate = data[this.param2].Name
+            }
             this.dataSubmit.emit(this.selectedDate)
         }
+        // console.log(this.selectedDate)
+        console.log(this.data, this.selectedDate)
     }
 
     //获取焦点展示列表
@@ -187,7 +208,12 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
         } else {
             if (str != undefined) {
                 this.dataShown = this.data.filter((val: any) => {
-                    return val.toUpperCase().indexOf(str.toUpperCase()) != -1;
+                    if(this.attributesType == "OPTION") {
+                        return val.toUpperCase().indexOf(str.toUpperCase()) != -1;
+                    }
+                    if(this.attributesType == "REFERENCE") {
+                        return val.Name.toUpperCase().indexOf(str.toUpperCase()) != -1;
+                    }
                 })
             } else {
                 this.dataShown = this.data

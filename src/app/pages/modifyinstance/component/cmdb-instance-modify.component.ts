@@ -99,7 +99,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         if ((changes['selectedInstanceID'] != null) && this.selectedInstanceID != -1 && (changes['selectedInstanceID'].currentValue != changes['selectedInstanceID'].previousValue)) {
             this.initData();
         }
-        console.log( this.editModuleIns)
+        // console.log( this.editModuleIns)
     }
 
     //初始化数据
@@ -237,6 +237,19 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         } 
     }
 
+    selectTitle: any;
+    dataSubmitI(event: any, a: any, type: string) {
+        // this.selectTitle = event;
+        if(type == 'OPTION') {
+            this.editModuleIns[a] = event
+        }else {
+            this.editModuleIns[a] = event;
+        }
+        
+        // console.log(event, a)
+        console.log(this.editModuleIns)
+    }
+
     getOptionData() {
         for (let par of this.data) {
             if (par.attributesType == 'OPTION') {
@@ -274,11 +287,17 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     }
 
     //实例取引用attrid发请求获取属性下引用模型中的实例
+    attrNames: any;
     getInsRef(attr: any) {
         let url = 'moduleAttributes/getAttributesReference.do?attributesID=' + attr.attributesID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.insRefData[attr.attributesName] = data.data
+                var arr = []
+                for(var i = 0; i < data.data.length; i++) {
+                    arr.push(data.data[i].Name)
+                }
+                this.attrNames = arr;
+                this.insRefData[attr.attributesName] = data.data;
             }
         })
     }
@@ -326,6 +345,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         for(let attribute of this.data) {
             if(attribute.attributesType == 'REFERENCE'){
                 if(this.insRefData[attribute.attributesName].length>0){
+                    console.log(this.insRefData[attribute.attributesName])
                     for(let ref of this.insRefData[attribute.attributesName]) {
                         if(ref.Name == this.editModuleIns[attribute.attributesName]){
                             instanceAttributes[attribute.instanceColumnName] = ref.ID
@@ -339,6 +359,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             }
         }
         instanceAttributes['instanceID'] = this.editModuleIns['ID']
+        console.log(instanceAttributes)
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
             if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
