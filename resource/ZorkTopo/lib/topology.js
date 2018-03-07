@@ -1655,7 +1655,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                                 }
                                 var rightKeyItems = new Array();
                                 var curItem = "";
-                                if(upRelationshipNum<=0&&downRelationshipNum<=0){
+                                if(upRelationshipNum==0&&downRelationshipNum==0){
                                     curItem = '{"label":"当前实例未发现其他关系！"}';
                                     rightKeyItems.push(eval('('+curItem+')'));
                                 }else{
