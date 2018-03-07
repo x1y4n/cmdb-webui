@@ -81,8 +81,10 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     @Input()
     maintainGroupID: number;
     
+    saveArg: any;
 
     ngOnInit() {
+        // console.log("初始化",this.editModuleIns)
     }
 
     ngOnChanges(changes: SimpleChanges) {
@@ -91,6 +93,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
                 this.title = '编辑';
             } else {
                 this.title = '新增';
+                // this.saveArg = [...this.editModuleIns]
                 this.initEmptyData();
             }
         } else {
@@ -99,7 +102,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         if ((changes['selectedInstanceID'] != null) && this.selectedInstanceID != -1 && (changes['selectedInstanceID'].currentValue != changes['selectedInstanceID'].previousValue)) {
             this.initData();
         }
-        // console.log( this.editModuleIns)
     }
 
     //初始化数据
@@ -117,7 +119,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.getmoduleInstance();
         this.getAttributesList();
         this.newModInsFlag = 1;
-        // console.log(this.previceObject)
     }
 
     //新增实例
@@ -233,7 +234,13 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             this.selectedInstanceID = this.lastInstanceInfo[this.lastInstanceInfo.length-1].instanceID;
             this.tabInfos = this.lastInstanceInfo[this.lastInstanceInfo.length-1].moduleID;
             this.lastInstanceInfo.splice(this.lastInstanceInfo.length-1,1)
-            this.initData();
+            if(this.selectedInstanceID == -1) {
+                this.editModuleIns = this.saveArg;
+                this.initEmptyData()
+            }else {
+                this.initData();
+            }
+            
         } 
     }
 
@@ -246,8 +253,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             this.editModuleIns[a] = event;
         }
         
-        // console.log(event, a)
-        console.log(this.editModuleIns)
     }
 
     getOptionData() {
@@ -283,7 +288,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
                 this.getInsRef(par)
             }
         }
-        console.log(this.allOptionData)
     }
 
     //实例取引用attrid发请求获取属性下引用模型中的实例
@@ -315,6 +319,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     //子发送来的双击row的id
     clickInsInfo(data: any) {
         this.lastInstanceInfo.push({instanceID:this.selectedInstanceID,moduleID:this.tabInfos});
+        console.log(this.lastInstanceInfo)
         if(data.private_id == this.lastInstanceInfo[0].instanceID && data.private_moduleID == this.lastInstanceInfo[0].moduleID) {
             this.isCurrentInstance = true;
         } else {
@@ -323,6 +328,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.selectedInstanceID = data.private_id;
         this.tabInfos = data.private_moduleID;
         this.isCurrentInstance = false;
+        this.saveArg = this.editModuleIns;
         this.initData();
     }
 
@@ -345,7 +351,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         for(let attribute of this.data) {
             if(attribute.attributesType == 'REFERENCE'){
                 if(this.insRefData[attribute.attributesName].length>0){
-                    console.log(this.insRefData[attribute.attributesName])
                     for(let ref of this.insRefData[attribute.attributesName]) {
                         if(ref.Name == this.editModuleIns[attribute.attributesName]){
                             instanceAttributes[attribute.instanceColumnName] = ref.ID
@@ -359,7 +364,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             }
         }
         instanceAttributes['instanceID'] = this.editModuleIns['ID']
-        console.log(instanceAttributes)
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
             if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {

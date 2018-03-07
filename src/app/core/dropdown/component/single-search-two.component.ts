@@ -150,7 +150,6 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
     }
 
     ngOnInit() {
-        // console.log(this.selectedDate)
     }
     //选中列表中的数据
     select(data: any) {
@@ -164,7 +163,6 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
             }
             if(this.attributesType == "REFERENCE"){
                 this.selectedDate = data.Name
-                // console.log(data)
             }
             this.title = this.selectedDate
             this.dataSubmit.emit(this.selectedDate)
@@ -180,8 +178,6 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
             }
             this.dataSubmit.emit(this.selectedDate)
         }
-        // console.log(this.selectedDate)
-        console.log(this.data, this.selectedDate)
     }
 
     //获取焦点展示列表

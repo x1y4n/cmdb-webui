@@ -721,17 +721,15 @@ export class CmdbMaintainTableComponent implements OnInit {
     showInstanceTopo(index: number) {
         this.selectedInstanceName = this.data[index].名称;
         let ngthis = this
-        console.log(this.data[index])
         let moduleID = this.data[index].ModuleID;
         let instanceID = this.data[index].ModuleInstanceID;
         let url = "instance/queryInstance.do?moduleID=" + moduleID + "&instanceID=" + instanceID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                console.log(data)
                 var imagePath = data.data.resultSet[0].imagePath
                 var topoJson = {"id":moduleID + "_" + instanceID,"level":0,"parent":'',"image":imagePath,"state":"0","element":"node","name":this.selectedInstanceName}
                 this.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":topoJson,"moduleOrInstance":"module"}
-                console.log(this.topoGraphSelected)
+               
                 // this.CmdbService.getDataByFullUrl(url).subscribe()
                 $.ajax({
                         type: 'POST',
@@ -743,7 +741,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                                 let returnJson = data.data;
                                 returnJson.unshift(topoJson)
                                 ngthis.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":returnJson,"moduleOrInstance":"module"};                    
-                                console.log(ngthis.topoGraphSelected)
+                               
                                 // ngthis.topoShow = true;
                                 // ngthis.selectedInstanceName = ngthis.data[index].名称;
                                 // ngthis.showOut = !ngthis.showOut

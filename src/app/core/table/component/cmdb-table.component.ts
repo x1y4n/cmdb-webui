@@ -170,13 +170,11 @@ export class CmdbTableComponent implements OnInit {
                     datas: this.selData
                 }
                 this.selTitChange.emit(params)
-                // console.log(this.selData + '3333333333333333333333333333')
             }
         }
     }
     //高级搜索查询 1-查询
     select() {
-        console.log(this.selData)
         let params = {
             flag: 1,
             datas: this.selData
@@ -192,7 +190,6 @@ export class CmdbTableComponent implements OnInit {
 
     //认领选中的row
     checkRow(instanceID: any) {
-        console.log(instanceID)
         this.selmtIDs(instanceID)
 
     }
@@ -203,7 +200,6 @@ export class CmdbTableComponent implements OnInit {
                 //遍历检查
                 if (this.selmtID[i] == id) {
                     this.selmtID.splice(i, 1)
-                    console.log(this.selmtID)
                     return
                 } else {
                     continue
@@ -213,7 +209,6 @@ export class CmdbTableComponent implements OnInit {
         } else {
             this.selmtID.push(id)
         }
-        console.log(this.selmtID)
     }
     //点击认领
     setMaintainGroup() {
@@ -288,7 +283,7 @@ export class CmdbTableComponent implements OnInit {
     importModule(flag: boolean, event: any) {
         this.upFile = flag
         this.fileList = event.target.files
-        console.log(this.fileList)
+        
 
     }
     //取消上传

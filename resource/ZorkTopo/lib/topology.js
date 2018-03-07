@@ -2732,7 +2732,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; letter-spacing: 0.34px;\">图标</div>\n" +
                 "</div>\n" +
                 "<div style=\"margin:20px 0 10px 10px; border: 1px solid rgba(48,59,66,0.6); border-radius:16px !important; width: 250px;height: 32px; padding:0;\">\n" +
-                "\t<input placeholder=\"请输入关键字搜索\" name=\"keyword\" value=\""+instanceKeyword+"\" \n" +
+                "\t<input placeholder=\"请输入关键字搜索\" class=\"search-enter\" name=\"keyword\" value=\""+instanceKeyword+"\" \n" +
                 "\t style=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: PingFangSC-Medium; font-size: 14px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
                 "\t<span> <img class=\"searchModelList\" src=\"../../../../../src/assets/img/ic_search_black_24px.png\" style=\"width: 28px; height: 28px; border: none\" ></span>\n" +
                 "</div>\n"+
@@ -2791,15 +2791,24 @@ twaver.Util.ext('TopologyEditor', Object, {
                 demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,imgListInGroup[j].imagePath, 'demo.normalImg');	
             }
         } 
-
-        $(".searchModelList")[0].addEventListener('click',function(){
+        function searchInput() {
             var tabNumber = 0;
             if("block" == $(".imgListDiv").css("display")){
                tabNumber = 1; 
             }
             var keyword = $(".navMenubox").find('input[name="keyword"]').val();
             self.refreshTree(keyword, tabNumber);
+        }
+
+        $(".searchModelList")[0].addEventListener('click',function(){
+            searchInput()
         })             
+
+        $(".search-enter").on("keydown", function(e) {
+            if(e.keyCode == 13) {
+                searchInput()
+            }
+        })
         this.changeTab(tabNumber);
     },
     changeTab: function (tabNumber) {
