@@ -39,7 +39,7 @@ declare var md5: any;
     font-weight: 600;
     text-indent: 16px;
     display: inline-block;
-    width:80px
+    width:84px
 }
 .log-border:focus{
     outline: none

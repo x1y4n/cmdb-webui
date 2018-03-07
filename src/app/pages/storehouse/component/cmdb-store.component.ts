@@ -166,7 +166,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
-                    this.keywords = ''
+                    // this.keywords = ''
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum

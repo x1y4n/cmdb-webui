@@ -354,3 +354,9 @@ a.btn:hover {
 button:focus {
     border: none
 }
+
+/* 角上的x */
+
+.close {
+    zoom: 140%
+}
