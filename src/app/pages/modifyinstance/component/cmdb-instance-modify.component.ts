@@ -83,7 +83,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     
 
     ngOnInit() {
-
     }
 
     ngOnChanges(changes: SimpleChanges) {
@@ -100,16 +99,25 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         if ((changes['selectedInstanceID'] != null) && this.selectedInstanceID != -1 && (changes['selectedInstanceID'].currentValue != changes['selectedInstanceID'].previousValue)) {
             this.initData();
         }
+        console.log( this.editModuleIns)
     }
 
     //初始化数据
     initData() {
+        
+        
         this.getAllModuleInfo();
         this.getAllRelaGroup();
         this.getAttrGroup();
+        // if(this.selectedInstanceID == -1) {
+        //    
+        // }else {
+        //     this.editModuleIns = this.previceObject;
+        // }
         this.getmoduleInstance();
         this.getAttributesList();
         this.newModInsFlag = 1;
+        // console.log(this.previceObject)
     }
 
     //新增实例
@@ -148,7 +156,9 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     }
 
     //改变Tab
+    // previceObject: any;
     changeNewModInsFlag(ralationshipGroupID: number) {
+        // this.previceObject = [...this.editModuleIns];
         this.newModInsFlag = ralationshipGroupID;
         if(ralationshipGroupID == 1 || !this.isCurrentInstance || !this.isEdit) {
             this.isRelationShipEditable = false;

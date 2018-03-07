@@ -1285,7 +1285,8 @@ demo.Util = {
             "position": "absolute",
             "right": "0",
             "height": "44px",
-            "padding": "8px"
+            "padding": "8px",
+             "margin-right": "30px"
         })
         // buttonDiv.style.backgroundColor = "red"
         var btn = "<button class='export-btn share-topo' data-topoid='topoID' style='margin-right:20px'>分享</button>" +
@@ -1658,7 +1659,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                                 }
                                 var rightKeyItems = new Array();
                                 var curItem = "";
-                                if(upRelationshipNum<=0&&downRelationshipNum<=0){
+                                if(upRelationshipNum==0&&downRelationshipNum==0){
                                     curItem = '{"label":"当前实例未发现其他关系！"}';
                                     rightKeyItems.push(eval('('+curItem+')'));
                                 }else{
@@ -2096,21 +2097,26 @@ twaver.Util.ext('TopologyEditor', Object, {
     //保存拓扑图
     saveTopology: function (){
         // this.moveElementsToCenter();
-        var json = new twaver.JsonSerializer(this.box).serialize();
-        var consumeGraphID = this.params.divId;
-         $.ajax({
+        var that = this;
+        
+           
+        var json = new twaver.JsonSerializer(that.box).serialize();
+        var consumeGraphID = that.params.divId;
+        $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
             url: config.webServer+'consumeGraph/modifyConsumeGraph.do',
             data: {"consumeGraphID":consumeGraphID,"topologyJson":json},
             success: function (e) {
                 if (e.code == '000000') {
-                    alertMsg('保存成功！');
+                    swal('保存成功！', '请继续操作！', 'success');
                 }
-                else alertMsg(e.message);
+                else swal('保存失败！', '请继续操作！', 'error');
             },
             dataType: 'json'
         });
+            
+              
     },  
 
     registerImages: function () {

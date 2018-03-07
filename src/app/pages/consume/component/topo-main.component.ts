@@ -16,7 +16,7 @@ export class TopoMainComponent implements OnInit {
     @Input()
     topoGraphSelected: any;
     indicator: any;
-    topoGraphs: any;
+    topoGraphs: any = null;
     @Input()
     currentPage: number;
     endPage: number;
@@ -56,6 +56,7 @@ export class TopoMainComponent implements OnInit {
         this.selected = 1;
         this.level = 1;
         this.deleted = false;
+        // this.getWidth(this.width)
         this.getConsumeGraphList();
         // this.getMaintainGroupList()
         this.pageHeight = document.documentElement.clientHeight - 80
@@ -80,7 +81,6 @@ export class TopoMainComponent implements OnInit {
         if(this.selected !== 2) {
             this.topoGraphs = null;
             let ngthis = this;
-            console.log(this.level)
             let pageNum
             if(this.selected == 1) {
                 pageNum = 8;
@@ -93,8 +93,6 @@ export class TopoMainComponent implements OnInit {
                 url: config.webServer+'consumeGraph/getConsumeGraphList.do',
                 data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":pageNum },
                 success: function (data:any) {
-                    // if(data.data.code="000000"){
-                        console.log(data.data)
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                         ngthis.topoGraphs = data.data.resultSet;
                         // ngthis.endPage = ngthis.topoGraphs.length;
@@ -106,8 +104,6 @@ export class TopoMainComponent implements OnInit {
         }else {
             if(this.whichSel == 2) {
                 let id = +localStorage.getItem("groupID");
-                // alert(id)
-                // console.log(this.currentPage)
                
                 this.getGroupConsumeList(id);
             }else {
@@ -121,12 +117,10 @@ export class TopoMainComponent implements OnInit {
     addConsumeGraph(){
         let ngthis = this;
         //判断是否可提交
-        if(!this.topoName&&this.topoDiscription){
+        this.topoDiscription = this.topoDiscription || ""
+        if(!this.topoName){
             this.isSubmit = 1;
-        }else if(this.topoName&&!this.topoDiscription){
-            this.isSubmit = 2;
-        }else if(!this.topoName&&!this.topoDiscription){
-            this.isSubmit = 3; 
+         
         }else{
             this.isSubmit = 0;
         }
@@ -149,7 +143,6 @@ export class TopoMainComponent implements OnInit {
                 data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription,"label":labelString};
                 this.consumeGraphID = null;
             }else{
-                console.log("xia")
                 url = config.webServer+'consumeGraph/addConsumeGraph.do';
                 data = {"consumeGraphName":this.topoName,"description":this.topoDiscription,"label": labelString};
             }
@@ -179,13 +172,13 @@ export class TopoMainComponent implements OnInit {
 
     //切换tab
     showOrNot(state: number) {
+        this.currentPage = 1;
         this.selected = state;
         this.level = state;
         if(state !== 2) {
             this.whichSel = 1;
         }
         this.getConsumeGraphList();
-        console.log(this.level)
     }
    
 
@@ -196,10 +189,24 @@ export class TopoMainComponent implements OnInit {
 
     //保存编辑、新增拓扑图
     saveTopology(){
-        // this.topoGraphSelected = null;
-        // this.type = 'small';
-        // //重新获取拓扑图列表
-        // this.getConsumeGraphList();
+        // swal({
+        //     title: '确定要吗？',
+        //     type: "warning",
+        //     showCancelButton: true,
+        //     confirmButtonClass: "btn-info",
+        //     confirmButtonText: "确定",
+        //     cancelButtonText: "取消",
+        //     closeOnConfirm: false,
+        //     closeOnCancel: true
+        // },function(isConfirm: any) {
+        //     if(isConfirm) {
+        //         this.topoGraphSelected = null;
+        //         this.type = 'small';
+        //         //重新获取拓扑图列表
+        //         this.getConsumeGraphList();
+        //         swal("保存成功", "请继续操作！", "success")
+        //     }
+        // })
     }
 
     //取消保存
@@ -215,11 +222,17 @@ export class TopoMainComponent implements OnInit {
         
     }
 
+    width: number
+    getWidth(event: any) {
+        this.width = event;
+        console.log(this.width)
+    }
     //重置是否可提交标记
     resertAdding(editType:string,topoInfo:any){
+        this.newLabelName = "";
         this.isSubmit = 0;
         this.topoName = null;
-        this.topoDiscription = null;
+        this.topoDiscription = "";
         this.editType = editType;
         this.currentLable = [];
         this.selectedIndex = 0;
@@ -235,7 +248,6 @@ export class TopoMainComponent implements OnInit {
                     obj["labelName"] = topoInfo.label.split(",")[i]
                     this.currentLable.push(obj)
                 }
-                console.log(this.currentLable)
             }
             
         }
@@ -261,7 +273,6 @@ export class TopoMainComponent implements OnInit {
     pageChange(event:any){
         if(this.currentPage!=event){
             this.currentPage = event;
-            console.log("currentPage="+this.currentPage);
             this.getConsumeGraphList();
         }
         
@@ -271,7 +282,7 @@ export class TopoMainComponent implements OnInit {
     deleteConsumeGraph(consumeGraphID:number){
         let ngthis = this;
         swal({
-            title: '确定要发布吗？',
+            title: '确定要删除吗？',
             type: "warning",
             showCancelButton: true,
             confirmButtonClass: "btn-info",
@@ -319,7 +330,6 @@ export class TopoMainComponent implements OnInit {
             type: "post",
             data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"pageSize":8, "inThisGroup": true},
             success: function(data: any) {
-                console.log(data.pageCount)
                 ngthis.endPage = ngthis.pageLength = data.data.pageCount;
                 ngthis.maintainGroupList = data.data;
             },
@@ -338,10 +348,9 @@ export class TopoMainComponent implements OnInit {
         localStorage.setItem("pageCur", this.currentPage + '')
         this.currentPage = 1;
         this.getGroupConsumeList(this.thisGroupID)
-
     }
     //新增函数
-    
+    correctness: boolean;
     getGroupConsumeList(id:number) {
         let ngthis = this;
         // id = +localStorage.getItem("groupID")
@@ -358,6 +367,12 @@ export class TopoMainComponent implements OnInit {
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount
                     }
                     ngthis.topoGraphs = data.data.resultSet;
+                    if(ngthis.topoGraphs.length == 0) {
+                        ngthis.correctness = true;
+                    }else{
+                        ngthis.correctness = false;
+                    }
+                    console.log(ngthis.topoGraphs.length)
                 }
                 ngthis.keywords = '';
             },
@@ -392,7 +407,6 @@ export class TopoMainComponent implements OnInit {
             if (data['code'] == '000000') {
                 this.customLabelList = data['data']
                 this.tempcustomLabelList = [...this.customLabelList]
-                console.log( this.customLabelList, this.tempcustomLabelList)
             }else {
                 toastr["error"](data['message'], "维护组管理")
             }
@@ -504,8 +518,6 @@ export class TopoMainComponent implements OnInit {
         for(let i in this.customLabelList){
             if(this.customLabelList[i].labelName == label){
                 this.currentLable.push(this.customLabelList[i])
-                // this.subCustomLabelList = [];
-                console.log(this.subCustomLabelList)
             }
         }
         this.subCustomLabelDisplay();
@@ -522,8 +534,6 @@ export class TopoMainComponent implements OnInit {
     goback() {
         this.whichSel = 1;
         this.currentPage = +localStorage.getItem("pageCur");
-        // this.selected = 2;
-        console.log("hehe")
         this.getMaintainGroupList()
     }
 

@@ -11,6 +11,10 @@ declare var $: any;
 
 export class ZorkTopoComponent implements OnInit {
     @Output() event = new EventEmitter();
+
+    @Output()
+    getWidth = new EventEmitter();
+
     private selectedModuleID:any;
     @Input()
     type: string;
@@ -35,6 +39,11 @@ export class ZorkTopoComponent implements OnInit {
 
     width: number;
 
+    
+        
+    
+
+
     ngOnInit() {
         if('instance' == this.moduleOrInstance && this.topoGraphSelected.consumeGraphID){
             this.id = this.topoGraphSelected.consumeGraphID;
@@ -52,6 +61,7 @@ export class ZorkTopoComponent implements OnInit {
         this.addParamsObj()
         if($(".topo-pic-box")) {
             this.width = $(".topo-pic-box").height();
+            this.getWidth.emit(this.width);
         }
             
     }

@@ -11,9 +11,9 @@
                 </div>
             </form>
         </div>
-        <div id="multiConditionSearch" style="margin-top: 16px; float:left; padding: 6px; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.2px;" (click)='multiSelect()'>
+        <button class="push-btn" style="margin-top:18px;outline:none;" (click)='multiSelect()'>
             高级搜索
-        </div>
+        </button>
         <div style="margin-bottom:10px;float: right">
             <div style="display:inline-block">
                 <div style="position: relative; margin-left: 5px; top: 25px; width: 25px; height: 25px; ">
@@ -33,11 +33,11 @@
                         src="../../../../../src/assets/img/lm/yijiao btn.png">
                     <img class="" (click)='clickRemoveInstanceButton(-1)' style="padding-left: 5px; cursor: pointer; zoom: 50%;margin-right: 20px;"
                     src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                    <button *ngIf='selected == 0' type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(-1)'>
+                    <button *ngIf='selected == 0' type="button" class="new-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(-1)'>
                         <img style="zoom: 25%; margin:0 10px 5px 10px; " src="../../../../../src/assets/img/lm/add.png">
                         新增实例
                     </button>
-                    <button *ngIf="selected == 0" button type="button" class="blue-btn" (click)='back()'>返回</button>
+                    <button *ngIf="selected == 0" button type="button" class="template-btn" (click)='back()'>返回</button>
                     <div *ngIf='showRemoveInstanceDiv==-1' style="position: fixed !important; z-index:10001; margin-left:136px;">
                         <div style="height: 18px; margin-top:-20px;"><div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div></div>
                         <div style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-300px; margin-top:-180px; padding:20px; height: 200px; width: 300px;">
@@ -46,8 +46,8 @@
                             </div>
                             <div (click)="clearList()" style="float:left; margin:20px 0 20px 50px; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">确定要删除选中配置吗？</div>
                             <div (click)="clearList()" style="float:left; height:36px; width:100%; ">
-                                <button type="button" class="btn btn-default" (click)="removeInstances(-1)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:20px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">确定</button>
-                                <button type="button" class="btn btn-default" (click)="cancelRemoveInstances(-1)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
+                                <button type="button" class="new" (click)="removeInstances(-1)" style=" margin-left:20px;" >确定</button>
+                                <button type="button" class="btn btn-default" (click)="cancelRemoveInstances(-1)" style=" margin-left:20px;">取消</button>
                             </div>
                         </div>
                     </div>
@@ -62,10 +62,10 @@
             <div style="clear:both"></div>
         </div>
         <div *ngIf="!isGroupMember && selected == 0 && !isAdmin" style="margin-top: 16px; float: right">
-            <button type="button" class="blue-btn" data-toggle="modal" data-target="#applyJoinGroupModal" style="width:81px;">
+            <button type="button" class="import-btn" data-toggle="modal" data-target="#applyJoinGroupModal" style="width:81px;">
                 申请加入
             </button>
-            <button type="button" class="blue-btn" (click)='back()'>返回</button>
+            <button type="button" class="template-btn" (click)='back()'>返回</button>
         </div>
     </div>
     <div class="portlet-body" style="padding-top:0px;overflow:auto; height:90%;" (scroll)="autoScroll($event)">
@@ -79,7 +79,7 @@
             </thead>
             <tbody>
                 <tr *ngIf='showSel'>
-                    <td style="min-width:64px"><button type="button" class="blue-btn" (click)='select()'> 查询 </button></td>
+                    <td style="min-width:64px"><button type="button" class="new-btn" (click)='select()'> 查询 </button></td>
                      <td *ngFor='let name of selName' [ngStyle]="{'width':name=='更新时间'?'174px':'auto'}">
                         <input class="form-control search-input" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}" [type]="name=='更新时间'?'date':'text'"
                             name="selData" [(ngModel)]='selData[name]' />
@@ -124,8 +124,8 @@
                                         </div>
                                         <div (click)="isClearList = false" style="width:100%; float:left; height: 62px; text-align:left; line-height:62px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">按Enter键添加新标签</div>
                                         <div (click)="isClearList = false" style="float:left; height:36px; width:100%; ">
-                                            <button type="button" class="btn btn-default" (click)="saveInstanceLabel(data[i].InstanceID)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:10px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">保存</button>
-                                            <button type="button" class="btn btn-default" (click)="cancelSetInstanceLabel()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
+                                            <button type="button" class="new-btn" (click)="saveInstanceLabel(data[i].InstanceID)">保存</button>
+                                            <button type="button" class="cancel-btn" (click)="cancelSetInstanceLabel()" >取消</button>
                                         </div>
                                     </div>
                                 </div>
@@ -135,8 +135,8 @@
                     </td>
                     <td *ngIf="isGroupMember">
                         <!-- <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' style="background:#2D7AFF;  border:none;">拓扑</button></div> -->
-                        <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(i)' style="background:#4ECB73;  border:none;">编辑</button></div>
-                        <div style="display: inline-block;"><button type="button" class="blue-btn" (click)='clickRemoveInstanceButton(i)' style="background:#F26363;  border:none;">删除</button>
+                        <div style="display: inline-block;"><button type="button" class="edit-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(i)' >编辑</button></div>
+                        <div style="display: inline-block;"><button type="button" class="delete-btn" (click)='clickRemoveInstanceButton(i)' style="background:#F26363;  border:none;">删除</button>
                             <div *ngIf='showRemoveInstanceDiv==i' style="position: fixed !important; z-index:10001; margin-left: -9px; ">
                                 <div style="height: 18px; margin-top:-20px;"><div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div></div>
                                 <div style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-300px; margin-top:-180px; padding:20px; height: 200px; width: 300px;">
@@ -145,16 +145,16 @@
                                     </div>
                                     <div (click)="clearList()" style="float:left; margin:20px 0 20px 50px; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">确定要删除这个配置吗？</div>
                                     <div (click)="clearList()" style="float:left; height:36px; width:100%; ">
-                                        <button type="button" class="btn btn-default" (click)="removeInstances(i)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:20px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">确定</button>
-                                        <button type="button" class="btn btn-default" (click)="cancelRemoveInstances()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
+                                        <button type="button" class="new-btn" (click)="removeInstances(i)" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:20px;">确定</button>
+                                        <button type="button" class="cancel-btn" (click)="cancelRemoveInstances()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:60px;">取消</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </td>
                     <td *ngIf="!isGroupMember">
-                        <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' style="background:#2D7AFF;  border:none;">拓扑</button></div>
-                        <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='showDetails(i)' style="background:#4ECB73;  border:none;">查看</button></div>
+                        <div style="display: inline-block;"><button type="button" class="new-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' >拓扑</button></div>
+                        <div style="display: inline-block;"><button type="button" class="push-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='showDetails(i)'>查看</button></div>
                     </td>
                 </tr>
             </tbody>
@@ -181,8 +181,8 @@
                 </div>
 			</div>
 			<div class="modal-footer">
-				<button id="top_save" type="button" class="btn btn-default" data-dismiss="modal"  (click)="applyJoinGroup()" style="color:#ffffff;background-color:#0077D2; font-size:16px; ">提交</button>
-                <button id="top_close" type="button" class="btn btn-default" data-dismiss="modal" style="color:#ffffff;background-color:#0077D2; font-size:16px; ">取消</button>
+				<button id="top_save" type="button" class="new-btn" data-dismiss="modal"  (click)="applyJoinGroup()">提交</button>
+                <button id="top_close" type="cancel-btn" class="btn btn-default" data-dismiss="modal">取消</button>
 			</div>
 		</div>
 	</div>
@@ -234,8 +234,8 @@
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button id="top_save" type="button" class="btn btn-default" data-dismiss="modal"  (click)="saveResertMaintainGroup()" style="color:#ffffff;background-color:#0077D2; font-size:16px; ">保存</button>
-                <button id="top_close" type="button" class="btn btn-default" data-dismiss="modal" style="color:#ffffff;background-color:#0077D2; font-size:16px; ">取消</button>
+				<button id="top_save" type="button" class="new-btn" data-dismiss="modal"  (click)="saveResertMaintainGroup()">保存</button>
+                <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal">取消</button>
 			</div>
 		</div>
 	</div>
@@ -258,7 +258,7 @@
                 <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
             </div>
 			<div class="modal-footer" style="height: 10%;">
-                <button id="top_close" type="button" class="blue-btn" data-dismiss="modal" (closeModal)="closeEditModal($event)">关闭</button>
+                <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal" (closeModal)="closeEditModal($event)">关闭</button>
 			</div>
         </div>
     </div>

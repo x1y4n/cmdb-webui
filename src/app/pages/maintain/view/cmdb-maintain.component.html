@@ -30,8 +30,8 @@
                         </div>
                         <div style="float:left; margin:10px 0 20px 30px; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">确定要关闭当前维护组吗？</div>
                         <div style="float:left; height:36px; width:100%; ">
-                            <button type="button" class="btn btn-default" (click)="confirmCloseGroup()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:20px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">确定</button>
-                            <button type="button" class="btn btn-default" (click)="cancelCloseGroup()" style="height:36px; line-height:18px; border-radius: 4px !important; margin-left:70px; padding: 0 20px 0 20px; color:#ffffff;background-color:#216BFF">取消</button>
+                            <button type="button" class="new-btn" (click)="confirmCloseGroup()">确定</button>
+                            <button type="button" class="cancel-btn" (click)="cancelCloseGroup()">取消</button>
                         </div>
                     </div>
                 </div>
@@ -243,8 +243,8 @@
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button id="top_save" type="button" class="btn btn-default" (click)="addMaintainGroup()" style="color:#ffffff;background-color:#0077D2">保存</button>
-                <button id="top_close" type="button" class="btn btn-default" data-dismiss="modal" style="color:#ffffff;background-color:#0077D2">取消</button>
+				<button id="top_save" type="button" class="new-btn" (click)="addMaintainGroup()">保存</button>
+                <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal">取消</button>
 			</div>
 		</div>
 	</div>

@@ -205,6 +205,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                         this.maintainGroupID = this.allgroupListID(this.groupList);
                         this.getActiveList();
                     }
+                    console.log(this.maintainGroupID)
                     if (this.groupID != -999) {
                         for (let item of this.groupList) {
                             if (this.groupID == item.maintainGroupID) {
