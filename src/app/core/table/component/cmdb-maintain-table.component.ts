@@ -200,7 +200,6 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     this.getAllRow();
-                    this.keywords = ''
                     this.selectedData = []
                     this.totalPage = data['data'].pageCount
                     this.selectPage = data['data'].pageNum

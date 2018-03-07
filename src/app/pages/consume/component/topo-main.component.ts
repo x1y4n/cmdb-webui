@@ -95,9 +95,6 @@ export class TopoMainComponent implements OnInit {
                 success: function (data:any) {
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                         ngthis.topoGraphs = data.data.resultSet;
-                        // ngthis.endPage = ngthis.topoGraphs.length;
-                    // }
-                    ngthis.keywords = '';
                 },
                 dataType: 'json'
             });
