@@ -1,0 +1,9 @@
+#cron {
+    height: 0;
+    /*1 制定过度属性*/
+    transition-property: height;
+    /*2、指定时长(必须的)*/
+    transition-duration: 0.5s;
+    /*3、指定速度时间速率*/
+    transition-timing-function: linear;
+}

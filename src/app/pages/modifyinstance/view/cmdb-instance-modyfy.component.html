@@ -46,6 +46,11 @@
                                                 <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.attributesName]==opt' >{{opt}}</option>
                                             </ng-container>
                                         </select>
+                                       
+                                        <!-- <single-search-two *ngSwitchCase="'OPTION'" [allOptionData]="allOptionData[row.attributesName]" ></single-search-two> -->
+                                        
+                                            
+                                        <!-- <single-search-two *ngSwitchCase="'REFERENCE'"  ></single-search-two> -->
                                         <select *ngSwitchCase="'REFERENCE'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
                                             [name]='row.attributesName'>
                                             <option value=""></option>
@@ -130,8 +135,9 @@
             </form>
         </div>
         <div class="modal-footer">
-            <button *ngIf='isCurrentInstance && isEdit' type="button" class="blue-btn" data-dismiss="modal" (click)='removeInsOrder()'> 取消 </button>
-            <button *ngIf='isCurrentInstance && isEdit' type="submit" value="Submit" class="blue-btn" (click)='saveInstance()'> 保存 </button>
+            
+            <button *ngIf='isCurrentInstance && isEdit' type="submit" value="Submit" class="new-btn" (click)='saveInstance()'> 保存 </button>
+            <button *ngIf='isCurrentInstance && isEdit' type="button" class="cancel-btn" data-dismiss="modal" (click)='removeInsOrder()'> 取消 </button>
         </div>
     </div>
 </div>

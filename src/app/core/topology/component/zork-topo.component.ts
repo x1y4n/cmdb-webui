@@ -11,6 +11,10 @@ declare var $: any;
 
 export class ZorkTopoComponent implements OnInit {
     @Output() event = new EventEmitter();
+
+    @Output()
+    getWidth = new EventEmitter();
+
     private selectedModuleID:any;
     @Input()
     type: string;
@@ -29,7 +33,16 @@ export class ZorkTopoComponent implements OnInit {
     @Input()
     indicator:any;
 
+    @Input()
+    bgColor:Array<string>;
+    i:number;
+
     width: number;
+
+    
+        
+    
+
 
     ngOnInit() {
         if('instance' == this.moduleOrInstance && this.topoGraphSelected.consumeGraphID){
@@ -40,31 +53,43 @@ export class ZorkTopoComponent implements OnInit {
         }
     }
 
+    ngOnChanges(changes: SimpleChanges) {
+        this.addParamsObj();
+    }
+
     ngAfterViewInit() {
-            if (document.getElementById(this.id) != null) {
-                let element = document.getElementById(this.id)
-                let childNodes = element.childNodes
-                if (childNodes != null && childNodes.length > 0) {
-                    element.removeChild(element.childNodes[0])
-                }
-                var params = {
-                    consumeGraphID: this.topoGraphSelected.consumeGraphID,
-                    groupID: this.topoGraphSelected.groupID,
-                    divId: this.id,  //承载页面的Div id
-                    viewType:this.type,//显示页面的类型，small，view，edit,new
-                    topoGraphSelected: this.topoGraphSelected.topologyJson,//拓扑图信息
-                    moduleOrInstance:this.moduleOrInstance,
-                    
-                };
-                this.topologyEditor.init(params);
-            }
-            if($(".topo-pic-box")) {
-                this.width = $(".topo-pic-box").height();
-            }
+        this.addParamsObj()
+        if($(".topo-pic-box")) {
+            this.width = $(".topo-pic-box").height();
+            this.getWidth.emit(this.width);
+        }
             
     }
 
+    addParamsObj() {
+        if (document.getElementById(this.id) != null) {
+            let element = document.getElementById(this.id)
+            let childNodes = element.childNodes
+            if (childNodes != null && childNodes.length > 0) {
+                element.removeChild(element.childNodes[0])
+            }
+            var params = {
+                consumeGraphID: this.topoGraphSelected.consumeGraphID,
+                groupID: this.topoGraphSelected.groupID,
+                divId: this.id,  //承载页面的Div id
+                
+                viewType:this.type,//显示页面的类型，small，view，edit,new
+                topoGraphSelected: this.topoGraphSelected.topologyJson,//拓扑图信息
+                moduleOrInstance:this.moduleOrInstance,
+                
+            };
+            this.topologyEditor.init(params);
+        }
+    }
+
     changeSelectedModule(){
+        // alert("是事件冒泡了")
+        console.log(this.topologyEditor.network)
         if(null != this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()){
             this.selectedModuleID = this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()._id;
             this.event.emit(this.selectedModuleID.indexOf('_self')>=0?this.selectedModuleID.substring(0,this.selectedModuleID.indexOf('_self')):this.selectedModuleID);

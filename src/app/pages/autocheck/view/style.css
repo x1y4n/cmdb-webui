@@ -1,0 +1,61 @@
+button.blue-btn {
+    border: none;
+    border-radius: 2px !important;
+    height: 25px;
+    line-height: 25px;
+    background: #2D7AFF;
+    font-size: 12px;
+    color: #FFFFFF;
+}
+
+a.blue-btn {
+    border: none;
+    border-radius: 2px !important;
+    height: 25px;
+    line-height: 25px;
+    background: #2D7AFF;
+    font-size: 12px;
+    color: #FFFFFF;
+    padding-top: 4px;
+    margin-right: 4px;
+}
+
+th, td {
+    text-align: center;
+}
+
+/* 查看已选机器框 */
+
+.machine-div {
+    overflow: auto;
+    width: 200px;
+    height: 250px;
+    border: 1px solid #a9c9e2;
+    background: #e8f5fe;
+    position: absolute;
+    right: 7px;
+    top: 25px;
+}
+
+/* 滑动效果 */
+
+.slide-toggle {
+    -webkit-transition: width 0.6s;
+    -moz-transition: width 0.6s;
+    -o-transition: width 0.6s;
+    transition: width 0.6s;
+}
+
+/* 收缩边 */
+
+.slide-btn {
+    height: 100%;
+    width: 6%;
+    float: left;
+    cursor: pointer;
+    background: rgb(229, 234, 245)
+}
+
+.slide-btn:hover {
+    background-color: #bfd1eb
+}

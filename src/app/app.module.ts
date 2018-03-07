@@ -26,6 +26,10 @@ import { SearchPipeModule } from './core/pipe/cmdb-filter.module'
 import { CmdbDropDownModule } from './core/dropdown/dropdown.module'
 import { CmdbInstanceModifyModule } from './pages/modifyinstance/cmdb-instance-modify.module'
 import { CmdbFrontPageModule } from './pages/frontpage/cmdb-frontpage.module'
+import { CmdbAutoModule } from './pages/autocheck/cmdb-autocheck.module'
+import { CmdbStepModule } from './core/step/cmdb-step.module'
+import { CodeMirrorModule } from './core/codeMirror/codeMirror.module'
+import { CronModule } from './core/cron/cron.module'
 // import { PermissionGuard } from './pages/main/permissionGuard'
 
 
@@ -43,7 +47,6 @@ import { CmdbFrontPageModule } from './pages/frontpage/cmdb-frontpage.module'
         PageMainModule,
         CmdbLoginModule,
         CmdbModuleModule,
-        AppRoutingModule,
         CmdbRelaModule,
         CmdbIconModule,
         DynamicModule,
@@ -61,7 +64,11 @@ import { CmdbFrontPageModule } from './pages/frontpage/cmdb-frontpage.module'
         CmdbDropDownModule,
         CmdbInstanceModifyModule,
         CmdbFrontPageModule,
-
+        CmdbAutoModule,
+        AppRoutingModule,
+        CmdbStepModule,
+        CodeMirrorModule,
+        CronModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],

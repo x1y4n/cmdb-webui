@@ -4,6 +4,7 @@ import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
+import { SimpleChange } from '@angular/core/src/change_detection/change_detection_util';
 declare let config: any;
 declare var toastr: any;
 declare var $: any;
@@ -99,9 +100,14 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
 
 
-    @Input()
     //接收父组件的值
+    @Input()
     tabInfos: any;
+
+    //实例改变刷新树
+    @Input()
+    refreshTree: number
+
     //传递tab改变给父
     @Output()
     tabChange: EventEmitter<any> = new EventEmitter<any>()
@@ -167,19 +173,39 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
     }
 
-    ngOnChanges() {
-        let tempCategorys = null, modules = null;
-        for (let i in this.tabs) {
-            tempCategorys = this.tabs[i]['Children'];
-            for (let j in tempCategorys) {
-                let modules = tempCategorys[j]['Children'];
-                for (let k in modules) {
-                    if (modules[k]['moduleID'] == this.tabInfos) {
-                        this.selectParID = this.tabs[i]['ParentCategoryID'];
-                        this.selectCateID = tempCategorys[j]['CategoryID'];
-                        this.selectModelID = this.tabInfos;
-                        this.ulShowF1 = 1;
-                        this.ulShowF2 = 1;
+    ngOnChanges(change: SimpleChange) {
+        if (change['refreshTree'] && change['refreshTree'].previousValue && change['refreshTree'].previousValue != change['refreshTree'].currentValue) {
+            let selectCateID = this.selectCateID
+            let selectParID = this.selectParID
+            let selectModelID = this.tabInfos
+            let url = 'module/getModuleLsit.do?keyword=' + this.keyword
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data["code"] == "000000") {
+                    this.tabs = data["data"];
+                    // if (this.keyword != '') {
+                    this.selectModelID = selectModelID
+                    this.ulShowF1 = 1
+                    this.ulShowF2 = 1
+                    this.selectCateID = selectCateID
+                    this.selectParID = selectParID
+                    this.tabInfos = selectModelID
+                    return
+                }
+            });
+        } else {
+            let tempCategorys = null, modules = null;
+            for (let i in this.tabs) {
+                tempCategorys = this.tabs[i]['Children'];
+                for (let j in tempCategorys) {
+                    let modules = tempCategorys[j]['Children'];
+                    for (let k in modules) {
+                        if (modules[k]['moduleID'] == this.tabInfos) {
+                            this.selectParID = this.tabs[i]['ParentCategoryID'];
+                            this.selectCateID = tempCategorys[j]['CategoryID'];
+                            this.selectModelID = this.tabInfos;
+                            this.ulShowF1 = 1;
+                            this.ulShowF2 = 1;
+                        }
                     }
                 }
             }

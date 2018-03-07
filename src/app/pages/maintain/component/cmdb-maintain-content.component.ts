@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Injectable, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, Injectable, OnChanges, EventEmitter, Output } from '@angular/core';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 declare let toastr: any;
 declare let swal: any;
@@ -71,6 +71,11 @@ export class CmdbMaintainContentComponent implements OnInit {
     @Input()
     pageHeight: number;
 
+    @Output() changeMaintainGroupID = new EventEmitter<any>()
+
+    changeMaintainGroupIDed() {
+        this.changeMaintainGroupID.emit(this.maintainGroupID);
+    }
     //控制拒绝按钮弹出框的变量
     reject: number;
     //待审批的下拉内容
@@ -103,7 +108,7 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     timelineData: Array<any> = [];
 
-    sel: number = 1;
+    sel: number;
 
     stateList: Array<any>;
     @Input()
@@ -137,16 +142,23 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.displayList = false;
         this.selectAll = 0;
         this.currentPage = 1;
+        this.getActiveGroup()
+        this.sel = 1;
+        console.log("chufale ei ")
     }
 
     ngOnChanges() {
+        this.getActiveGroup()
+        console.log("nishisheo")
+    }
+
+    getActiveGroup() {
         this.currentPage = 1;
-        if (this.selected == 2) {
-            this.chooseTitle = "按照维护组进行筛选";
-            this.getDropDownList()
-        }
+        this.chooseTitle = "按照维护组进行筛选";
+        this.getDropDownList()
+        
         if (this.selected == 3) {
-            this.activeTitle = "按照维护组进行筛选";
+            this.activeTitle = "按照维护组进行筛选"
             this.chooseActive(1);
         }
     }
@@ -193,6 +205,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                         this.maintainGroupID = this.allgroupListID(this.groupList);
                         this.getActiveList();
                     }
+                    console.log(this.maintainGroupID)
                     if (this.groupID != -999) {
                         for (let item of this.groupList) {
                             if (this.groupID == item.maintainGroupID) {
@@ -390,7 +403,13 @@ export class CmdbMaintainContentComponent implements OnInit {
     chooseActive(order: number) {
         this.sel = order;
         this.currentPage = 1;
-        this.getDropDownList()
+        if(!this.maintainGroupID) {
+            this.getDropDownList()
+        }else {
+            this.getActiveList()
+        }
+        
+
     }
 
     getActiveList() {

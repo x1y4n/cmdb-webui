@@ -28,6 +28,8 @@ export class SimpleNavComponent implements OnChanges {
     par2: string = ''
     //选中的li的id
     selId: string = ''
+    //选中的li
+    selRow: any = {}
 
     //关键字   并传给父
     keyword: string = ''
@@ -50,7 +52,9 @@ export class SimpleNavComponent implements OnChanges {
     ngOnChanges() {
         this.par1 = this.params[0]//name
         this.par2 = this.params[1] //id
-
+        if (this.selRow != {}) {
+            this.selLiChange.emit(this.selRow)
+        }
     }
 
     //关键字查询
@@ -60,6 +64,7 @@ export class SimpleNavComponent implements OnChanges {
     //选中li
     selectedLi(selData: any) {
         this.selId = selData[this.par2]
+        this.selRow = selData
         this.selLiChange.emit(selData)
     }
 

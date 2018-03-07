@@ -1,0 +1,20 @@
+<div style="width:218px">
+    <div class='mr' (mouseleave)="fade()" (mouseover)='showX=true' style="margin-bottom: 5px">
+        <div (click)="show()" class="contain" #c>
+            <div class="tit">{{title}}</div>
+            <span *ngIf='showX' (click)='empty()' class='empty-x'>×</span>
+            <span class="caret"></span>
+        </div>
+        <div [style.width]="c.offsetWidth" *ngIf="listShow" class="listbottom">
+            <input type="text" #i [style.width]="c.offsetWidth-4" (keyup)="search(i.value)">
+            <ul class="list-unstyled list" [style.width]="c.offsetWidth-4">
+                <ng-container *ngIf="param1==''">
+                    <li *ngFor="let val of dataShown" (click)="select(val)">{{val}}</li>
+                </ng-container>
+                <ng-container *ngIf="param1!=''">
+                    <li *ngFor="let val of dataShown" (click)="select(val)">{{val[param1]}}</li>
+                </ng-container>
+            </ul>
+        </div>
+    </div>
+</div>

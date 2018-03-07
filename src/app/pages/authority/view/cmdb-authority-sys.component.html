@@ -1,6 +1,6 @@
 <div class="portlet light bordered" style="float:right;width:73%;margin-bottom:  24px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 98%;overflow:auto;">
     <button [disabled]='selectOrgID==""' type="button" (click)="newOrEditRole(' ',1)" data-target="#newOrEditUser" data-toggle="modal"
-        class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
+        class="new-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px"> 新建 </button>
 
     <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='userInOrg' (editRowData)='newOrEditRole($event)' (removeRowData)='getRemoveRow($event)'></cmdb-authority-table>
 
@@ -12,28 +12,43 @@
     <div class="modal-dialog" role="document" style="width: 300px;height:200px;position: relative;top: 100px;">
         <div class="modal-content" style="width: 700px;position: relative;left: -100px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-                <button type="button" class="close" (click)='cancel()' data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" (click)='cancel()' data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
                 <h4 class="modal-title" id="myModalLabel">{{state}}人员</h4>
             </div>
             <div class="modal-body" style="height: 340px;">
                 <div style="width:330px;float:left">
-                    <div class="input-out-div"> <span class="input-left2"><span style="color:red">*</span> 姓名</span> <input type="text" class="form-control input-inline input-right2"
-                            maxLength="20" placeholder="20位内首位不能为数字" name="username" [(ngModel)]='newOrEditData.username' required="required"
-                        /></div>
-                    <div class="input-out-div"> <span class="input-left2"><span style="color:red">*</span> 登录名</span>
-                        <input type="text" class="form-control input-inline input-right2" maxLength="20" placeholder="20位内首位不能为数字" name="loginname" [(ngModel)]='newOrEditData.loginname'
-                            required="required" /></div>
-                    <div class="input-out-div"> <span class="input-left2"><span style="visibility:hidden">*</span> 性别</span>
-                        <select class="form-control input-inline input-right2" [(ngModel)]='newOrEditData.sex' name="sex">
-                        <option value="男">男</option>
-                          <option value="女">女</option>
-                </select>
+                    <div class="input-out-div">
+                        <span class="input-left2">
+                            <span style="color:red">*</span> 姓名</span>
+                        <input type="text" class="form-control input-inline input-right2" maxLength="20" placeholder="20位内首位不能为数字" name="username"
+                            [(ngModel)]='newOrEditData.username' required="required" />
                     </div>
-                    <div class="input-out-div"> <span class="input-left2"><span style="color:red">*</span> 密码</span>
+                    <div class="input-out-div">
+                        <span class="input-left2">
+                            <span style="color:red">*</span> 登录名</span>
+                        <input type="text" class="form-control input-inline input-right2" maxLength="20" placeholder="20位内首位不能为数字" name="loginname"
+                            [(ngModel)]='newOrEditData.loginname' required="required" />
+                    </div>
+                    <div class="input-out-div">
+                        <span class="input-left2">
+                            <span style="visibility:hidden">*</span> 性别</span>
+                        <select class="form-control input-inline input-right2" [(ngModel)]='newOrEditData.sex' name="sex">
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                        </select>
+                    </div>
+                    <div class="input-out-div">
+                        <span class="input-left2">
+                            <span style="color:red">*</span> 密码</span>
                         <input type="password" class="form-control input-inline input-right2" placeholder="长度不小于6位" name="password" [(ngModel)]='newOrEditData.password'
                             required="required" /> </div>
-                    <div> <span class="input-left2"> <span style="visibility:hidden">*</span> 邮箱</span> <input type="text" class="form-control input-inline input-right2"
-                            maxLength="20" name="email" [(ngModel)]='newOrEditData.email' /> </div>
+                    <div>
+                        <span class="input-left2">
+                            <span style="visibility:hidden">*</span> 邮箱</span>
+                        <input type="text" class="form-control input-inline input-right2" maxLength="20" name="email" [(ngModel)]='newOrEditData.email'
+                        /> </div>
                 </div>
                 <div style="width:330px;float:right">
                     <!--上传图片预览-->
@@ -42,29 +57,41 @@
                         </div>
                         <input type="file" style="width:200px" (change)="preview($event)" id="fileInput" />
                     </div>
-                    <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden ">*</span> 手机</span>
+                    <div class="input-out-div ">
+                        <span class="input-left2 ">
+                            <span style="visibility:hidden ">*</span> 手机</span>
                         <input type="text " class="form-control input-inline input-right2 " maxLength="11 " name="mobile " [(ngModel)]='newOrEditData.mobile'
-                        /></div>
-                    <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden
-                            ">*</span> 电话</span> <input type="text " class="form-control input-inline input-right2 " maxLength="16 "
-                            name="telphone
-                            " [(ngModel)]='newOrEditData.telphone' /></div>
+                        />
+                    </div>
+                    <div class="input-out-div ">
+                        <span class="input-left2 ">
+                            <span style="visibility:hidden
+                            ">*</span> 电话</span>
+                        <input type="text " class="form-control input-inline input-right2 " maxLength="16 " name="telphone
+                            " [(ngModel)]='newOrEditData.telphone' />
+                    </div>
                 </div>
                 <div style="clear:both "></div>
                 <div style="float:left ">
-                    <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden
-                            ">*</span> 地址</span> <input type="text " class="form-control input-inline input-right3 " name="address
-                            " [(ngModel)]='newOrEditData.address' /></div>
-                    <div class="input-out-div "> <span class="input-left2 "><span style="visibility:hidden ">*</span> 备注</span>
+                    <div class="input-out-div ">
+                        <span class="input-left2 ">
+                            <span style="visibility:hidden
+                            ">*</span> 地址</span>
+                        <input type="text " class="form-control input-inline input-right3 " name="address
+                            " [(ngModel)]='newOrEditData.address' />
+                    </div>
+                    <div class="input-out-div ">
+                        <span class="input-left2 ">
+                            <span style="visibility:hidden ">*</span> 备注</span>
                         <textarea class="form-control input-inline " style="width: 558px;border: 1px solid rgba(0,0,0,0.20);
                             " name="comment " [(ngModel)]='newOrEditData.comment'></textarea>
                     </div>
                 </div>
             </div>
             <div class="modal-footer ">
-                <button type="button" title='重置密码为123456' class="blue-btn" (click)="resetPassword()">重置密码</button>
-                <button type="button " class="blue-btn " data-dismiss="modal " (click)='cancel()'> 取消 </button>
-                <button type="button " class="blue-btn " (click)='saveUser()'> 保存 </button>
+                <button type="button" title='重置密码为123456' class="delete-btn" (click)="resetPassword()">重置密码</button>
+                <button type="button " class="cancel-btn " data-dismiss="modal " (click)='cancel()'> 取消 </button>
+                <button type="button " class="new-btn " (click)='saveUser()'> 保存 </button>
             </div>
         </div>
     </div>

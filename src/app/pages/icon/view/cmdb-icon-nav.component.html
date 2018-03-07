@@ -3,7 +3,7 @@
         <div class="nav-top-font"> 图标管理</div>
         <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;list-style: none">
             <li class="sidebar-search-wrapper">
-                <button data-toggle="modal" href="#newIconGounp" (click)="newIconName()" type="button" style="margin:15px" class="blue-btn">
+                <button data-toggle="modal" href="#newIconGounp" (click)="newIconName()" type="button" style="margin:15px" class="new-btn">
                     新建组 </button>
                 <div class="cleanfix"></div>
                 <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
@@ -15,7 +15,7 @@
                 <a style="text-decoration:none;color:#637185;border-top:none;display:inline-block;width:75%" (click)='tabClick(icon.imageGroupID)'>
                     <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
                 </a>
-                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" (click)='delIconName(icon.imageGroupID)'
+                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 15px;cursor:pointer;zoom: 55%;float:right;" (click)='delIconName(icon.imageGroupID)'
                     src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                 <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" data-toggle="modal" data-target="#editIconGounp"
                     (click)='editIconName(icon.imageGroupID,icon.imageGroupName)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
@@ -48,8 +48,8 @@
                 <input [(ngModel)]='name' type="text" class="form-control" name="newIconGounp" />-->
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal"> 取消 </button>
-                <button type="button" class="blue-btn" (click)='saveIconGounp(1)'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal"> 取消 </button>
+                <button type="button" class="new-btn" (click)='saveIconGounp(1)'> 保存 </button>
             </div>
         </div>
     </div>
@@ -78,8 +78,8 @@
                    </label>-->
             </div>
             <div class="modal-footer">
-                <button type="button" class="blue-btn" data-dismiss="modal"> 取消 </button>
-                <button type="button" class="blue-btn" (click)='saveIconGounp(2)'> 保存 </button>
+                <button type="button" class="cancel-btn" data-dismiss="modal"> 取消 </button>
+                <button type="button" class="new-btn" (click)='saveIconGounp(2)'> 保存 </button>
             </div>
         </div>
     </div>

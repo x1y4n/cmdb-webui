@@ -1,0 +1,48 @@
+<!-- 任务详情页，编辑按钮编辑当前任务，转到auto-front-detail -->
+<div class="portlet" id="tab_1" style="margin-bottom:0px;height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
+    <ng-container>
+        <div class="portlet-title">
+        </div>
+        <div class="portlet-body" style="padding:0px;width:100%;position:relative">
+            <div style="float:left;width:70%">
+                <div style="float:left;width:50%">
+                    <span>机器名称：</span>
+                    <span></span>
+                </div>
+                <div style="float:left;width:50%">
+                    <span>机器IP：</span>
+                    <span></span>
+                </div>
+                <br/>
+                <div style="float:left;width:50%">
+                    <span>CI编号：</span>
+                    <span></span>
+                </div>
+                <div style="float:left;width:50%">
+                    <span>所属系统：</span>
+                    <span></span>
+                </div>
+            </div>
+            <div style="float:right;width:30%">
+                <img style="width:100%" />
+            </div>
+            <div style="clear:both"></div>
+            <div>
+                <auto-detail-table (rowChange)='showShellDetail($event)' [th]='th'></auto-detail-table>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- 点击表格一行 右边滑出来此脚本运行每日细节 -->
+    <div class="slide-toggle" [ngStyle]="{'width':width}" style="height: 60%; border:1px solid #a5b6c8;background:#eef3f7;position: absolute;top: 15px;right:  0px;margin-top: 188px;">
+        <div class="slide-btn" (click)='toggle()'>
+            <img src="../../../../../src/assets/img/lm/shousuoicon.png" style="width: 40%;position: relative;top: 43%;margin:  10px;"
+            />
+        </div>
+        <div class="portlet-title">脚本执行历史</div>
+        <div class="portlet-body" style="padding:0px;width:90%;overflow:auto">
+            sss
+        </div>
+    </div>
+
+</div>

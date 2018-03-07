@@ -8,9 +8,9 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.component'
 import 'rxjs/Observable';
-import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
-import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component'
-import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
+// import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
+// import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component';
+// import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
 
 declare var $: any;
 declare var toastr: any;
@@ -271,6 +271,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //是否为超级管理员身份
     isSuperAdmin: string = 'false'
 
+    //实例表前面的复选框 后期加的需求 在不改动原先稳定的情况下另想方式解决
+    instanceCheckbox: Array<any> = []
+    //全选复选框
+    allInsCheck: boolean = false
+
+    //实例改变 左边要刷树
+    @Output()
+    instanceChange: EventEmitter<any> = new EventEmitter<any>()
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -357,7 +366,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.show = 1
             }
             this.getModuleRale()
-            this.getmoduleInstance()
+            // this.getmoduleInstance()
             this.getAllModule()
             this.getAllRela()
             this.getAttrGroup()
@@ -1248,7 +1257,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
             if (this.allOptionData.hasOwnProperty(row.attributesName)) {
                 //ii:["grrrrr", "ttttt"]
-                let obj = {}
+                let obj: any = {};
                 for (let i = 0; i < this.allOptionData[this.optionName].length; i++) {
                     let newObj = new Object()
                     newObj['value'] = this.allOptionData[this.optionName][i]
@@ -1676,7 +1685,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //模型实例页分页
     pageChange(selectPage: any) {
-        if (selectPage != undefined) {
+        if (selectPage != undefined && Number(selectPage) != this.selectPage) {
             this.selectPage = Number(selectPage);
             this.getmoduleInstance()
 
@@ -1686,19 +1695,109 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取模型实例数据表
     getmoduleInstance() {
         //清空数组
-        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=10&pageNum=' + this.selectPage
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.moduleInst = data['data']
                 this.moduleInstance = data['data']['resultSet']
                 this.totalPage = data['data'].pageCount
                 this.curPage = data['data'].currPage
+                this.getInstanceCheckbox(data['data']['resultSet'])
             }
         })
-        // }
+    }
+
+    //模型实例复选框
+    getInstanceCheckbox(datas: any) {
+        this.allInsCheck = false
+        this.instanceCheckbox = []
+        for (let data of datas) {
+            this.instanceCheckbox.push({
+                select: false,
+                ID: data.ID
+            })
+        }
+    }
+
+    //全选复选框
+    selectAllIns() {
+        if (this.allInsCheck) {
+            //全选状态
+            for (let check of this.instanceCheckbox) {
+                check.select = true
+            }
+        } else {
+            for (let check of this.instanceCheckbox) {
+                check.select = false
+            }
+        }
     }
 
 
+    //删除实例通过复选框
+    deleteInsByCheck() {
+        console.log(this.instanceCheckbox)
+        let curP = this.selectPage
+        let curThis = this
+        let result: Array<any> = []
+        //记录删除数量 与当页总数比较
+        let count: number = 0
+        for (let checkbox of this.instanceCheckbox) {
+            if (checkbox.select) {
+                result.push(checkbox.ID)
+                count += 1
+            }
+        }
+        if (count < this.instanceCheckbox.length) {
+            count = 0
+            //如果不是删除当页所有 则记录为0作为标识符
+        }
+        swal({
+            title: '确定删除选中实例吗？',
+            // text: "You will not be able to recover this imaginary file!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: false,
+            closeOnCancel: true
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + result
+                    curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                        if (data['code'] == '000000') {
+                            swal("删除实例成功", "", "success");
+                            curThis.instanceChange.emit(Math.random())
+                            if (curP == 1) {
+                                //如果当前是第一页 页数仍传第一页
+                                curThis.curPage = 1
+                                curThis.pageChange(1)
+                                curThis.selectPage = 1
+                                curThis.getmoduleInstance()
+                            } else if (count == 0) {
+                                //没有删完这一页所有实例时 还是发请求停在这一页
+                                curThis.selectPage = curP
+                                curThis.pageChange(curP)
+                                curThis.getmoduleInstance()
+                            } else {
+                                //删完此页 回上一页
+                                curThis.pageChange(curP - 1)
+                                curThis.selectPage = curP - 1
+                                curThis.getmoduleInstance()
+                            }
+                            curThis.showDatas()
+                        } else {
+                            swal("删除失败", data.message, "error");
+                            return false
+                        }
+                    })
+                } else {
+                    return
+                }
+            });
+    }
 
 
 
@@ -1886,6 +1985,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 if (data['code'] == '000000') {
                     this.relaIns = []
                     swal("保存成功", "", "success");
+                    this.instanceChange.emit(Math.random())
                     $('#NewOrEditModalInstance').modal('hide')
                     this.showDatas()
                     this.selectPage = 1
@@ -1906,6 +2006,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 if (data['code'] == '000000') {
                     swal("保存成功", "", "success");
                     $('#NewOrEditModalInstance').modal('hide')
+                    // this.instanceChange.emit(Math.random())
                     this.showDatas()
                     this.curPage = curP
                     this.getmoduleInstance()
@@ -1920,6 +2021,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //编辑实例
     editInstance(ins: any) {
+        $('#NewOrEditModalInstance').modal('show')
         this.getAllModuleInfo(ins.ID)
         this.insFlag = '1'
         this.title = '编辑'
@@ -1956,7 +2058,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //删除实例
-    delInstance(id: number, ind: number) {
+    delInstance() {
         let curP = this.selectPage
         let curThis = this
         swal({
@@ -1972,18 +2074,26 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         },
             function (isConfirm: any) {
                 if (isConfirm) {
-                    let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + id
+                    let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + curThis.editModuleIns['instanceID']
                     curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                         if (data['code'] == '000000') {
                             swal("删除实例成功", "", "success");
+                            curThis.instanceChange.emit(Math.random())
+                            $('#NewOrEditModalInstance').modal('hide')
                             if (curP == 1) {
                                 curThis.curPage = 1
                                 curThis.pageChange(1)
+                                curThis.selectPage = 1
+                                curThis.getmoduleInstance()
                             } else if (curThis.moduleInstance.length == 1) {
                                 curThis.curPage = curP - 1
                                 curThis.pageChange(curP - 1)
+                                curThis.selectPage = curP - 1
+                                curThis.getmoduleInstance()
                             } else {
                                 curThis.pageChange(curP)
+                                curThis.selectPage = curP
+                                curThis.getmoduleInstance()
                             }
                             curThis.showDatas()
                         } else {

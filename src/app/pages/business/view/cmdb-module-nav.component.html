@@ -19,7 +19,7 @@
                         </div>
                     </form>
                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
-                    <button type="button" (click)='newOrEditModal(1)' data-target="#newOrEditModal" data-toggle="modal" class="blue-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    <button type="button" (click)='newOrEditModal(1)' data-target="#newOrEditModal" data-toggle="modal" class="new-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
                         新建模型 </button>
                     <div class="cleanfix"></div>
                 </li>
@@ -61,7 +61,7 @@
                                         data-type="warning" data-allow-outside-click="true" data-show-confirm-button="true" data-show-cancel-button="true"
                                         data-cancel-button-class="btn-danger" data-cancel-button-text='No, I do not agree' data-confirm-button-text='Yes, I agree'
                                         data-confirm-button-class="btn-info" /> -->
-                                    <img *ngIf="hoverModel==tab3.moduleID" style="cursor:pointer;zoom: 42%" (click)='delModel(tab3.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                    <img *ngIf="hoverModel==tab3.moduleID" style="cursor:pointer;zoom: 55%" (click)='delModel(tab3.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                 </li>
                             </ul>
                             <!--<img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"
@@ -136,7 +136,7 @@
                                             </optgroup>-->
                                             </select>
 
-                                            <button *ngIf='newCatBtn1' type="button" (click)='showNewCategory(1)' class='blue-btn' style="margin-top: 6px;margin-left:  10px;">新建分层</button>
+                                            <button *ngIf='newCatBtn1' type="button" (click)='showNewCategory(1)' class='new-btn' style="margin-top: 6px;margin-left:  10px;">新建分层</button>
                                             <span *ngIf='showNewCat1' style="position: absolute;left: 380px;">
                                                 <input type="text" class="form-control input-inline input-right3" maxLength="6" style="left:  10px;" placeholder="请输入6位内中英文数字和下划线"
                                                     name="categoryName" [(ngModel)]='ParentCategoryName' required="required"
@@ -168,7 +168,7 @@
                                                     <option  *ngFor="let cat of category['Children']" [value] ="cat.CategoryID">{{cat.CategoryName}}</option>
                                             </optgroup>-->
                                             </select>
-                                            <button *ngIf='newCatBtn2' type="button" (click)='showNewCategory(2)' class='blue-btn' style="margin-top: 6px;margin-left:  10px;">新建分组</button>
+                                            <button *ngIf='newCatBtn2' type="button" (click)='showNewCategory(2)' class='new-btn' style="margin-top: 6px;margin-left:  10px;">新建分组</button>
                                             <span *ngIf='showNewCat2' style="position: absolute;left: 380px;">
                                                 <input type="text" class="form-control input-inline input-right3" maxLength="6" style="left:  10px;" placeholder="请输入6位内中英文数字和下划线"
                                                     name="categoryName" [(ngModel)]='categoryInfo.categoryName' required="required"
@@ -211,8 +211,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="blue-btn" data-dismiss="modal" (click)='cancelModel()'> 取消 </button>
-                    <button type="button" class="blue-btn" (click)='saveModel()'> 保存 </button>
+                    <button type="button" class="cancel-btn" data-dismiss="modal" (click)='cancelModel()'> 取消 </button>
+                    <button type="button" class="new-btn" (click)='saveModel()'> 保存 </button>
                 </div>
             </div>
         </div>
