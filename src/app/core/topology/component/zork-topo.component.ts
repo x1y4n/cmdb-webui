@@ -88,12 +88,10 @@ export class ZorkTopoComponent implements OnInit {
     }
 
     changeSelectedModule(){
-        // alert("是事件冒泡了")
-        console.log(this.topologyEditor.network)
         if(null != this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()){
             this.selectedModuleID = this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()._id;
             this.event.emit(this.selectedModuleID.indexOf('_self')>=0?this.selectedModuleID.substring(0,this.selectedModuleID.indexOf('_self')):this.selectedModuleID);
-            console.log("this.selectedModuleID="+this.selectedModuleID);
+            
         }       
     }
 }
