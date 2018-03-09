@@ -58,7 +58,6 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
     padding-top: 6px;
     color: #666;
     width: 220px;
-    text-indent: -100px;
     position: inherit;
         }
         .empty-x{
@@ -87,6 +86,9 @@ export class SingleSearchComponent implements OnChanges, OnInit {
     param2: string = ''
     @Input()
     tit: string = ''
+    //样式调整
+    @Input()
+    textPosition: string = '10px'
 
     dataShown: any
 

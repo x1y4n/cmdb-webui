@@ -49,11 +49,18 @@ export class AutoFrontDetailComponent implements OnInit {
     //所有维护组 即机器分组
     machineGroup: Array<any> = []
     //选中机器分组
-    machineGp: any = {}
+    machineGp: string = '0'
     //所有机器列表
     machineData: Array<any> = []
     //所选机器列表
     selectMachine: Array<any> = []
+    //机器列表分页
+    curPage: number = 1
+    totalPage: number = 1
+    pageLength: number = 10
+    selectPage: number = 1
+    totalRow: number = 1
+
     // 第三步
 
     // 给表传选择机器表头
@@ -105,10 +112,10 @@ export class AutoFrontDetailComponent implements OnInit {
 
         this.groupInfo = '147' // 脚本分组
         this.getShellData() // 脚本列表
-
-        this.machineGp = ''  // 机器分组
+        // 机器分组
+        this.machineGp = '0'
         this.getMachineGroup()
-        this.searchMachine() //机器列表
+        this.searchMachine('0') //机器列表
     }
 
     // 下一步 用数字统计执行到哪一步
@@ -173,21 +180,27 @@ export class AutoFrontDetailComponent implements OnInit {
 
     // 第二步选择机器开始
     // 第二步查询 搜索机器列表
-    searchMachine() {
-        console.log(this.machineGp)
+    searchMachine(maintainGroupID?: string) {
+        maintainGroupID == undefined ? this.machineGp = '0' : this.machineGp = maintainGroupID
+        this.selectMachine = []
+        console.log(maintainGroupID)
         console.log(this.keyword)
         let url = 'autoFindPCList/queryAutoFindPCList.do?'
         let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp
         this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data.code = '000000') {
-                this.machineData = data.data
+                this.machineData = data.data.resultSet
+                this.curPage = data.data.currPage
+                this.totalPage = data.data.pageCount
+                this.selectPage = data.data.currPage
+                this.totalRow = data.data.rowCount
             }
         })
     }
     //获取所有机器分组 即维护组
     getMachineGroup() {
         this.machineGroup = [{
-            maintainGroupID: '',
+            maintainGroupID: '0',
             groupName: '全部分组'
         }, {
             maintainGroupID: '-1',

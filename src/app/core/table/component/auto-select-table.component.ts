@@ -63,6 +63,7 @@ export class AutoSelectTableComponent implements OnInit {
         for (let data of this.datas) {
             data.select = false
         }
+        this.allCheck = false
     }
 
     // 选中 @parm:'all' 全选

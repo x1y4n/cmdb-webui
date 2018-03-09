@@ -46,7 +46,7 @@
         <!-- 第二步 -->
         <div *ngIf='stepInd==1'>
             <div style="position:relative">
-                <form style="width:250px;float:left">
+                <!-- <form style="width:250px;float:left">
                     <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                         <input maxlength="15" [(ngModel)]='keyword' type="text" name="searchMachine" (keyup)='searchMachine()' class="form-control input-circle-left"
                             style="cursor:text;background-color:#ffffff;color:#a2a2a2" placeholder="请输入机器信息">
@@ -54,18 +54,21 @@
                             <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
                         </span>
                     </div>
-                </form>
-                <div (mouseleave)='showMachine=false'>
+                </form> -->
+                <div style="display:inline-block;width:74%;position:  relative;top:-10px">
+                    <single-search [width]="'220px'" [textPosition]="'10px'" [data]='machineGroup' [tit]="'请选择机器分组'" [param2]="'maintainGroupID'"
+                        [doFlag]='doFlag' [selectedDate]="'全部分组'" [param1]="'groupName'" (dataSubmit)='searchMachine($event)'></single-search>
+                </div>
+                <div style="display:inline-block;width:20%" (mouseleave)='showMachine=false'>
                     <button style="float:right" type="button" (mouseenter)='viewMachine()' class="blue-btn">已选择机器</button>
                     <div *ngIf='showMachine' class="machine-div">
+                        <ul>
+                            <li *ngFor='let machine of selectMachine'>{{machine.hostName}}</li>
+                        </ul>
                     </div>
                 </div>
             </div>
             <div style="clear:both"></div>
-            <div style="position:fixed;height:200px">
-                <single-search [width]="'220px'" [data]='machineGroup' [tit]="'请选择机器分组'" [param2]="'maintainGroupID'" [doFlag]='doFlag' [selectedDate]='machineGp'
-                    [param1]="'groupName'" (dataSubmit)='searchMachine($event)'></single-search>
-            </div>
             <!-- <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='machineGp' (change)='searchMachine()'
                 name="machineGroup">
                 <option value="">全部分组</option>
@@ -73,7 +76,7 @@
                 <option *ngFor='let group of machineGroup' [value]="group.maintainGroupID">{{group.groupName}}</option>
             </select> -->
             <auto-select-table (selectChange)='selectMachineChange($event)' [datas]='machineData' [th]='th' [multiple]='true'></auto-select-table>
-            <zork-paging [end]='1' [length]='1' [currPage]='1' (change)='pageChange($event)'></zork-paging>
+            <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
         </div>
         <!-- 第三步 -->
         <div *ngIf='stepInd==2'>
