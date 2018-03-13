@@ -8,6 +8,9 @@ import { Component, Input, Output, OnInit, EventEmitter, OnChanges, SimpleChange
 })
 export class ZorkPagingComponent implements OnInit, OnChanges {
 
+    // 总页数和总条数
+    @Input() totalPage: number;
+    @Input() totalNumber: number;
     //起始页
     begin: number = 1;
     //结束页

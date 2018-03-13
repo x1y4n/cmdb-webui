@@ -97,7 +97,7 @@
                     </div>
                     <div class="modal-body">
                       <textarea name="" id="" cols="30" rows="10" class="form-control" style="height:103px" [(ngModel)]="reason" ></textarea>
-                      <span>{{reason}}</span>
+                      
                     </div>
                     <div class="modal-footer">
                       <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
@@ -141,7 +141,10 @@
          
         </tbody>
       </table>
-      <zork-paging  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
+      <div *ngIf="instanceList==null || instanceList.length==0" style="height:50px;width:100%;border-bottom: 1px solid #eee;line-height:30px;text-align:center;color:#666">
+        暂无数据
+      </div>
+      <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber" [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
     </div>
   </div>
 
@@ -217,7 +220,7 @@
               <th *ngIf="sel==2 || sel==1" style="text-align: center; width:10%">模型名称</th>
               <th *ngIf="sel==3" style="text-align: center; width:10%">行为</th> 
               <th style="text-align: center;width:10%">操作者</th>
-              <th style="text-align: center;width:20%">提交时间</th>
+              <th style="text-align: center;width:17%">提交时间</th>
               <th style="text-align: center;width:17%" *ngIf="sel==2 || sel==1">内容</th>
               <th *ngIf="sel==3" style="text-align: center;width:15%" >审核操作</th>
               <th style="text-align: center;">描述</th>
@@ -233,13 +236,13 @@
               </td>
               <td style="text-align: center;">{{(i+1)+(currentPage-1)*10}}</td>
               <!-- <td *ngIf="sel==3"  style="text-align: center;">{{item.memberName}}</td> -->
-                <td  *ngIf="sel==1 || sel==2" style="text-align: center;">{{item.instanceName}}</td>
+                <td  *ngIf="sel==1 || sel==2" [title]="item.instanceName" style="text-align: center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">{{item.instanceName}}</td>
                 <td *ngIf="sel==3"  style="text-align: center;">{{item.memberName}}</td>
                 <td  *ngIf="sel==3" style="text-align: center;">{{item.state}}</td>
-                <td *ngIf="sel==2 || sel==1" style="text-align: center;">{{item.configName}}</td>
+                <td *ngIf="sel==2 || sel==1" [title]="item.configName" style="text-align: center;text-align: center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">{{item.configName}}</td>
                 <td *ngIf="sel==3" style="text-align:center" >{{item.action}}</td>
               <td style="text-align: center;">{{item.userName}}</td>
-              <td style="text-align: center;">{{item.time}}</td>
+              <td style="text-align: center;" [title]="item.time" style="text-align: center;text-align: center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">{{item.time}}</td>
               <td *ngIf="sel==2" style="text-align: center;">{{item.content}}</td>
               <td *ngIf="sel==1" style="text-align: center;">{{item.state}}</td>
               <td style="text-align: center; color:var(--bule-style)" *ngIf="sel==3">
@@ -273,11 +276,6 @@
                     <div *ngIf="item.description==null" style="width:94%;">无动态</div>
                     <div *ngIf="item.description!==null" title="{{item.description}}" style="width:94%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">
                       {{item.description}}
-                        <!-- <div *ngFor="let item of item.description.split('，')" style="text-align: center; ">
-                            <ng-container *ngIf="item"> -->
-                              <!-- {{item.split("由").join("：").split("改为").join("")}}  -->
-                            <!-- </ng-container>   -->
-                          <!-- </div> -->
                     </div>
                   </a>
                 <div *ngIf="detailDescription==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
@@ -291,14 +289,16 @@
                       <table class="table table-hover table-content" *ngIf="sel==1 || sel==2">
                         <thead>
                           <tr>
+                            <th style="text-align:center;">操作者</th>
                             <th style="text-align: center;">时间</th>
                             <!-- <th style="text-align: center;">状态</th> -->
                             <th style="text-align: center;">修改内容</th>
-                            <th style="text-align: center;width:50%">动态描述</th>
+                            <th style="text-align: center;width:40%">动态描述</th>
                           </tr>
                         </thead>
                         <tbody>
                           <tr *ngFor='let data of timelineData'>
+                            <td style="text-align: center;">{{data.userName}}</td>
                             <td style="text-align: center;">{{data.time}}</td>
                             <td *ngIf="sel==1" style="text-align: center;">{{data.state}}</td>
                             <td *ngIf="sel==2" style="text-align: center;">{{data.content}}</td>
@@ -326,7 +326,10 @@
           
           </tbody>
         </table>
-        <zork-paging  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
+        <div *ngIf="stateList==null || stateList.length==0" style="height:50px;width:100%;border-bottom: 1px solid #eee;line-height:30px;text-align:center;color:#666">
+          暂无数据
+        </div>
+        <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber"  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
       </div>
     </div>
   </div>

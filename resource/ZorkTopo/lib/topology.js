@@ -1634,14 +1634,15 @@ twaver.Util.ext('TopologyEditor', Object, {
                 labelClientX = e.clientX;
                 labelClientY = e.clientY;
                 //点击右键首先恢复默认鼠标点击事件，避免创建连线的点击事件与右键菜单冲突
-                console.log(e.which)
+                
                 if(e.which==3){
                     self.network.setDefaultInteractions();
-                    console.log("hehehehehehe")
                     if (self.params.viewType == 'edit'||self.params.viewType == 'new'||self.params.viewType == "viewInstance"){
                         $(e.target).unbind('contextmenu');
-                        console.log(e.target)
+                        // console.log(self.params)
                         var target = self.network.hitTest(e);
+                        
+                        // console.log(target._element._id)
                         if (self.network.getElementBox().getSelectionModel().getLastData()) {
                             if (target instanceof twaver.vector.ElementUI) {
                                 var currentNodeId = self.network.getElementBox().getSelectionModel().getLastData()._id;
@@ -1663,6 +1664,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                                     curItem = '{"label":"当前实例未发现其他关系！"}';
                                     rightKeyItems.push(eval('('+curItem+')'));
                                 }else{
+                                    var $_target_Node_Id = target._element._id;
                                     if(upRelationshipNum>0){
                                         for(var i=1;i<=upRelationshipNum;i++){
                                             curItem = '{"label":"向上'+i+'级","action":'+function(i){self.getCurInstanceRelation(currentNodeId,i,"up")}+'}';
@@ -1877,67 +1879,116 @@ twaver.Util.ext('TopologyEditor', Object, {
         var zoomSize = zoomSize_y<zoomSize_x?zoomSize_y:zoomSize_x;
         var distance_x = parseFloat(canvasSize.width)/2-(max_x+min_x)/2;
         var distance_y = parseFloat(canvasSize.height)/2-(max_y+min_y)/2;
+        console.log(datas.datas, distance_x, distance_y)
         for(var i=0;i<datas.datas.length;i++){
             if(datas.datas[i].class=='twaver.Node'){
-                datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*1.5;
-                datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*1.5;
+                if(self.params.viewType == "viewInstance") {
+                    datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x);
+                    datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y);
+                }else {
+                    datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*0.9;
+                    datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*0.9;
+                }
             }
         }
         new twaver.JsonSerializer(self.box).deserialize(JSON.stringify(datas)); 
-        self.network.zoomOverview(true); 
+        if(self.params.viewType !== "viewInstance") self.network.zoomOverview(true);
     },
 
-    viewInstanceLayout: function(num){
+    viewInstanceLayout: function(num, info, topologyJson, curInstanceID){
         
         num = num || 1;
+        info = info || {level: 2};
+        topologyJson = topologyJson || {};
         var self = this;
         var datas = JSON.parse(new twaver.JsonSerializer(self.box).serialize());
         var height = 439;
         var width = 1043;
-        var flag = {numTwo: 0, numNext: 0, sign: false}
-        self.level += num
-        var allTopo = datas.datas.filter((v, i) => {
-            return v.class == "twaver.Node"
+        var flag = {numTwo: 0, numNext: 0, sign: true, num:[]}
+        console.log(curInstanceID)  //当前节点的id
+        var curInstanceLocation = datas.datas.filter((v) => {
+            return v.id == curInstanceID;
         })
+        var a = 0, isChange = 0;
 
-        
-        console.log("level = " + self.level, this.level )
+        for(var i = 0; i < info.length; i++) {
+            flag.num.push(info[i].level)
+        }
+        num = Math.max.apply(null, flag.num)
         for(var i=0;i<datas.datas.length;i++){
+            flag.sign = true;
             if(datas.datas[i].class=='twaver.Node'){
                 if(datas.datas[i].id == this.params.topoGraphSelected[0].id) {
-                    datas.datas[i].p.location.x = width / self.level;
+                    datas.datas[i].p.location.x = 36;
                     datas.datas[i].p.location.y = height / 2 - 36;
                 } else {
                     for(var j=1;j<this.params.topoGraphSelected.length;j++) {
-                        
-                        flag.sign = true
                         if(datas.datas[i].id == this.params.topoGraphSelected[j].id) {
                             flag.numTwo++
-                            datas.datas[i].p.location.x = width / self.level * 2;
+                            datas.datas[i].p.location.x = 136;
                             let count = this.params.topoGraphSelected.filter(function(v, i) {
                                 return v.element !== "link"
                             })
                             flag.sign = false;
                             datas.datas[i].p.location.y = height / count.length * flag.numTwo - 36;
-                            console.log("进来了吗？", this.params.topoGraphSelected.length, count, datas.datas[i].p.location.y)
                         }
                     }
+                    
                     if(flag.sign){
+                        // console.log(curInstanceLocation[0].p.location)
+                        var curX = curInstanceLocation[0].p.location.x;
+                        var curY = curInstanceLocation[0].p.location.y;
                         flag.numNext++;
                         var  initTopo = self.params.topoGraphSelected.filter((v, i) => {
                             return v.element == "node"
                         })
-                        let topoNum = allTopo - initTopo;
-                        datas.datas[i].p.location.x = width / self.level * (self.level - num);
-                        datas.datas[i].p.location.y = height / topoNum * flag.numNext - 36;
-                        console.log( datas.datas[i].p.location.x, datas.datas[i].p.location.y)
+                        var levelNumOne = [];
+                        for(var j = 0; j < num; j++ ) {
+                            var arr = info.filter((v) => {
+                                return v.level == j + 1 && v.element == "node";
+                            })
+                            levelNumOne.push(arr)
+                        }
+                        // console.log(num, levelNumOne)
+                        // for(var k = 0; k < info.length; k++) {
+                        //     if(info[k].element == "node") {
+                        //         if(datas.datas[i].id == info[k].id) {
+                        //             a++;
+                        //             datas.datas[i].p.location.x = curX + 150 * info[k].level;
+                        //             if(info[k].level !== isChange) {
+                        //                 a = 0;
+                        //                 isChange = info[k].level;
+                        //             }
+                        //             datas.datas[i].p.location.y = curY - 40 * (levelNumOne[isChange-1] + 1) + 80 * a ;
+                        //             console.log(a, isChange)
+                        //         }
+                        //     }
+                        // }
+                        // console.log(datas.datas[i].id)
+                        for(var j = 0; j < levelNumOne.length; j++) {
+                            for(var k = 0; k < levelNumOne[j].length; k++) {
+                                // console.log(levelNumOne[j][k])
+                                if(datas.datas[i].id == levelNumOne[j][k].id) {
+                                    a++;
+                                    // console.log(a)
+                                    if(j !== isChange) {
+                                        a = 0;
+                                        isChange = j + 1;
+                                    }
+                                    datas.datas[i].p.location.x = curX + 150 * ( j + 1);
+                                    datas.datas[i].p.location.y = curY - 40 * (levelNumOne[j].length + 1) + 80 * (k + 1);
+                                    // a++;
+                                }
+                            }
+                            // console.log(a)
+                        }
                     }
                 }
             }
         }
-        console.log(flag)
         self.box.clear();
         new twaver.JsonSerializer(self.box).deserialize(JSON.stringify(datas));
+        // self.moveElementsToCenter();
     },
 
     bindViewModeToUI: function () {
@@ -1946,8 +1997,6 @@ twaver.Util.ext('TopologyEditor', Object, {
              new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         }else{ 
             var imagePathString = "", imagePath = "", nodeNumber = 0;
-            // var topologyJson = new twaver.JsonSerializer(this.box).serialize();
-            // self.formateData(this.params.topoGraphSelected, self, topologyJson)
             if(this.params.viewType == "viewInstance"){
                 self.formateData(this.params.topoGraphSelected, self, "")
             }else {
@@ -1969,11 +2018,8 @@ twaver.Util.ext('TopologyEditor', Object, {
             if (JSON.stringify(this.params.moduleOrInstance).indexOf('viewInstance') >= 0){                 
                 
                 self.viewInstanceLayout();
-                
-                // this.autoLayouter.doLayout('leftright', function () {
                 self.box.forEach(function(element) {
                     if (element instanceof  twaver.Link) {
-                        // element.setStyle('link.extend',0);
                         element.setStyle('link.type','parallel');
                     }
                 })
@@ -2096,7 +2142,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
     //保存拓扑图
     saveTopology: function (){
-        // this.moveElementsToCenter();
+        this.moveElementsToCenter();
         var that = this;
         
            
@@ -2154,42 +2200,6 @@ twaver.Util.ext('TopologyEditor', Object, {
         return false;
     },
 
-    // initData: function () {
-        
-    //     var self = this;
-    //     //open topo
-    //     var slideToggleCallback=function(logData){
-    //         var logDataHTML = '';
-    //         if(logData!='00'){
-    //             for(var i=0;i<logData.length;i++){
-    //                 var jsonTemp = JSON.parse(JSON.stringify(logData[i]).replace('dimensions.appprogramname','appprogramname').replace('normalFields.message','message'));
-    //                 logDataHTML += (i+1)+'.appprogramname='+jsonTemp.appprogramname+'<br/> message='+jsonTemp.message+'<br/>';
-    //             }
-    //         }
-    //         self.logData = logDataHTML;
-    //     }
-    //     if(this.params.topoGraphSelected.code == '000000'){
-    //         self.box.clear();
-    //          var items = this.params.topoGraphSelected.data.topo;
-    //             if(items){
-    //                 slideToggleCallback(this.params.topoGraphSelected.data.log);
-    //                 for (var i = 0; i < items.length; i++) {
-    //                     self.createTWaverElement(items[i]);
-    //                 }
-    //                 self.doLayout();
-    //             }else{
-    //                 slideToggleCallback('00');
-    //                 items = this.params.topoGraphSelected.data;
-    //                 for (var i = 0; i < this.params.topoGraphSelected.data.length; i++) {
-    //                     self.createTWaverElement(items[i]);
-    //                 }
-    //                 self.doLayout();
-    //             }
-                
-    //             }
-    //             else alertMsg(data.message);
-    // },
-
     //拖拽实例后释放鼠标触发访问该节点，获取新增实例与已存在实例间关系以及所有新增实例之间关系，用于拓扑图连线绘制。
     getAddInstanceRalations: function(addInstanceIDs){
         var self = this;
@@ -2227,24 +2237,29 @@ twaver.Util.ext('TopologyEditor', Object, {
     },
 
     formateData(data, self, topologyJson) {
-        console.log(topologyJson)
+        // console.log(topologyJson)
         var returnJson = data;
         console.log(returnJson)
         var addingElements = new twaver.List();
         var imageString = JSON.stringify(topologyJson) || "";
+        console.log(imageString)
         for(var i=0;i<returnJson.length;i++){
             if(returnJson[i].element!='link'){
+                var str = '\\"id\\":\\"'  +  returnJson[i].id.toString() + '\\",\\"class\\":\\"twaver.Node\\"'; 
                 if(returnJson[i].image&&imageString.indexOf(returnJson[i].image)<0){
                     if(returnJson[i].image.indexOf("/icons/") < 0) {
                         demo.Util.registerImage(config.webServer+"icons/"+returnJson[i].image+".png", true, self.network);
                     }else {
                         demo.Util.registerImage(config.webServer+returnJson[i].image, true, self.network);
                     }
-                    
                 }
-                var element = self.createTWaverElement(returnJson[i], self);
-                imageString += returnJson[i].image;
-                addingElements.add(element);
+                if(imageString.indexOf(str) > -1) {
+                    return 
+                }else {
+                    var element = self.createTWaverElement(returnJson[i], self);
+                    imageString += returnJson[i].image;
+                    addingElements.add(element);
+                }
             }
         }
         for(var i=0;i<returnJson.length;i++){
@@ -2254,10 +2269,13 @@ twaver.Util.ext('TopologyEditor', Object, {
         }
         var autoLayouterTemp = new twaver.layout.AutoLayouter(self.box); 
         autoLayouterTemp.getElements = function(){return addingElements;}
-        // autoLayouterTemp.doLayout("round", function () {
-        //     self.network.zoomOverview(true);
-        // });
-        return autoLayouterTemp
+        if(self.params.viewType !== "viewInstance") {
+            autoLayouterTemp.doLayout("round", function () {
+                self.network.zoomOverview(true);
+            });
+        }
+       
+        
     },
 
     //获取所选实例对应层级对应方向的实例及其关系，num和derection同时为all时表示搜索全部，derection可取值up/down/all。注意：获取的关联实例及其关系需要过滤原始topologyJSON中已存在的实例和关系
@@ -2275,15 +2293,27 @@ twaver.Util.ext('TopologyEditor', Object, {
             success:function(data){
                 if(data.code=="000000"){
                     var autoLayouterTemp = self.formateData(data.data, self, topologyJson);
-                    if(self.params.viewType !== "viewInstance") {
-                        autoLayouterTemp.doLayout("round", function () {
-                            self.network.zoomOverview(true);
-                        });
-                    }else {
-                        self.viewInstanceLayout()
-                        console.log("进来了吗？")
+                    if(self.params.viewType == "viewInstance") {
+                            
+                            console.log("进来了吗？", data)
+                            var datas = JSON.parse(new twaver.JsonSerializer(self.box).serialize());
+                            
+                            console.log("是你吗", datas)
+                            // topologyJson = JSON.parse(topologyJson)
+                            console.log("topologyJson", JSON.parse(topologyJson))
+
+                            
+                            // for(var i=0;i<data.data.length;i++){
+                            //     var str = "id= " + data.data[i].id + "," + "class:twaver.Node";                                
+                            //     if(data.data[i].element!='link'){
+                            //         if(imageString.indexOf(str) > -1) {
+                            //             data.data[i] = {}
+                            //         }
+                            //     }
+                            // }
+                            self.viewInstanceLayout(num, data.data, topologyJson, curInstanceID)
                     }
-                    
+                    // self.moveElementsToCenter()
                 }else{
                     alertMsg(data.message);
                 }

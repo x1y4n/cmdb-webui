@@ -5,8 +5,8 @@
                 <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                     <input name="keywords" [(ngModel)]='keywords' type="text" class="form-control input-circle-left" (keyup.enter)='getInstanceListByGroupID()'
                         style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入关键字">
-                    <span class="input-group-addon input-circle-right">
-                        <i class="icon-magnifier" (click)='getInstanceListByGroupID()' style="color:#a2a2a2"></i>
+                    <span class="input-group-addon input-circle-right" (click)='getInstanceListByGroupID()'>
+                        <i class="icon-magnifier"  style="color:#a2a2a2"></i>
                     </span>
                 </div>
             </form>
@@ -109,8 +109,8 @@
                             <div style="float: left; ">
                                 <img *ngIf="showLableButtonIndex==i && isGroupMember" style="zoom:30%;" (click)="changeLable(row[name],i)" src="../../../../../src/assets/img/lm/biaoqianbijian.png">
                                 <img *ngIf="showLableButtonIndex!=i" style="zoom:30%;" src="../../../../../src/assets/img/lm/kongbai.png">
-                                <div *ngIf='showChangeLabelDiv==i' style="position: fixed !important; z-index:10001;">
-                                    <div [style.marginTop.px]='-16-tableScrollTop' style="height: 18px; margin-left:-12px; margin-top: -16px;">
+                                <div *ngIf='showChangeLabelDiv==i' [style.marginTop.px]='-16-tableScrollTop' style="position: fixed !important; z-index:10001;">
+                                    <div  style="height: 18px; margin-left:-12px; margin-top: -16px;">
                                         <div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div>
                                     </div>
                                     <div style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-388px; margin-top:-186px; padding:20px; width: 376px;">
@@ -147,7 +147,7 @@
                         <ng-container *ngIf='name!="标签"'>{{row[name]}}</ng-container>
                     </td>
                     <td *ngIf="isGroupMember || isAdmin">
-                        <!-- <div style="display: inline-block;"><button type="button" class="blue-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' style="background:#2D7AFF;  border:none;">拓扑</button></div> -->
+                        <div style="display: inline-block;"><button type="button" class="new-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)'>拓扑</button></div>
                         <div style="display: inline-block;">
                             <button type="button" class="edit-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(i)'>编辑</button>
                         </div>
@@ -171,7 +171,7 @@
                         </div>
                     </td>
                     <td *ngIf="!isGroupMember && !isAdmin">
-                        <!-- <div style="display: inline-block;"><button type="button" class="new-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' >拓扑</button></div> -->
+                        <div style="display: inline-block;"><button type="button" class="new-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)' >拓扑</button></div>
 
                         <div style="display: inline-block;">
                             <button type="button" class="push-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='showDetails(i)'>查看</button>
@@ -180,9 +180,12 @@
                 </tr>
             </tbody>
         </table>
+        <div *ngIf="selectedData.length==0" style="height:50px;width:100%;border-bottom: 1px solid #eee;line-height:30px;text-align:center">
+            暂无数据
+        </div>
     </div>
 </div>
-<zork-paging [end]='totalPage' [length]='totalPage' [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
+<zork-paging [totalPage]="totalPage" [totalNumber]="totalNumber" [end]='totalPage' [length]='totalPage' [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
 
 
 
@@ -203,7 +206,7 @@
             </div>
             <div class="modal-footer">
                 <button id="top_save" type="button" class="new-btn" data-dismiss="modal" (click)="applyJoinGroup()">提交</button>
-                <button id="top_close" type="cancel-btn" class="btn btn-default" data-dismiss="modal">取消</button>
+                <button id="top_close" type="cancel-btn" class="cancel-btn" data-dismiss="modal">取消</button>
             </div>
         </div>
     </div>
