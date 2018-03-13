@@ -1,5 +1,6 @@
 <div class="dataTables_wrapper" style="padding-right:20px">
     <div class="dataTables_paginate paging_bootstrap_full_number" id="sample_1_paginate">
+        <span style="float:left;margin-top:15px;margin-left:10px;margin:15px 12px 0">(共{{totalPage}}页,{{totalNumber}}条)</span>
         <ul class="pagination dis_select" style="visibility: visible;">
             <li [class.disabled]="currPage == begin">
                 <a (click)="toBegin()" title="First">

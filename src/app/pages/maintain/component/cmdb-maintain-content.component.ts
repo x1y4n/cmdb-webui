@@ -108,6 +108,8 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     timelineData: Array<any> = [];
 
+    //总数据数
+    totalNumber: number;
     sel: number;
 
     stateList: Array<any>;
@@ -118,7 +120,7 @@ export class CmdbMaintainContentComponent implements OnInit {
     description: any = "";
 
     detailDescription: number;
-    reason: string;
+    reason: string = "";
 
     num: number;
     boxPositionY: number = 0;
@@ -249,6 +251,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                 this.instanceList = data.data.resultSet;
                 var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
                 this.endPage = this.pageLength = pageNum;
+                this.totalNumber = data.data.resultCount;
             } else {
                 toastr["error"](data['message'], "维护组管理")
             }
@@ -461,6 +464,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                 var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
                 this.endPage = this.pageLength = pageNum;
                 this.pageSize = data.pageSize
+                this.totalNumber = data.data.resultCount;
             } else {
                 // toastr["error"](data['message'], "维护组管理")
             }
