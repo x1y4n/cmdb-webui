@@ -60,8 +60,10 @@ export class AutoSelectTableComponent implements OnInit {
     }
     ngOnChanges(changes: SimpleChanges) {
         //拼接表格数据添加select字段
-        for (let data of this.datas) {
-            data.select = false
+        if (!this.multiple) {
+            for (let data of this.datas) {
+                data.select = false
+            }
         }
         this.allCheck = false
     }

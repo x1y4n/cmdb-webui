@@ -2,12 +2,17 @@
     <thead>
         <th>参数名称</th>
         <th>数据类型</th>
-        <th>默认值</th>
+        <th>参数值</th>
         <th>必选</th>
         <th>描述</th>
     </thead>
     <tbody>
-        <tr *ngFor='let data of datas'>
+        <tr *ngIf='datas&&datas==[]'>
+            <td colspan="5">
+                <button type="button" (click)='addParam(0)' class="new-btn">添加参数</button>
+            </td>
+        </tr>
+        <tr style="height:  36px" *ngFor='let data of datas;let i=index'>
             <td>
                 <input name="arg" (change)='emitChange()' [(ngModel)]="data['arg']" type='text' />
             </td>
@@ -30,8 +35,10 @@
             </td>
             <td>
                 <input name="description" (change)='emitChange()' [(ngModel)]="data['description']" type='text' />
-                <button type="button" (click)='addParam(2)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: #2D7AFF;font-size: 14px;color: #FFFFFF;">
+                <button type="button" (click)='addParam(i)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: #2D7AFF;font-size: 14px;color: #FFFFFF;">
                     + </button>
+                <button type="button" (click)='delParam(i)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: red;font-size: 14px;color: #FFFFFF;">
+                    - </button>
             </td>
         </tr>
     </tbody>

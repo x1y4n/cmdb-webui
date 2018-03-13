@@ -1,6 +1,7 @@
 import { OnDestroy, OnChanges, Input, EventEmitter, Output, SimpleChanges, Component, OnInit, AfterViewInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
+import { AutoService } from '../auto-service.service'
 import { CmdbService } from '../../../core/service/cmdb-service.service'
 import { CodeMirrorComponent } from '../../../core/codeMirror/component/codeMirror.component'
 import { sharedStylesheetJitUrl } from '@angular/compiler';
@@ -102,13 +103,24 @@ export class AutoFrontDetailComponent implements OnInit {
     constructor(
         private route: ActivatedRoute,
         private router: Router,
-        private cmdbService: CmdbService
+        private cmdbService: CmdbService,
+        private autoService: AutoService
     ) {
 
     }
 
     ngOnInit() {
         this.id = this.route.params['value']['id']
+        if (this.id != undefined && this.id != '') {
+            //编辑任务
+            let taskInfo = this.autoService.getTaskInfo()
+            this.selectShell.name = taskInfo.scriptName
+            this.selectShell.type = taskInfo.scriptType
+            this.selectShell.content = taskInfo.scriptText
+            this.selectShell.description = taskInfo.description
+            this.selectShellInfo.args = taskInfo.inputParamArr
+            this.selectShellInfo.outputArgs = taskInfo.outParamArr
+        }
 
         this.groupInfo = '147' // 脚本分组
         this.getShellData() // 脚本列表
@@ -119,11 +131,42 @@ export class AutoFrontDetailComponent implements OnInit {
     }
 
     // 下一步 用数字统计执行到哪一步
-    nextStep() {
-        if (this.stepInd == 1) {
+    nextStep(id?: number) {
+        if (id == 1) {
+            //保存并提交
+            console.log(this.selectShellInfo)
+            console.log(this.shellArgs)
+            console.log(this.cronTime)
+            let obj: any = {}
+            obj['findName'] = this.selectShellInfo.name
+            obj['findType'] = this.selectShell.groupInfo
+            obj['scriptID'] = this.selectShellInfo.id
+            obj['scriptName'] = this.selectShellInfo.name
+            obj['scriptType'] = this.selectShellInfo.type
+            obj['scriptText'] = this.selectShellInfo.content
+            obj['inputParam'] = this.selectShellInfo.args
+            obj['outputParam'] = this.selectShellInfo.outputArgs
+            obj['runTime'] = this.cronTime
+            obj['timeOut'] = this.selectShellInfo.timeout
+            obj['description'] = ''
+            obj['pcList'] = this.selectMachine
+            let url = 'autoFindInstance/addAutoFindInstance.do'
+            let param = 'autoFindInstance=' + JSON.stringify(obj)
+            this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                if (data.code == '000000') {
 
+                }
+            })
         }
         this.stepInd += 1
+    }
+
+    //最后一步完成清数据
+    finish() {
+        this.selectMachine = [] // 清选中机器列表】
+        this.selectShell = {}
+        this.selectShellInfo = {}
+
     }
 
     // 上一步
@@ -153,6 +196,8 @@ export class AutoFrontDetailComponent implements OnInit {
     selectShellChange(row: any) {
         this.selectShell = row
         console.log(row)
+        $('#chooseShell').modal('hide')
+        this.confirmShell()
     }
 
     // 脚本预览
@@ -182,18 +227,31 @@ export class AutoFrontDetailComponent implements OnInit {
     // 第二步查询 搜索机器列表
     searchMachine(maintainGroupID?: string) {
         maintainGroupID == undefined ? this.machineGp = '0' : this.machineGp = maintainGroupID
-        this.selectMachine = []
+        let selectMachine: Array<any> = []
+        selectMachine = this.selectMachine // 保存记录
         console.log(maintainGroupID)
         console.log(this.keyword)
         let url = 'autoFindPCList/queryAutoFindPCList.do?'
         let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp
         this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data.code = '000000') {
-                this.machineData = data.data.resultSet
                 this.curPage = data.data.currPage
                 this.totalPage = data.data.pageCount
                 this.selectPage = data.data.currPage
                 this.totalRow = data.data.rowCount
+                if (selectMachine != undefined && selectMachine.length != 0) {
+                    let datas: Array<any> = data.data.resultSet
+                    for (let selMach of selectMachine) {
+                        for (let allMach of datas) {
+                            if (selMach.ciCode == allMach.ciCode) {
+                                allMach.select = true
+                            }
+                        }
+                        this.machineData = datas
+                    }
+                } else {
+                    this.machineData = data.data.resultSet
+                }
             }
         })
     }

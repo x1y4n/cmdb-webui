@@ -18,6 +18,7 @@ import { CodeMirrorModule } from '../../core/codeMirror/codeMirror.module'
 import { CmdbTableModule } from '../../core/table/cmdb-table.module'
 import { AutoInsideDetailComponent } from './component/auto-inside-detail.component'
 import { CronModule } from '../../core/cron/cron.module'
+import { AutoService } from './auto-service.service'
 
 @NgModule({
     imports: [
@@ -50,6 +51,6 @@ import { CronModule } from '../../core/cron/cron.module'
         AutoParamsInputComponent,
         AutoInsideDetailComponent
     ],
-    providers: [CmdbService],
+    providers: [CmdbService, AutoService],
 })
 export class CmdbAutoModule { }
