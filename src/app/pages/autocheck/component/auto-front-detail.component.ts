@@ -62,6 +62,7 @@ export class AutoFrontDetailComponent implements OnInit {
     selectPage: number = 1
     totalRow: number = 1
 
+
     // 第三步
 
     // 给表传选择机器表头
@@ -120,6 +121,7 @@ export class AutoFrontDetailComponent implements OnInit {
             this.selectShell.description = taskInfo.description
             this.selectShellInfo.args = taskInfo.inputParamArr
             this.selectShellInfo.outputArgs = taskInfo.outParamArr
+            this.cronTime = taskInfo.cronTime
         }
 
         this.groupInfo = '147' // 脚本分组
@@ -232,7 +234,7 @@ export class AutoFrontDetailComponent implements OnInit {
         console.log(maintainGroupID)
         console.log(this.keyword)
         let url = 'autoFindPCList/queryAutoFindPCList.do?'
-        let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp
+        let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp + '& pageSize=10&pageNum=' + this.selectPage
         this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data.code = '000000') {
                 this.curPage = data.data.currPage
@@ -278,6 +280,7 @@ export class AutoFrontDetailComponent implements OnInit {
     }
     //机器列表页分页
     pageChange(selectPage: any) {
+        this.selectPage = selectPage
         this.searchMachine();
 
     }

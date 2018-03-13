@@ -4,11 +4,16 @@
         <span class="title-span">自动发现任务列表</span>
     </div>
     <div class="portlet-body" style="padding:0px;width:  90%;margin:  0 auto;">
-        <button [routerLink]="['../auto-front-detail', '']" type="button" class="blue-btn" style="float:right;margin-right:20px;margin-bottom:10px">新建任务 </button>
+        <button [routerLink]="['../auto-front-detail', '']" type="button" class="new-btn" style="float:right;margin-right:10px;margin-bottom:10px">新建任务 </button>
+        <button (click)='delectTasks()' type="button" class="delete-btn" style="float:right;margin-right:10px;margin-bottom:10px">删除任务 </button>
         <div>
             <table class="table table-striped table-hover">
                 <thead>
                     <tr style="background-color:#eaeaea">
+                        <label style="position: relative;top: 9px;left: 22px;" class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                            <input type="checkbox" [(ngModel)]='allCheck' class="checkboxes" name="checkboxs" (change)='checkRow()' />
+                            <span></span>
+                        </label>
                         <th>发现名称</th>
                         <th>发现类型</th>
                         <th>脚本名称</th>
@@ -22,6 +27,10 @@
                 </thead>
                 <tbody>
                     <tr *ngFor='let task of allTaskList' title="双击查看任务详情" style="cursor:pointer;" class="odd gradeX" (dblclick)="showDetail(task)">
+                        <label style="position: relative;top: 9px;left: 22px;" class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                            <input type="checkbox" [(ngModel)]='task.select' class="checkboxes" name="checkboxs" />
+                            <span></span>
+                        </label>
                         <td>{{task.findName}}</td>
                         <td>{{task.findType}}</td>
                         <td>{{task.scriptName}}</td>
@@ -30,7 +39,10 @@
                         <td>{{task.createUser}}</td>
                         <td>{{task.createTime}}</td>
                         <td>{{task.state}}</td>
-                        <td>起停</td>
+                        <td>
+                            <a (click)='start(task.findInstanceID)'>启动</a> |
+                            <a (click)='stop(task.findInstanceID)'>停止</a>
+                        </td>
                     </tr>
                 </tbody>
             </table>

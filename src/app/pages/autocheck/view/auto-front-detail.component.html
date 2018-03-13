@@ -75,7 +75,9 @@
                 <option value="-1">未认领机器组</option>
                 <option *ngFor='let group of machineGroup' [value]="group.maintainGroupID">{{group.groupName}}</option>
             </select> -->
-            <auto-select-table (selectChange)='selectMachineChange($event)' [datas]='machineData' [th]='th' [multiple]='true'></auto-select-table>
+            <div style="width:90%;margin:0 auto">
+                <auto-select-table (selectChange)='selectMachineChange($event)' [datas]='machineData' [th]='th' [multiple]='true'></auto-select-table>
+            </div>
             <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
         </div>
         <!-- 第三步 -->
