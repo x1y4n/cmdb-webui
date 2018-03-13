@@ -179,6 +179,15 @@
         <!--实例管理-->
         <div *ngIf='show==3' class="portlet" id="tab_3" style="height: 98%;margin-bottom: 24px;overflow: hidden;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);">
             <div class="portlet-title">
+                <form>
+                    <div class="input-group input-group-sm" style="border:none;width: 43%;margin-top: 8px;margin-left: 28px;float:  left;">
+                        <input name="insKeyword" maxlength="20" [(ngModel)]='insKeyword' (keyup)='sechIns($event)' type="text" class="form-control input-circle-left"
+                            (keyup.enter)='getmoduleInstance()' style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入实例关键字">
+                        <span class="input-group-addon input-circle-right">
+                            <i class="icon-magnifier" (click)='getmoduleInstance()' style="color:#a2a2a2"></i>
+                        </span>
+                    </div>
+                </form>
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
                         <a class="new-btn btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)="newModalInstance()">
