@@ -105,7 +105,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     totalPage: number = 1
     pageLength: number = 10
     selectPage: number = 1
-
+    totalNumber: number = 1
 
     //保存结果
     saveAllResult: Array<any> = []
@@ -167,9 +167,16 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     // this.keywords = ''
+                    if (data.data == []) {
+                        toastr["warning"]('无匹配实例信息', "提示：");
+                    }
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum
+                    this.totalNumber = data['data'].resultCount
+                    for (let datas of data['data']['resultSet']) {
+                        datas.select = false
+                    }
                     this.data = data['data']['resultSet']
                 } else {
 
@@ -346,23 +353,23 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             InsRela: '',
             timelineData: '',
             allRelaGroup: '',
-        }
-        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=99999&pageNum=1&instanceID=' + row.ModuleInstanceID
+        };
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=99999&pageNum=1&instanceID=' + row.ModuleInstanceID;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
-                this.selRowName = data.data.resultSet[0]['名称']
-                this.insAttrData = data.data.resultSet[0]
-                this.getAttrGroup()
+                this.selRowName = data.data.resultSet[0]['名称'];
+                this.insAttrData = data.data.resultSet[0];
+                this.getAttrGroup();
                 //把结果保存
-                this.saveAllResult[this.ind]['insAttrData'] = this.insAttrData
-                this.saveAllResult[this.ind]['attrData'] = this.getAttrData(this.tabInfos)
-                this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos)
-                this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID)
-                this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID)
-                this.saveName.push(this.selRowName)
-                $('#rowDetail').modal('show')
+                this.saveAllResult[this.ind]['insAttrData'] = this.insAttrData;
+                this.saveAllResult[this.ind]['attrData'] = this.getAttrData(this.tabInfos);
+                this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos);
+                this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID);
+                this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
+                this.saveName.push(this.selRowName);
+                $('#rowDetail').modal('show');
             }
-        })
+        });
     }
 
 

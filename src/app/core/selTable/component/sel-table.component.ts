@@ -160,6 +160,7 @@ export class SelTableComponent implements OnInit, OnChanges {
         // this.search()
     }
     search(str?: any) {
+
         // if (str != undefined && str.length != 0) {
         //     let ins = new Object
         //     ins = this.data
@@ -180,6 +181,7 @@ export class SelTableComponent implements OnInit, OnChanges {
             param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" +  this.data.selectedModuleID + "&keyword=" + this.keyword
         }else {
             param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" +  this.data.selectedModuleID + "&instanceID=" + this.selectedInstanceID  + "&keyword=" + this.keyword
+
         }
         
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
