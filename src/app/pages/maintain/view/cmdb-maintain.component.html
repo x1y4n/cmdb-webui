@@ -222,8 +222,10 @@
                 <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-3 modal-text">通知订阅：</div>
 					<div class="col-md-9"  style="padding:0;">
-                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="newCINotice" checked="newCINotice"/></div><div>新增实例通知</div></div>
-                        <div class="checkbox-normal"><div><input type="checkbox" [(ngModel)]="cIChangeNotice" checked="cIChangeNotice"/></div><div>实例变更通知</div></div>
+                            <!-- checked="newCINotice" [(ngModel)]="newCINotice" -->
+                        <div class="checkbox-normal"><div><input type="checkbox"  /></div><div>新增实例通知</div></div>
+                        <!-- checked="cIChangeNotice"  [(ngModel)]="cIChangeNotice"-->
+                        <div class="checkbox-normal"><div><input type="checkbox"  /></div><div>实例变更通知</div></div>
                     </div>
 				</div>
                 <div class="row" style="margin-bottom:10px;" (click)="getGroupMemberList()">
