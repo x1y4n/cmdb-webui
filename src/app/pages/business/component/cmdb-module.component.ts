@@ -470,6 +470,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         });
         // this.data = data['data'];
+        this.insKeyword = ""
     }
 
     //实例取引用attrid发请求获取属性下引用模型中的实例
@@ -496,7 +497,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.upFile2 = false
         this.selectPage = 1
         this.relaTabFlag = 1
-
+        this.insKeyword = ""
     }
 
 
@@ -1696,11 +1697,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    //获取模型实例数据表
-    getmoduleInstance() {
+    //回车或点搜索图标时获取模型实例数据表
+    getmoduleInstanceKeyEnter() {
         if (this.insKeyword != '') {
             this.selectPage = 1
         }
+        this.getmoduleInstance()
+    }
+
+    //获取模型实例数据表
+    getmoduleInstance() {
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
         let param = 'keyword=' + this.insKeyword
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {

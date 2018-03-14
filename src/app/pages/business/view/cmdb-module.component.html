@@ -182,9 +182,9 @@
                 <form>
                     <div class="input-group input-group-sm" style="border:none;width: 43%;margin-top: 8px;margin-left: 28px;float:  left;">
                         <input name="insKeyword" maxlength="20" [(ngModel)]='insKeyword' (keyup)='sechIns($event)' type="text" class="form-control input-circle-left"
-                            (keyup.enter)='getmoduleInstance()' style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入实例关键字">
+                            (keyup.enter)='getmoduleInstanceKeyEnter()' style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入实例关键字">
                         <span class="input-group-addon input-circle-right">
-                            <i class="icon-magnifier" (click)='getmoduleInstance()' style="color:#a2a2a2"></i>
+                            <i class="icon-magnifier" (click)='getmoduleInstanceKeyEnter()' style="color:#a2a2a2"></i>
                         </span>
                     </div>
                 </form>
