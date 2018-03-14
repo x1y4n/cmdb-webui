@@ -143,6 +143,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     totalPage: number = 1
     pageLength: number = 10
     selectPage: number = 1
+    totalNumber: number = 1
 
 
     //页面的高度自适应
@@ -1710,6 +1711,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.moduleInst = data['data']
                 this.moduleInstance = data['data']['resultSet']
                 this.totalPage = data['data'].pageCount
+                this.totalNumber = data['data'].rowCount
                 this.curPage = data['data'].currPage
                 this.getInstanceCheckbox(data['data']['resultSet'])
             }
@@ -1718,7 +1720,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //查询实例input为空
     sechIns(event: any) {
         console.log(event)
-        if (event.keyCode=='8'&&this.insKeyword == '') {
+        if (event.keyCode == '8' && this.insKeyword == '') {
             this.getmoduleInstance()
         }
     }

@@ -105,7 +105,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     totalPage: number = 1
     pageLength: number = 10
     selectPage: number = 1
-
+    totalNumber: number = 1
 
     //保存结果
     saveAllResult: Array<any> = []
@@ -173,6 +173,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum
+                    this.totalNumber = data['data'].resultCount
                     for (let datas of data['data']['resultSet']) {
                         datas.select = false
                     }

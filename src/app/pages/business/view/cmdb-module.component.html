@@ -253,7 +253,8 @@
                     </table>
                 </div>
             </div>
-            <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
+            <zork-paging [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage' [currPage]='curPage'
+                (change)='pageChange($event)'></zork-paging>
         </div>
 
 
