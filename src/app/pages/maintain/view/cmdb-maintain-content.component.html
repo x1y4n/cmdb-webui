@@ -273,7 +273,7 @@
               </td>
               <td>
                   <a href="javascript:;" (click)="getDescription(item.moduleInstanceID, i, item.moduleID)" style="position:relative;">
-                    <div *ngIf="item.description==null" style="width:94%;">无动态</div>
+                    <div *ngIf="item.description==null" style="width:94%;">无当前描述</div>
                     <div *ngIf="item.description!==null" title="{{item.description}}" style="width:94%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">
                       {{item.description}}
                     </div>

@@ -101,6 +101,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     tabInfos: string = ''
     maintainGroupString: string = ''
 
+    searchwidth: any;
     // currentList: any = [{id:0,name:'零零零'}]
     // currentList2: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'}]
     // totalList: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'},{id:3,name:'三三三'},{id:4,name:'四四四'},{id:5,name:'五五五'},{id:6,name:'六六六'}]
@@ -119,11 +120,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+        
         this.selected = 0;
         this.isDetail = false;
         this.getMaintainGroupList();
         this.getUserList();
         this.getLabelList();
+        this.checkAdmin();
     }
     ngOnChanges() {
 

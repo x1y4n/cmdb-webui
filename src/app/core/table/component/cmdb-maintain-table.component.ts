@@ -618,9 +618,16 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.getInstanceListByGroupID()
     }
 
+    checked: boolean = false;
     //移交选中的row
     checkRow(instanceID: any, i: number) {
         this.selmtIDs(instanceID, i)
+        
+    }
+    checkAllRow(instanceID: any, i: number) {
+        if(instanceID == "all") {
+            this.checked = !this.checked;
+        }
     }
     //获取待移交id arr
     selmtIDs(id: string, index: number) {

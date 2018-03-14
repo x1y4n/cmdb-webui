@@ -76,7 +76,13 @@
         <table class="table table-striped table-hover">
             <thead>
                 <tr style="background-color:#eaeaea">
-                    <th *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)"></th>
+                    <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
+                        <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                            <input type="checkbox" class="checkboxes" (change)='checkAllRow("all", -1)' [value]="" />
+                            <span></span>
+                        </label>
+                    </td>
+                    <!-- <th *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)"></th> -->
                     <th *ngFor='let sel of selName'>{{sel}}</th>
                     <th>操作</th>
                 </tr>
@@ -87,7 +93,7 @@
                         <button type="button" class="new-btn" (click)='select()'> 查询 </button>
                     </td>
                     <td *ngFor='let name of selName' [ngStyle]="{'width':name=='更新时间'?'174px':'auto'}">
-                        <input class="form-control search-input" (keyup.enter)="multiSelect()" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}"
+                        <input class="form-control search-input" [checked]="checked" (keyup.enter)="multiSelect()" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}"
                             [type]="name=='更新时间'?'date':'text'" name="selData" [(ngModel)]='selData[name]' />
                     </td>
                     <td></td>
