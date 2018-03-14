@@ -136,7 +136,7 @@ export class SelTableComponent implements OnInit, OnChanges {
     show() {
         console.log(this.selectedInstanceID)
         this.listShow = true
-        let url = '/instance/getSingleRelationshipedInstance.do?'
+        let url = 'instance/getSingleRelationshipedInstance.do?'
         let param;
         if( this.selectedInstanceID == -1) {
             param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" +  this.data.selectedModuleID + "&keyword=" + this.keyword
