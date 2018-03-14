@@ -115,13 +115,13 @@ export class AutoFrontDetailComponent implements OnInit {
         if (this.id != undefined && this.id != '') {
             //编辑任务
             let taskInfo = this.autoService.getTaskInfo()
-            this.selectShell.name = taskInfo.scriptName
-            this.selectShell.type = taskInfo.scriptType
-            this.selectShell.content = taskInfo.scriptText
-            this.selectShell.description = taskInfo.description
-            this.selectShellInfo.args = taskInfo.inputParamArr
-            this.selectShellInfo.outputArgs = taskInfo.outParamArr
-            this.cronTime = taskInfo.cronTime
+            this.selectShell.name = taskInfo['scriptName']
+            this.selectShell.type = taskInfo['scriptType']
+            this.selectShell.content = taskInfo['scriptText']
+            this.selectShell.description = taskInfo['description']
+            this.selectShellInfo.args = taskInfo['inputParamArr']
+            this.selectShellInfo.outputArgs = taskInfo['outParamArr']
+            this.cronTime = taskInfo['cronTime']
         }
 
         this.groupInfo = '147' // 脚本分组

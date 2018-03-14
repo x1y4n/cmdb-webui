@@ -13,7 +13,7 @@ declare var swal: any
 export class AutoService {
 
     //auto行data
-    data: Array<any> = []
+    data: any
 
 
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
