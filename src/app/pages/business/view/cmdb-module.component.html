@@ -729,7 +729,7 @@
                                     <ng-container *ngIf='newModInsFlag==relaTab.ralationshipGroupID '>
                                         <div *ngFor='let info of allInfo;let i=index '>
                                             <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
-                                                <sel-table [data]='info' [isRelationShipEditable]=true (insChange)='clickInsInfo($event)' (dataSubmit)='getRelaData($event) '></sel-table>
+                                                <sel-table [data]='info' [selectedInstanceID]="editModuleIns['instanceID']" [isRelationShipEditable]=true (insChange)='clickInsInfo($event)' (dataSubmit)='getRelaData($event) '></sel-table>
                                             </div>
                                         </div>
                                     </ng-container>
