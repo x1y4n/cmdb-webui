@@ -145,7 +145,9 @@ export class SelTableComponent implements OnInit, OnChanges {
             ins = this.data
             let ins2 = new Object
             ins2['instance'] = ins['instance'].filter((val: any) => {
-                return val['名称'].toUpperCase().indexOf(str.toUpperCase()) != -1;
+                if (!val['名称']) {
+                    return val['名称'].toUpperCase().indexOf(str.toUpperCase()) != -1;
+                }
             })
             this.dataShown = ins2
         } else {
