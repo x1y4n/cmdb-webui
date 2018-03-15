@@ -110,6 +110,7 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     //总数据数
     totalNumber: number;
+    @Input()
     sel: number;
 
     stateList: Array<any>;
@@ -144,9 +145,10 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.displayList = false;
         this.selectAll = 0;
         this.currentPage = 1;
+        
         this.getActiveGroup()
-        this.sel = 1;
-        console.log("chufale ei ")
+        // this.sel = 3;
+        console.log(this.sel)
     }
 
     ngOnChanges() {
@@ -161,7 +163,7 @@ export class CmdbMaintainContentComponent implements OnInit {
         
         if (this.selected == 3) {
             this.activeTitle = "按照维护组进行筛选"
-            this.chooseActive(1);
+            this.chooseActive(this.sel);
         }
     }
 
@@ -216,7 +218,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                                     this.getGroupList([this.groupID]);
                                 }
                                 if (this.selected == 3) {
-                                    this.sel = 2;
+                                    // this.sel = 2;
                                     this.getActiveList();
                                 }
                             }
