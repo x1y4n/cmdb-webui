@@ -11,6 +11,7 @@ import { CmdbMultiSelectComponent } from '../../../core/cmdbmultiselect/componen
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
 import { CmdbMaintainContentComponent } from './cmdb-maintain-content.component'
+import { filter } from 'rxjs/operator/filter';
 enableProdMode();
 declare var swal: any;
 declare var $: any;
@@ -102,6 +103,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     maintainGroupString: string = ''
 
     searchwidth: any;
+
+    sel: number = 1;
     // currentList: any = [{id:0,name:'零零零'}]
     // currentList2: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'}]
     // totalList: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'},{id:3,name:'三三三'},{id:4,name:'四四四'},{id:5,name:'五五五'},{id:6,name:'六六六'}]
@@ -283,6 +286,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }
     }
     resertAdding(index: number) {
+        this.downOptions = []
         this.isEditGroup = '维护组管理';
         this.selectManagerList = [];
         this.selectUserList = [];
@@ -338,10 +342,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             this.cIChangeNotice = false;
             this.newCIReviewed = false;
             this.cIChangeReviewed = false;
+            
         }
+        this.getSystemList();
         this.refreshUserList(-1);
         this.refreshMultiSelect(0);
     }
+
     //刷新多选框
     refreshMultiSelect(index: number) {
         if ((!this.newCIReviewed && this.cIChangeReviewed && index == 2) || (this.newCIReviewed && !this.cIChangeReviewed && index == 1) || (!this.newCIReviewed && !this.cIChangeReviewed && index == 0)) {
@@ -452,6 +459,12 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.isMaintainGroupManager = isGroupManager;
         this.selected = 2;
         this.isDetail = false;
+    }
+
+    memberRecordCount(groupID: number, isGroupManager: boolean) {
+        this.maintainGroupID = groupID;
+        this.selected = 3;
+        this.sel = 3;
     }
     //进入维护组实例动态详情页面
     showConfigRecordList(groupID: number, isGroupManager: boolean) {
@@ -656,7 +669,52 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         $('#windowMask').on('click', function () {
             ngthis.cancelCloseGroup();
         })
+        
     }
 
+    //添加新建维护组的维护组名称下拉了选项
+    isShowDownList: boolean = false;
+    downOption: Array<string>;
+    downOptions: Array<string> = []
+    showDownList(bool: boolean) {
+        this.isShowDownList = !this.isShowDownList;
+        if(bool) {
+            this.downOption = this.downOptions.filter((v: any) => {
+                return v.indexOf(this.groupName) > -1;
+            })
+        }else {
+            this.isShowDownList = bool;
+        }
+    }
+
+    getSystemList() {
+        let url = "instance/queryInstance.do?";
+        let params = "moduleID=108&pageSize=99999";
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if(data.code == "000000") {
+                console.log(data.data)
+                for(let item of data.data.resultSet) {
+                    this.downOptions.push(item.名称)
+                }
+                console.log(this.downOptions)
+            }
+        })
+    }
+    selectedItem(item: string) {
+        this.groupName = item;
+        // alert("hehe")
+        this.selectLabelList[0] = {name: this.groupName};
+        this.isShowDownList = false;
+        
+    }
+
+    filterList() {
+        this.isShowDownList = true;
+        this.downOption = this.downOptions.filter((v: any) => {
+            return v.indexOf(this.groupName) > -1;
+        })
+        this.selectLabelList[0] = {name: this.groupName};
+        console.log(this.selectLabelList)
+    }
 }
 

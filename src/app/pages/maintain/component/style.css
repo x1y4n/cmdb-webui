@@ -222,3 +222,7 @@ input,textarea {
 .maintaingroup-scrollbar::-webkit-scrollbar {
     display:none
 }
+.list-select:hover{
+    background-color: #4D89FF;
+    color: white!important;
+}

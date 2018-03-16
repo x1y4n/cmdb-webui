@@ -13,7 +13,7 @@
         </div>
       </div>
       <ul class="" *ngIf="displayList" style="max-height:300px;overflow-y:auto;background-color: #fff;width:235px; position: absolute;top:45px;border: 1px solid rgba(0,0,0,.2);padding-left:0;cursor:pointer;z-index:10001">
-        <li  (click)="getChooseList('', '全部')" style="list-style: none;font-size:16px;padding-left:24px;">
+        <li  (click)="getChooseList(-999, '全部')" style="list-style: none;font-size:16px;padding-left:24px;">
             <a href="javascript:;"  style="color:rgba(0,0,0,0.6);">全部</a>
         </li>
         <li *ngFor="let item of groupList" (click)="getChooseList(item.maintainGroupID, item.groupName)" style="list-style: none;font-size:16px;padding-left:24px;">
