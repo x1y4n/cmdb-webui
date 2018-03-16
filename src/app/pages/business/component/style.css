@@ -52,7 +52,6 @@
     font-family: PingFangSC-Medium;
 }
 
-
 .selIcon {
     border: 2px #262626 solid;
 }
@@ -275,19 +274,19 @@ summary {
 }
 
 .attr-div {
-    margin: 15px auto;
+    margin-top: 15px;
+    display: inline-block;
 }
 
 .attr-span-left {
     display: inline-block;
-    width: 250px;
+    width: 150px;
     text-align: right;
     font-size: 16px
 }
 
 .attr-span-right {
     display: inline-block;
-    width: 250px;
     text-indent: 5px;
     font-size: 16px;
     overflow: hidden;

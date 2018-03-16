@@ -138,17 +138,17 @@ export class SelTableComponent implements OnInit, OnChanges {
         this.listShow = true
         let url = 'instance/getSingleRelationshipedInstance.do?'
         let param;
-        if( this.selectedInstanceID == -1) {
-            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" +  this.data.selectedModuleID + "&keyword=" + this.keyword
-        }else {
-            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" +  this.data.selectedModuleID + "&instanceID=" + this.selectedInstanceID  + "&keyword=" + this.keyword
+        if (this.selectedInstanceID == -1) {
+            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&keyword=" + this.keyword
+        } else {
+            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&instanceID=" + this.selectedInstanceID + "&keyword=" + this.keyword
         }
-        
+
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.dataShown = data.data;
             } else {
-               
+
             }
         })
         // this.search()
@@ -175,20 +175,20 @@ export class SelTableComponent implements OnInit, OnChanges {
         if (str != undefined) {
             this.keyword = str
         }
-        let url = '/instance/getSingleRelationshipedInstance.do?'
+        let url = 'instance/getSingleRelationshipedInstance.do?'
         let param;
-        if( this.selectedInstanceID == -1) {
-            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" +  this.data.selectedModuleID + "&keyword=" + this.keyword
-        }else {
-            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" +  this.data.selectedModuleID + "&instanceID=" + this.selectedInstanceID  + "&keyword=" + this.keyword
+        if (this.selectedInstanceID == undefined || this.selectedInstanceID == -1) {
+            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&keyword=" + this.keyword
+        } else {
+            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&instanceID=" + this.selectedInstanceID + "&keyword=" + this.keyword
 
         }
-        
+
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.dataShown = data.data;
             } else {
-               
+
             }
         })
 

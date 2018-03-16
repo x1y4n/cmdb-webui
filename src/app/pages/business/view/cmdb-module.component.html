@@ -868,9 +868,11 @@
                                     </summary>
                                     <content *ngFor='let row of nextAttrData '>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
-                                            <div class="attr-div" *ngSwitchCase="'基础属性'">
+                                            <div class="attr-div" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '820px ' :row.attributesType === 'TEXT' ? '820px':'410px' }"
+                                                *ngSwitchCase="'基础属性'">
                                                 <span class="attr-span-left">{{row.attributesName}}:</span>
-                                                <span class="attr-span-right" [title]='insAttrData[row.attributesName]'>{{insAttrData[row.attributesName]}}</span>
+                                                <span class="attr-span-right" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '650px ' :row.attributesType === 'TEXT' ? '650px':'250px' }"
+                                                    [title]='insAttrData[row.attributesName]'>{{insAttrData[row.attributesName]}}</span>
                                             </div>
                                         </ng-container>
                                     </content>
@@ -916,9 +918,11 @@
                                     </summary>
                                     <content *ngFor='let row of nextAttrData '>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
-                                            <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
+                                            <div class="attr-div" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '820px' :row.attributesType === 'TEXT' ? '820px':'410px' }"
+                                                *ngSwitchCase="group.attributesGroupName">
                                                 <span class="attr-span-left">{{row.attributesName}}:</span>
-                                                <span class="attr-span-right" [title]='insAttrData[row.attributesName]'>{{insAttrData[row.attributesName]}}</span>
+                                                <span class="attr-span-right" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '650px' :row.attributesType === 'TEXT' ? '650px':'250px' }"
+                                                    [title]='insAttrData[row.attributesName]'>{{insAttrData[row.attributesName]}}</span>
                                             </div>
                                         </ng-container>
                                     </content>
