@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, SimpleChanges } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 declare var CodeMirror: any
 declare var $: any
@@ -9,7 +9,9 @@ declare var $: any
 })
 export class CodeMirrorComponent implements OnInit {
 
-
+    //脚本预览
+    @Input()
+    shellPreview: string = ''
 
     constructor(
         private route: ActivatedRoute,
@@ -23,7 +25,7 @@ export class CodeMirrorComponent implements OnInit {
 
         //代码编辑
         let editor = CodeMirror.fromTextArea($("#script_once_code")[0], { //script_once_code为你的textarea的ID号
-            value: '#!/usr/bin/env python',  // 文本域默认显示的文本
+            value: this.shellPreview,  // 文本域默认显示的文本
             lineNumbers: true,//是否显示行号
             mode: "python",　//默认脚本编码
             lineWrapping: true, //是否强制换行

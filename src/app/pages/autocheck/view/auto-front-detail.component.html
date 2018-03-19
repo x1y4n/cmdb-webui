@@ -11,41 +11,42 @@
             <!-- 脚本信息 -->
             <div class="row" style="width:90%;margin:0 auto">
                 <div class="col-lg-5 col-md-5 col-sm-6">脚本名称：
-                    <span></span>
+                    <span>{{selectShell.name}}</span>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-6">脚本类型：
-                    <span></span>
+                    <span>{{selectShell.type}}</span>
                 </div>
                 <div class="col-lg-3 col-md-3 col-sm-6">脚本：
-                    <button type="button" (click)='preview()' class="blue-btn" data-toggle="modal" data-target="#preview" style="display:inline-block">预览脚本 </button>
+                    <button type="button" (click)='preview(selectShell.content)' class="blue-btn" data-toggle="modal" data-target="#preview"
+                        style="display:inline-block">预览脚本 </button>
                     <button type="button" (click)='searchShell()' class="blue-btn" data-toggle="modal" data-target="#chooseShell" style="display:inline-block">选择脚本 </button>
                     <button type="button" class="blue-btn" style="display:inline-block">脚本库 </button>
                 </div>
                 <div class="col-lg-9 col-md-9 col-sm-12">脚本描述：
-                    <span></span>
+                    <span>{{selectShell.description}}</span>
                 </div>
             </div>
             <!-- 参数设置 -->
-            <div>
+            <div class="param-rule">
                 <span>输入参数</span>
-                <auto-params-input></auto-params-input>
+                <auto-params-input (dataChange)='shellArgs' [datas]='selectShellInfo["args"]'></auto-params-input>
             </div>
-            <div>
+            <div class="param-rule">
                 <span>输出参数</span>
-                <auto-params-input></auto-params-input>
+                <auto-params-input (dataChange)='shellOutputArgs' [datas]='selectShellInfo["outputArgs"]'></auto-params-input>
 
             </div>
             <!-- 运行规则 -->
-            <div>
+            <hr/>
+            <div class="param-rule">
                 <span>运行规则</span>
-                <hr/> 这里有个选时间的东西
-                <cron></cron>
+                <cron (cronChange)='cronTime' [schedule]='cronTime'></cron>
             </div>
         </div>
         <!-- 第二步 -->
         <div *ngIf='stepInd==1'>
             <div style="position:relative">
-                <form style="width:250px;float:left">
+                <!-- <form style="width:250px;float:left">
                     <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                         <input maxlength="15" [(ngModel)]='keyword' type="text" name="searchMachine" (keyup)='searchMachine()' class="form-control input-circle-left"
                             style="cursor:text;background-color:#ffffff;color:#a2a2a2" placeholder="请输入机器信息">
@@ -53,15 +54,31 @@
                             <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
                         </span>
                     </div>
-                </form>
-                <div (mouseleave)='showMachine=false'>
+                </form> -->
+                <div style="display:inline-block;width:74%;position:  relative;top:-10px">
+                    <single-search [width]="'220px'" [textPosition]="'10px'" [data]='machineGroup' [tit]="'请选择机器分组'" [param2]="'maintainGroupID'"
+                        [doFlag]='doFlag' [selectedDate]="'全部分组'" [param1]="'groupName'" (dataSubmit)='searchMachine($event)'></single-search>
+                </div>
+                <div style="display:inline-block;width:20%" (mouseleave)='showMachine=false'>
                     <button style="float:right" type="button" (mouseenter)='viewMachine()' class="blue-btn">已选择机器</button>
                     <div *ngIf='showMachine' class="machine-div">
+                        <ul>
+                            <li *ngFor='let machine of selectMachine'>{{machine.hostName}}</li>
+                        </ul>
                     </div>
                 </div>
             </div>
             <div style="clear:both"></div>
-            <auto-select-table [th]='th' [multiple]='true'></auto-select-table>
+            <!-- <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='machineGp' (change)='searchMachine()'
+                name="machineGroup">
+                <option value="">全部分组</option>
+                <option value="-1">未认领机器组</option>
+                <option *ngFor='let group of machineGroup' [value]="group.maintainGroupID">{{group.groupName}}</option>
+            </select> -->
+            <div style="width:90%;margin:0 auto">
+                <auto-select-table (selectChange)='selectMachineChange($event)' [datas]='machineData' [th]='th' [multiple]='true'></auto-select-table>
+            </div>
+            <zork-paging [end]='totalPage' [length]='totalPage' [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
         </div>
         <!-- 第三步 -->
         <div *ngIf='stepInd==2'>
@@ -74,9 +91,9 @@
 
         <button *ngIf='stepInd==0' type="button" routerLink='../../auto-frontpage' class="blue-btn">取消 </button>
         <button *ngIf='stepInd!=2&&stepInd!=1' type="button" (click)='nextStep()' class="blue-btn">下一步 </button>
-        <button *ngIf='stepInd==1' type="button" (click)='nextStep()' class="blue-btn">保存并提交 </button>
-        <button *ngIf='stepInd!=0' type="button" (click)='preStep()' class="blue-btn">上一步 </button>
-        <button *ngIf='stepInd==2' type="button" routerLink='../../auto-frontpage' class="blue-btn">完成 </button>
+        <button *ngIf='stepInd==1' type="button" (click)='nextStep(1)' class="blue-btn">保存并提交 </button>
+        <button *ngIf='stepInd!=0' type="button" (click)='preStep(1)' class="blue-btn">上一步 </button>
+        <button *ngIf='stepInd==2' type="button" (click)='finish()' routerLink='../../auto-frontpage' class="blue-btn">完成 </button>
     </div>
 </div>
 
@@ -94,7 +111,7 @@
             </div>
             <div class="modal-body" style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
 
-                <codeMirror></codeMirror>
+                <codeMirror [shellPreview]='shellPreview'></codeMirror>
 
             </div>
         </div>
@@ -121,9 +138,17 @@
                         </span>
                     </div>
                 </form>
-                <auto-select-table [th]='shellth' [multiple]='false'></auto-select-table>
+                <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='groupInfo' (change)='getShellData()'
+                    name="maintain">
+                    <option value="147">全部分组</option>
+                    <option value="148">硬件资源类</option>
+                    <option value="149">网络资源类</option>
+                    <option value="150">业务中间件</option>
+                    <option value="151">应用中间件</option>
+                </select>
+                <auto-select-table [th]='shellth' [datas]='allShellData' (selectChange)='selectShellChange($event)' [multiple]='false'></auto-select-table>
 
-
+                <!-- <button type="button" class="blue-btn" (click)='confirmShell()'>确定 </button> -->
             </div>
         </div>
     </div>

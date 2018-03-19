@@ -6,7 +6,7 @@ import { RouterModule } from '@angular/router';
 import { CmdbService } from '../../core/service/cmdb-service.service';
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { SearchPipeModule } from '../../core/pipe/cmdb-filter.module'
-import { NavSearchPipe } from '../../core/pipe/nav-search-filter.pipe'
+import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module'
 import { AutoFrontPageComponent } from './component/auto-frontpage.component'
 import { AutoHistoryPageComponent } from './component/auto-historypage.component'
 import { AutoMachineDetailComponent } from './component/auto-machine-detail.component'
@@ -18,6 +18,7 @@ import { CodeMirrorModule } from '../../core/codeMirror/codeMirror.module'
 import { CmdbTableModule } from '../../core/table/cmdb-table.module'
 import { AutoInsideDetailComponent } from './component/auto-inside-detail.component'
 import { CronModule } from '../../core/cron/cron.module'
+import { AutoService } from './auto-service.service'
 
 @NgModule({
     imports: [
@@ -30,7 +31,8 @@ import { CronModule } from '../../core/cron/cron.module'
         CmdbStepModule,
         CodeMirrorModule,
         CmdbTableModule,
-        CronModule
+        CronModule,
+        CmdbDropDownModule
     ],
     exports: [AutoFrontPageComponent,
         AutoParamsInputComponent,
@@ -49,6 +51,6 @@ import { CronModule } from '../../core/cron/cron.module'
         AutoParamsInputComponent,
         AutoInsideDetailComponent
     ],
-    providers: [CmdbService],
+    providers: [CmdbService, AutoService],
 })
 export class CmdbAutoModule { }
