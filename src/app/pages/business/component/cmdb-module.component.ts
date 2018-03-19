@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, AfterViewInit, ComponentFactory, ComponentFactoryResolver, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, OnInit, Input, AfterViewInit, ComponentFactory, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
 import { Jsonp } from '@angular/http';
 import { NgSwitch } from '@angular/common';
 import { Observable } from 'rxjs/Observable';
@@ -143,6 +143,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     totalPage: number = 1
     pageLength: number = 10
     selectPage: number = 1
+    totalNumber: number = 1
 
 
     //页面的高度自适应
@@ -275,6 +276,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     instanceCheckbox: Array<any> = []
     //全选复选框
     allInsCheck: boolean = false
+
+    //查询实例关键字
+    insKeyword: string = ''
 
     //实例改变 左边要刷树
     @Output()
@@ -466,6 +470,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         });
         // this.data = data['data'];
+        this.insKeyword = ""
     }
 
     //实例取引用attrid发请求获取属性下引用模型中的实例
@@ -492,7 +497,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.upFile2 = false
         this.selectPage = 1
         this.relaTabFlag = 1
-
+        this.insKeyword = ""
     }
 
 
@@ -1692,19 +1697,38 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
+    //回车或点搜索图标时获取模型实例数据表
+    getmoduleInstanceKeyEnter() {
+        if (this.insKeyword != '') {
+            this.selectPage = 1
+        }
+        this.getmoduleInstance()
+    }
+
     //获取模型实例数据表
     getmoduleInstance() {
-        //清空数组
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        let param = 'keyword=' + this.insKeyword
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
+                if (data.data == []) {
+                    toastr["warning"]('无匹配实例信息', "提示：");
+                }
                 this.moduleInst = data['data']
                 this.moduleInstance = data['data']['resultSet']
                 this.totalPage = data['data'].pageCount
+                this.totalNumber = data['data'].rowCount
                 this.curPage = data['data'].currPage
                 this.getInstanceCheckbox(data['data']['resultSet'])
             }
         })
+    }
+    //查询实例input为空
+    sechIns(event: any) {
+        console.log(event)
+        if (event.keyCode == '8' && this.insKeyword == '') {
+            this.getmoduleInstance()
+        }
     }
 
     //模型实例复选框

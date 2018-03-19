@@ -34,6 +34,8 @@ export class TopoMainComponent implements OnInit {
     consumeGraphID: number;
     isSubmit:number;
     editType:string;
+    //数据总数
+    totalNumber: number;
     moduleOrInstance:string;
     //控制拓扑图tab页
     selected :number;
@@ -79,7 +81,7 @@ export class TopoMainComponent implements OnInit {
     //根据关键字查询满足条件的拓扑图列表
     getConsumeGraphList(){
         if(this.selected !== 2) {
-            this.topoGraphs = null;
+            // this.topoGraphs = null;
             let ngthis = this;
             let pageNum
             if(this.selected == 1) {
@@ -94,6 +96,7 @@ export class TopoMainComponent implements OnInit {
                 data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":pageNum },
                 success: function (data:any) {
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
+                        ngthis.totalNumber = data.data.resultCount;
                         ngthis.topoGraphs = data.data.resultSet;
                 },
                 dataType: 'json'
@@ -328,6 +331,7 @@ export class TopoMainComponent implements OnInit {
             data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"pageSize":8, "inThisGroup": true},
             success: function(data: any) {
                 ngthis.endPage = ngthis.pageLength = data.data.pageCount;
+                ngthis.totalNumber = data.data.resultCount;
                 ngthis.maintainGroupList = data.data;
             },
             dataType: 'json'
@@ -364,6 +368,7 @@ export class TopoMainComponent implements OnInit {
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount
                     }
                     ngthis.topoGraphs = data.data.resultSet;
+                    ngthis.totalNumber = data.data.resultCount;
                     if(ngthis.topoGraphs.length == 0) {
                         ngthis.correctness = true;
                     }else{
@@ -546,7 +551,7 @@ export class TopoMainComponent implements OnInit {
     }
 
 
-    width: number;
+   
     newLabelNameLast: string;
     tempcustomLabelList: Array<any> = []
     hadChoosedTag: Array<any> = [];

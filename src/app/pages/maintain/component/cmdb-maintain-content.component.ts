@@ -108,6 +108,9 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     timelineData: Array<any> = [];
 
+    //总数据数
+    totalNumber: number;
+    @Input()
     sel: number;
 
     stateList: Array<any>;
@@ -118,7 +121,7 @@ export class CmdbMaintainContentComponent implements OnInit {
     description: any = "";
 
     detailDescription: number;
-    reason: string;
+    reason: string = "";
 
     num: number;
     boxPositionY: number = 0;
@@ -142,9 +145,10 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.displayList = false;
         this.selectAll = 0;
         this.currentPage = 1;
+        
         this.getActiveGroup()
-        this.sel = 1;
-        console.log("chufale ei ")
+        // this.sel = 3;
+        console.log(this.sel)
     }
 
     ngOnChanges() {
@@ -159,7 +163,7 @@ export class CmdbMaintainContentComponent implements OnInit {
         
         if (this.selected == 3) {
             this.activeTitle = "按照维护组进行筛选"
-            this.chooseActive(1);
+            this.chooseActive(this.sel);
         }
     }
 
@@ -214,7 +218,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                                     this.getGroupList([this.groupID]);
                                 }
                                 if (this.selected == 3) {
-                                    this.sel = 2;
+                                    // this.sel = 2;
                                     this.getActiveList();
                                 }
                             }
@@ -249,6 +253,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                 this.instanceList = data.data.resultSet;
                 var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
                 this.endPage = this.pageLength = pageNum;
+                this.totalNumber = data.data.resultCount;
             } else {
                 toastr["error"](data['message'], "维护组管理")
             }
@@ -461,6 +466,7 @@ export class CmdbMaintainContentComponent implements OnInit {
                 var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
                 this.endPage = this.pageLength = pageNum;
                 this.pageSize = data.pageSize
+                this.totalNumber = data.data.resultCount;
             } else {
                 // toastr["error"](data['message'], "维护组管理")
             }

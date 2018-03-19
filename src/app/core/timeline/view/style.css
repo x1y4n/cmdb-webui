@@ -1,4 +1,4 @@
-.tl-right-title{  
+.tl-right-title {
     text-indent: 4px;
     font-size: medium;
     font-weight: 600;
@@ -7,8 +7,13 @@
     top: -6px;
     left: 4px;
 }
-.tl-span{
-        display: inline-block;
+
+.tl-span {
+    display: inline-block;
     height: 24px;
     line-height: 24px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 160px;
 }

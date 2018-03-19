@@ -122,7 +122,7 @@
 
 .modal-div {
     /* min-height: 200px; */
-    width: 98%;
+    width: 99%;
     margin-bottom: 24px;
     background: #FFFFFF;
     box-shadow: 2px 2px 8px 0 rgba(0, 0, 0, 0.10);
@@ -172,7 +172,8 @@ summary {
 }
 
 .attr-div {
-    margin: 15px auto;
+    margin-top: 15px;
+    display: inline-block;
 }
 
 .attr-span-left {
@@ -182,16 +183,28 @@ summary {
     font-size: 16px
 }
 
-.attr-span-right {
+.attr-span-right-long {
+    display: inline-block;
+    text-indent: 5px;
+    font-size: 16px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
     position: relative;
     top: 5px;
-    width: 250px;
+    width: 650px
+}
+
+.attr-span-right {
+    display: inline-block;
     text-indent: 5px;
     font-size: 16px;
-    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    position: relative;
+    top: 5px;
+    width: 250px
 }
 
 td {
@@ -226,7 +239,6 @@ td {
     padding-bottom: 10px;
     width: 100%;
     box-shadow: 2px 2px 4px 0 rgba(0, 0, 0, 0.10);
-    height: 490px;
 }
 
 /* 页内维护组选择小框 */

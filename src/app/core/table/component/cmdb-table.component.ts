@@ -82,6 +82,8 @@ export class CmdbTableComponent implements OnInit {
     @Input()
     data: Array<any> = []
 
+    //全选
+    allCheck: boolean = false
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -188,35 +190,34 @@ export class CmdbTableComponent implements OnInit {
         this.maintChange.emit(this.maintain)
     }
 
-    //认领选中的row
-    checkRow(instanceID: any) {
-        this.selmtIDs(instanceID)
-
-    }
-    //获取认领id arr
-    selmtIDs(id: string) {
-        if (this.selmtID != []) {
-            for (let i = 0; i < this.selmtID.length; i++) {
-                //遍历检查
-                if (this.selmtID[i] == id) {
-                    this.selmtID.splice(i, 1)
-                    return
-                } else {
-                    continue
-                }
+    //全选
+    selectAll() {
+        if (this.allCheck) {
+            for (let datas of this.data) {
+                datas.select = true
             }
-            this.selmtID.push(id)
         } else {
-            this.selmtID.push(id)
+            for (let datas of this.data) {
+                datas.select = false
+            }
         }
     }
+
     //点击认领
     setMaintainGroup() {
+        this.selmtID = []
+        let arr: Array<any> = []
+        for (let datas of this.data) {
+            if (datas.select) {
+                arr.push(datas.InstanceID)
+            }
+        }
+        this.selmtID = arr
         let curThis = this
         // document.addEventListener("click", function () {
         //     $('#maintain').modal('hide')
         // });
-        if (!this.selmtID || this.selmtID.length == 0) {
+        if (this.selmtID == []) {
             toastr["warning"]('请勾选需要认领的实例', '提示：');
             return
         }
@@ -283,7 +284,7 @@ export class CmdbTableComponent implements OnInit {
     importModule(flag: boolean, event: any) {
         this.upFile = flag
         this.fileList = event.target.files
-        
+
 
     }
     //取消上传
@@ -319,6 +320,12 @@ export class CmdbTableComponent implements OnInit {
         })
 
 
+    }
+
+    sechIns(event: any) {
+        if (event.keyCode == '8' && this.keywords == '') {
+            this.keyChange.emit(this.keywords)
+        }
     }
 
 }

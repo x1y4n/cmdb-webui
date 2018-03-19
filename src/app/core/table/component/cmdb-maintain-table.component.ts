@@ -13,6 +13,7 @@ declare var config: any;
 declare var ComponentsSelect2: any;
 declare var TopologyEditor: any;
 declare var twaver:any;
+declare var swal: any;
 @Component({
     selector: 'cmdb-maintain-table',
     templateUrl: './../view/cmdb-maintain-table.component.html',
@@ -68,7 +69,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     goBack: EventEmitter<any> = new EventEmitter<any>()
     @Output()
     reMoveInstance: EventEmitter<any> = new EventEmitter<any>();
-
+    //总条数
+    totalNumber:number;
     showRemove: boolean
     //鼠标当前位置在表格的行数
     showLableButtonIndex: number
@@ -110,7 +112,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     @Input()
     isGroupMember: boolean;
     //申请加入维护组理由或自我介绍信息
-    applyJoinReason: string;
+    applyJoinReason: string = "";
     //分页
     totalPage: number = 1
     pageLength: number = 10
@@ -203,6 +205,9 @@ export class CmdbMaintainTableComponent implements OnInit {
                     this.selectedData = []
                     this.totalPage = data['data'].pageCount
                     this.selectPage = data['data'].pageNum
+                    this.totalNumber = data['data'].resultCount
+                    console.log(data['data'])
+                    console.log(this.totalNumber)
                     this.data = data['data']['resultSet']
                     if(this.data.length>0){
                         for(let i in this.data){
@@ -432,10 +437,12 @@ export class CmdbMaintainTableComponent implements OnInit {
         let param = 'applyJoinReason=' + this.applyJoinReason;
         this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
             if (data["code"] == "000000") {
-                toastr["success"]("申请已成功提交", "提示：");
+                // toastr["success"]("申请已成功提交", "提示：");
+                swal("申请已成功提交", "", "success")
                 this.back();
             } else {
-                toastr["error"](data['message'], '提示：');
+                // toastr["error"](data['message'], '提示：');
+                swal("申请失败", data['message'], "error" )
             }
         });
     }
@@ -611,9 +618,16 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.getInstanceListByGroupID()
     }
 
+    checked: boolean = false;
     //移交选中的row
     checkRow(instanceID: any, i: number) {
         this.selmtIDs(instanceID, i)
+        
+    }
+    checkAllRow(instanceID: any, i: number) {
+        if(instanceID == "all") {
+            this.checked = !this.checked;
+        }
     }
     //获取待移交id arr
     selmtIDs(id: string, index: number) {

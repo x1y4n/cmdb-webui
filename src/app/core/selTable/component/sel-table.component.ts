@@ -25,6 +25,7 @@ export class SelTableComponent implements OnInit, OnChanges {
 
     listShow: boolean = false
 
+    @Input() selectedInstanceID: number;
     //当前的全部moduleinfo
     @Input()
     data: any = {}
@@ -129,28 +130,68 @@ export class SelTableComponent implements OnInit, OnChanges {
         }
         this.dataSubmit.emit(emitData)
     }
+
+    keyword: string = "";
     //获取焦点展示列表
     show() {
+        console.log(this.selectedInstanceID)
         this.listShow = true
-        this.search()
+        let url = 'instance/getSingleRelationshipedInstance.do?'
+        let param;
+        if (this.selectedInstanceID == -1) {
+            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&keyword=" + this.keyword
+        } else {
+            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&instanceID=" + this.selectedInstanceID + "&keyword=" + this.keyword
+        }
+
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.dataShown = data.data;
+            } else {
+
+            }
+        })
+        // this.search()
     }
     //鼠标离开隐藏列表
     fade() {
         this.listShow = false
-        this.search()
+        this.keyword = ""
+        // this.search()
     }
     search(str?: any) {
-        if (str != undefined && str.length != 0) {
-            let ins = new Object
-            ins = this.data
-            let ins2 = new Object
-            ins2['instance'] = ins['instance'].filter((val: any) => {
-                return val['名称'].toUpperCase().indexOf(str.toUpperCase()) != -1;
-            })
-            this.dataShown = ins2
-        } else {
-            this.dataShown = this.data
+
+        // if (str != undefined && str.length != 0) {
+        //     let ins = new Object
+        //     ins = this.data
+        //     let ins2 = new Object
+        //     ins2['instance'] = ins['instance'].filter((val: any) => {
+        //         return val['名称'].toUpperCase().indexOf(str.toUpperCase()) != -1;
+        //     })
+        //     this.dataShown = ins2
+        // } else {
+        //     this.dataShown = this.data
+        // }
+        if (str != undefined) {
+            this.keyword = str
         }
+        let url = 'instance/getSingleRelationshipedInstance.do?'
+        let param;
+        if (this.selectedInstanceID == undefined || this.selectedInstanceID == -1) {
+            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&keyword=" + this.keyword
+        } else {
+            param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&instanceID=" + this.selectedInstanceID + "&keyword=" + this.keyword
+
+        }
+
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.dataShown = data.data;
+            } else {
+
+            }
+        })
+
     }
 
     // @Input() editModuleIns: any;

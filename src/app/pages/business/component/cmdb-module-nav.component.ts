@@ -174,7 +174,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     }
 
     ngOnChanges(change: SimpleChange) {
-        if (change['refreshTree'] && change['refreshTree'].previousValue && change['refreshTree'].previousValue != change['refreshTree'].currentValue) {
+        if (change['refreshTree'] && change['refreshTree'].previousValue != change['refreshTree'].currentValue) {
             let selectCateID = this.selectCateID
             let selectParID = this.selectParID
             let selectModelID = this.tabInfos

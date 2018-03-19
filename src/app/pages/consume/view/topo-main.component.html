@@ -27,9 +27,12 @@
         <div *ngIf="selected==2 && whichSel==2"  style="width:100%;height:28px;padding-right:20px;">
             <button class="template-btn" (click)="goback()" style="float:right">返回</button>
         </div>
+        
         <!-- <div style="height:100%;width:99%;background-color:#fff;" *ngIf="topoGraphs==[] && selected==2 && whichSel==2"></div> -->
         <div style="width:100%;height:100%;" *ngIf="selected==2 && whichSel==1">
-            
+            <div style="height:100%;width:98%;background-color:#fff;margin-left:1%" *ngIf="(maintainGroupList.resultSet==null || maintainGroupList.resultSet.length==0) && selected==2">
+                <img src="../../../../assets/img/timg.jpg" style="display:block;margin:0 auto" alt="">
+            </div>
             <div class="col-md-3" *ngFor="let key of maintainGroupList.resultSet;let i = index;"  style="height:50%; padding: 10px; ">
                 <div style="height:75%;width:100%;background-color:rgba(89,168,247,0.04);">
                     <span [style.borderLeftColor]="bgColor[i]" [style.borderTopColor]="bgColor[i]" style="width:0;height:0;position:absolute;border-left:12px solid;border-top:12px solid;border-right:12px solid transparent;border-bottom:12px solid transparent;" ></span>
@@ -67,7 +70,9 @@
             </div>
         </div>
         <div  style="width:100%;height:100%;" *ngIf="selected!==2 || whichSel==2">
-            <div style="height:100%;width:99%;background-color:#fff;" *ngIf="correntness && selected==2 && whichSel==2"></div>
+            <div style="height:100%;width:98%;background-color:#fff;margin-left:1%" *ngIf="(topoGraphs==null || topoGraphs.length==0) && selected==1">
+                <img src="../../../../assets/img/timg.jpg" style="display:block;margin:0 auto" alt="">
+            </div>
             <div class="col-md-3" *ngFor="let topoGraph of topoGraphs, let i=index" style="height:50%; padding: 10px; "  (mouseover)="showDeleteTopoDiv($event)" (mouseleave)="showDeleteTopoDiv($event)">                
                 <div style=" height:75%;  background-color: rgba(37, 117, 104, 0.03);"  >
                     <span [style.borderLeftColor]="bgColor[i]" [style.borderTopColor]="bgColor[i]" style="width:0;height:0;position:absolute;border-left:12px solid;border-top:12px solid;border-right:12px solid transparent;border-bottom:12px solid transparent;" ></span>
@@ -112,7 +117,7 @@
             
         </div>
         <div *ngIf="topoGraphs" class="col-md-6" style="margin-left:10%;padding: 0; ">
-            <zork-paging  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
+            <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber"  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
         </div>
     </div>        
 </div>
