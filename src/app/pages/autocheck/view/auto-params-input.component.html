@@ -2,40 +2,43 @@
     <thead>
         <th>参数名称</th>
         <th>数据类型</th>
-        <th>默认值</th>
+        <th>参数值</th>
         <th>必选</th>
         <th>描述</th>
     </thead>
     <tbody>
-        <tr>
+        <tr *ngIf='datas&&datas==[]'>
+            <td colspan="5">
+                <button type="button" (click)='addParam(0)' class="new-btn">添加参数</button>
+            </td>
+        </tr>
+        <tr style="height:  36px" *ngFor='let data of datas;let i=index'>
             <td>
-                <input type='text' />
+                <input name="arg" (change)='emitChange()' [(ngModel)]="data['arg']" type='text' />
             </td>
             <td>
-                <select class="input-inline" style="height:25px;width: 80px;">
-                    <option value="STRING">短文本</option>
-                    <option value="LONGSTRING">长文本</option>
-                    <option value="INTEGER">整数</option>
-                    <option value="DECIMAL">小数</option>
-                    <option value="TEXT">文章</option>
-                    <option value="BOOLEAN">布尔</option>
-                    <option value="DATE">日期</option>
-                    <option value="OPTION">下拉菜单</option>
-                    <option value="REFERENCE">引用</option>
+                <select name="type" (change)='emitChange()' [(ngModel)]="data['type']" class="input-inline" style="height:25px;width: 80px;">
+                    <option value="text">文本</option>
+                    <option value="number">数字</option>
+                    <option value="host">主机</option>
+                    <option value="file">文件</option>
                 </select>
             </td>
             <td>
-                <input type='text' />
+                <input name="defaultValue" (change)='emitChange()' [(ngModel)]="data['defaultValue']" type='text' />
             </td>
             <td>
                 <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                    <input type='checkbox' />
+                    <input name="required" (change)='emitChange()' [(ngModel)]="data['required']" type='checkbox' />
                     <span></span>
                 </label>
             </td>
             <td>
-                <input type='text' />
-                <button type="button" (click)='addParam(2)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: #2D7AFF;font-size: 14px;color: #FFFFFF;"> + </button>
+                <input name="description" (change)='emitChange()' [(ngModel)]="data['description']" type='text' />
+                <button type="button" (click)='addParam(i)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: #2D7AFF;font-size: 14px;color: #FFFFFF;">
+                    + </button>
+                <button type="button" (click)='delParam(i)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: red;font-size: 14px;color: #FFFFFF;">
+                    - </button>
             </td>
         </tr>
     </tbody>
