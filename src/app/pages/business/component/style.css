@@ -331,10 +331,9 @@ thead {
 /*模态框关系span*/
 
 .rela-spans {
-    color: #FFFFFF;
+    color: black;
+    font-size: 14px;
     width: 180px;
-    background-color: #0077D2;
-    border: 1px solid #0077D2;
     height: 34px;
     line-height: 34px;
     margin-left: 10px;
