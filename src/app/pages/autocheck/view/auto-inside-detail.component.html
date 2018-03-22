@@ -41,6 +41,22 @@
         </div>
         <div style="clear:both"></div>
         <div style="width:90%;margin:0 auto">
-            <auto-detail-table [tableData]='machineList' [th]='th'></auto-detail-table>
+            <auto-detail-table (rowChange)='showShellDetail($event)' [tableData]='machineList' [th]='th'></auto-detail-table>
         </div>
     </div>
+    <!-- 点击表格一行 右边滑出来此脚本运行每日细节 -->
+    <div class="slide-toggle" [ngStyle]="{'width':width}" style="height: 60%; border:1px solid #a5b6c8;background:#eef3f7;position: absolute;top: 15px;right:  0px;margin-top: 188px;">
+        <div class="slide-btn" (click)='toggle()'>
+            <img src="../../../../../src/assets/img/lm/shousuoicon.png" style="width: 40%;position: relative;top: 43%;margin:  10px;"
+            />
+        </div>
+        <div class="title-span" style="margin-left: 42px;">机器脚本执行历史</div>
+        <div class="portlet-body" style="padding:0px;width:90%;overflow:auto;margin: 0 auto;height:100%">
+            <div style="overflow-y:auto;height:78%">
+                <auto-detail-table [tableData]='detailData' [th]='detailTh'></auto-detail-table>
+            </div>
+            <zork-paging [end]='totalPage' [length]='totalPage' [totalNumber]='totalNumber' [totalPage]='totalPage' [currPage]='selectPage'
+                (change)='pageChange($event)'></zork-paging>
+        </div>
+    </div>
+</div>

@@ -7,7 +7,7 @@
         <th>描述</th>
     </thead>
     <tbody>
-        <tr *ngIf='datas&&datas==[]'>
+        <tr *ngIf='!datas||datas.length==0'>
             <td colspan="5">
                 <button type="button" (click)='addParam(0)' class="new-btn">添加参数</button>
             </td>

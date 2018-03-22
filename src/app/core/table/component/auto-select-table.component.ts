@@ -96,11 +96,12 @@ export class AutoSelectTableComponent implements OnInit {
             } else {
                 //单选
                 for (let data of this.datas) {
-                    if (data.id == row.id) {
-                        data.select = true
-                        this.selectChange.emit(row)
-                    } else {
-                        data.select = false
+                    if (data.select) {
+                        if (row.id == data.id) {
+                            this.selectChange.emit(data)
+                        } else {
+                            data.select = false
+                        }
                     }
                 }
             }

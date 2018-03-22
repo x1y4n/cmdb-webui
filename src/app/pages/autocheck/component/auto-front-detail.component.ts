@@ -5,7 +5,10 @@ import { AutoService } from '../auto-service.service'
 import { CmdbService } from '../../../core/service/cmdb-service.service'
 import { CodeMirrorComponent } from '../../../core/codeMirror/component/codeMirror.component'
 import { sharedStylesheetJitUrl } from '@angular/compiler';
+import { SimpleChange } from '@angular/core/src/change_detection/change_detection_util';
 declare var $: any
+declare var toastr: any;
+declare var swal: any
 @Component({
     selector: 'auto-front-detail',
     templateUrl: './../view/auto-front-detail.component.html',
@@ -36,7 +39,7 @@ export class AutoFrontDetailComponent implements OnInit {
     //选中脚本的配置信息
     selectShellInfo: any = {}
     //脚本预览
-    shellPreview: string = ''
+    shellPreview: any = {}
 
     //AutoParamsInputComponent传来的脚本输入输出参数信息
     shellArgs: Array<any> = []
@@ -61,9 +64,12 @@ export class AutoFrontDetailComponent implements OnInit {
     pageLength: number = 10
     selectPage: number = 1
     totalRow: number = 1
+    totalNumber: number
 
 
     // 第三步
+    // 执行结果
+    resultData: Array<any> = []
 
     // 给表传选择机器表头
     th: Array<any> = [
@@ -110,6 +116,10 @@ export class AutoFrontDetailComponent implements OnInit {
 
     }
 
+    // ngOnChanges(changes: SimpleChanges) {
+    //     console.log(changes)
+    // }
+
     ngOnInit() {
         this.id = this.route.params['value']['id']
         if (this.id != undefined && this.id != '') {
@@ -119,8 +129,9 @@ export class AutoFrontDetailComponent implements OnInit {
             this.selectShell.type = taskInfo['scriptType']
             this.selectShell.content = taskInfo['scriptText']
             this.selectShell.description = taskInfo['description']
-            this.selectShellInfo.args = taskInfo['inputParamArr']
-            this.selectShellInfo.outputArgs = taskInfo['outParamArr']
+            this.selectShell.groupInfo = taskInfo['findType']
+            taskInfo['inputParamArr'] === null ? this.selectShellInfo.args = [] : this.selectShellInfo.args = taskInfo['inputParamArr']
+            taskInfo['outParamArr'] === null ? this.selectShellInfo.outputArgs = [] : this.selectShellInfo.outputArgs = taskInfo['outParamArr']
             this.cronTime = taskInfo['cronTime']
         }
 
@@ -130,33 +141,64 @@ export class AutoFrontDetailComponent implements OnInit {
         this.machineGp = '0'
         this.getMachineGroup()
         this.searchMachine('0') //机器列表
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
     }
 
     // 下一步 用数字统计执行到哪一步
     nextStep(id?: number) {
-        if (id == 1) {
+        console.log(this.cronTime)
+        if (id == 0) {
+            if (!this.selectShell || JSON.stringify(this.selectShell) == '{}') {
+                toastr["warning"]('请选择执行的脚本', "提示：");
+                return
+            }
+        } else if (id == 1) {
             //保存并提交
             console.log(this.selectShellInfo)
             console.log(this.shellArgs)
-            console.log(this.cronTime)
             let obj: any = {}
-            obj['findName'] = this.selectShellInfo.name
+            obj['findName'] = this.selectShell.name
             obj['findType'] = this.selectShell.groupInfo
-            obj['scriptID'] = this.selectShellInfo.id
-            obj['scriptName'] = this.selectShellInfo.name
-            obj['scriptType'] = this.selectShellInfo.type
-            obj['scriptText'] = this.selectShellInfo.content
+            obj['scriptID'] = this.selectShell.id
+            obj['scriptName'] = this.selectShell.name
+            obj['scriptType'] = this.selectShell.type
+            obj['scriptText'] = this.selectShell.content
             obj['inputParam'] = this.selectShellInfo.args
             obj['outputParam'] = this.selectShellInfo.outputArgs
             obj['runTime'] = this.cronTime
-            obj['timeOut'] = this.selectShellInfo.timeout
+            obj['timeOut'] = this.selectShell.timeout
             obj['description'] = ''
             obj['pcList'] = this.selectMachine
             let url = 'autoFindInstance/addAutoFindInstance.do'
             let param = 'autoFindInstance=' + JSON.stringify(obj)
             this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data.code == '000000') {
-
+                    let id = data.data.id
+                    //成功则调接口查看返回结果
+                    let url2 = 'autoFindPCList/queryPCListByFindInstanceID.do?findInstanceID=' + id
+                    this.cmdbService.getDataByFullUrl(url2).subscribe(datas => {
+                        if (datas.code == '000000') {
+                            // 执行结果数据
+                            this.resultData = datas.data
+                        } else {
+                            swal("获取任务结果列表失败", data.message, "error");
+                        }
+                    })
+                } else {
+                    swal("提交失败", data.message, "error");
                 }
             })
         }
@@ -234,13 +276,14 @@ export class AutoFrontDetailComponent implements OnInit {
         console.log(maintainGroupID)
         console.log(this.keyword)
         let url = 'autoFindPCList/queryAutoFindPCList.do?'
-        let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp + '& pageSize=10&pageNum=' + this.selectPage
+        let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp + '&pageSize=10&pageNum=' + this.selectPage
         this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data.code = '000000') {
                 this.curPage = data.data.currPage
                 this.totalPage = data.data.pageCount
                 this.selectPage = data.data.currPage
                 this.totalRow = data.data.rowCount
+                this.totalNumber = data.data.rowCount
                 if (selectMachine != undefined && selectMachine.length != 0) {
                     let datas: Array<any> = data.data.resultSet
                     for (let selMach of selectMachine) {
@@ -256,6 +299,13 @@ export class AutoFrontDetailComponent implements OnInit {
                 }
             }
         })
+    }
+
+    //清空搜索框
+    empty(event: any) {
+        if (event.keyCode == '8' && this.keyword == '') {
+            this.searchMachine()
+        }
     }
     //获取所有机器分组 即维护组
     getMachineGroup() {

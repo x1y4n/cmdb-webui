@@ -12,8 +12,11 @@ declare var swal: any
 
 export class AutoService {
 
-    //auto行data
-    data: any
+    //任务行data
+    taskData: any
+
+    //机器行data
+    MachineData: any
 
 
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
@@ -21,12 +24,20 @@ export class AutoService {
 
     }
 
-
+    //任务列表点进去
     setTaskInfo(data: any) {
-        this.data = data
+        this.taskData = data
     }
     getTaskInfo() {
-        return this.data
+        return this.taskData
+    }
+
+    //机器列表点进去
+    setMachineInfo(data: any) {
+        this.MachineData = data
+    }
+    getMachineInfo() {
+        return this.MachineData
     }
 
 }           

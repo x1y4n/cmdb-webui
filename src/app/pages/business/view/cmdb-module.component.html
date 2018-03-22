@@ -775,15 +775,15 @@
                                                             type='text ' [name]="row.instanceColumnName" />
                                                         <!--下拉菜单-->
                                                         <ng-container *ngSwitchCase="'OPTION'">
-                                                            <single-search [width]="'220px'" [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag'
-                                                                [selectedDate]='selOptions[row.instanceColumnName]' [param1]="''"
-                                                                (dataSubmit)='selOptions[row.instanceColumnName]=$event'></single-search>
+                                                            <single-search [textPosition]="'-100px'" [width]="'220px'" [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''"
+                                                                [doFlag]='doFlag' [selectedDate]='selOptions[row.instanceColumnName]'
+                                                                [param1]="''" (dataSubmit)='selOptions[row.instanceColumnName]=$event'></single-search>
                                                         </ng-container>
                                                         <!--引用-->
                                                         <ng-container *ngSwitchCase="'REFERENCE'">
-                                                            <single-search [width]="'220px'" [data]='insRefData[row.instanceColumnName]' [tit]="'请选择实例'" [param2]="'ID'" [doFlag]='doFlag'
-                                                                [selectedDate]='selRef[row.instanceColumnName]' [param1]="'Name'"
-                                                                (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>
+                                                            <single-search [textPosition]="'-100px'" [width]="'220px'" [data]='insRefData[row.instanceColumnName]' [tit]="'请选择实例'" [param2]="'ID'"
+                                                                [doFlag]='doFlag' [selectedDate]='selRef[row.instanceColumnName]'
+                                                                [param1]="'Name'" (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>
                                                         </ng-container>
                                                         <!-- 文章 -->
                                                         <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;left: 8px;" [(ngModel)]='editModuleIns[row.instanceColumnName] '

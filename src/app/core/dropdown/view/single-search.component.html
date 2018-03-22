@@ -9,10 +9,10 @@
             <input type="text" #i [style.width]="c.offsetWidth-4" (keyup)="search(i.value)">
             <ul class="list-unstyled list" [style.width]="c.offsetWidth-4">
                 <ng-container *ngIf="param1==''">
-                    <li *ngFor="let val of dataShown" (click)="select(val)">{{val}}</li>
+                    <li [title]='val' *ngFor="let val of dataShown" (click)="select(val)">{{val}}</li>
                 </ng-container>
                 <ng-container *ngIf="param1!=''">
-                    <li *ngFor="let val of dataShown" (click)="select(val)">{{val[param1]}}</li>
+                    <li [title]='val[param1]' *ngFor="let val of dataShown" (click)="select(val)">{{val[param1]}}</li>
                 </ng-container>
             </ul>
         </div>

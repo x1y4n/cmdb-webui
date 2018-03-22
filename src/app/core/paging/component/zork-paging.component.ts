@@ -15,7 +15,7 @@ export class ZorkPagingComponent implements OnInit, OnChanges {
     begin: number = 1;
     //结束页
     @Input()
-    end: number;
+    end: number = 1;
     //当前页
     @Input()
     currPage: number;
