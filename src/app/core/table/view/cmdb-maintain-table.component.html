@@ -78,7 +78,7 @@
                 <tr style="background-color:#eaeaea">
                     <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input type="checkbox" class="checkboxes" (change)='checkAllRow("all", -1)' [value]="" />
+                            <input type="checkbox" class="checkboxes-whole" (change)='checkRow("all", -1)' [value]="" />
                             <span></span>
                         </label>
                     </td>
@@ -87,13 +87,13 @@
                     <th>操作</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="tbody-table">
                 <tr *ngIf='showSel'>
                     <td style="min-width:64px">
                         <button type="button" class="new-btn" (click)='select()'> 查询 </button>
                     </td>
                     <td *ngFor='let name of selName' [ngStyle]="{'width':name=='更新时间'?'174px':'auto'}">
-                        <input class="form-control search-input" [checked]="checked" (keyup.enter)="multiSelect()" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}"
+                        <input class="form-control search-input"  (keyup.enter)="multiSelect()" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}"
                             [type]="name=='更新时间'?'date':'text'" name="selData" [(ngModel)]='selData[name]' />
                     </td>
                     <td></td>
@@ -102,7 +102,7 @@
                     (mouseleave)='resertLableButton()'>
                     <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input #instanceID type="checkbox" class="checkboxes" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID"
+                            <input #instanceID type="checkbox" class="checkboxes" [checked]="checked" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID"
                             />
                             <span></span>
                         </label>
@@ -274,8 +274,8 @@
 <!--新建编辑模型实例-->
 <div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
     aria-hidden="true">
-    <cmdb-instance-modify [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo"
-        (closeModal)="closeEditModal($event)"></cmdb-instance-modify>
+    <cmdb-instance-modify [isTopoViewInstance]="isTopoViewInstance" [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo"
+        (closeModal)="closeEditModal($event)" (backToTopoView)="backTopo($event)"></cmdb-instance-modify>
 </div>
 
 <!--模型实例拓扑-->
@@ -284,11 +284,13 @@
     <div class="modal-dialog" style="height:80%; width:70%; margin:5% 15% 5% 15%;padding:0;">
         <div class="modal-content" style="height: 100%;">
             <div class="modal-header" style="color: #ffffff; background-color: #0077D2; height: 10%;">
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <button (click)="closeTopoView()" type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                 <h4 class="modal-title" id="myModalLabel">实例{{selectedInstanceName}}关系拓扑</h4>
             </div>
             <div class="modal-body" style="height: 80%;">
-                <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
+                    <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance" (event)="getInstanceID($event)"></zork-topo>
+                
+                
             </div>
             <div class="modal-footer" style="height: 10%;">
                 <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal" (closeModal)="closeEditModal($event)">关闭</button>

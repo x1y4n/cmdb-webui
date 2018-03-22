@@ -2,142 +2,268 @@
 <div class="modal-dialog" role="document">
     <div class="modal-content" style="width: 800px;height:700px;position: relative;left: -100px;">
         <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-            <button type="button" class="close" (click)="removeInsOrder()" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <h4 class="modal-title">{{title}}模型实例</h4>
+            <button type="button" class="close" (click)="removeInsOrder()" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <h4 class="modal-title">{{title}}{{editModuleIns.moduleName}}({{editModuleIns.name2}})</h4>
         </div>
         <div class="modal-body" style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
             <form>
                 <div style="height: 40px; margin-bottom: 24px;background: #FFFFFF;box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10)">
                     <span (click)='changeNewModInsFlag(1)' class="ins-modal-span" [ngClass]="{'selRelaIns':newModInsFlag==1}"> 基本属性 </span>
-                    <span *ngFor='let relaTab of allRelaGroup' class="ins-modal-span" (click)='changeNewModInsFlag(relaTab.ralationshipGroupID)' [ngClass]="{'selRelaIns':newModInsFlag==relaTab.ralationshipGroupID}"
-                        [title]='relaTab.ralationshipGroupName'> {{relaTab.ralationshipGroupName}}</span>
-                    <span style="display:block; float:right; margin-top: 10px;"><button *ngIf="!isCurrentInstance" type="button" class="blue-btn" (click)='showLastInstanceInfo()'> 返回 </button></span>
+                    <ng-container *ngFor='let relaTab of allRelaGroup '>
+                        <span *ngIf='relaTab.ralationshipGroupName!="基础关系"' class="ins-modal-span" (click)='newModInsFlag=relaTab.ralationshipGroupID'
+                            [ngClass]="{'selRelaIns ':newModInsFlag==relaTab.ralationshipGroupID}" [title]='relaTab.ralationshipGroupName '>
+                            {{relaTab.ralationshipGroupName}}</span>
+                    </ng-container>
+                    <span style="display:block; float:right; margin-top: 10px;">
+                        <button *ngIf="!isCurrentInstance" type="button" class="blue-btn" (click)='showLastInstanceInfo()'> 返回 </button>
+                    </span>
                 </div>
                 <div style="clear: both; "></div>
                 <div style="overflow-y:auto;height:500px">
                     <ng-container *ngIf='newModInsFlag==1'>
-                        <fieldset *ngFor='let gp of attrGroup' style="margin-bottom: 24px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
-                            <legend style="font-size: medium" class="legends">{{gp.attributesGroupName}}</legend>
-                            <ng-container *ngIf='isCurrentInstance && gp.editable && isEdit'>
-                                <ng-container *ngFor='let row of this.data'>
-                                    <ng-container [ngSwitch]="row.attributesGroupName">
-                                        <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
-                                            style="float:left">
-                                        <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
-                                        <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'> {{row.attributesName}} :</span>
-                                        <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :</span>
-                                        <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12"
-                                            *ngSwitchCase="'STRING'" type='text' [name]="row.attributesName" />
-                                        <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12"
-                                            *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
-                                            type='text' [name]="row.attributesName" />
-                                        <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="18"
-                                            *ngSwitchCase="'DECIMAL'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
-                                            type='text' [name]="row.attributesName" />
-                                        <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' *ngSwitchCase="'DATE'"
-                                            type='date' [name]="row.attributesName" />
-                                        <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
-                                            style="width: 585px;position: relative;top: -2px;float: left;" type='text' [name]="row.attributesName"
-                                        />
-                                        <!-- <select *ngSwitchCase="'OPTION'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
-                                            [name]='row.attributesName'>
-                                            <option value=""></option>
-                                            <ng-container *ngFor='let opts of allOptionData'>
-                                                <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.attributesName]==opt' >{{opt}}</option>
-                                            </ng-container>
-                                        </select> -->
-                                        <ng-container *ngSwitchCase="'OPTION'" >
-                                            <ng-container *ngFor='let opts of allOptionData'>
-                                                <single-search-two *ngIf="opts[row.attributesName]" [attributesType]="row.attributesType" [data]="opts[row.attributesName]" [selectedDate]="editModuleIns[row.attributesName]" (dataSubmit)="dataSubmitI($event, row.attributesName)"></single-search-two>
-                                            </ng-container>    
-                                        </ng-container>    
+                        <ng-container *ngFor="let gp of attrGroup">
+                            <fieldset *ngIf="gp.attributesGroupName=='基础属性'" style="margin-bottom: 24px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
+                                <legend style="font-size: medium" class="legends">基础属性</legend>
+                                <ng-container *ngIf='isCurrentInstance && gp.editable && isEdit'>
+                                    <ng-container *ngFor='let row of this.data'>
+                                        <ng-container [ngSwitch]="row.attributesGroupName">
+                                            <span *ngSwitchCase="'基础属性'" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                                                style="float:left">
+                                                <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
+                                                    <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
+                                                    {{row.attributesName}} :</span>
+                                                    <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :</span>
+                                                    <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12" *ngSwitchCase="'STRING'"
+                                                        type='text' [name]="row.attributesName" />
+                                                    <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12"
+                                                        *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
+                                                        type='text' [name]="row.attributesName" />
+                                                    <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="18"
+                                                        *ngSwitchCase="'DECIMAL'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
+                                                        type='text' [name]="row.attributesName" />
+                                                    <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' *ngSwitchCase="'DATE'"
+                                                        type='date' [name]="row.attributesName" />
+                                                    <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
+                                                        style="width: 585px;position: relative;top: -2px;float: left;" type='text'
+                                                        [name]="row.attributesName" />
 
-
-
-                                        <ng-container *ngSwitchCase="'REFERENCE'">
-                                            <single-search-two  [attributesType]="row.attributesType" [data]="insRefData[row.attributesName]"  [selectedDate]="editModuleIns[row.attributesName]" (dataSubmit)="dataSubmitI($event, row.attributesName, row.attributesType)"></single-search-two>
+                                                    <ng-container *ngSwitchCase="'OPTION'">
+                                                        <ng-container *ngFor='let opts of allOptionData'>
+                                                            <single-search-two *ngIf="opts[row.attributesName]" [attributesType]="row.attributesType" [data]="opts[row.attributesName]"
+                                                                [selectedDate]="editModuleIns[row.attributesName]" (dataSubmit)="dataSubmitI($event, row.attributesName)"></single-search-two>
+                                                        </ng-container>
+                                                    </ng-container>
+                                                    <ng-container *ngSwitchCase="'REFERENCE'">
+                                                        <single-search-two [attributesType]="row.attributesType" [data]="insRefData[row.attributesName]" [selectedDate]="editModuleIns[row.attributesName]"
+                                                            (dataSubmit)="dataSubmitI($event, row.attributesName, row.attributesType)"></single-search-two>
+                                                    </ng-container>
+                                                    <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                        cols="50" rows="6" [name]="row.attributesName"></textarea>
+                                                    <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
+                                                        是
+                                                        <input value='是' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
+                                                            [(ngModel)]='editModuleIns[row.attributesName]' type='radio' [name]="row.attributesName"
+                                                        /> 否
+                                                        <input type='radio' value='否' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;' [name]="row.attributesName"
+                                                            [(ngModel)]='editModuleIns[row.attributesName]' />
+                                                    </span>
+                                                </span>
+                                                <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
+                                            </span>
                                         </ng-container>
-                                       
-                                                
-                                        <!-- <single-search-two *ngSwitchCase="'REFERENCE'"  ></single-search-two> -->
-                                        <!-- <select *ngSwitchCase="'REFERENCE'" [(ngModel)]='editModuleIns[row.attributesName]'  class="form-control input-inline input-ins-right"
-                                            [name]='row.attributesName'>
-                                            <option value=""></option>
-                                            <option *ngFor='let ref of insRefData[row.attributesName]' [selected]='editModuleIns[row.attributesName]==ref.Name' [value]='ref.Name'>{{ref.Name}}</option>
-                                        </select> -->
-                                        <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.attributesName]'
-                                            cols="50" rows="6" [name]="row.attributesName"></textarea>
-                                                <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
-                                            是<input value='是'  style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                                [(ngModel)]='editModuleIns[row.attributesName]' type='radio' [name]="row.attributesName"/> 
-                                            否<input type='radio' value='否' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                            [name]="row.attributesName"  [(ngModel)]='editModuleIns[row.attributesName]'/>
-                                        </span>
-                                        </span>
-                                        <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
-                                        </span>
                                     </ng-container>
                                 </ng-container>
-                            </ng-container>
-                            <ng-container *ngIf='!isCurrentInstance || !gp.editable || !isEdit'>
-                                <ng-container *ngFor='let row of this.data'>
-                                    <ng-container [ngSwitch]="row.attributesGroupName">
-                                        <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
-                                            style="float:left">
-                                        <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
-                                        <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'> {{row.attributesName}} :</span>
-                                        <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :</span>
-                                        <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12"
-                                            *ngSwitchCase="'STRING'" type='text' [name]="row.attributesName" />
-                                        <input disabled='disabled' #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12"
-                                            *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
-                                            type='text' [name]="row.attributesName" />
-                                        <input disabled='disabled' #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="18"
-                                            *ngSwitchCase="'DECIMAL'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
-                                            type='text' [name]="row.attributesName" />
-                                        <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' *ngSwitchCase="'DATE'"
-                                            type='date' [name]="row.attributesName" />
-                                        <input disabled='disabled' class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
-                                            style="width: 585px;position: relative;top: -2px;float: left;" type='text' [name]="row.attributesName"
-                                        />
-                                        <select disabled='disabled' *ngSwitchCase="'OPTION'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
-                                            [name]='row.attributesName'>
-                                            <option value=""></option>
-                                            <ng-container *ngFor='let opts of allOptionData'>
-                                                <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.attributesName]==opt' >{{opt}}</option>
-                                            </ng-container>
-                                        </select>
+                                <ng-container *ngIf='!isCurrentInstance || !gp.editable || !isEdit'>
+                                    <ng-container *ngFor='let row of this.data'>
+                                        <ng-container [ngSwitch]="row.attributesGroupName">
+                                            <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                                                style="float:left">
+                                                <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
+                                                    <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
+                                                    {{row.attributesName}} :</span>
+                                                    <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :</span>
+                                                    <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                        maxlength="12" *ngSwitchCase="'STRING'" type='text' [name]="row.attributesName"
+                                                    />
+                                                    <input disabled='disabled' #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                        maxlength="12" *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
+                                                        type='text' [name]="row.attributesName" />
+                                                    <input disabled='disabled' #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                        maxlength="18" *ngSwitchCase="'DECIMAL'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
+                                                        type='text' [name]="row.attributesName" />
+                                                    <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                        *ngSwitchCase="'DATE'" type='date' [name]="row.attributesName" />
+                                                    <input disabled='disabled' class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000"
+                                                        *ngSwitchCase="'LONGSTRING'" style="width: 585px;position: relative;top: -2px;float: left;"
+                                                        type='text' [name]="row.attributesName" />
+                                                    <select disabled='disabled' *ngSwitchCase="'OPTION'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
+                                                        [name]='row.attributesName'>
+                                                        <option value=""></option>
+                                                        <ng-container *ngFor='let opts of allOptionData'>
+                                                            <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.attributesName]==opt'>{{opt}}</option>
+                                                        </ng-container>
+                                                    </select>
 
-                                        <select disabled='disabled' *ngSwitchCase="'REFERENCE'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
-                                            [name]='row.attributesName'>
-                                            <option value=""></option>
-                                            <option *ngFor='let ref of insRefData[row.attributesName]' [selected]='editModuleIns[row.attributesName]==ref.Name' [value]='ref.Name'>{{ref.Name}}</option>
-                                        </select>
-                                        <textarea disabled='disabled' *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.attributesName]'
-                                            cols="50" rows="6" [name]="row.attributesName"></textarea>
-                                        <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
-                                            是<input disabled='disabled' value='是'  style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                                [(ngModel)]='editModuleIns[row.attributesName]' type='radio' [name]="row.attributesName"/> 
-                                            否<input disabled='disabled' type='radio' value='否' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
-                                                [name]="row.attributesName"  [(ngModel)]='editModuleIns[row.attributesName]'/>
-                                        </span>
-                                        </span>
-                                        <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
-                                        </span>
+                                                    <select disabled='disabled' *ngSwitchCase="'REFERENCE'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
+                                                        [name]='row.attributesName'>
+                                                        <option value=""></option>
+                                                        <option *ngFor='let ref of insRefData[row.attributesName]' [selected]='editModuleIns[row.attributesName]==ref.Name' [value]='ref.Name'>{{ref.Name}}</option>
+                                                    </select>
+                                                    <textarea disabled='disabled' *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;"
+                                                        [(ngModel)]='editModuleIns[row.attributesName]' cols="50" rows="6" [name]="row.attributesName"></textarea>
+                                                    <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
+                                                        是
+                                                        <input disabled='disabled' value='是' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
+                                                            [(ngModel)]='editModuleIns[row.attributesName]' type='radio' [name]="row.attributesName"
+                                                        /> 否
+                                                        <input disabled='disabled' type='radio' value='否' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
+                                                            [name]="row.attributesName" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                        />
+                                                    </span>
+                                                </span>
+                                                <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
+                                            </span>
+                                        </ng-container>
                                     </ng-container>
                                 </ng-container>
+                            </fieldset>
+                        </ng-container>
+                        <fieldset style="margin-bottom: 24px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
+                            <legend style="font-size: medium;" class="legends">基础关系</legend>
+                            <ng-container *ngFor="let relaTab of allRelaGroup">
+                                <ng-container *ngIf="newModInsFlag==1">
+                                    <div *ngFor='let info of allInfo;let i=index'>
+                                        <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
+                                            <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID" [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)'
+                                                (dataSubmit)='getRelaData($event)'></sel-table>
+                                        </div>
+                                    </div>
+                                </ng-container>
+
                             </ng-container>
                         </fieldset>
+                        <ng-container *ngFor="let gp of attrGroup">
+                                <fieldset *ngIf="gp.attributesGroupName!=='基础属性'" style="margin-bottom: 24px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
+                                    <legend style="font-size: medium" class="legends">{{gp.attributesGroupName}}</legend>
+                                    <ng-container *ngIf='isCurrentInstance && gp.editable && isEdit'>
+                                        <ng-container *ngFor='let row of this.data'>
+                                            <ng-container [ngSwitch]="row.attributesGroupName">
+                                                <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                                                    style="float:left">
+                                                    <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
+                                                        <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
+                                                        {{row.attributesName}} :</span>
+                                                        <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :</span>
+                                                        <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12" *ngSwitchCase="'STRING'"
+                                                            type='text' [name]="row.attributesName" />
+                                                        <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12"
+                                                            *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
+                                                            type='text' [name]="row.attributesName" />
+                                                        <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="18"
+                                                            *ngSwitchCase="'DECIMAL'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
+                                                            type='text' [name]="row.attributesName" />
+                                                        <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' *ngSwitchCase="'DATE'"
+                                                            type='date' [name]="row.attributesName" />
+                                                        <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
+                                                            style="width: 585px;position: relative;top: -2px;float: left;" type='text'
+                                                            [name]="row.attributesName" />
+    
+                                                        <ng-container *ngSwitchCase="'OPTION'">
+                                                            <ng-container *ngFor='let opts of allOptionData'>
+                                                                <single-search-two *ngIf="opts[row.attributesName]" [attributesType]="row.attributesType" [data]="opts[row.attributesName]"
+                                                                    [selectedDate]="editModuleIns[row.attributesName]" (dataSubmit)="dataSubmitI($event, row.attributesName)"></single-search-two>
+                                                            </ng-container>
+                                                        </ng-container>
+                                                        <ng-container *ngSwitchCase="'REFERENCE'">
+                                                            <single-search-two [attributesType]="row.attributesType" [data]="insRefData[row.attributesName]" [selectedDate]="editModuleIns[row.attributesName]"
+                                                                (dataSubmit)="dataSubmitI($event, row.attributesName, row.attributesType)"></single-search-two>
+                                                        </ng-container>
+                                                        <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                            cols="50" rows="6" [name]="row.attributesName"></textarea>
+                                                        <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
+                                                            是
+                                                            <input value='是' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
+                                                                [(ngModel)]='editModuleIns[row.attributesName]' type='radio' [name]="row.attributesName"
+                                                            /> 否
+                                                            <input type='radio' value='否' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;' [name]="row.attributesName"
+                                                                [(ngModel)]='editModuleIns[row.attributesName]' />
+                                                        </span>
+                                                    </span>
+                                                    <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
+                                                </span>
+                                            </ng-container>
+                                        </ng-container>
+                                    </ng-container>
+                                    <ng-container *ngIf='!isCurrentInstance || !gp.editable || !isEdit'>
+                                        <ng-container *ngFor='let row of this.data'>
+                                            <ng-container [ngSwitch]="row.attributesGroupName">
+                                                <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                                                    style="float:left">
+                                                    <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
+                                                        <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
+                                                        {{row.attributesName}} :</span>
+                                                        <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :</span>
+                                                        <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                            maxlength="12" *ngSwitchCase="'STRING'" type='text' [name]="row.attributesName"
+                                                        />
+                                                        <input disabled='disabled' #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                            maxlength="12" *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
+                                                            type='text' [name]="row.attributesName" />
+                                                        <input disabled='disabled' #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                            maxlength="18" *ngSwitchCase="'DECIMAL'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
+                                                            type='text' [name]="row.attributesName" />
+                                                        <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                            *ngSwitchCase="'DATE'" type='date' [name]="row.attributesName" />
+                                                        <input disabled='disabled' class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000"
+                                                            *ngSwitchCase="'LONGSTRING'" style="width: 585px;position: relative;top: -2px;float: left;"
+                                                            type='text' [name]="row.attributesName" />
+                                                        <select disabled='disabled' *ngSwitchCase="'OPTION'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
+                                                            [name]='row.attributesName'>
+                                                            <option value=""></option>
+                                                            <ng-container *ngFor='let opts of allOptionData'>
+                                                                <option *ngFor='let opt of opts[row.attributesName]' [value]='opt' [selected]='editModuleIns[row.attributesName]==opt'>{{opt}}</option>
+                                                            </ng-container>
+                                                        </select>
+    
+                                                        <select disabled='disabled' *ngSwitchCase="'REFERENCE'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
+                                                            [name]='row.attributesName'>
+                                                            <option value=""></option>
+                                                            <option *ngFor='let ref of insRefData[row.attributesName]' [selected]='editModuleIns[row.attributesName]==ref.Name' [value]='ref.Name'>{{ref.Name}}</option>
+                                                        </select>
+                                                        <textarea disabled='disabled' *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;"
+                                                            [(ngModel)]='editModuleIns[row.attributesName]' cols="50" rows="6" [name]="row.attributesName"></textarea>
+                                                        <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px">
+                                                            是
+                                                            <input disabled='disabled' value='是' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
+                                                                [(ngModel)]='editModuleIns[row.attributesName]' type='radio' [name]="row.attributesName"
+                                                            /> 否
+                                                            <input disabled='disabled' type='radio' value='否' style='width: 30px;display: inline-block;margin-left: -2px;margin-top: 10px;'
+                                                                [name]="row.attributesName" [(ngModel)]='editModuleIns[row.attributesName]'
+                                                            />
+                                                        </span>
+                                                    </span>
+                                                    <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
+                                                </span>
+                                            </ng-container>
+                                        </ng-container>
+                                    </ng-container>
+                                </fieldset>
+                            </ng-container>
                     </ng-container>
                     <!--模型实例关系定义-->
                     <div style="background: #FFFFFF;box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10);">
                         <ng-container *ngFor='let relaTab of allRelaGroup'>
-                            <ng-container *ngIf='newModInsFlag==relaTab.ralationshipGroupID'>
+                            <ng-container *ngIf='relaTab.ralationshipGroupName!="基础关系"'>
+                                <ng-container *ngIf='newModInsFlag==relaTab.ralationshipGroupID '>
                                 <div *ngFor='let info of allInfo;let i=index'>
                                     <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
-                                        <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID" [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)' (dataSubmit)='getRelaData($event)'></sel-table>
+                                        <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID" [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)'
+                                            (dataSubmit)='getRelaData($event)'></sel-table>
                                     </div>
                                 </div>
+                                </ng-container>
                             </ng-container>
                         </ng-container>
                     </div>
@@ -145,9 +271,10 @@
             </form>
         </div>
         <div class="modal-footer">
-            
+
             <button *ngIf='isCurrentInstance && isEdit' type="submit" value="Submit" class="new-btn" (click)='saveInstance()'> 保存 </button>
-            <button *ngIf='isCurrentInstance && isEdit' type="button" class="cancel-btn" data-dismiss="modal" (click)='removeInsOrder()'> 取消 </button>
+            <button *ngIf='isCurrentInstance && isEdit' type="button" class="cancel-btn" data-dismiss="modal" (click)='removeInsOrder()'>
+            取消 </button>
         </div>
     </div>
 </div>

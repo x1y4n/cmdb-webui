@@ -687,14 +687,17 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         }
     }
 
+    //获取应用系统的实例数据，这里将所有的实例名称放到数组里面了
+    
     getSystemList() {
-        let url = "instance/queryInstance.do?";
-        let params = "moduleID=108&pageSize=99999";
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+        //http://192.168.30.13:8080/instance/getInstanceByModuleName.do?moduleName=应用系统
+        let url = "instance/getInstanceByModuleName.do?moduleName=应用系统";
+        // let params = "moduleName=应用系统";
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if(data.code == "000000") {
                 console.log(data.data)
-                for(let item of data.data.resultSet) {
-                    this.downOptions.push(item.名称)
+                for(let item of data.data) {
+                    this.downOptions.push(item.name)
                 }
                 console.log(this.downOptions)
             }

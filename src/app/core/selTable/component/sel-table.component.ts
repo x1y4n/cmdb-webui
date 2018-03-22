@@ -114,6 +114,7 @@ export class SelTableComponent implements OnInit, OnChanges {
             data: this.selectData
         }
         this.dataSubmit.emit(emitData)
+        console.log(emitData)
     }
     //移除选中项
     remove(i: any, data: any) {
@@ -198,12 +199,14 @@ export class SelTableComponent implements OnInit, OnChanges {
     //双击展示改row详细信息 传ins信息给父 private_id  名称
     showDetail(data: any) {
         data.ID = data.private_id
-        data.moduleID = data.private_moduleID
+        data.moduleID = data.private_moduleID;
+        data.relationshipModuleID = data.rivate_ralationshipModuleID;
         // let param = {
         //     ID: data.private_id,
         //     名称: data['名称'],
         //     moduleID: data.private_moduleID
         // }
+        // alert(data.ID+ "and" + data.moduleID)
         this.insChange.emit(data)
 
     }

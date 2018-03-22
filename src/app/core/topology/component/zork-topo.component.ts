@@ -78,20 +78,47 @@ export class ZorkTopoComponent implements OnInit {
                 groupID: this.topoGraphSelected.groupID,
                 divId: this.id,  //承载页面的Div id
                 
-                viewType:this.type,//显示页面的类型，small，view，edit,new
+                viewType:this.type,//显示页面的类型，small，view，edit,new,viewInstance
                 topoGraphSelected: this.topoGraphSelected.topologyJson,//拓扑图信息
                 moduleOrInstance:this.moduleOrInstance,
                 
             };
+            console.log("params")
             this.topologyEditor.init(params);
         }
     }
 
+    timer: any;
+    bdlchangeSelectedModule() {
+        clearTimeout(this.timer);
+        if(this.moduleOrInstance == "viewInstance") {
+            this.getSelectNodeType();
+            // console.log("2");
+        }
+        
+    }
+
+
     changeSelectedModule(){
+        
+        clearTimeout(this.timer);
+        this.timer=setTimeout(function(){
+
+        },250)
+        if(this.moduleOrInstance == "module") {
+            this.getSelectNodeType()
+        }  
+        // console.log(this.selectedModuleID)
+    }
+
+    getSelectNodeType() {
         if(null != this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()){
             this.selectedModuleID = this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()._id;
             this.event.emit(this.selectedModuleID.indexOf('_self')>=0?this.selectedModuleID.substring(0,this.selectedModuleID.indexOf('_self')):this.selectedModuleID);
             
-        }       
+        }  
+        // console.log(this.moduleOrInstance)
+        // console.log(this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()) 
     }
+
 }
