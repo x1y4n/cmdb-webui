@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, OnChanges, OnDestroy, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 declare var CodeMirror: any
 declare var $: any
@@ -7,7 +7,7 @@ declare var $: any
     templateUrl: './../view/cron.component.html',
     styleUrls: ['../view/style.css']
 })
-export class CronComponent implements OnInit {
+export class CronComponent implements OnInit, OnDestroy {
 
     @Input()
     schedule: string
@@ -44,6 +44,19 @@ export class CronComponent implements OnInit {
         $('#cron').css('height', '350px')
     }
 
+    ngOnDestroy() {
+        //把iframe指向空白页面，这样可以释放大部分内存。 
+        $('iframe').src = 'about:blank';
+        //     try {
+        //         $('iframe').contentWindow.document.write('');
+        //         $('iframe').contentWindow.document.clear();
+        //     } catch (e) { }
+        //     //把iframe从页面移除 
+        //     $('iframe').parentNode.removeChild($('iframe'));
+        // }
 
 
+
+
+    }
 }

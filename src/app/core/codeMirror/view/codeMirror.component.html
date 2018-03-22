@@ -1,12 +1,12 @@
 <!--选择脚本编码代码-->
 <div class="controls">
-    <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type1" checked> python
-    <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type2"> shell
-    <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type3"> vbs
-    <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type4"> bat
+    <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type1" [checked]="type=='python'"> python
+    <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type2" [checked]="type=='shell'"> shell
+    <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type3" [checked]="type=='vbs'"> vbs
+    <!-- <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type4"> bat
     <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type5"> powershell
     <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type6"> sql
-    <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type7"> perl
+    <input class="ck-code" disabled type="radio" name="script_once_type" id="script_once_type7"> perl -->
 
 </div>
 
@@ -21,8 +21,5 @@
 
 <!--textarea-->
 <textarea id="script_once_code">
-           
-        </textarea>
-<textarea id="code2" class="hide">
            
         </textarea>

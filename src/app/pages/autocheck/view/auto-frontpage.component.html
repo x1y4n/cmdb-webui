@@ -38,10 +38,10 @@
                         <td>{{task.runTime}}</td>
                         <td>{{task.createUser}}</td>
                         <td>{{task.createTime}}</td>
-                        <td>{{task.state}}</td>
+                        <td>{{task.state==1?'启动':'停止'}}</td>
                         <td>
-                            <a (click)='start(task.findInstanceID)'>启动</a> |
-                            <a (click)='stop(task.findInstanceID)'>停止</a>
+                            <a *ngIf='task.state==0' (click)='start(task.findInstanceID)'>启动</a>
+                            <a *ngIf='task.state==1' (click)='stop(task.findInstanceID)'>停止</a>
                         </td>
                     </tr>
                 </tbody>
