@@ -10,11 +10,14 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
             overflow-y:auto;margin-bottom:
         }
         .list>li{
-            cursor:pointer;
-            margin:5px 0;
-            height:26px;
-            line-height:26px;
-            text-indent:10px
+            cursor: pointer;
+            margin: 5px 0;
+            height: 26px;
+            line-height: 26px;
+            text-indent: 4px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
         }
         .list>li:hover{
             background: #7a9ed8;

@@ -101,7 +101,7 @@ export class AutoFrontPageComponent implements OnInit {
         },
             function (isConfirm: any) {
                 if (isConfirm) {
-                    let url = 'autoFindInstance/deleteAutoFindinfo.do?findInstanceID=' + arr.toString()
+                    let url = 'autoFindInstance/changeAutoFindState.do?findInstanceID=' + arr.toString() + '&state=3'
                     curThis.cmdbService.getDataByFullUrl(url).subscribe(data => {
                         if (data["code"] == "000000") {
                             swal("删除成功", "", "success");
@@ -118,7 +118,7 @@ export class AutoFrontPageComponent implements OnInit {
 
     //启停任务
     start(id: number) {
-        let url = 'autoFindInstance/stopFindInstance.do?findInstanceID=' + id
+        let url = 'autoFindInstance/changeAutoFindState.do?findInstanceID=' + id + '&state=2'
         this.cmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 swal("启动任务成功", "", "success")
@@ -130,7 +130,7 @@ export class AutoFrontPageComponent implements OnInit {
     }
 
     stop(id: number) {
-        let url = 'autoFindInstance/startFindInstance.do?findInstanceID=' + id
+        let url = 'autoFindInstance/changeAutoFindState.do?findInstanceID=' + id + '&state=0'
         this.cmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 swal("停止任务成功", "", "success")

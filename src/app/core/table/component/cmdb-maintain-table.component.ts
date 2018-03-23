@@ -730,8 +730,10 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     n: number
+    isTopoViewInstance: boolean = false;
     //展示实例拓扑关系
     showInstanceTopo(index: number) {
+        this.isTopoViewInstance = true;
         this.selectedInstanceName = this.data[index].名称;
         let ngthis = this
         let moduleID = this.data[index].ModuleID;
@@ -753,11 +755,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                             if(data.code=="000000"){
                                 let returnJson = data.data;
                                 returnJson.unshift(topoJson)
-                                ngthis.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":returnJson,"moduleOrInstance":"module"};                    
-                               
-                                // ngthis.topoShow = true;
-                                // ngthis.selectedInstanceName = ngthis.data[index].名称;
-                                // ngthis.showOut = !ngthis.showOut
+                                ngthis.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":returnJson,"moduleOrInstance":"module"}; 
                             }
                         },
                         dataType:'json'
@@ -786,7 +784,33 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     closeEditModal(event:any) {
         // this.topoShow = false;
+        this.isTopoViewInstance = false;
         this.selectedInstanceID = -10000;
         this.getInstanceListByGroupID();
+    }
+
+    closeTopoView() {
+        this.isTopoViewInstance = false;
+    }
+
+    //接收到的拓扑实例的模型id和实例id的拼接形式  (moduleID_instanceID)
+    getSelectedInstanceID: string;
+    getInstanceID(event: any) {
+        $("#moduleInstanceTopology").modal("hide");
+        this.getSelectedInstanceID = event;
+        //获取模型id
+        this.tabInfo = this.getSelectedInstanceID.split("_")[0];
+        //获取实例id
+        this.selectedInstanceID = +this.getSelectedInstanceID.split("_")[1];
+        this.isEdit = false;
+        setTimeout(function() {$("#NewOrEditModalInstance").modal("show");}, 0);
+    }
+
+    //返回拓扑图时拓扑图的内容不变
+    backTopo(event: any) {
+        console.log(event, this.isTopoViewInstance)
+        $("#NewOrEditModalInstance").modal("hide");;
+        setTimeout( function() {$("#moduleInstanceTopology").modal("show"); },10)
+        
     }
 }

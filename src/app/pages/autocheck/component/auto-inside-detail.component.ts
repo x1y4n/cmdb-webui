@@ -17,8 +17,38 @@ export class AutoInsideDetailComponent implements OnInit {
     //所选任务信息
     datas: any = {}
 
+    // 侧边宽度
+    width: string = '0%'
+
     //任务下机器列表
     machineList: Array<any> = []
+
+    //滑出分页
+    curPage: number = 1
+    totalPage: number = 1
+    pageLength: number = 10
+    selectPage: number = 1
+    totalRow: number = 1
+    totalNumber: number
+    //选中要滑出的机器
+    selRow: any = {}
+    // 滑出数据
+    detailData: Array<any> = []
+    //滑出表头
+    detailTh: Array<any> = [
+        {
+            name: '开始时间',
+            param: 'begin_time'
+        },
+        {
+            name: '结束时间',
+            param: 'end_time'
+        },
+        {
+            name: '执行结果',
+            param: 'result'
+        }
+    ]
 
     //传给表 表头
     th: Array<any> = [
@@ -85,5 +115,34 @@ export class AutoInsideDetailComponent implements OnInit {
     editTask() {
         this.router.navigate(['auto-front-detail', this.datas.findInstanceID], { relativeTo: this.route.parent })
         this.autoService.setTaskInfo(this.datas)
+    }
+
+    // 显示机器下选中脚本的历史记录 发请求得到记录详情 params:findInstanceID ciCode
+    showShellDetail(row: any) {
+        if (row != undefined && JSON.stringify(row) != '{}') {
+            this.selRow = row
+            let url = 'autoFindInstance/queryExecuteHistory.do?findInstanceID=' + row.findInstanceID + '&ciCode=' + row.ciCode + '&pageNum=' + this.selectPage
+            this.cmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data.code == '000000') {
+                    this.curPage = data.data.pageNum
+                    this.totalPage = data.data.pageCount
+                    this.selectPage = data.data.pageNum
+                    this.totalRow = data.data.resultCount
+                    this.totalNumber = data.data.resultCount
+                    this.detailData = data.data.resultSet
+                }
+            })
+            this.width = '42%';
+        }
+    }
+
+    //划出分页
+    pageChange(page: string) {
+        this.selectPage = Number(page)
+        this.showShellDetail(this.selRow)
+    }
+    // 手动收起历史记录小框
+    toggle() {
+        this.width = '0%';
     }
 }

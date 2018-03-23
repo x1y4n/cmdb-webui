@@ -126,11 +126,14 @@ export class CmdbLineComponent implements OnInit, AfterViewInit, OnChanges {
             ],
             yAxis: [{
                 type: "value",
+                offset:'-5',
                 // name: '数量/个',
                 nameLocation: 'end',
                 nameGap: 40,
                 axisLabel: {
-                    formatter: "{value}"
+                    formatter: "{value}",
+                    rotate: 40,
+                    interval: 0
                 },
                 nameRotate: 90,
                 splitLine: {

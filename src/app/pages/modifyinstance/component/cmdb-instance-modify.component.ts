@@ -18,6 +18,10 @@ declare var $: any;
 export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     constructor(private CmdbService: CmdbService, private router: Router){ }
 
+    //是否进入实例拓扑
+    @Input()
+    isTopoViewInstance: boolean;
+
     //父组件点击编辑实例所属模型ID
     @Input()
     tabInfos: number;
@@ -29,7 +33,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     //是否当前实例，用于判断是否可编辑
     isCurrentInstance: boolean = true;
     //是否可编辑关系分组
-    isRelationShipEditable: boolean = false;
+    isRelationShipEditable: boolean = true;
     //暂存上一层实例模型ID和实例ID
     lastInstanceInfo: Array<any> = [];
     //所有关系分组
@@ -78,13 +82,18 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     //关闭弹框刷新实例列表，同时重置实例ID和模型ID
     @Output()
     closeModal = new EventEmitter()
+
+    @Output()
+    backToTopoView = new EventEmitter()
     @Input()
     maintainGroupID: number;
     
     saveArg: any;
 
+    marginBottom:number;
     ngOnInit() {
         // console.log("初始化",this.editModuleIns)
+        this.changeNewModInsFlag(1)
     }
 
     ngOnChanges(changes: SimpleChanges) {
@@ -111,12 +120,9 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.getAllModuleInfo();
         this.getAllRelaGroup();
         this.getAttrGroup();
-        // if(this.selectedInstanceID == -1) {
-        //    
-        // }else {
-        //     this.editModuleIns = this.previceObject;
-        // }
+        // if(this.isCurrentInstance) {
         this.getmoduleInstance();
+        
         this.getAttributesList();
         this.newModInsFlag = 1;
     }
@@ -161,13 +167,13 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     changeNewModInsFlag(ralationshipGroupID: number) {
         // this.previceObject = [...this.editModuleIns];
         this.newModInsFlag = ralationshipGroupID;
-        if(ralationshipGroupID == 1 || !this.isCurrentInstance || !this.isEdit) {
+        if(!this.isCurrentInstance || !this.isEdit) {
             this.isRelationShipEditable = false;
         } else {
            for( let group of this.allRelaGroup){
-               if(group.ralationshipGroupID == ralationshipGroupID){
-                    this.isRelationShipEditable = group.editable;
-               }
+               
+                this.isRelationShipEditable = group.editable;
+               
            }
         }
     }
@@ -177,7 +183,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.data = data['data']
+                this.data = data['data'];
+                console.log(this.editModuleIns)
                 this.getOptionData();
             }
         })
@@ -326,14 +333,17 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             this.isCurrentInstance = false;
         }
         this.selectedInstanceID = data.private_id;
-        this.tabInfos = data.private_moduleID;
+        this.tabInfos = data.private_ralationshipModuleID;
         this.isCurrentInstance = false;
-        this.saveArg = this.editModuleIns;
+        if(this.selectedInstanceID == -1) {
+            this.saveArg = this.editModuleIns;
+        }
         this.initData();
     }
 
     //获取selTable选中数据
     getRelaData(data: any) {
+        console.log(data)
         if (data.data.length > 0) {
             this.saveInsArr[data.id] = []
             for (let obj of data.data) {
@@ -405,10 +415,19 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         }
     }
 
+    
+
     // 不点返回，直接点右上角x，也需要清除记录
     removeInsOrder() {
-        this.lastInstanceInfo = [];
-        this.isCurrentInstance = true;
-        this.closeModal.emit();
+        if(this.isTopoViewInstance) {
+            //说明进入了实例拓扑的详情页面
+            console.log("返回topo部分" + this.isTopoViewInstance)
+            this.backToTopoView.emit()
+        }else {
+            this.lastInstanceInfo = [];
+            this.isCurrentInstance = true;
+            this.closeModal.emit();
+        }
+       
     }    
 }

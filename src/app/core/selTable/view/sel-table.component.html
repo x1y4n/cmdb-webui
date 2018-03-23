@@ -1,6 +1,6 @@
-<div class="portlet-body" style="padding:10px;">
+<div class="portlet-body" style="padding:10px;border-bottom:1px solid #eee">
     <div *ngIf='isRelationShipEditable' style="float:left" class="input-group" (mouseleave)="fade()">
-        <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> {{data.ralationshipTypeName}}({{data.ralationshipModule}})</span>
+        <span class="input-group-addon input-left" style="text-align:right;color:#333;background-color:white;border:none"> {{data.ralationshipTypeName}}({{data.ralationshipModule}})：</span>
         <div class='mr'>
             <div (click)="show()" style="width:200px" class="contain" #c>
                 <div class="tit">请点击选择实例</div>
@@ -21,7 +21,8 @@
         </div>
     </div>
     <div *ngIf='!isRelationShipEditable' style="float:left" class="input-group" (mouseleave)="fade()">
-        <span class="input-group-addon input-left" style="background-color:#0077D2;border: 1px solid #0077D2"> {{data.ralationshipTypeName}}({{data.ralationshipModule}})</span>
+        <span class="input-group-addon input-left" style="text-align:right;color:#333;background-color:white;border:none"> {{data.ralationshipTypeName}}({{data.ralationshipModule}})：</span>
+
     </div>
     <div style="clear:both"></div>
 
