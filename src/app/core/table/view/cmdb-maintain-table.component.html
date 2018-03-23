@@ -283,16 +283,16 @@
     aria-hidden="true">
     <div class="modal-dialog" style="height:80%; width:70%; margin:5% 15% 5% 15%;padding:0;">
         <div class="modal-content" style="height: 100%;">
-            <div class="modal-header" style="color: #ffffff; background-color: #0077D2; height: 10%;">
+            <div class="modal-header" style="color: #ffffff; background-color: #0077D2; height: 48px;padding:12px">
                 <button (click)="closeTopoView()" type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                 <h4 class="modal-title" id="myModalLabel">实例{{selectedInstanceName}}关系拓扑</h4>
             </div>
-            <div class="modal-body" style="height: 80%;">
+            <div class="modal-body" style="height: 82%;">
                     <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance" (event)="getInstanceID($event)"></zork-topo>
                 
                 
             </div>
-            <div class="modal-footer" style="height: 10%;">
+            <div class="modal-footer" style="height: 5%;">
                 <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal" (closeModal)="closeEditModal($event)">关闭</button>
             </div>
         </div>

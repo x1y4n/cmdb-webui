@@ -127,6 +127,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.selected = 0;
         this.isDetail = false;
         this.getMaintainGroupList();
+        
         this.getUserList();
         this.getLabelList();
         this.checkAdmin();
@@ -176,12 +177,33 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
                 ngthis.selected = 0;
                 ngthis.isDetail = false;
                 this.getMaintainGroupString();
+                this.getReviewMemberCount();
                 // this.keyword = '';
             } else {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
     }
+
+    reviewMemberCount: Array<number> = [];
+    getReviewMemberCount() {
+        let url = "maintainGroup/getMemberReviewList.do";
+        
+        for(let item of this.maintainGroups) {
+            let param = "maintainGroupID=" + item.maintainGroupID;
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                if (data['code'] == '000000') {
+                    var num = data.data.resultSet.filter((v: any) => {
+                        return v.state == "待审批"
+                    })
+                    item['reviewMember'] = num.length;
+                    // this.keyword = '';
+                } 
+            })
+        }
+        // console.log(this.reviewMemberCount)
+    }
+
     getUserList() {
         let url = 'authorityRole/getUserByRoleID.do?'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -695,11 +717,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         // let params = "moduleName=应用系统";
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if(data.code == "000000") {
-                console.log(data.data)
                 for(let item of data.data) {
                     this.downOptions.push(item.name)
                 }
-                console.log(this.downOptions)
             }
         })
     }
@@ -717,7 +737,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             return v.indexOf(this.groupName) > -1;
         })
         this.selectLabelList[0] = {name: this.groupName};
-        console.log(this.selectLabelList)
+        
     }
 }
 

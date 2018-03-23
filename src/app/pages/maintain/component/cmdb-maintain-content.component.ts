@@ -147,13 +147,10 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.currentPage = 1;
         
         this.getActiveGroup()
-        // this.sel = 3;
-        console.log(this.sel)
     }
 
     ngOnChanges() {
         this.getActiveGroup()
-        console.log("nishisheo")
     }
 
     getActiveGroup() {
@@ -209,7 +206,6 @@ export class CmdbMaintainContentComponent implements OnInit {
                         this.maintainGroupID = this.allgroupListID(this.groupList);
                         this.getActiveList();
                     }
-                    console.log(this.maintainGroupID)
                     if (this.groupID != -999) {
                         for (let item of this.groupList) {
                             if (this.groupID == item.maintainGroupID) {
@@ -448,7 +444,6 @@ export class CmdbMaintainContentComponent implements OnInit {
             url = "maintainGroup/getConfigRecordByID.do";
 
         }
-        console.log(id, moduleID)
         let param = "moduleID=" + moduleID + "&moduleInstanceID=" + id;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
