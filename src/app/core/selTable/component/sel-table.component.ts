@@ -139,7 +139,7 @@ export class SelTableComponent implements OnInit, OnChanges {
         this.listShow = true
         let url = 'instance/getSingleRelationshipedInstance.do?'
         let param;
-        if (this.selectedInstanceID == -1) {
+        if (!this.selectedInstanceID || this.selectedInstanceID == -1) {
             param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&keyword=" + this.keyword
         } else {
             param = 'ralationshipID=' + this.data.ralationshipID + "&moduleID=" + this.data.selectedModuleID + "&instanceID=" + this.selectedInstanceID + "&keyword=" + this.keyword

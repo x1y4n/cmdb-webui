@@ -373,7 +373,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
 
-    //从第二次开始 row private_moduleID 名称
+    //从第二次开始 row private_ralationshipModuleID 名称
     showDetails(row: any) {
         this.newModInsFlag = 1
         this.ind += 1
@@ -389,10 +389,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.selRowName = row['名称'];
         this.saveName.push(this.selRowName);
         this.saveAllResult[this.ind]['insAttrData'] = row;
-        this.getAttrData(row.private_moduleID);
-        this.getAllRelaGroup(row.private_moduleID)
-        this.getInsRela(row.private_moduleID, row.private_id)
-        this.getTimeLineData(row.private_moduleID, row.private_id)
+        this.getAttrData(row.private_ralationshipModuleID);
+        this.getAllRelaGroup(row.private_ralationshipModuleID)
+        this.getInsRela(row.private_ralationshipModuleID, row.private_id)
+        this.getTimeLineData(row.private_ralationshipModuleID, row.private_id)
     }
 
     //获取模型下数据

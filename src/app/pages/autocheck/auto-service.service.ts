@@ -14,7 +14,7 @@ export class AutoService {
 
     //任务行data
     taskData: any
-
+    taskSelMach: Array<any> = []
     //机器行data
     MachineData: any
 
@@ -31,6 +31,14 @@ export class AutoService {
     getTaskInfo() {
         return this.taskData
     }
+    //任务列表点进去
+    setTaskSelMach(data: any) {
+        this.taskSelMach = data
+    }
+    getTaskSelMach() {
+        return this.taskSelMach
+    }
+
 
     //机器列表点进去
     setMachineInfo(data: any) {

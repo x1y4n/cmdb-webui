@@ -130,9 +130,13 @@ export class AutoFrontDetailComponent implements OnInit {
             this.selectShell.content = taskInfo['scriptText']
             this.selectShell.description = taskInfo['description']
             this.selectShell.groupInfo = taskInfo['findType']
+            this.selectShell.id = taskInfo['scriptID']
+            this.selectShell.timeOut = taskInfo['timeOut']
             taskInfo['inputParamArr'] === null ? this.selectShellInfo.args = [] : this.selectShellInfo.args = taskInfo['inputParamArr']
-            taskInfo['outParamArr'] === null ? this.selectShellInfo.outputArgs = [] : this.selectShellInfo.outputArgs = taskInfo['outParamArr']
-            this.cronTime = taskInfo['cronTime']
+            taskInfo['outputParamArr'] === null ? this.selectShellInfo.outputArgs = [] : this.selectShellInfo.outputArgs = taskInfo['outputParamArr']
+            this.cronTime = taskInfo['runTime']
+
+            this.selectMachine = this.autoService.getTaskSelMach()
         }
 
         this.groupInfo = '147' // 脚本分组
@@ -167,6 +171,10 @@ export class AutoFrontDetailComponent implements OnInit {
             }
         } else if (id == 1) {
             //保存并提交
+            if (!this.selectMachine || JSON.stringify(this.selectMachine) == '{}') {
+                toastr["warning"]('请选择机器', "提示：");
+                return
+            }
             console.log(this.selectShellInfo)
             console.log(this.shellArgs)
             let obj: any = {}
@@ -276,7 +284,7 @@ export class AutoFrontDetailComponent implements OnInit {
         console.log(maintainGroupID)
         console.log(this.keyword)
         let url = 'autoFindPCList/queryAutoFindPCList.do?'
-        let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp + '&pageSize=10&pageNum=' + this.selectPage
+        let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp + '&pageSize=16&pageNum=' + this.selectPage
         this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data.code = '000000') {
                 this.curPage = data.data.currPage

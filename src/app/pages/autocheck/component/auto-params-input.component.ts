@@ -29,6 +29,16 @@ export class AutoParamsInputComponent implements OnInit {
 
     //添加输入输出参数 1 输入 2 输出
     addParam(ind: number) {
+        if (ind == 0) {
+            this.datas = [{
+                arg: '',
+                type: 'text',
+                defaultValue: '',
+                required: false,
+                description: ''
+            }]
+            return
+        }
         this.datas.splice(ind, 0, {
             arg: '',
             type: 'text',
@@ -40,7 +50,7 @@ export class AutoParamsInputComponent implements OnInit {
     }
     //删除一行参数 1 输入 2 输出
     delParam(ind: number) {
-        this.datas.splice(ind, 1)
+        this.datas.splice(ind - 1, 1)
         this.dataChange.emit(this.datas)
     }
 

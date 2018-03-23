@@ -8,7 +8,6 @@
                     <span></span>
                 </label>
             </th>
-            <th>序号</th>
             <th *ngFor='let h of th'>{{h.name}}</th>
         </tr>
     </thead>
@@ -20,7 +19,7 @@
                     <span></span>
                 </label>
             </td>
-            <td>{{i+1}}</td>
+            <!-- <td>{{i+1}}</td> -->
             <ng-container *ngFor='let h of th'>
                 <td>{{data[h.param]}}</td>
             </ng-container>

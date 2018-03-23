@@ -2,7 +2,7 @@
     <div class="tabbable-line" style="background-color: #ffffff;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;margin-bottom:24px">
         <ul class="nav nav-tabs">
             <!-- routerLinkActive，表示路由激活的时候，谈价active类样式 -->
-            <li *ngFor='let tab of tabs' routerLinkActive="active">
+            <li *ngFor='let tab of tabs' (click)='selectNav=tab.name' [ngClass]="{'active':tab.name==selectNav}" routerLinkActive="active">
                 <a [routerLink]="tab.link" data-toggle="tab"> {{tab.name}} </a>
             </li>
         </ul>

@@ -1,23 +1,23 @@
-<table style="width:90%;margin:0 auto">
+<table style="width:92%">
     <thead>
-        <th>参数名称</th>
-        <th>数据类型</th>
-        <th>参数值</th>
-        <th>必选</th>
-        <th>描述</th>
+        <th style="font-weight: 500;height: 40px">参数名称</th>
+        <th style="font-weight: 500;height: 40px">数据类型</th>
+        <th style="font-weight: 500;height: 40px">参数值</th>
+        <th style="font-weight: 500;height: 40px">必选</th>
+        <th style="font-weight: 500;height: 40px">描述</th>
     </thead>
     <tbody>
         <tr *ngIf='!datas||datas.length==0'>
             <td colspan="5">
-                <button type="button" (click)='addParam(0)' class="new-btn">添加参数</button>
+                <button style="float: left;margin-top:10px" type="button" (click)='addParam(0)' class="new-btn">添加参数</button>
             </td>
         </tr>
         <tr style="height:  36px" *ngFor='let data of datas;let i=index'>
             <td>
-                <input name="arg" (change)='emitChange()' [(ngModel)]="data['arg']" type='text' />
+                <input class="param-input" name="arg" (change)='emitChange()' [(ngModel)]="data['arg']" type='text' />
             </td>
             <td>
-                <select name="type" (change)='emitChange()' [(ngModel)]="data['type']" class="input-inline" style="height:25px;width: 80px;">
+                <select name="type" (change)='emitChange()' [(ngModel)]="data['type']" class="input-inline param-select">
                     <option value="text">文本</option>
                     <option value="number">数字</option>
                     <option value="host">主机</option>
@@ -25,7 +25,7 @@
                 </select>
             </td>
             <td>
-                <input name="defaultValue" (change)='emitChange()' [(ngModel)]="data['defaultValue']" type='text' />
+                <input class="param-input" name="defaultValue" (change)='emitChange()' [(ngModel)]="data['defaultValue']" type='text' />
             </td>
             <td>
                 <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
@@ -34,10 +34,10 @@
                 </label>
             </td>
             <td>
-                <input name="description" (change)='emitChange()' [(ngModel)]="data['description']" type='text' />
-                <button type="button" (click)='addParam(i)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: #2D7AFF;font-size: 14px;color: #FFFFFF;">
+                <input class="param-input" name="description" (change)='emitChange()' [(ngModel)]="data['description']" type='text' />
+                <button type="button" (click)='addParam(i+1)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: #2D7AFF;font-size: 14px;color: #FFFFFF;">
                     + </button>
-                <button type="button" (click)='delParam(i)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: red;font-size: 14px;color: #FFFFFF;">
+                <button type="button" (click)='delParam(i+1)' style="display:inline-block;width: 26px;border: none;border-radius: 2px !important;height: 25px;background: red;font-size: 14px;color: #FFFFFF;">
                     - </button>
             </td>
         </tr>
