@@ -89,11 +89,9 @@
             </div>
             <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.019">
                 <div class="maintain-group-info3" style="background-color: #F4F5F6;position:relative">
-                    
-                    
                     <span style="width:9px;display:inline-block;position:relative;">
-                            <span *ngIf="maintainGroup.memberRecordCount!==0 && maintainGroup.inThisGroup" (click)="memberRecordCount(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)" style="bottom:3px;right:3px;cursor:pointer;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;background-color:rgb(255, 0, 0);border-radius:8px!important;color:white;">{{maintainGroup.memberRecordCount}}</span>
-                            <span *ngIf="maintainGroup.memberRecordCount!==0 && !maintainGroup.inThisGroup" style="bottom:3px;right:3px;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;background-color:#666;border-radius:8px!important;color:white;">{{maintainGroup.memberRecordCount}}</span>
+                            <span *ngIf="maintainGroup.reviewMember!==0 && maintainGroup.inThisGroup" (click)="memberRecordCount(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)" style="bottom:3px;right:3px;cursor:pointer;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;background-color:rgb(255, 0, 0);border-radius:8px!important;color:white;">{{maintainGroup.reviewMember}}</span>
+                            <span *ngIf="maintainGroup.reviewMember!==0 && !maintainGroup.inThisGroup" style="bottom:3px;right:3px;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;background-color:#666;border-radius:8px!important;color:white;">{{maintainGroup.reviewMember}}</span>
                     </span>
                     管理员 ：{{maintainGroup.groupManagerTrueName}}
                 </div>
