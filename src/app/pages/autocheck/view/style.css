@@ -28,7 +28,7 @@ th, td {
 
 .slide-btn {
     height: 100%;
-    width: 6%;
+    width: 5%;
     float: left;
     cursor: pointer;
     background: rgb(229, 234, 245)
@@ -71,4 +71,14 @@ th, td {
     width: 50%;
     height: 38px;
     line-height: 38px;
+}
+
+/* 机器列表  */
+
+.machine-list {
+    list-style: none;
+    text-align: center;
+    padding-top: 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #a9c9e2;
 }
