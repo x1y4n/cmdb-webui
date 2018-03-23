@@ -1894,31 +1894,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     exportModule(ind: number) {
         if (ind == 1) {
             let url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfos
-            this.CmdbService.getFileByFullUrl(url)
-                .subscribe(Response => {
-                    console.log(Response)
-                    if (Response['code'] == undefined) {
-                        var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
-                        var objectUrl = URL.createObjectURL(blob);
-                        window.open(objectUrl)
-                    } else {
-                        swal("导出失败", Response.message, "error");
-                    }
-                })
+            window.open(config.webServer + url)
         } else {
             //实例
             let url = 'instance/exportInstance.do?moduleID=' + this.tabInfos
-            this.CmdbService.getFileByFullUrl(url)
-                .subscribe(Response => {
-                    console.log(Response)
-                    if (Response['code'] == undefined) {
-                        var blob = new Blob([Response], { type: "application/vnd.ms-excel;charset=utf-8" });
-                        var objectUrl = URL.createObjectURL(blob);
-                        window.open(objectUrl)
-                    } else {
-                        swal("导出失败", Response.message, "error")
-                    }
-                })
+            window.open(config.webServer + url)
         }
     }
 
