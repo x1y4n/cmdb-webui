@@ -695,11 +695,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         // let params = "moduleName=应用系统";
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if(data.code == "000000") {
-                console.log(data.data)
                 for(let item of data.data) {
                     this.downOptions.push(item.name)
                 }
-                console.log(this.downOptions)
             }
         })
     }
@@ -717,7 +715,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
             return v.indexOf(this.groupName) > -1;
         })
         this.selectLabelList[0] = {name: this.groupName};
-        console.log(this.selectLabelList)
+        
     }
 }
 

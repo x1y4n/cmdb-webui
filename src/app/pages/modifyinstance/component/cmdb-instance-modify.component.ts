@@ -184,7 +184,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.data = data['data'];
-                console.log(this.editModuleIns)
                 this.getOptionData();
             }
         })
@@ -326,7 +325,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     //子发送来的双击row的id
     clickInsInfo(data: any) {
         this.lastInstanceInfo.push({instanceID:this.selectedInstanceID,moduleID:this.tabInfos});
-        console.log(this.lastInstanceInfo)
+        
         if(data.private_id == this.lastInstanceInfo[0].instanceID && data.private_moduleID == this.lastInstanceInfo[0].moduleID) {
             this.isCurrentInstance = true;
         } else {
@@ -343,7 +342,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
 
     //获取selTable选中数据
     getRelaData(data: any) {
-        console.log(data)
         if (data.data.length > 0) {
             this.saveInsArr[data.id] = []
             for (let obj of data.data) {
@@ -420,8 +418,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     // 不点返回，直接点右上角x，也需要清除记录
     removeInsOrder() {
         if(this.isTopoViewInstance) {
-            //说明进入了实例拓扑的详情页面
-            console.log("返回topo部分" + this.isTopoViewInstance)
+            //说明进入了实例拓扑的详情页
             this.backToTopoView.emit()
         }else {
             this.lastInstanceInfo = [];

@@ -206,8 +206,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                     this.totalPage = data['data'].pageCount
                     this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
-                    console.log(data['data'])
-                    console.log(this.totalNumber)
+                    
                     this.data = data['data']['resultSet']
                     if(this.data.length>0){
                         for(let i in this.data){
@@ -762,7 +761,6 @@ export class CmdbMaintainTableComponent implements OnInit {
                     }) 
             }
         })
-        console.log(this.topoGraphSelected)
       
     }
 
@@ -808,7 +806,6 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //返回拓扑图时拓扑图的内容不变
     backTopo(event: any) {
-        console.log(event, this.isTopoViewInstance)
         $("#NewOrEditModalInstance").modal("hide");;
         setTimeout( function() {$("#moduleInstanceTopology").modal("show"); },10)
         

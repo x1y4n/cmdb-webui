@@ -200,7 +200,7 @@ export class SelTableComponent implements OnInit, OnChanges {
     showDetail(data: any) {
         data.ID = data.private_id
         data.moduleID = data.private_moduleID;
-        data.relationshipModuleID = data.rivate_ralationshipModuleID;
+        data.relationshipModuleID = data.private_ralationshipModuleID;
         // let param = {
         //     ID: data.private_id,
         //     名称: data['名称'],

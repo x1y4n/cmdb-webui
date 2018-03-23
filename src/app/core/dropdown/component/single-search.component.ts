@@ -113,7 +113,7 @@ export class SingleSearchComponent implements OnChanges, OnInit {
         let flagChange: SimpleChange = changes['doFlag'];
         let selChange: SimpleChange = changes['selectedDate'];
         this.dataShown = this.data
-        console.log("记好了" + this.data)
+        
         if (!dataChange || dataChange.currentValue == undefined || dataChange.currentValue == dataChange.previousValue) {
             if (!flagChange) {
                 //保存或者刚进来
