@@ -13,12 +13,16 @@ export class AutoMainPageComponent implements OnInit {
     tabHeight: number
     tabs: Array<any> = []
 
+    // 选择的nav
+    selectNav: string = ''
+
     constructor(private router: Router, private route: ActivatedRoute) {
 
     }
 
     ngOnInit() {
         this.tabHeight = document.documentElement.clientHeight - 160
+
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -49,6 +53,8 @@ export class AutoMainPageComponent implements OnInit {
             link: 'auto-history',
         }
         ]
+
+        this.selectNav = this.tabs[0].name
     }
 
 

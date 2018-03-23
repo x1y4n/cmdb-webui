@@ -115,6 +115,7 @@ export class AutoInsideDetailComponent implements OnInit {
     editTask() {
         this.router.navigate(['auto-front-detail', this.datas.findInstanceID], { relativeTo: this.route.parent })
         this.autoService.setTaskInfo(this.datas)
+        this.autoService.setTaskSelMach(this.machineList)
     }
 
     // 显示机器下选中脚本的历史记录 发请求得到记录详情 params:findInstanceID ciCode
