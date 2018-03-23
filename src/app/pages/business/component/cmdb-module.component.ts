@@ -2136,6 +2136,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //获取实例信息 双击后调用
     getSelIns(data: any) {
         //console.log(data)
+        this.allTh = {}
         this.newModInsFlag = 1
         this.insAttrData = data
         this.getNextAttrData(data.private_ralationshipModuleID)
