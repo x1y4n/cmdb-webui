@@ -45,7 +45,11 @@
         <!-- 第二步 -->
         <div *ngIf='stepInd==1'>
             <div style="position:relative">
-                <form style="width:250px;float:left">
+                <div style="float: left;">
+                    <single-search [width]="'220px'" [textPosition]="'10px'" [data]='machineGroup' [tit]="'请选择机器分组'" [param2]="'maintainGroupID'"
+                        [doFlag]='doFlag' [selectedDate]="'全部分组'" [param1]="'groupName'" (dataSubmit)='searchMachine($event)'></single-search>
+                </div>
+                <form style="width:250px;float:left;position: relative;top: -5px;">
                     <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
                         <input maxlength="15" [(ngModel)]='keyword' type="text" name="searchMachine" (keyup)='empty($event)' (keyup.enter)='searchMachine()'
                             class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
@@ -55,11 +59,7 @@
                         </span>
                     </div>
                 </form>
-                <div style="display:inline-block;width:74%;position:  relative;top:-10px">
-                    <single-search [width]="'220px'" [textPosition]="'10px'" [data]='machineGroup' [tit]="'请选择机器分组'" [param2]="'maintainGroupID'"
-                        [doFlag]='doFlag' [selectedDate]="'全部分组'" [param1]="'groupName'" (dataSubmit)='searchMachine($event)'></single-search>
-                </div>
-                <div style="display:inline-block;width:20%" (mouseleave)='showMachine=false'>
+                <div style="width:20%;float: right;" (mouseleave)='showMachine=false'>
                     <button style="float:right" type="button" (mouseenter)='viewMachine()' class="push-btn">已选择机器</button>
                     <div *ngIf='showMachine' class="machine-div">
                         <ul style="padding:0px">

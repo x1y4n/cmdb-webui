@@ -2138,12 +2138,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         //console.log(data)
         this.newModInsFlag = 1
         this.insAttrData = data
-        this.getNextAttrData(data.private_moduleID)
-        this.getRelaGroupSel(data.private_moduleID)
+        this.getNextAttrData(data.private_ralationshipModuleID)
+        this.getRelaGroupSel(data.private_ralationshipModuleID)
         let param = {
             ID: data.private_id,
             名称: data['名称'],
-            moduleID: data.private_moduleID,
+            moduleID: data.private_ralationshipModuleID,
             insAttrData: data
         }
         this.getInsInfo(param)
@@ -2157,19 +2157,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let param = {
             ID: data.private_id,
             名称: data['名称'],
-            moduleID: data.private_moduleID,
+            moduleID: data.private_ralationshipModuleID,
             insAttrData: data
         }
         // this.getSelIns(data)
         this.insAttrData = data
-        this.getNextAttrData(data.private_moduleID)
+        this.getNextAttrData(data.private_ralationshipModuleID)
         $('#NewOrEditModalInstance').modal('hide')
         $('#relaDetail').modal('show')
         this.getInsInfo(param)
-        this.getRelaGroupSel(data.private_moduleID)
+        this.getRelaGroupSel(data.private_ralationshipModuleID)
         this.insOrder.push(param)
         this.ind += 1
     }
+
     //得到点进去的实例信息
     getInsInfo(data: any) {
         console.log(data)
