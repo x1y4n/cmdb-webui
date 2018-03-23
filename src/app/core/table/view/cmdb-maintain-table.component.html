@@ -93,7 +93,7 @@
                         <button type="button" class="new-btn" (click)='select()'> 查询 </button>
                     </td>
                     <td *ngFor='let name of selName' [ngStyle]="{'width':name=='更新时间'?'174px':'auto'}">
-                        <input class="form-control search-input"  (keyup.enter)="multiSelect()" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}"
+                        <input class="form-control search-input"  (keyup.enter)="select()" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}"
                             [type]="name=='更新时间'?'date':'text'" name="selData" [(ngModel)]='selData[name]' />
                     </td>
                     <td></td>

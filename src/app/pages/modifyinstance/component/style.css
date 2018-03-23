@@ -254,3 +254,18 @@ thead{
     color: #f50;
     float:right;
 }
+
+/* @keyframes slideDown {
+    0% { */
+        /* opacity: 0; */
+        /* transform: rotateX(90deg)
+    }
+    100% {
+        transform: rotateX(0deg)
+    } */
+/* } */
+/* details[open] > div { */
+    /* transform:  */
+    /* animation: slideDown 1s ease-in;
+    overflow:hidden;
+} */
