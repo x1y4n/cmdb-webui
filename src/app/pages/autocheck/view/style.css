@@ -2,7 +2,7 @@ th, td {
     text-align: center;
 }
 
-/* æŸ¥çœ‹å·²é€‰æœºå™¨æ¡† */
+/* ²é¿´ÒÑÑ¡»úÆ÷¿ò */
 
 .machine-div {
     overflow: auto;
@@ -15,7 +15,7 @@ th, td {
     top: 25px;
 }
 
-/* æ»‘åŠ¨æ•ˆæžœ */
+/* »¬¶¯Ð§¹û */
 
 .slide-toggle {
     -webkit-transition: width 0.6s;
@@ -24,7 +24,7 @@ th, td {
     transition: width 0.6s;
 }
 
-/* æ”¶ç¼©è¾¹ */
+/* ÊÕËõ±ß */
 
 .slide-btn {
     height: 100%;

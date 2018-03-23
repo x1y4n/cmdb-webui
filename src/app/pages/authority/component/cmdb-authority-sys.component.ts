@@ -132,7 +132,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 for (let user of this.userInOrg) {
                     if (user.sex == 'man') {
                         user.sex = '男'
-                    } else if (user.sex == 'woman') {
+                    } else if ('woman' == user.sex || 'women' == user.sex) {
                         user.sex = '女'
                     }
                 }
