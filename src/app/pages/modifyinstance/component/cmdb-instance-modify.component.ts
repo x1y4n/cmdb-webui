@@ -427,4 +427,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         }
        
     }    
+    sildeDown() {
+        
+    }
 }

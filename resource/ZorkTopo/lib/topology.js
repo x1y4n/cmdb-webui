@@ -1556,6 +1556,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         this.autoLayouterType = 'round';
         this.tree = new Tree(this.box);
         this.sheet = new PropertySheet(this.box);
+        // this.network.setMinZoom(0.01)
         this.toolbar = document.createElement('div');
         this.isInit = false;
         this.viewModeBtns = new Array();
