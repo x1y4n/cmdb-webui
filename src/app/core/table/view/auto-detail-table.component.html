@@ -7,7 +7,7 @@
     </thead>
     <tbody>
         <tr *ngFor='let data of tableData;let i=index' class='odd gradeX' (click)='selectRow(data)'>
-            <td *ngFor='let h of th'>{{data[h.param]}}</td>
+            <td *ngFor='let h of th' [title]='data[h.param]'>{{data[h.param]}}</td>
         </tr>
     </tbody>
 </table>

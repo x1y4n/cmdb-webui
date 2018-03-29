@@ -44,10 +44,7 @@ import "./assets/ZorkTopo/css/base.css"
 import "./assets/global/plugins/jstree/dist/themes/default/style.min.css"
 import "./assets/global/plugins/bootstrap-sweetalert/sweetalert.css"
 import "./assets/global/plugins/codemirror/lib/codemirror.css"
-import "./assets/global/plugins/codemirror/theme/neat.css"
 import "./assets/global/plugins/codemirror/theme/ambiance.css"
-import "./assets/global/plugins/codemirror/theme/material.css"
-import "./assets/global/plugins/codemirror/theme/neo.css"
 
 
 

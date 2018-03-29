@@ -39,9 +39,9 @@
                         <td>{{task.createUser}}</td>
                         <td>{{task.createTime}}</td>
                         <td>{{task.state==1?'启动':'停止'}}</td>
-                        <td>
-                            <a *ngIf='task.state==0' (click)='start(task.findInstanceID)'>启动</a>
-                            <a *ngIf='task.state==1' (click)='stop(task.findInstanceID)'>停止</a>
+                        <td style="padding:0px">
+                            <a *ngIf='task.state==0' class="btn edit-btn" style='margin-top: 5px;padding:4px' (click)='start(task.findInstanceID)'>启动</a>
+                            <a *ngIf='task.state==1' class="btn delete-btn" style='margin-top: 5px;padding:4px' (click)='stop(task.findInstanceID)'>停止</a>
                         </td>
                     </tr>
                 </tbody>

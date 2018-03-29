@@ -21,7 +21,7 @@
             </td>
             <!-- <td>{{i+1}}</td> -->
             <ng-container *ngFor='let h of th'>
-                <td>{{data[h.param]}}</td>
+                <td [title]='data[h.param]'>{{data[h.param]}}</td>
             </ng-container>
         </tr>
     </tbody>

@@ -167,7 +167,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     // this.keywords = ''
-                    if (data.data == []) {
+                    if (data.data.resultSet.length == 0) {
                         toastr["warning"]('无匹配实例信息', "提示：");
                     }
                     this.totalPage = data['data'].pageCount

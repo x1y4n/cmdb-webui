@@ -1711,7 +1711,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let param = 'keyword=' + this.insKeyword
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
-                if (data.data == []) {
+                if (data.data.resultSet.length == 0) {
                     toastr["warning"]('无匹配实例信息', "提示：");
                 }
                 this.moduleInst = data['data']
