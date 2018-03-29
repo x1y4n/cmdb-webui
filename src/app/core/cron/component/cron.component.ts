@@ -33,6 +33,8 @@ export class CronComponent implements OnInit, OnDestroy {
             curThis.cronChange.emit(curThis.schedule)
             $('#ifm').css('height', '0px')
             $('#cron').css('height', '0px')
+            let ifm = $('#ifm');
+            ifm.src = "";
         });
 
     }
@@ -46,7 +48,7 @@ export class CronComponent implements OnInit, OnDestroy {
 
     ngOnDestroy() {
         //把iframe指向空白页面，这样可以释放大部分内存。 
-        $('iframe').src = 'about:blank';
+        $('#ifm').src = 'about:blank';
         //     try {
         //         $('iframe').contentWindow.document.write('');
         //         $('iframe').contentWindow.document.clear();

@@ -428,6 +428,7 @@ export class CmdbAuthorityComponent implements OnChanges {
                 swal("保存成功", "", "success");
                 this.getRoleData()
                 $('#newOrEditRole').modal('hide')
+                this.selectRole = JSON.parse(JSON.stringify(this.saveNewOrEditRole))
                 this.getInfoInRole(this.selectRole)
             } else {
                 swal("保存失败", data.message, "error")
@@ -563,6 +564,7 @@ export class CmdbAuthorityComponent implements OnChanges {
         } else {
             url = 'authorityLabel/modifyLabelGroup.do?'
         }
+        // this.selectTab = this.saveNewOrEditTab
         this.CmdbService.postDataByFullUrl(url, 'labelGroupInfo=' + JSON.stringify(this.saveNewOrEditTab)).subscribe(data => {
             if (data['code'] == '000000') {
                 swal("保存成功", "", "success");

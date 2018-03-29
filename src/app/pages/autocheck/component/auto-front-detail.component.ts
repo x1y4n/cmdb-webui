@@ -131,7 +131,7 @@ export class AutoFrontDetailComponent implements OnInit {
             this.selectShell.description = taskInfo['description']
             this.selectShell.groupInfo = taskInfo['findType']
             this.selectShell.id = taskInfo['scriptID']
-            this.selectShell.timeOut = taskInfo['timeOut']
+            this.selectShell.timeout = taskInfo['timeout']
             taskInfo['inputParamArr'] === null ? this.selectShellInfo.args = [] : this.selectShellInfo.args = taskInfo['inputParamArr']
             taskInfo['outputParamArr'] === null ? this.selectShellInfo.outputArgs = [] : this.selectShellInfo.outputArgs = taskInfo['outputParamArr']
             this.cronTime = taskInfo['runTime']
@@ -239,7 +239,18 @@ export class AutoFrontDetailComponent implements OnInit {
         let param = 'groupInfo=' + this.groupInfo
         this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
+                // if (!this.selectShell.id || this.selectShell.id == '') {
+                //     this.allShellData = data.data
+                // } else {
+                //     for (let script of data.data) {
+                //         if (script.id == this.selectShell.id) {
+                //             script.select = true
+                //         } else {
+                //             script.select = false
+                //         }
+                //     }
                 this.allShellData = data.data
+                // }
             }
         })
     }
@@ -255,6 +266,7 @@ export class AutoFrontDetailComponent implements OnInit {
     // 脚本预览
     preview(shell: any) {
         this.shellPreview = shell;
+      
     }
     // 获取 搜索脚本列表
     searchShell() {
