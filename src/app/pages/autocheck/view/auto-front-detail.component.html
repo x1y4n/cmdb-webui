@@ -11,16 +11,16 @@
         <div *ngIf='stepInd==0'>
             <!-- 脚本信息 -->
             <div class="row">
-                <div class="col-lg-12 col-md-12 col-sm-12" style="margin-bottom:14px">
-                    <button type="button" (click)='preview(selectShell)' class="push-btn" data-toggle="modal" data-target="#preview" style="display:inline-block">预览脚本 </button>
-                    <button type="button" (click)='searchShell()' class="pass-btn" data-toggle="modal" data-target="#chooseShell" style="display:inline-block">选择脚本 </button>
-                    <button type="button" class="edit-btn" style="display:inline-block">脚本库 </button>
-                </div>
-                <div class="col-lg-5 col-md-5 col-sm-6" style="margin-bottom:14px">脚本名称：
+                <div class="col-lg-4 col-md-4 col-sm-6" style="margin-bottom:14px">脚本名称：
                     <span>{{selectShell.name}}</span>
                 </div>
-                <div class="col-lg-5 col-md-5 col-sm-6" style="margin-bottom:14px">脚本类型：
+                <div class="col-lg-4 col-md-4 col-sm-6" style="margin-bottom:14px">脚本类型：
                     <span>{{selectShell.type}}</span>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:14px">
+                    <button type="button" (click)='searchShell()' class="pass-btn" data-toggle="modal" data-target="#chooseShell" style="display:inline-block">选择脚本 </button>
+                    <button type="button" (click)='preview(selectShell)' class="push-btn" data-toggle="modal" data-target="#preview" style="display:inline-block">预览脚本 </button>
+                    <button type="button" class="edit-btn" style="display:inline-block">脚本库 </button>
                 </div>
                 <div class="col-lg-12 col-md-12 col-sm-12" style="margin-bottom:14px">脚本描述：
                     <span>{{selectShell.description}}</span>
@@ -103,7 +103,7 @@
                             <td [title]='row.actionTime'>{{row.actionTime}}</td>
                             <td [title]='row.actionTime'>
                                 <img [src]="row.result=='success'?'../../../../../src/assets/img/lm/chenggong.png':'../../../../../src/assets/img/lm/wrong.png'"
-                                    style="width:6%" />
+                                    style="width:16%" />
                             </td>
                         </tr>
                     </tbody>
