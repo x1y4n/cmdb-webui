@@ -207,18 +207,18 @@
         <table class="table table-hover" style="table-layout:fixed">
           <thead>
             <tr style="background-color:#f9f9f9">
-              <th style="text-align: center; width:5%" *ngIf="sel==3" >
+              <!-- <th style="text-align: center; width:5%" *ngIf="sel==3" >
                 <label class="rememberme check mt-checkbox ">
                   <input type="checkbox" name="remember" />
                   <span></span>
                 </label>
-              </th>
+              </th> -->
               <th style="text-align: center;width:8%">序号</th>
               <th *ngIf="sel==2 || sel==1" style="text-align: center;width:15%">实例名称</th>
               <th  *ngIf="sel==3" style="text-align: center;width:10%">成员名称</th>
               <th *ngIf="sel==3" style="text-align: center;width:10%">状态</th>
               <th *ngIf="sel==2 || sel==1" style="text-align: center; width:10%">模型名称</th>
-              <th *ngIf="sel==3" style="text-align: center; width:10%">行为</th> 
+              <th *ngIf="sel==3" style="text-align: center; width:15%">行为</th> 
               <th style="text-align: center;width:10%">操作者</th>
               <th style="text-align: center;width:17%">提交时间</th>
               <th style="text-align: center;width:17%" *ngIf="sel==2 || sel==1">内容</th>
@@ -228,19 +228,19 @@
           </thead>
           <tbody>
             <tr style="background-color:#fff" *ngFor="let item of stateList, let i = index">
-              <td style="text-align: center;" *ngIf="sel==3">
+              <!-- <td style="text-align: center;" *ngIf="sel==3">
                 <label class="rememberme check mt-checkbox ">
                   <input type="checkbox" name="remember" />
                   <span></span>
                 </label>
-              </td>
+              </td> -->
               <td style="text-align: center;">{{(i+1)+(currentPage-1)*10}}</td>
               <!-- <td *ngIf="sel==3"  style="text-align: center;">{{item.memberName}}</td> -->
                 <td  *ngIf="sel==1 || sel==2" [title]="item.instanceName" style="text-align: center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">{{item.instanceName}}</td>
                 <td *ngIf="sel==3"  style="text-align: center;">{{item.memberName}}</td>
                 <td  *ngIf="sel==3" style="text-align: center;">{{item.state}}</td>
                 <td *ngIf="sel==2 || sel==1" [title]="item.configName" style="text-align: center;text-align: center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">{{item.configName}}</td>
-                <td *ngIf="sel==3" style="text-align:center" >{{item.action}}</td>
+                <td *ngIf="sel==3" class="no-show-all" title="{{item.action}}{{item.maintainGroupName}}" style="text-align:center" >{{item.action}}{{item.maintainGroupName}}</td>
               <td style="text-align: center;">{{item.userName}}</td>
               <td style="text-align: center;" [title]="item.time" style="text-align: center;text-align: center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">{{item.time}}</td>
               <td *ngIf="sel==2" style="text-align: center;">{{item.content}}</td>

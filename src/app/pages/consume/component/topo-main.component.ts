@@ -118,12 +118,13 @@ export class TopoMainComponent implements OnInit {
         let ngthis = this;
         //判断是否可提交
         this.topoDiscription = this.topoDiscription || ""
-        if(!this.topoName){
+        if(!this.topoName || this.topoName.trim() == ""){
             this.isSubmit = 1;
          
         }else{
             this.isSubmit = 0;
         }
+        console.log(this.topoName.trim() == "", !this.topoName, this.isSubmit)
         //可提交
         if(this.isSubmit == 0){
             document.getElementById("top_close").click();

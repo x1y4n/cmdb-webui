@@ -78,7 +78,7 @@
                 <tr style="background-color:#eaeaea">
                     <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input type="checkbox" class="checkboxes-whole" (change)='checkRow("all", -1)' [value]="" />
+                            <input type="checkbox" class="checkboxes-whole" (change)='checkAllRow("all", -1)' [value]="" />
                             <span></span>
                         </label>
                     </td>

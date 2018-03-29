@@ -48,6 +48,11 @@ declare let $: any;
         .table-content>thead>tr>th,.table-content>tbody>tr>td{
             font-size:12px;
         }
+        .no-show-all{
+            overflow:hidden;
+            white-space:nowrap;
+            text-overflow:ellipsis;
+        }
         `
     ]
 
@@ -458,6 +463,9 @@ export class CmdbMaintainContentComponent implements OnInit {
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.stateList = data.data.resultSet;
+                if(this.sel == 3) {
+                    this.getMaintainGroupName(this.stateList);
+                }
                 var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
                 this.endPage = this.pageLength = pageNum;
                 this.pageSize = data.pageSize
@@ -465,6 +473,17 @@ export class CmdbMaintainContentComponent implements OnInit {
             } else {
                 // toastr["error"](data['message'], "维护组管理")
             }
+        })
+    }
+
+    getMaintainGroupName(data: Array<any>) {
+        let url = "maintainGroup/getMaintainGroupList.do?"
+        let param = ""
+        data.forEach(v => {
+            param = "maintainGroupID=" + v.maintainGroupID
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(info => {
+                v['maintainGroupName'] = info.data.resultSet[0].groupName
+            })
         })
     }
 

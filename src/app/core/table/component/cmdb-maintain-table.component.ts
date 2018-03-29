@@ -620,12 +620,22 @@ export class CmdbMaintainTableComponent implements OnInit {
     checked: boolean = false;
     //移交选中的row
     checkRow(instanceID: any, i: number) {
+        // this.checked = !this.checked;
         this.selmtIDs(instanceID, i)
-        
+        console.log(this.selmtID, instanceID)
     }
     checkAllRow(instanceID: any, i: number) {
         if(instanceID == "all") {
             this.checked = !this.checked;
+            // console.log(this.data)
+            if(this.checked) {
+                // console.log(this.data)
+                this.data.forEach((v:any) => {
+                    this.selmtID.push(v.InstanceID)
+                })
+            }else {
+                this.selmtID = [];
+            }
         }
     }
     //获取待移交id arr
@@ -749,7 +759,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                         type: 'POST',
                         xhrFields:{withCredentials:true},
                         url:config.webServer+'consumeGraph/getCurInstanceRelation.do',
-                        data:{"moduleID":moduleID,"instanceID":instanceID,"num":1,"derection":"up"},
+                        data:{"moduleID":moduleID,"instanceID":instanceID,"num":1,"derection":"all"},
                         success:function(data: any){
                             if(data.code=="000000"){
                                 let returnJson = data.data;
