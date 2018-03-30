@@ -771,15 +771,30 @@ demo.Util = {
             }
         });
     },
-    createLoadingImg(eleID, self) {
-        var div = document.createElement("div");
-        div.class = "loading-img";
-        $(div).css({
-            "width": "97%",
-            "height": "68%",
-            "backgroundColor": "rgba(0, 0, 0, 0.2)",
-            "position": "fixed"
-        })
+    createLoadingImg(eleID, self, isShow) {
+            var div = document.createElement("div");
+            $(div).addClass("loading-img");
+            $(div).css({
+                // "width": "97%",
+                "height": "900px",
+                "width": "400px",
+
+                // "backgroundColor": "rgba(0, 0, 0, 0.08)",
+                "position": "absolute",
+                "top": "50%",
+                "left": "50%",
+                "transform": "translate(-50%, -50%)",
+                "display": isShow
+            })
+            var img = '<div class="loader">'
+            for(var i = 0; i < 8; i++) {
+                img += "<div class='side'></div>"
+            }
+            img += "</div>"
+            $(div).html(img)
+            $(eleID).append(div)
+        
+       
     },
     _checkAndFilter: function (elements) {
         if (!elements || elements.length == 0) {
@@ -2282,9 +2297,8 @@ twaver.Util.ext('TopologyEditor', Object, {
     saveTopology: function (){
         
         var that = this;
-        
-           
         var json = this.moveElementsToCenter();
+        // var json = new twaver.JsonSerializer(that.box).serialize();
         var consumeGraphID = that.params.divId;
         $.ajax({
             type: 'POST',
@@ -2428,21 +2442,25 @@ twaver.Util.ext('TopologyEditor', Object, {
             url:config.webServer+'consumeGraph/getCurInstanceRelation.do',
             data:{"moduleID":moduleID,"instanceID":instanceID,"num":num,"derection":derection,"topologyJson":topologyJson},
             beforeSend: function( xhr ) {
-                console.log(new Date().getTime())
+                console.log($("#moduleRelationshipDiv .loading-img"))
+                if($("#moduleRelationshipDiv .loading-img").length !== 0) {
+                    $("#moduleRelationshipDiv .loading-img").show()
+                }else {
+                    if( $("#moduleRelationshipDiv").length !==0 ) {
+                        demo.Util.createLoadingImg("#moduleRelationshipDiv", self, "block");
+                    }else {
+                        var consumeDiv = $("#leftPane").next();
+                        demo.Util.createLoadingImg(consumeDiv, self, "block");
+                    }
+                    
+                }
+                
             },
             success:function(data){
                 if(data.code=="000000"){
                     var autoLayouterTemp = self.formateData(data.data, self, topologyJson);
                     if(self.params.viewType == "viewInstance") {
                             var datas = JSON.parse(new twaver.JsonSerializer(self.box).serialize());
-                            // for(var i=0;i<data.data.length;i++){
-                            //     var str = "id= " + data.data[i].id + "," + "class:twaver.Node";                                
-                            //     if(data.data[i].element!='link'){
-                            //         if(imageString.indexOf(str) > -1) {
-                            //             data.data[i] = {}
-                            //         }
-                            //     }
-                            // }
                             self.viewInstanceLayout(num, data.data, topologyJson, curInstanceID)
                     }
                     self.moveElementsToCenter()
@@ -2452,7 +2470,22 @@ twaver.Util.ext('TopologyEditor', Object, {
                    
             },
             complete: function( xhr ) {
-                console.log(new Date().getTime())
+                console.log($("#moduleRelationshipDiv .loading-img"))
+                if($(".loading-img").length !== 0) {
+                    if( $("#moduleRelationshipDiv").length !==0 ) {
+                        $("#moduleRelationshipDiv .loading-img").hide()
+                    }else {
+                        var consumeDiv = $("#leftPane").next();
+                        consumeDiv.find(".loading-img").hide()
+                    }
+                }else {
+                    if( $("#moduleRelationshipDiv").length !==0 ) {
+                        demo.Util.createLoadingImg("#moduleRelationshipDiv", self, "none");
+                    }else {
+                        var consumeDiv = $("#leftPane").next()[0];
+                        consumeDiv.find(".loading-img").hide()
+                    }
+                }
             },
             dataType:'json'
         }) 
@@ -2483,7 +2516,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             link.setStyle('arrow.to.width', 12);
             link.setStyle('arrow.to.height', 5);
             link.setStyle('curve_type', 'bundle');
-            link.setStyle('link.bundle.expanded', true);
+            link.setStyle('link.bundle.expanded', false);
             link.setStyle('link.bundle.gap', 10);
             link.setStyle('link.color', 'black');
             // link.setToolTip(item.limitCoditionName);
@@ -2493,6 +2526,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             // link.setStyle('link.color', 'twaver.Util.randomColor()');
             // link.setStyle('link.flow.color', 'white');
             link.setClient('network',self.network);
+            
             // link.playAnimate(3000,0);
             if (item.arrow) {
                 if (item.arrow == "10" || item.arrow == "11") link.setStyle('arrow.from', true);
@@ -2600,6 +2634,8 @@ twaver.Util.ext('TopologyEditor', Object, {
         demo.Util.addToogleButton(this.toolbar, 'doAlign', 'doAlign', self);
         //Auto layout
         demo.Util.addToogleButton(this.toolbar, 'autoLayout', 'autoLayout', self);
+
+        
         //Undo/Redo
         var undoManager = this.box.getUndoManager();
         undoManager.setEnabled(true);
@@ -2637,7 +2673,9 @@ twaver.Util.ext('TopologyEditor', Object, {
         //Change Link Pattern
         demo.Util.addToogleButton(this.toolbar, 'changeLinkPattern', 'changeLinkPattern', self);
 
-        setTimeout(() => { demo.Util.addDbButton(this.toolbar, self) }, 800)
+        setTimeout(() => { demo.Util.addDbButton(this.toolbar, self) }, 0)
+
+        console.log(demo.Util.createLoadingImg("#moduleRelationshipDiv", self, "block"))
 
         console.log(this.toolbar)
 
