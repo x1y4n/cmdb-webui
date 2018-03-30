@@ -30,5 +30,6 @@ html:fullscreen {
 .navMenu>li>ul.instanceImgUl li>a { display: block; padding: 0px;  font-size: 16px; line-height: 36px; color: #ABB1B7; clear: both; }
 .navMenu>li>ul.instanceImgUl li>a.active, .navMenu>li>ul.instanceImgUl li>a:hover, .navMenu>li>ul.instanceImgUl>li.active >a {padding: 0px;  color: rgba(0,0,0,0.50); }
 .navMenu .showMoreList {list-style: none; background: none;  width:200px; height:28px; margin: 10px 0 0 0; padding: 4px; text-align:center; font-size: 14px; color: #ABB1B7; }
+
 /*---------------------*/
 
