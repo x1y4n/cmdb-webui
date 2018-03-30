@@ -350,6 +350,7 @@ export class CmdbAuthorityComponent implements OnChanges {
                 return
             }
             this.newOrEditRoleState = '编辑'
+            console.log(this.selectRole)
             $('#newOrEditRole').modal('show')
             this.saveNewOrEditRole['roleID'] = this.selectRole.roleID
             this.saveNewOrEditRole['comment'] = this.selectRole.comment
@@ -429,6 +430,7 @@ export class CmdbAuthorityComponent implements OnChanges {
                 this.getRoleData()
                 $('#newOrEditRole').modal('hide')
                 this.selectRole = JSON.parse(JSON.stringify(this.saveNewOrEditRole))
+                console.log(this.selectRole)
                 this.getInfoInRole(this.selectRole)
             } else {
                 swal("保存失败", data.message, "error")

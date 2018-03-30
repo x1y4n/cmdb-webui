@@ -48,17 +48,17 @@
             <div style="position:relative">
                 <form style="width:250px;float:left;position: relative;top: -5px;">
                     <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                        <input maxlength="15" [(ngModel)]='keyword' type="text" name="searchMachine" (keyup)='empty($event)' (keyup.enter)='searchMachine()'
+                        <input maxlength="15" [(ngModel)]='keyword' type="text" name="searchMachine" (keyup)='empty($event)' (keyup.enter)='searchMachByKey()'
                             class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
                             placeholder="请输入机器信息">
-                        <span (click)='searchMachine()' class="input-group-addon input-circle-right">
+                        <span (click)='searchMachByKey()' class="input-group-addon input-circle-right">
                             <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
                         </span>
                     </div>
                 </form>
                 <div style="float: left;margin-left: 120px;">
                     <single-search [width]="'220px'" [textPosition]="'10px'" [data]='machineGroup' [tit]="'请选择机器分组'" [param2]="'maintainGroupID'"
-                        [doFlag]='doFlag' [selectedDate]="'全部分组'" [param1]="'groupName'" (dataSubmit)='searchMachine($event)'></single-search>
+                        [doFlag]='doFlag' [selectedDate]="selMachGp" [param1]="'groupName'" (dataSubmit)='changeMachineGp($event)'></single-search>
                 </div>
                 <div style="width:20%;float: right;" (mouseleave)='showMachine=false'>
                     <button style="float:right" type="button" (mouseenter)='viewMachine()' class="push-btn">已选择机器</button>

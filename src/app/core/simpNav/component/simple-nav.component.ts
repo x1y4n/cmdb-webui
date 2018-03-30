@@ -57,6 +57,11 @@ export class SimpleNavComponent implements OnChanges {
         this.par1 = this.params[0]//name
         this.par2 = this.params[1] //id
         if (this.selRow != {}) {
+            for (let data of this.datas) {
+                if (data[this.par2] == this.selRow[this.par2]) {
+                    this.selRow = data
+                }
+            }
             this.selLiChange.emit(this.selRow)
         }
     }

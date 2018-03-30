@@ -53,6 +53,7 @@ export class AutoFrontDetailComponent implements OnInit {
     //所有维护组 即机器分组
     machineGroup: Array<any> = []
     //选中机器分组
+    selMachGp: string = '全部分组'
     machineGp: string = '0'
     //所有机器列表
     machineData: Array<any> = []
@@ -169,6 +170,11 @@ export class AutoFrontDetailComponent implements OnInit {
                 toastr["warning"]('请选择执行的脚本', "提示：");
                 return
             }
+            for (let gp of this.machineGroup) {
+                if (gp['maintainGroupID'] == this.machineGp) {
+                    this.selMachGp = gp.groupName
+                }
+            }
         } else if (id == 1) {
             //保存并提交
             if (!this.selectMachine || JSON.stringify(this.selectMachine) == '{}') {
@@ -266,7 +272,7 @@ export class AutoFrontDetailComponent implements OnInit {
     // 脚本预览
     preview(shell: any) {
         this.shellPreview = shell;
-      
+
     }
     // 获取 搜索脚本列表
     searchShell() {
@@ -288,9 +294,25 @@ export class AutoFrontDetailComponent implements OnInit {
     // 第一步执行规则结束
 
     // 第二步选择机器开始
+    //机器分组改变
+    changeMachineGp(maintainGroupID: string) {
+        this.selectPage = 1
+        this.searchMachine(maintainGroupID)
+    }
+    //关键字改变
+    searchMachByKey() {
+        this.selectPage = 1
+        this.searchMachine()
+    }
     // 第二步查询 搜索机器列表
     searchMachine(maintainGroupID?: string) {
-        maintainGroupID == undefined ? this.machineGp = '0' : this.machineGp = maintainGroupID
+        if (maintainGroupID == undefined) {
+            if (this.machineGp == undefined) {
+                this.machineGp = '0'
+            }
+        } else {
+            this.machineGp = maintainGroupID
+        }
         let selectMachine: Array<any> = []
         selectMachine = this.selectMachine // 保存记录
         console.log(maintainGroupID)
@@ -324,7 +346,7 @@ export class AutoFrontDetailComponent implements OnInit {
     //清空搜索框
     empty(event: any) {
         if (event.keyCode == '8' && this.keyword == '') {
-            this.searchMachine()
+            this.searchMachByKey()
         }
     }
     //获取所有机器分组 即维护组
