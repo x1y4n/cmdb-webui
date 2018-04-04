@@ -40,7 +40,7 @@
             <hr/>
             <div class="param-rule">
                 <span style="display:block;margin-bottom:10px">运行规则：</span>
-                <cron (cronChange)='cronTime=$event' [schedule]='cronTime'></cron>
+                <cron (cronChange)='cronTime=$event' [timingExpression]='cronTime'></cron>
             </div>
         </div>
         <!-- 第二步 -->
