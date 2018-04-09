@@ -229,10 +229,6 @@ export class AutoFrontDetailComponent implements OnInit {
 
     // 上一步
     preStep(ind?: number) {
-        if (ind == 1) {
-            //返回上一步时带出storage中时间
-            this.cronTime = sessionStorage['cronTime']
-        }
         this.stepInd -= 1
     }
 
