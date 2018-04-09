@@ -40,7 +40,7 @@
             <hr/>
             <div class="param-rule">
                 <span style="display:block;margin-bottom:10px">运行规则：</span>
-                <cron (cronChange)='cronTime=$event' [schedule]='cronTime'></cron>
+                <cron (cronChange)='cronTime=$event' [timingExpression]='cronTime'></cron>
             </div>
         </div>
         <!-- 第二步 -->
@@ -114,8 +114,8 @@
 
         <button *ngIf='stepInd==0' type="button" routerLink='../../auto-frontpage' class="cancel-btn">取消 </button>
         <button *ngIf='stepInd!=2&&stepInd!=1' type="button" (click)='nextStep(0)' class="new-btn">下一步 </button>
-        <button *ngIf='stepInd==1' type="button" (click)='nextStep(1)' class="new-btn">保存并提交 </button>
         <button *ngIf='stepInd!=0' type="button" (click)='preStep(1)' class="new-btn">上一步 </button>
+        <button *ngIf='stepInd==1' type="button" (click)='nextStep(1)' class="new-btn">保存并提交 </button>
         <button *ngIf='stepInd==2' type="button" (click)='finish()' routerLink='../../auto-frontpage' class="template-btn">完成 </button>
     </div>
 </div>
