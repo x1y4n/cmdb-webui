@@ -1,11 +1,11 @@
 
 <!--<div class="row">-->
-	<div *ngIf="type=='small'" class="col-md-12" style="height:95%;margin-bottom:2%;">
+	<div  *ngIf="type=='small'" class="col-md-12" style="height:95%;margin-bottom:2%;">
 
 		<div class="col-md-12 topo-pic-box" [style.borderColor]="bgColor" [style.width.px]="width" style="position:absolute;left:50%;transform:translateX(-50%);height:89%; margin:3% 0;border:1px solid #F78459; padding:0px; background-color: white; border-radius:50% !important; "  id='{{id}}' (click)="changeSelectedModule()">
 		</div>
 	</div>
-	<div *ngIf="type!='small'" class="col-md-12" style="height:95%; padding:0;">
+	<div id="topologyRelation" *ngIf="type!='small'" class="col-md-12" style="height:95%; padding:0;">
 		
 		<div class="col-md-12 twaver-node" style="height:100%; padding:0px; background-color: white;"  id='{{id}}' (dblclick)="bdlchangeSelectedModule()" (click)="changeSelectedModule()">
 		</div>

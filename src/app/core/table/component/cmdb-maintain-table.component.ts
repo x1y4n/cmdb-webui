@@ -484,6 +484,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //分页
     pageChange(selectPage: any) {
+        
         this.selectedInstanceList = [];
         if (selectPage == undefined) {
             this.selectPage = 1
@@ -491,6 +492,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.selectPage = Number(selectPage);
         }
         this.getInstanceListByGroupID();
+        this.selectAll = false;
     }
     //取得所有表头给子组件
     getAllRow() {
@@ -622,21 +624,47 @@ export class CmdbMaintainTableComponent implements OnInit {
     checkRow(instanceID: any, i: number) {
         // this.checked = !this.checked;
         this.selmtIDs(instanceID, i)
-        console.log(this.selmtID, instanceID)
+        // console.log(this.selmtID, instanceID)
+        console.log("单行是你",instanceID, i)
     }
-    checkAllRow(instanceID: any, i: number) {
-        if(instanceID == "all") {
-            this.checked = !this.checked;
-            // console.log(this.data)
-            if(this.checked) {
-                // console.log(this.data)
-                this.data.forEach((v:any) => {
-                    this.selmtID.push(v.InstanceID)
-                })
-            }else {
-                this.selmtID = [];
-            }
+
+    selectAll: boolean = false;
+    checkAllRow(state: any, i: number) {
+        // console.log(this.data)
+        if(state) {
+            this.selectedData.forEach( (v: any) => {
+                v.checked = true;
+                // this.selmtID.push(v.InstanceID);
+                
+            })
+            this.data.forEach(v => {
+                this.selmtID.push(v.InstanceID);
+                this.selectedInstanceList.push({instanceName: v.名称, instanceID: v.instanceID})
+            })
+        }else {
+            this.selectedData.forEach(v => {
+                v.checked = false;
+            })
+            this.selmtID = [];
+            this.selectedInstanceList = []
         }
+
+        // if(state== "all") {
+        //     this.checked = !this.checked;
+        //     // console.log(this.data)
+        //     if(this.checked) {
+        //         console.log("woshi list", this.data)
+        //         this.data.forEach((v:any) => {
+        //             console.log(v.名称)
+        //             this.selmtID.push(v.InstanceID);
+        //             this.selectedInstanceList.push({instanceName: v.名称, instanceID: v.instanceID})
+        //         })
+        //     }else {
+        //         this.selmtID = [];
+        //         this.selectedInstanceList = []
+        //     }
+        // }
+        console.log(this.selectedInstanceList, this.selmtID)
     }
     //获取待移交id arr
     selmtIDs(id: string, index: number) {

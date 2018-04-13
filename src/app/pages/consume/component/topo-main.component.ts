@@ -6,13 +6,14 @@ declare var $: any;
 declare var config: any;
 declare var toastr:any;
 declare var swal: any;
+declare var Loading: any;
 @Component({
     
     selector: 'topo-main',
     templateUrl: './../view/topo-main.component.html',
     styleUrls: ['./style.css']
 })
-export class TopoMainComponent implements OnInit {
+export class TopoMainComponent implements OnInit, AfterViewInit {
     @Input()
     topoGraphSelected: any;
     indicator: any;
@@ -44,6 +45,10 @@ export class TopoMainComponent implements OnInit {
 
     whichSel: number = 1;
 
+    delayShow: boolean;
+
+    loading: any = new Loading()
+
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
 
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
@@ -58,6 +63,7 @@ export class TopoMainComponent implements OnInit {
         this.selected = 1;
         this.level = 1;
         this.deleted = false;
+        this.delayShow = false;
         // this.getWidth(this.width)
         this.getConsumeGraphList();
         // this.getMaintainGroupList()
@@ -69,6 +75,18 @@ export class TopoMainComponent implements OnInit {
                 // 这里处理页面变化时的操作
                 this.pageHeight = document.documentElement.clientHeight - 80
             });
+    }
+
+    ngAfterViewInit() {
+        this.loadingFun();
+        console.log(new Date().getTime())
+    }    
+
+    loadingFun() {
+        this.loading.init({
+            target: ".consume-topo-list"
+        })
+        this.loading.start()
     }
 
     //点击小拓扑图展示拓扑图明细
@@ -95,9 +113,16 @@ export class TopoMainComponent implements OnInit {
                 url: config.webServer+'consumeGraph/getConsumeGraphList.do',
                 data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":pageNum },
                 success: function (data:any) {
+                        ngthis.delayShow = true;
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                         ngthis.totalNumber = data.data.resultCount;
                         ngthis.topoGraphs = data.data.resultSet;
+                },
+                complete: function() {
+                    if(document.querySelector(".ui-loading")) {
+                        ngthis.loading.stop();
+                    }
+                    console.log(new Date().getTime())
                 },
                 dataType: 'json'
             });
@@ -173,12 +198,14 @@ export class TopoMainComponent implements OnInit {
 
     //切换tab
     showOrNot(state: number) {
+        this.delayShow = false;
         this.currentPage = 1;
         this.selected = state;
         this.level = state;
         if(state !== 2) {
             this.whichSel = 1;
         }
+        this.loadingFun();
         this.getConsumeGraphList();
     }
    
@@ -317,6 +344,7 @@ export class TopoMainComponent implements OnInit {
     
     
     ngOnChanges(){
+
     }   
 
 
@@ -334,6 +362,11 @@ export class TopoMainComponent implements OnInit {
                 ngthis.endPage = ngthis.pageLength = data.data.pageCount;
                 ngthis.totalNumber = data.data.resultCount;
                 ngthis.maintainGroupList = data.data;
+            },
+            complete: function() {
+                if(document.querySelector(".ui-loading")) {
+                    ngthis.loading.stop();
+                }
             },
             dataType: 'json'
         })
@@ -363,6 +396,7 @@ export class TopoMainComponent implements OnInit {
             data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":2,"isDeleted":ngthis.deleted,"pageSize":8,"groupID":id },
             success: function (data:any) {
                 if(data.data.code="000000"){
+                    
                     if(data.data.pageCount == 0) {
                         ngthis.endPage = ngthis.pageLength = 1;
                     }else {

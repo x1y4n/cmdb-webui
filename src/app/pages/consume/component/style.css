@@ -6,7 +6,6 @@
 .user-message li {
     text-align: center;
     list-style: none;
-    cursor: pointer;
 }
 p{
     margin: 10px 0; 

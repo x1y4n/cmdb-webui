@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Injectable, OnChanges, EventEmitter, Output } from '@angular/core';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
+// import {trigger, state, style, animate, transition } from '@angular/animations';
 declare let toastr: any;
 declare let swal: any;
 declare let $: any;
@@ -54,11 +55,25 @@ declare let $: any;
             text-overflow:ellipsis;
         }
         `
-    ]
+    ],
 
+    // animations: [
+    //     trigger('heroState', [
+    //         state('inactive', style({
+    //             backgroundColor: '#eee',
+    //             transform: 'scale(1)'
+    //         })),
+    //         state('active',   style({
+    //             backgroundColor: '#cfd8dc',
+    //             transform: 'scale(1.1)'
+    //         })),
+    //         transition('inactive => active', animate('100ms ease-in')),
+    //         transition('active => inactive', animate('100ms ease-out'))
+    //     ])
+    // ]
 })
 
-export class CmdbMaintainContentComponent implements OnInit {
+export class CmdbMaintainContentComponent implements OnInit, OnChanges {
 
     @Input()
     selected: number;
@@ -102,8 +117,6 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     showOrNot: number;
 
-    sourceName: string;
-
     groupList: Array<any>;
 
     paramId: Array<any> = [];
@@ -145,26 +158,38 @@ export class CmdbMaintainContentComponent implements OnInit {
     }
     //初始化界面数据
     ngOnInit() {
-
-        this.chooseTitle = "按照维护组进行筛选";
         this.displayList = false;
         this.selectAll = 0;
         this.currentPage = 1;
         
-        this.getActiveGroup()
+        // console.log("我是维护组的列表", this.maintainGroups)
+        // this.getActiveGroup()
+        console.log("ngOnInit")
     }
 
     ngOnChanges() {
+        console.log("ngOnChanges")
         this.getActiveGroup()
+        
     }
+
+    selectedMaintainGroup(event: any) {
+        console.log(event)
+        if(event == -999) {
+            // this.chooseTitle = "全部"
+            this.getChooseList(event)
+        }else {
+            this.getChooseList(event.maintainGroupID, event.groupName)
+        }
+       
+    }
+
 
     getActiveGroup() {
         this.currentPage = 1;
-        this.chooseTitle = "按照维护组进行筛选";
         this.getDropDownList()
         
         if (this.selected == 3) {
-            this.activeTitle = "按照维护组进行筛选"
             this.chooseActive(this.sel);
         }
     }
@@ -181,57 +206,99 @@ export class CmdbMaintainContentComponent implements OnInit {
         }
     }
 
-
     getDropDownList() {
-        let url = "maintainGroup/getMaintainGroupList.do?pageSize=9999"
-        if (this.selected) {
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    if (this.selected == 2) {
-                        let arr = data.data.resultSet
-                        this.groupList = arr.filter(function (v: any, i: number) {
-                            return v.isReviewer == true;
-                        })
-                        this.maintainGroupID = this.allgroupListID(this.groupList);
-                        this.getGroupList(this.maintainGroupID);
-                    }
-                    if (this.selected == 3) {
-                        let arr = data.data.resultSet
-                        if (this.sel == 1 || this.sel == 2) {
-                            this.groupList = arr.filter(function (v: any, i: number) {
-                                return v.inThisGroup == true;
-                            })
-                        } else if (this.sel == 3) {
-                            this.groupList = arr.filter(function (v: any, i: number) {
-                                return v.isReviewer == true;
-                            })
-                        }
-
-
-                        this.maintainGroupID = this.allgroupListID(this.groupList);
-                        this.getActiveList();
-                    }
-                    if (this.groupID != -999) {
-                        for (let item of this.groupList) {
-                            if (this.groupID == item.maintainGroupID) {
-                                this.getChooseList(this.groupID, item.groupName);
-                                if (this.selected == 2) {
-                                    this.getGroupList([this.groupID]);
-                                }
-                                if (this.selected == 3) {
-                                    // this.sel = 2;
-                                    this.getActiveList();
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    toastr["error"](data['message'], "维护组管理")
+        if(this.selected && this.maintainGroups) {
+            let arr = this.maintainGroups;
+            if(this.selected == 2) {
+                
+                this.groupList = arr.filter(function (v: any, i: number) {
+                    return v.isReviewer == true;
+                })
+                this.maintainGroupID = this.allgroupListID(this.groupList);
+                console.log(this.maintainGroupID)
+                this.getGroupList(this.maintainGroupID);
+            }
+            if(this.selected == 3) {
+                if (this.sel == 1 || this.sel == 2) {
+                    this.groupList = arr.filter(function (v: any, i: number) {
+                        return v.inThisGroup == true;
+                    })
+                } else if (this.sel == 3) {
+                    this.groupList = arr.filter(function (v: any, i: number) {
+                        return v.isReviewer == true;
+                    })
                 }
-            })
+                this.maintainGroupID = this.allgroupListID(this.groupList);
+                this.getActiveList();
+            }
+            if (this.groupID != -999) {
+                for (let item of this.groupList) {
+                    if (this.groupID == item.maintainGroupID) {
+                        this.getChooseList(this.groupID, item.groupName);
+                        if (this.selected == 2) {
+                            this.getGroupList([this.groupID]);
+                        }
+                        if (this.selected == 3) {
+                            // this.sel = 2;
+                            this.getActiveList();
+                        }
+                    }
+                }
+            }
         }
-
     }
+
+    // getDropDownList() {
+    //     let url = "maintainGroup/getMaintainGroupList.do?pageSize=9999"
+    //     if (this.selected) {
+    //         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+    //             if (data['code'] == '000000') {
+    //                 if (this.selected == 2) {
+    //                     let arr = data.data.resultSet
+    //                     this.groupList = arr.filter(function (v: any, i: number) {
+    //                         return v.isReviewer == true;
+    //                     })
+    //                     this.maintainGroupID = this.allgroupListID(this.groupList);
+    //                     console.log(this.maintainGroupID)
+    //                     this.getGroupList(this.maintainGroupID);
+    //                 }
+    //                 if (this.selected == 3) {
+    //                     let arr = data.data.resultSet
+    //                     if (this.sel == 1 || this.sel == 2) {
+    //                         this.groupList = arr.filter(function (v: any, i: number) {
+    //                             return v.inThisGroup == true;
+    //                         })
+    //                     } else if (this.sel == 3) {
+    //                         this.groupList = arr.filter(function (v: any, i: number) {
+    //                             return v.isReviewer == true;
+    //                         })
+    //                     }
+
+
+    //                     this.maintainGroupID = this.allgroupListID(this.groupList);
+    //                     this.getActiveList();
+    //                 }
+    //                 if (this.groupID != -999) {
+    //                     for (let item of this.groupList) {
+    //                         if (this.groupID == item.maintainGroupID) {
+    //                             this.getChooseList(this.groupID, item.groupName);
+    //                             if (this.selected == 2) {
+    //                                 this.getGroupList([this.groupID]);
+    //                             }
+    //                             if (this.selected == 3) {
+    //                                 // this.sel = 2;
+    //                                 this.getActiveList();
+    //                             }
+    //                         }
+    //                     }
+    //                 }
+    //             } else {
+    //                 toastr["error"](data['message'], "维护组管理")
+    //             }
+    //         })
+    //     }
+
+    // }
 
     allgroupListID(arr: Array<any>) {
         let arrlist: Array<any> = [];
@@ -247,6 +314,7 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     //
     getGroupList(id: any) {
+        console.log("调用几次")
         let url = "maintainGroup/getConfigReviewList.do";
         let param = "maintainGroupID=" + id + "&pageSize=10&pageNum=" + this.currentPage;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
@@ -375,24 +443,19 @@ export class CmdbMaintainContentComponent implements OnInit {
 
     getChooseList(id?: any, name?: string) {
         this.displayList = false;
-        this.sourceName = name;
         this.currentPage = 1;
+        
         if (this.selected == 2) {
-            this.chooseTitle = name;
-            if (id == "") {
+            if (id == -999) {
                 //todo 存在bug, 待解决
                 this.getDropDownList();
-
             } else {
                 this.maintainGroupID = id
                 this.getGroupList(id);
-
+                this.chooseTitle = name;
             }
         } else if (this.selected == 3) {
-            this.activeTitle = name;
-
-            if (id == "") {
-
+            if (id == -999) {
                 //todo 存在bug, 待解决
                 this.getDropDownList()
                 this.getActiveList();
@@ -400,7 +463,8 @@ export class CmdbMaintainContentComponent implements OnInit {
                 this.maintainGroupID = id
                 this.getActiveList();
                 this.getGroupList(id);
-
+                this.chooseTitle = name;
+                
             }
 
         }

@@ -23,7 +23,7 @@
             </ul>
         </div>
     </div>
-    <div class="col-md-12"  style="margin-left:-10px; height:90%; width:99.8%; padding:0;"> 
+    <div class="col-md-12 consume-topo-list"  style="margin-left:-10px; height:90%; width:99.8%; padding:0;"> 
         <div *ngIf="selected==2 && whichSel==2"  style="width:100%;height:28px;padding-right:20px;">
             <button class="template-btn" (click)="goback()" style="float:right">返回</button>
         </div>
@@ -69,44 +69,46 @@
                     </div>
             </div>
         </div>
-        <div  style="width:100%;height:100%;" *ngIf="selected!==2 || whichSel==2">
-            <div style="height:100%;width:98%;background-color:#fff;margin-left:1%" *ngIf="(topoGraphs==null || topoGraphs.length==0) && selected==1">
+        <div  style="width:100%;height:100%;" *ngIf="(selected!==2 || whichSel==2)">
+            <div style="height:100%;width:98%;background-color:#fff;margin-left:1%" *ngIf="(topoGraphs==null || topoGraphs.length==0) && selected==1 && delayShow">
                 <img src="../../../../assets/img/timg.jpg" style="display:block;margin:0 auto" alt="">
             </div>
-            <div class="col-md-3" *ngFor="let topoGraph of topoGraphs, let i=index" style="height:50%; padding: 10px; "  (mouseover)="showDeleteTopoDiv($event)" (mouseleave)="showDeleteTopoDiv($event)">                
-                <div style=" height:75%;  background-color: rgba(37, 117, 104, 0.03);"  >
-                    <span [style.borderLeftColor]="bgColor[i]" [style.borderTopColor]="bgColor[i]" style="width:0;height:0;position:absolute;border-left:12px solid;border-top:12px solid;border-right:12px solid transparent;border-bottom:12px solid transparent;" ></span>
-
-                    <div style="height:100%;padding-top:24px;background-color: rgba(89,168,247,0.04);">
-                        <div style="height:80%;" (click)="showTopoDetail(topoGraph)">
-                            <zork-topo (getWidth)="getWidth($event)" [bgColor]="bgColor[i]" [topoGraphSelected]="topoGraph" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
+            <ng-container *ngIf="delayShow">
+                <div class="col-md-3" *ngFor="let topoGraph of topoGraphs, let i=index" style="height:50%; padding: 10px; "  (mouseover)="showDeleteTopoDiv($event)" (mouseleave)="showDeleteTopoDiv($event)">                
+                    <div style=" height:75%;  background-color: rgba(37, 117, 104, 0.03);"  >
+                        <span [style.borderLeftColor]="bgColor[i]" [style.borderTopColor]="bgColor[i]" style="width:0;height:0;position:absolute;border-left:12px solid;border-top:12px solid;border-right:12px solid transparent;border-bottom:12px solid transparent;" ></span>
+    
+                        <div style="height:100%;padding-top:24px;background-color: rgba(89,168,247,0.04);">
+                            <div style="height:80%;" (click)="showTopoDetail(topoGraph)">
+                                <zork-topo (getWidth)="getWidth($event)" [bgColor]="bgColor[i]" [topoGraphSelected]="topoGraph" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
+                            </div>
+                            
+                            <div class="deleteTopoDiv" style="text-align:center; display:none; padding:8px 0 0 0 ;">
+                                <span><img width="6%" src="../../../../../src/assets/img/ic_create_48px.png" 
+                                        data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('2',topoGraph)"/></span>
+                                <span><img width="6%" src="../../../../../src/assets/img/ic_delete_48px.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
+                            </div>
+                            <div *ngIf="topoGraph.label!==''" style="text-align:center;" class="topoLableDiv">
+                                <ng-container class="topoLableDiv" *ngFor="let lable of topoGraph.label.split(',')" style="float:left; ">
+                                    <span [style.backgroundColor]="bgColor[i]" style="height:20px;line-height:20px; transform: scale(0.83333) ;padding:2px 5px; border:none; border-radius:10px !important; background:#F78459; margin:3px 0 0 0; font-family: PingFangSC-Medium; font-size: 12px; color:  #FFFFFF; letter-spacing: 0.23px;">{{lable}}</span>
+                                </ng-container>
+                            </div>
+                            
+                       </div>
+                    </div>
+                    <div style="height:25%;background-color:#fff;overflow:hidden;">
+                        <div style="height:20%; width: 100%; background-color:white;margin-top:12px;position: relative;">
+                            <div style=" width: 100%; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50);position: absolute;top:50%;transform: translateY(-50%); letter-spacing: 0.34px;">
+                                {{topoGraph.consumeGraphName}}
+                            </div>
                         </div>
                         
-                        <div class="deleteTopoDiv" style="text-align:center; display:none; padding:8px 0 0 0 ;">
-                            <span><img width="6%" src="../../../../../src/assets/img/ic_create_48px.png" 
-                                    data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('2',topoGraph)"/></span>
-                            <span><img width="6%" src="../../../../../src/assets/img/ic_delete_48px.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
-                        </div>
-                        <div *ngIf="topoGraph.label!==''" style="text-align:center;" class="topoLableDiv">
-                            <ng-container class="topoLableDiv" *ngFor="let lable of topoGraph.label.split(',')" style="float:left; ">
-                                <span [style.backgroundColor]="bgColor[i]" style="height:20px;line-height:20px; transform: scale(0.83333) ;padding:2px 5px; border:none; border-radius:10px !important; background:#F78459; margin:3px 0 0 0; font-family: PingFangSC-Medium; font-size: 12px; color:  #FFFFFF; letter-spacing: 0.23px;">{{lable}}</span>
-                            </ng-container>
-                        </div>
-                        
-                   </div>
-                </div>
-                <div style="height:25%;background-color:#fff;overflow:hidden;">
-                    <div style="height:20%; width: 100%; background-color:white;margin-top:12px;position: relative;">
-                        <div style=" width: 100%; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50);position: absolute;top:50%;transform: translateY(-50%); letter-spacing: 0.34px;">
-                            {{topoGraph.consumeGraphName}}
+                        <div style="width:100%; margin:12px 8px 0 0;text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;">
+                            管理员：{{topoGraph.modifyUser}}
                         </div>
                     </div>
-                    
-                    <div style="width:100%; margin:12px 8px 0 0;text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;">
-                        管理员：{{topoGraph.modifyUser}}
-                    </div>
                 </div>
-            </div>
+            </ng-container>
             <div class="col-md-3" *ngIf="selected==3" style="height:50%; padding: 10px; "
                     data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('1')">
                 <div style="text-align:center; height:100%; background-color:#fff;display:flex;justify-content:center;align-items:center;">

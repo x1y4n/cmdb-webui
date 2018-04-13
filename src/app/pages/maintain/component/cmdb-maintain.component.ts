@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges, AfterViewInit, Input, EventEmitter, Output, enableProdMode } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -17,12 +17,13 @@ declare var swal: any;
 declare var $: any;
 declare var toastr: any;
 declare var config: any;
+declare var Loading: any;
 @Component({
     selector: 'cmdb-maintain',
     templateUrl: './../view/cmdb-maintain.component.html',
     styleUrls: ['./style.css']
 })
-export class CmdbMaintainComponent implements OnInit, OnChanges {
+export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     constructor(private CmdbService: CmdbService, private router: Router) { }
 
     //页面高度
@@ -31,7 +32,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     //搜索维护组关键字
     keyword: string = '';
     //导航栏内容
-    navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态'];
+    navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态', '自动发现'];
     //维护组列表
     maintainGroups: any = [];
     //navTabs选中序号
@@ -105,6 +106,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     searchwidth: any;
 
     sel: number = 1;
+
+    delayShow: boolean = false;
+
+    loading = new Loading()
     // currentList: any = [{id:0,name:'零零零'}]
     // currentList2: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'}]
     // totalList: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'},{id:3,name:'三三三'},{id:4,name:'四四四'},{id:5,name:'五五五'},{id:6,name:'六六六'}]
@@ -132,8 +137,16 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         this.getLabelList();
         this.checkAdmin();
     }
-    ngOnChanges() {
 
+    ngAfterViewInit() {
+        // console.log($(".maintaingroup-scrollbar"))
+        this.loading.init({
+            target: ".maintaingroup-scrollbar"
+        })
+        this.loading.start()
+    }
+    ngOnChanges() {
+        this.delayShow = false;
     }
 
     showOrNot(index: number) {
@@ -173,11 +186,16 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
         let param = "keyword=" + this.keyword + "&pageSize=" + 9999;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
+                if(document.querySelector(".ui-loading")) {
+                    this.loading.stop()
+                }
                 ngthis.maintainGroups = data['data'].resultSet;
                 ngthis.selected = 0;
                 ngthis.isDetail = false;
                 this.getMaintainGroupString();
                 this.getReviewMemberCount();
+                console.log(new Date().getTime())
+                this.delayShow = true;
                 // this.keyword = '';
             } else {
                 toastr["error"](data['message'], "维护组管理")
@@ -188,20 +206,21 @@ export class CmdbMaintainComponent implements OnInit, OnChanges {
     reviewMemberCount: Array<number> = [];
     getReviewMemberCount() {
         let url = "maintainGroup/getMemberReviewList.do";
-        
         for(let item of this.maintainGroups) {
-            let param = "maintainGroupID=" + item.maintainGroupID;
-            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                if (data['code'] == '000000') {
-                    var num = data.data.resultSet.filter((v: any) => {
-                        return v.state == "待审批"
-                    })
-                    item['reviewMember'] = num.length;
-                    // this.keyword = '';
-                } 
-            })
+            if(item.inThisGroup) {
+                let param = "maintainGroupID=" + item.maintainGroupID;
+                this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                    if (data['code'] == '000000') {
+                        var num = data.data.resultSet.filter((v: any) => {
+                            return v.state == "待审批"
+                        })
+                        item['reviewMember'] = num.length;
+                    } 
+                })
+            }else {
+                item['reviewMember'] = 0;
+            }
         }
-        // console.log(this.reviewMemberCount)
     }
 
     getUserList() {
