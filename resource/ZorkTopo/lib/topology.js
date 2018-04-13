@@ -1649,7 +1649,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         this.autoLayouterType = 'round';
         this.tree = new Tree(this.box);
         this.sheet = new PropertySheet(this.box);
-        // this.network.setMinZoom(0.01)
+        this.network.setMinZoom(0.01)
         this.toolbar = document.createElement('div');
         this.isInit = false;
         this.viewModeBtns = new Array();
@@ -1831,7 +1831,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 }
             })
             this.network.addInteractionListener(function (e) {
-                window.onresize = function (e) { mainPane.invalidate(); };
+                window.onresize = function (e) { self.network.invalidate(); };
                 if (e.kind === 'clickElement') {
                     
                     if (timer) {

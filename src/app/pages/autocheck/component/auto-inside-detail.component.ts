@@ -37,16 +37,16 @@ export class AutoInsideDetailComponent implements OnInit {
     //滑出表头
     detailTh: Array<any> = [
         {
+            name: '执行结果',
+            param: 'result'
+        },
+        {
             name: '开始时间',
             param: 'begin_time'
         },
         {
             name: '结束时间',
             param: 'end_time'
-        },
-        {
-            name: '执行结果',
-            param: 'result'
         }
     ]
 
@@ -105,6 +105,9 @@ export class AutoInsideDetailComponent implements OnInit {
         let param = 'findInstanceID=' + this.id
         this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data.code == '000000') {
+                for (let datas of data.data) {
+                    datas.state == 1 ? datas.state = '下发成功' : datas.state = '下发失败'
+                }
                 this.machineList = data.data
             }
         })
