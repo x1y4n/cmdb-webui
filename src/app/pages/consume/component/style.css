@@ -19,3 +19,7 @@ p{
     color: #f50;
     float:right;
 }
+.user-message li div{
+    text-align: center;
+    white-space: nowrap;
+}

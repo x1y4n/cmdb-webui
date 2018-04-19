@@ -3,7 +3,7 @@
         <div class="contain-current" *ngFor="let obj of currentList,let i=index">{{obj.name}}
             <span *ngIf="obj.isRemovable && multiple" class="removableobj" (click)="remove(i)">×</span>
         </div>
-        <input class="addOrSearchInput" placeholder="  请点击选择" type="text" [style.width.px]="outerWith*0.5" [style.height.px]="outerHeight" [style.lineHeight.px]="outerHeight" [(ngModel)]="newName" (keyup)="getObjListByInput($event)" (keydown.Backspace)="resertLastValue()" (keyup.Backspace)="removeLastLabel()" (keyup.enter)="addCoustomObj()"/>
+        <input class="addOrSearchInput" placeholder="  请点击选择" type="text" [style.width.px]="outerWith*0.5" [style.height.px]="outerHeight" [style.lineHeight.px]="outerHeight" [(ngModel)]="newName" (keyup)="getObjListByInput($event)" (blur)="initInput()" (keydown.Backspace)="resertLastValue()" (keyup.Backspace)="removeLastLabel()" (keyup.enter)="addCoustomObj()"/>
     </div>
     <div *ngIf="subObjList.length>0" class="contain-addOrSearch">
         <div class="subObjListDiv" [style.width.px]="outerWith">

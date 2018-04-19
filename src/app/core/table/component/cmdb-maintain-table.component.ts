@@ -136,12 +136,6 @@ export class CmdbMaintainTableComponent implements OnInit {
     //编辑或查看
     isEdit: boolean = false;
 
-    // topoShow: boolean = false;
-    //实例拓扑
-    // topoGraphSelected: any = "";
-    //
-    // topoGraphSelected: any = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":[{"parent":"72_49_1","image":"APPFuWuQi_40","upModuleName":"ming","level":1,"name":"演示AAAAAAA","derection":"up","id":"1_58","state":"","element":"node","upInstanceID":49},{"parent":"72_49_49","image":"Router","upModuleName":"ming","level":1,"name":"ew","derection":"up","id":"49_11","state":"","element":"node","upInstanceID":49},{"arrow":"10","level":1,"name":"连接","style":"","from":"72_49","id":"link584","to":"1_58","element":"link"},{"arrow":"10","level":1,"name":"包含","style":"","from":"72_49","id":"link585","to":"49_11","element":"link"}],"moduleOrInstance":"module"};
-
     topoGraphSelected: any = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":[],"moduleOrInstance":"module"};    ;
     // topoGraphSelected: any = "";
     indicator: any;
@@ -162,7 +156,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         if(changes["selectedInstanceName"]) {
             this.showInstanceTopo(this.n)
         }
-
+        this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }];
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.keywords = ''
             this.showSel = false
@@ -499,7 +493,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfo
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-                this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }]
+                
                 for (let i = 0; i < data['data'].length; i++) {
                     if("名称" != data['data'][i].attributesName){
                         this.allRow.push(data['data'][i])
@@ -736,6 +730,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 } else {
                     toastr["error"](data['message'], "提示：");
                 }
+                $("#resertMaintainGroup").modal("hide")
             })
         }else {
             toastr["warning"]('请选择实例移交的目标维护组', '提示：');

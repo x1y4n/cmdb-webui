@@ -2,6 +2,7 @@ import { Component, OnInit, Input, AfterViewInit, ComponentFactory, ComponentFac
 import { ActivatedRoute, Params } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { setTimeout } from 'timers';
 declare var $: any;
 declare var config: any;
 declare var toastr:any;
@@ -16,27 +17,44 @@ declare var Loading: any;
 export class TopoMainComponent implements OnInit, AfterViewInit {
     @Input()
     topoGraphSelected: any;
+
     indicator: any;
+
     topoGraphs: any = null;
+
     @Input()
     currentPage: number;
+
     endPage: number;
+
     pageLength: number;
+
     type: string;
+
     //拓扑图列表搜索关键字
     keywords: string;
+
     level: number;
+
     deleted:boolean;
+    
     //搜索模型实例分组关键字
     instanceKeyword:string;
+
     topoName: string;
+
     topoLable:string;
+
     topoDiscription: string;
+
     consumeGraphID: number;
+
     isSubmit:number;
+
     editType:string;
     //数据总数
     totalNumber: number;
+
     moduleOrInstance:string;
     //控制拓扑图tab页
     selected :number;
@@ -46,6 +64,28 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     whichSel: number = 1;
 
     delayShow: boolean;
+
+    newLabelNameLast: string;
+
+    tempcustomLabelList: Array<any> = []
+
+    hadChoosedTag: Array<any> = [];
+
+    subCustomLabelList: Array<any> = [];
+
+    SelectTagList: boolean = false;
+
+    selectedIndex: number;
+
+    addTopolabel: string = ""; 
+
+    currentLable: Array<any> = [];
+
+    newLabelName: string;
+
+    isAddLabel: boolean = true;
+
+    customLabelList: Array<any> = []
 
     loading: any = new Loading()
 
@@ -79,7 +119,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     ngAfterViewInit() {
         this.loadingFun();
-        console.log(new Date().getTime())
+        console.log(this.delayShow)
     }    
 
     loadingFun() {
@@ -243,7 +283,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.currentPage = 1;
         this.topoGraphSelected = null;
         if(this.selected == 2) {
-            this.intoConumeList(this.thisGroupID)
+            this.intoConumeList(this.thisGroupID, 1)
         }else {
             this.getConsumeGraphList();
         }
@@ -376,13 +416,24 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
 
     thisGroupID: number;
-    intoConumeList(id: number) {
-        this.whichSel = 2;
-        this.thisGroupID = id;
-        localStorage.setItem("groupID", id + '')
-        localStorage.setItem("pageCur", this.currentPage + '')
-        this.currentPage = 1;
-        this.getGroupConsumeList(this.thisGroupID)
+    intoConumeList(id: number, count: number) {
+        if( count !== 0 ) {
+            this.whichSel = 2;
+            this.thisGroupID = id;
+            localStorage.setItem("groupID", id + '')
+            localStorage.setItem("pageCur", this.currentPage + '')
+            this.currentPage = 1;
+            this.getGroupConsumeList(this.thisGroupID)
+        }else {
+            if(!document.getElementById("toast-container")) {
+                toastr["warning"]("当前维护组无列表", "消费组管理")
+            }
+        }
+        // console.log(id, count)
+        // console.log(this.delayShow)
+        setTimeout(function() {
+            this.delayShow = true
+        }, 300)
     }
     //新增函数
     correctness: boolean;
@@ -396,7 +447,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":2,"isDeleted":ngthis.deleted,"pageSize":8,"groupID":id },
             success: function (data:any) {
                 if(data.data.code="000000"){
-                    
+                    // this.delayShow = true;
                     if(data.data.pageCount == 0) {
                         ngthis.endPage = ngthis.pageLength = 1;
                     }else {
@@ -571,7 +622,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     goback() {
         this.whichSel = 1;
         this.currentPage = +localStorage.getItem("pageCur");
-        this.getMaintainGroupList()
+        // this.getMaintainGroupList()
     }
 
     listFade() {
@@ -587,15 +638,5 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
 
    
-    newLabelNameLast: string;
-    tempcustomLabelList: Array<any> = []
-    hadChoosedTag: Array<any> = [];
-    subCustomLabelList: Array<any> = [];
-    SelectTagList: boolean = false;
-    selectedIndex: number;
-    addTopolabel: string = ""; 
-    currentLable: Array<any> = [];
-    newLabelName: string;
-    isAddLabel: boolean = true;
-    customLabelList: Array<any> = []
+  
 }

@@ -226,3 +226,16 @@ input,textarea {
     background-color: #4D89FF;
     color: white!important;
 }
+
+.no-any-data{
+    height:50px;
+    width:100%;
+    border-bottom: 1px solid #eee;
+    line-height:30px;
+    text-align:center;
+    color:#666;
+}
+
+a:hover, a:focus{
+    text-decoration: none;
+}

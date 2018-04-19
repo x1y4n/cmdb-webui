@@ -37,7 +37,7 @@
                 <div style="height:75%;width:100%;background-color:rgba(89,168,247,0.04);">
                     <span [style.borderLeftColor]="bgColor[i]" [style.borderTopColor]="bgColor[i]" style="width:0;height:0;position:absolute;border-left:12px solid;border-top:12px solid;border-right:12px solid transparent;border-bottom:12px solid transparent;" ></span>
             
-                    <div style=" height:70%;" (click)="intoConumeList(key.maintainGroupID)">
+                    <div style=" height:70%;" (click)="intoConumeList(key.maintainGroupID, key.consumeGraphCount)">
                         <div class="col-md-12 group-pic-box" style="height:100%;">
                             <div class="group-pic-box" [style.width.px]="width" [style.height.px]="width"  [style.borderColor]="bgColor[i]" style="border:1px solid;transform:translateX(-50%);text-align:center;position:absolute;left:50%;top:18px; padding: 0px; background-color: white; border-radius: 50% !important; overflow: hidden;">
                                 <img src="../../../../assets/img/suoluetu.png" style="width:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">
@@ -49,15 +49,15 @@
                         <ul class="user-message" style="padding:0 30px;height:100%;display:flex;justify-content:space-around;">
                             <li style="width:33%">
                                 <img src="../../../../assets/img/ic_person_black_24px.png" alt="" title="管理员">
-                                <p>{{key.groupManagerTrueName}}</p>
+                                <div>{{key.groupManagerTrueName}}</div>
                             </li>
                             <li style="width:33%">
                                 <img src="../../../../assets/img/ic_visibility_black_24px.png" alt="" title="消费展示数">
-                                <p>{{key.consumeGraphCount}}</p>
+                                <div>{{key.consumeGraphCount}}</div>
                             </li>
                             <li style="width:33%">
                                 <img src="../../../../assets/img/ic_people_black_24px.png" alt="" title="成员数">
-                                <p>{{key.userList.length}}</p>
+                                <div>{{key.userList.length}}</div>
                             </li>
                         </ul>
                     </div>
@@ -70,10 +70,11 @@
             </div>
         </div>
         <div  style="width:100%;height:100%;" *ngIf="(selected!==2 || whichSel==2)">
-            <div style="height:100%;width:98%;background-color:#fff;margin-left:1%" *ngIf="(topoGraphs==null || topoGraphs.length==0) && selected==1 && delayShow">
-                <img src="../../../../assets/img/timg.jpg" style="display:block;margin:0 auto" alt="">
-            </div>
             <ng-container *ngIf="delayShow">
+                <div style="height:100%;width:98%;background-color:#fff;margin-left:1%" *ngIf="(topoGraphs==null || topoGraphs.length==0) && selected==1">
+                    <img src="../../../../assets/img/timg.jpg" style="display:block;margin:0 auto" alt="">
+                </div>
+            
                 <div class="col-md-3" *ngFor="let topoGraph of topoGraphs, let i=index" style="height:50%; padding: 10px; "  (mouseover)="showDeleteTopoDiv($event)" (mouseleave)="showDeleteTopoDiv($event)">                
                     <div style=" height:75%;  background-color: rgba(37, 117, 104, 0.03);"  >
                         <span [style.borderLeftColor]="bgColor[i]" [style.borderTopColor]="bgColor[i]" style="width:0;height:0;position:absolute;border-left:12px solid;border-top:12px solid;border-right:12px solid transparent;border-bottom:12px solid transparent;" ></span>
@@ -150,13 +151,13 @@
 
 <!--新建拓扑图时拓扑图属性弹框-->
 <div class="modal fade" id="addTopoModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" >
-	<div class="modal-dialog" style="width:30%;min-width:450px;">
+	<div class="modal-dialog" style="width:480px;">
 		<div class="modal-content" (click)="removeDownLst()">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
 				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
 				<h4 class="modal-title" id="myModalLabel">{{editType=='1'?'新建拓扑图':editType=='2'?'修改拓扑图':'删除拓扑图'}}</h4>
 			</div>
-			<div class="modal-body" style="padding-left:34px">
+			<div class="modal-body" style="padding-left:15px">
                 <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-2 ant-form-item-required" style="text-align:right">名称：</div>
 					<div class="col-md-9" style="padding-left:0;">

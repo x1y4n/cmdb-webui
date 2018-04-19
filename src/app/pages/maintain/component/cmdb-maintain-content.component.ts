@@ -48,6 +48,12 @@ declare let $: any;
         }
         .table-content>thead>tr>th,.table-content>tbody>tr>td{
             font-size:12px;
+            overflow:hidden;
+            white-space:nowrap;
+            text-overflow:ellipsis;
+        }
+        .table thead tr th{
+            white-space: nowrap;
         }
         .no-show-all{
             overflow:hidden;
@@ -248,57 +254,6 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
         }
     }
 
-    // getDropDownList() {
-    //     let url = "maintainGroup/getMaintainGroupList.do?pageSize=9999"
-    //     if (this.selected) {
-    //         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-    //             if (data['code'] == '000000') {
-    //                 if (this.selected == 2) {
-    //                     let arr = data.data.resultSet
-    //                     this.groupList = arr.filter(function (v: any, i: number) {
-    //                         return v.isReviewer == true;
-    //                     })
-    //                     this.maintainGroupID = this.allgroupListID(this.groupList);
-    //                     console.log(this.maintainGroupID)
-    //                     this.getGroupList(this.maintainGroupID);
-    //                 }
-    //                 if (this.selected == 3) {
-    //                     let arr = data.data.resultSet
-    //                     if (this.sel == 1 || this.sel == 2) {
-    //                         this.groupList = arr.filter(function (v: any, i: number) {
-    //                             return v.inThisGroup == true;
-    //                         })
-    //                     } else if (this.sel == 3) {
-    //                         this.groupList = arr.filter(function (v: any, i: number) {
-    //                             return v.isReviewer == true;
-    //                         })
-    //                     }
-
-
-    //                     this.maintainGroupID = this.allgroupListID(this.groupList);
-    //                     this.getActiveList();
-    //                 }
-    //                 if (this.groupID != -999) {
-    //                     for (let item of this.groupList) {
-    //                         if (this.groupID == item.maintainGroupID) {
-    //                             this.getChooseList(this.groupID, item.groupName);
-    //                             if (this.selected == 2) {
-    //                                 this.getGroupList([this.groupID]);
-    //                             }
-    //                             if (this.selected == 3) {
-    //                                 // this.sel = 2;
-    //                                 this.getActiveList();
-    //                             }
-    //                         }
-    //                     }
-    //                 }
-    //             } else {
-    //                 toastr["error"](data['message'], "维护组管理")
-    //             }
-    //         })
-    //     }
-
-    // }
 
     allgroupListID(arr: Array<any>) {
         let arrlist: Array<any> = [];
@@ -541,13 +496,12 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     }
 
     getMaintainGroupName(data: Array<any>) {
-        let url = "maintainGroup/getMaintainGroupList.do?"
-        let param = ""
+        let cols;
         data.forEach(v => {
-            param = "maintainGroupID=" + v.maintainGroupID
-            this.CmdbService.postDataByFullUrl(url, param).subscribe(info => {
-                v['maintainGroupName'] = info.data.resultSet[0].groupName
+            cols = this.maintainGroups.filter((val: any) => {
+                return v.maintainGroupID == val.maintainGroupID
             })
+            v['maintainGroupName'] = cols[0].groupName;
         })
     }
 
