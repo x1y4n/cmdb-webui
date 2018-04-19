@@ -42,7 +42,7 @@ export class CmdbMultiSelectComponent implements OnInit{
     }
 
     ngOnInit() {
-        
+        console.log("新名字" + this.newName)
     }
     ngOnChanges(changes: SimpleChanges) {
         this.tempList = [...this.totalList];
@@ -70,6 +70,10 @@ export class CmdbMultiSelectComponent implements OnInit{
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+    }
+
+    initInput() {
+        this.newName = "";
     }
     
     //格式化可选项

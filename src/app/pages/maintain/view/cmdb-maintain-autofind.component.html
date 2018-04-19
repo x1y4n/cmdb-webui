@@ -1,0 +1,84 @@
+<div style="height:100%;background-color:#fff;">
+    <div style="height:57px;padding:13px 24px;">
+        <input type="text" class="input-control" (keyup.enter)="getFindList()" placeholder="请输入搜索关键字">
+        <button class="high-search" (click)="getFindList()">
+            <img src="../../../../assets/img/ic_search_black_24px.png" alt="">
+        </button>
+        <button class="high-search Word">高级搜索</button>
+        <div style="float:right;display:inline-block;">
+            <group-select [groupList]="groupList" [sign]="sign" (selectedMaintainGroup)="selectedMaintainGroup($event)" ></group-select>
+        </div>
+    </div>
+    <table class="table table-hover" style="table-layout:fixed">
+        <thead>
+            <tr style="background-color:#f9f9f9">
+               
+                <th class="col-md-1">序号</th>
+                <th class="col-md-1">模型名称</th>
+                <th class="col-md-1">实例名称</th>
+                <th  class="col-md-2">所属维护组</th>
+                <th class="col-md-1">状态</th>
+                <th class="col-md-2">时间</th>
+                <th class="col-md-1">操作</th>
+                <th class="col-md-1">发现详情</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of getAutoFindList, let i = index">
+                <td>01</td>
+                <td title="{{item.moduleName}}">{{item.moduleName}}</td>
+                <td title="{{item.instanceName}}">{{item.instanceName}}</td>
+                <td title="实时日志分析和自动化监控平台">{{item.maintainGroupName}}</td>
+                <td title="{{item.status}}">{{item.status}}</td>
+                <!-- <td>
+                    <span class="label">
+                        标签1
+                    </span>
+                </td> -->
+                <td title="{{item.time}}">{{item.time}}</td>
+                <td>
+                    <button class="edit-btn" (click)="comfirmClo(1)">确认</button>
+                    <button class="delete-btn" (click)="comfirmClo(0)">拒绝</button>
+                </td>
+                <td>
+                    <button class="new-btn" (click)="showChange(i)">查看</button>
+                    <div class="change-find" *ngIf="detail==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
+                        <div style="width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
+                        <div [style.bottom.px]="i==6?-44:-44*(6-i)" (click)="flag=false" style="width:600px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
+                          <div style="width:100%;height:44px;background-color:#0077D2">
+                            <a href="javascript:;" class="pull-left auto-find-instance-name" style="height:100%;display:block;color:white;font-size:16px;line-height:44px;padding-left:24px;">{{item.instanceName}}</a>
+                          </div>
+                          <div style="height:514px;overflow:auto">
+                            <table class="table table-hover table-content" style="margin:0;">
+                              <thead>
+                                <tr>
+                                    <th style="text-align: center;width:20%;">属性名</th>
+                                    <th style="text-align: center;width:40%;">原属性值</th>
+                                    <th style="text-align: center;width:40%;">发现属性值</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr *ngFor="let key of item.changeObject;let j=index">
+                                  <td style="text-align: center;" title="{{key.attributeName}}">{{key.attributeName}}</td>
+                                  <td style="text-align: center;" title="{{key.ariginValue}}">{{key.originValue}}</td>
+                                  <td style="text-align: center;" title="{{key.autoFindValue}}">{{key.autoFindValue}}</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                    </div>
+                    <div id="windowMask" *ngIf="detail==i" (click)="bodyMask(i)" style="display:display;background:rgba(0,0,0,.4);left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:10000;"></div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div *ngIf="getAutoFindList==null || getAutoFindList.length==0" style="height:50px;
+    width:100%;
+    border-bottom: 1px solid #eee;
+    line-height:30px;
+    text-align:center;
+    color:#666;">暂无数据</div>
+    <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber" [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
+</div>
