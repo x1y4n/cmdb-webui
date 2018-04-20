@@ -102,7 +102,7 @@
                             <td [title]='row.endTime'>{{row.endTime}}</td>
                             <td [title]='row.actionTime'>{{row.actionTime}}</td>
                             <td [title]='row.result'>
-                                <img [src]="row.result=='success'?'../../../../../src/assets/img/lm/chenggong.png':'../../../../../src/assets/img/lm/wrong.png'"
+                                <img [src]="row.actionTime!=''?'../../../../../src/assets/img/lm/chenggong.png':'../../../../../src/assets/img/lm/wrong.png'"
                                     style="width:16%" />
                             </td>
                         </tr>

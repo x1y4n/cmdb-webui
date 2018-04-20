@@ -40,33 +40,6 @@
     color: #637185;
 }
 
-.input-left {
-    min-width: 98px;
-    height: 34px;
-    color: white;
-    padding-top: 10px
-}
-
-.input-right {
-    width: 420px;
-    margin-left: -2px
-}
-
-.input-right2 {
-    width: 200px;
-    margin-left: -2px
-}
-
-.input-ins-right {
-    width: 220px;
-    margin-bottom: 5px;
-    top: -2px
-}
-
-.span-input {
-    margin: 8px
-}
-
 .legends {
     font-size: medium;
     background-color: #0077D2;
@@ -75,4 +48,65 @@
     color: white;
     position: relative;
     top: 16px;
+}
+
+/* 选择线条div */
+
+.line-div {
+    cursor: pointer;
+    display: inline-block;
+    padding: 3px;
+    border: 2px #96c2f2 dotted;
+    background: #eff7ff;
+    margin-right: 15px;
+    margin-bottom: 15px;
+}
+
+/* 选择的div */
+
+.selectDiv {
+    cursor: pointer;
+    display: inline-block;
+    padding: 3px;
+    background: #eff7ff;
+    margin-right: 15px;
+    margin-bottom: 15px;
+    border: 2px #74a0cf solid;
+}
+
+/* 左边名称div */
+
+.left-div {
+    width: 10%;
+    font-size: 15px;
+    font-weight: 500;
+    float: left;
+}
+
+/* 行样式 */
+
+.row-div {
+    margin-bottom: 15px;
+}
+
+/* 颜色选中前 */
+
+.color-div {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    margin-right: 6px;
+    display: inline-block;
+    border: 2px #96c2f2 dotted;
+}
+
+.selectColor {
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    margin-left: 4px;
+    margin-right: 4px;
+    display: inline-block;
+    border: 2px #74a0cf solid;
 }

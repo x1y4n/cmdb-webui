@@ -57,11 +57,17 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
     }
     getData() {
         var curThis = this
-        $('.mt-multiselect').multiselect('select', '名称', true);
-        $('.mt-multiselect').multiselect('select', '标签', true);
-        $('.mt-multiselect').multiselect('select', '配置类型', true);
-        $('.mt-multiselect').multiselect('select', '所属维护组', true);
-        $('.mt-multiselect').multiselect('select', '更新时间', true);
+        // 默认显示前七个 不到7个显示全部
+        $('.mt-multiselect').multiselect('select', '名称', true)
+        if (this.allRow.length > 6) {
+            for (let i = 1; i < 7; i++) {
+                $('.mt-multiselect').multiselect('select', this.allRow[i]['attributesName'], true);
+            }
+        } else {
+            for (let row of this.allRow) {
+                $('.mt-multiselect').multiselect('select', row['attributesName'], true);
+            }
+        }
         $('.mt-multiselect').multiselect().on('change', function (option: any) {
             let curSel: Array<any> = []
             this.selOption = $('.mt-multiselect option:selected')
@@ -89,7 +95,16 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
                 this.initData()
                 this.getData()
             }, 1000);
-            let curSel: Array<any> = ['名称', '标签', '配置类型', '所属维护组', '更新时间']
+            let curSel: Array<any> = ['名称']
+            if (this.allRow.length > 6) {
+                for (let i = 1; i < 7; i++) {
+                    curSel.push(this.allRow[i]['attributesName'])
+                }
+            } else {
+                for (let row of this.allRow) {
+                    curSel.push(row['attributesName'])
+                }
+            }
             curThis.selected.emit(curSel)
             console.log(this.allRow)
         }

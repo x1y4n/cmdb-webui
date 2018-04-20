@@ -80,10 +80,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     attrData: Array<any> = []
     //模型关系
     relaData: Array<any> = []
-    //实例属性名称和值
+    //CI属性名称和值
     insAttrData: Array<any> = []
 
-    //实例关系
+    //CI关系
     InsRela: Array<any> = []
 
     //时间轴数据
@@ -93,7 +93,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //所有关系分组
     allRelaGroup: Array<any> = []
     ind: number = 0
-    //新建模型实例tab页
+    //新建模型CItab页
     newModInsFlag: number = 1
 
 
@@ -109,7 +109,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //保存结果
     saveAllResult: Array<any> = []
-    //实例顺序名字
+    //CI顺序名字
     saveName: Array<any> = []
 
     ngOnInit() {
@@ -168,7 +168,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 if (data["code"] == "000000") {
                     // this.keywords = ''
                     if (data.data.resultSet.length == 0) {
-                        toastr["warning"]('无匹配实例信息', "提示：");
+                        toastr["warning"]('无匹配CI信息', "提示：");
                     }
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
@@ -188,17 +188,16 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //取得所有表头给子组件
     getAllRow() {
         let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfos
-
-        this.allRow = [{ attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }]
+        // this.allRow = [{ attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }]
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-                // this.allRow.concat(data['data'])
-                // console.log('allrow' + this.allRow)
+                this.allRow = []
                 for (let i = 0; i < data['data'].length; i++) {
-                    this.allRow.push(data['data'][i])
+                    this.allRow.push({
+                        attributesName: data['data'][i]['attributesName']
+                    })
                 }
                 console.log('allrow' + this.allRow)
-
             } else {
 
             }
@@ -424,7 +423,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         })
     }
 
-    //获取当前模型全部实例关系
+    //获取当前模型全部CI关系
     getInsRela(moduleID: string, insID: string) {
         let arr = this.saveAllResult
         let ind = this.ind
@@ -444,7 +443,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     }
                 }
                 for (let ins of insRela) {
-                    //获取该实例的所有模型属性名
+                    //获取该CI的所有模型属性名
                     let url2 = 'moduleAttributes/getAttributesList.do?moduleID=' + ins.ralationshipModuleID
                     this.CmdbService.getDataByFullUrl(url2).subscribe(datas => {
                         if (datas.code == '000000') {
@@ -487,7 +486,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
 
 
-    //获取所有关系分组 带moduleid则只返回关系组下有实例的组
+    //获取所有关系分组 带moduleid则只返回关系组下有CI的组
     getAllRelaGroup(moduleID?: string) {
         let ind = this.ind
         let arr = this.saveAllResult

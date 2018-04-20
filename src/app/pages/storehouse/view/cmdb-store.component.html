@@ -104,7 +104,7 @@
                                 <ng-container *ngFor='let row of attrData'>
                                     <ng-container [ngSwitch]="row.attributesGroupName ">
                                         <ng-container>
-                                            <div class="attr-div" *ngSwitchCase="group.attributesGroupName ">
+                                            <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
                                                 <span class="attr-span-left ">{{row.attributesName}}:</span>
                                                 <span [title]='insAttrData[row.attributesName]' [ngClass]="{'attr-span-right-long':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }">{{insAttrData[row.attributesName]}}</span>
                                             </div>

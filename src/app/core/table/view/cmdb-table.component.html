@@ -4,7 +4,7 @@
             <form>
                 <div class="input-group input-group-sm" style="border:none;width: 130%;margin-top: 18px;margin-left: 10px;">
                     <input name="keywords" maxlength="20" [(ngModel)]='keywords' (keyup)='sechIns($event)' type="text" class="form-control input-circle-left"
-                        (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入实例关键字">
+                        (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入CI关键字">
                     <span class="input-group-addon input-circle-right">
                         <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
                     </span>
@@ -62,7 +62,9 @@
                             <span></span>
                         </label>
                     </th>
-                    <th *ngFor='let sel of selName'>{{sel}}</th>
+                    <th style="white-space: nowrap;" *ngFor='let sel of selName'>{{sel}}
+                        <i style="cursor:pointer" (click)='filterTh(sel)' class="fa" [ngClass]="{'fa-sort-amount-asc':ruleIcon[sel]=='asc','fa-sort-amount-desc':ruleIcon[sel]=='desc'}"></i>
+                    </th>
                 </tr>
             </thead>
             <tbody>
@@ -71,8 +73,10 @@
                         <button type="button" class="new-btn" (click)='select()'> 查询 </button>
                     </td>
                     <td *ngFor='let name of selName' [ngStyle]="{'width':name=='更新时间'?'174px':'auto'}">
-                        <input (keyup.enter)='select()' class="form-control search-input" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}"
-                            [type]="name=='更新时间'?'date':'text'" name="selData" [(ngModel)]='selData[name]' />
+                        <!-- <input (keyup.enter)='select()' class="form-control search-input" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}"
+                            [type]="name=='更新时间'?'date':'text'" name="selData" [(ngModel)]='selData[name]' /> -->
+                        <input (keyup.enter)='select()' class="form-control search-input" style="width:fill-available" [type]="name=='更新时间'?'date':'text'"
+                            name="selData" [(ngModel)]='selData[name]' />
                     </td>
                 </tr>
                 <tr style="cursor:pointer" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row)">

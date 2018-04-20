@@ -81,7 +81,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 show: true
 
             }, {
-                name: '资源管理',
+                name: '资源认领',
                 // icon:'fa fa-area-chart',
                 link: 'store-main',
                 show: true

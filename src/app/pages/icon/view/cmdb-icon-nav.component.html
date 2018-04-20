@@ -1,29 +1,31 @@
 <div class="page-sidebar-wrapper" style="width:24%;float:left">
     <div class="page-sidebar" [style.height.px]="pageHeight" style="margin-bottom:0px;margin-right:0;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;background-color:#ffffff;width:100%">
         <div class="nav-top-font"> 图标管理</div>
-        <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;list-style: none">
-            <li class="sidebar-search-wrapper">
-                <button data-toggle="modal" href="#newIconGounp" (click)="newIconName()" type="button" style="margin:15px" class="new-btn">
-                    新建组 </button>
-                <div class="cleanfix"></div>
-                <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
-                <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
-                <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
-                <!-- END RESPONSIVE QUICK SEARCH FORM -->
-            </li>
-            <li *ngFor='let icon of this.allIcon' class="nav-item" [ngClass]="{'selectLi':selectID == icon.imageGroupID}" style='list-style:circle;padding-right: 15px'>
-                <a style="text-decoration:none;color:#637185;border-top:none;display:inline-block;width:75%" (click)='tabClick(icon.imageGroupID)'>
-                    <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
-                </a>
-                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 15px;cursor:pointer;zoom: 55%;float:right;" (click)='delIconName(icon.imageGroupID)'
-                    src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" data-toggle="modal" data-target="#editIconGounp"
-                    (click)='editIconName(icon.imageGroupID,icon.imageGroupName)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
-                <!--<i *ngIf='icon.imageGroupID!=0' class="icon-note" style="color:#637185;cursor:pointer;display:inline-block" data-toggle="modal"
+        <div style="height: 95%;overflow-y:  auto;">
+            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;list-style: none">
+                <li class="sidebar-search-wrapper">
+                    <button data-toggle="modal" href="#newIconGounp" (click)="newIconName()" type="button" style="margin:15px" class="new-btn">
+                        新建组 </button>
+                    <div class="cleanfix"></div>
+                    <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
+                    <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
+                    <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
+                    <!-- END RESPONSIVE QUICK SEARCH FORM -->
+                </li>
+                <li *ngFor='let icon of this.allIcon' class="nav-item" [ngClass]="{'selectLi':selectID == icon.imageGroupID}" style='list-style:circle;padding-right: 15px'>
+                    <a style="text-decoration:none;color:#637185;border-top:none;display:inline-block;width:75%" (click)='tabClick(icon.imageGroupID)'>
+                        <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
+                    </a>
+                    <img *ngIf='icon.imageGroupID!=0' style="margin-top: 15px;cursor:pointer;zoom: 55%;float:right;" (click)='delIconName(icon.imageGroupID)'
+                        src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                    <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" data-toggle="modal" data-target="#editIconGounp"
+                        (click)='editIconName(icon.imageGroupID,icon.imageGroupName)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                    <!--<i *ngIf='icon.imageGroupID!=0' class="icon-note" style="color:#637185;cursor:pointer;display:inline-block" data-toggle="modal"
                     data-target="#editIconGounp" (click)='editIconName(icon.imageGroupID,icon.imageGroupName)'></i>
                 <i *ngIf='icon.imageGroupID!=0' class="icon-trash" style="color:#637185;cursor:pointer;display:inline-block" (click)='delIconName(icon.imageGroupID)'></i>-->
-            </li>
-        </ul>
+                </li>
+            </ul>
+        </div>
     </div>
     <div style="clear:both"></div>
 </div>

@@ -2,5 +2,59 @@
     <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;margin-bottom:24px;background-color: white">
         <div class="nav-top-font2"> 关系管理</div>
     </div>
-    <div class="tab-content" style="box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);height: 89%;background-color: white"></div>
+    <div class="tab-content" style="box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);height: 89%;background-color: white;padding: 50px;">
+        <div class="row-div">
+            <div class="left-div">关系名称：</div>
+            <input [disabled]='deal=="edit"' [(ngModel)]='resultSet.name' name='relaName' class="form-control input-inline" type="text"
+            />
+        </div>
+        <div class="row-div">
+            <div class="left-div">线条颜色：</div>
+            <div style="width:85%;display:inline-block">
+                <div *ngFor='let color of colors' [ngStyle]="{'background-color': color}" [ngClass]="{'selectColor':color==resultSet.color,'color-div':color!=resultSet.color}"
+                    (click)='selectLineColor(color)'>
+
+                </div>
+            </div>
+            <!-- <select class="input-inline" [(ngModel)]='resultSet.color' style="height: 34px;width: 176px;" name='lineColor'>
+                <option *ngFor='let color of colors' [value]="color">{{color}}</option>
+            </select> -->
+        </div>
+        <div class="row-div">
+            <div class="left-div">线条粗细：</div>
+            <select class="input-inline" [(ngModel)]='resultSet.width' style="height: 34px;width: 176px;" name='lineWidth'>
+                <option value="1px">1px</option>
+                <option value="2px">2px</option>
+                <option value="3px">3px</option>
+                <option value="4px">4px</option>
+                <option value="5px">5px</option>
+            </select>
+        </div>
+        <div class="row-div">
+            <div class="left-div">线条样式：</div>
+            <div style="width:85%;display:inline-block">
+                <div *ngFor='let lineS of lineStyle' [ngClass]="{'selectDiv':lineS.value==resultSet.style,'line-div':lineS.value!=resultSet.style}"
+                    (click)='selectLineStyle(lineS.value)'>
+                    <img style="height: 25px;" [src]='lineS.url' /> {{lineS.name}}
+                </div>
+            </div>
+        </div>
+        <div class="row-div">
+            <div class="left-div">虚线吗：</div>
+            <div style="width:85%;display:inline-block">
+                <div *ngFor='let lineS of linePattern' [ngClass]="{'selectDiv':lineS.value==resultSet.pattern,'line-div':lineS.value!=resultSet.pattern}"
+                    (click)='selectLinePattern(lineS.value)'>
+                    <img style="width:25px" [src]='lineS.url' /> {{lineS.name}}
+                </div>
+            </div>
+        </div>
+        <div class="row-div">
+            <div class="left-div">关系描述：</div>
+            <textarea [(ngModel)]='resultSet.des' style="width:85%;display:inline-block" class="form-control" cols="50" rows="6"></textarea>
+        </div>
+        <div>
+            <button (click)='saveRela()' type="button" class="new-btn" style="">
+                保存 </button>
+        </div>
+    </div>
 </div>
