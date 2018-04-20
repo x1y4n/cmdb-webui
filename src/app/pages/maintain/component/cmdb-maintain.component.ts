@@ -564,10 +564,14 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
                 for (let group of this.tabs) {
-                    if (group['Children'] != []) {
+                    var str = group.ParentCategoryName
+                    var count = str.substr(str.indexOf("(") + 1, 1)
+                    if (group['Children'] != [] && Number(count) > 0) {
                         //获取第一个组下的第一个模型id 第一组下没就找第二组
                         for (let modgroup of group['Children']) {
-                            if (modgroup['Children'] != []) {
+                            var str1 = modgroup.CategoryName
+                            var count1 = str1.substr(str1.indexOf("(") + 1, 1)
+                            if (modgroup['Children'] != [] && Number(count1) > 0) {
                                 this.tabInfos = modgroup['Children'][0]['moduleID']
                                 this.selectModelID = this.tabInfos
                                 this.ulShowF1 = 1

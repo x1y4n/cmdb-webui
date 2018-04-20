@@ -2044,7 +2044,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         var self = this;
        
         var datas = JSON.parse(new twaver.JsonSerializer(self.box).serialize()); //
-        console.log(JSON.stringify(datas))
+        console.log(datas.datas.map(v => v.p.location))
         var min_x=max_x=parseFloat(datas.datas[0].p.location.x),min_y=max_y=parseFloat(datas.datas[0].p.location.y);
         var ArrayX = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.x);
         var ArrayY = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.y);
@@ -2065,14 +2065,28 @@ twaver.Util.ext('TopologyEditor', Object, {
                     datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x);
                     datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y);
                 }else {
-                    datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*0.9;
-                    datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*0.9;
+                    var offsetX = min_x;
+                    var offsetY = min_y;
+                    if(self.params.viewType == "small") {
+                        
+                        // zoomSize_x = zoomSize_x * 100;
+                        // zoomSize_y = zoomSize_y * 100;
+                        datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*6 + 200;
+                        datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*6 + 200;
+                    }else {
+                        // offset = 0;
+                        datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*0.9;
+                        datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*0.9; 
+                    }
+
+                     
                 }
             }
         }
         new twaver.JsonSerializer(self.box).deserialize(JSON.stringify(datas)); 
         if(self.params.viewType !== "viewInstance") self.network.zoomOverview(true);
-        window.onresize = function(e) {self.network.invalidate()} 
+        window.onresize = function(e) {self.network.invalidate()} ;
+        // console.log(datas.datas.map(v => v.p.location))
         return JSON.stringify(datas);
     },
 
@@ -2231,9 +2245,9 @@ twaver.Util.ext('TopologyEditor', Object, {
                     var height = document.getElementById(self.params.divId).offsetHeight;
                     var width = document.getElementById(self.params.divId).offsetWidth;
                 }
-                self.network.setZoom(width/networkSize.width>height/networkSize.height?height*0.1/networkSize.height:width*0.1/networkSize.width);
+                self.network.setZoom(width/networkSize.width<height/networkSize.height?height/networkSize.height:width/networkSize.width);
                 self.network.adjustBounds ({x:width*0.14,y:height*0.14,width:width*0.71,height:height*0.71}); 
-                // self.moveElementsToCenter()
+                self.moveElementsToCenter()
             }, 100); 
             self.network.setMovableFunction(function(element){
                 element.getClassName()=='twaver.Node';
@@ -2320,8 +2334,8 @@ twaver.Util.ext('TopologyEditor', Object, {
     saveTopology: function (){
         
         var that = this;
-        var json = this.moveElementsToCenter();
-        // var json = new twaver.JsonSerializer(that.box).serialize();
+        // var json = this.moveElementsToCenter();
+        var json = new twaver.JsonSerializer(that.box).serialize();
         var consumeGraphID = that.params.divId;
         $.ajax({
             type: 'POST',

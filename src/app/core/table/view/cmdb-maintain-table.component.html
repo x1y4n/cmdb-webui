@@ -75,7 +75,7 @@
     <div class="portlet-body" style="padding-top:0px;overflow:auto; height:90%;" (scroll)="autoScroll($event)">
         <table class="table table-striped table-hover">
             <thead>
-                <tr style="background-color:#eaeaea">
+                <tr style="background-color:#eaeaea;width:10%">
                     <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input type="checkbox" class="checkboxes-whole"  [(ngModel)]="selectAll" (change)='checkAllRow(selectAll, -1)' [value]="" />

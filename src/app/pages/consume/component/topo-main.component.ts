@@ -28,16 +28,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     endPage: number;
 
     pageLength: number;
-
+    
     type: string;
-
     //拓扑图列表搜索关键字
     keywords: string;
-
     level: number;
-
     deleted:boolean;
-    
     //搜索模型实例分组关键字
     instanceKeyword:string;
 
@@ -227,7 +223,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                         // alert("保存成功！")    
                         swal("保存成功", "请继续操作！", "success")                    
                     }else{
-                        swal("保存失败", "请继续操作！", "error")
+                        swal("保存失败", data.message, "error")
                     }
                     ngthis.currentLable = []
                 },
