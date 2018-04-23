@@ -656,4 +656,35 @@ button:focus {
               transform: rotate(360deg);
     }
   }
+
+
+  .node-detail-info{
+      border-radius: 5px!important;
+      width: 330px;
+      overflow: hidden;
+      height: 300px;
+      border: 1px solid #ccc;
+      position: absolute;
+      z-index: 100000009;
+      background-color: #fff;
+      overflow: hidden;
+  }
+
+.node-detail-info .tooltip-detail-property {
+    display:inline-block;
+    width:125px;
+    text-align:right;
+    white-space:nowrap
+}
+.node-detail-info .tooltip-detail-value {
+    display:inline-block;
+    width:200px;
+    text-align:left;
+    white-space:nowrap
+}
+
+.ui-loading{position:absolute;left:0;top:0;z-index: 9999;}
+.ui-loading .ui-loading-mask{ position:absolute;top:0;left:0;background-color: #000;opacity: 0;z-index: 1}
+.ui-loading i{height: 90px;width:90px; display: block;background: url("./assets/img/loading.gif") no-repeat center center;background-size:100% 100%;position: absolute;z-index: 2}
+
   

@@ -1,5 +1,4 @@
-﻿﻿
-//Definition
+﻿﻿//Definition
 DataBox = twaver.DataBox;
 ElementBox = twaver.ElementBox;
 Data = twaver.Data;
@@ -524,6 +523,43 @@ demo.Util = {
         div.appendChild(image);
         return image;
     },
+
+    //添加节点单击是出现的详情展示
+    NodeDetailInfo(pageX, pageY, toolTip) {
+        if(arguments.length == 0) {
+            $(".node-detail-info").remove();
+        }else {
+            if($(".node-detail-info")) {
+                $(".node-detail-info").remove();
+            }
+            var divBox = document.createElement("div");
+            $("body").append(divBox)
+            
+            var element = $("#moduleInstanceTopology .modal-dialog")
+            if(element.length == 0) {
+                element = $("#topologyRelation")
+            }
+            var offsetLeftPosition = element.offset();
+            var moduleWidth = element.width();
+            $(divBox).addClass("node-detail-info");
+            // var isExit = $("#contextMunePlugin");
+            if(offsetLeftPosition.left + moduleWidth < $(divBox).width() + pageX ) {
+                pageX = pageX - $(divBox).width() - 36;
+            }else {
+                pageX = pageX + 36
+            }
+            pageY = pageY - $(divBox).height() / 2
+            $(divBox).css({"left": pageX,"top": pageY});
+            $(".node-detail-info").css({
+                "transition": "height 0.5s"
+            })
+            var title = "<div style='width:100%;height:28px;background-color:#ccc;border:1px solid #999;text-align:center;line-height:28px;'>实例详情</div>"
+            $(divBox).html(title + toolTip)
+            // $(divBox).html(toolTip)
+        }
+        
+        
+    },
     
     addCheckBox: function (div, checked, name, callback) {
         var checkBox = document.createElement('input');
@@ -774,16 +810,16 @@ demo.Util = {
     createLoadingImg(eleID, self, isShow) {
             var div = document.createElement("div");
             $(div).addClass("loading-img");
+            var width = $(eleID).find("canvas").width()
+            var height = $(eleID).find("canvas").height();
             $(div).css({
-                // "width": "97%",
-                "height": "900px",
-                "width": "400px",
-
-                // "backgroundColor": "rgba(0, 0, 0, 0.08)",
+                "height": height,
+                "width": width,
                 "position": "absolute",
-                "top": "50%",
+                "backgroundColor":"rgba(0,0,0,.1)",
+                "bottom": "0",
                 "left": "50%",
-                "transform": "translate(-50%, -50%)",
+                "transform": "translate(-50%)",
                 "display": isShow
             })
             var img = '<div class="loader">'
@@ -1451,15 +1487,15 @@ demo.Util = {
         // var toolTipObject = data;
         if(data) {
             var n = 0;
-            var toolTipX = "<span style='display:inline-block;width:100px;text-align:right;white-space:nowrap'>模型名称：</span>"  + "<span style='display:inline-block;width:200px;text-align:left;white-space:nowrap'>" + data.moduleName + "</span><br>" + 
-                        "<span style='display:inline-block;width:100px;text-align:right;white-space:nowrap'>实例名称：</span>"  + "<span style='display:inline-block;width:200px;text-align:left;white-space:nowrap'>" + data.名称 + "</span><br>"
+            var toolTipX = "<span class='tooltip-detail-property' >模型名称：</span>"  + "<span class='tooltip-detail-value'>" + data.moduleName + "</span><br>" + 
+                        "<span class='tooltip-detail-property' >实例名称：</span>"  + "<span class='tooltip-detail-value'>" + data.名称 + "</span><br>"
             for(var key in data) {
                 if(key.indexOf("ID") == -1 
                     && key.indexOf("imagePath") == -1
                     && key.indexOf("name2") == -1
                     && key.indexOf("名称") == -1 && key.indexOf("moduleName") == -1
                 ) {
-                    toolTipX += "<span style='display:inline-block;width:100px;text-align:right;white-space:nowrap'>" + key + "：</span>"  + "<span style='display:inline-block;width:200px;text-align:left;white-space:nowrap'>" + data[key] + "</span><br>"
+                    toolTipX += "<span class='tooltip-detail-property' >" + key + "：</span>"  + "<span class='tooltip-detail-value'>" + data[key] + "</span><br>"
                     n++
                 }
                 if(n >= 14) {
@@ -1647,6 +1683,8 @@ twaver.Util.ext('TopologyEditor', Object, {
             }
         });
 
+        self.network.setToolTipEnabled(false)
+
         if (!this.isInit) {
             // this.network.getView().style.backgroundColor = '#FDFDFD';
             twaver.Defaults.PROPERTYSHEET_EXPAND_CATEGORY = false;
@@ -1712,7 +1750,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                         // console.log(self.params)
                         var target = self.network.hitTest(e);
                         
-                        console.log(target._element)
+                        // console.log(target._element)
                         if (self.network.getElementBox().getSelectionModel().getLastData()) {
                             if (target instanceof twaver.vector.ElementUI) {
                                 
@@ -1765,44 +1803,31 @@ twaver.Util.ext('TopologyEditor', Object, {
                         }
                     }
                 }
-              
+            
             });
 
             var timer = 0, doubleClickInterval = 300;
-            this.network.getView().addEventListener("mousemove", function(e) {
+            this.network.getView().addEventListener("mouseup", function(e) {
+                var pageX = e.clientX, pageY = e.clientY;
                 var target = self.network.hitTest(e); // 选中画布中的node
-                var thisVar
                 //排除连接线元素
                 if(target && target._element._id.indexOf("link") == -1) {
                     // 记录当前的节点id
                     thisVar = target._element._id;
-                    if(target && thisVar !== self.targetNodeID) {
-                        self.targetNodeID = thisVar; 
-                        timer = setTimeout(function() {
-                            self.network.setToolTipEnabled(true);
-                            self.network.getToolTip = function(data) {
-                                var currentNodeID = data._id;
-                                var toolTip = ""
-                                if(self.params.viewType !== "small") {
-                                    self.getInstanceDetailInfo(currentNodeID, function(info) {
-                                        toolTip = demo.Util.renderToolTip(info)
-                                    })
-                                }
-                                console.log("里面")
-                                return toolTip
-                            }
-                            console.log("外面")
-                        }, 300)
-                        console.log(timer)
+                    if(e.which == 1) {
+                        if(self.params.viewType !== "small") {
+                            var currentNodeID = self.network.getElementBox().getSelectionModel().getLastData()._id;
+                            self.getInstanceDetailInfo(currentNodeID, function(info) {
+                                toolTip = demo.Util.renderToolTip(info)
+                            })
+                        }
+                        if( $(".node-detail-info").length == 0 ) demo.Util.NodeDetailInfo(pageX, pageY, toolTip);
+                            else demo.Util.NodeDetailInfo()
+                    } else {
+                        demo.Util.NodeDetailInfo();
                     }
-                }
-
-                if(!target && timer) {
-                    thisVar = 'null'
-                    self.network.setToolTipEnabled(false)
-                    console.log("!target && timer")
-                    clearTimeout(timer)
-                    // console.log(timer)
+                } else {
+                    demo.Util.NodeDetailInfo();
                 }
             })
             this.network.addInteractionListener(function (e) {
@@ -1832,6 +1857,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                         clearTimeout(timer);
                         timer = 0;
                     }
+                    demo.Util.NodeDetailInfo()
                     var target = self.network.hitTest(e);
                     if('edit' == self.params.viewType && target instanceof twaver.vector.LabelAttachment){
                         var nodeName = e.element.getName();
@@ -2018,7 +2044,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         var self = this;
        
         var datas = JSON.parse(new twaver.JsonSerializer(self.box).serialize()); //
-        console.log(JSON.stringify(datas))
+        console.log(datas.datas.map(v => v.p.location))
         var min_x=max_x=parseFloat(datas.datas[0].p.location.x),min_y=max_y=parseFloat(datas.datas[0].p.location.y);
         var ArrayX = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.x);
         var ArrayY = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.y);
@@ -2039,17 +2065,28 @@ twaver.Util.ext('TopologyEditor', Object, {
                     datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x);
                     datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y);
                 }else {
-                    datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*0.9;
-                    datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*0.9;
+                    var offsetX = min_x;
+                    var offsetY = min_y;
+                    if(self.params.viewType == "small") {
+                        
+                        // zoomSize_x = zoomSize_x * 100;
+                        // zoomSize_y = zoomSize_y * 100;
+                        datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*6 + 200;
+                        datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*6 + 200;
+                    }else {
+                        // offset = 0;
+                        datas.datas[i].p.location.x = (parseFloat(datas.datas[i].p.location.x)+distance_x)*zoomSize*0.9;
+                        datas.datas[i].p.location.y = (parseFloat(datas.datas[i].p.location.y)+distance_y)*zoomSize*0.9; 
+                    }
+
+                     
                 }
             }
         }
         new twaver.JsonSerializer(self.box).deserialize(JSON.stringify(datas)); 
         if(self.params.viewType !== "viewInstance") self.network.zoomOverview(true);
-        window.onresize = function(e) {self.network.invalidate()} 
-        console.log(distance_x, distance_y, max_x, min_y, max_y, min_x, canvasSize.width, canvasSize.height, "这是相对距离")
-        // console.log(JSON.parse(new twaver.JsonSerializer(self.box).serialize()))
-        console.log(JSON.stringify(datas))
+        window.onresize = function(e) {self.network.invalidate()} ;
+        // console.log(datas.datas.map(v => v.p.location))
         return JSON.stringify(datas);
     },
 
@@ -2208,9 +2245,9 @@ twaver.Util.ext('TopologyEditor', Object, {
                     var height = document.getElementById(self.params.divId).offsetHeight;
                     var width = document.getElementById(self.params.divId).offsetWidth;
                 }
-                self.network.setZoom(width/networkSize.width>height/networkSize.height?height*0.1/networkSize.height:width*0.1/networkSize.width);
+                self.network.setZoom(width/networkSize.width<height/networkSize.height?height/networkSize.height:width/networkSize.width);
                 self.network.adjustBounds ({x:width*0.14,y:height*0.14,width:width*0.71,height:height*0.71}); 
-                // self.moveElementsToCenter()
+                self.moveElementsToCenter()
             }, 100); 
             self.network.setMovableFunction(function(element){
                 element.getClassName()=='twaver.Node';
@@ -2297,8 +2334,8 @@ twaver.Util.ext('TopologyEditor', Object, {
     saveTopology: function (){
         
         var that = this;
-        var json = this.moveElementsToCenter();
-        // var json = new twaver.JsonSerializer(that.box).serialize();
+        // var json = this.moveElementsToCenter();
+        var json = new twaver.JsonSerializer(that.box).serialize();
         var consumeGraphID = that.params.divId;
         $.ajax({
             type: 'POST',
@@ -2470,7 +2507,6 @@ twaver.Util.ext('TopologyEditor', Object, {
                    
             },
             complete: function( xhr ) {
-                console.log($("#moduleRelationshipDiv .loading-img"))
                 if($(".loading-img").length !== 0) {
                     if( $("#moduleRelationshipDiv").length !==0 ) {
                         $("#moduleRelationshipDiv .loading-img").hide()

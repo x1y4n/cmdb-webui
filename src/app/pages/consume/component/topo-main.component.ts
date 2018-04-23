@@ -2,25 +2,33 @@ import { Component, OnInit, Input, AfterViewInit, ComponentFactory, ComponentFac
 import { ActivatedRoute, Params } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { setTimeout } from 'timers';
 declare var $: any;
 declare var config: any;
 declare var toastr:any;
 declare var swal: any;
+declare var Loading: any;
 @Component({
     
     selector: 'topo-main',
     templateUrl: './../view/topo-main.component.html',
     styleUrls: ['./style.css']
 })
-export class TopoMainComponent implements OnInit {
+export class TopoMainComponent implements OnInit, AfterViewInit {
     @Input()
     topoGraphSelected: any;
+
     indicator: any;
+
     topoGraphs: any = null;
+
     @Input()
     currentPage: number;
+
     endPage: number;
+
     pageLength: number;
+    
     type: string;
     //拓扑图列表搜索关键字
     keywords: string;
@@ -28,14 +36,21 @@ export class TopoMainComponent implements OnInit {
     deleted:boolean;
     //搜索模型实例分组关键字
     instanceKeyword:string;
+
     topoName: string;
+
     topoLable:string;
+
     topoDiscription: string;
+
     consumeGraphID: number;
+
     isSubmit:number;
+
     editType:string;
     //数据总数
     totalNumber: number;
+
     moduleOrInstance:string;
     //控制拓扑图tab页
     selected :number;
@@ -43,6 +58,32 @@ export class TopoMainComponent implements OnInit {
     pageHeight: number;
 
     whichSel: number = 1;
+
+    delayShow: boolean;
+
+    newLabelNameLast: string;
+
+    tempcustomLabelList: Array<any> = []
+
+    hadChoosedTag: Array<any> = [];
+
+    subCustomLabelList: Array<any> = [];
+
+    SelectTagList: boolean = false;
+
+    selectedIndex: number;
+
+    addTopolabel: string = ""; 
+
+    currentLable: Array<any> = [];
+
+    newLabelName: string;
+
+    isAddLabel: boolean = true;
+
+    customLabelList: Array<any> = []
+
+    loading: any = new Loading()
 
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
 
@@ -58,6 +99,7 @@ export class TopoMainComponent implements OnInit {
         this.selected = 1;
         this.level = 1;
         this.deleted = false;
+        this.delayShow = false;
         // this.getWidth(this.width)
         this.getConsumeGraphList();
         // this.getMaintainGroupList()
@@ -69,6 +111,18 @@ export class TopoMainComponent implements OnInit {
                 // 这里处理页面变化时的操作
                 this.pageHeight = document.documentElement.clientHeight - 80
             });
+    }
+
+    ngAfterViewInit() {
+        this.loadingFun();
+        console.log(this.delayShow)
+    }    
+
+    loadingFun() {
+        this.loading.init({
+            target: ".consume-topo-list"
+        })
+        this.loading.start()
     }
 
     //点击小拓扑图展示拓扑图明细
@@ -95,9 +149,16 @@ export class TopoMainComponent implements OnInit {
                 url: config.webServer+'consumeGraph/getConsumeGraphList.do',
                 data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":ngthis.level,"isDeleted":ngthis.deleted,"pageSize":pageNum },
                 success: function (data:any) {
+                        ngthis.delayShow = true;
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                         ngthis.totalNumber = data.data.resultCount;
                         ngthis.topoGraphs = data.data.resultSet;
+                },
+                complete: function() {
+                    if(document.querySelector(".ui-loading")) {
+                        ngthis.loading.stop();
+                    }
+                    console.log(new Date().getTime())
                 },
                 dataType: 'json'
             });
@@ -162,7 +223,7 @@ export class TopoMainComponent implements OnInit {
                         // alert("保存成功！")    
                         swal("保存成功", "请继续操作！", "success")                    
                     }else{
-                        swal("保存失败", "请继续操作！", "error")
+                        swal("保存失败", data.message, "error")
                     }
                     ngthis.currentLable = []
                 },
@@ -173,12 +234,14 @@ export class TopoMainComponent implements OnInit {
 
     //切换tab
     showOrNot(state: number) {
+        this.delayShow = false;
         this.currentPage = 1;
         this.selected = state;
         this.level = state;
         if(state !== 2) {
             this.whichSel = 1;
         }
+        this.loadingFun();
         this.getConsumeGraphList();
     }
    
@@ -216,7 +279,7 @@ export class TopoMainComponent implements OnInit {
         this.currentPage = 1;
         this.topoGraphSelected = null;
         if(this.selected == 2) {
-            this.intoConumeList(this.thisGroupID)
+            this.intoConumeList(this.thisGroupID, 1)
         }else {
             this.getConsumeGraphList();
         }
@@ -317,6 +380,7 @@ export class TopoMainComponent implements OnInit {
     
     
     ngOnChanges(){
+
     }   
 
 
@@ -335,6 +399,11 @@ export class TopoMainComponent implements OnInit {
                 ngthis.totalNumber = data.data.resultCount;
                 ngthis.maintainGroupList = data.data;
             },
+            complete: function() {
+                if(document.querySelector(".ui-loading")) {
+                    ngthis.loading.stop();
+                }
+            },
             dataType: 'json'
         })
     }
@@ -343,13 +412,24 @@ export class TopoMainComponent implements OnInit {
 
 
     thisGroupID: number;
-    intoConumeList(id: number) {
-        this.whichSel = 2;
-        this.thisGroupID = id;
-        localStorage.setItem("groupID", id + '')
-        localStorage.setItem("pageCur", this.currentPage + '')
-        this.currentPage = 1;
-        this.getGroupConsumeList(this.thisGroupID)
+    intoConumeList(id: number, count: number) {
+        if( count !== 0 ) {
+            this.whichSel = 2;
+            this.thisGroupID = id;
+            localStorage.setItem("groupID", id + '')
+            localStorage.setItem("pageCur", this.currentPage + '')
+            this.currentPage = 1;
+            this.getGroupConsumeList(this.thisGroupID)
+        }else {
+            if(!document.getElementById("toast-container")) {
+                toastr["warning"]("当前维护组无列表", "消费组管理")
+            }
+        }
+        // console.log(id, count)
+        // console.log(this.delayShow)
+        setTimeout(function() {
+            this.delayShow = true
+        }, 300)
     }
     //新增函数
     correctness: boolean;
@@ -363,6 +443,7 @@ export class TopoMainComponent implements OnInit {
             data: {"pageNum":ngthis.currentPage,"keyword":ngthis.keywords,"level":2,"isDeleted":ngthis.deleted,"pageSize":8,"groupID":id },
             success: function (data:any) {
                 if(data.data.code="000000"){
+                    // this.delayShow = true;
                     if(data.data.pageCount == 0) {
                         ngthis.endPage = ngthis.pageLength = 1;
                     }else {
@@ -537,7 +618,7 @@ export class TopoMainComponent implements OnInit {
     goback() {
         this.whichSel = 1;
         this.currentPage = +localStorage.getItem("pageCur");
-        this.getMaintainGroupList()
+        // this.getMaintainGroupList()
     }
 
     listFade() {
@@ -553,15 +634,5 @@ export class TopoMainComponent implements OnInit {
 
 
    
-    newLabelNameLast: string;
-    tempcustomLabelList: Array<any> = []
-    hadChoosedTag: Array<any> = [];
-    subCustomLabelList: Array<any> = [];
-    SelectTagList: boolean = false;
-    selectedIndex: number;
-    addTopolabel: string = ""; 
-    currentLable: Array<any> = [];
-    newLabelName: string;
-    isAddLabel: boolean = true;
-    customLabelList: Array<any> = []
+  
 }

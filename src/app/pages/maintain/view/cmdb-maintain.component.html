@@ -37,8 +37,8 @@
                 </div>
             </div>
         </div>
-        <div *ngIf='(selected != 0 && !isDetail) || ((selected == 0 && isDetail && !isAdmin) || (selected == 1 && isDetail) )' class="col-md-12" style="margin:20px 0 0 27%;">
-            <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; width: 38%; height: 36px; padding-left:15px;">
+        <div *ngIf='(selected != 0 && !isDetail) || ((selected == 0 && isDetail && !isAdmin) || (selected == 1 && isDetail) )' class="col-md-12" style="margin:20px 0 0 0">
+            <div style="position:absolute;left:50%;transform:translateX(-50%); margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; width: 38%; height: 36px; padding-left:15px;">
                 <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" 
                 style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
                 <span style="display:inline-block;height:100%; "> <img src="../../../../../src/assets/img/ic_search_black_24px.png"style="width:20px; border: none" (click)="getMaintainGroupList()"></span>
@@ -91,13 +91,13 @@
                 <div class="maintain-group-info3" style="background-color: #F4F5F6;position:relative">
                     <span style="width:9px;display:inline-block;position:relative;">
                             <span *ngIf="(maintainGroup.reviewMember!==0 || maintainGroup.reviewMember==undefined) && maintainGroup.inThisGroup" (click)="memberRecordCount(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)" style="bottom:3px;right:3px;cursor:pointer;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;background-color:rgb(255, 0, 0);border-radius:8px!important;color:white;">{{maintainGroup.reviewMember}}</span>
-                            <span *ngIf="(maintainGroup.reviewMember!==0 || maintainGroup.reviewMember==undefined) && !maintainGroup.inThisGroup" style="bottom:3px;right:3px;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;background-color:#666;border-radius:8px!important;color:white;">{{maintainGroup.reviewMember}}</span>
+                            <!-- <span *ngIf="(maintainGroup.reviewMember!==0 || maintainGroup.reviewMember==undefined) && !maintainGroup.inThisGroup" style="bottom:3px;right:3px;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;background-color:#666;border-radius:8px!important;color:white;">{{maintainGroup.reviewMember}}</span> -->
                     </span>
                     管理员 ：{{maintainGroup.groupManagerTrueName}}
                 </div>
             </div>
         </div>
-        <div *ngIf="maintainGroups==null || maintainGroups.length==0" style="height:300px; width:98%;margin-top:24px;text-align:center;background:#fff;">
+        <div *ngIf="(maintainGroups==null || maintainGroups.length==0) && delayShow" style="height:300px; width:98%;margin-top:24px;text-align:center;background:#fff;">
             <img src="../../../../assets/img/timg.jpg" alt="">
         </div>
         <div style="height:100px; width:100%; background:#F0F2F5; clear:both;"></div>
@@ -142,17 +142,17 @@
                                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
                                             <a style="text-decoration:none;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                                                 (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
-                                            <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
-                                            <span class="title">{{tab2.CategoryName}}</span>
-                                            <span class="arrow"></span>
-                                        </a>
+                                                <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
+                                                <span class="title">{{tab2.CategoryName}}</span>
+                                                <span class="arrow"></span>
+                                            </a>
                                             <!--tab3第三层-->
                                             <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                                 <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
                                                     <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
-                                            <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
-                                            <span class="title">{{tab3.moduleName}}</span>
-                                        </a>
+                                                        <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
+                                                        <span class="title">{{tab3.moduleName}}</span>
+                                                    </a>
                                                 </li>
                                             </ul>
                                             <!--<img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"

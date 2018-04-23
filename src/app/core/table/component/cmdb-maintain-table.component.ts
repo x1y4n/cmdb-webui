@@ -136,12 +136,6 @@ export class CmdbMaintainTableComponent implements OnInit {
     //编辑或查看
     isEdit: boolean = false;
 
-    // topoShow: boolean = false;
-    //实例拓扑
-    // topoGraphSelected: any = "";
-    //
-    // topoGraphSelected: any = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":[{"parent":"72_49_1","image":"APPFuWuQi_40","upModuleName":"ming","level":1,"name":"演示AAAAAAA","derection":"up","id":"1_58","state":"","element":"node","upInstanceID":49},{"parent":"72_49_49","image":"Router","upModuleName":"ming","level":1,"name":"ew","derection":"up","id":"49_11","state":"","element":"node","upInstanceID":49},{"arrow":"10","level":1,"name":"连接","style":"","from":"72_49","id":"link584","to":"1_58","element":"link"},{"arrow":"10","level":1,"name":"包含","style":"","from":"72_49","id":"link585","to":"49_11","element":"link"}],"moduleOrInstance":"module"};
-
     topoGraphSelected: any = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":[],"moduleOrInstance":"module"};    ;
     // topoGraphSelected: any = "";
     indicator: any;
@@ -162,7 +156,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         if(changes["selectedInstanceName"]) {
             this.showInstanceTopo(this.n)
         }
-
+        this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }];
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.keywords = ''
             this.showSel = false
@@ -484,6 +478,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //分页
     pageChange(selectPage: any) {
+        
         this.selectedInstanceList = [];
         if (selectPage == undefined) {
             this.selectPage = 1
@@ -491,13 +486,14 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.selectPage = Number(selectPage);
         }
         this.getInstanceListByGroupID();
+        this.selectAll = false;
     }
     //取得所有表头给子组件
     getAllRow() {
         let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfo
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-                this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }]
+                
                 for (let i = 0; i < data['data'].length; i++) {
                     if("名称" != data['data'][i].attributesName){
                         this.allRow.push(data['data'][i])
@@ -622,21 +618,47 @@ export class CmdbMaintainTableComponent implements OnInit {
     checkRow(instanceID: any, i: number) {
         // this.checked = !this.checked;
         this.selmtIDs(instanceID, i)
-        console.log(this.selmtID, instanceID)
+        // console.log(this.selmtID, instanceID)
+        console.log("单行是你",instanceID, i)
     }
-    checkAllRow(instanceID: any, i: number) {
-        if(instanceID == "all") {
-            this.checked = !this.checked;
-            // console.log(this.data)
-            if(this.checked) {
-                // console.log(this.data)
-                this.data.forEach((v:any) => {
-                    this.selmtID.push(v.InstanceID)
-                })
-            }else {
-                this.selmtID = [];
-            }
+
+    selectAll: boolean = false;
+    checkAllRow(state: any, i: number) {
+        // console.log(this.data)
+        if(state) {
+            this.selectedData.forEach( (v: any) => {
+                v.checked = true;
+                // this.selmtID.push(v.InstanceID);
+                
+            })
+            this.data.forEach(v => {
+                this.selmtID.push(v.InstanceID);
+                this.selectedInstanceList.push({instanceName: v.名称, instanceID: v.instanceID})
+            })
+        }else {
+            this.selectedData.forEach(v => {
+                v.checked = false;
+            })
+            this.selmtID = [];
+            this.selectedInstanceList = []
         }
+
+        // if(state== "all") {
+        //     this.checked = !this.checked;
+        //     // console.log(this.data)
+        //     if(this.checked) {
+        //         console.log("woshi list", this.data)
+        //         this.data.forEach((v:any) => {
+        //             console.log(v.名称)
+        //             this.selmtID.push(v.InstanceID);
+        //             this.selectedInstanceList.push({instanceName: v.名称, instanceID: v.instanceID})
+        //         })
+        //     }else {
+        //         this.selmtID = [];
+        //         this.selectedInstanceList = []
+        //     }
+        // }
+        console.log(this.selectedInstanceList, this.selmtID)
     }
     //获取待移交id arr
     selmtIDs(id: string, index: number) {
@@ -708,6 +730,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 } else {
                     toastr["error"](data['message'], "提示：");
                 }
+                $("#resertMaintainGroup").modal("hide")
             })
         }else {
             toastr["warning"]('请选择实例移交的目标维护组', '提示：');
