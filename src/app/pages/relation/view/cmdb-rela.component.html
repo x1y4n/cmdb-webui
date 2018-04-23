@@ -11,7 +11,7 @@
         <div class="row-div">
             <div class="left-div">线条颜色：</div>
             <div style="width:85%;display:inline-block">
-                <div *ngFor='let color of colors' [ngStyle]="{'background-color': color}" [ngClass]="{'selectColor':color==resultSet.color,'color-div':color!=resultSet.color}"
+                <div *ngFor='let color of colors' [ngStyle]="{'background-color': color}" [ngClass]="{'selectColor':color==resultSet['link.color'],'color-div':color!=resultSet['link.color']}"
                     (click)='selectLineColor(color)'>
 
                 </div>
@@ -23,17 +23,17 @@
         <div class="row-div">
             <div class="left-div">线条粗细：</div>
             <select class="input-inline" [(ngModel)]='resultSet.width' style="height: 34px;width: 176px;" name='lineWidth'>
-                <option value="1px">1px</option>
-                <option value="2px">2px</option>
-                <option value="3px">3px</option>
-                <option value="4px">4px</option>
-                <option value="5px">5px</option>
+                <option value="1">1px</option>
+                <option value="2">2px</option>
+                <option value="3">3px</option>
+                <option value="4">4px</option>
+                <option value="5">5px</option>
             </select>
         </div>
         <div class="row-div">
             <div class="left-div">线条样式：</div>
             <div style="width:85%;display:inline-block">
-                <div *ngFor='let lineS of lineStyle' [ngClass]="{'selectDiv':lineS.value==resultSet.style,'line-div':lineS.value!=resultSet.style}"
+                <div *ngFor='let lineS of lineStyle' [ngClass]="{'selectDiv':lineS.value==resultSet['link.style'],'line-div':lineS.value!=resultSet['link.style']}"
                     (click)='selectLineStyle(lineS.value)'>
                     <img style="height: 25px;" [src]='lineS.url' /> {{lineS.name}}
                 </div>
@@ -42,7 +42,7 @@
         <div class="row-div">
             <div class="left-div">虚线吗：</div>
             <div style="width:85%;display:inline-block">
-                <div *ngFor='let lineS of linePattern' [ngClass]="{'selectDiv':lineS.value==resultSet.pattern,'line-div':lineS.value!=resultSet.pattern}"
+                <div *ngFor='let lineS of linePattern' [ngClass]="{'selectDiv':lineS.value==resultSet['link.pattern'],'line-div':lineS.value!=resultSet['link.pattern']}"
                     (click)='selectLinePattern(lineS.value)'>
                     <img style="width:25px" [src]='lineS.url' /> {{lineS.name}}
                 </div>

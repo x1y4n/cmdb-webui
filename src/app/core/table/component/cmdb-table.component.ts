@@ -142,6 +142,18 @@ export class CmdbTableComponent implements OnInit {
             event.splice(0, 0, '名称')
             this.selName = event
         }
+        //写默认显示的表头 不可以移除标签 一定是第二个是标签
+        if (event.indexOf('标签') == -1) {
+            //不存在标签了
+            event.splice(1, 0, '标签')
+            this.selName = event
+        } else {
+            //存在标签移到第一位
+            let index = event.indexOf('标签')
+            event.splice(index, 1)
+            event.splice(1, 0, '标签')
+            this.selName = event
+        }
         //排序图标 asc ||desc
         let ruleName = []
         let iconObj = this.ruleIcon

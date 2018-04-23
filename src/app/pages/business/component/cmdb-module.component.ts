@@ -1480,13 +1480,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     dropRela(ind: number) {  //落
         console.log('drop' + ind)
         //落下时先移除原本行
-        let curRow = this.datas.splice(this.curRowID, 1)
+        let curRow = this.relaData.splice(this.curRowID, 1)
         //再把原本行插入新的位置
         this.relaData.splice(ind, 0, curRow[0])
         //向上拖
         for (let i = 0; i < this.relaData.length; i++) {
-            this.relaData[i].level = (i + 1)
+            this.relaData[i].selectedModuleLevel = (i + 1)
         }
+        console.log('拍完' + this.relaData)
 
     }
     dragoverRela(ind: number) {

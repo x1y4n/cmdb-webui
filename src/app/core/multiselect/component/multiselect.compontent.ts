@@ -59,6 +59,7 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
         var curThis = this
         // 默认显示前七个 不到7个显示全部
         $('.mt-multiselect').multiselect('select', '名称', true)
+        $('.mt-multiselect').multiselect('select', '标签', true);
         if (this.allRow.length > 6) {
             for (let i = 1; i < 7; i++) {
                 $('.mt-multiselect').multiselect('select', this.allRow[i]['attributesName'], true);
@@ -79,6 +80,11 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
                 $('.mt-multiselect').multiselect('select', '名称', true);
                 curSel.splice(0, 0, '名称')
             }
+            if (curSel.indexOf('标签') == -1) {
+                let arr = curSel
+                $('.mt-multiselect').multiselect('select', '标签', true);
+                curSel.splice(1, 0, '标签')
+            }
             curThis.selected.emit(curSel)
         })
     }
@@ -95,9 +101,9 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
                 this.initData()
                 this.getData()
             }, 1000);
-            let curSel: Array<any> = ['名称']
+            let curSel: Array<any> = ['名称', '标签']
             if (this.allRow.length > 6) {
-                for (let i = 1; i < 7; i++) {
+                for (let i = 2; i < 7; i++) {
                     curSel.push(this.allRow[i]['attributesName'])
                 }
             } else {

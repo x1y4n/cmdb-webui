@@ -60,27 +60,27 @@ export class CmdbRelaComponent {
 
     //线条虚实
     linePattern: Array<any> = [{
-        value: '0',
+        value: '[10,0]',
         name: '实线',
         url: '../../../../../src/assets/img/toolbar/changeLinkPattern.png'
     }, {
-        value: '1',
+        value: '[2,2]',
         name: '虚线1',
         url: '../../../../../src/assets/img/toolbar/dash1changeLinkPattern.png'
     }, {
-        value: '2',
+        value: '[4,4]',
         name: '虚线2',
         url: '../../../../../src/assets/img/toolbar/dash2changeLinkPattern.png'
     }, {
-        value: '3',
+        value: '[6,6]',
         name: '虚线3',
         url: '../../../../../src/assets/img/toolbar/dash3changeLinkPattern.png'
     }, {
-        value: '4',
+        value: '[8,8]',
         name: '虚线4',
         url: '../../../../../src/assets/img/toolbar/dash4changeLinkPattern.png'
     }, {
-        value: '5',
+        value: '[10,10]',
         name: '虚线5',
         url: '../../../../../src/assets/img/toolbar/dash5changeLinkPattern.png'
     }]
@@ -88,11 +88,11 @@ export class CmdbRelaComponent {
     //结果存放
     resultSet: any = {
         name: '',
-        des: '',
-        color: '',
-        width: '',
-        style: '',
-        pattern: ''
+        'link.des': '',
+        'link.color': '',
+        'link.width': '',
+        'link.style': '',
+        'link.pattern': ''
     }
 
     constructor(
@@ -135,11 +135,11 @@ export class CmdbRelaComponent {
                 this.deal = 'new'
                 this.resultSet = {
                     name: '',
-                    des: '',
-                    color: 'red',
-                    width: '1px',
-                    style: 'arc',
-                    pattern: '0',
+                    'link.des': '',
+                    'link.color': 'red',
+                    'link.width': '1px',
+                    'link.style': 'arc',
+                    'link.pattern': '0',
                     ralationshipTypeID: ''
                 }
             } else {
@@ -147,11 +147,11 @@ export class CmdbRelaComponent {
                 this.selectRela = rela
                 this.resultSet.name = rela['ralationshipTypeName']
                 this.resultSet.ralationshipTypeID = rela['ralationshipTypeID']
-                this.resultSet.color = rela['styleObject'] && rela['styleObject']['color'] || ''
-                this.resultSet.width = rela['styleObject'] && rela['styleObject']['width'] || ''
-                this.resultSet.pattern = rela['styleObject'] && rela['styleObject']['pattern'] || ''
-                this.resultSet.des = rela['styleObject'] && rela['styleObject']['des'] || ''
-                this.resultSet.style = rela['styleObject'] && rela['styleObject']['style'] || ''
+                this.resultSet['link.color'] = rela['styleObject'] && rela['styleObject']['link.color'] || ''
+                this.resultSet['link.width'] = rela['styleObject'] && rela['styleObject']['link.width'] || ''
+                this.resultSet['link.pattern'] = rela['styleObject'] && rela['styleObject']['link.pattern'] || ''
+                this.resultSet['link.des'] = rela['styleObject'] && rela['styleObject']['link.des'] || ''
+                this.resultSet['link.style'] = rela['styleObject'] && rela['styleObject']['link.style'] || ''
                 console.log(rela)
                 console.log(this.resultSet)
             }
@@ -160,17 +160,17 @@ export class CmdbRelaComponent {
 
     //选择线条样式
     selectLineStyle(value: any) {
-        this.resultSet.style = value
+        this.resultSet['link.style'] = value
     }
 
     //选择线条虚实
     selectLinePattern(value: any) {
-        this.resultSet.pattern = value
+        this.resultSet['link.pattern'] = value
     }
 
     // 选择线条颜色
     selectLineColor(value: any) {
-        this.resultSet.color = value
+        this.resultSet['link.color'] = value
     }
 
     //保存
@@ -189,11 +189,11 @@ export class CmdbRelaComponent {
                 result['ralationshipTypeID'] = this.resultSet.ralationshipTypeID
             }
             let obj = {
-                color: this.resultSet.color,
-                width: this.resultSet.width,
-                pattern: this.resultSet.pattern,
-                des: this.resultSet.des,
-                style: this.resultSet.style
+                'link.color': this.resultSet.color,
+                'link.width': this.resultSet.width,
+                'link.pattern': this.resultSet.pattern,
+                'link.des': this.resultSet.des,
+                'link.style': this.resultSet.style
             }
             result['style'] = JSON.stringify(obj)
             result['isSystemDefined'] = 0

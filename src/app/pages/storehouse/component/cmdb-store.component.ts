@@ -197,6 +197,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                         attributesName: data['data'][i]['attributesName']
                     })
                 }
+                let obj = {
+                    attributesName: '标签'
+                }
+                this.allRow.splice(1, 0, obj)
                 console.log('allrow' + this.allRow)
             } else {
 
