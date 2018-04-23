@@ -58,7 +58,7 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
 
     groupList: Array<any>;
 
-    pageLength: number;
+    pageLength: number = 1;
 
     totalNumber: number = 0;
 

@@ -14,7 +14,7 @@ export class CmdbService {
 
     option: any
 
-    session: string
+    session: string;
 
     //修改后的用户名
     changeUsername: string = ''
@@ -111,6 +111,9 @@ export class CmdbService {
     loginError(data: any) {
         if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登陆！"}') {
             $('.modal-backdrop').remove();
+            if(document.querySelector(".ui-loading")) {
+                $(".ui-loading").remove()
+            }
             swal("登陆过期", "请重新登录", "error")
             this.router.navigate(["/", "login"]);
             toastr.clear([toastr]);

@@ -1821,7 +1821,8 @@ twaver.Util.ext('TopologyEditor', Object, {
                                 toolTip = demo.Util.renderToolTip(info)
                             })
                         }
-                        if( $(".node-detail-info").length == 0 ) demo.Util.NodeDetailInfo(pageX, pageY, toolTip);
+                        if( $(".node-detail-info").length == 0) demo.Util.NodeDetailInfo(pageX, pageY, toolTip);
+                            else if( currentNodeID ) demo.Util.NodeDetailInfo(pageX, pageY, toolTip);
                             else demo.Util.NodeDetailInfo()
                     } else {
                         demo.Util.NodeDetailInfo();
