@@ -41,7 +41,7 @@
                             <table class="table table-striped" style="text-align: center;">
                                 <thead>
                                     <tr style="background-color:#eaeaea">
-                                        <th style="min-width: 50px;">序号</th>
+                                        <th>类型</th>
                                         <th>配置项</th>
                                         <th>操作内容</th>
                                         <th>时间</th>
@@ -50,7 +50,7 @@
                                 </thead>
                                 <tbody>
                                     <tr *ngFor='let row of tableDatas;let i=index'>
-                                        <td>{{i+1}}</td>
+                                        <td [title]='row.moduleName'>{{row.moduleName}}</td>
                                         <td [title]='row.instanceName' class="td-width2">{{row.instanceName}}</td>
                                         <td [title]='row.description' class="td-width">{{row.description}}</td>
                                         <td [title]='row.time' class="td-width2">{{row.time}}</td>

@@ -114,31 +114,31 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     ralationshipGroupID: string = ''
 
 
-    //显示文件选择 1属性 2实例
+    //显示文件选择 1属性 2CI
     upFile1: boolean = false
     upFile2: boolean = false
 
     //创建模型关系
     newRelaData: object = {}
 
-    //模型实例数据
+    //模型CI数据
     moduleInst: Array<any> = []
     moduleInstance: any = { "pageCount": 1, "currPage": 1, "rowCount": 0, "resultSet": [] }
-    //模型实例Name
+    //模型CIName
     moduleInstanceName: Array<any> = []
     //这些没用
-    //新建模型实例
+    //新建模型CI
     //newModuleIns: object = {}
-    //新建模型实例关系
+    //新建模型CI关系
     //newModuleInsRela: object = {}
-    //新建模型实例tab页
+    //新建模型CItab页
     newModInsFlag: number = 1
-    //实例编辑模型
+    //CI编辑模型
     editModuleIns: object = {}
-    //验证实例输入
+    //验证CI输入
     validInsFlag: string = ''
 
-    //模型实例分页
+    //模型CI分页
     curPage: number = 1
     totalPage: number = 1
     pageLength: number = 10
@@ -151,11 +151,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     tabHeight: number
 
 
-    //关联模型实例
+    //关联模型CI
     relaIns: any = []
-    //保存新建编辑实例
+    //保存新建编辑CI
     saveInsArr: object = {}
-    //编辑属性实例关系
+    //编辑属性CI关系
     editAttrInsRela: Array<any> = []
     //拼接数据传给子
     seled: Array<any> = []
@@ -163,7 +163,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //保存属性分组对应role
     saveRole: any = {}
 
-    //实例拓扑/模型拓扑区分字段
+    //CI拓扑/模型拓扑区分字段
     moduleOrInstance: string;
     topoGraphSelected: any;
     indicator: string;
@@ -229,18 +229,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     doFlag: Number = Math.random()
 
-    //实例下拉菜单最终数据
+    //CI下拉菜单最终数据
     selOptions: any = {}
-    //实例引用数据
+    //CI引用数据
     insRefData: any = {}
-    //实例引用的最终数据
+    //CI引用的最终数据
     selRef: any = {}
 
     //拖动当前rowid
     curRowID: number
 
 
-    //选中的row跳转实例详情
+    //选中的row跳转CI详情
 
     nextAttrData: Array<any> = []
 
@@ -255,7 +255,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     ind: number = 0
     selTableInfo: any = {}
     allTh: any = []
-    //编辑或新建实例flag 新建0 编辑1
+    //编辑或新建CIflag 新建0 编辑1
     insFlag: string = ''
     title: string = ''
 
@@ -272,15 +272,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //是否为超级管理员身份
     isSuperAdmin: string = 'false'
 
-    //实例表前面的复选框 后期加的需求 在不改动原先稳定的情况下另想方式解决
+    //CI表前面的复选框 后期加的需求 在不改动原先稳定的情况下另想方式解决
     instanceCheckbox: Array<any> = []
     //全选复选框
     allInsCheck: boolean = false
 
-    //查询实例关键字
+    //查询CI关键字
     insKeyword: string = ''
 
-    //实例改变 左边要刷树
+    //新增属性锚点id
+    indID: string = ''
+
+    //CI改变 左边要刷树
     @Output()
     instanceChange: EventEmitter<any> = new EventEmitter<any>()
 
@@ -387,14 +390,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
 
-    //模型实例数据 不包括不可用
+    //模型CI数据 不包括不可用
     showData() {
         this.moduleInstanceName = []
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
                 this.data = datas['data'];
-                //模型实例表头
+                //模型CI表头
                 for (let i in this.data) {
                     this.moduleInstanceName.push(datas['data'][i].attributesName)
                 }
@@ -460,7 +463,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
                             }
                         })
-                        //实例取引用attrid发请求获取属性下引用模型中的实例                            
+                        //CI取引用attrid发请求获取属性下引用模型中的CI                            
                         this.getInsRef(par)
                     }
                 }
@@ -473,7 +476,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.insKeyword = ""
     }
 
-    //实例取引用attrid发请求获取属性下引用模型中的实例
+    //CI取引用attrid发请求获取属性下引用模型中的CI
     getInsRef(attr: any) {
         let url = 'moduleAttributes/getAttributesReference.do?attributesID=' + attr.attributesID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -734,7 +737,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
     }
 
-    //获取模型属性分组，实例点进去用的
+    //获取模型属性分组，CI点进去用的
     getAttrGroupSel() {
         let url = 'attributesGroup/getAttributesGroup.do'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -958,6 +961,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 return
             }
         }
+        // this.indID = '#' + (this.datas.length + 1).toString()
         let obj = {
             "attributesName": '',
             "instanceColumnName": ' ',
@@ -976,6 +980,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             "moduleID": this.tabInfos
         }
         this.datas.push(obj)
+        // this.datas.unshift(obj)
     }
 
 
@@ -1128,7 +1133,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let curThis = this
             swal({
                 title: '确定删除此属性吗？',
-                text: "属性类型会清空所有该模型实例下的当前属性值，是否确认修改？",
+                text: "属性类型会清空所有该模型CI下的当前属性值，是否确认修改？",
                 type: "warning",
                 showCancelButton: true,
                 confirmButtonClass: "btn-danger",
@@ -1462,6 +1467,35 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         event.preventDefault()
     }
 
+    // 关系拖动
+    //拖动
+    dragRela(ind: number) {  //起
+        // if(this.showReference||this.showOption){
+        //     toastr["warning"]('请先', "提示：");
+
+        // }
+        console.log('drag' + ind)//起的序号
+        this.curRowID = ind
+    }
+    dropRela(ind: number) {  //落
+        console.log('drop' + ind)
+        //落下时先移除原本行
+        let curRow = this.relaData.splice(this.curRowID, 1)
+        //再把原本行插入新的位置
+        this.relaData.splice(ind, 0, curRow[0])
+        //向上拖
+        for (let i = 0; i < this.relaData.length; i++) {
+            this.relaData[i].selectedModuleLevel = (i + 1)
+        }
+        console.log('拍完' + this.relaData)
+
+    }
+    dragoverRela(ind: number) {
+        // console.log('dragover' + ind)
+        event.preventDefault()
+    }
+
+
 
 
     //获取当前模型关系
@@ -1688,7 +1722,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
 
-    //模型实例页分页
+    //模型CI页分页
     pageChange(selectPage: any) {
         if (selectPage != undefined && Number(selectPage) != this.selectPage) {
             this.selectPage = Number(selectPage);
@@ -1697,7 +1731,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    //回车或点搜索图标时获取模型实例数据表
+    //回车或点搜索图标时获取模型CI数据表
     getmoduleInstanceKeyEnter() {
         if (this.insKeyword != '') {
             this.selectPage = 1
@@ -1705,14 +1739,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.getmoduleInstance()
     }
 
-    //获取模型实例数据表
+    //获取模型CI数据表
     getmoduleInstance() {
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
         let param = 'keyword=' + this.insKeyword
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 if (data.data.resultSet.length == 0) {
-                    toastr["warning"]('无匹配实例信息', "提示：");
+                    toastr["warning"]('无匹配CI信息', "提示：");
                 }
                 this.moduleInst = data['data']
                 this.moduleInstance = data['data']['resultSet']
@@ -1723,7 +1757,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         })
     }
-    //查询实例input为空
+    //查询CIinput为空
     sechIns(event: any) {
         console.log(event)
         if (event.keyCode == '8' && this.insKeyword == '') {
@@ -1731,7 +1765,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    //模型实例复选框
+    //模型CI复选框
     getInstanceCheckbox(datas: any) {
         this.allInsCheck = false
         this.instanceCheckbox = []
@@ -1758,7 +1792,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
 
-    //删除实例通过复选框
+    //删除CI通过复选框
     deleteInsByCheck() {
         console.log(this.instanceCheckbox)
         let curP = this.selectPage
@@ -1777,7 +1811,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             //如果不是删除当页所有 则记录为0作为标识符
         }
         swal({
-            title: '确定删除选中实例吗？',
+            title: '确定删除选中CI吗？',
             // text: "You will not be able to recover this imaginary file!",
             type: "warning",
             showCancelButton: true,
@@ -1792,7 +1826,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + result
                     curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                         if (data['code'] == '000000') {
-                            swal("删除实例成功", "", "success");
+                            swal("删除CI成功", "", "success");
                             curThis.instanceChange.emit(Math.random())
                             if (curP == 1) {
                                 //如果当前是第一页 页数仍传第一页
@@ -1801,7 +1835,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                                 curThis.selectPage = 1
                                 curThis.getmoduleInstance()
                             } else if (count == 0) {
-                                //没有删完这一页所有实例时 还是发请求停在这一页
+                                //没有删完这一页所有CI时 还是发请求停在这一页
                                 curThis.selectPage = curP
                                 curThis.pageChange(curP)
                                 curThis.getmoduleInstance()
@@ -1825,14 +1859,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
 
-    //导入 1属性 2实例
+    //导入 1属性 2CI
     importModule(ind: number, flag: boolean, event: any) {
         if (ind == 1) {
             this.upFile1 = flag
             this.fileList = event.target.files
             console.log(this.fileList)
         } else if (ind == 2) {
-            //实例
+            //CI
             this.upFile2 = flag
             this.fileList = event.target.files
         }
@@ -1868,7 +1902,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             })
         } else {
-            //实例
+            //CI
             let url = 'instance/importInstance.do?moduleID=' + this.tabInfos
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 if (data['code'] == '000000') {
@@ -1890,25 +1924,25 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
 
-    //导出 1属性 2实例
+    //导出 1属性 2CI
     exportModule(ind: number) {
         if (ind == 1) {
             let url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfos
             window.open(config.webServer + url)
         } else {
-            //实例
+            //CI
             let url = 'instance/exportInstance.do?moduleID=' + this.tabInfos
             window.open(config.webServer + url)
         }
     }
 
-    //下载模板 1属性 2实例
+    //下载模板 1属性 2CI
     downLoadSimple(ind: number) {
         if (ind == 1) {
             let url = 'moduleAttributes/downloadAttribute.do'
             window.open(config.webServer + url);
         } else {
-            //实例
+            //CI
             let url = 'instance/downloadInstanceTemplate.do?moduleID=' + this.tabInfos
             window.open(config.webServer + url);
         }
@@ -1916,10 +1950,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
 
-    ////实例啊实例
+    ////CI啊CI
     /*获取当前模型所有数据  
-    带insID为编辑实例 返回数据中instance select中true则为已关联实力 要在table中展示
-    不带则为新建实例 instance中所有select均为false table数据为空
+    带insID为编辑CI 返回数据中instance select中true则为已关联实力 要在table中展示
+    不带则为新建CI instance中所有select均为false table数据为空
     */
     getAllModuleInfo(insId?: string) {
         let url = ''
@@ -1948,7 +1982,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
     }
 
-    //新建模型实例
+    //新建模型CI
     newModalInstance() {
         this.getAllModuleInfo()
         this.title = '新建'
@@ -1967,22 +2001,22 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.doFlag = Math.random()
     }
 
-    //保存新建模型实例
+    //保存新建模型CI
     saveInstance(ind: number) {
         let curP = this.selectPage
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
             if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
                 if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
-                    toastr["warning"]('该模型只能有一个实例与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型实例");
+                    toastr["warning"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
                     return false
                 }
             }
         }
         if (this.title == '新建') {
             Object.assign(this.editModuleIns, this.selRef, this.selOptions)
-            //新建实例
-            //发送请求保存新建的实例
+            //新建CI
+            //发送请求保存新建的CI
             let url = 'instance/addInstance.do?moduleID=' + this.tabInfos
             let params = 'instance=' + JSON.stringify(this.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -2001,7 +2035,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             })
         } else {
-            //编辑实例
+            //编辑CI
             Object.assign(this.editModuleIns, this.selRef, this.selOptions)
             // console.log(this.editModuleIns)
             let url = 'instance/modifyInstance.do?moduleID=' + this.tabInfos
@@ -2023,7 +2057,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    //编辑实例
+    //编辑CI
     editInstance(ins: any) {
         $('#NewOrEditModalInstance').modal('show')
         this.getAllModuleInfo(ins.ID)
@@ -2061,12 +2095,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         console.log(this.editModuleIns)
     }
 
-    //删除实例
+    //删除CI
     delInstance() {
         let curP = this.selectPage
         let curThis = this
         swal({
-            title: '确定删除此实例吗？',
+            title: '确定删除此CI吗？',
             // text: "You will not be able to recover this imaginary file!",
             type: "warning",
             showCancelButton: true,
@@ -2081,7 +2115,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + curThis.editModuleIns['instanceID']
                     curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                         if (data['code'] == '000000') {
-                            swal("删除实例成功", "", "success");
+                            swal("删除CI成功", "", "success");
                             curThis.instanceChange.emit(Math.random())
                             $('#NewOrEditModalInstance').modal('hide')
                             if (curP == 1) {
@@ -2112,7 +2146,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     }
 
-    //实例验证
+    //CI验证
     validateIns(param: any, val: string) {
         //验证数字
         if (param.attributesType == 'INTEGER') {
@@ -2123,17 +2157,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    //实例下拉菜单选择 key：instanceColumnName  value：选中value
+    //CI下拉菜单选择 key：instanceColumnName  value：选中value
     changeOpt(row: any) {
         console.log(this.selOptions)
     }
 
-    //实例引用选择 key：instanceColumnName  value：选中的ins id
+    //CI引用选择 key：instanceColumnName  value：选中的ins id
     changeRef(row: any) {
         console.log(this.selRef)
     }
 
-    //获取实例信息 双击后调用
+    //获取CI信息 双击后调用
     getSelIns(data: any) {
         //console.log(data)
         this.allTh = {}
@@ -2172,7 +2206,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.ind += 1
     }
 
-    //得到点进去的实例信息
+    //得到点进去的CI信息
     getInsInfo(data: any) {
         console.log(data)
         this.selRowID = data.ID
@@ -2184,7 +2218,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.getInsRela(this.selModuleID, data.ID)
     }
 
-    //获取实例关系
+    //获取CI关系
     getInsRela(moduleID: string, insID: string) {
         let curThis = this
         let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
@@ -2258,14 +2292,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         if (this.ind < 0) {
             return
         }
-        //判断顺序变量长度 为0说明要展示当前模型下实例 不为0继续查非当前下模型实例
+        //判断顺序变量长度 为0说明要展示当前模型下CI 不为0继续查非当前下模型CI
 
         if (this.ind == 1) {
             // this.getInsInfo(this.insOrder[this.ind - 1])
             // this.insOrder.splice(this.ind - 1, 1)
             this.getRelaGroupSel(this.tabInfos)
             $('#relaDetail').modal('hide')
-            //回到最初的实例
+            //回到最初的CI
             $('#NewOrEditModalInstance').modal('show')
             this.newModInsFlag = 1
             this.ind = 0

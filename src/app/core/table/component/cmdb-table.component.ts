@@ -85,6 +85,9 @@ export class CmdbTableComponent implements OnInit {
     //全选
     allCheck: boolean = false
 
+    //排序图标
+    ruleIcon: any = {}
+
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
@@ -139,6 +142,32 @@ export class CmdbTableComponent implements OnInit {
             event.splice(0, 0, '名称')
             this.selName = event
         }
+        //写默认显示的表头 不可以移除标签 一定是第二个是标签
+        if (event.indexOf('标签') == -1) {
+            //不存在标签了
+            event.splice(1, 0, '标签')
+            this.selName = event
+        } else {
+            //存在标签移到第一位
+            let index = event.indexOf('标签')
+            event.splice(index, 1)
+            event.splice(1, 0, '标签')
+            this.selName = event
+        }
+        //排序图标 asc ||desc
+        let ruleName = []
+        let iconObj = this.ruleIcon
+        for (let k in this.ruleIcon) {
+            ruleName.push(k)
+        }
+        this.ruleIcon = {}
+        for (let name of this.selName) {
+            if (ruleName.indexOf(name) == -1) {
+                this.ruleIcon[name] = 'asc'
+            } else {
+                this.ruleIcon[name] = iconObj[name]
+            }
+        }
         let params = {
             flag: 0,
             datas: event
@@ -149,6 +178,11 @@ export class CmdbTableComponent implements OnInit {
     showDetails(row: any) {
         this.showDetail.emit(row)
 
+    }
+
+    // asc desc排序
+    filterTh(name: string) {
+        this.ruleIcon[name] == 'asc' ? this.ruleIcon[name] = 'desc' : this.ruleIcon[name] = 'asc'
     }
 
     //关键字搜索
@@ -218,7 +252,7 @@ export class CmdbTableComponent implements OnInit {
         //     $('#maintain').modal('hide')
         // });
         if (this.selmtID == []) {
-            toastr["warning"]('请勾选需要认领的实例', '提示：');
+            toastr["warning"]('请勾选需要认领的CI', '提示：');
             return
         }
         let url = 'warehouse/setMaintainGroup.do?'

@@ -4,6 +4,8 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
+import { RelaService } from '../rela-service.service'
+
 declare var swal: any;
 declare var $: any;
 declare var toastr: any;
@@ -18,8 +20,11 @@ export class CmdbRelaNavComponent implements OnInit {
     allRela: Array<any> = []
     //新建关系
     newRela: object = {}
+    //选择的关系
+    selectRela: any = {}
 
-
+    // 修改的关系名字
+    saveRelaName: string = ''
 
     //页面监听
     pageHeight: number
@@ -27,7 +32,7 @@ export class CmdbRelaNavComponent implements OnInit {
 
     //是否超级管理员
     isSuperAdmin: string = 'false'
-    constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
+    constructor(private router: Router, private RelaService: RelaService, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
 
@@ -59,6 +64,11 @@ export class CmdbRelaNavComponent implements OnInit {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+        this.RelaService.getSaveRela().subscribe(data => {
+            this.saveRelaName = data
+            console.log('保存的关系' + data)
+            this.getAllRela()
+        })
 
     }
 
@@ -68,6 +78,15 @@ export class CmdbRelaNavComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.allRela = data['data']
+                if (this.saveRelaName == '') {
+                    this.selectRela = this.allRela[0]
+                } else {
+                    for (let rela of this.allRela) {
+                        if (rela.ralationshipTypeName == this.saveRelaName) {
+                            this.selectRela = rela
+                        }
+                    }
+                }
             }
         })
     }
@@ -110,32 +129,15 @@ export class CmdbRelaNavComponent implements OnInit {
 
     //新建关系
     addRela() {
-        this.newRela = {
-            "ralationshipTypeName": "",
-            "isSystemDefined": '0'
-        }
+        this.RelaService.setSelRela('new')
+        this.saveRelaName = ''
     }
 
-    //保存关系
-    saveRela() {
-        console.log(this.newRela)
-        if (this.newRela['ralationshipTypeName'] == '' || !(/^[\u4e00-\u9fa5]+$/.test(this.newRela['ralationshipTypeName']))) {
-            toastr["warning"]("请输入正确的关系名称", "模型关系");
 
-        } else {
-            let url = 'ralationship/addRalationshipType.do'
-            let param = '&addJson=' + JSON.stringify(this.newRela)
-            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                if (data['code'] == '000000') {
-                    $("#newRela").modal('hide')
-                    swal("保存成功", "", "success");
-                    this.getAllRela()
-                } else {
-                    swal("保存失败", data.message, "error")
-                }
-            })
-        }
+    //选择的关系
+    selRela(rela: any) {
+        this.selectRela = rela
+        this.RelaService.setSelRela(this.selectRela)
     }
-
 
 }
