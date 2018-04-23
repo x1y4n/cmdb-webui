@@ -150,7 +150,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     ngOnInit() {
-        
+        console.log(this.selName)
     }
     ngOnChanges(changes: SimpleChanges) {
         if(changes["selectedInstanceName"]) {
@@ -443,7 +443,11 @@ export class CmdbMaintainTableComponent implements OnInit {
     //根据表头查数据 0-查询数据
     getSelData(event: any) {
         //写默认显示的表头
+        if(event.lastIndexOf("名称") == 2 || event.lastIndexOf("标签") == 3) {
+            event.splice(2,2)
+        } 
         this.selName = event
+        console.log("woahibiaotou " + event)
         let tempSelData: any = {}
         for(let i in this.selName){
             tempSelData[this.selName[i]] = this.selData[this.selName[i]]
