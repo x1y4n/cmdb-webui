@@ -27,60 +27,77 @@ export class CmdbRelaComponent {
 
     colors: Array<any> = []
 
+    //线条粗细
+    lineWidth: Array<any> = [{
+        value: 1,
+        name: '1px'
+    }, {
+        value: 2,
+        name: '2px'
+    }, {
+        value: 3,
+        name: '3px'
+    }, {
+        value: 4,
+        name: '4px'
+    }, {
+        value: 5,
+        name: '5px'
+    }]
     //线条样式
     lineStyle: Array<any> = [{
         value: 'arc',
-        name: '不是直线',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/arcchangeLinkType.png'
     }, {
         value: 'flexional',
-        name: '这是什么线',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/flexionalchangeLinkType.png'
     }, {
         value: 'orthogonal',
-        name: '这个呢，，',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/changeLinkType.png'
     }, {
         value: 'extend.top',
-        name: '什么顶线？',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/extend.topchangeLinkType.png'
     }, {
         value: 'extend.left',
-        name: '什么左线？',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/extend.leftchangeLinkType.png'
     }, {
         value: 'extend.right',
-        name: '什么右线？',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/extend.rightchangeLinkType.png'
     }, {
         value: 'extend.bottom',
-        name: '什么地线？',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/extend.bottomchangeLinkType.png'
     }]
 
     //线条虚实
     linePattern: Array<any> = [{
-        value: '[10,0]',
+        value: [10, 0],
         name: '实线',
         url: '../../../../../src/assets/img/toolbar/changeLinkPattern.png'
     }, {
-        value: '[2,2]',
+        value: [2, 2],
         name: '虚线1',
         url: '../../../../../src/assets/img/toolbar/dash1changeLinkPattern.png'
     }, {
-        value: '[4,4]',
+        value: [4, 4],
         name: '虚线2',
         url: '../../../../../src/assets/img/toolbar/dash2changeLinkPattern.png'
     }, {
-        value: '[6,6]',
+        value: [6, 6],
         name: '虚线3',
         url: '../../../../../src/assets/img/toolbar/dash3changeLinkPattern.png'
     }, {
-        value: '[8,8]',
+        value: [8, 8],
         name: '虚线4',
         url: '../../../../../src/assets/img/toolbar/dash4changeLinkPattern.png'
     }, {
-        value: '[10,10]',
+        value: [10, 10],
         name: '虚线5',
         url: '../../../../../src/assets/img/toolbar/dash5changeLinkPattern.png'
     }]
@@ -90,9 +107,9 @@ export class CmdbRelaComponent {
         name: '',
         'link.des': '',
         'link.color': '',
-        'link.width': '',
-        'link.style': '',
-        'link.pattern': ''
+        'link.width': null,
+        'link.type': '',
+        'link.pattern': []
     }
 
     constructor(
@@ -137,9 +154,9 @@ export class CmdbRelaComponent {
                     name: '',
                     'link.des': '',
                     'link.color': 'red',
-                    'link.width': '1px',
-                    'link.style': 'arc',
-                    'link.pattern': '0',
+                    'link.width': '1',
+                    'link.type': 'arc',
+                    'link.pattern': [10, 0],
                     ralationshipTypeID: ''
                 }
             } else {
@@ -147,20 +164,26 @@ export class CmdbRelaComponent {
                 this.selectRela = rela
                 this.resultSet.name = rela['ralationshipTypeName']
                 this.resultSet.ralationshipTypeID = rela['ralationshipTypeID']
-                this.resultSet['link.color'] = rela['styleObject'] && rela['styleObject']['link.color'] || ''
-                this.resultSet['link.width'] = rela['styleObject'] && rela['styleObject']['link.width'] || ''
-                this.resultSet['link.pattern'] = rela['styleObject'] && rela['styleObject']['link.pattern'] || ''
+                this.resultSet['link.color'] = rela['styleObject'] && rela['styleObject']['link.color'] || 'black'
+                this.resultSet['link.width'] = rela['styleObject'] && rela['styleObject']['link.width'] || 1
                 this.resultSet['link.des'] = rela['styleObject'] && rela['styleObject']['link.des'] || ''
-                this.resultSet['link.style'] = rela['styleObject'] && rela['styleObject']['link.style'] || ''
+                this.resultSet['link.type'] = rela['styleObject'] && rela['styleObject']['link.type'] || 'arc'
+                if (rela['styleObject'] && rela['styleObject']['link.pattern']) {
+                    this.resultSet['link.pattern'] = []
+                    this.resultSet['link.pattern'] = [rela['styleObject']['link.pattern'][0], rela['styleObject']['link.pattern'][1]]
+                } else {
+                    this.resultSet['link.pattern'] = [10, 0]
+                }
                 console.log(rela)
                 console.log(this.resultSet)
+                console.log(this.resultSet['link.pattern'])
             }
         })
     }
 
     //选择线条样式
     selectLineStyle(value: any) {
-        this.resultSet['link.style'] = value
+        this.resultSet['link.type'] = value
     }
 
     //选择线条虚实
@@ -189,11 +212,28 @@ export class CmdbRelaComponent {
                 result['ralationshipTypeID'] = this.resultSet.ralationshipTypeID
             }
             let obj = {
-                'link.color': this.resultSet.color,
-                'link.width': this.resultSet.width,
-                'link.pattern': this.resultSet.pattern,
-                'link.des': this.resultSet.des,
-                'link.style': this.resultSet.style
+                'link.color': this.resultSet['link.color'],
+                'link.width': this.resultSet['link.width'],
+                'link.pattern': this.resultSet['link.pattern'],
+                'link.des': this.resultSet['link.des'],
+                'link.type': this.resultSet['link.type'],
+                "arrow.from.color": this.resultSet['link.color'],
+                "arrow.to.color": this.resultSet['link.color'],
+                "shadow.blur": 10,
+                "outer.width": 0,
+                "lable.color": "black",
+                "label.fill": true,
+                "link.bundle.gap": 10,
+                "arrow.to.height": 4 * this.resultSet['link.width'],
+                "arrow.to.width": 9 * this.resultSet['link.width'],
+                "arrow.to": true,
+                "shadow.yoffset": 6,
+                "label.color": "black",
+                "label.fill.color": "white",
+                "lable.font": "12px Arial",
+                "arrow.from.height": 4 * this.resultSet['link.width'],
+                "arrow.from.width": 9 * this.resultSet['link.width'],
+                "shadow.xoffset": 6
             }
             result['style'] = JSON.stringify(obj)
             result['isSystemDefined'] = 0
