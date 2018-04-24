@@ -47,31 +47,31 @@ export class CmdbRelaComponent {
     //线条样式
     lineStyle: Array<any> = [{
         value: 'arc',
-        name: '不是直线',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/arcchangeLinkType.png'
     }, {
         value: 'flexional',
-        name: '这是什么线',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/flexionalchangeLinkType.png'
     }, {
         value: 'orthogonal',
-        name: '这个呢，，',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/changeLinkType.png'
     }, {
         value: 'extend.top',
-        name: '什么顶线？',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/extend.topchangeLinkType.png'
     }, {
         value: 'extend.left',
-        name: '什么左线？',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/extend.leftchangeLinkType.png'
     }, {
         value: 'extend.right',
-        name: '什么右线？',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/extend.rightchangeLinkType.png'
     }, {
         value: 'extend.bottom',
-        name: '什么地线？',
+        name: '',
         url: '../../../../../src/assets/img/toolbar/extend.bottomchangeLinkType.png'
     }]
 

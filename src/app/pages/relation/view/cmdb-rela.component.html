@@ -38,7 +38,7 @@
         <div class="row-div">
             <div class="left-div">虚线吗：</div>
             <div style="width:85%;display:inline-block">
-                <div *ngFor='let lineS of linePattern' [ngClass]="{'selectDiv':lineS.value==resultSet['link.pattern'],'line-div':lineS.value!=resultSet['link.pattern']}"
+                <div *ngFor='let lineS of linePattern' [ngClass]="{'selectDiv':lineS.value[0]==resultSet['link.pattern'][0]&&lineS.value[1]==resultSet['link.pattern'][1],'line-div':lineS.value[0]!=resultSet['link.pattern'][0]||lineS.value[1]!=resultSet['link.pattern'][1]}"
                     (click)='selectLinePattern(lineS.value)'>
                     <img style="width:25px" [src]='lineS.url' /> {{lineS.name}}
                 </div>
