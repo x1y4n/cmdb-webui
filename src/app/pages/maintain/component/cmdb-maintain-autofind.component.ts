@@ -103,8 +103,6 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         let url = "autoFindConfirm/getList.do?maintainGroupID=" + idStr + "&pageSize=10&currentPage=" + this.currentPage;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                var ss = data.data.resultSet[0].changeJson
-                console.log(JSON.parse(ss))
                 this.getAutoFindList = data.data.resultSet;
                 this.totalNumber = data.data.resultCount;
                 this.endPage = this.pageLength = data.data.pageNum;

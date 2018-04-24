@@ -533,7 +533,7 @@ demo.Util = {
                 $(".node-detail-info").remove();
             }
             var divBox = document.createElement("div");
-            $("body").append(divBox)
+            $("#topologyRelation").append(divBox)
             
             var element = $("#moduleInstanceTopology .modal-dialog")
             if(element.length == 0) {
@@ -1702,37 +1702,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                     !e.data.getName() && e.data.setName(e.data.getClassName().substr(7) + ' ' + (++index));
                 }
             });
-            
-            // this.network.getToolTip = function (data) {
-            //     var currentNodeID = data._id;
-            //     var toolTip = "";
-            //     if(self.params.viewType !== "small") {
-            //         self.getInstanceDetailInfo(currentNodeID, function(info) {
-            //             var toolTipObject = info;
-            //             if(toolTipObject) {
-            //                 var n = 0;
-            //                 toolTip += "<span style='display:inline-block;width:100px;text-align:right;white-space:nowrap'>模型名称：</span>"  + "<span style='display:inline-block;width:200px;text-align:left;white-space:nowrap'>" + toolTipObject.moduleName + "</span><br>" + 
-            //                             "<span style='display:inline-block;width:100px;text-align:right;white-space:nowrap'>实例名称：</span>"  + "<span style='display:inline-block;width:200px;text-align:left;white-space:nowrap'>" + toolTipObject.名称 + "</span><br>"
-            //                 for(var key in toolTipObject) {
-            //                     if(key.indexOf("ID") == -1 
-            //                         && key.indexOf("imagePath") == -1
-            //                         && key.indexOf("name2") == -1
-            //                         && key.indexOf("名称") == -1 && key.indexOf("moduleName") == -1
-            //                     ) {
-            //                         toolTip += "<span style='display:inline-block;width:100px;text-align:right;white-space:nowrap'>" + key + "：</span>"  + "<span style='display:inline-block;width:200px;text-align:left;white-space:nowrap'>" + toolTipObject[key] + "</span><br>"
-            //                         n++
-            //                     }
-            //                     if(n >= 14) {
-            //                         n = 0;
-            //                         break;
-            //                     }
-            //                 }
-            //             }
-            //         })
-            //     }
-            //     return toolTip
-
-            // };
+     
             var labelClientX = 0, labelClientY = 0;
             this.network.getView().addEventListener('mousedown', function (e) {
                 // console.log(self)
@@ -1809,26 +1779,35 @@ twaver.Util.ext('TopologyEditor', Object, {
             var timer = 0, doubleClickInterval = 300;
             this.network.getView().addEventListener("mouseup", function(e) {
                 var pageX = e.clientX, pageY = e.clientY;
-                var target = self.network.hitTest(e); // 选中画布中的node
-                //排除连接线元素
-                if(target && target._element._id.indexOf("link") == -1) {
-                    // 记录当前的节点id
-                    thisVar = target._element._id;
-                    if(e.which == 1) {
-                        if(self.params.viewType !== "small") {
-                            var currentNodeID = self.network.getElementBox().getSelectionModel().getLastData()._id;
-                            self.getInstanceDetailInfo(currentNodeID, function(info) {
-                                toolTip = demo.Util.renderToolTip(info)
-                            })
+                var offsetX = e.offsetX, offsetY = e.offsetY;
+                if($("#leftPane").length !== 0) {
+                    offsetX = offsetX + $("#leftPane").width()
+                }
+                console.log(pageX, pageY)
+                if(Math.abs(labelClientX - pageX) < 20 && Math.abs(labelClientY - pageY) < 20) {
+                    var target = self.network.hitTest(e); // 选中画布中的node
+                    //排除连接线元素
+                    if(target && target._element._id.indexOf("link") == -1 && target._element._id.indexOf("_") !== -1) {
+                        // 记录当前的节点id
+                        thisVar = target._element._id;
+                        if(e.which == 1) {
+                            if(self.params.viewType !== "small") {
+                                var currentNodeID = self.network.getElementBox().getSelectionModel().getLastData()._id;
+                                self.getInstanceDetailInfo(currentNodeID, function(info) {
+                                    toolTip = demo.Util.renderToolTip(info)
+                                })
+                            }
+                            if( $(".node-detail-info").length == 0) demo.Util.NodeDetailInfo(offsetX, offsetY, toolTip);
+                                else if( currentNodeID ) demo.Util.NodeDetailInfo(offsetX, offsetY, toolTip);
+                                else demo.Util.NodeDetailInfo()
+                        } else if($("canvas").length == 0) {
+                            demo.Util.NodeDetailInfo();
+                        }else {
+                            demo.Util.NodeDetailInfo();
                         }
-                        if( $(".node-detail-info").length == 0) demo.Util.NodeDetailInfo(pageX, pageY, toolTip);
-                            else if( currentNodeID ) demo.Util.NodeDetailInfo(pageX, pageY, toolTip);
-                            else demo.Util.NodeDetailInfo()
                     } else {
                         demo.Util.NodeDetailInfo();
                     }
-                } else {
-                    demo.Util.NodeDetailInfo();
                 }
             })
             this.network.addInteractionListener(function (e) {
