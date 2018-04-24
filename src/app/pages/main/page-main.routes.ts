@@ -36,7 +36,8 @@ export const pageMainRoutes: Route[] = [{
     {
         path: 'rela-main',
         component: RelaMainComponent
-    }, {
+    },
+    {
         path: 'icon-main',
         component: IconMainComponent
     },

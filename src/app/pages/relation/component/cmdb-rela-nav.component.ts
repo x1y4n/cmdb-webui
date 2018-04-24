@@ -70,6 +70,7 @@ export class CmdbRelaNavComponent implements OnInit {
             this.getAllRela()
         })
 
+
     }
 
     //获取所有关系类型
@@ -80,10 +81,12 @@ export class CmdbRelaNavComponent implements OnInit {
                 this.allRela = data['data']
                 if (this.saveRelaName == '') {
                     this.selectRela = this.allRela[0]
+                    this.RelaService.setSelRela(this.selectRela)
                 } else {
                     for (let rela of this.allRela) {
                         if (rela.ralationshipTypeName == this.saveRelaName) {
                             this.selectRela = rela
+                            this.RelaService.setSelRela(this.selectRela)
                         }
                     }
                 }
