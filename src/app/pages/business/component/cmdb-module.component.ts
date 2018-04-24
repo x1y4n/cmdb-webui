@@ -1487,7 +1487,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         for (let i = 0; i < this.relaData.length; i++) {
             this.relaData[i].selectedModuleLevel = (i + 1)
         }
-        console.log('拍完' + this.relaData)
+        // 落下发请求
+        let url = 'ralationship/modifyModuleRalaitionshipLevel.do?'
+        let param = 'modifyLevelJson=' + JSON.stringify(this.relaData)
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data.code == '000000') {
+                toastr["success"]('关系排序保存成功', "提示：");
+            } else {
+                toastr["error"]('data.message', "提示：");
+            }
+        })
 
     }
     dragoverRela(ind: number) {

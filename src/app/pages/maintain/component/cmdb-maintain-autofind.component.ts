@@ -143,20 +143,22 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         this.getFindList()
     }
 
-    comfirmClo(num: number) {
+    comfirmClo(num: number, id: number) {
         console.log(num)
-        let url = "autoFindConfirm/confirm.do?comfirm=" + num;
+        let url = "autoFindConfirm/confirm.do?confirm=" + num + "&id=" + id + "&description=";
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.getFindList()
-            } else {
-                // toastr["error"](data['message'], "维护组管理")
+                
                 if(num == 0) {
                     swal("已拒绝", "请继续操作", "success")
                 }
                 if(num == 1) {
                     swal("确认成功", "请继续操作", "success")
                 }
+                this.getFindList()
+            } else {
+                // toastr["error"](data['message'], "维护组管理")
+               
             }
         })
     }
