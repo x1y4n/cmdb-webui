@@ -124,7 +124,8 @@
                                 <div class="detail-modal">
                                     <ng-container *ngFor='let rela of InsRela'>
                                         <div style="border-bottom: 1px solid #ccc;" *ngIf='relaTab.ralationshipGroupID==rela.ralationshipGroupID'>
-                                            <span style="margin-top: 12px;text-align: center;" class="rela-spans">{{rela.ralationshipTypeName}}({{rela.ralationshipModule}}):</span>
+                                            <span style="margin-top: 12px;text-align: center;" class="rela-spans">
+                                                <strong>{{rela.ralationshipTypeName}}</strong>({{rela.ralationshipModule}}):</span>
                                             <!--table-->
                                             <div style="width:100%;overflow-x:auto;margin-bottom: 10px;">
                                                 <table class="table-hover" style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
@@ -173,7 +174,8 @@
                                     <div class="rela-table">
                                         <ng-container *ngFor='let rela of InsRela'>
                                             <div style="border-bottom: 1px solid #ccc;" *ngIf='newModInsFlag==rela.ralationshipGroupID'>
-                                                <span class="rela-spans">{{rela.ralationshipTypeName}}({{rela.ralationshipModule}}):</span>
+                                                <span class="rela-spans">
+                                                    <strong>{{rela.ralationshipTypeName}}</strong>({{rela.ralationshipModule}}):</span>
                                                 <!--table-->
                                                 <div style="width:100%;overflow-x:auto;margin-bottom: 24px;">
                                                     <table class="table-hover" style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
