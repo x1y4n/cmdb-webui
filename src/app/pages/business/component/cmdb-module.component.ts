@@ -1543,7 +1543,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             "id": linkID,
                             "name": this.relaData[i].ralationshipTypeName,
                             "arrow": this.relaData[i].ralationshipLevelName == "上层关系" ? "10" : "01",
-                            "style": null,
+                            "style": this.relaData[i].style,
                             "from": "module_" + this.relaData[i].selectedModuleID,
                             "to": "module_" + (this.relaData[i].ralationshipModuleID == this.relaData[i].selectedModuleID ? this.relaData[i].ralationshipModuleID + "_self" : this.relaData[i].ralationshipModuleID),
                             "element": "link",

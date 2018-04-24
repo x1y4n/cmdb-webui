@@ -156,7 +156,8 @@ export class CmdbMaintainTableComponent implements OnInit {
         if(changes["selectedInstanceName"]) {
             this.showInstanceTopo(this.n)
         }
-        this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }];
+        this.allRow = []
+        // this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }];
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.keywords = ''
             this.showSel = false
@@ -497,7 +498,8 @@ export class CmdbMaintainTableComponent implements OnInit {
         let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfo
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-                
+                this.allRow.push({attributesName:"名称"})
+                this.allRow.push({attributesName:"标签"})
                 for (let i = 0; i < data['data'].length; i++) {
                     if("名称" != data['data'][i].attributesName){
                         this.allRow.push(data['data'][i])
