@@ -425,11 +425,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 toastr["warning"]("当前维护组无列表", "消费组管理")
             }
         }
-        // console.log(id, count)
-        // console.log(this.delayShow)
-        setTimeout(function() {
             this.delayShow = true
-        }, 300)
     }
     //新增函数
     correctness: boolean;

@@ -2157,6 +2157,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
     bindViewModeToUI: function () {
         var self = this;
+        // alert("h3hh3h")
         if('instance' == this.params.moduleOrInstance && this.isJSON(this.params.topoGraphSelected)){
              new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         }else{ 
