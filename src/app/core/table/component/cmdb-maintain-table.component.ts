@@ -127,7 +127,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     //认领flag
     maintian: string = '0'
     //高级搜索
-    advancedSearch: string;
+    advancedSearch: string = '';
 
     //选中待编辑实例
     selectedInstanceID: number = -10000;
@@ -143,6 +143,11 @@ export class CmdbMaintainTableComponent implements OnInit {
     type: string = 'viewInstance';
     //实例拓扑/模型拓扑标记
     moduleOrInstance:string = 'viewInstance';
+    //排序图标
+    ruleIcon: any = {}
+    cursel: string
+    curover: string
+    order: string = 'asc'
 
     topologyEditor = new TopologyEditor();
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -189,10 +194,10 @@ export class CmdbMaintainTableComponent implements OnInit {
             let url = '';
             let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch;
             if( this.selected == 0) {
-                url = 'maintainGroup/getInstanceListByGroupID.do?moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID + '&pageNum=' + Number(this.selectPage);
+                url = 'maintainGroup/getInstanceListByGroupID.do?moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID + '&pageNum=' + Number(this.selectPage) + '&orderBy=' + this.cursel + '&order=' + this.order;
             } else if ( this.selected == 1) {
                 this.isGroupMember = true;
-                url = 'maintainGroup/getInstanceListByGroupMember.do?moduleID=' + this.tabInfo + '&pageNum=' + Number(this.selectPage);
+                url = 'maintainGroup/getInstanceListByGroupMember.do?moduleID=' + this.tabInfo + '&pageNum=' + Number(this.selectPage) + '&orderBy=' + this.cursel + '&order=' + this.order;
             }
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
@@ -448,10 +453,23 @@ export class CmdbMaintainTableComponent implements OnInit {
             event.splice(2,2)
         } 
         this.selName = event
-        console.log("woahibiaotou " + event)
         let tempSelData: any = {}
         for(let i in this.selName){
             tempSelData[this.selName[i]] = this.selData[this.selName[i]]
+        }
+        //排序图标 asc ||desc
+        let ruleName = []
+        let iconObj = this.ruleIcon
+        for (let k in this.ruleIcon) {
+            ruleName.push(k)
+        }
+        this.ruleIcon = {}
+        for (let name of this.selName) {
+            if (ruleName.indexOf(name) == -1) {
+                this.ruleIcon[name] = 'asc'
+            } else {
+                this.ruleIcon[name] = iconObj[name]
+            }
         }
         this.selectedData = [];
         for(let i in this.data){
@@ -854,5 +872,28 @@ export class CmdbMaintainTableComponent implements OnInit {
         $("#NewOrEditModalInstance").modal("hide");;
         setTimeout( function() {$("#moduleInstanceTopology").modal("show"); },10)
         
+    }
+
+     // asc desc排序
+    filterTh(name: string) {
+        this.cursel = name
+        this.ruleIcon[name] == 'asc' ? this.ruleIcon[name] = 'desc' : this.ruleIcon[name] = 'asc'
+        this.order = this.ruleIcon[name]
+        this.selectPage = 1
+        this.getInstanceListByGroupID()
+    }
+
+    //控制排序图标显示
+    showFilterIcon(sel: string) {
+        this.curover = sel
+    }
+
+    //检查是否点选排序
+    checkSel(sel: string) {
+        if (sel == this.cursel) {
+            this.curover = sel
+        } else {
+            this.curover = this.cursel
+        }
     }
 }
