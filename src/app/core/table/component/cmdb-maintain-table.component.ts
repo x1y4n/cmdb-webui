@@ -823,11 +823,17 @@ export class CmdbMaintainTableComponent implements OnInit {
         // this.topoShow = false;
         this.isTopoViewInstance = false;
         this.selectedInstanceID = -10000;
+        if($(".node-detail-info").length !== 0 ) {
+            $(".node-detail-info").remove()
+        }
         this.getInstanceListByGroupID();
     }
 
     closeTopoView() {
         this.isTopoViewInstance = false;
+        if($(".node-detail-info").length !== 0) {
+            $(".node-detail-info").remove()
+        }
     }
 
     //接收到的拓扑实例的模型id和实例id的拼接形式  (moduleID_instanceID)
