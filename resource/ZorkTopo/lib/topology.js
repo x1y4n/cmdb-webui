@@ -2264,7 +2264,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         this.network.setZoomDivVisible(false);
         document.getElementById("saveTopology").addEventListener('click',function(){
             self.saveTopology();
-            
+	
         });
         if (this.params.viewType == 'edit'){
             
