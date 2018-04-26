@@ -12,7 +12,16 @@
                     <li *ngIf="selectedIndex==i" [style.width.px]="outerWith" [style.height.px]="outerHeight" [style.lineHeight.px]="outerHeight" style="color: #fff" class="subObjList-selected" (click)="chooseObjFromList(obj)">{{obj.name}}</li>
                     <li *ngIf="selectedIndex!=i" [style.width.px]="outerWith" [style.height.px]="outerHeight" [style.lineHeight.px]="outerHeight" class="subObjList-option" (click)="chooseObjFromList(obj)" (mouseover)="resertSelectedIndex(i)">{{obj.name}}</li>
                 </ng-container>
+                
             </ul>
         </div>
     </div>
+    <div *ngIf="subObjList.length==0 && (newName!=='' && newName!==undefined)" class="contain-addOrSearch">
+        <div class="subObjListDiv" [style.width.px]="outerWith">
+            <ul style="margin:0; padding:0;" [style.width.px]="outerWith"> 
+                <li style="text-align:center;height:50px;line-height:50px;color:red">结果无匹配项</li>
+            </ul>
+        </div>
+    </div>
+   
 </div>
