@@ -83,7 +83,10 @@
                         </label>
                     </td>
                     <!-- <th *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)"></th> -->
-                    <th *ngFor='let sel of selName'>{{sel}}</th>
+                    <!--<th *ngFor='let sel of selName'>{{sel}}</th>-->
+                    <th style="white-space: nowrap;" *ngFor='let sel of selName' (mouseover)='showFilterIcon(sel)' (mouseleave)='checkSel(sel)'>{{sel}}
+                        <i *ngIf="sel != '标签' && sel == curover" style="cursor:pointer" (click)='filterTh(sel)' class="fa" [ngClass]="{'fa-sort-amount-asc':ruleIcon[sel]=='asc','fa-sort-amount-desc':ruleIcon[sel]=='desc'}"></i>
+                    </th>
                     <th style="width: 135px;">操作</th>
                 </tr>
             </thead>
