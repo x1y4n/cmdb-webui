@@ -62,8 +62,10 @@
                             <span></span>
                         </label>
                     </th>
-                    <th style="white-space: nowrap;" *ngFor='let sel of selName'>{{sel}}
-                        <i style="cursor:pointer" (click)='filterTh(sel)' class="fa" [ngClass]="{'fa-sort-amount-asc':ruleIcon[sel]=='asc','fa-sort-amount-desc':ruleIcon[sel]=='desc'}"></i>
+                    <th style="white-space: nowrap;" (mouseenter)='showFilterIcon(sel)' (mouseleave)='showFilter=""' *ngFor='let sel of selName'>{{sel}}
+                        <ng-container *ngIf='sel!="标签"'>
+                            <i *ngIf='showFilter==sel||selFilter["name"]==sel' style="cursor:pointer" (click)='filterTh(sel)' class="fa" [ngClass]="{'fa-sort-amount-asc':ruleIcon[sel]=='asc','fa-sort-amount-desc':ruleIcon[sel]=='desc'}"></i>
+                        </ng-container>
                     </th>
                 </tr>
             </thead>
@@ -86,7 +88,7 @@
                             <span></span>
                         </label>
                     </td>
-                    <td *ngFor='let name of selName' [title]='row[name]'>{{row[name]}}</td>
+                    <td *ngFor='let name of selName' [title]='row[name]'>{{row[name]===false?'否':row[name]===true?'是':row[name]}}</td>
                 </tr>
             </tbody>
         </table>
