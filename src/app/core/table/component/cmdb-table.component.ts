@@ -66,6 +66,9 @@ export class CmdbTableComponent implements OnInit {
     //上传完后发送标记给父刷新table
     @Output()
     uploadFlag: EventEmitter<any> = new EventEmitter<any>()
+    // 排序方式传给父
+    @Output()
+    filterChange: EventEmitter<any> = new EventEmitter<any>()
     //选中的认领id
     selmtID: Array<any> = []
     //所属维护组为多个时
@@ -110,6 +113,11 @@ export class CmdbTableComponent implements OnInit {
             this.data = []
             this.mainMDiv = false
             this.selmtID = []
+            this.selFilter['name'] = ''
+            let keys = Object.keys(this.ruleIcon)
+            for (let key of keys) {
+                this.ruleIcon[key] = 'asc'
+            }
         }
         toastr.options = {
             "closeButton": true,
@@ -181,8 +189,25 @@ export class CmdbTableComponent implements OnInit {
     }
 
     // asc desc排序
+    // hover显示
+    showFilter: string = ''
+    selFilter: any = {}
     filterTh(name: string) {
         this.ruleIcon[name] == 'asc' ? this.ruleIcon[name] = 'desc' : this.ruleIcon[name] = 'asc'
+        this.selFilter = {
+            name: name,
+            filter: this.ruleIcon[name]
+        }
+        this.filterChange.emit(this.selFilter)
+        let keys = Object.keys(this.ruleIcon)
+        for (let key of keys) {
+            if (key != name) {
+                this.ruleIcon[key] = 'asc'
+            }
+        }
+    }
+    showFilterIcon(sel: string) {
+        this.showFilter = sel
     }
 
     //关键字搜索

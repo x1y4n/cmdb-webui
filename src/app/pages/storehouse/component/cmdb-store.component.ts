@@ -162,8 +162,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             this.selectPage = 1
         }
         if (this.tabInfos && this.tabInfos != '') {
+            let orderBy = this.filterCol && this.filterCol['name'] || ''
+            let order = this.filterCol && this.filterCol['filter'] || ''
             let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.tabInfos + '&maintain=' + this.maintian + '&pageNum=' + Number(this.selectPage) + '&pageSize=18'
-            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch
+            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&orderBy=' + orderBy + '&order=' + order
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     // this.keywords = ''
@@ -179,7 +181,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     }
                     this.data = data['data']['resultSet']
                 } else {
-
+                    toastr["error"](data['message'], '提示：');
                 }
             });
         }
@@ -324,6 +326,13 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         } else {
             this.advancedSearch = JSON.stringify(params.datas)
         }
+        this.getData()
+    }
+
+    // 获取排序顺序 
+    filterCol: any = {}
+    filterChange(col: any) {
+        this.filterCol = col
         this.getData()
     }
 
