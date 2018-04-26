@@ -162,6 +162,8 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.showInstanceTopo(this.n)
         }
         this.allRow = []
+        this.curover = ''
+        this.cursel = ''
         // this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }];
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.keywords = ''
@@ -885,6 +887,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //控制排序图标显示
     showFilterIcon(sel: string) {
+        this.ruleIcon[sel] = 'asc'
         this.curover = sel
     }
 
