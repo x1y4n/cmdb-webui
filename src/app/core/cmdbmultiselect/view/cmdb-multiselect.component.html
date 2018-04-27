@@ -19,7 +19,7 @@
     <div *ngIf="subObjList.length==0 && (newName!=='' && newName!==undefined)" class="contain-addOrSearch">
         <div class="subObjListDiv" [style.width.px]="outerWith">
             <ul style="margin:0; padding:0;" [style.width.px]="outerWith"> 
-                <li style="text-align:center;height:50px;line-height:50px;color:red">结果无匹配项</li>
+                <li [style.width.px]="outerWith" [style.height.px]="outerHeight" [style.lineHeight.px]="outerHeight" style="color:#969696"> <em> 结果无匹配项</em></li>
             </ul>
         </div>
     </div>

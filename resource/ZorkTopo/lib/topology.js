@@ -2227,20 +2227,23 @@ twaver.Util.ext('TopologyEditor', Object, {
                     var height = document.getElementById(self.params.divId).offsetHeight;
                     var width = document.getElementById(self.params.divId).offsetWidth;
                 }
-                self.network.setZoom(width/networkSize.width<height/networkSize.height?height/networkSize.height:width/networkSize.width);
+                self.network.setZoom(width/networkSize.width>height/networkSize.height?height/networkSize.height:width/networkSize.width);
                 self.network.adjustBounds ({x:width*0.14,y:height*0.14,width:width*0.71,height:height*0.71}); 
                 // self.moveElementsToCenter()
-                self.zoomOverview(true);
+                    self.network.zoomOverview(true);
             }, 100); 
             self.network.setMovableFunction(function(element){
                 element.getClassName()=='twaver.Node';
             })    
         }else if("viewModule" != this.params.viewType){
             this.network.setZoomDivVisible(false);
-            setTimeout(function () {
-                // self.network.setZoom(1);
-                self.network.zoomOverview(true)
-            }, 100);
+            if(this.params.viewType !== 'viewInstance') {
+                setTimeout(function () {
+                    // self.network.setZoom(1);
+                    self.network.zoomOverview(true)
+                }, 100);
+            }
+            
         }
         var mainPane = new BorderPane(this.network, null);
         document.getElementById(this.params.divId).style.overflow = "hidden";
@@ -2449,7 +2452,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         autoLayouterTemp.getElements = function(){return addingElements;}
         if(self.params.viewType !== "viewInstance") {
             autoLayouterTemp.doLayout("round", function () {
-                self.network.zoomOverview(true);
+                // self.network.zoomOverview(true);
             });
         }
        
