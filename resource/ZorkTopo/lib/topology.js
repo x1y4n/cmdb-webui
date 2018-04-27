@@ -243,6 +243,7 @@ function getRelationshipList(curInstanceID,num,derection){
 demo.Util = {
     registerImage: function (url, svg) {
         var image = new Image();
+        image.setAttribute('crossOrigin', 'anonymous');
         image.src = url;
         var views = arguments;
         var imageName = demo.Util.getImageName(url);
@@ -2267,7 +2268,8 @@ twaver.Util.ext('TopologyEditor', Object, {
         this.network.setZoomDivVisible(false);
         document.getElementById("saveTopology").addEventListener('click',function(){
             self.saveTopology();
-	
+            var canvas = self.network.getView().firstElementChild.toCanvas(100,50)
+            var base64 = canvas.toDataURL("image/png")
         });
         if (this.params.viewType == 'edit'){
             
