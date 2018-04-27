@@ -72,7 +72,7 @@
         </div>
 
     </div>
-    <div *ngIf='allRow.length>0' class="portlet-body" style="padding-top:0px;overflow:auto; height:90%;" (scroll)="autoScroll($event)">
+    <div *ngIf='allRow.length>0' class="portlet-body" style="padding:0 0 25px 0;overflow:auto; height:90%;" (scroll)="autoScroll($event)">
         <table class="table table-striped table-hover">
             <thead>
                 <tr style="background-color:#eaeaea;width:10%">
@@ -83,10 +83,7 @@
                         </label>
                     </td>
                     <!-- <th *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)"></th> -->
-                    <!--<th *ngFor='let sel of selName'>{{sel}}</th>-->
-                    <th style="white-space: nowrap;" *ngFor='let sel of selName' (mouseover)='showFilterIcon(sel)' (mouseleave)='checkSel(sel)'>{{sel}}
-                        <i *ngIf="(sel != '标签' && sel == curover) || sel == cursel" style="cursor:pointer" (click)='filterTh(sel)' class="fa" [ngClass]="{'fa-sort-amount-asc':ruleIcon[sel]=='asc','fa-sort-amount-desc':ruleIcon[sel]=='desc'}"></i>
-                    </th>
+                    <th *ngFor='let sel of selName'>{{sel}}</th>
                     <th style="width: 135px;">操作</th>
                 </tr>
             </thead>
@@ -117,7 +114,7 @@
                             </div>
                             <div style="float: left; ">
                                 <img *ngIf="showLableButtonIndex==i && (isGroupMember || isAdmin)" style="zoom:30%;" (click)="changeLable(row[name],i)" src="../../../../../src/assets/img/lm/biaoqianbijian.png">
-                                <img *ngIf="showLableButtonIndex!=i && (isGroupMember || isAdmin)" style="zoom:30%;" src="../../../../../src/assets/img/lm/kongbai.png">
+                                <img *ngIf="showLableButtonIndex!=i" style="zoom:30%;" src="../../../../../src/assets/img/lm/kongbai.png">
                                 <div *ngIf='showChangeLabelDiv==i' [style.marginTop.px]='-16-tableScrollTop' style="position: fixed !important; z-index:10001;">
                                     <div  style="height: 18px; margin-left:-12px; margin-top: -16px;">
                                         <div style="float:left; border-left: 9px solid #FFFFFF; border-right: none; border-top:9px solid transparent; border-bottom:  9px solid transparent; "></div>

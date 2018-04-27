@@ -1781,6 +1781,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             this.network.getView().addEventListener("mouseup", function(e) {
                 var pageX = e.clientX, pageY = e.clientY;
                 var offsetX = e.offsetX, offsetY = e.offsetY;
+                var tooltip;
                 if($("#leftPane").length !== 0) {
                     offsetX = offsetX + $("#leftPane").width()
                 }
@@ -2158,6 +2159,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
     bindViewModeToUI: function () {
         var self = this;
+        // alert("h3hh3h")
         if('instance' == this.params.moduleOrInstance && this.isJSON(this.params.topoGraphSelected)){
              new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         }else{ 
@@ -2228,7 +2230,8 @@ twaver.Util.ext('TopologyEditor', Object, {
                 }
                 self.network.setZoom(width/networkSize.width<height/networkSize.height?height/networkSize.height:width/networkSize.width);
                 self.network.adjustBounds ({x:width*0.14,y:height*0.14,width:width*0.71,height:height*0.71}); 
-                self.moveElementsToCenter()
+                // self.moveElementsToCenter()
+                self.zoomOverview(true);
             }, 100); 
             self.network.setMovableFunction(function(element){
                 element.getClassName()=='twaver.Node';
@@ -2236,7 +2239,8 @@ twaver.Util.ext('TopologyEditor', Object, {
         }else if("viewModule" != this.params.viewType){
             this.network.setZoomDivVisible(false);
             setTimeout(function () {
-                self.network.setZoom(1);
+                // self.network.setZoom(1);
+                self.network.zoomOverview(true)
             }, 100);
         }
         var mainPane = new BorderPane(this.network, null);
@@ -2265,8 +2269,15 @@ twaver.Util.ext('TopologyEditor', Object, {
             var base64 = canvas.toDataURL("image/png")
         });
         if (this.params.viewType == 'edit'){
+            
             if(this.isJSON(this.params.topoGraphSelected)){
-                new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));  
+                
+                new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)))
+                    
+               
+                setTimeout(function() {
+                    self.network.zoomOverview(true)
+                },300)  
             }
         }
         // this.network.setZoom(0.4);   

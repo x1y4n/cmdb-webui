@@ -412,6 +412,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
                 this.datas = datas['data'];
+                this.datas[0]['islabel'] = true // 把名称的label变成true
                 this.allOptionData = {}
                 this.refData = []
                 for (let par of datas['data']) {
