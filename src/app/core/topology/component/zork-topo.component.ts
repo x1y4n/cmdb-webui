@@ -109,12 +109,12 @@ export class ZorkTopoComponent implements OnInit {
 
     getSelectNodeType() {
         if(null != this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()){
-            this.selectedModuleID = this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()._id;
-            this.event.emit(this.selectedModuleID.indexOf('_self')>=0?this.selectedModuleID.substring(0,this.selectedModuleID.indexOf('_self')):this.selectedModuleID);
-            
+            var lastNode = this.topologyEditor.network.getElementBox().getSelectionModel().getLastData();
+            if(JSON.stringify(lastNode._styleMap).indexOf("group") < 0) {
+                this.selectedModuleID = this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()._id;
+                this.event.emit(this.selectedModuleID.indexOf('_self')>=0?this.selectedModuleID.substring(0,this.selectedModuleID.indexOf('_self')):this.selectedModuleID);
+            }
         }  
-        // console.log(this.moduleOrInstance)
-        // console.log(this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()) 
     }
 
 }

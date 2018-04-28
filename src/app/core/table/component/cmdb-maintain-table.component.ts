@@ -167,6 +167,8 @@ export class CmdbMaintainTableComponent implements OnInit {
         // this.allRow = [{ attributesName: "名称" }, { attributesName: "标签" }, { attributesName: "配置类型" }, { attributesName: "所属维护组" }, { attributesName: "更新时间" }];
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.keywords = ''
+            this.selmtID = []
+            this.selectedInstanceList = [];
             this.showSel = false
             this.selData = {}
             this.mainMDiv = false
@@ -505,6 +507,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     pageChange(selectPage: any) {
         
         this.selectedInstanceList = [];
+        this.selmtID = [];
         if (selectPage == undefined) {
             this.selectPage = 1
         } else {

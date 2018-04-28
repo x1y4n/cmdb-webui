@@ -243,7 +243,7 @@ function getRelationshipList(curInstanceID,num,derection){
 demo.Util = {
     registerImage: function (url, svg) {
         var image = new Image();
-        image.setAttribute('crossOrigin', 'anonymous');
+        image.setAttribute('crossOrigin', 'use-credentials');
         image.src = url;
         var views = arguments;
         var imageName = demo.Util.getImageName(url);
