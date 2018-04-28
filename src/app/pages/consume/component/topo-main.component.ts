@@ -83,7 +83,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     customLabelList: Array<any> = []
 
-    loading: any = new Loading()
+    loading: any = new Loading();
+
+    width: string = "41%";
 
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
 
@@ -115,6 +117,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     ngAfterViewInit() {
         this.loadingFun();
+        
         console.log(this.delayShow)
     }    
 
@@ -127,9 +130,23 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
+        var _this = this
         this.topoGraphSelected = obj;
         this.topoName = this.topoGraphSelected.consumeGraphName;
         this.type = 'view';
+        var url = config.webServer + "/consumeGraph/getConsumeGraphInfo.do?consumeGraphID=" + obj.consumeGraphID
+        $.ajax({
+            type: 'get',
+            xhrFields:{withCredentials:true},
+            url: url,
+            success: function(info: any) {
+                if(info['code'] === "000000") {
+                    console.log(info)
+                    _this.topoGraphSelected = info.data.consumeGraph
+                }
+            },
+            dataType: "json"
+        })
     }
 
     //根据关键字查询满足条件的拓扑图列表
@@ -157,6 +174,11 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 complete: function() {
                     if(document.querySelector(".ui-loading")) {
                         ngthis.loading.stop();
+                    }
+                    if($(".topo-pic-box").length > 0) {
+                        this.width = $(".topo-pic-box").height();
+                        // this.getWidth.emit(this.width);
+                        console.log(this.width)
                     }
                     console.log(new Date().getTime())
                 },

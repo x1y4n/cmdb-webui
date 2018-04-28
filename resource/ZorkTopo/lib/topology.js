@@ -2160,8 +2160,10 @@ twaver.Util.ext('TopologyEditor', Object, {
     bindViewModeToUI: function () {
         var self = this;
         // alert("h3hh3h")
+        console.log(this.params.moduleOrInstance)
         if('instance' == this.params.moduleOrInstance && this.isJSON(this.params.topoGraphSelected)){
-             new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
+            
+            new twaver.JsonSerializer(this.box).deserialize(JSON.stringify(JSON.parse(this.params.topoGraphSelected)));
         }else{ 
             var imagePathString = "", imagePath = "", nodeNumber = 0;
             if(this.params.viewType == "viewInstance"){
@@ -2267,9 +2269,33 @@ twaver.Util.ext('TopologyEditor', Object, {
         //保存按钮绑定编辑后的拓扑图
         this.network.setZoomDivVisible(false);
         document.getElementById("saveTopology").addEventListener('click',function(){
-            self.saveTopology();
-            var canvas = self.network.getView().firstElementChild.toCanvas(100,50)
+            
+            var datas = JSON.parse(new twaver.JsonSerializer(self.box).serialize()); //
+            var min_x=max_x=parseFloat(datas.datas[0].p.location.x),min_y=max_y=parseFloat(datas.datas[0].p.location.y);
+            var ArrayX = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.x);
+            var ArrayY = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.y);
+            var max_x = Math.max.apply(null, ArrayX);
+            var min_x = Math.min.apply(null, ArrayX);
+            var max_y = Math.max.apply(null, ArrayY);
+            var min_y = Math.min.apply(null, ArrayY);
+            var extral = 80;
+            var ImgSize, offsetNumX, offsetNumY
+            if(max_x - min_x > max_y - min_y) {
+                ImgSize = max_x - min_x + extral
+                offsetNumX = 0;
+                offsetNumY = (ImgSize - (max_y - min_y) - extral) / 2 
+            } else {
+                ImgSize = max_y - min_y + extral;
+                offsetNumX = (ImgSize - (max_x - min_x) - extral) / 2
+                offsetNumY = 0;
+            }
+            var w = self.network.getView()
+            var canvas = self.network.toCanvasByRegion({ x: min_x - offsetNumX, y: min_y - offsetNumY, width: ImgSize, height: ImgSize }, 120/ImgSize)
             var base64 = canvas.toDataURL("image/png")
+            // document.body.innerHTML = "<img src='" + base64 + "'>"
+            self.saveTopology(base64);
+            // self.box.clear()
+            // new twaver.JsonSerializer(self.box).deserialize(JSON.stringify(datas))
         });
         if (this.params.viewType == 'edit'){
             
@@ -2327,8 +2353,8 @@ twaver.Util.ext('TopologyEditor', Object, {
     },
 
     //保存拓扑图
-    saveTopology: function (){
-        
+    saveTopology: function (imgUrl){
+        imgUrl = imgUrl || ""
         var that = this;
         // var json = this.moveElementsToCenter();
         var json = new twaver.JsonSerializer(that.box).serialize();
@@ -2337,7 +2363,8 @@ twaver.Util.ext('TopologyEditor', Object, {
             type: 'POST',
             xhrFields:{withCredentials:true},
             url: config.webServer+'consumeGraph/modifyConsumeGraph.do',
-            data: {"consumeGraphID":consumeGraphID,"topologyJson":json},
+            data: {"consumeGraphID":consumeGraphID,"topologyJson":json, "thumbnailPath": imgUrl},
+            // data: {"consumeGraphID": consumeGraphID, "topologyJson": json},
             success: function (e) {
                 if (e.code == '000000') {
                     swal('保存成功！', '请继续操作！', 'success');
