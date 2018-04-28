@@ -37,7 +37,6 @@ export class ZorkTopoComponent implements OnInit {
     bgColor:Array<string>;
     i:number;
 
-    width: number;
 
     
         
@@ -59,10 +58,7 @@ export class ZorkTopoComponent implements OnInit {
 
     ngAfterViewInit() {
         this.addParamsObj()
-        if($(".topo-pic-box")) {
-            this.width = $(".topo-pic-box").height();
-            this.getWidth.emit(this.width);
-        }
+        
             
     }
 

@@ -81,7 +81,13 @@
     
                         <div style="height:100%;padding-top:24px;background-color: rgba(89,168,247,0.04);">
                             <div style="height:80%;" (click)="showTopoDetail(topoGraph)">
-                                <zork-topo (getWidth)="getWidth($event)" [bgColor]="bgColor[i]" [topoGraphSelected]="topoGraph" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
+                                <div class="col-md-12" style="height:95%;margin-bottom:2%;">
+
+                                    <div class="col-md-12 topo-pic-box" [style.borderColor]="bgColor" [style.width]="width" style="position:absolute;left:50%;transform:translateX(-50%);height:89%; margin:3% 0;border:1px solid #F78459; padding:0px; background-color: white; border-radius:50% !important;"  id='{{id}}'>
+                                        <img src="{{topoGraph.thumbnailPath}}" style="width: 70.2%;display:block;position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);" alt="">
+                                    </div>
+                                </div>
+                               
                             </div>
                             
                             <div class="deleteTopoDiv" style="text-align:center; display:none; padding:8px 0 0 0 ;">
