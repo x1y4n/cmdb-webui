@@ -85,7 +85,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     loading: any = new Loading();
 
-    width: string = "41%";
+    width: any = "41%";
 
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
 
@@ -117,7 +117,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     ngAfterViewInit() {
         this.loadingFun();
-        
+        this.width = (this.pageHeight * 0.45 -20 ) * 0.446
         console.log(this.delayShow)
     }    
 

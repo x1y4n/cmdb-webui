@@ -243,7 +243,7 @@ function getRelationshipList(curInstanceID,num,derection){
 demo.Util = {
     registerImage: function (url, svg) {
         var image = new Image();
-        image.setAttribute('crossOrigin', 'anonymous');
+        image.setAttribute('crossOrigin', 'use-credentials');
         image.src = url;
         var views = arguments;
         var imageName = demo.Util.getImageName(url);
@@ -476,12 +476,12 @@ demo.Util = {
         var id = $(div).attr('id');
         image.setAttribute('title', name);
         image.setAttribute('draggable', 'true');
-        image.style.cursor = 'move';
+        div.parentElement.style.cursor = 'move';
         image.style.verticalAlign = 'center';
         demo.Util.registerImage(src, true);
         image.setAttribute('src', src);
         var isSelected = true;
-        image.addEventListener('click', function (e) {
+        div.parentElement.addEventListener('click', function (e) {
             if(e.which==1&&e.ctrlKey==true&&isSelected){
                 image.parentElement.parentElement.parentElement.style.backgroundColor = '#F0F0F0';
                 isSelected = false;
@@ -492,7 +492,7 @@ demo.Util = {
                 image.setAttribute("class","");
             }
         });
-        image.addEventListener('dragstart', function (e) {
+        div.parentElement.addEventListener('dragstart', function (e) {
             var srcs = "", names = "", ids = "";
             //拖动模型
             if("moduleImgDiv" == image.parentElement.getAttribute("class")){
@@ -1284,7 +1284,7 @@ demo.Util = {
                 var id = 0 == ids[index].indexOf('normalImgID_') ? null : ids[index];
                 var nodeName = value;
                 if(network.getElementBox().containsById (id)){
-                    alertMsg("当前实例已存在，请选择其他节点！");
+                    alertMsg("当前实例("+nodeName+")已存在，请选择其他节点！");
                     return;
                 }
                 if (id == '-1') return;
