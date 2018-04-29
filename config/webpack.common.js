@@ -24,7 +24,7 @@ module.exports = {
           {
             loader: 'awesome-typescript-loader',
             options: { configFileName: helpers.root('src', 'tsconfig.json') }
-          } , 'angular2-template-loader'
+          }, 'angular2-template-loader'
         ]
       },
       {
@@ -33,12 +33,21 @@ module.exports = {
       },
       {
         test: /\.(png|jpe?g|gif|svg|woff|woff2|ttf|eot|otf|ico)$/,
-        loader: 'file-loader?name=assets/[name].[hash].[ext]'
-		},
+        use: [{
+          loader: 'url-loader',
+          options: {
+            limit: 8192,
+            name: 'assets/[name].[hash].[ext]',
+          }
+        }]
+      },
       {
         test: /\.css$/,
+        loaders: ExtractTextPlugin.extract({
+          loader: ['css-loader?minimize=ture'],
+          fallback: 'style-loader'
+        }),
         exclude: helpers.root('src', 'app'),
-        loader: ExtractTextPlugin.extract({ fallbackLoader: 'style-loader', loader: 'css-loader?sourceMap' })
       },
       {
         test: /\.css$/,
@@ -64,19 +73,21 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: 'src/index.html'
     }),
-	
-	new CopyWebpackPlugin([
-    {
-      from: path.resolve(__dirname,'../resource/**/*'),
-      to:path.resolve(__dirname, '../dist'),
-      toType:'dir'
-    },
-    {
-      from: path.resolve(__dirname, '../src/config.js'),
-      to:path.resolve(__dirname, '../dist')
-    },
 
-  ])
+    new CopyWebpackPlugin([
+      {
+        from: path.resolve(__dirname, '../resource/**/*'),
+        to: path.resolve(__dirname, '../dist'),
+        toType: 'dir'
+      },
+      {
+        from: path.resolve(__dirname, '../src/config.js'),
+        to: path.resolve(__dirname, '../dist')
+      },
+
+    ]),
+
+    new webpack.BannerPlugin('CMDB开发版权所有')
   ]
 };
 
