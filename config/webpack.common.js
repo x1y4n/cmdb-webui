@@ -44,7 +44,7 @@ module.exports = {
       {
         test: /\.css$/,
         loaders: ExtractTextPlugin.extract({
-          loader: ['css-loader?minimize=ture'],
+          loader: ['css-loader?minimize=ture'], // 分离css js 压缩打包后css 
           fallback: 'style-loader'
         }),
         exclude: helpers.root('src', 'app'),
@@ -87,7 +87,7 @@ module.exports = {
 
     ]),
 
-    new webpack.BannerPlugin('CMDB开发版权所有')
+    new webpack.BannerPlugin('CMDB开发版权所有') // banner 
   ]
 };
 
