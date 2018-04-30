@@ -48,59 +48,60 @@ export class CmdbRelaComponent {
     lineStyle: Array<any> = [{
         value: 'arc',
         name: '',
-        url: '../../../../../src/assets/img/toolbar/arcchangeLinkType.png'
+        url: require('../../../../../src/assets/img/toolbar/arcchangeLinkType.png')
     }, {
         value: 'flexional',
         name: '',
-        url: '../../../../../src/assets/img/toolbar/flexionalchangeLinkType.png'
+        url: require('../../../../../src/assets/img/toolbar/flexionalchangeLinkType.png')
     }, {
         value: 'orthogonal',
         name: '',
-        url: '../../../../../src/assets/img/toolbar/changeLinkType.png'
+        url: require('../../../../../src/assets/img/toolbar/changeLinkType.png')
     }, {
         value: 'extend.top',
         name: '',
-        url: '../../../../../src/assets/img/toolbar/extend.topchangeLinkType.png'
+        url: require('../../../../../src/assets/img/toolbar/extend.topchangeLinkType.png')
     }, {
         value: 'extend.left',
         name: '',
-        url: '../../../../../src/assets/img/toolbar/extend.leftchangeLinkType.png'
+        url: require('../../../../../src/assets/img/toolbar/extend.leftchangeLinkType.png')
     }, {
         value: 'extend.right',
         name: '',
-        url: '../../../../../src/assets/img/toolbar/extend.rightchangeLinkType.png'
+        url: require('../../../../../src/assets/img/toolbar/extend.rightchangeLinkType.png')
     }, {
         value: 'extend.bottom',
         name: '',
-        url: '../../../../../src/assets/img/toolbar/extend.bottomchangeLinkType.png'
+        url: require('../../../../../src/assets/img/toolbar/extend.bottomchangeLinkType.png')
     }]
 
     //线条虚实
     linePattern: Array<any> = [{
         value: [10, 0],
         name: '实线',
-        url: '../../../../../src/assets/img/toolbar/changeLinkPattern.png'
+        url: require('../../../../../src/assets/img/toolbar/changeLinkPattern.png')
     }, {
         value: [2, 2],
         name: '虚线1',
-        url: '../../../../../src/assets/img/toolbar/dash1changeLinkPattern.png'
+        url: require('../../../../../src/assets/img/toolbar/dash1changeLinkPattern.png')
     }, {
         value: [4, 4],
         name: '虚线2',
-        url: '../../../../../src/assets/img/toolbar/dash2changeLinkPattern.png'
+        url: require('../../../../../src/assets/img/toolbar/dash2changeLinkPattern.png')
     }, {
         value: [6, 6],
         name: '虚线3',
-        url: '../../../../../src/assets/img/toolbar/dash3changeLinkPattern.png'
+        url: require('../../../../../src/assets/img/toolbar/dash3changeLinkPattern.png')
     }, {
         value: [8, 8],
         name: '虚线4',
-        url: '../../../../../src/assets/img/toolbar/dash4changeLinkPattern.png'
+        url: require('../../../../../src/assets/img/toolbar/dash4changeLinkPattern.png')
     }, {
         value: [10, 10],
         name: '虚线5',
-        url: '../../../../../src/assets/img/toolbar/dash5changeLinkPattern.png'
-    }]
+        url: require('../../../../../src/assets/img/toolbar/dash5changeLinkPattern.png')
+    }
+    ]
 
     //结果存放
     resultSet: any = {
