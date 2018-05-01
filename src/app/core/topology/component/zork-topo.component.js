@@ -11,20 +11,26 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var core_1 = require("@angular/core");
 var ZorkTopoComponent = (function () {
     function ZorkTopoComponent() {
+        this.event = new core_1.EventEmitter();
+        this.getWidth = new core_1.EventEmitter();
         this.data = {};
         this.topologyEditor = new TopologyEditor();
     }
     ZorkTopoComponent.prototype.ngOnInit = function () {
-        if (this.topoGraphSelected.ConsumeGraphID) {
-            this.id = this.topoGraphSelected.ConsumeGraphID;
+        if ('instance' == this.moduleOrInstance && this.topoGraphSelected.consumeGraphID) {
+            this.id = this.topoGraphSelected.consumeGraphID;
         }
-        else {
-            //此id需要根据已有拓扑图最大ID顺序编号
-            this.id = 111111111;
+        if (('module' == this.moduleOrInstance || 'viewInstance' == this.moduleOrInstance) && null != this.topoGraphSelected) {
+            this.id = 'moduleRelationshipDiv';
         }
-        console.log("this.id =" + this.id);
+    };
+    ZorkTopoComponent.prototype.ngOnChanges = function (changes) {
+        this.addParamsObj();
     };
     ZorkTopoComponent.prototype.ngAfterViewInit = function () {
+        this.addParamsObj();
+    };
+    ZorkTopoComponent.prototype.addParamsObj = function () {
         if (document.getElementById(this.id) != null) {
             var element = document.getElementById(this.id);
             var childNodes = element.childNodes;
@@ -32,15 +38,51 @@ var ZorkTopoComponent = (function () {
                 element.removeChild(element.childNodes[0]);
             }
             var params = {
+                consumeGraphID: this.topoGraphSelected.consumeGraphID,
+                groupID: this.topoGraphSelected.groupID,
                 divId: this.id,
                 viewType: this.type,
-                topoGraphSelected: this.topoGraphSelected.TopologyJson,
+                topoGraphSelected: this.topoGraphSelected.topologyJson,
+                moduleOrInstance: this.moduleOrInstance,
             };
+            console.log("params");
             this.topologyEditor.init(params);
+        }
+    };
+    ZorkTopoComponent.prototype.bdlchangeSelectedModule = function () {
+        clearTimeout(this.timer);
+        if (this.moduleOrInstance == "viewInstance") {
+            this.getSelectNodeType();
+        }
+    };
+    ZorkTopoComponent.prototype.changeSelectedModule = function () {
+        clearTimeout(this.timer);
+        this.timer = setTimeout(function () {
+        }, 250);
+        if (this.moduleOrInstance == "module") {
+            this.getSelectNodeType();
+        }
+        // console.log(this.selectedModuleID)
+    };
+    ZorkTopoComponent.prototype.getSelectNodeType = function () {
+        if (null != this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()) {
+            var lastNode = this.topologyEditor.network.getElementBox().getSelectionModel().getLastData();
+            if (JSON.stringify(lastNode._styleMap).indexOf("group") < 0) {
+                this.selectedModuleID = this.topologyEditor.network.getElementBox().getSelectionModel().getLastData()._id;
+                this.event.emit(this.selectedModuleID.indexOf('_self') >= 0 ? this.selectedModuleID.substring(0, this.selectedModuleID.indexOf('_self')) : this.selectedModuleID);
+            }
         }
     };
     return ZorkTopoComponent;
 }());
+__decorate([
+    core_1.Output(),
+    __metadata("design:type", Object)
+], ZorkTopoComponent.prototype, "event", void 0);
+__decorate([
+    core_1.Output(),
+    __metadata("design:type", Object)
+], ZorkTopoComponent.prototype, "getWidth", void 0);
 __decorate([
     core_1.Input(),
     __metadata("design:type", String)
@@ -55,8 +97,16 @@ __decorate([
 ], ZorkTopoComponent.prototype, "topoGraphSelected", void 0);
 __decorate([
     core_1.Input(),
+    __metadata("design:type", String)
+], ZorkTopoComponent.prototype, "moduleOrInstance", void 0);
+__decorate([
+    core_1.Input(),
     __metadata("design:type", Object)
 ], ZorkTopoComponent.prototype, "indicator", void 0);
+__decorate([
+    core_1.Input(),
+    __metadata("design:type", Array)
+], ZorkTopoComponent.prototype, "bgColor", void 0);
 ZorkTopoComponent = __decorate([
     core_1.Component({
         selector: 'zork-topo',

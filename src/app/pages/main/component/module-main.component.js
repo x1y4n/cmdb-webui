@@ -19,22 +19,24 @@ var ModuleMainComponent = (function () {
     ModuleMainComponent.prototype.ngAfterViewInit = function () {
     };
     //子给父
-    ModuleMainComponent.prototype.tabClick = function (tabInfo) {
-        console.log('tabInfo' + tabInfo);
-        this.tabInfo = tabInfo;
+    ModuleMainComponent.prototype.tabClick = function (tabInfos) {
+        this.tabInfos = tabInfos;
     };
-    ModuleMainComponent.prototype.getStyles = function () {
-        var styles = {
-            'min-height': window.innerHeight - 119 + 'px'
-        };
-        return styles;
+    //当修改模型信息后需要刷新页面
+    ModuleMainComponent.prototype.moduleInfoChange = function (isRefresh) {
+        this.isRefresh = isRefresh;
+    };
+    //实例数据改动 树刷新
+    ModuleMainComponent.prototype.instanceChange = function (num) {
+        this.refreshTree = num;
     };
     return ModuleMainComponent;
 }());
 ModuleMainComponent = __decorate([
     core_1.Component({
         selector: 'module-main',
-        templateUrl: './../view/module-main.component.html'
+        templateUrl: './../view/module-main.component.html',
+        styleUrls: ['./style.css']
     }),
     __metadata("design:paramtypes", [router_1.ActivatedRoute])
 ], ModuleMainComponent);

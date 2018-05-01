@@ -1,6 +1,5 @@
 import { Component, OnInit, OnChanges, OnDestroy, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-declare var CodeMirror: any
 declare var $: any
 @Component({
     selector: 'cron',

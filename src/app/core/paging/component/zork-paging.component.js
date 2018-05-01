@@ -13,6 +13,8 @@ var ZorkPagingComponent = (function () {
     function ZorkPagingComponent() {
         //起始页
         this.begin = 1;
+        //结束页
+        this.end = 1;
         this.change = new core_1.EventEmitter();
     }
     ZorkPagingComponent.prototype.ngOnInit = function () {
@@ -28,7 +30,9 @@ var ZorkPagingComponent = (function () {
     ZorkPagingComponent.prototype.getPageNums = function () {
         var a = [];
         for (var i = this.beginNum; i <= this.endNum; i++) {
-            a.push(i);
+            if (Math.abs(i - this.currPage) < 3) {
+                a.push(i);
+            }
         }
         return a;
     };
@@ -94,7 +98,7 @@ var ZorkPagingComponent = (function () {
             this.endNum = this.beginNum + this.length - 1;
         }
         var currChange = changes['currPage'];
-        if (currChange != null && currChange.currentValue != currChange.previousValue) {
+        if (currChange != null && currChange.currentValue != undefined && currChange.currentValue != currChange.previousValue) {
             this.pageClick(currChange.currentValue);
             var curVal = currChange.currentValue;
             if (curVal == 1 || curVal < this.length) {
@@ -109,6 +113,14 @@ var ZorkPagingComponent = (function () {
     };
     return ZorkPagingComponent;
 }());
+__decorate([
+    core_1.Input(),
+    __metadata("design:type", Number)
+], ZorkPagingComponent.prototype, "totalPage", void 0);
+__decorate([
+    core_1.Input(),
+    __metadata("design:type", Number)
+], ZorkPagingComponent.prototype, "totalNumber", void 0);
 __decorate([
     core_1.Input(),
     __metadata("design:type", Number)

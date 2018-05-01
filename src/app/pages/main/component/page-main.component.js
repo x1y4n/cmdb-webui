@@ -14,7 +14,15 @@ var PageMainComponent = (function () {
     function PageMainComponent(route) {
         this.route = route;
         this.id = '';
+        //传递navstyle
+        this.navChange = true;
     }
+    PageMainComponent.prototype.changeStyle = function (navChange) {
+        this.navChange = navChange;
+    };
+    PageMainComponent.prototype.navToggleFlag = function (navToggleFlag) {
+        this.navToggle = navToggleFlag;
+    };
     PageMainComponent.prototype.ngOnInit = function () {
         // this.route.firstChild.params.subscribe(params => {
         //     this.id = params['id'] || params['params'].split('%%')[0];
@@ -30,7 +38,8 @@ var PageMainComponent = (function () {
 }());
 PageMainComponent = __decorate([
     core_1.Component({
-        templateUrl: './../view/page-main.component.html'
+        templateUrl: './../view/page-main.component.html',
+        styles: ["\n        .navTogg{\n            margin-left:-170px\n        }\n    "]
     }),
     __metadata("design:paramtypes", [router_1.ActivatedRoute])
 ], PageMainComponent);

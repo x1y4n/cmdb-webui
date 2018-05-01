@@ -20,6 +20,10 @@ var CmdbLoginComponent = (function () {
         this.password = "";
         this.remember = false;
         this.ishide = "";
+        //当前url
+        this.curUrl = '';
+        //是否超级管理员 0不是
+        this.isSuperAdmin = 0;
         this.login = new core_1.EventEmitter();
     }
     CmdbLoginComponent.prototype.ngOnInit = function () {
@@ -27,6 +31,7 @@ var CmdbLoginComponent = (function () {
         this.remember = false; //new cookie().getCookieValue("remember") == '' ? false : new cookie().getCookieValue("remember");
         this.username = new Base64().decode(new cookie().getCookieValue("loginuser"));
         this.password = new Base64().decode(new cookie().getCookieValue("loginpass"));
+        this.curUrl = window.location.href;
     };
     CmdbLoginComponent.prototype.onkey = function (event) {
         if (event.keyCode == 13) {
@@ -63,17 +68,32 @@ var CmdbLoginComponent = (function () {
             new cookie().deleteCookie("remember", "/");
         }
         var url = "user/login.do";
-        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password);
+        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&loginUrl=' + this.curUrl;
         this.service.getloginInfo(url).subscribe(function (data) {
             if (data["code"] == "000000") {
                 _this.data = data["data"];
-                new cookie().setCookie("roles", _this.data["roles"], 30, "/");
-                new cookie().setCookie("userID", new Base64().encode((String)(_this.data["id"])), 30, "/");
-                new cookie().setCookie("userName", new Base64().encode(_this.data["loginname"]), 30, "/");
-                new cookie().setCookie("trueName", new Base64().encode(_this.data["username"]), 30, "/");
-                //向routing 路由配置中/index传参UserID，并跳转
-                var link = ['/main', _this.data["id"]];
-                _this.router.navigate(link);
+                // new cookie().setCookie("roles", this.data["roles"], 30, "/");
+                new cookie().setCookie("userID", _this.data["id"], 30, "/");
+                new cookie().setCookie("userName", _this.data["loginname"], 30, "/");
+                new cookie().setCookie("password", _this.data["password"], 30, "/");
+                new cookie().setCookie("img", _this.data["imagePath"], 30, "/");
+                new cookie().setCookie("trueName", _this.data["username"], 30, "/");
+                //获取是否为管理员身份 存进cookies                
+                var url_1 = 'maintainGroup/checkAdmin.do';
+                _this.service.getDataByFullUrl(url_1).subscribe(function (data) {
+                    if (data.code == '000000') {
+                        new cookie().setCookie("isAdmin", data.data["isAdmin"], 30, "/");
+                        //跳转 超级管理员到首页 其他人到维护
+                        if (data.data["isAdmin"]) {
+                            var link = ['/main/front-page'];
+                            _this.router.navigate(link);
+                        }
+                        else {
+                            var link = ['/main/maintain'];
+                            _this.router.navigate(link);
+                        }
+                    }
+                });
             }
             else {
                 _this.error = data["message"];
@@ -93,9 +113,6 @@ var CmdbLoginComponent = (function () {
         //************************************************************************** */
         //为不在内网情况也能进入主菜单页面，暂时启用
     };
-    CmdbLoginComponent.prototype.getUrl = function () {
-        return config.bizpcServer;
-    };
     CmdbLoginComponent.prototype.closeAlert = function () {
         var alertInfo = document.getElementsByClassName("alert alert-danger");
         this.renderer.setElementStyle(alertInfo[0], "display", "none");
@@ -103,6 +120,19 @@ var CmdbLoginComponent = (function () {
     CmdbLoginComponent.prototype.openAlert = function () {
         var alertInfo = document.getElementsByClassName("alert alert-danger");
         this.renderer.setElementStyle(alertInfo[0], "display", "");
+    };
+    //密码长度校验
+    CmdbLoginComponent.prototype.checkPassword = function () {
+        var password = document.getElementsByName("password");
+        if (this.password.length < 6) {
+            this.renderer.setElementStyle(password[0], "background-color", "#FFDAB9");
+            this.error = "密码长度应大于6位";
+            this.openAlert();
+        }
+        else {
+            this.renderer.setElementStyle(password[0], "background-color", "");
+            this.closeAlert();
+        }
     };
     return CmdbLoginComponent;
 }());
@@ -115,6 +145,7 @@ CmdbLoginComponent = __decorate([
         selector: 'cmdb-login',
         templateUrl: './../view/cmdb-login.component.html',
         host: { '(document:keyup)': 'onkey($event)' },
+        styles: ["\n  .toothbg{width: 370px;\n      height: 400px;\n      background: #ffffff;\n      background-image: -webkit-gradient(linear, 50% 0, 0 100%, from(transparent), color-stop(.5, transparent), color-stop(.5, #0385d8), to(#0385d8)),\n      -webkit-gradient(linear, 50% 0, 100% 100%, from(transparent), color-stop(.5, transparent), color-stop(.5, #0385d8), to(#0385d8));\n      background-size: 30px 15px;\n      background-repeat: repeat-x;\n      background-position: 0 100%;                   \n}\n.log-input{\n    display: inline-block;\n    border: none;\n    width: 220px;\n    height: 40px;\n    font-size:large;\n    text-indent:10px\n\n}\n.log-input:focus{\n  border:none\n}\n.log-span{\n    font-size: 21px;\n    color: gray;\n    font-weight: 600;\n    text-indent: 16px;\n    display: inline-block;\n    width:84px\n}\n.log-border:focus{\n    outline: none\n}\n"]
     }),
     __metadata("design:paramtypes", [cmdb_service_service_1.CmdbService, router_1.Router, core_1.Renderer])
 ], CmdbLoginComponent);

@@ -13,7 +13,15 @@ module.exports = {
   },
 
   resolve: {
-    extensions: ['.ts', '.js']
+    extensions: ['.ts', '.js'],
+    alias: {
+      'toastr': helpers.root('src', 'assets/global/plugins/bootstrap-toastr/toastr.min.js'),
+      'CodeMirror': helpers.root('src', 'assets/global/plugins/codemirror/lib/codemirror.js'),
+      'Loading': helpers.root('src', 'assets/loading/loading.js'),
+      'swal': helpers.root('src', 'assets/pages/scripts/ui-sweetalert.min.js'),
+      'datatables.net':helpers.root('src', 'assets/global/scripts/datatable.js'),
+      'datatables.net-buttons':helpers.root('src', 'assets/global/scripts/datatable.js'),
+    }
   },
 
   module: {
@@ -86,6 +94,18 @@ module.exports = {
       },
 
     ]),
+
+    new webpack.ProvidePlugin({
+      $: "jquery",
+      jQuery: "jquery",
+      "window.jQuery": "jquery",
+      toastr: "toastr",
+      CodeMirror: 'CodeMirror',
+      Loading: 'Loading',
+      swal: 'swal',
+      "datatables.net":'datatables.net',
+      'datatables.net-buttons':'datatables.net-buttons'
+    }),
 
     new webpack.BannerPlugin('CMDB开发版权所有') // banner 
   ]

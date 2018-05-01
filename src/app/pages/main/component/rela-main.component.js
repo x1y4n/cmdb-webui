@@ -18,18 +18,13 @@ var RelaMainComponent = (function () {
         this.route = route;
     }
     RelaMainComponent.prototype.ngOnInit = function () { };
-    RelaMainComponent.prototype.getStyles = function () {
-        var styles = {
-            'min-height': window.innerHeight - 119 + 'px'
-        };
-        return styles;
-    };
     return RelaMainComponent;
 }());
 RelaMainComponent = __decorate([
     core_1.Component({
         selector: 'rela-main',
-        templateUrl: './../view/rela-main.component.html'
+        templateUrl: './../view/rela-main.component.html',
+        styleUrls: ['./style.css']
     }),
     __metadata("design:paramtypes", [router_1.Router, cmdb_service_service_1.CmdbService, router_1.ActivatedRoute])
 ], RelaMainComponent);

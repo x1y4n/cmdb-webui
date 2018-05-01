@@ -14,6 +14,7 @@ var cmdb_rela_nav_component_1 = require("./component/cmdb-rela-nav.component");
 var cmdb_rela_component_1 = require("./component/cmdb-rela.component");
 var cmdb_service_service_1 = require("../../core/service/cmdb-service.service");
 var zork_paging_module_1 = require("../../core/paging/zork-paging.module");
+var rela_service_service_1 = require("./rela-service.service");
 var CmdbRelaModule = (function () {
     function CmdbRelaModule() {
     }
@@ -24,7 +25,7 @@ CmdbRelaModule = __decorate([
         imports: [common_1.CommonModule, router_1.RouterModule, forms_1.FormsModule, http_1.HttpModule, zork_paging_module_1.ZorkPagingModule],
         exports: [cmdb_rela_nav_component_1.CmdbRelaNavComponent, cmdb_rela_component_1.CmdbRelaComponent],
         declarations: [cmdb_rela_nav_component_1.CmdbRelaNavComponent, cmdb_rela_component_1.CmdbRelaComponent],
-        providers: [cmdb_service_service_1.CmdbService],
+        providers: [cmdb_service_service_1.CmdbService, rela_service_service_1.RelaService]
     })
 ], CmdbRelaModule);
 exports.CmdbRelaModule = CmdbRelaModule;

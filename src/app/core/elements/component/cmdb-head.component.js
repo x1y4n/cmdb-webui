@@ -9,8 +9,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 var core_1 = require("@angular/core");
+var cmdb_service_service_1 = require("../../service/cmdb-service.service");
 var CmdbHeadComponent = (function () {
-    function CmdbHeadComponent() {
+    function CmdbHeadComponent(service) {
+        this.service = service;
         this.logoWidth = '235px';
     }
     CmdbHeadComponent.prototype.ngOnInit = function () {
@@ -22,11 +24,16 @@ __decorate([
     core_1.Input(),
     __metadata("design:type", Object)
 ], CmdbHeadComponent.prototype, "logoWidth", void 0);
+__decorate([
+    core_1.Input(),
+    __metadata("design:type", Object)
+], CmdbHeadComponent.prototype, "navToggle", void 0);
 CmdbHeadComponent = __decorate([
     core_1.Component({
         selector: 'cmdb-head',
         templateUrl: './../view/cmdb-head.component.html'
-    })
+    }),
+    __metadata("design:paramtypes", [cmdb_service_service_1.CmdbService])
 ], CmdbHeadComponent);
 exports.CmdbHeadComponent = CmdbHeadComponent;
 //# sourceMappingURL=cmdb-head.component.js.map

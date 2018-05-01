@@ -16,14 +16,24 @@ var IconMainComponent = (function () {
         this.router = router;
         this.CmdbService = CmdbService;
         this.route = route;
+        //icon是否变动 传组id
+        this.iconInfo = {};
     }
     IconMainComponent.prototype.ngOnInit = function () { };
+    //子给父
+    IconMainComponent.prototype.tabChange = function (tabInfo) {
+        this.tabInfo = tabInfo;
+    };
+    IconMainComponent.prototype.iconChange = function (iconInfo) {
+        this.iconInfo = iconInfo;
+    };
     return IconMainComponent;
 }());
 IconMainComponent = __decorate([
     core_1.Component({
         selector: 'icon-main',
-        templateUrl: './../view/icon-main.component.html'
+        templateUrl: './../view/icon-main.component.html',
+        styleUrls: ['./style.css']
     }),
     __metadata("design:paramtypes", [router_1.Router, cmdb_service_service_1.CmdbService, router_1.ActivatedRoute])
 ], IconMainComponent);

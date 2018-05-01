@@ -48,3 +48,48 @@ import "./assets/global/plugins/codemirror/theme/ambiance.css"
 
 
 
+
+import "./assets/global/plugins/js.cookie.min.js"
+import "./assets/layouts/layout/scripts/layout.min.js"
+import "./assets/global/plugins/jquery.min.js"
+import "./assets/global/plugins/bootstrap-toastr/toastr.min.js"
+import "./assets/global/plugins/bootstrap-multiselect/js/bootstrap-multiselect.js"
+import "./assets/pages/scripts/components-bootstrap-multiselect.min.js"
+import "./assets/global/plugins/bootstrap/js/bootstrap.min.js"
+import "./assets/pages/scripts/ui-sweetalert.min.js"
+import "./assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js"
+import "./assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js"
+import "./assets/global/plugins/jquery.blockui.min.js"
+import "./assets/pages/scripts/components-multi-select.min.js"
+import "./assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js"
+import "./assets/global/plugins/jquery-multi-select/js/jquery.multi-select.js"
+import "./assets/global/plugins/select2/js/select2.full.min.js"
+import "./assets/pages/scripts/components-select2.min.js"
+import "./assets/pages/scripts/form-input-mask.min.js"
+import "./assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js"
+import "./assets/global/scripts/datatable.js"
+import "./assets/global/plugins/datatables/datatables.min.js"
+import "./assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js"
+import "./assets/pages/scripts/table-datatables-managed.min.js"
+import "./assets/layouts/layout/scripts/demo.min.js"
+import "./assets/layouts/global/scripts/quick-sidebar.min.js"
+import "./assets/layouts/global/scripts/quick-nav.min.js"
+import "./assets/pages/scripts/profile.min.js"
+import "./assets/global/scripts/app.min.js"
+import "./assets/global/plugins/jquery.sparkline.min.js"
+import "./assets/pages/scripts/ui-tree.min.js"
+import "./assets/loading/loading.js"
+import "./assets/pages/scripts/components-code-editors.min.js"
+import "./assets/global/plugins/codemirror/lib/codemirror.js"
+import "./assets/global/plugins/codemirror/mode/shell/shell.js"
+import "./assets/global/plugins/codemirror/mode/python/python.js"
+import "./assets/global/plugins/codemirror/mode/vbscript/vbscript.js"
+import "./assets/global/plugins/jstree/dist/jstree.min.js"
+import "./assets/ZorkTopo/lib/jquery.z-pager.js"
+import "./assets/ZorkTopo/lib/jquery.contextmenu.js"
+
+
+
+
+
+
