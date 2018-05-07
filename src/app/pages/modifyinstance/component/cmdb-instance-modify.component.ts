@@ -94,6 +94,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     ngOnInit() {
         // console.log("初始化",this.editModuleIns)
         this.changeNewModInsFlag(1)
+
+        
     }
 
     ngOnChanges(changes: SimpleChanges) {
@@ -147,6 +149,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.allRelaGroup = data['data']
+                
             }
         })
     }
@@ -158,6 +161,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.attrGroup = data['data']
+                this.isRelationShipEditable = this.attrGroup[0].editable;
             }
         })
     }
