@@ -2999,6 +2999,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         var displayImg = "none";
         if(tabNumber == 0){
             moduleList = this.searchModel(instanceKeyword);
+            
             imgList = this.getImgList();
         }else{
             displayModuleList = "none";
@@ -3072,6 +3073,22 @@ twaver.Util.ext('TopologyEditor', Object, {
                 demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,imgListInGroup[j].imagePath, 'demo.normalImg');	
             }
         } 
+
+        var arr = this.searchOpenList(moduleList);
+        searchModule(arr)
+        function searchModule(arr) {
+            if(arr) {
+                var $targetNode = $(".navMenu li").eq(arr[0])
+                $targetNode.addClass("open")
+                $targetNode.find("a").eq(0).addClass("active");
+                $targetNode.find("ul").eq(0).show()
+                var $targetChild = $(".navMenu .open>ul li").eq(arr[1])
+                $targetChild.addClass("open");
+                $targetChild.find("a").eq(0).addClass("active");
+                $targetChild.find("ul").eq(0).show()
+            }
+        }
+        
         function searchInput() {
             var tabNumber = 0;
             if("block" == $(".imgListDiv").css("display")){
@@ -3083,7 +3100,6 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         $(".searchModelList")[0].addEventListener('click',function(){
             searchInput()
-            console.log(self.searchOpenList(moduleList))
         })             
 
         $(".search-enter").on("keydown", function(e) {
