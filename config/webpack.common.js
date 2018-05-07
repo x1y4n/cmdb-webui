@@ -104,7 +104,7 @@ module.exports = {
       Loading: 'Loading',
       swal: 'swal',
       "datatables.net": 'datatables.net',
-      'datatables.net-buttons': 'datatables.net-buttons'
+      'datatables.net-buttons': 'datatables.net-buttons',
     }),
 
     new webpack.BannerPlugin('CMDB开发版权所有') // banner 
