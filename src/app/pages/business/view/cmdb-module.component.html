@@ -674,7 +674,7 @@
                                     </summary>
                                     <ng-container *ngFor='let row of this.data '>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
-                                            <div class="attr-div">
+                                            <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
                                                 <span *ngSwitchCase="'基础属性'" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '722px ' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                     style="float:left">
                                                     <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
@@ -743,7 +743,7 @@
                                     <ng-container *ngFor='let relaTab of allRelaGroup '>
                                         <ng-container *ngIf='relaTab.ralationshipGroupName=="基础关系"'>
                                             <div *ngFor='let info of allInfo;let i=index '>
-                                                <div style="width:100%;overflow: auto;margin-left: 3px;" *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
+                                                <div style="width:100%;overflow: visible;margin-left: 3px;" *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
                                                     <sel-table [data]='info' [selectedInstanceID]="editModuleIns['instanceID']" [isRelationShipEditable]=true (insChange)='clickInsInfo($event)'
                                                         (dataSubmit)='getRelaData($event) '></sel-table>
                                                 </div>
@@ -760,7 +760,7 @@
                                         </summary>
                                         <ng-container *ngFor='let row of this.data '>
                                             <ng-container [ngSwitch]="row.attributesGroupName">
-                                                <div class="attr-div" *ngSwitchCase="gp.attributesGroupName">
+                                                <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }" *ngSwitchCase="gp.attributesGroupName">
                                                     <span [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '722px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                         style="float:left">
                                                         <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
