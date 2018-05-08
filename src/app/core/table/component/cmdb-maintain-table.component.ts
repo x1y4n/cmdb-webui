@@ -12,7 +12,7 @@ declare var toastr: any;
 declare var config: any;
 declare var ComponentsSelect2: any;
 declare var TopologyEditor: any;
-declare var twaver:any;
+declare var twaver: any;
 declare var swal: any;
 @Component({
     selector: 'cmdb-maintain-table',
@@ -70,7 +70,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     @Output()
     reMoveInstance: EventEmitter<any> = new EventEmitter<any>();
     //总条数
-    totalNumber:number;
+    totalNumber: number;
     showRemove: boolean
     //鼠标当前位置在表格的行数
     showLableButtonIndex: number
@@ -98,7 +98,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     isAddLabel: boolean = true;
     //显示删除提示框
     showRemoveInstanceDiv: number = -10000;
-    
+
     //所属维护组为多个时
     mainMGroup: Array<any> = []
     //显示隐藏的div
@@ -106,7 +106,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     //表格显示数据
     selectedData: Array<any> = [];
     //超级管理员不受权限限制
-    @Input() 
+    @Input()
     isAdmin: boolean;
     //判断用户是否属于当前维护组
     @Input()
@@ -136,13 +136,13 @@ export class CmdbMaintainTableComponent implements OnInit {
     //编辑或查看
     isEdit: boolean = false;
 
-    topoGraphSelected: any = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":[],"moduleOrInstance":"module"};    ;
+    topoGraphSelected: any = { "consumeGraphID": "moduleRelationshipDiv", "type": "viewModule", "topologyJson": [], "moduleOrInstance": "module" };;
     // topoGraphSelected: any = "";
     indicator: any;
     //显示类型：缩略图/查看/编辑/实例拓扑
     type: string = 'viewInstance';
     //实例拓扑/模型拓扑标记
-    moduleOrInstance:string = 'viewInstance';
+    moduleOrInstance: string = 'viewInstance';
     //排序图标
     ruleIcon: any = {}
     cursel: string
@@ -156,9 +156,14 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     ngOnInit() {
         console.log(this.selName)
+        $('#select2-single').select2({
+            width: '100%'
+        })
     }
+
+
     ngOnChanges(changes: SimpleChanges) {
-        if(changes["selectedInstanceName"]) {
+        if (changes["selectedInstanceName"]) {
             this.showInstanceTopo(this.n)
         }
         this.allRow = []
@@ -172,7 +177,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.showSel = false
             this.selData = {}
             this.mainMDiv = false
-            $(".resertMaintainGroup").attr("data-target","");
+            $(".resertMaintainGroup").attr("data-target", "");
         }
         this.selectPage = 1;
         this.getInstanceListByGroupID();
@@ -197,9 +202,9 @@ export class CmdbMaintainTableComponent implements OnInit {
         if (this.tabInfo && this.tabInfo != '') {
             let url = '';
             let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch;
-            if( this.selected == 0) {
+            if (this.selected == 0) {
                 url = 'maintainGroup/getInstanceListByGroupID.do?moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID + '&pageNum=' + Number(this.selectPage) + '&orderBy=' + this.cursel + '&order=' + this.order;
-            } else if ( this.selected == 1) {
+            } else if (this.selected == 1) {
                 this.isGroupMember = true;
                 url = 'maintainGroup/getInstanceListByGroupMember.do?moduleID=' + this.tabInfo + '&pageNum=' + Number(this.selectPage) + '&orderBy=' + this.cursel + '&order=' + this.order;
             }
@@ -210,15 +215,15 @@ export class CmdbMaintainTableComponent implements OnInit {
                     this.totalPage = data['data'].pageCount
                     this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
-                    
+
                     this.data = data['data']['resultSet']
-                    if(this.data.length>0){
-                        for(let i in this.data){
+                    if (this.data.length > 0) {
+                        for (let i in this.data) {
                             let row: any = {};
-                            for(let j in this.selName){
-                                if(this.selName[j] == '标签'){
+                            for (let j in this.selName) {
+                                if (this.selName[j] == '标签') {
                                     row[this.selName[j]] = this.data[i]['labelList']
-                                }else{
+                                } else {
                                     row[this.selName[j]] = this.data[i][this.selName[j]];
                                 }
                             }
@@ -240,7 +245,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.showLableButtonIndex = -1;
     }
     changeLable(label: any, index: number) {
-        if(!label){ label = []};
+        if (!label) { label = [] };
         this.addWindowMask();
         this.showChangeLabelDiv = index;
         this.currentLable = [...label];
@@ -252,19 +257,19 @@ export class CmdbMaintainTableComponent implements OnInit {
         let ngthis = this;
         let mask = '<div id="windowMask" unselectable="on" style="display:display;background:#000;filter:alpha(opacity=10);opacity:0.3;left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:10000;"></div>';
         $('body').append(mask);
-        $('#windowMask').on('click',function(){
+        $('#windowMask').on('click', function () {
             $('#windowMask').remove();
             ngthis.showChangeLabelDiv = -1;
             ngthis.showRemoveInstanceDiv = -10000;
         })
     }
     //根据表格滚动高度动态设置气泡高度
-    autoScroll(event:any) {
+    autoScroll(event: any) {
         this.tableScrollTop = $(event.target).scrollTop();
     }
     //点击×图标
     disSelectLabel(index: number) {
-        this.currentLable.splice(index,1);
+        this.currentLable.splice(index, 1);
         this.getCoustomLableList();
         this.clearList();
     }
@@ -274,11 +279,11 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //在输入框点击Backspace时判断
     removeLastLabel() {
-        if(!this.newLabelName && !this.newLabelNameLast && this.currentLable.length > 0){
-            if(this.currentLable[this.currentLable.length-1].labelKind == '系统标签' || this.currentLable[this.currentLable.length-1].labelKind == '应用标签' ){
-                toastr["warning"]("系统标签和应用标签无法删除！","维护组管理");
-            }else{
-                this.currentLable.splice(this.currentLable.length-1,1);
+        if (!this.newLabelName && !this.newLabelNameLast && this.currentLable.length > 0) {
+            if (this.currentLable[this.currentLable.length - 1].labelKind == '系统标签' || this.currentLable[this.currentLable.length - 1].labelKind == '应用标签') {
+                toastr["warning"]("系统标签和应用标签无法删除！", "维护组管理");
+            } else {
+                this.currentLable.splice(this.currentLable.length - 1, 1);
             }
         }
         this.getLabelListByInput(null);
@@ -288,59 +293,59 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //根据input框输入值获取自定义标签列表中的匹配项
     getLabelListByInput(event: any) {
-        if(document.getElementById("subCustomLabelListDiv") && event && event.code){
-            if(event.code == 'ArrowUp' && this.selectedIndex > 0){
+        if (document.getElementById("subCustomLabelListDiv") && event && event.code) {
+            if (event.code == 'ArrowUp' && this.selectedIndex > 0) {
                 this.selectedIndex -= 1;
                 document.getElementById("subCustomLabelListDiv").scrollTop -= 25;
-            }else if(event.code == 'ArrowDown' && this.selectedIndex < this.subCustomLabelList.length - 1){
+            } else if (event.code == 'ArrowDown' && this.selectedIndex < this.subCustomLabelList.length - 1) {
                 this.selectedIndex += 1;
                 document.getElementById("subCustomLabelListDiv").scrollTop += 25;
-            }else if(event.code != 'Enter'){
+            } else if (event.code != 'Enter') {
                 this.selectedIndex = 0;
                 document.getElementById("subCustomLabelListDiv").scrollTop = 0;
-            }   
+            }
         }
         this.subCustomLabelList = [];
         this.customLabelList = [...this.tempcustomLabelList];
-        if(this.newLabelName){
-            if(this.newLabelName.indexOf(",") >= 0){
+        if (this.newLabelName) {
+            if (this.newLabelName.indexOf(",") >= 0) {
                 this.newLabelName = "";
                 toastr["warning"]("实例标签名禁止使用逗号", "维护组管理");
                 return;
             }
-            for(let i in this.customLabelList){ 
-                if(this.customLabelList[i].labelName.indexOf(this.newLabelName)>=0){
-                    for(let j in this.currentLable){
-                        if(this.currentLable[j].labelName == this.customLabelList[i].labelName){
-                            this.customLabelList.splice(Number(i),1,"");
+            for (let i in this.customLabelList) {
+                if (this.customLabelList[i].labelName.indexOf(this.newLabelName) >= 0) {
+                    for (let j in this.currentLable) {
+                        if (this.currentLable[j].labelName == this.customLabelList[i].labelName) {
+                            this.customLabelList.splice(Number(i), 1, "");
                         }
                     }
-                }else{
-                    this.customLabelList.splice(Number(i),1,"");
+                } else {
+                    this.customLabelList.splice(Number(i), 1, "");
                 }
             }
-        }else{
-            for(let i in this.customLabelList){
-                for(let j in this.currentLable){
-                    if(this.currentLable[j].labelName == this.customLabelList[i].labelName){
-                        this.customLabelList.splice(Number(i),1,"");
+        } else {
+            for (let i in this.customLabelList) {
+                for (let j in this.currentLable) {
+                    if (this.currentLable[j].labelName == this.customLabelList[i].labelName) {
+                        this.customLabelList.splice(Number(i), 1, "");
                     }
                 }
             }
         }
-        for(let i in this.customLabelList){
-            if(this.customLabelList[i]){
+        for (let i in this.customLabelList) {
+            if (this.customLabelList[i]) {
                 this.subCustomLabelList.push(this.customLabelList[i].labelName);
             }
         }
     }
     //鼠标点击输入框切换显示状态
     subCustomLabelDisplay() {
-        document.getElementById("newLabelInput").focus(); 
-        if(this.subCustomLabelList.length>0 || (this.isClearList && this.subCustomLabelList.length == 0)){
+        document.getElementById("newLabelInput").focus();
+        if (this.subCustomLabelList.length > 0 || (this.isClearList && this.subCustomLabelList.length == 0)) {
             this.subCustomLabelList = [];
             this.isClearList = false;
-        }else{
+        } else {
             this.getLabelListByInput(null);
             this.isClearList = true;
         }
@@ -349,13 +354,13 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.subCustomLabelList = [];
     }
     getCoustomLableList() {
-        let url =  'authorityLabel/getLabelByLabelGroupID.do'
+        let url = 'authorityLabel/getLabelByLabelGroupID.do'
         let param = 'labelKind=自定义标签';
-        this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.customLabelList = data['data']
                 this.tempcustomLabelList = [...this.customLabelList]
-            }else {
+            } else {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
@@ -363,43 +368,45 @@ export class CmdbMaintainTableComponent implements OnInit {
     //回车新增自定义标签
     addCoustomLable() {
         this.isAddLabel = true;
-        for(let i in this.subCustomLabelList){
-            if(this.newLabelName == this.subCustomLabelList[i]){
+        for (let i in this.subCustomLabelList) {
+            if (this.newLabelName == this.subCustomLabelList[i]) {
                 this.selectedIndex = Number(i);
                 this.isAddLabel = false;
             }
-            if(!this.newLabelName){
+            if (!this.newLabelName) {
                 this.isAddLabel = false;
             }
         }
-        if(!this.isAddLabel){
-            this.currentLable.push({"labelName":this.subCustomLabelList[this.selectedIndex],"labelID":"","labelKind":"自定义标签"});
+        if (!this.isAddLabel) {
+            this.currentLable.push({ "labelName": this.subCustomLabelList[this.selectedIndex], "labelID": "", "labelKind": "自定义标签" });
             this.newLabelName = "";
             this.getLabelListByInput(null);
-        }else if(this.newLabelName){
+        } else if (this.newLabelName) {
             let url = 'authorityLabel/addLabel.do?'
-            let newLableInfo  = {"description": "",
-                    "labelKind": "自定义标签",
-                    "labelName": this.newLabelName,
-                    "rule": ""}
+            let newLableInfo = {
+                "description": "",
+                "labelKind": "自定义标签",
+                "labelName": this.newLabelName,
+                "rule": ""
+            }
             let param = 'labelInfo=' + JSON.stringify(newLableInfo)
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data.code == '000000') {
                     this.subCustomLabelList.push(this.newLabelName);
-                    this.currentLable.push({"labelName":this.newLabelName,"labelID":"","labelKind":"自定义标签"});
-                    this.tempcustomLabelList.push({"labelName":this.newLabelName,"labelID":"","labelKind":"自定义标签"});
+                    this.currentLable.push({ "labelName": this.newLabelName, "labelID": "", "labelKind": "自定义标签" });
+                    this.tempcustomLabelList.push({ "labelName": this.newLabelName, "labelID": "", "labelKind": "自定义标签" });
                     this.newLabelName = "";
                     this.getLabelListByInput(null);
                 } else {
                     toastr["error"](data.message, '提示：');
                 }
             })
-        } 
+        }
     }
     //从列表选择一个标签
     chooseLabelFromList(label: string) {
-        for(let i in this.customLabelList){
-            if(this.customLabelList[i].labelName == label){
+        for (let i in this.customLabelList) {
+            if (this.customLabelList[i].labelName == label) {
                 this.currentLable.push(this.customLabelList[i])
             }
         }
@@ -407,12 +414,12 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //保存实例标签
     saveInstanceLabel(instanceID: number) {
-        let url = 'warehouse/changeWarehouseInstanceLable.do?instanceID='+ instanceID
+        let url = 'warehouse/changeWarehouseInstanceLable.do?instanceID=' + instanceID
         let labelNames = '';
-        for(let i in this.currentLable){
-            if(Number(i)<this.currentLable.length-1){
+        for (let i in this.currentLable) {
+            if (Number(i) < this.currentLable.length - 1) {
                 labelNames += this.currentLable[i].labelName + ',';
-            }else{
+            } else {
                 labelNames += this.currentLable[i].labelName;
             }
         }
@@ -438,14 +445,14 @@ export class CmdbMaintainTableComponent implements OnInit {
     applyJoinGroup() {
         let url = 'maintainGroupMember/applyJoinGroup.do?maintainGroupID=' + this.maintainGroupID;
         let param = 'applyJoinReason=' + this.applyJoinReason;
-        this.CmdbService.postDataByFullUrl(url,param).subscribe(data => {
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data["code"] == "000000") {
                 // toastr["success"]("申请已成功提交", "提示：");
                 swal("申请已成功提交", "", "success")
                 this.back();
             } else {
                 // toastr["error"](data['message'], '提示：');
-                swal("申请失败", data['message'], "error" )
+                swal("申请失败", data['message'], "error")
             }
         });
     }
@@ -453,12 +460,12 @@ export class CmdbMaintainTableComponent implements OnInit {
     //根据表头查数据 0-查询数据
     getSelData(event: any) {
         //写默认显示的表头
-        if(event.lastIndexOf("名称") == 2 || event.lastIndexOf("标签") == 3) {
-            event.splice(2,2)
-        } 
+        if (event.lastIndexOf("名称") == 2 || event.lastIndexOf("标签") == 3) {
+            event.splice(2, 2)
+        }
         this.selName = event
         let tempSelData: any = {}
-        for(let i in this.selName){
+        for (let i in this.selName) {
             tempSelData[this.selName[i]] = this.selData[this.selName[i]]
         }
         //排序图标 asc ||desc
@@ -476,12 +483,12 @@ export class CmdbMaintainTableComponent implements OnInit {
             }
         }
         this.selectedData = [];
-        for(let i in this.data){
+        for (let i in this.data) {
             let row: any = {};
-            for(let j in this.selName){
-                if(this.selName[j] == '标签'){
+            for (let j in this.selName) {
+                if (this.selName[j] == '标签') {
                     row[this.selName[j]] = this.data[i]['labelList']
-                }else{
+                } else {
                     row[this.selName[j]] = this.data[i][this.selName[j]];
                 }
             }
@@ -493,8 +500,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     multiSelect() {
         this.selData = {}
         if (!this.showSel) {
-            this.showSel = true 
-        }else {
+            this.showSel = true
+        } else {
             this.showSel = false
         }
     }
@@ -505,7 +512,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //分页
     pageChange(selectPage: any) {
-        
+
         this.selectedInstanceList = [];
         this.selmtID = [];
         if (selectPage == undefined) {
@@ -521,12 +528,12 @@ export class CmdbMaintainTableComponent implements OnInit {
         let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfo
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-                this.allRow.push({attributesName:"名称"})
-                this.allRow.push({attributesName:"标签"})
+                this.allRow.push({ attributesName: "名称" })
+                this.allRow.push({ attributesName: "标签" })
                 for (let i = 0; i < data['data'].length; i++) {
-                    if("名称" != data['data'][i].attributesName){
+                    if ("名称" != data['data'][i].attributesName) {
                         this.allRow.push(data['data'][i])
-                    } 
+                    }
                 }
             } else {
                 toastr["error"](data['message'], '提示：');
@@ -544,7 +551,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     //下载模板
     downLoadSimple() {
         let url = 'instance/downloadInstanceTemplate.do?inMaintainGroup=true&moduleID=' + this.tabInfo
-        window.open(config.webServer+url);
+        window.open(config.webServer + url);
     }
 
     //导入 
@@ -580,9 +587,9 @@ export class CmdbMaintainTableComponent implements OnInit {
     //弹出删除实例确认框
     clickRemoveInstanceButton(index: number) {
         this.addWindowMask();
-        if(index != -1){
+        if (index != -1) {
             this.showRemoveInstanceDiv = index;
-        }else{
+        } else {
             this.showRemoveInstanceDiv = -1;
         }
     }
@@ -593,26 +600,26 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //批量删除实例
     removeInstances(index: number) {
-        let url = 'maintainGroup/removeInstances.do?maintainGroupID='+this.maintainGroupID
+        let url = 'maintainGroup/removeInstances.do?maintainGroupID=' + this.maintainGroupID
         let param = '';
-        if(index != -1){
-            param = 'instanceIDList=' + this.data[index].InstanceID+'';
-            for(let i in this.selmtID){
-                if(this.selmtID[i] == this.selectedData[index].InstanceID){
-                    this.selmtID.splice(Number(i),1);
+        if (index != -1) {
+            param = 'instanceIDList=' + this.data[index].InstanceID + '';
+            for (let i in this.selmtID) {
+                if (this.selmtID[i] == this.selectedData[index].InstanceID) {
+                    this.selmtID.splice(Number(i), 1);
                 }
             }
-        }else{
+        } else {
             let instanceIDs = '';
-            for(let i in this.selmtID){
-                if(Number(i) < this.selmtID.length-1){
+            for (let i in this.selmtID) {
+                if (Number(i) < this.selmtID.length - 1) {
                     instanceIDs += this.selmtID[i] + ',';
-                }else {
+                } else {
                     instanceIDs += this.selmtID[i];
                 }
             }
             param = 'instanceIDList=' + instanceIDs;
-            if(!instanceIDs){
+            if (!instanceIDs) {
                 toastr["error"]("请先勾选实例再删除", "提示：");
                 return;
             }
@@ -648,23 +655,23 @@ export class CmdbMaintainTableComponent implements OnInit {
         // this.checked = !this.checked;
         this.selmtIDs(instanceID, i)
         // console.log(this.selmtID, instanceID)
-        console.log("单行是你",instanceID, i)
+        console.log("单行是你", instanceID, i)
     }
 
     selectAll: boolean = false;
     checkAllRow(state: any, i: number) {
         // console.log(this.data)
-        if(state) {
-            this.selectedData.forEach( (v: any) => {
+        if (state) {
+            this.selectedData.forEach((v: any) => {
                 v.checked = true;
                 // this.selmtID.push(v.InstanceID);
-                
+
             })
             this.data.forEach(v => {
                 this.selmtID.push(v.InstanceID);
-                this.selectedInstanceList.push({instanceName: v.名称, instanceID: v.instanceID})
+                this.selectedInstanceList.push({ instanceName: v.名称, instanceID: v.instanceID })
             })
-        }else {
+        } else {
             this.selectedData.forEach(v => {
                 v.checked = false;
             })
@@ -717,26 +724,26 @@ export class CmdbMaintainTableComponent implements OnInit {
     //点击之前要设置弹框是否弹出
     setModalTarget() {
         if (!this.selmtID || this.selmtID.length == 0) {
-            $(".resertMaintainGroup").attr("data-target","");
-        }else {
-            $(".resertMaintainGroup").attr("data-target","#resertMaintainGroup");
+            $(".resertMaintainGroup").attr("data-target", "");
+        } else {
+            $(".resertMaintainGroup").attr("data-target", "#resertMaintainGroup");
         }
     }
     //获取其他维护组列表
     getOtherMaintainGroup() {
-        let tempGroupItem = {groupID:'-1',groupName:"仓库"};
+        let tempGroupItem = { groupID: '-1', groupName: "仓库" };
         this.otherMaintainGroupList = [];
         this.otherMaintainGroupList.push(tempGroupItem);
-        for(let i in this.maintainGroupList){
-            if(this.maintainGroupID != this.maintainGroupList[i].maintainGroupID){
-                tempGroupItem = {groupID: this.maintainGroupList[i].maintainGroupID, groupName: this.maintainGroupList[i].groupName}
+        for (let i in this.maintainGroupList) {
+            if (this.maintainGroupID != this.maintainGroupList[i].maintainGroupID) {
+                tempGroupItem = { groupID: this.maintainGroupList[i].maintainGroupID, groupName: this.maintainGroupList[i].groupName }
                 this.otherMaintainGroupList.push(tempGroupItem);
             }
         }
     }
     //点击移交图标
     resertMaintainGroup() {
-        ComponentsSelect2.init();
+        // $("#select2-single").select2()
         this.selectedmaintainGroupID = '';
         this.getOtherMaintainGroup();
         if (!this.selmtID || this.selmtID.length == 0) {
@@ -746,8 +753,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //确认移交
     saveResertMaintainGroup() {
-        this.selectedmaintainGroupID = $("#select2-single").select2("data")[0].id;
-        if(this.selectedmaintainGroupID){
+        this.selectedmaintainGroupID = $('#select2-single').select2('data')[0].id;
+        if (this.selectedmaintainGroupID) {
             let url = 'maintainGroup/resertMaintainGroup.do?maintainGroupID=' + this.selectedmaintainGroupID
             let params = 'instanceIDList=' + this.selmtID
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -761,14 +768,14 @@ export class CmdbMaintainTableComponent implements OnInit {
                 }
                 $("#resertMaintainGroup").modal("hide")
             })
-        }else {
+        } else {
             toastr["warning"]('请选择实例移交的目标维护组', '提示：');
         }
     }
     //从已选实例列表移除一个实例
     unSelectInstance(instanceID: string) {
-        for(let i in this.data){
-            if(instanceID == this.data[i].InstanceID){
+        for (let i in this.data) {
+            if (instanceID == this.data[i].InstanceID) {
                 $(".checkboxes")[i].click();
             }
         }
@@ -803,37 +810,36 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 var imagePath = data.data.resultSet[0].imagePath
+            
                 var topoJson = {"id":moduleID + "_" + instanceID,"level":0,"parent":'',"image":imagePath,"state":"0","element":"node","name":data.data.resultSet[0].name2}
-                this.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":topoJson,"moduleOrInstance":"module"}
-               
-                // this.CmdbService.getDataByFullUrl(url).subscribe()
+                this.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":topoJson,"moduleOrInstance":"module"}                // this.CmdbService.getDataByFullUrl(url).subscribe()
                 $.ajax({
-                        type: 'POST',
-                        xhrFields:{withCredentials:true},
-                        url:config.webServer+'consumeGraph/getCurInstanceRelation.do',
-                        data:{"moduleID":moduleID,"instanceID":instanceID,"num":1,"derection":"all"},
-                        success:function(data: any){
-                            if(data.code=="000000"){
-                                let returnJson = data.data;
-                                returnJson.unshift(topoJson)
-                                ngthis.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":returnJson,"moduleOrInstance":"module"}; 
-                            }
-                        },
-                        dataType:'json'
-                    }) 
+                    type: 'POST',
+                    xhrFields: { withCredentials: true },
+                    url: config.webServer + 'consumeGraph/getCurInstanceRelation.do',
+                    data: { "moduleID": moduleID, "instanceID": instanceID, "num": 1, "derection": "all" },
+                    success: function (data: any) {
+                        if (data.code == "000000") {
+                            let returnJson = data.data;
+                            returnJson.unshift(topoJson)
+                            ngthis.topoGraphSelected = { "consumeGraphID": "moduleRelationshipDiv", "type": "viewModule", "topologyJson": returnJson, "moduleOrInstance": "module" };
+                        }
+                    },
+                    dataType: 'json'
+                })
             }
         })
-      
+
     }
 
     //新增、编辑、查看实例
     editInstance(index: number) {
-        if(index != -1) {
+        if (index != -1) {
             this.selectedInstanceID = this.data[index].ModuleInstanceID;
         } else {
             this.selectedInstanceID = -1;
         }
-        this.isEdit = true;  
+        this.isEdit = true;
     }
 
     //显示
@@ -842,11 +848,11 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.isEdit = false;
     }
 
-    closeEditModal(event:any) {
+    closeEditModal(event: any) {
         // this.topoShow = false;
         this.isTopoViewInstance = false;
         this.selectedInstanceID = -10000;
-        if($(".node-detail-info").length !== 0 ) {
+        if ($(".node-detail-info").length !== 0) {
             $(".node-detail-info").remove()
         }
         this.getInstanceListByGroupID();
@@ -854,7 +860,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     closeTopoView() {
         this.isTopoViewInstance = false;
-        if($(".node-detail-info").length !== 0) {
+        if ($(".node-detail-info").length !== 0) {
             $(".node-detail-info").remove()
         }
     }
@@ -869,7 +875,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         //获取实例id
         this.selectedInstanceID = +this.getSelectedInstanceID.split("_")[1];
         this.isEdit = false;
-        setTimeout(function() {$("#NewOrEditModalInstance").modal("show");}, 0);
+        setTimeout(function () { $("#NewOrEditModalInstance").modal("show"); }, 0);
     }
 
     exportInstance() {
@@ -904,11 +910,11 @@ export class CmdbMaintainTableComponent implements OnInit {
     //返回拓扑图时拓扑图的内容不变
     backTopo(event: any) {
         $("#NewOrEditModalInstance").modal("hide");;
-        setTimeout( function() {$("#moduleInstanceTopology").modal("show"); },10)
-        
+        setTimeout(function () { $("#moduleInstanceTopology").modal("show"); }, 10)
+
     }
 
-     // asc desc排序
+    // asc desc排序
     filterTh(name: string) {
         this.cursel = name
         this.ruleIcon[name] == 'asc' ? this.ruleIcon[name] = 'desc' : this.ruleIcon[name] = 'asc'
