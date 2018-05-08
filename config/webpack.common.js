@@ -21,6 +21,7 @@ module.exports = {
       'swal': helpers.root('src', 'assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js'),
       'datatables.net': helpers.root('src', 'assets/global/scripts/datatable.js'),
       'datatables.net-buttons': helpers.root('src', 'assets/global/scripts/datatable.js'),
+      'ComponentsSelect2': helpers.root('src', 'assets/pages/scripts/components-select2.min.js')
     }
   },
 
@@ -105,6 +106,7 @@ module.exports = {
       swal: 'swal',
       "datatables.net": 'datatables.net',
       'datatables.net-buttons': 'datatables.net-buttons',
+      ComponentsSelect2: 'ComponentsSelect2'
     }),
 
     new webpack.BannerPlugin('CMDB开发版权所有') // banner 
