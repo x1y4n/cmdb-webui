@@ -171,15 +171,15 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     changeNewModInsFlag(ralationshipGroupID: number) {
         // this.previceObject = [...this.editModuleIns];
         this.newModInsFlag = ralationshipGroupID;
-        if(!this.isCurrentInstance || !this.isEdit) {
-            this.isRelationShipEditable = false;
-        } else {
-           for( let group of this.allRelaGroup){
+        // if(!this.isCurrentInstance || !this.isEdit) {
+        //     this.isRelationShipEditable = false;
+        // } else {
+        //    for( let group of this.allRelaGroup){
                
-                this.isRelationShipEditable = group.editable;
+        //         this.isRelationShipEditable = group.editable;
                
-           }
-        }
+        //    }
+        // }
     }
 
     //根据模型ID获取属性列表
@@ -424,12 +424,11 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         if(this.isTopoViewInstance) {
             //说明进入了实例拓扑的详情页
             this.backToTopoView.emit()
-        }else {
-            this.lastInstanceInfo = [];
-            this.isCurrentInstance = true;
-            this.closeModal.emit();
         }
-       
+        //清除记录
+        this.closeModal.emit();
+        this.isCurrentInstance = true;
+        this.lastInstanceInfo = [];
     }    
     sildeDown() {
         

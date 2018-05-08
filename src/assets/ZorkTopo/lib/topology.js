@@ -2240,6 +2240,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         this.network.getView().style.left = "0";
         this.network.getView().style.backgroundColor = "white"
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
+        mainPane.invalidate();
         window.onresize = function (e) { mainPane.invalidate(); };
         this.viewModeBtns.forEach(function (e) { e.removeAttribute('hidden', ''); });
         this.editModeBtns.forEach(function (e) { e.setAttribute('hidden', '') });
@@ -3088,7 +3089,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 $targetChild.find("ul").eq(0).show()
             }
         }
-        
+
         function searchInput() {
             var tabNumber = 0;
             if("block" == $(".imgListDiv").css("display")){
