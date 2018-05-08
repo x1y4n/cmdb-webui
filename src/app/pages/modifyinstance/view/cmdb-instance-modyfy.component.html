@@ -267,12 +267,12 @@
                         <ng-container *ngFor='let relaTab of allRelaGroup'>
                             <ng-container *ngIf='relaTab.ralationshipGroupName!="基础关系"'>
                                 <ng-container *ngIf='newModInsFlag==relaTab.ralationshipGroupID '>
-                                <div *ngFor='let info of allInfo;let i=index'>
-                                    <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
-                                        <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID" [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)'
-                                            (dataSubmit)='getRelaData($event)'></sel-table>
+                                    <div *ngFor='let info of allInfo;let i=index'>
+                                        <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
+                                            <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID" [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)'
+                                                (dataSubmit)='getRelaData($event)'></sel-table>
+                                        </div>
                                     </div>
-                                </div>
                                 </ng-container>
                             </ng-container>
                         </ng-container>

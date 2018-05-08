@@ -810,10 +810,9 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 var imagePath = data.data.resultSet[0].imagePath
-                var topoJson = { "id": moduleID + "_" + instanceID, "level": 0, "parent": '', "image": imagePath, "state": "0", "element": "node", "name": this.selectedInstanceName }
-                this.topoGraphSelected = { "consumeGraphID": "moduleRelationshipDiv", "type": "viewModule", "topologyJson": topoJson, "moduleOrInstance": "module" }
-
-                // this.CmdbService.getDataByFullUrl(url).subscribe()
+            
+                var topoJson = {"id":moduleID + "_" + instanceID,"level":0,"parent":'',"image":imagePath,"state":"0","element":"node","name":data.data.resultSet[0].name2}
+                this.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":topoJson,"moduleOrInstance":"module"}                // this.CmdbService.getDataByFullUrl(url).subscribe()
                 $.ajax({
                     type: 'POST',
                     xhrFields: { withCredentials: true },
@@ -878,6 +877,35 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.isEdit = false;
         setTimeout(function () { $("#NewOrEditModalInstance").modal("show"); }, 0);
     }
+
+    exportInstance() {
+        var url = "http://192.168.1.158:9999/webserver/instance/exportInstance.do";
+		var data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo
+        var xhr = new XMLHttpRequest();
+        xhr.open('post', url, true);
+        
+        xhr.setRequestHeader("Content-type","application/x-www-form-urlencoded");
+        xhr.responseType = "blob"; // 返回类型blob
+        xhr.withCredentials = true;
+        xhr.send(data)
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState == 4 && xhr.status==200) {
+                alert("响应头Content-Type："+ xhr.getResponseHeader('Content-Type'));
+                var blob = xhr.response;
+                var reader = new FileReader();
+                reader.readAsDataURL(blob);
+                reader.onload = function(e) {
+                    var a = document.createElement('a');
+                    a.download = 'data.xls';
+                    a.href = e.target.result;
+                    document.getElementsByTagName("body")[0].appendChild(a);
+                    a.click();
+                }
+            }
+        };
+        
+    }
+
 
     //返回拓扑图时拓扑图的内容不变
     backTopo(event: any) {

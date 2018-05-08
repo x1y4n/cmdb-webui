@@ -50,6 +50,7 @@ export class ZorkTopoComponent implements OnInit {
         if(('module' == this.moduleOrInstance || 'viewInstance' == this.moduleOrInstance) && null != this.topoGraphSelected){
             this.id = 'moduleRelationshipDiv';
         }
+        console.log(this.type)
     }
 
     ngOnChanges(changes: SimpleChanges) {

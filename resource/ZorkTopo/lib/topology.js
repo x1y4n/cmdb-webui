@@ -2013,7 +2013,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             }
             return false;
         }, false);
-
+        // network.getView().style.backgroundColor = "red"
         network.getView().setAttribute('draggable', 'true');
         network.getView().addEventListener('dragstart', function (e) {
             e.dataTransfer.effectAllowed = 'copy';
@@ -2223,22 +2223,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 })
             }
         }
-        if("small"==this.params.viewType){
-            setTimeout(function () {
-                var networkSize = self.network.getCanvasSize ();
-                if( document.getElementById(self.params.divId) ) {
-                    var height = document.getElementById(self.params.divId).offsetHeight;
-                    var width = document.getElementById(self.params.divId).offsetWidth;
-                }
-                self.network.setZoom(width/networkSize.width>height/networkSize.height?height/networkSize.height:width/networkSize.width);
-                self.network.adjustBounds ({x:width*0.14,y:height*0.14,width:width*0.71,height:height*0.71}); 
-                // self.moveElementsToCenter()
-                    self.network.zoomOverview(true);
-            }, 100); 
-            self.network.setMovableFunction(function(element){
-                element.getClassName()=='twaver.Node';
-            })    
-        }else if("viewModule" != this.params.viewType){
+        if("viewModule" != this.params.viewType){
             this.network.setZoomDivVisible(false);
             if(this.params.viewType !== 'viewInstance') {
                 setTimeout(function () {
@@ -2252,7 +2237,8 @@ twaver.Util.ext('TopologyEditor', Object, {
         document.getElementById(this.params.divId).style.overflow = "hidden";
         this.network.getView().style.overflow = "hidden";
         this.network.getView().style.height = "100%";
-        this.network.getView().style.backgroundColor = "white";
+        this.network.getView().style.left = "0";
+        this.network.getView().style.backgroundColor = "white"
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
         window.onresize = function (e) { mainPane.invalidate(); };
         this.viewModeBtns.forEach(function (e) { e.removeAttribute('hidden', ''); });
@@ -3013,6 +2999,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         var displayImg = "none";
         if(tabNumber == 0){
             moduleList = this.searchModel(instanceKeyword);
+            
             imgList = this.getImgList();
         }else{
             displayModuleList = "none";
@@ -3086,6 +3073,22 @@ twaver.Util.ext('TopologyEditor', Object, {
                 demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,imgListInGroup[j].imagePath, 'demo.normalImg');	
             }
         } 
+
+        var arr = this.searchOpenList(moduleList);
+        searchModule(arr)
+        function searchModule(arr) {
+            if(arr) {
+                var $targetNode = $(".navMenu li").eq(arr[0])
+                $targetNode.addClass("open")
+                $targetNode.find("a").eq(0).addClass("active");
+                $targetNode.find("ul").eq(0).show()
+                var $targetChild = $(".navMenu .open>ul li").eq(arr[1])
+                $targetChild.addClass("open");
+                $targetChild.find("a").eq(0).addClass("active");
+                $targetChild.find("ul").eq(0).show()
+            }
+        }
+        
         function searchInput() {
             var tabNumber = 0;
             if("block" == $(".imgListDiv").css("display")){
@@ -3105,6 +3108,27 @@ twaver.Util.ext('TopologyEditor', Object, {
             }
         })
         this.changeTab(tabNumber);
+    },
+    searchOpenList: function(tabs) {
+        var count1, count2
+        if(tabs || tabs.length > 0) {
+            for(var i = 0, len = tabs.length; i < len; i++) {
+                var str = tabs[i].ParentCategoryName
+                var count = str.substr(str.indexOf("(") + 1, 1);
+                if(Number(count) > 0 && tabs[i].Children.length !== 0) {
+                    count1 = i;
+                    for(var j = 0; j < tabs[i].Children.length; j++) {
+                        var str1 = tabs[i].Children[j].CategoryName
+                        var SecCount = str1.substr(str1.indexOf("(") + 1, 1);
+                        if(Number(SecCount) > 0) {
+                            count2 = j
+                            return [count1, count2]
+                        }
+                    }
+                }
+                
+            }
+        }
     },
     changeTab: function (tabNumber) {
         var self = this;
