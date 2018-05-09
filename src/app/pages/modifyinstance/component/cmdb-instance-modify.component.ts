@@ -163,6 +163,9 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             if (data['code'] == '000000') {
                 this.attrGroup = data['data']
                 this.isRelationShipEditable = this.attrGroup[0].editable;
+                if(!this.isCurrentInstance || !this.isEdit) {
+                    this.isRelationShipEditable = false;
+                }
             }
         })
     }
