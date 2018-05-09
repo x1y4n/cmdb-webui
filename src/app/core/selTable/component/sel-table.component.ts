@@ -44,10 +44,11 @@ export class SelTableComponent implements OnInit, OnChanges {
 
     }
     ngOnInit() {
+        this.getAttrnameAsTh()
     }
 
     ngOnChanges() {
-        this.getAttrnameAsTh()
+        
         this.selectData = []
         for (let ins of this.data.instance) {
             if (ins.private_selected) {

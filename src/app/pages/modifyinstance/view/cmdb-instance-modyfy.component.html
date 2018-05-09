@@ -35,7 +35,7 @@
                                                     <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
                                                     {{row.attributesName}} :</span>
                                                     <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :</span>
-                                                    <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12" *ngSwitchCase="'STRING'"
+                                                    <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="50" *ngSwitchCase="'STRING'"
                                                         type='text' [name]="row.attributesName" />
                                                     <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12"
                                                         *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"

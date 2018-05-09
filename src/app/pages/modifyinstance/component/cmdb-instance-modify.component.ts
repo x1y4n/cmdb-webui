@@ -99,6 +99,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     }
 
     ngOnChanges(changes: SimpleChanges) {
+        console.log(this.selectedInstanceID)
         if(this.isEdit){
             if(this.selectedInstanceID != -1){
                 this.title = '编辑';
