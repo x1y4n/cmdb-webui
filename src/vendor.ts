@@ -48,7 +48,7 @@ import "./assets/global/plugins/codemirror/theme/ambiance.css"
 
 
 
-
+import "./assets/global/plugins/bootstrap/js/bootstrap.min.js"
 import "./assets/global/plugins/js.cookie.min.js"
 import "./assets/layouts/layout/scripts/layout.min.js"
 import "./assets/global/plugins/jquery.min.js"

@@ -276,7 +276,7 @@ export class CmdbTableComponent implements OnInit {
         // document.addEventListener("click", function () {
         //     $('#maintain').modal('hide')
         // });
-        if (this.selmtID == []) {
+        if (this.selmtID.length == 0) {
             toastr["warning"]('请勾选需要认领的CI', '提示：');
             return
         }
