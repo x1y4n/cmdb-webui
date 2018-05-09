@@ -36,6 +36,8 @@ export class AutoFrontDetailComponent implements OnInit {
     showMachine: boolean = false;
     //选中的脚本信息
     selectShell: any = {}
+    //预选中脚本信息
+    selectShellPre: any = {}
     //选中脚本的配置信息
     selectShellInfo: any = {}
     //脚本预览
@@ -259,10 +261,9 @@ export class AutoFrontDetailComponent implements OnInit {
 
     //table传来的选中脚本信息
     selectShellChange(row: any) {
-        this.selectShell = row
+        this.selectShellPre = row
         console.log(row)
-        $('#chooseShell').modal('hide')
-        this.confirmShell()
+        // $('#chooseShell').modal('hide')
     }
 
     // 脚本预览
@@ -277,7 +278,7 @@ export class AutoFrontDetailComponent implements OnInit {
 
     //确认选择的脚本
     confirmShell() {
-        $('#chooseShell').modal('hide')
+        this.selectShell = this.selectShellPre
         let url = 'autoFindInstance/queryAutoScriptByID.do?'
         let param = 'id=' + this.selectShell.id
         this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
@@ -285,7 +286,6 @@ export class AutoFrontDetailComponent implements OnInit {
                 this.selectShellInfo = data.data
             }
         })
-
     }
     // 第一步执行规则结束
 
