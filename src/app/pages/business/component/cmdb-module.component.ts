@@ -239,6 +239,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //拖动当前rowid
     curRowID: number
 
+    exlName: string
 
     //选中的row跳转CI详情
 
@@ -1935,15 +1936,94 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //导出 1属性 2CI
+    // exportModule(ind: number) {
+        // if (ind == 1) {
+        //     let url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfos
+        //     window.open(config.webServer + url)
+        // } else {
+        //     //CI
+        //     let url = 'instance/exportInstance.do?moduleID=' + this.tabInfos
+        //     window.open(config.webServer + url)
+        // }
+    // }
+
     exportModule(ind: number) {
+        this.getModuleName(this.tabInfos)
+        var _this = this
+        swal({ 
+            title: "确认导出实例", 
+            text: "选择导出当前页还是全部实例", 
+            type: "warning",
+            showCancelButton: true, 
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "导出全部", 
+            cancelButtonText: "导出当前页",
+            closeOnConfirm: false, 
+            closeOnCancel: false	
+          },
+          function(isConfirm: any){ 
+            if (isConfirm) { 
+                // swal("正在导出全部实例", "请稍等......", "success") 
+                // alert("是" + isConfirm)
+                _this.resposeExportInstance("all", ind)
+            } else { 
+                // swal("正在导出当页实例", "请稍等......", "success") 
+                // alert("否" + isConfirm)
+                _this.resposeExportInstance("sec", ind)
+            } 
+
+                
+        });
+    }
+    tableN: string;
+    resposeExportInstance(allOrCurrent: string, ind: number) {
+        let _this = this;
+        let url, data;
+        
         if (ind == 1) {
-            let url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfos
-            window.open(config.webServer + url)
+            url = config.webServer + 'moduleAttributes/exportAttribute.do'
+            this.tableN = "模型属性"
         } else {
             //CI
-            let url = 'instance/exportInstance.do?moduleID=' + this.tabInfos
-            window.open(config.webServer + url)
+            url = config.webServer + 'instance/exportInstance.do'
+            this.tableN = "实例"
         }
+        
+        if(allOrCurrent === "all") {
+            data = "&moduleID=" + this.tabInfos
+        } else {
+            data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize=16";
+        }
+		
+        var xhr = new XMLHttpRequest();
+        xhr.open('post', url, true);
+        
+        xhr.setRequestHeader("Content-type","application/x-www-form-urlencoded");
+        xhr.responseType = "blob"; // 返回类型blob
+        xhr.withCredentials = true;
+        xhr.send(data)
+
+        
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState == 4 && xhr.status==200) {
+                var blob = xhr.response;
+                var reader = new FileReader();
+                reader.readAsDataURL(blob);
+                reader.onload = function(e) {
+                    if(allOrCurrent == "all") {
+                        swal("正在导出全部实例", "请稍等......", "success")
+                    } else {
+                        swal("正在导出当页实例", "请稍等......", "success")
+                    }
+                    var a = document.createElement('a');
+                    a.download = _this.exlName + _this.tableN + '.xls';
+                    a.href = e.target['result'];
+                    document.getElementsByTagName("body")[0].appendChild(a);
+                    a.click();
+                }
+            }
+        };
+        
     }
 
     //下载模板 1属性 2CI
@@ -2277,9 +2357,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         });
         // this.data = data['data'];
+        
     }
 
+    getModuleName(moduleID: string) {
+        let url1 = 'module/getModuleInfo.do?moduleID=' + moduleID
+        this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.exlName = data.data.moduleName
+            } else {
+                // toastr["error"](data['message'], '提示：');
+            }
 
+        });
+    }
     //获取点进去后模型下属性列表
     getNextAttrData(moduleID: string) {
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID

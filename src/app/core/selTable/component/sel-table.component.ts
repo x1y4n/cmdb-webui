@@ -48,7 +48,7 @@ export class SelTableComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges() {
-        
+        console.log(this.selectData)
         this.selectData = []
         for (let ins of this.data.instance) {
             if (ins.private_selected) {
@@ -82,7 +82,8 @@ export class SelTableComponent implements OnInit, OnChanges {
         //选中的 如果已经在selectData中则去除 不在则push
         this.listShow = false
         if (this.selectData.length == 0) {
-            this.selectData.push(data)
+            this.selectData.push(data);
+            // this.data.instance.push(data);
             for (let ins of this.data.instance) {
                 if (ins.private_id == data.private_id) {
                     ins.private_selected = true
@@ -100,6 +101,7 @@ export class SelTableComponent implements OnInit, OnChanges {
                     break
                 } else if (i == this.selectData.length - 1 && this.selectData[i]['名称'] != data['名称']) {
                     this.selectData.push(data)
+                    // this.data.instance.push(data)
                     for (let ins of this.data.instance) {
                         if (ins.private_id == data.private_id) {
                             ins.private_selected = true
@@ -108,6 +110,11 @@ export class SelTableComponent implements OnInit, OnChanges {
                     break
                 }
             }
+            // for(let j = 0; j < this.data.instance.length; j++) {
+            //     if(this.data.instance[j]["名称"] == data['名称']) {
+            //         this.data.instance.splice(j, 1)
+            //     }
+            // }
         }
         let emitData = {}
         emitData = {

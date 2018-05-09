@@ -461,6 +461,7 @@ demo.Util = {
         return actionList;
     },
     addDraggableButton: function (div, name, src, className) {
+        
         var image = null;
         if("demo.normalImg" == className){
             image = div.firstElementChild;
@@ -481,18 +482,33 @@ demo.Util = {
         demo.Util.registerImage(src, true);
         image.setAttribute('src', src);
         var isSelected = true;
-        div.parentElement.addEventListener('click', function (e) {
+        var eleDiv;
+        if("demo.normalImg" !== className) {
+            eleDiv = div.parentElement;
+        }else {
+            eleDiv = div
+        }
+        eleDiv.addEventListener('click', function (e) {
+            
             if(e.which==1&&e.ctrlKey==true&&isSelected){
-                image.parentElement.parentElement.parentElement.style.backgroundColor = '#F0F0F0';
+                if("demo.normalImg" == className) {
+                    image.parentElement.style.backgroundColor = '#F0F0F0';
+                }else{
+                    image.parentElement.parentElement.parentElement.style.backgroundColor = '#F0F0F0';
+                }
                 isSelected = false;
                 image.setAttribute("class","selectedImg");
             }else{
-                image.parentElement.parentElement.parentElement.style.backgroundColor = '#FFFFFF';
+                if("demo.normalImg" == className) {
+                    image.parentElement.style.backgroundColor = '#FFFFFF';
+                }else{
+                    image.parentElement.parentElement.parentElement.style.backgroundColor = '#FFFFFF';
+                }
                 isSelected = true;
                 image.setAttribute("class","");
             }
-        });
-        div.parentElement.addEventListener('dragstart', function (e) {
+        }, false);
+        eleDiv.addEventListener('dragstart', function (e) {
             var srcs = "", names = "", ids = "";
             //拖动模型
             if("moduleImgDiv" == image.parentElement.getAttribute("class")){
@@ -2240,7 +2256,10 @@ twaver.Util.ext('TopologyEditor', Object, {
         this.network.getView().style.left = "0";
         this.network.getView().style.backgroundColor = "white"
         demo.Util.appendChild(mainPane.getView(), document.getElementById(this.params.divId), 0, 0, 0, 0);
-        mainPane.invalidate();
+        if('viewModule' !== this.params.viewType) {
+            setTimeout(function() {mainPane.invalidate();}, 300)
+        }
+        
         window.onresize = function (e) { mainPane.invalidate(); };
         this.viewModeBtns.forEach(function (e) { e.removeAttribute('hidden', ''); });
         this.editModeBtns.forEach(function (e) { e.setAttribute('hidden', '') });
@@ -3061,7 +3080,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 + '         </div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';
             var imgListInGroup = imgList[i].Children;
             for(var j=0;j<imgListInGroup.length;j++){
-                imgMenuHtml += '<span id=\"'+'normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID+'\" style=\"width:50px; height:50px; margin:0px; padding:0; \"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+imgListInGroup[j].imagePath+'\"/></span>'
+                imgMenuHtml += '<span id=\"'+'normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID+'\" style=\"width:50px; height:50px; margin:0px; padding:0; display:inline-block\"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+imgListInGroup[j].imagePath+'\"/></span>'
             }
             imgMenuHtml += '</div>';
         }

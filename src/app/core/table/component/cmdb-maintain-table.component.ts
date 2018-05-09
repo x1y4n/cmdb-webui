@@ -149,6 +149,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     curover: string
     order: string = 'asc'
 
+    exlName: string;
+
     topologyEditor = new TopologyEditor();
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
@@ -215,7 +217,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                     this.totalPage = data['data'].pageCount
                     this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
-
+                    this.exlName = data.data.resultSet[0].配置类型
                     this.data = data['data']['resultSet']
                     if (this.data.length > 0) {
                         for (let i in this.data) {
@@ -907,7 +909,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     resposeExportInstance(allOrCurrent: string) {
-        var url = "http://192.168.1.158:9999/webserver/instance/exportInstance.do";
+        var _this = this
+        var url = config.webServer + "instance/exportInstance.do";
         var data;
         if(allOrCurrent === "all") {
             data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo
@@ -936,7 +939,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                         swal("正在导出当页实例", "请稍等......", "success")
                     }
                     var a = document.createElement('a');
-                    a.download = 'data.xls';
+                    a.download = _this.exlName + '实例.xls';
                     a.href = e.target['result'];
                     document.getElementsByTagName("body")[0].appendChild(a);
                     a.click();
