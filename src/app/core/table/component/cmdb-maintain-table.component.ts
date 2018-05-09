@@ -879,8 +879,42 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     exportInstance() {
+        var _this = this
+        swal({ 
+            title: "确认导出实例", 
+            text: "选择导出当前页还是全部实例", 
+            type: "warning",
+            showCancelButton: true, 
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "导出全部", 
+            cancelButtonText: "导出当前页",
+            closeOnConfirm: false, 
+            closeOnCancel: false	
+          },
+          function(isConfirm: any){ 
+            if (isConfirm) { 
+                // swal("正在导出全部实例", "请稍等......", "success") 
+                // alert("是" + isConfirm)
+                _this.resposeExportInstance("all")
+            } else { 
+                // swal("正在导出当页实例", "请稍等......", "success") 
+                // alert("否" + isConfirm)
+                _this.resposeExportInstance("sec")
+            } 
+
+                
+        });
+    }
+
+    resposeExportInstance(allOrCurrent: string) {
         var url = "http://192.168.1.158:9999/webserver/instance/exportInstance.do";
-		var data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo
+        var data;
+        if(allOrCurrent === "all") {
+            data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo
+        } else {
+            data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo + "&pageNum=" + this.selectPage + "&pageSize=" + this.pageLength;
+        }
+		
         var xhr = new XMLHttpRequest();
         xhr.open('post', url, true);
         
@@ -888,16 +922,22 @@ export class CmdbMaintainTableComponent implements OnInit {
         xhr.responseType = "blob"; // 返回类型blob
         xhr.withCredentials = true;
         xhr.send(data)
+
+        
         xhr.onreadystatechange = function() {
             if (xhr.readyState == 4 && xhr.status==200) {
-                alert("响应头Content-Type："+ xhr.getResponseHeader('Content-Type'));
                 var blob = xhr.response;
                 var reader = new FileReader();
                 reader.readAsDataURL(blob);
                 reader.onload = function(e) {
+                    if(allOrCurrent == "all") {
+                        swal("正在导出全部实例", "请稍等......", "success")
+                    } else {
+                        swal("正在导出当页实例", "请稍等......", "success")
+                    }
                     var a = document.createElement('a');
                     a.download = 'data.xls';
-                    a.href = e.target.result;
+                    a.href = e.target['result'];
                     document.getElementsByTagName("body")[0].appendChild(a);
                     a.click();
                 }
