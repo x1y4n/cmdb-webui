@@ -16,8 +16,11 @@
         </button>
         <div style="margin-bottom:10px;float: right">
             <div style="display:inline-block;float:left;">
-                <div *ngIf='allRow.length>0' style="position: relative; margin-left: 5px; top: 25px; width: 25px; height: 25px; ">
-                    <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
+                <div style="position: relative; margin-left: 5px; top: 25px; width: 25px; height: 25px; ">
+                    <ng-container  *ngIf='allRow.length>0'>
+                            <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
+                    </ng-container>
+                    
                 </div>
                 <div *ngIf="isGroupMember || isAdmin" >
                     <img style="padding-left:10px;zoom:50%;border-left:1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
@@ -86,9 +89,7 @@
                     <!-- <th *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)"></th> -->
                     <th style="white-space: nowrap;" *ngFor='let sel of selName' (mouseover)='showFilterIcon(sel)' (mouseleave)='checkSel(sel)'>{{sel}}
                         <i *ngIf="(sel != '标签' && sel == curover) || sel == cursel" 
-                        style="cursor:pointer" (click)='filterTh(sel)' 
-                        class="fa"
-                        [ngClass]="{'fa-sort-amount-asc':ruleIcon[sel]=='asc','fa-sort-amount-desc':ruleIcon[sel]=='desc'}"></i>
+                        style="cursor:pointer" (click)='filterTh(sel)' class="fa" [ngClass]="{'fa-sort-amount-asc':ruleIcon[sel]=='asc','fa-sort-amount-desc':ruleIcon[sel]=='desc'}"></i>
 
                     </th>
                     <th style="width: 135px;">操作</th>
@@ -257,7 +258,7 @@
                     <div class="col-md-11 ant-form-item-required" style="margin-left:3%; ">
                         <div style="width:100%; float: left;">
                             <select id="select2-single" class="form-control select2-multiple">
-                                <option value=""></option>
+                                <!-- <option value=""></option> -->
                                 <ng-container *ngFor="let maintainGroupItem of otherMaintainGroupList">
                                     <ng-container *ngIf="selectedmaintainGroupID.indexOf(maintainGroupItem.groupID+'')>-1">
                                         <option selected value="{{maintainGroupItem.groupID}}">{{maintainGroupItem.groupName}}</option>

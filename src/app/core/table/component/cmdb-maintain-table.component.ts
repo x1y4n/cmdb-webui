@@ -217,7 +217,12 @@ export class CmdbMaintainTableComponent implements OnInit {
                     this.totalPage = data['data'].pageCount
                     this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
-                    this.exlName = data.data.resultSet[0].配置类型
+                    if(data.data.resultSet.length == 0) {
+                        this.exlName = ""
+                    }else {
+                        this.exlName = data.data.resultSet[0].配置类型
+                    }
+                    
                     this.data = data['data']['resultSet']
                     if (this.data.length > 0) {
                         for (let i in this.data) {
@@ -881,31 +886,35 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     exportInstance() {
-        var _this = this
-        swal({ 
-            title: "确认导出实例", 
-            text: "选择导出当前页还是全部实例", 
-            type: "warning",
-            showCancelButton: true, 
-            confirmButtonColor: "#DD6B55",
-            confirmButtonText: "导出全部", 
-            cancelButtonText: "导出当前页",
-            closeOnConfirm: false, 
-            closeOnCancel: false	
-          },
-          function(isConfirm: any){ 
-            if (isConfirm) { 
-                // swal("正在导出全部实例", "请稍等......", "success") 
-                // alert("是" + isConfirm)
-                _this.resposeExportInstance("all")
-            } else { 
-                // swal("正在导出当页实例", "请稍等......", "success") 
-                // alert("否" + isConfirm)
-                _this.resposeExportInstance("sec")
-            } 
+        if(this.exlName !== "") {
+            var _this = this
+            swal({ 
+                title: "确认导出实例", 
+                text: "选择导出当前页还是全部实例", 
+                type: "warning",
+                showCancelButton: true, 
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: "导出全部", 
+                cancelButtonText: "导出当前页",
+                closeOnConfirm: false, 
+                closeOnCancel: false	
+            },
+            function(isConfirm: any){ 
+                if (isConfirm) { 
+                    // swal("正在导出全部实例", "请稍等......", "success") 
+                    // alert("是" + isConfirm)
+                    _this.resposeExportInstance("all")
+                } else { 
+                    // swal("正在导出当页实例", "请稍等......", "success") 
+                    // alert("否" + isConfirm)
+                    _this.resposeExportInstance("sec")
+                } 
 
-                
-        });
+                    
+            });
+        }else {
+            toastr["warning"]("当前模型无实例");
+        }
     }
 
     resposeExportInstance(allOrCurrent: string) {
