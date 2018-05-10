@@ -352,8 +352,17 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     getRelaData(data: any) {
         if (data.data.length > 0) {
             this.saveInsArr[data.id] = []
+            let k: any
+            for (let i in this.allInfo) {
+                if (this.allInfo[i]['ralationshipID'] == data.id) {
+                    this.allInfo[i]['instance'] = []
+                    k = i
+                }
+            }
             for (let obj of data.data) {
                 this.saveInsArr[data.id].push(obj.private_id)
+                obj.private_selected = true
+                this.allInfo[k]['instance'].push(obj)
             }
         } else {
             this.saveInsArr[data.id] = []
@@ -382,9 +391,9 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         instanceAttributes['instanceID'] = this.editModuleIns['ID']
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
-            if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
+            if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
                 if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
-                    toastr["warning"]('该模型只能有一个实例与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型实例");
+                    toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
                     return false
                 }
             }
@@ -396,11 +405,11 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
-                    toastr["success"](data['message'], "模型实例");
+                    toastr["success"](data['message'], "模型CI");
                     $('#NewOrEditModalInstance').modal('hide')
                     this.removeInsOrder();
                 } else {
-                    toastr["error"](data['message'], "模型实例");
+                    toastr["error"](data['message'], "模型CI");
                     return false
                 }
             })
@@ -410,12 +419,12 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
-                    toastr["success"](data['message'], "模型实例");
+                    toastr["success"](data['message'], "模型CI");
                     $('#NewOrEditModalInstance').modal('hide')
                     this.removeInsOrder();
                     this.initData();
                 } else {
-                    toastr["error"](data['message'], "模型实例");
+                    toastr["error"](data['message'], "模型CI");
                 }
             })
         }

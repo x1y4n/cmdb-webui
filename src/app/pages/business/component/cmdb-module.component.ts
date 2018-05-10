@@ -2096,9 +2096,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let curP = this.selectPage
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
-            if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
+            if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
                 if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
-                    toastr["warning"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
+                    toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
                     return false
                 }
             }
@@ -2427,11 +2427,19 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //获取selTable选中数据
     getRelaData(data: any) {
-        console.log(data)
         if (data.data.length > 0) {
             this.saveInsArr[data.id] = []
+            let k: any
+            for (let i in this.allInfo) {
+                if (this.allInfo[i]['ralationshipID'] == data.id) {
+                    this.allInfo[i]['instance'] = []
+                    k = i
+                }
+            }
             for (let obj of data.data) {
                 this.saveInsArr[data.id].push(obj.private_id)
+                obj.private_selected = true
+                this.allInfo[k]['instance'].push(obj)
             }
         } else {
             this.saveInsArr[data.id] = []
