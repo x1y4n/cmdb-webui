@@ -960,6 +960,11 @@ export class CmdbMaintainTableComponent implements OnInit {
     // asc desc排序
     filterTh(name: string) {
         this.cursel = name
+        for (let icon in this.ruleIcon) {
+            if (icon != name) {
+                this.ruleIcon[icon] = 'asc'
+            }
+        }
         this.ruleIcon[name] == 'asc' ? this.ruleIcon[name] = 'desc' : this.ruleIcon[name] = 'asc'
         this.order = this.ruleIcon[name]
         this.selectPage = 1
@@ -968,7 +973,6 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //控制排序图标显示
     showFilterIcon(sel: string) {
-        this.ruleIcon[sel] = 'asc'
         this.curover = sel
     }
 
