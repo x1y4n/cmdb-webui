@@ -84,7 +84,13 @@
                         </label>
                     </td>
                     <!-- <th *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)"></th> -->
-                    <th *ngFor='let sel of selName'>{{sel}}</th>
+                    <th style="white-space: nowrap;" *ngFor='let sel of selName' (mouseover)='showFilterIcon(sel)' (mouseleave)='checkSel(sel)'>{{sel}}
+                        <i *ngIf="(sel != '标签' && sel == curover) || sel == cursel" 
+                        style="cursor:pointer" (click)='filterTh(sel)' 
+                        class="fa"
+                        [ngClass]="{'fa-sort-amount-asc':ruleIcon[sel]=='asc','fa-sort-amount-desc':ruleIcon[sel]=='desc'}"></i>
+
+                    </th>
                     <th style="width: 135px;">操作</th>
                 </tr>
             </thead>
@@ -103,8 +109,9 @@
                     (mouseleave)='resertLableButton()'>
                     <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input #instanceID type="checkbox" class="checkboxes" [(ngModel)]="row.checked" (change)='checkRow(instanceID.value,i)' [value]="data[i].InstanceID"
-                            />
+                            <input #instanceID type="checkbox" class="checkboxes" [(ngModel)]="row.checked" 
+                            (change)='checkRow(instanceID.value,i)' 
+                            [value]="data[i].InstanceID"/>
                             <span></span>
                         </label>
                     </td>
@@ -265,7 +272,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id="top_save" type="button" class="new-btn" (click)="saveResertMaintainGroup()">保存</button>
+                <button id="top_save" type="button" class="new-btn" data-dismiss="modal" (click)="saveResertMaintainGroup()">保存</button>
                 <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal">取消</button>
             </div>
         </div>
@@ -294,7 +301,7 @@
                 
             </div>
             <div class="modal-footer" style="height: 5%;">
-                <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal" (closeModal)="closeTopoView()">关闭</button>
+                <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal" aria-hidden="true" (click)="closeTopoView()">关闭</button>
             </div>
         </div>
     </div>
