@@ -1,3 +1,15 @@
 <select class="mt-multiselect btn btn-default" name="multiselect" multiple="multiple" data-width="100%">
     <option *ngFor='let row of allRow'  [value]='row.attributesName'>{{row.attributesName}}</option>
 </select>
+
+<!-- <span style="positon:relative">
+    <select name="" id="">
+        <option *ngFor='let row of allRow'  [value]='row.attributesName'>{{row.attributesName}}</option>
+    </select>
+    <div>
+        <span class="multiselect dropdown-toggle btn btn-default" data-toggle="dropdown" style="opacity:0; width:25px; height:30px;" title="名称, 标签, 机柜编号, 资产编号, 品牌, 服务商, 供应商"></span>
+        <ul>
+            <li></li>
+        </ul>
+    </div>
+</span> -->

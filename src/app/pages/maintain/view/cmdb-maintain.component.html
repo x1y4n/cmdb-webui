@@ -149,7 +149,7 @@
                                             <!--tab3第三层-->
                                             <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                                 <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
-                                                    <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
+                                                    <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID, tab3.isUsable)'>
                                                         <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
                                                         <span class="title">{{tab3.moduleName}}</span>
                                                     </a>
@@ -175,6 +175,7 @@
                 [isAdmin]="isAdmin"
                 [isGroupMember]='isGroupMember'
                 [tabInfo]='tabInfos'
+                [isUseable]='isUseable'
                 [maintainGroupList]='maintainGroups'
                 (goBack)='goBack($event)'></cmdb-maintain-table>
         </div>    

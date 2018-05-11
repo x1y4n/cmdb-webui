@@ -7,6 +7,7 @@ import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
 import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent';
 import { CmdbInstanceModifyComponent } from '../../../pages/modifyinstance/component/cmdb-instance-modify.component'
+
 declare var $: any;
 declare var toastr: any;
 declare var config: any;
@@ -14,6 +15,8 @@ declare var ComponentsSelect2: any;
 declare var TopologyEditor: any;
 declare var twaver: any;
 declare var swal: any;
+
+
 @Component({
     selector: 'cmdb-maintain-table',
     templateUrl: './../view/cmdb-maintain-table.component.html',
@@ -149,6 +152,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     curover: string
     order: string = 'asc'
 
+    @Input() isUseable: boolean
     exlName: string;
 
     topologyEditor = new TopologyEditor();
@@ -157,6 +161,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     ngOnInit() {
+        
         console.log(this.selName)
         $('#select2-single').select2({
             width: '100%'
@@ -165,6 +170,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
 
     ngOnChanges(changes: SimpleChanges) {
+        console.log(this.isUseable)
         if (changes["selectedInstanceName"]) {
             this.showInstanceTopo(this.n)
         }
@@ -220,7 +226,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                     if(data.data.resultSet.length == 0) {
                         this.exlName = ""
                     }else {
-                        this.exlName = data.data.resultSet[0].配置类型
+                        this.exlName = data.data.resultSet[0]['配置类型']
                     }
                     
                     this.data = data['data']['resultSet']
@@ -883,6 +889,12 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.selectedInstanceID = +this.getSelectedInstanceID.split("_")[1];
         this.isEdit = false;
         setTimeout(function () { $("#NewOrEditModalInstance").modal("show"); }, 0);
+    }
+
+    tableTitle() {
+        if($(".multiselect-container").length !== 0) {
+            $(".multiselect-container").show()
+        }
     }
 
     exportInstance() {

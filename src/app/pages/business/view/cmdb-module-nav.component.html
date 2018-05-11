@@ -126,6 +126,27 @@
                                                 <i style="color:red">*</i>
                                             </span>
                                             <span class="input-group-addon input-left4" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2;height:34px">
+                                                模型认领</span>
+                                            <select class="form-control input-inline input-right3" style="" [(ngModel)]='isUseable' name="claimantChoice">
+                                                <option value="">请选择模型是否可认领</option>
+                                                <option *ngFor="let info of selectIsUseable" [value]="info.Useable" >{{info.name}}</option>
+                                                
+                                                <!-- <option *ngFor='let category of categorys' [value]="category.ParentCategoryID">{{category.ParentCategoryName}}</option> -->
+                                                <!--selected="categoryID != ''?category.categoryID==categoryID:j==0?true:false"-->
+                                                <!--<optgroup *ngFor='let category of categorys' [label]="category.ParentCategoryName">
+                                                    <option  *ngFor="let cat of category['Children']" [value] ="cat.CategoryID">{{cat.CategoryName}}</option>
+                                            </optgroup>-->
+                                            </select>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="input-group" style=" height:  34px">
+                                            <span style="width:20px;height:34px;line-height:34px;float:left">
+                                                <i style="color:red">*</i>
+                                            </span>
+                                            <span class="input-group-addon input-left4" style="padding-left: 4px;padding-right: 4px;background-color:#0077D2;border: 1px solid #0077D2;height:34px">
                                                 所属模型分层</span>
                                             <select class="form-control input-inline input-right3" style="" [(ngModel)]='ParentCategoryID' name="ParentCategoryID">
                                                 <option value="">请选择模型分层</option>

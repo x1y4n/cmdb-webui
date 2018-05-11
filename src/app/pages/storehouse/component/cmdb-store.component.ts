@@ -112,6 +112,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //CI顺序名字
     saveName: Array<any> = []
 
+    isUseable: boolean;
+
     ngOnInit() {
         this.getTree()
         this.selectPage = 1
@@ -225,6 +227,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                         for (let modgroup of group['Children']) {
                             if (modgroup['Children'] != []) {
                                 this.tabInfos = modgroup['Children'][0]['moduleID']
+                                this.isUseable = modgroup['Children'][0]['isUsable']
                                 this.selectModelID = this.tabInfos
                                 this.ulShowF1 = 1
                                 this.ulShowF2 = 1
@@ -282,7 +285,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
     //第三层tab收缩手撸方法 id发送给父 改变选中样式
-    tabClick(tabInfos: any, id2: any) {
+    tabClick(tabInfos: any, id2: any, useable: boolean) {
+        this.isUseable = useable
         this.tabInfos = tabInfos
         this.selectPage = 1
         this.curPage = 1

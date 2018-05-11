@@ -44,7 +44,7 @@
                                             <!--tab3第三层-->
                                             <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                                 <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
-                                                    <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
+                                                    <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID, tab3.isUsable)'>
                                                         <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
                                                         <span class="title">{{tab3.moduleName}}</span>
                                                     </a>
@@ -63,7 +63,7 @@
             </div>
         </div>
         <div class="divShadow" style="float:left;width: 73%;height: 97%;overflow-y:auto;margin-top: 20px;margin-left: 4px;">
-            <cmdb-table (uploadFlag)='uploadFlag($event)' (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)'
+            <cmdb-table (uploadFlag)='uploadFlag($event)' [isUseable]="isUseable" (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)'
                 (selTitChange)='selTitChange($event)' (filterChange)='filterChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
             <zork-paging [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage' [currPage]='curPage'
                 (change)='pageChange($event)'></zork-paging>

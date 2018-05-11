@@ -39,6 +39,8 @@ export class CmdbTableComponent implements OnInit {
     @Input()
     tabInfo: string
 
+    @Input() isUseable: boolean
+
     //高级搜索input
     showSel: boolean = false
 

@@ -32,7 +32,7 @@
                         <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn-a btn-sm blue-btn" (click)="disUploadBtn()">取消</a>
                     </div>
                     <img *ngIf='selected == 0' title="下载模板" style="cursor:pointer;zoom:50%" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
-                    <img class="resertMaintainGroup" (mouseup)='resertMaintainGroup()' (mousedown)='setModalTarget()' data-toggle="modal" data-target="#resertMaintainGroup"
+                    <img *ngIf='isUseable' class="resertMaintainGroup" (mouseup)='resertMaintainGroup()' (mousedown)='setModalTarget()' data-toggle="modal" data-target="#resertMaintainGroup"
                         title="移交" style="padding-left: 10px; cursor: pointer; zoom: 100%; border-left: 1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/yijiao btn.png">
                     <img class="" (click)='clickRemoveInstanceButton(-1)' title="删除" style="padding-left: 5px; cursor: pointer; zoom: 50%;margin-right: 20px;"
                         src="../../../../../src/assets/img/lm/ic_delete_48px.png">

@@ -572,6 +572,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                             var count1 = str1.substr(str1.indexOf("(") + 1, 1)
                             if (modgroup['Children'] != [] && Number(count1) > 0) {
                                 this.tabInfos = modgroup['Children'][0]['moduleID']
+                                this.isUseable = modgroup['Children'][0]['isUsable']
                                 this.selectModelID = this.tabInfos
                                 this.ulShowF1 = 1
                                 this.ulShowF2 = 1
@@ -588,6 +589,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                         for (let modgroup of group['Children']) {
                             if (modgroup['Children'] != []) {
                                 this.tabInfos = modgroup['Children'][0]['moduleID']
+                                this.isUseable = modgroup['Children'][0]['isUsable']
                                 this.selectModelID = this.tabInfos
                                 this.ulShowF1 = 1
                                 this.ulShowF2 = 1
@@ -643,8 +645,12 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         }
     }
 
+    isUseable: boolean
+
     //第三层tab收缩手撸方法 id发送给父 改变选中样式
-    tabClick(tabInfos: any, id2: any) {
+    tabClick(tabInfos: any, id2: any, useable: any) {
+    
+        this.isUseable = useable;
         this.tabInfos = tabInfos
         this.selectCateID = id2
         for (let i in this.tabs) {
