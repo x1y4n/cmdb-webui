@@ -284,6 +284,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //新增属性锚点id
     indID: string = ''
 
+    loadingList: number = 0;
+
     //CI改变 左边要刷树
     @Output()
     instanceChange: EventEmitter<any> = new EventEmitter<any>()
@@ -409,9 +411,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //显示模型属性数据 包括不可用
     showDatas() {
         this.insRefData = {}
+        this.loadingList = 0;
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos + '&includeDisabed=true'
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
+                this.loadingList = 1
                 this.datas = datas['data'];
                 this.datas[0]['islabel'] = true // 把名称的label变成true
                 this.allOptionData = {}
@@ -1754,11 +1758,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     getmoduleInstance() {
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
         let param = 'keyword=' + this.insKeyword
+        this.loadingList = 0
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 if (data.data.resultSet.length == 0) {
                     toastr["warning"]('无匹配CI信息', "提示：");
                 }
+                this.loadingList = 1
                 this.moduleInst = data['data']
                 this.moduleInstance = data['data']['resultSet']
                 this.totalPage = data['data'].pageCount

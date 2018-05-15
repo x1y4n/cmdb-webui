@@ -155,6 +155,8 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     keyWord: string = "";
 
     pageSize: number;
+
+    loadingList: number = 0;
     constructor(private CmdbService: CmdbService) { }
 
 
@@ -270,10 +272,12 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     //
     getGroupList(id: any) {
         console.log("调用几次")
+        this.loadingList = 0;
         let url = "maintainGroup/getConfigReviewList.do";
         let param = "maintainGroupID=" + id + "&pageSize=10&pageNum=" + this.currentPage;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
+                this.loadingList = 1
                 this.instanceList = data.data.resultSet;
                 var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
                 this.endPage = this.pageLength = pageNum;
@@ -479,8 +483,10 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     }
 
     getdata(url: string, param: any) {
+        this.loadingList = 0;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
+                this.loadingList = 1;
                 this.stateList = data.data.resultSet;
                 if(this.sel == 3) {
                     this.getMaintainGroupName(this.stateList);

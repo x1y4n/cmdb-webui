@@ -383,4 +383,9 @@ export class AutoFrontDetailComponent implements OnInit {
         this.showMachine = true;
     }
     // 第二步结束
+
+    toAuto() {
+        window.open("http://192.168.1.97/#/login")
+        // window.open("http://10.187.113.110/#/login")
+    }
 }

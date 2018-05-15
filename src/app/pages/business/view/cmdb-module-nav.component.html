@@ -31,7 +31,8 @@
                         <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
                         <span class="title">{{tab1.ParentCategoryName}}</span>
                         <img *ngIf='hoverID==tab1.ParentCategoryID' class="iconss" (click)='deleteModule(1,tab1.ParentCategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                        <span class="arrow"></span>
+                        <!-- <span class="arrow"></span> -->
+                        <i [class]="(selectParID == tab1.ParentCategoryID && ulShowF1==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:0;font-size:16px;color:#a6adb6;" aria-hidden="true"></i>
                     </a>
                     <!--tab2第二层-->
                     <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
@@ -41,7 +42,8 @@
                                 <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
                                 <span class="title">{{tab2.CategoryName}}</span>
                                 <img *ngIf='hoverID==tab2.CategoryID' class="iconss" (click)='deleteModule(2,tab2.CategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                                <span class="arrow"></span>
+                                <!-- <span class="arrow"></span> -->
+                                <i [class]="(selectCateID == tab2.CategoryID && ulShowF2==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:15px;font-size:16px;color:#a6adb6;" aria-hidden="true"></i>
                                 <!--<div *ngIf='rightClickID == tab2.CategoryID'  class="rightclick-div" [id]='tab2.CategoryID'>
                                         <div class="right-div-in" (click)='deleteModule(tab2.CategoryID)'> 删除分组</div>
                                         <div class="right-div-in" (click)='newOrEditModal(1)'  data-target="#newOrEditModal"  data-toggle="modal"> 新建模型</div>

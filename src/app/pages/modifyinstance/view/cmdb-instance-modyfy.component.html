@@ -27,7 +27,7 @@
                             <details open *ngIf="gp.attributesGroupName=='基础属性'" style="margin-bottom: 24px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
                                 <summary (click)="sildeDown()" style="font-size: medium;outline: none" class="legends">基础属性</summary>
                                 <div *ngIf='isCurrentInstance && gp.editable && isEdit' style="padding-bottom:20px;">
-                                    <ng-container *ngFor='let row of this.data'>
+                                    <div *ngFor='let row of this.data'>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
                                             <span *ngSwitchCase="'基础属性'" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                 style="float:left">
@@ -73,7 +73,7 @@
                                                 <span *ngIf='validInsFlag==row.attributesID' style="padding-left: 100px;color:red">请输入{{row.attributesType=='DECIMAL'?'小数':'数字'}}类型数据</span>
                                             </span>
                                         </ng-container>
-                                    </ng-container>
+                                    </div>
                                     <div style="clear:both"></div>
                                 </div>
                                 <div *ngIf='!isCurrentInstance || !gp.editable || !isEdit' style="height:100%;">
@@ -137,13 +137,15 @@
                             <summary style="font-size: medium;outline: none" class="legends">基础关系</summary>
                             <div style="padding-bottom:20px;">
                                 <ng-container *ngFor="let relaTab of allRelaGroup">
-                                    <ng-container *ngIf="newModInsFlag==1">
-                                        <div *ngFor='let info of allInfo;let i=index'>
-                                            <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
-                                                <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID" [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)'
-                                                    (dataSubmit)='getRelaData($event)'></sel-table>
+                                    <ng-container *ngIf='relaTab.ralationshipGroupName=="基础关系"'>
+                                        <ng-container *ngIf="newModInsFlag==1">
+                                            <div *ngFor='let info of allInfo;let i=index'>
+                                                <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
+                                                    <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID" [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)'
+                                                        (dataSubmit)='getRelaData($event)'></sel-table>
+                                                </div>
                                             </div>
-                                        </div>
+                                        </ng-container>
                                     </ng-container>
 
                                 </ng-container>

@@ -11,15 +11,15 @@ html:fullscreen {
 }
 
 /* navMenu */
-.navMenubox { width: 100%; height: 100%; background: #FFFFFF; margin: 0 auto; font-family: PingFangSC-Medium; font-size: 20px; color: rgba(0,0,0,0.50); letter-spacing: 0.29px; -webkit-text-size-adjust: 100%; }
+.navMenubox { width: 100%; height: 100%; background: #FFFFFF; margin: 0 auto; /*font-family: PingFangSC-Medium;*/font-family: "微软雅黑"; font-size: 20px; color: rgba(0,0,0,0.50); letter-spacing: 0.29px; -webkit-text-size-adjust: 100%; }
 .navMenu> li {list-style: none; display: block; margin: 0; padding: 0; border: 0px; }
 .navMenu>li>a {text-decoration: none;  display: block; overflow: hidden; padding-left: 0px; line-height: 40px; color: #ABB1B7; transition: all .3s; position: relative; text-decoration: none; font-size: 17px;}
 .navMenu > li:nth-of-type(1)> a { border-top: 1px solid transparent; }
 .navMenu > li:last-child > a { border-bottom: 1px solid transparent; }
 .navMenu>li>a>i { font-size: 20px; float: left; font-style: normal; margin: 0 5px; }
 .navMenu li a {text-decoration: none;}
-.navMenu li a .arrow:before { display: block; float: left; margin-top: 1px; margin-right: 15px; display: inline; font-size: 16px; font-family: FontAwesome; height: auto; content: "\f105"; font-weight: 300; text-shadow: none; }
-.navMenu li a .arrow.open:before { float: left; margin-top: 1px; margin-right: 15px; display: inline; font-family: FontAwesome; height: auto; font-size: 16px; content: "\f107"; font-weight: 300; text-shadow: none; }
+.navMenu li a .arrow:before { display: block; float: left; margin-top: 1px; margin-right: 15px; display: inline; font-size: 16px; /*font-family: PingFangSC-Medium;*/font-family: "微软雅黑"; height: auto; content: "\f105"; font-weight: 300; text-shadow: none; }
+.navMenu li a .arrow.open:before { float: left; margin-top: 1px; margin-right: 15px; display: inline; /*font-family: PingFangSC-Medium;*/font-family: "微软雅黑"; height: auto; font-size: 16px; content: "\f107"; font-weight: 300; text-shadow: none; }
 .navMenu>li>a.active, .navMenu>li>a:hover { color: #666; }
 .navMenu>li>ul.sub-menu, .navMenu>li>ul.sub-menu>li>ul.sub-menu { display: none; list-style: none; clear: both; margin: 8px 0px 0px 10px; padding: 0 0 5px 10px; }
 .navMenu>li.active > ul.sub-menu, .navMenu>li>ul.sub-menu>li.active >ul.sub-menu { }

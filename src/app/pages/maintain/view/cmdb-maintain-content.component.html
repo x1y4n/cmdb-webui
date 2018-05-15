@@ -30,7 +30,11 @@
         </div>
       </div>
     </div>
+    <div *ngIf="loadingList==0" style="width:97%;height:73%;position:absolute;text-align:center;">
+        <i class="fa fa-spinner fa-spin fa-3x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
+    </div>
     <div class="portlet-body" [style.height.px]="pageHeight*0.8-56" style="padding-top:0px;overflow:auto">
+      
       <table class="table table-hover">
         <thead>
           <tr style="background-color:#f9f9f9">
@@ -126,7 +130,7 @@
          
         </tbody>
       </table>
-      <div *ngIf="instanceList==null || instanceList.length==0" style="height:50px;width:100%;border-bottom: 1px solid #eee;line-height:30px;text-align:center;color:#666">
+      <div *ngIf="instanceList==null || instanceList.length==0 && loadingList==1" style="height:50px;width:100%;border-bottom: 1px solid #eee;line-height:30px;text-align:center;color:#666">
         暂无数据
       </div>
       <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber" [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
@@ -191,6 +195,9 @@
           placeholder="请输入搜索的名称">
           <button   (click)="searchKeyWord()" style="background-color:white;border:none;outline:none;" ><img src="../../../../assets/img/ic_search_black_24px.png" alt=""></button>
       </div>
+      <div *ngIf="loadingList==0" [style.height.px]="pageHeight*0.8-74"  style="width:73%;position:absolute;text-align:center;">
+          <i class="fa fa-spinner fa-spin fa-3x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
+      </div>
       <div class="portlet-body" [style.height.px]="pageHeight*0.8-74" style="padding-top:0px;overflow:auto">
         <table class="table table-hover" style="table-layout:fixed">
           <thead>
@@ -214,14 +221,8 @@
               <th style="text-align: center;">描述</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody *ngIf="loadingList==1">
             <tr style="background-color:#fff" *ngFor="let item of stateList, let i = index">
-              <!-- <td style="text-align: center;" *ngIf="sel==3">
-                <label class="rememberme check mt-checkbox ">
-                  <input type="checkbox" name="remember" />
-                  <span></span>
-                </label>
-              </td> -->
               <td style="text-align: center;">{{(i+1)+(currentPage-1)*10}}</td>
               <!-- <td *ngIf="sel==3"  style="text-align: center;">{{item.memberName}}</td> -->
                 <td  *ngIf="sel==1 || sel==2" [title]="item.instanceName" style="text-align: center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">{{item.instanceName}}</td>

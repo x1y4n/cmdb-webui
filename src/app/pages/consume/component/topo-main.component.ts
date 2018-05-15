@@ -7,7 +7,6 @@ declare var $: any;
 declare var config: any;
 declare var toastr:any;
 declare var swal: any;
-declare var Loading: any;
 @Component({
     
     selector: 'topo-main',
@@ -83,9 +82,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     customLabelList: Array<any> = []
 
-    loading: any = new Loading();
-
     width: any = "41%";
+
+    loadingList: number = 0;
 
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
 
@@ -122,10 +121,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }    
 
     loadingFun() {
-        this.loading.init({
-            target: ".consume-topo-list"
-        })
-        this.loading.start()
     }
 
     //点击小拓扑图展示拓扑图明细
@@ -160,6 +155,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             }else {
                 pageNum = 7;
             }
+            this.loadingList = 0
             $.ajax({
                 type: 'POST',
                 xhrFields:{withCredentials:true},
@@ -172,9 +168,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                         ngthis.topoGraphs = data.data.resultSet;
                 },
                 complete: function() {
-                    if(document.querySelector(".ui-loading")) {
-                        ngthis.loading.stop();
-                    }
+                   ngthis.loadingList = 1;
                     if($(".topo-pic-box").length > 0) {
                         this.width = $(".topo-pic-box").height();
                         // this.getWidth.emit(this.width);
@@ -308,7 +302,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         
     }
 
-    width: number
     getWidth(event: any) {
         this.width = event;
         console.log(this.width)
@@ -411,6 +404,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     getMaintainGroupList() {
 
         let ngthis = this;
+        this.loadingList = 0
         $.ajax({
             url: config.webServer + "maintainGroup/getMaintainGroupList.do",
             xhrFields:{withCredentials:true},
@@ -422,9 +416,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 ngthis.maintainGroupList = data.data;
             },
             complete: function() {
-                if(document.querySelector(".ui-loading")) {
-                    ngthis.loading.stop();
-                }
+                ngthis.loadingList = 1;
             },
             dataType: 'json'
         })
@@ -435,6 +427,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     thisGroupID: number;
     intoConumeList(id: number, count: number) {
+        this.loadingList = 0;
         if( count !== 0 ) {
             this.whichSel = 2;
             this.thisGroupID = id;
@@ -447,12 +440,13 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 toastr["warning"]("当前维护组无列表", "消费组管理")
             }
         }
-            this.delayShow = true
+        
     }
     //新增函数
     correctness: boolean;
     getGroupConsumeList(id:number) {
         let ngthis = this;
+        this.loadingList = 0
         // id = +localStorage.getItem("groupID")
         $.ajax({
             type: 'POST',
@@ -474,6 +468,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     }else{
                         ngthis.correctness = false;
                     }
+                    ngthis.loadingList = 1
                     console.log(ngthis.topoGraphs.length)
                 }
                 ngthis.keywords = '';

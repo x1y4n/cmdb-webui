@@ -71,6 +71,9 @@ export class CmdbTableComponent implements OnInit {
     // 排序方式传给父
     @Output()
     filterChange: EventEmitter<any> = new EventEmitter<any>()
+
+    @Output() 
+    maintainToStroe: EventEmitter<any> = new EventEmitter<any> ()
     //选中的认领id
     selmtID: Array<any> = []
     //所属维护组为多个时
@@ -86,6 +89,10 @@ export class CmdbTableComponent implements OnInit {
     //表格数据
     @Input()
     data: Array<any> = []
+
+    //控制加载列表旋转时间
+    @Input()
+    loadingList: number
 
     //全选
     allCheck: boolean = false
@@ -136,6 +143,7 @@ export class CmdbTableComponent implements OnInit {
             "hideMethod": "fadeOut"
         }
         $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
+        console.log(this.loadingList)
 
     }
 
@@ -186,6 +194,7 @@ export class CmdbTableComponent implements OnInit {
     }
 
     showDetails(row: any) {
+        row["isUsable"] = this.maintain;
         this.showDetail.emit(row)
 
     }
@@ -388,5 +397,7 @@ export class CmdbTableComponent implements OnInit {
             this.keyChange.emit(this.keywords)
         }
     }
+    
+   
 
 }
