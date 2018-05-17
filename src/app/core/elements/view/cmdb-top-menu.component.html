@@ -20,6 +20,16 @@
             </a>
         </li>
     </ul>
+    <div style="float:right;width:  800px;text-align:  right;height:  62px;line-height:  62px;">
+        <div class="slide-nav" style="height:36px;display:inline-block" [style.width]="barWidth">
+            <input type="text" placeholder="请输入关键字，回车查询" [(ngModel)]='keywords' style="width:90%;height:100%" (keyup.enter)='search()'
+                [ngClass]="chooesClass()" />
+            <!-- <img *ngIf='barFlag' style="width:15px;height:15px;cursor:pointer" (click)='search()' src="../../../../../src/assets/img/lm/more.png"
+            /> -->
+        </div>
+        <i style="zoom:132%;cursor:pointer" title="展开全局搜索" (click)='slideSearch()' class='fa fa-search'>
+        </i>
+    </div>
     <!--</li>
     </ul>-->
 </div>

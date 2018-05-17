@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Renderer } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Route, ActivatedRoute, Router } from '@angular/router';
 import { CmdbService } from '../../service/cmdb-service.service';
 declare var config: any;
 import { Observable } from 'rxjs/Observable';
@@ -15,7 +15,8 @@ declare let swal: any;
 @Component({
 
     selector: 'cmdb-top-menu',
-    templateUrl: './../view/cmdb-top-menu.component.html'
+    templateUrl: './../view/cmdb-top-menu.component.html',
+    styleUrls: ['./style.css']
 })
 
 
@@ -35,11 +36,21 @@ export class CmdbTopMenuComponent implements OnInit {
     //收缩flag 1显示 2收缩
     flag: number = 1
 
+    // bar收缩
+    barFlag: boolean = false
+
+    barWidth: string = '0px'
+    // 全局搜索关键字
+    keywords: string = ''
 
 
 
 
-    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private renderer: Renderer) { }
+
+    constructor(private router: Router,
+        private CmdbService: CmdbService,
+        private route: ActivatedRoute,
+        private renderer: Renderer) { }
 
 
     ngOnInit() {
@@ -71,6 +82,31 @@ export class CmdbTopMenuComponent implements OnInit {
             this.userName = this.CmdbService.getUserName()
             this.userImg = config.webServer + this.CmdbService.getUserImg()
         })
+    }
+
+
+    // 全局搜索search-bar
+    slideSearch() {
+        this.barWidth = this.barFlag ? '0px' : '770px';
+        setTimeout(() => {
+            this.barFlag = !this.barFlag
+        }, 100);
+
+    }
+
+    // class
+    chooesClass() {
+        if (this.barFlag) {
+            return 'global-search'
+        } else {
+            return 'no-search'
+        }
+    }
+
+    // 全局搜索查询
+    search() {
+        console.log(this.keywords)
+        this.router.navigate(['/main/global-search'], { queryParams: { keywords: this.keywords } })
     }
     //登出
     checkoutlog() {
