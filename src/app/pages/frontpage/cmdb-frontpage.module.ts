@@ -10,9 +10,9 @@ import { CmdbTableModule } from '../../core/table/cmdb-table.module';
 import { CmdbChartModule } from '../../core/chart/cmdb-chart.module';
 
 
-const frontPageRoutes: Routes = [
-    { path: '', component: CmdbFrontPageComponent }
-];
+// const frontPageRoutes: Routes = [
+//     { path: '', component: CmdbFrontPageComponent }
+// ];
 
 @NgModule({
     imports: [CommonModule,
@@ -22,7 +22,8 @@ const frontPageRoutes: Routes = [
         ZorkPagingModule,
         CmdbTableModule,
         CmdbChartModule,
-        RouterModule.forChild(frontPageRoutes)],
+        // RouterModule.forChild(frontPageRoutes)
+    ],
     exports: [CmdbFrontPageComponent],
     declarations: [CmdbFrontPageComponent],
     providers: [CmdbService],

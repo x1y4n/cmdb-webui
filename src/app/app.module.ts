@@ -25,7 +25,7 @@ import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
 import { SearchPipeModule } from './core/pipe/cmdb-filter.module'
 import { CmdbDropDownModule } from './core/dropdown/dropdown.module'
 import { CmdbInstanceModifyModule } from './pages/modifyinstance/cmdb-instance-modify.module'
-// import { CmdbFrontPageModule } from './pages/frontpage/cmdb-frontpage.module'
+import { CmdbFrontPageModule } from './pages/frontpage/cmdb-frontpage.module'
 import { CmdbAutoModule } from './pages/autocheck/cmdb-autocheck.module'
 import { CmdbStepModule } from './core/step/cmdb-step.module'
 import { CodeMirrorModule } from './core/codeMirror/codeMirror.module'
@@ -65,7 +65,7 @@ import { PublicModule } from './pages/public/public.module'
         SearchPipeModule,
         CmdbDropDownModule,
         CmdbInstanceModifyModule,
-        // CmdbFrontPageModule,
+        CmdbFrontPageModule,
         CmdbAutoModule,
         AppRoutingModule,
         CmdbStepModule,

@@ -54,7 +54,7 @@ export const pageMainRoutes: Route[] = [{
     },
     {
         path: 'front-page',
-        loadChildren: 'app/pages/frontpage/cmdb-frontpage.module#CmdbFrontPageModule'
+        component: CmdbFrontPageComponent
     },
     {
         path: 'consume',
