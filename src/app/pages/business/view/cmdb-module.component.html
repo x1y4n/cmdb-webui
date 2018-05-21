@@ -45,6 +45,9 @@
                     </div>
                 </div>
             </div>
+            <div *ngIf="!loadingList" style="height:72%;width:61.5%;position:absolute;text-align:center;">
+                <i class="fa fa-spinner fa-spin fa-4x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
+            </div>
             <div class="portlet-body" style="padding:0px">
                 <div class="table-scrollable" style="border:none">
                     <table style="text-align:center" class="table table-hover">
@@ -60,7 +63,7 @@
                                 <th style="text-align:center"> 是否可用 </th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody *ngIf="loadingList">
                             <tr *ngFor='let i=index;let row of datas'>
                                 <td> {{i+1}} </td>
                                 <td [title]='row.attributesName'> {{row.attributesName}} </td>
@@ -115,6 +118,7 @@
                     </a>
                 </div>
             </div>
+            
             <div *ngIf='relaTabFlag==1' class="portlet-body" style="padding:0px">
                 <div class="table-scrollable" style="border:none">
                     <table class="table table-hover" style="text-align:center">
@@ -216,6 +220,9 @@
                     </div>
                 </div>
             </div>
+            <div *ngIf="!loadingList" style="height:72%;width:61.5%;position:absolute;text-align:center;">
+                <i class="fa fa-spinner fa-spin fa-4x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
+            </div>
             <div class="portlet-body" style="padding:0px;height: 79%;">
                 <div class="table-scrollable" style="border:none;height:  99%;overflow-y:  auto;">
                     <table style="text-align:center" class="table table-hover">
@@ -232,7 +239,7 @@
                                     {{mIName.attributesName}} </th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody *ngIf="loadingList">
                             <!--<ng-container *ngFor='let name of this.moduleInstanceName'>-->
                             <tr *ngFor='let i = index;let cont of this.moduleInstance' style="cursor:pointer" (dblclick)="editInstance(cont)">
                                 <!-- <td style="min-width:64px"> -->

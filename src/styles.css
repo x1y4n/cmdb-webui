@@ -70,20 +70,21 @@ html {
 
 /*PingFangSC Regular*/
 
-@font-face {
+/* @font-face {
     font-family: 'PingFangSC-Regular';
     src: url('./fonts/PingFang-SC-Regular.otf');
-}
+} */
 
 /*PingFangSC Medium*/
 
-@font-face {
-    font-family: 'PingFangSC-Medium';
+/* @font-face {
+    font-family: '微软雅黑';
     src: url('./fonts/PingFang-SC-Semibold.ttf');
-}
+} */
 
 body, div, input, label, select, option, textarea, button, fieldset, legend, span, td, li, h1, h2, h3, h4, h5, h6 {
-    font-family: 'PingFangSC-Regular';
+    font-family: '微软雅黑';
+    font-weight: 400
 }
 
 thead {
@@ -91,7 +92,8 @@ thead {
 }
 
 th {
-    font-family: PingFangSC-Medium;
+    /* font-family: PingFangSC-Medium; */
+    font-family: '微软雅黑';
     font-size: 18px;
     letter-spacing: 0.23px;
     text-align: center;

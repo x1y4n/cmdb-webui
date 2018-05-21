@@ -833,6 +833,11 @@ export class CmdbMaintainTableComponent implements OnInit {
                     data: { "moduleID": moduleID, "instanceID": instanceID, "num": 1, "derection": "all" },
                     success: function (data: any) {
                         if (data.code == "000000") {
+                            for(var i = 0; i < data.data.length; i++) {
+                                if(data.data[i].id == null || data.data[i].parent == null || data.data[i].to == null) {
+                                    data.data=[]
+                                }
+                            }
                             let returnJson = data.data;
                             returnJson.unshift(topoJson)
                             ngthis.topoGraphSelected = { "consumeGraphID": "moduleRelationshipDiv", "type": "viewModule", "topologyJson": returnJson, "moduleOrInstance": "module" };

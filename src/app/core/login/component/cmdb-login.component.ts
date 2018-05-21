@@ -110,7 +110,7 @@ export class CmdbLoginComponent implements OnInit {
             new cookie().deleteCookie("remember", "/");
         }
         let url = "user/login.do";
-        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&loginUrl=' + this.curUrl
+        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&pwd=' + new Base64().encode(this.password)
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.data = data["data"];

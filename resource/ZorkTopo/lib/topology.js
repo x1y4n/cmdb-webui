@@ -375,7 +375,7 @@ demo.Util = {
                             +'                       \n<span style="width:30px; height:30px; background: none;  margin: 0; padding-left: 10px; ">'
                             +'                      \n<img style="width:20px; " src="../../../../../src/assets/img/toolbar/'+actionType[i]+name+'.png"/>'
                             +'                     \n</span>'
-                            +'                   \n<span style="background: none;  margin: 0; padding-left: 10px; font-family: PingFangSC-Medium; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                            +'                   \n<span style="background: none;  margin: 0; padding-left: 10px; font-family: 微软雅黑; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                             +'                 \n</li>';
                     }else{
                         if('text' == contextType){
@@ -1866,7 +1866,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                             $(input).css('color', e.element.getStyle('lable.color'));
                             $(input).css('font-size', parseInt($(input).css('font-size')) * self.network.getZoom()*2 + 'px');
                         }else{
-                            e.element.setStyle('lable.font','12px PingFangSC-Medium')
+                            e.element.setStyle('lable.font','12px 微软雅黑')
                             $(input).css('font', parseInt($(input).css('font-size')) * self.network.getZoom() + 'px Arial');
                         }
                         
@@ -3030,12 +3030,12 @@ twaver.Util.ext('TopologyEditor', Object, {
         var imgMenuHtml = '';
         var html = "<div class=\"navMenubox\" style=\"width:100%; \">\n" +
                 "<div style=\"margin:0; height:44px; \">\n" +
-                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; letter-spacing: 0.34px; \">模型实例</div>\n" +
-                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; letter-spacing: 0.34px;\">图标</div>\n" +
+                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 16px; letter-spacing: 0.34px; \">模型实例</div>\n" +
+                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 16px; letter-spacing: 0.34px;\">图标</div>\n" +
                 "</div>\n" +
                 "<div style=\"margin:20px 0 10px 10px; border: 1px solid rgba(48,59,66,0.6); border-radius:16px !important; width: 250px;height: 32px; padding:0;\">\n" +
                 "\t<input placeholder=\"请输入关键字搜索\" class=\"search-enter\" name=\"keyword\" value=\""+instanceKeyword+"\" \n" +
-                "\t style=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: PingFangSC-Medium; font-size: 14px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
+                "\t style=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: 微软雅黑; font-size: 14px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
                 "\t<span> <img class=\"searchModelList\" src=\"../../../../../src/assets/img/ic_search_black_24px.png\" style=\"width: 28px; height: 28px; border: none\" ></span>\n" +
                 "</div>\n"+
 				"  <div id=\"slimtest1\">\n" +
@@ -3074,7 +3074,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         imgMenuHtml += '<div class=\"imgListDiv\"  style=\"display:'+displayImg+'; width:279px; \">';
         for(var i=0;i<imgList.length;i++){
-            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+')\" class=\"imageGroupName\" style=\"margin:11px; width:279px; border: none; outline:none; font-family: PingFangSC-Medium; font-size: 14px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
+            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+')\" class=\"imageGroupName\" style=\"margin:11px; width:279px; border: none; outline:none; font-family: 微软雅黑; font-size: 14px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
                 + '          <div class=\"imageGroupArrow\" style=\"float:left; width: 0;height: 0; margin:5px; border-top: 5px solid transparent;border-left: 10px solid rgba(0,0,0,0.5);border-bottom: 5px solid transparent;\"></div>'
                 + imgList[i].imageGroupName + '(' + imgList[i].Children.length + ')' 
                 + '         </div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';

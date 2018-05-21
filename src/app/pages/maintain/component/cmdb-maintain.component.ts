@@ -17,7 +17,6 @@ declare var swal: any;
 declare var $: any;
 declare var toastr: any;
 declare var config: any;
-declare var Loading: any;
 @Component({
     selector: 'cmdb-maintain',
     templateUrl: './../view/cmdb-maintain.component.html',
@@ -109,7 +108,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
 
     delayShow: boolean = false;
 
-    loading = new Loading()
+    loadingList: number = 0;
     // currentList: any = [{id:0,name:'零零零'}]
     // currentList2: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'}]
     // totalList: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'},{id:3,name:'三三三'},{id:4,name:'四四四'},{id:5,name:'五五五'},{id:6,name:'六六六'}]
@@ -139,11 +138,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     }
 
     ngAfterViewInit() {
-        // console.log($(".maintaingroup-scrollbar"))
-        this.loading.init({
-            target: ".maintaingroup-scrollbar"
-        })
-        this.loading.start()
+        
     }
     ngOnChanges() {
         this.delayShow = false;
@@ -182,13 +177,11 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     }
     getMaintainGroupList() {
         let ngthis = this;
+        this.loadingList = 0
         let url = 'maintainGroup/getMaintainGroupList.do?';
         let param = "keyword=" + this.keyword + "&pageSize=" + 9999;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
-                if(document.querySelector(".ui-loading")) {
-                    this.loading.stop()
-                }
                 ngthis.maintainGroups = data['data'].resultSet;
                 ngthis.selected = 0;
                 ngthis.isDetail = false;
@@ -196,6 +189,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.getReviewMemberCount();
                 console.log(new Date().getTime())
                 this.delayShow = true;
+                this.loadingList = 1;
                 // this.keyword = '';
             } else {
                 toastr["error"](data['message'], "维护组管理")

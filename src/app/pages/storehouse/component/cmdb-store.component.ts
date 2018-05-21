@@ -114,6 +114,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     isUseable: boolean;
 
+    loadingList: number = 0;
     ngOnInit() {
         this.getTree()
         this.selectPage = 1
@@ -154,6 +155,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         } else {
             this.selectPage = Number(selectPage);
         }
+        this.loadingList = 0;
         this.getData()
     }
 
@@ -177,6 +179,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         if (this.tabInfos && this.tabInfos != '') {
             let orderBy = this.filterCol && this.filterCol['name'] || ''
             let order = this.filterCol && this.filterCol['filter'] || ''
+            let loadingList = 0;
             let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.tabInfos + '&maintain=' + this.maintian + '&pageNum=' + Number(this.selectPage) + '&pageSize=18'
             let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&orderBy=' + orderBy + '&order=' + order
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -189,6 +192,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
+                    this.loadingList = 1
                     for (let datas of data['data']['resultSet']) {
                         datas.select = false
                     }
@@ -299,6 +303,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     tabClick(tabInfos: any, id2: any, useable: boolean) {
         this.isUseable = useable
         this.tabInfos = tabInfos
+        this.loadingList = 0
         this.selectPage = 1
         this.curPage = 1
         this.maintian = '0'
@@ -326,6 +331,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.keywords = keyChange
         this.selectPage = 1
         this.curPage = 1
+        this.loadingList = 0;
         this.getData()
     }
     //获取table选中表头
@@ -356,6 +362,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.maintian = maintain
         this.selectPage = 1
         this.curPage = 1
+        this.loadingList = 0;
         this.getData()
     }
     uploadFlag(flag: any) {
@@ -373,6 +380,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.ind = 0
         this.newModInsFlag = 1
         this.selRow = row
+        this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
         this.saveAllResult[this.ind] = {
             insAttrData: '',
@@ -399,12 +407,14 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         });
     }
 
+    isMaintain: any;
 
     //从第二次开始 row private_ralationshipModuleID 名称
     showDetails(row: any) {
         this.newModInsFlag = 1
         this.ind += 1
         this.insAttrData = row
+        this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
         this.saveAllResult[this.ind] = {
             insAttrData: '',
