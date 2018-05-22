@@ -56,6 +56,20 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="container" *ngIf="exportLoading">
+                        <div class="mask-screen"></div>
+                        <div class="box">
+                            <p class="export-title">正在导出，请稍等......</p>
+                            <ul class="loading-far">
+                                <li class="circle-loading"></li>
+                                <li class="circle-loading"></li>
+                                <li class="circle-loading"></li>
+                                <li class="circle-loading"></li>
+                                <li class="circle-loading"></li>
+                            </ul>
+                        </div>
+                    </div>
                     <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height:fit-content;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
                         <!--移交时选择所属维护圈-->
                         <ul style="padding:0px; margin-bottom: 0px" id="mainM">
@@ -110,7 +124,7 @@
                     <td></td>
                 </tr>
                 <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' style="cursor: pointer;" (mouseover)='showLabelButton(i)'
-                    (mouseleave)='resertLableButton()'>
+                    (mouseleave)='resertLableButton()' (dblclick)="editInstance(i)">
                     <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" [(ngModel)]="row.checked" 
@@ -166,9 +180,9 @@
                     </td>
                     <td *ngIf="isGroupMember || isAdmin" style="min-width:135px;">
                         <div style="display: inline-block;"><button type="button" class="new-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)'>拓扑</button></div>
-                        <div style="display: inline-block;">
+                        <!-- <div style="display: inline-block;">
                             <button type="button" class="edit-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(i)'>编辑</button>
-                        </div>
+                        </div> -->
                         <div style="display: inline-block;">
                             <button type="button" class="delete-btn" (click)='clickRemoveInstanceButton(i)' style="background:#F26363;  border:none;">删除</button>
                             <div *ngIf='showRemoveInstanceDiv==i' style="position: fixed !important; z-index:10001; margin-left: -9px; ">
@@ -286,8 +300,10 @@
 <!--新建编辑模型实例-->
 <div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
     aria-hidden="true">
-    <cmdb-instance-modify [isTopoViewInstance]="isTopoViewInstance" [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo"
-        (closeModal)="closeEditModal($event)" (backToTopoView)="backTopo($event)"></cmdb-instance-modify>
+    <div class="modal-dialog" role="document">
+        <cmdb-instance-modify [isTopoViewInstance]="isTopoViewInstance" [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo"
+            (closeModal)="closeEditModal($event)" (backToTopoView)="backTopo($event)"></cmdb-instance-modify>
+    </div>
 </div>
 
 <!--模型实例拓扑-->
@@ -295,6 +311,7 @@
     aria-hidden="true">
     <div class="modal-dialog" style="height:80%; width:70%; margin:5% 15% 5% 15%;padding:0;">
         <div class="modal-content" style="height: 100%;">
+            
             <div class="modal-header" style="color: #ffffff; background-color: #0077D2; height: 48px;padding:12px">
                 <button (click)="closeTopoView()" type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                 <h4 class="modal-title" id="myModalLabel">实例{{selectedInstanceName}}关系拓扑</h4>
@@ -303,6 +320,9 @@
                     <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance" (event)="getInstanceID($event)"></zork-topo>
                 
                 
+            </div>
+            <div *ngIf="!loadingList" style="position: absolute;top:48px;height:82%;width:100%;background-color:rgba(0,0,0,0.03)">
+                <span style="position:absolute;top:50%;left:50%;z-index:999;transform: translate(-50%);"> <i class="fa fa-spinner fa-spin fa-4x fa-fw" style="color:#969696;"></i></span>
             </div>
             <div class="modal-footer" style="height: 5%;">
                 <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal" aria-hidden="true" (click)="closeTopoView()">关闭</button>

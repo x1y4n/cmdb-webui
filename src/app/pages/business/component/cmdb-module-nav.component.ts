@@ -462,8 +462,9 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     saveModel() {
         //字母数字汉字下划线^[a-zA-Z0-9_\u4e00-\u9fa5]+$
         //字母数字下划线/^\w+$/
+        console.log(this.isUseable)
         this.modelInfo['imageID'] = this.iconSelID
-        this.modelInfo['isUsable'] = Boolean(this.isUseable);
+        this.modelInfo['isUsable'] = this.isUseable == 'false' ? false : true;
         if (this.modelInfo['moduleName'] == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.modelInfo['moduleName']))) {
             toastr["warning"]("请输入正确的模型名称", "新建模型");
             document.getElementsByName("moduleName")[0].focus();

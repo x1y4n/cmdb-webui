@@ -155,6 +155,10 @@ export class CmdbMaintainTableComponent implements OnInit {
     @Input() isUseable: boolean
     exlName: string;
 
+    loadingList: number = 0;
+
+    exportLoading: number = 0;
+
     topologyEditor = new TopologyEditor();
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
@@ -816,6 +820,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     showInstanceTopo(index: number) {
         this.isTopoViewInstance = true;
         this.selectedInstanceName = this.data[index].名称;
+        this.loadingList = 0;
         let ngthis = this
         let moduleID = this.data[index].ModuleID;
         let instanceID = this.data[index].ModuleInstanceID;
@@ -843,6 +848,9 @@ export class CmdbMaintainTableComponent implements OnInit {
                             ngthis.topoGraphSelected = { "consumeGraphID": "moduleRelationshipDiv", "type": "viewModule", "topologyJson": returnJson, "moduleOrInstance": "module" };
                         }
                     },
+                    complete: function() {
+                        ngthis.loadingList = 1
+                    },
                     dataType: 'json'
                 })
             }
@@ -852,12 +860,20 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //新增、编辑、查看实例
     editInstance(index: number) {
+        
         if (index != -1) {
             this.selectedInstanceID = this.data[index].ModuleInstanceID;
         } else {
             this.selectedInstanceID = -1;
         }
         this.isEdit = true;
+        setTimeout(function() {
+            $("#NewOrEditModalInstance").modal("show")
+        }, 100)
+
+        // var url = "http://localhostdist/#/main/maintain?maintainGroupID=101&instanceID=2323"
+        // window.open(url)
+        // console.log(window.location.href)
     }
 
     //显示
@@ -913,10 +929,11 @@ export class CmdbMaintainTableComponent implements OnInit {
                 confirmButtonColor: "#DD6B55",
                 confirmButtonText: "导出全部", 
                 cancelButtonText: "导出当前页",
-                closeOnConfirm: false, 
-                closeOnCancel: false	
+                closeOnConfirm: true, 
+                closeOnCancel: true	
             },
             function(isConfirm: any){ 
+                _this.exportLoading = 1
                 if (isConfirm) { 
                     // swal("正在导出全部实例", "请稍等......", "success") 
                     // alert("是" + isConfirm)
@@ -959,10 +976,11 @@ export class CmdbMaintainTableComponent implements OnInit {
                 var reader = new FileReader();
                 reader.readAsDataURL(blob);
                 reader.onload = function(e) {
+                    _this.exportLoading = 0;
                     if(allOrCurrent == "all") {
-                        swal("正在导出全部实例", "请稍等......", "success")
+                        swal("成功导出全部实例", "请继续操作", "success")
                     } else {
-                        swal("正在导出当页实例", "请稍等......", "success")
+                        swal("成功导出当页实例", "请继续操作", "success")
                     }
                     var a = document.createElement('a');
                     a.download = _this.exlName + '实例.xls';
@@ -1010,4 +1028,6 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.curover = this.cursel
         }
     }
+
+    
 }
