@@ -23,12 +23,13 @@ import { AuthorityMainComponent } from './component/authority-main.component'
 import { CmdbInstanceModifyModule } from '../../pages/modifyinstance/cmdb-instance-modify.module';
 import { AutoMainComponent } from './component/auto-main.component'
 import { CmdbAutoModule } from '../autocheck/cmdb-autocheck.module';
+import { PublicModule } from '../public/public.module'
 // import { PermissionGuard } from './permissionGuard'
 
 
 
 @NgModule({
-    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule, CmdbConsumeModule, CmdbMaintainModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule, CmdbInstanceModifyModule, CmdbAutoModule],
+    imports: [PageMainRoutingModule, CmdbElementsModule, CommonModule, CmdbModuleModule, CmdbConsumeModule, CmdbMaintainModule, FormsModule, ZorkPagingModule, ZorkTopoModule, CmdbRelaModule, CmdbIconModule, CmdbStoreModule, CmdbAuthoritytModule, CmdbInstanceModifyModule, CmdbAutoModule, PublicModule],
     exports: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, MaintainMainComponent, StoreMainComponent, AuthorityMainComponent, AutoMainComponent],
     declarations: [PageMainComponent, ModuleMainComponent, RelaMainComponent, IconMainComponent, ConsumeMainComponent, MaintainMainComponent, StoreMainComponent, AuthorityMainComponent, AutoMainComponent],
     providers: []

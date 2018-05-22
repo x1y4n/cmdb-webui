@@ -25,7 +25,7 @@
     padding-top: 20px;
     position: fixed;
     bottom: 24px;
-    width: 60px
+    width: 60px;
 }
 
 /* 搞定滑动收缩 */
@@ -35,4 +35,20 @@
     -moz-transition: width 0.3s;
     -o-transition: width 0.3s;
     transition: width 0.3s;
+}
+
+/* 全局搜索框 */
+
+.global-search {
+    border: #ccc 1px solid;
+    border-radius: 25px!important;
+    text-indent: 18px;
+}
+
+.global-search:focus {
+    outline:none
+}
+
+.no-search {
+    border: none;
 }

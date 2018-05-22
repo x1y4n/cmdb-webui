@@ -290,6 +290,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     @Output()
     instanceChange: EventEmitter<any> = new EventEmitter<any>()
 
+    @ViewChild('pages') pageComponent:any
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -336,6 +338,30 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     }
 
+    // 表格名称长度
+    getStyle(th: string) {
+        if (th === '名称') {
+            return {
+                'min-width': '50px',
+                'max-width': 'fit-content',
+                'text-align': 'center',
+                'word-break': 'keep-all',
+                'white-space': 'nowrap',
+                'overflow': 'hidden',
+                'text-overflow': 'ellipsis'
+            }
+        } else {
+            return {
+                'min-width': '50px',
+                'max-width': '110px',
+                'text-align': 'center',
+                'word-break': 'keep-all',
+                'white-space': 'nowrap',
+                'overflow': 'hidden',
+                'text-overflow': 'ellipsis'
+            }
+        }
+    }
 
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
@@ -1739,10 +1765,43 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //模型CI页分页
     pageChange(selectPage: any) {
-        if (selectPage != undefined && Number(selectPage) != this.selectPage) {
-            this.selectPage = Number(selectPage);
-            this.getmoduleInstance()
-
+        let curThis = this
+        let curP = curThis.curPage
+        let flag = false
+        for (let check of curThis.instanceCheckbox) {
+            if (check.select) {
+                flag = true
+            }
+        }
+        if (flag) {
+            swal({
+                title: '翻页会清空本页勾选项',
+                text: "是否确定翻页？",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                closeOnConfirm: true,
+                closeOnCancel: true
+            },
+                function (isConfirm: any) {
+                    if (isConfirm) {
+                        if (selectPage != undefined && Number(selectPage) != curThis.selectPage) {
+                            curThis.selectPage = Number(selectPage);
+                            curThis.getmoduleInstance()
+                        }
+                    } else {
+                        curThis.curPage = curP
+                        curThis.selectPage = curP
+                        curThis.pageComponent.currPage = curP
+                    }
+                });
+        } else {
+            if (selectPage != undefined && Number(selectPage) != curThis.selectPage) {
+                curThis.selectPage = Number(selectPage);
+                curThis.getmoduleInstance()
+            }
         }
     }
 
@@ -1943,49 +2002,49 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //导出 1属性 2CI
     // exportModule(ind: number) {
-        // if (ind == 1) {
-        //     let url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfos
-        //     window.open(config.webServer + url)
-        // } else {
-        //     //CI
-        //     let url = 'instance/exportInstance.do?moduleID=' + this.tabInfos
-        //     window.open(config.webServer + url)
-        // }
+    // if (ind == 1) {
+    //     let url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfos
+    //     window.open(config.webServer + url)
+    // } else {
+    //     //CI
+    //     let url = 'instance/exportInstance.do?moduleID=' + this.tabInfos
+    //     window.open(config.webServer + url)
+    // }
     // }
 
     exportModule(ind: number) {
         this.getModuleName(this.tabInfos)
         var _this = this
-        swal({ 
-            title: "确认导出实例", 
-            text: "选择导出当前页还是全部实例", 
+        swal({
+            title: "确认导出实例",
+            text: "选择导出当前页还是全部实例",
             type: "warning",
-            showCancelButton: true, 
+            showCancelButton: true,
             confirmButtonColor: "#DD6B55",
-            confirmButtonText: "导出全部", 
+            confirmButtonText: "导出全部",
             cancelButtonText: "导出当前页",
-            closeOnConfirm: false, 
-            closeOnCancel: false	
-          },
-          function(isConfirm: any){ 
-            if (isConfirm) { 
-                // swal("正在导出全部实例", "请稍等......", "success") 
-                // alert("是" + isConfirm)
-                _this.resposeExportInstance("all", ind)
-            } else { 
-                // swal("正在导出当页实例", "请稍等......", "success") 
-                // alert("否" + isConfirm)
-                _this.resposeExportInstance("sec", ind)
-            } 
+            closeOnConfirm: false,
+            closeOnCancel: false
+        },
+            function (isConfirm: any) {
+                if (isConfirm) {
+                    // swal("正在导出全部实例", "请稍等......", "success") 
+                    // alert("是" + isConfirm)
+                    _this.resposeExportInstance("all", ind)
+                } else {
+                    // swal("正在导出当页实例", "请稍等......", "success") 
+                    // alert("否" + isConfirm)
+                    _this.resposeExportInstance("sec", ind)
+                }
 
-                
-        });
+
+            });
     }
     tableN: string;
     resposeExportInstance(allOrCurrent: string, ind: number) {
         let _this = this;
         let url, data;
-        
+
         if (ind == 1) {
             url = config.webServer + 'moduleAttributes/exportAttribute.do'
             this.tableN = "模型属性"
@@ -1994,29 +2053,29 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             url = config.webServer + 'instance/exportInstance.do'
             this.tableN = "实例"
         }
-        
-        if(allOrCurrent === "all") {
+
+        if (allOrCurrent === "all") {
             data = "&moduleID=" + this.tabInfos
         } else {
             data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize=16";
         }
-		
+
         var xhr = new XMLHttpRequest();
         xhr.open('post', url, true);
-        
-        xhr.setRequestHeader("Content-type","application/x-www-form-urlencoded");
+
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
         xhr.responseType = "blob"; // 返回类型blob
         xhr.withCredentials = true;
         xhr.send(data)
 
-        
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState == 4 && xhr.status==200) {
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
                 var blob = xhr.response;
                 var reader = new FileReader();
                 reader.readAsDataURL(blob);
-                reader.onload = function(e) {
-                    if(allOrCurrent == "all") {
+                reader.onload = function (e) {
+                    if (allOrCurrent == "all") {
                         swal("正在导出全部实例", "请稍等......", "success")
                     } else {
                         swal("正在导出当页实例", "请稍等......", "success")
@@ -2029,7 +2088,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             }
         };
-        
+
     }
 
     //下载模板 1属性 2CI
@@ -2363,7 +2422,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         });
         // this.data = data['data'];
-        
+
     }
 
     getModuleName(moduleID: string) {

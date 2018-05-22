@@ -89,7 +89,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 name: '模型管理',
                 // icon:'fa fa-area-chart',
                 link: 'business',
-                show: true
+                show: this.isAdmin == 1 ? true : false
             }
             ]
             this.tabss = [{

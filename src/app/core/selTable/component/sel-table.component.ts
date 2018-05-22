@@ -43,6 +43,15 @@ export class SelTableComponent implements OnInit, OnChanges {
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
+
+    //表格名称显示全长
+    getStyle(th: string) {
+        if (th === '名称') {
+            return { 'width': 'auto' }
+        } else {
+            return { 'max-width': '90px' }
+        }
+    }
     ngOnInit() {
         this.getAttrnameAsTh()
     }

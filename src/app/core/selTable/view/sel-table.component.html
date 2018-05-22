@@ -22,7 +22,8 @@
         </div>
     </div>
     <div *ngIf='!isRelationShipEditable' style="float:left" class="input-group" (mouseleave)="fade()">
-        <span class="input-group-addon input-left" style="text-align:right;color:#333;background-color:white;border:none"><strong>{{data.ralationshipTypeName}}</strong>({{data.ralationshipModule}})：</span>
+        <span class="input-group-addon input-left" style="text-align:right;color:#333;background-color:white;border:none">
+            <strong>{{data.ralationshipTypeName}}</strong>({{data.ralationshipModule}})：</span>
 
     </div>
     <div style="clear:both"></div>
@@ -33,13 +34,14 @@
             <tbody>
                 <tr>
                     <th *ngIf='isRelationShipEditable' style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;width:50px">操作</th>
-                    <th style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;" *ngFor='let th of allTh'>{{th}}</th>
+                    <th style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;" [ngStyle]="getStyle(th)" *ngFor='let th of allTh'>{{th}}</th>
                 </tr>
                 <tr *ngFor='let sel of selectData;let i= index' (dblclick)='showDetail(sel)' style="cursor:pointer">
                     <td *ngIf='isRelationShipEditable' style="font-size: small;">
                         <img style="cursor:pointer;zoom: 55%" (click)='remove(i,sel)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                     </td>
-                    <td style="font-size: small;" *ngFor='let th of allTh' [title]='sel[th]'> {{sel[th]}}</td>
+                    <td style="font-size: small;" *ngFor='let th of allTh' [ngStyle]="getStyle(th)" [title]='sel[th]'>
+                        {{sel[th]}}</td>
                 </tr>
             </tbody>
         </table>

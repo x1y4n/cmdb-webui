@@ -160,6 +160,17 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
 
+    getStyle(name: string) {
+        if (name === '名称') {
+            return {
+                'max-width': 'fit-content'
+            }
+        } else {
+            return {
+                'max-width': '110px'
+            }
+        }
+    }
     //取得表格数据 params:moduleID maintain  keyword advancedSearch
     getData() {
         if (this.selectPage == undefined) {

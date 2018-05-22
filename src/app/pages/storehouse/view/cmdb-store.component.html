@@ -65,9 +65,9 @@
             </div>
         </div>
         <div class="divShadow" style="float:left;width: 73%;height: 97%;overflow-y:auto;margin-top: 20px;margin-left: 4px;">
+          
             <cmdb-table [loadingList]="loadingList" (uploadFlag)='uploadFlag($event)' [isUseable]="isUseable" (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)'
-                (selTitChange)='selTitChange($event)' (filterChange)='filterChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
-            <zork-paging [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage' [currPage]='curPage'
+                (selTitChange)='selTitChange($event)' (filterChange)='filterChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>            <zork-paging [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage' [currPage]='curPage'
                 (change)='pageChange($event)'></zork-paging>
         </div>
     </div>
@@ -138,7 +138,7 @@
                                                         <tr (dblclick)='showDetails(ins)' style="cursor:pointer " *ngFor="let ins of rela.instance">
                                                             <!--<ng-container *ngIf='ins.private_selected'>-->
                                                             <td style="font-size: 14px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; " *ngFor='let th of rela.thData'
-                                                                [title]='ins[th.value]'> {{ins[th.value]}}</td>
+                                                                [title]='ins[th.value]' [ngStyle]='getStyle(th.value)'> {{ins[th.value]}}</td>
                                                             <!--</ng-container>-->
                                                         </tr>
                                                     </tbody>

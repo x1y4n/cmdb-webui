@@ -109,6 +109,19 @@ export class CmdbTableComponent implements OnInit {
     ngOnInit() {
 
     }
+
+    getStyle(name: string) {
+        if (name === '名称') {
+            return {
+                'max-width': 'fit-content'
+            }
+        } else {
+            return {
+                'max-width': '100px'
+            }
+        }
+    }
+
     ngOnChanges(changes: SimpleChanges) {
         if (changes['allRow']) {
             this.maintain = '0'
