@@ -74,6 +74,41 @@ function showMoreListStyle() {
     })
 }
 
+//寻找到模型的元素
+function queryOpenInstance(element) {
+    if(element && element.length > 0) {
+        var elChildren = element.children("li")
+        for(var i = 0; i < elChildren.length; i++) {
+            if(elChildren[i].className == "open") {
+                if($(elChildren[i]).children("ul").length > 0) {
+                    var secChild = $(elChildren[i]).children("ul").children("li")
+                    for(var j = 0; j < secChild.length; j++) {
+                        if(secChild[j].className = "open") {
+                             // console.log(secChild[j])
+                             var thChild = $(secChild[j]).children("ul").children("li")
+                             var obj = {}
+                             var nodeA 
+                             for(var k = 0; k < thChild.length; k++) {
+                                 if(thChild[k].className == 'open') {
+                                    
+                                     obj.element = $(thChild[k]).children("a")[0]
+                                     nodeA = $(thChild[k]).children("a")[0]
+                                     obj.moduleID = $(nodeA).data("id")
+                                     return obj
+                                 }
+                             }
+                             obj.element = $(thChild[0]).children("a")[0]
+                             nodeA = $(thChild[0]).children("a")[0]
+                             obj.moduleID = $(nodeA).data("id")
+                             return obj
+                        }
+                    }
+                }
+            }
+        }
+    }
+ }
+
 //改变工具栏下拉菜单背景颜色
 function changeBackgroundColor(obj) {
     $('.toggleButtonLi').css('background','white');
@@ -3051,7 +3086,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                     tempHtml +=  "<li><a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span class=\"arrow\"></span><span id=\""+moduleList[i].ParentCategoryName+"_"+moduleList[i].Children[j].CategoryID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].CategoryName+"</span></a>" +
                             "        <ul class=\"sub-menu\">\n";
                     for(var k=0; k < moduleList[i].Children[j].Children.length; k++){
-                        tempHtml +=  "<li><a href=\"javascript:; \" class='module-name-" +  moduleList[i].Children[j].Children[k].moduleID +"' style=\"font-size:14px;\" \"data_id=" + moduleList[i].Children[j].Children[k].moduleID + "  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
+                        tempHtml +=  "<li><a href=\"javascript:; \" class='module-name-" +  moduleList[i].Children[j].Children[k].moduleID +"' style=\"font-size:14px;\" data-id=" + moduleList[i].Children[j].Children[k].moduleID + "  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
                     }
                     tempHtml += "</ul>\n</li>";
                 }
@@ -3112,23 +3147,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             
         }
 
-        function queryOpenInstance(element) {
-           if(element && element.length > 0) {
-               var elChildren = element.children("li")
-               for(var i = 0; i < elChildren.length; i++) {
-                   if(elChildren[i].className == "open") {
-                       if($(elChildren[i]).children("ul").length > 0) {
-                           var secChild = $(elChildren[i].children("ul")).children("li")
-                           for(var j = 0; j < secChild.length; j++) {
-                               if(secChild[i].className = "open") {
-                                    // secChild[i]
-                               }
-                           }
-                       }
-                   }
-               }
-           }
-        }
+        
 
         function searchInput() {
             var tabNumber = 0;
@@ -3139,11 +3158,14 @@ twaver.Util.ext('TopologyEditor', Object, {
             self.refreshTree(keyword, tabNumber);
         }
 
-        $(".searchModelList")[0].addEventListener('click',function(){
+        $(".searchModelList")[0].addEventListener('click',function(e){
             // searchInput()
-            // var moduleID = $(".module-name-82").data("moduleID")
-            console.log($(".module-name-82")[0])
-            getInstanceListByModule($(".module-name-108")[0], 108, instanceKeyword)
+
+            console.log(e.target)
+            var keyword = $(".search-enter").val()
+            var obj = queryOpenInstance($(".navMenu"))
+
+            getInstanceListByModule(obj.element, obj.moduleID, keyword)
         })             
 
         $(".search-enter").on("keydown", function(e) {

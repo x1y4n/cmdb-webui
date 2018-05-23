@@ -159,6 +159,8 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     exportLoading: number = 0;
 
+
+    modalWidth: number;
     topologyEditor = new TopologyEditor();
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
@@ -209,6 +211,18 @@ export class CmdbMaintainTableComponent implements OnInit {
         }
     }
 
+    getStyle(name: string) {
+        if (name === '名称') {
+            return {
+                'max-width': 'fit-content'
+            }
+        } else {
+            return {
+                'max-width': '100px'
+            }
+        }
+    }
+  
     //查询当前维护组对应模型下的所有实例数据
     getInstanceListByGroupID() {
         if (this.tabInfo && this.tabInfo != '') {
@@ -839,7 +853,12 @@ export class CmdbMaintainTableComponent implements OnInit {
                     success: function (data: any) {
                         if (data.code == "000000") {
                             for(var i = 0; i < data.data.length; i++) {
-                                if(data.data[i].id == null || data.data[i].parent == null || data.data[i].to == null) {
+                                if(data.data[i].id == null || data.data[i].name == null ) {
+                                    if(data.data[i].node == "link") {
+                                        if(data.data[i].to == null ) {
+                                            data.data = []
+                                        }
+                                    }
                                     data.data=[]
                                 }
                             }
@@ -874,6 +893,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         // var url = "http://localhostdist/#/main/maintain?maintainGroupID=101&instanceID=2323"
         // window.open(url)
         // console.log(window.location.href)
+        this.modalWidth =$("#NewOrEditModalInstance").width();
     }
 
     //显示
