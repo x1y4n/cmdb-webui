@@ -68,9 +68,9 @@
         </div>
         <div class="divShadow" style="float:left;width: 73%;height: 97%;overflow-y:auto;margin-top: 20px;margin-left: 4px;">
 
-            <cmdb-table [loadingList]="loadingList" (uploadFlag)='uploadFlag($event)' [isUseable]="isUseable" (showDetail)='showDetail($event)'
-                (maintChange)='maintChange($event)' (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)' (filterChange)='filterChange($event)'
-                (anySelect)='anySelect=$event' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
+            <cmdb-table [curModuleName]='curModuleName' [loadingList]="loadingList" (uploadFlag)='uploadFlag($event)' [isUseable]="isUseable"
+                (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)'
+                (filterChange)='filterChange($event)' (anySelect)='anySelect=$event' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
             <zork-paging #pages [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage' [currPage]='curPage'
                 (change)='pageChange($event)'></zork-paging>
         </div>

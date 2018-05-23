@@ -49,6 +49,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //传选中模型id给子
     tabInfos: string = ''
+    // 当前模型名称
+    curModuleName: string = ''
 
     //表格数据
     data: Array<any> = []
@@ -227,7 +229,15 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     // this.keywords = ''
                     if (data.data.resultSet.length == 0) {
                         toastr["warning"]('无匹配CI信息', "提示：");
+                        this.totalPage = 1
+                        this.curPage = 1
+                        this.selectPage = 1
+                        this.totalNumber = 0
+                        this.loadingList = 1
+                        this.curModuleName = '当前CI'
+                        return
                     }
+                    this.curModuleName = data.data.resultSet[0].ModuleName
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum

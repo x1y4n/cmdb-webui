@@ -86,6 +86,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //接父组件传来的tabid
     @Input()
     tabInfos: any;
+
+    //当前模型名称
+    curModuleName: string = ''
+
     @Input()
     isRefresh: boolean
 
@@ -290,7 +294,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     @Output()
     instanceChange: EventEmitter<any> = new EventEmitter<any>()
 
-    @ViewChild('pages') pageComponent:any
+    @ViewChild('pages') pageComponent: any
 
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
@@ -1543,9 +1547,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     getModuleRale() {
         let url = 'ralationship/getModuleRalationshipList.do?selectedModuleID=' + this.tabInfos
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            this.relaData = data['data'];
 
             if (data["code"] == "000000") {
+                this.relaData = data['data'];
                 if (this.relaData.length > 0) {
                     this.topoGraphSelected = {
                         "topologyJson": [{
@@ -1632,6 +1636,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.allModule = data['data']
+                for (let module of this.allModule) {
+                    if (module.moduleID == this.tabInfos) {
+                        this.curModuleName = module.moduleName
+                    }
+                }
             } else {
 
             }
@@ -2215,6 +2224,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //编辑CI
     editInstance(ins: any) {
         $('#NewOrEditModalInstance').modal('show')
+        // $('#NewOrEditModalInstance').dialog("open");
         this.getAllModuleInfo(ins.ID)
         this.insFlag = '1'
         this.title = '编辑'

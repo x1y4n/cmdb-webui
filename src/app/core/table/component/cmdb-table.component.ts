@@ -38,6 +38,8 @@ export class CmdbTableComponent implements OnInit {
     //接受传递来的id
     @Input()
     tabInfo: string
+    // 模型名字
+    @Input() curModuleName: string = ''
 
     @Input() isUseable: boolean
 
