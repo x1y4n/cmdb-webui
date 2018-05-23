@@ -4,7 +4,7 @@
             <form>
                 <div class="input-group input-group-sm" style="border:none;width: 130%;margin-top: 18px;margin-left: 10px;">
                     <input name="keywords" maxlength="20" [(ngModel)]='keywords' (keyup)='sechIns($event)' type="text" class="form-control input-circle-left"
-                        (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入CI关键字">
+                        (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2" [placeholder]="'请输入'+curModuleName+'关键字'">
                     <span class="input-group-addon input-circle-right">
                         <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
                     </span>
@@ -87,7 +87,7 @@
                 <tr style="cursor:pointer" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row, maintain)">
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input type="checkbox" class="checkboxes" [(ngModel)]='row.select' [disabled]='maintain==1' />
+                            <input type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select' [disabled]='maintain==1' />
                             <span></span>
                         </label>
                     </td>

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode } from '@angular/core';
+import { Component, ViewChild, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -49,6 +49,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //传选中模型id给子
     tabInfos: string = ''
+    // 当前模型名称
+    curModuleName: string = ''
 
     //表格数据
     data: Array<any> = []
@@ -115,6 +117,12 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     isUseable: boolean;
 
     loadingList: number = 0;
+
+    // 是否有选中
+    anySelect: boolean = false
+
+    @ViewChild('pages') pageComponent: any
+
     ngOnInit() {
         this.getTree()
         this.selectPage = 1
@@ -150,13 +158,47 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //分页
     pageChange(selectPage: any) {
-        if (selectPage == undefined) {
-            this.selectPage = 1
+        console.log(this.anySelect)
+        let curP = this.curPage
+        let curThis = this
+        if (curThis.anySelect) {
+            swal({
+                title: '翻页会清空本页勾选项',
+                text: "是否确定翻页？",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                closeOnConfirm: true,
+                closeOnCancel: true
+            },
+                function (isConfirm: any) {
+                    if (isConfirm) {
+                        if (selectPage == undefined) {
+                            curThis.selectPage = 1
+                        } else {
+                            curThis.selectPage = Number(selectPage);
+                        }
+                        curThis.loadingList = 0;
+                        curThis.anySelect = false
+                        curThis.getData()
+                    } else {
+                        curThis.curPage = curP
+                        curThis.selectPage = curP
+                        curThis.pageComponent.currPage = curP
+                    }
+                });
         } else {
-            this.selectPage = Number(selectPage);
+            if (selectPage == undefined) {
+                curThis.selectPage = 1
+            } else {
+                curThis.selectPage = Number(selectPage);
+            }
+            curThis.loadingList = 0;
+            curThis.anySelect = false
+            curThis.getData()
         }
-        this.loadingList = 0;
-        this.getData()
     }
 
 
@@ -187,7 +229,15 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     // this.keywords = ''
                     if (data.data.resultSet.length == 0) {
                         toastr["warning"]('无匹配CI信息', "提示：");
+                        this.totalPage = 1
+                        this.curPage = 1
+                        this.selectPage = 1
+                        this.totalNumber = 0
+                        this.loadingList = 1
+                        this.curModuleName = '当前CI'
+                        return
                     }
+                    this.curModuleName = data.data.resultSet[0].ModuleName
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum
