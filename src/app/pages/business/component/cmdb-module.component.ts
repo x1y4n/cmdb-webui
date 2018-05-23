@@ -8,11 +8,13 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.component'
 import 'rxjs/Observable';
+declare var $: any;
+declare var jQuery: any;
+require('jquery-ui')
 // import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
 // import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component';
 // import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
 
-declare var $: any;
 declare var toastr: any;
 declare var config: any;
 declare var swal: any
@@ -305,6 +307,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.isSuperAdmin = this.CmdbService.getIsAdmin()
         this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
         this.tabHeight = document.documentElement.clientHeight - 160
+        $(document).ready(function() {
+            $('#NewOrEditModalInstance').dialog({
+                autoOpen: false
+            })
+        })
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -2223,8 +2230,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //编辑CI
     editInstance(ins: any) {
-        $('#NewOrEditModalInstance').modal('show')
-        // $('#NewOrEditModalInstance').dialog("open");
+        // $('#NewOrEditModalInstance').modal('show')
+        $('#NewOrEditModalInstance').dialog("open");
         this.getAllModuleInfo(ins.ID)
         this.insFlag = '1'
         this.title = '编辑'

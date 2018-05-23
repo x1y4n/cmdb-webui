@@ -125,8 +125,8 @@ export class CmdbLoginComponent implements OnInit {
                 this.service.getDataByFullUrl(url).subscribe(data => {
                     if (data.code == '000000') {
                         new cookie().setCookie("isAdmin", data.data["isAdmin"], 30, "/");
-                        //跳转 超级管理员到首页 其他人到维护
-                        if (data.data["isAdmin"]) {
+                        //跳转 超级管理员到首页 其他人到维护 30 系统管理20 普通10
+                        if (data.data["isAdmin"] == '30') {
                             let link = ['/main/front-page'];
                             this.router.navigate(link);
                         } else {

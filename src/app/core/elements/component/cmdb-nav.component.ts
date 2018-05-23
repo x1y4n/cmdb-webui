@@ -32,8 +32,8 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     //nav收缩
     navShowOrNot: boolean = true
 
-    //是否超级管理员 1是
-    isAdmin: number = 0
+    //是否超级管理员 30超级 20系统 10普通
+    isAdmin: string
 
     //下部ul样式
     // ulBottom: boolean = true
@@ -61,7 +61,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             for (let i in arrCookie) {
                 let arr = arrCookie[i].split('=')
                 if (arr[0] == 'isAdmin') {
-                    arr[1] == 'true' ? this.isAdmin = 1 : this.isAdmin = 0
+                    this.isAdmin = arr[1]
                 }
             }
             this.tabs = [{
@@ -89,31 +89,31 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 name: '模型管理',
                 // icon:'fa fa-area-chart',
                 link: 'business',
-                show: this.isAdmin == 1 ? true : false
+                show: this.isAdmin == '30' ? true : false
             }
             ]
             this.tabss = [{
                 name: '自动发现',
                 // icon:'fa fa-tv',
                 link: 'auto-main',
-                show: this.isAdmin == 1 ? true : false
+                show: (this.isAdmin == '30' || this.isAdmin == '20') ? true : false
             }, {
                 name: '关系类型管理',
                 // icon:'fa fa-tv',
                 link: 'rela-main',
-                show: this.isAdmin == 1 ? true : false
+                show: this.isAdmin == '30' ? true : false
             },
             {
                 name: '图标管理',
                 // icon:'fa fa-tv',
                 link: 'icon-main',
-                show: this.isAdmin == 1 ? true : false
+                show: this.isAdmin == '30' ? true : false
             },
             {
                 name: '权限管理',
                 // icon:'fa fa-tv',
                 link: 'authority-main',
-                show: this.isAdmin == 1 ? true : false
+                show: this.isAdmin == '30' ? true : false
             },
             {
                 name: '帮助',
