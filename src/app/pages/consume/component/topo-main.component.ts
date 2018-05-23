@@ -427,8 +427,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     thisGroupID: number;
     intoConumeList(id: number, count: number) {
-        this.loadingList = 0;
+        
         if( count !== 0 ) {
+            this.loadingList = 0;
             this.whichSel = 2;
             this.thisGroupID = id;
             localStorage.setItem("groupID", id + '')

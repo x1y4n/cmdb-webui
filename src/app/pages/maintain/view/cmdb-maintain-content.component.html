@@ -261,7 +261,7 @@
                 </div>
               </td>
               <td>
-                  <a href="javascript:;" (click)="getDescription(item.moduleInstanceID, i, item.moduleID)" style="position:relative;">
+                  <a href="javascript:;" (click)="getDescription(item.moduleInstanceID, i, item.moduleID, item.instanceName)" style="position:relative;">
                     <div *ngIf="item.description==null && item.content=='新增实例-审批通过'" style="width:94%;">默认通过</div>
                     <div *ngIf="item.description==null && item.content=='删除实例-不审批'" style="width:94%;">默认通过</div>
                     <div *ngIf="item.description==null && item.content=='新增实例'" style="width:94%;">新增{{item.instanceName}}</div>

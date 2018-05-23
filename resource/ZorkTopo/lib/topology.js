@@ -20,15 +20,15 @@ demo = {};
 var multiSelectImgContex = document.createElement('div');
 
 //根据模型ID获取实例列表
-function getInstanceListByModule(obj,moduleID) {   
+function getInstanceListByModule(obj,moduleID, keyword) {   
     $('.instanceImgUl').remove();
     var pageSize = 10;
-    var instanceList = searchInstanceList(moduleID,1,pageSize);
+    var instanceList = searchInstanceList(moduleID,1,pageSize, keyword);
     var instanceHtml = "<ul style=\"display:none; \" class=\"instanceImgUl\">\n";
     for(var i=0;i<instanceList.length;i++){
         instanceHtml += "<li style=\"list-style: none;\"><a href=\"javascript:;\" style=\"white-space: nowrap; font-size: 14px;\" ><span class=\"instanceImgDiv\" id=\""+moduleID+"_"+instanceList[i].ID+"\" style=\"width:30px;  heigth:30px; display:inline\"></span><span class=\"instanceNameSpan\" style=\"white-space: nowrap;\" wholeName=\""+instanceList[i].名称+"\">"+instanceList[i].名称+"</span></a></li>\n"
     }
-    var instanceNum = searchInstanceList(moduleID,2,pageSize).length;
+    var instanceNum = searchInstanceList(moduleID,2,pageSize, keyword).length;
     if(instanceNum==0)instanceHtml += "</ul>";
     else instanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+")\">加载更多</button></li></ul>";
     $(obj).after(instanceHtml);
@@ -161,7 +161,7 @@ function imgListtoggle(i) {
 }
 
 //分页查询
-function searchInstanceList(moduleID,pageNum,pageSize){
+function searchInstanceList(moduleID,pageNum,pageSize, keyword){
     var instanceList = null;
     if(undefined==pageNum){
         pageNum = 1;
@@ -170,7 +170,7 @@ function searchInstanceList(moduleID,pageNum,pageSize){
         type: 'post',
         xhrFields:{withCredentials:true},
         url: config.webServer+'instance/queryInstance.do',
-        data: {"pageSize":pageSize,"pageNum":pageNum,"moduleID":moduleID},
+        data: {"pageSize":pageSize,"pageNum":pageNum,"moduleID":moduleID,"keyword": keyword},
         async:false,
         success: function (data) {
             if (data.code == "000000") {
@@ -3034,7 +3034,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 16px; letter-spacing: 0.34px;\">图标</div>\n" +
                 "</div>\n" +
                 "<div style=\"margin:20px 0 10px 10px; border: 1px solid rgba(48,59,66,0.6); border-radius:16px !important; width: 250px;height: 32px; padding:0;\">\n" +
-                "\t<input placeholder=\"请输入关键字搜索\" class=\"search-enter\" name=\"keyword\" value=\""+instanceKeyword+"\" \n" +
+                "\t<input placeholder=\"请输入CI关键字搜索\" class=\"search-enter\" name=\"keyword\" value=\""+instanceKeyword+"\" \n" +
                 "\t style=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: 微软雅黑; font-size: 14px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
                 "\t<span> <img class=\"searchModelList\" src=\"../../../../../src/assets/img/ic_search_black_24px.png\" style=\"width: 28px; height: 28px; border: none\" ></span>\n" +
                 "</div>\n"+
@@ -3051,7 +3051,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                     tempHtml +=  "<li><a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span class=\"arrow\"></span><span id=\""+moduleList[i].ParentCategoryName+"_"+moduleList[i].Children[j].CategoryID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].CategoryName+"</span></a>" +
                             "        <ul class=\"sub-menu\">\n";
                     for(var k=0; k < moduleList[i].Children[j].Children.length; k++){
-                        tempHtml +=  "<li><a href=\"javascript:; \" style=\"font-size:14px;\"  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
+                        tempHtml +=  "<li><a href=\"javascript:; \" class='module-name-" +  moduleList[i].Children[j].Children[k].moduleID +"' style=\"font-size:14px;\" \"data_id=" + moduleList[i].Children[j].Children[k].moduleID + "  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
                     }
                     tempHtml += "</ul>\n</li>";
                 }
@@ -3098,15 +3098,36 @@ twaver.Util.ext('TopologyEditor', Object, {
         searchModule(arr)
         function searchModule(arr) {
             if(arr) {
-                var $targetNode = $(".navMenu li").eq(arr[0])
+                var $targetNode = $(".navMenu").children("li").eq(arr[0])
                 $targetNode.addClass("open")
+                $targetNode.find("a ").find(".arrow").addClass("open")
                 $targetNode.find("a").eq(0).addClass("active");
                 $targetNode.find("ul").eq(0).show()
-                var $targetChild = $(".navMenu .open>ul li").eq(arr[1])
+                var $targetChild = $(".navMenu .open>ul").children("li").eq(arr[1])
                 $targetChild.addClass("open");
-                $targetChild.find("a").eq(0).addClass("active");
+                // $targetChild.find("a").find(".arrow").addClass("open")
+                // $targetChild.find("a").eq(0).addClass("active");
                 $targetChild.find("ul").eq(0).show()
             }
+            
+        }
+
+        function queryOpenInstance(element) {
+           if(element && element.length > 0) {
+               var elChildren = element.children("li")
+               for(var i = 0; i < elChildren.length; i++) {
+                   if(elChildren[i].className == "open") {
+                       if($(elChildren[i]).children("ul").length > 0) {
+                           var secChild = $(elChildren[i].children("ul")).children("li")
+                           for(var j = 0; j < secChild.length; j++) {
+                               if(secChild[i].className = "open") {
+                                    // secChild[i]
+                               }
+                           }
+                       }
+                   }
+               }
+           }
         }
 
         function searchInput() {
@@ -3119,7 +3140,10 @@ twaver.Util.ext('TopologyEditor', Object, {
         }
 
         $(".searchModelList")[0].addEventListener('click',function(){
-            searchInput()
+            // searchInput()
+            // var moduleID = $(".module-name-82").data("moduleID")
+            console.log($(".module-name-82")[0])
+            getInstanceListByModule($(".module-name-108")[0], 108, instanceKeyword)
         })             
 
         $(".search-enter").on("keydown", function(e) {
@@ -3135,12 +3159,12 @@ twaver.Util.ext('TopologyEditor', Object, {
             for(var i = 0, len = tabs.length; i < len; i++) {
                 var str = tabs[i].ParentCategoryName
                 var count = str.substr(str.indexOf("(") + 1, 1);
-                if(Number(count) > 0 && tabs[i].Children.length !== 0) {
+                if(Number(count) > 0 && tabs[i].Children.length !== 0 && str.indexOf("业务应用层") > -1) {
                     count1 = i;
                     for(var j = 0; j < tabs[i].Children.length; j++) {
                         var str1 = tabs[i].Children[j].CategoryName
                         var SecCount = str1.substr(str1.indexOf("(") + 1, 1);
-                        if(Number(SecCount) > 0) {
+                        if(Number(SecCount) > 0 && str1.indexOf("应用系统") > -1) {
                             count2 = j
                             return [count1, count2]
                         }

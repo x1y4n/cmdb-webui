@@ -456,7 +456,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
         this.getdata(url, param)
     }
 
-    getDescription(id: any, num: number, moduleID: any) {
+    getDescription(id: any, num: number, moduleID: any, instanceName: string) {
         if (id == null || moduleID == null) {
 
             return false;
@@ -472,7 +472,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
             url = "maintainGroup/getConfigRecordByID.do";
 
         }
-        let param = "moduleID=" + moduleID + "&moduleInstanceID=" + id;
+        let param = "moduleID=" + moduleID + "&moduleInstanceID=" + id + "&instanceName=" + instanceName;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.timelineData = data.data.resultSet;
