@@ -72,8 +72,12 @@ export class CmdbTableComponent implements OnInit {
     @Output()
     filterChange: EventEmitter<any> = new EventEmitter<any>()
 
-    @Output() 
-    maintainToStroe: EventEmitter<any> = new EventEmitter<any> ()
+    @Output()
+    maintainToStroe: EventEmitter<any> = new EventEmitter<any>()
+
+    @Output()
+    anySelect: EventEmitter<any> = new EventEmitter<any>()
+
     //选中的认领id
     selmtID: Array<any> = []
     //所属维护组为多个时
@@ -136,6 +140,7 @@ export class CmdbTableComponent implements OnInit {
             this.mainMDiv = false
             this.selmtID = []
             this.selFilter['name'] = ''
+            // this.anySelect.emit(false)
             let keys = Object.keys(this.ruleIcon)
             for (let key of keys) {
                 this.ruleIcon[key] = 'asc'
@@ -278,12 +283,24 @@ export class CmdbTableComponent implements OnInit {
         if (this.allCheck) {
             for (let datas of this.data) {
                 datas.select = true
+                this.anySelect.emit(true)
             }
         } else {
             for (let datas of this.data) {
                 datas.select = false
+                this.anySelect.emit(false)
             }
         }
+    }
+
+    changeSel() {
+        for (let data of this.data) {
+            if (data.select) {
+                this.anySelect.emit(true)
+                return
+            }
+        }
+        this.anySelect.emit(false)
     }
 
     //点击认领
@@ -410,7 +427,7 @@ export class CmdbTableComponent implements OnInit {
             this.keyChange.emit(this.keywords)
         }
     }
-    
-   
+
+
 
 }

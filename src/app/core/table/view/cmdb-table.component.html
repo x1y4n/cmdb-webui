@@ -87,7 +87,7 @@
                 <tr style="cursor:pointer" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row, maintain)">
                     <td>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input type="checkbox" class="checkboxes" [(ngModel)]='row.select' [disabled]='maintain==1' />
+                            <input type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select' [disabled]='maintain==1' />
                             <span></span>
                         </label>
                     </td>

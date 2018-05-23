@@ -31,7 +31,8 @@
                                         <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
                                         <span class="title">{{tab1.ParentCategoryName}}</span>
                                         <!-- <span class="arrow"></span> -->
-                                        <i [class]="(selectParID == tab1.ParentCategoryID && ulShowF1==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:0;font-size:16px;color:#a6adb6;" aria-hidden="true"></i>
+                                        <i [class]="(selectParID == tab1.ParentCategoryID && ulShowF1==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:0;font-size:16px;color:#a6adb6;"
+                                            aria-hidden="true"></i>
                                     </a>
                                     <!--tab2第二层-->
                                     <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
@@ -41,7 +42,8 @@
                                                 <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
                                                 <span class="title">{{tab2.CategoryName}}</span>
                                                 <!-- <span class="arrow"></span> -->
-                                                <i [class]="(selectCateID == tab2.CategoryID && ulShowF2==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:15px;font-size:16px;color:#a6adb6;" aria-hidden="true"></i>
+                                                <i [class]="(selectCateID == tab2.CategoryID && ulShowF2==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:15px;font-size:16px;color:#a6adb6;"
+                                                    aria-hidden="true"></i>
                                             </a>
                                             <!--tab3第三层-->
                                             <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
@@ -65,9 +67,11 @@
             </div>
         </div>
         <div class="divShadow" style="float:left;width: 73%;height: 97%;overflow-y:auto;margin-top: 20px;margin-left: 4px;">
-          
-            <cmdb-table [loadingList]="loadingList" (uploadFlag)='uploadFlag($event)' [isUseable]="isUseable" (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)'
-                (selTitChange)='selTitChange($event)' (filterChange)='filterChange($event)' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>            <zork-paging [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage' [currPage]='curPage'
+
+            <cmdb-table [loadingList]="loadingList" (uploadFlag)='uploadFlag($event)' [isUseable]="isUseable" (showDetail)='showDetail($event)'
+                (maintChange)='maintChange($event)' (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)' (filterChange)='filterChange($event)'
+                (anySelect)='anySelect=$event' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
+            <zork-paging #pages [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage' [currPage]='curPage'
                 (change)='pageChange($event)'></zork-paging>
         </div>
     </div>
@@ -210,9 +214,10 @@
                         <span style="font-size: medium;font-weight: 600;display:inline-block;margin-right:10px;margin-left:10px " (click)='attrOrRela=0'>
                             动态</span>
                         <div *ngIf='selRow["所属维护组"]==null||selRow["所属维护组"]==""' style="position:  absolute;top: 0px;right:  10px;" (mouseleave)='mainMDiv=false'>
-                            <button *ngIf="isUseable" style="float:right;margin: 10px;" type="button" [class]="isMaintain?'cancel-btn':'new-btn'" (click)='maintain()'> 认领 </button>
+                            <button *ngIf="isUseable" style="float:right;margin: 10px;" type="button" [class]="isMaintain?'cancel-btn':'new-btn'" (click)='maintain()'>
+                                认领 </button>
                             <button *ngIf="!isUseable" style="float:right;margin: 10px;cursor:not-allowed" type="button" class="cancel-btn"> 认领 </button>
-                                     <!--认领时选择所属维护圈-->
+                            <!--认领时选择所属维护圈-->
                             <div *ngIf='mainMDiv' class="mainM-div">
                                 <ul style="padding:0px;margin-bottom: 0px;text-align:  center;" id="mainM">
                                     <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
