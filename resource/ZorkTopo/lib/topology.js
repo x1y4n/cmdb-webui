@@ -218,7 +218,7 @@ function searchInstanceList(moduleID,pageNum,pageSize, keyword){
         type: 'post',
         xhrFields:{withCredentials:true},
         url: config.webServer+'instance/queryInstance.do',
-        data: {"pageSize":pageSize,"pageNum":pageNum,"moduleID":moduleID,"keyword": keyword},
+        data: {"pageSize":pageSize,"pageNum":pageNum,"moduleID":moduleID,"instanceName": keyword},
         async:false,
         success: function (data) {
             if (data.code == "000000") {

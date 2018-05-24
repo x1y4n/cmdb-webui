@@ -214,7 +214,7 @@
                         <span style="font-size: medium;font-weight: 600;display:inline-block;margin-right:10px;margin-left:10px " (click)='attrOrRela=0'>
                             动态</span>
                         <div *ngIf='selRow["所属维护组"]==null||selRow["所属维护组"]==""' style="position:  absolute;top: 0px;right:  10px;" (mouseleave)='mainMDiv=false'>
-                            <button *ngIf="isUseable" style="float:right;margin: 10px;" type="button" [class]="isMaintain?'cancel-btn':'new-btn'" (click)='maintain()'>
+                            <button *ngIf="isUseable" style="float:right;margin: 10px;" type="button" [style.cursor]="isMaintain==1?'not-allowed':'default'" [class]="isMaintain==1?'cancel-btn':'new-btn'" (click)='isMaintain? "": maintain()'>
                                 认领 </button>
                             <button *ngIf="!isUseable" style="float:right;margin: 10px;cursor:not-allowed" type="button" class="cancel-btn"> 认领 </button>
                             <!--认领时选择所属维护圈-->
