@@ -348,18 +348,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         })
 
-        // 初始化dialog
-        let curThis = this
-        setTimeout(() => {
-            curThis.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
-                autoOpen: false,
-                height: 500,
-                width: 500,
-                modal: 0,
-                draggable: !0,
-                resizable: !0
-            })
-        }, 100);
+
     }
 
     // 表格名称长度
@@ -439,6 +428,19 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else if (this.tabInfos == '' || this.tabInfos == undefined || !this.tabInfos) {
             this.isOninit = 1
         }
+
+        // 初始化dialog
+        let curThis = this
+        setTimeout(() => {
+            curThis.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
+                autoOpen: false,
+                height: 500,
+                width: 500,
+                modal: 0,
+                draggable: !0,
+                resizable: !0
+            })
+        }, 100);
     }
 
 
