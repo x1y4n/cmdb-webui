@@ -300,6 +300,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     // dialog
     NewOrEditModalInstance: any
+    relaDetail: any
 
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
@@ -433,6 +434,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let curThis = this
         setTimeout(() => {
             curThis.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
+                autoOpen: false,
+                height: 500,
+                width: 500,
+                modal: 0,
+                draggable: !0,
+                resizable: !0
+            })
+            curThis.relaDetail = $('#relaDetail').dialog({
                 autoOpen: false,
                 height: 500,
                 width: 500,
@@ -2304,7 +2313,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         if (data['code'] == '000000') {
                             swal("删除CI成功", "", "success");
                             curThis.instanceChange.emit(Math.random())
-                            $('#NewOrEditModalInstance').modal('hide')
+                            // $('#NewOrEditModalInstance').modal('hide')
+                            curThis.NewOrEditModalInstance.dialog("close");
+
                             if (curP == 1) {
                                 curThis.curPage = 1
                                 curThis.pageChange(1)
@@ -2385,8 +2396,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         // this.getSelIns(data)
         this.insAttrData = data
         this.getNextAttrData(data.private_ralationshipModuleID)
-        $('#NewOrEditModalInstance').modal('hide')
-        $('#relaDetail').modal('show')
+        // $('#NewOrEditModalInstance').modal('hide')
+        // $('#relaDetail').modal('show')
+        this.relaDetail.dialog('open')
         this.getInsInfo(param)
         this.getRelaGroupSel(data.private_ralationshipModuleID)
         this.insOrder.push(param)
