@@ -1,0 +1,109 @@
+import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output } from '@angular/core';
+import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
+import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { Observable } from 'rxjs/Observable';
+import { Router, ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs/Subscription';
+declare var toastr: any;
+declare var config: any;
+declare var swal: any;
+
+
+@Component({
+    selector: 'public',
+    templateUrl: './../view/public.component.html',
+    styleUrls: ['../view/style.css']
+})
+export class PublicComponent implements OnInit, OnChanges {
+    //页面的高度自适应
+    pageHeight: number
+    tabHeight: number
+
+    // 查询关键字
+    keyword: string = ''
+
+    // 结果
+    result: Array<any> = []
+
+    // 分页
+    curPage: number = 1
+    totalPage: number = 1
+    pageLength: number = 20
+    selectPage: number = 1
+    totalNumber: number = 1
+
+
+
+    constructor(
+        private CmdbService: CmdbService,
+        private router: Router,
+        private route: ActivatedRoute
+    ) { }
+
+    ngOnInit() {
+        this.pageHeight = document.documentElement.clientHeight - 105
+        this.tabHeight = document.documentElement.clientHeight - 145
+
+        // 页面监听
+        Observable.fromEvent(window, 'resize')
+            .debounceTime(100) // 以免频繁处理
+            .subscribe((event) => {
+                // 这里处理页面变化时的操作
+                this.pageHeight = document.documentElement.clientHeight - 105
+                this.tabHeight = document.documentElement.clientHeight - 145
+                // console.log(this.pageHeight);
+            });
+        toastr.options = {
+            "closeButton": true,
+            "debug": true,
+            "positionClass": "toast-bottom-right",
+            "onclick": null,
+            "showDuration": "1000",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+        this.route.queryParams.subscribe(keywords => {
+            console.log(keywords.keywords)
+            this.keyword = keywords.keywords
+            this.queryES()
+        })
+
+    }
+
+    // 全局搜索查询
+    queryES() {
+        let url = 'es/search.do?'
+        let params = 'queryItem=' + this.keyword + '&pageNum=' + this.selectPage + '&pageSize=' + this.pageLength
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data.code == '000000') {
+                this.result = data.data.resultSet
+                this.totalPage = data.data.pageCount
+                this.curPage = data.data.pageNum
+                this.totalNumber = data.data.resultCount
+            }
+        })
+    }
+
+    // 分页
+    pageChange(selectPage: any) {
+        if (selectPage != undefined && Number(selectPage) != this.selectPage) {
+            this.selectPage = Number(selectPage);
+            this.queryES()
+
+        }
+    }
+    //获取每一个结果的key
+    getKey(res: any) {
+        return Object.keys(res)
+    }
+
+    ngOnChanges() {
+
+    }
+
+}

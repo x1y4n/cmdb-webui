@@ -1,0 +1,18 @@
+<div class="portlet-body" [style.height.px]="pageHeight" style="float: right;width: 83%;margin-bottom: 0px;margin-right: 24px;height: 727px;position:  relative;top: 36px;">
+    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;margin-bottom:24px;background-color: white">
+        <div class="nav-top-font2"> 查询结果页</div>
+    </div>
+    <div class="tab-content" style="box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);height: 89%;background-color: white;padding: 50px;">
+        <ul style="height:97%;overflow:auto">
+            <li class="outer-li" *ngFor='let res of result'>
+                <ul>
+                    <li class='inner-li' ngFor='let keys of getKey(res)'>
+                        {{keys}}:{{res[keys]}}
+                    </li>
+                </ul>
+            </li>
+        </ul>
+        <zork-paging [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage' [currPage]='curPage'
+            (change)='pageChange($event)'></zork-paging>
+    </div>
+</div>

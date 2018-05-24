@@ -11,7 +11,7 @@ import 'rxjs/Observable';
 declare var $: any;
 declare var jQuery: any;
 // require('jquery-ui')
-// import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
+import 'jquery-ui'
 // import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component';
 // import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
 
@@ -298,6 +298,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     @ViewChild('pages') pageComponent: any
 
+    // dialog
+    NewOrEditModalInstance: any
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -308,7 +311,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
         this.tabHeight = document.documentElement.clientHeight - 160
 
-    
+        // this.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
+        //     autoOpen: false
+        // })
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -343,7 +348,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         })
 
-
+        // 初始化dialog
+        let curThis = this
+        setTimeout(() => {
+            curThis.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
+                autoOpen: false,
+                height: 500,
+                width: 500,
+                modal: 0,
+                draggable: !0,
+                resizable: !0
+            })
+        }, 100);
     }
 
     // 表格名称长度
@@ -2227,8 +2243,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //编辑CI
     editInstance(ins: any) {
-        $('#NewOrEditModalInstance').modal('show')
-        // $('#NewOrEditModalInstance').dialog("open");
+        // $('#NewOrEditModalInstance').modal('show')
+        this.NewOrEditModalInstance.dialog("open");
         this.getAllModuleInfo(ins.ID)
         this.insFlag = '1'
         this.title = '编辑'
