@@ -20,7 +20,7 @@ demo = {};
 var multiSelectImgContex = document.createElement('div');
 
 //根据模型ID获取实例列表
-function getInstanceListByModule(obj,moduleID, keyword) {   
+function getInstanceListByModule(obj,moduleID, keyword, bool) {   
     $('.instanceImgUl').remove();
     var pageSize = 10;
     var instanceList = searchInstanceList(moduleID,1,pageSize, keyword);
@@ -30,13 +30,26 @@ function getInstanceListByModule(obj,moduleID, keyword) {
     }
     var instanceNum = searchInstanceList(moduleID,2,pageSize, keyword).length;
     if(instanceNum==0)instanceHtml += "</ul>";
-    else instanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+")\">加载更多</button></li></ul>";
+    else instanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+",'"+ keyword+"')\">加载更多</button></li></ul>";
     $(obj).after(instanceHtml);
     for(var j=0;j<instanceList.length;j++){
         demo.Util.addDraggableButton(document.getElementById(moduleID+"_"+instanceList[j].ID),instanceList[j].名称,instanceList[j].imagePath, 'demo.Img');	
     }
     $(".instanceImgUl").find("a").css("font-size", "14px");
-    navToggle(obj);
+    if(bool) {
+        // navToggle(obj);
+        var parent = $(obj).parent().parent();//获取当前页签的父级的父级
+        var labeul =$(obj).parent("li").find(">ul")	 
+            //展开未展开
+        parent.find('ul').slideUp(300);
+        parent.find("li").removeClass("open")
+        parent.find('li a').removeClass("active").find(".arrow").removeClass("open")
+        $(obj).parent("li").addClass("open").find(labeul).slideDown(300);
+        $(obj).addClass("active").find(".arrow").addClass("open")
+        
+    }else {
+        navToggle(obj)
+    }
     autoCalLength();
     $('#leftPane').parent().on('mouseup',function(){
         autoCalLength();
@@ -45,15 +58,15 @@ function getInstanceListByModule(obj,moduleID, keyword) {
 }
 
 //显示更多实例
-function showMoreList(moduleID,pageSize) {
+function showMoreList(moduleID,pageSize, keyword) {
     var currentCount = $('.instanceImgUl').children().length-1;
-    var addInstanceList = searchInstanceList(moduleID,currentCount/pageSize+1,pageSize);
+    var addInstanceList = searchInstanceList(moduleID,currentCount/pageSize+1,pageSize, keyword);
     var addInstanceHtml = "";
     for(var i=0;i<addInstanceList.length;i++){
         addInstanceHtml += "<li style=\"list-style: none;\"><a href=\"javascript:;\" style=\"white-space: nowrap;\" ><span class=\"instanceImgDiv\" id=\""+moduleID+"_"+addInstanceList[i].ID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span class=\"instanceNameSpan\" style=\"white-space: nowrap;\" wholeName=\""+addInstanceList[i].名称+"\">"+addInstanceList[i].名称+"</span></a></li>\n"
     }
-    var addInstanceNum = searchInstanceList(moduleID,currentCount/pageSize+2,pageSize).length;
-    if(addInstanceNum!=0)addInstanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+")\">加载更多</button></li>"
+    var addInstanceNum = searchInstanceList(moduleID,currentCount/pageSize+2,pageSize, keyword).length;
+    if(addInstanceNum!=0)addInstanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+", '" + keyword +"')\">加载更多</button></li>"
     $('.showMoreList').parent().remove();
     $('.instanceImgUl').append(addInstanceHtml);
     for(var j=0;j<addInstanceList.length;j++){
@@ -73,6 +86,41 @@ function showMoreListStyle() {
         $(this).css('color','#ABB1B7');
     })
 }
+
+//寻找到模型的元素
+function queryOpenInstance(element) {
+    if(element && element.length > 0) {
+        var elChildren = element.children("li")
+        for(var i = 0; i < elChildren.length; i++) {
+            if(elChildren[i].className == "open") {
+                if($(elChildren[i]).children("ul").length > 0) {
+                    var secChild = $(elChildren[i]).children("ul").children("li")
+                    for(var j = 0; j < secChild.length; j++) {
+                        if(secChild[j].className = "open") {
+                             // console.log(secChild[j])
+                             var thChild = $(secChild[j]).children("ul").children("li")
+                             var obj = {}
+                             var nodeA 
+                             for(var k = 0; k < thChild.length; k++) {
+                                 if(thChild[k].className == 'open') {
+                                    
+                                     obj.element = $(thChild[k]).children("a")[0]
+                                     nodeA = $(thChild[k]).children("a")[0]
+                                     obj.moduleID = $(nodeA).data("id")
+                                     return obj
+                                 }
+                             }
+                             obj.element = $(thChild[0]).children("a")[0]
+                             nodeA = $(thChild[0]).children("a")[0]
+                             obj.moduleID = $(nodeA).data("id")
+                             return obj
+                        }
+                    }
+                }
+            }
+        }
+    }
+ }
 
 //改变工具栏下拉菜单背景颜色
 function changeBackgroundColor(obj) {
@@ -170,7 +218,7 @@ function searchInstanceList(moduleID,pageNum,pageSize, keyword){
         type: 'post',
         xhrFields:{withCredentials:true},
         url: config.webServer+'instance/queryInstance.do',
-        data: {"pageSize":pageSize,"pageNum":pageNum,"moduleID":moduleID,"keyword": keyword},
+        data: {"pageSize":pageSize,"pageNum":pageNum,"moduleID":moduleID,"instanceName": keyword},
         async:false,
         success: function (data) {
             if (data.code == "000000") {
@@ -3051,7 +3099,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                     tempHtml +=  "<li><a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span class=\"arrow\"></span><span id=\""+moduleList[i].ParentCategoryName+"_"+moduleList[i].Children[j].CategoryID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].CategoryName+"</span></a>" +
                             "        <ul class=\"sub-menu\">\n";
                     for(var k=0; k < moduleList[i].Children[j].Children.length; k++){
-                        tempHtml +=  "<li><a href=\"javascript:; \" class='module-name-" +  moduleList[i].Children[j].Children[k].moduleID +"' style=\"font-size:14px;\" \"data_id=" + moduleList[i].Children[j].Children[k].moduleID + "  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
+                        tempHtml +=  "<li><a href=\"javascript:; \" class='module-name-" +  moduleList[i].Children[j].Children[k].moduleID +"' style=\"font-size:14px;\" data-id=" + moduleList[i].Children[j].Children[k].moduleID + "  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
                     }
                     tempHtml += "</ul>\n</li>";
                 }
@@ -3112,23 +3160,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             
         }
 
-        function queryOpenInstance(element) {
-           if(element && element.length > 0) {
-               var elChildren = element.children("li")
-               for(var i = 0; i < elChildren.length; i++) {
-                   if(elChildren[i].className == "open") {
-                       if($(elChildren[i]).children("ul").length > 0) {
-                           var secChild = $(elChildren[i].children("ul")).children("li")
-                           for(var j = 0; j < secChild.length; j++) {
-                               if(secChild[i].className = "open") {
-                                    // secChild[i]
-                               }
-                           }
-                       }
-                   }
-               }
-           }
-        }
+        
 
         function searchInput() {
             var tabNumber = 0;
@@ -3139,16 +3171,18 @@ twaver.Util.ext('TopologyEditor', Object, {
             self.refreshTree(keyword, tabNumber);
         }
 
-        $(".searchModelList")[0].addEventListener('click',function(){
+        $(".searchModelList")[0].addEventListener('click',function(e){
             // searchInput()
-            // var moduleID = $(".module-name-82").data("moduleID")
-            console.log($(".module-name-82")[0])
-            getInstanceListByModule($(".module-name-108")[0], 108, instanceKeyword)
+
+            
         })             
 
         $(".search-enter").on("keydown", function(e) {
             if(e.keyCode == 13) {
-                searchInput()
+                var keyword = $(".search-enter").val()
+                var obj = queryOpenInstance($(".navMenu"))
+
+                getInstanceListByModule(obj.element, obj.moduleID, keyword, true)
             }
         })
         this.changeTab(tabNumber);

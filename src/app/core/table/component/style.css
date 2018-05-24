@@ -59,7 +59,7 @@ th {
 
 td {
     min-width: 100px;
-    max-width: 100px;
+    /* max-width: 100px; */
     text-align: center;
     word-break: keep-all;
     white-space: nowrap;
