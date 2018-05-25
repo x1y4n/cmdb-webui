@@ -435,16 +435,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         setTimeout(() => {
             curThis.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
                 autoOpen: false,
-                height: 500,
-                width: 700,
+                height: 700,
+                width: 1000,
                 modal: 0,
                 draggable: !0,
                 resizable: !0
             })
             curThis.relaDetail = $('#relaDetail').dialog({
                 autoOpen: false,
-                height: 500,
-                width: 500,
+                height: 700,
+                width: 1000,
                 modal: 0,
                 draggable: !0,
                 resizable: !0
@@ -2245,7 +2245,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     swal("保存成功", "", "success");
-                    $('#NewOrEditModalInstance').modal('hide')
+                    // $('#NewOrEditModalInstance').modal('hide')
+                    this.NewOrEditModalInstance.dialog('close')                    
                     // this.instanceChange.emit(Math.random())
                     this.showDatas()
                     this.curPage = curP
