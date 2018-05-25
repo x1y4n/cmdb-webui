@@ -197,7 +197,7 @@
                 </form>
                 <div class="caption" style="font-size:14px;float:right">
                     <div class="actions">
-                        <a class="new-btn btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)="newModalInstance()">
+                        <a class="new-btn btn" (click)="newModalInstance()">
                             新增
                         </a>
                         <a class="delete-btn btn" style="background-color:red" (click)="deleteInsByCheck()">
@@ -851,8 +851,8 @@
         <div>
             <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance()' style="background-color:red">
                 删除 </button>
-            <button type="button" class="cancel-btn " data-dismiss="modal"> 取消 </button>
-            <button type="submit" value="Submit" class="new-btn" data-dismiss="modal" (click)='saveInstance() '> 保存 </button>
+            <button type="button" class="cancel-btn " (click)='cancelInstance() '> 取消 </button>
+            <button type="submit" value="Submit" class="new-btn" (click)='saveInstance() '> 保存 </button>
         </div>
         <!-- </div> -->
         <!-- </div> -->
