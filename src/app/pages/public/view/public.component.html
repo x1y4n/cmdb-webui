@@ -6,7 +6,7 @@
         <ul style="height:97%;overflow:auto">
             <li class="outer-li" *ngFor='let res of result'>
                 <ul>
-                    <li class='inner-li' ngFor='let keys of getKey(res)'>
+                    <li class='inner-li' *ngFor='let keys of res|keysPipe'>
                         {{keys}}:{{res[keys]}}
                     </li>
                 </ul>

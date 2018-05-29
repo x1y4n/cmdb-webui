@@ -4,6 +4,7 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Observable } from 'rxjs/Observable';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
+import { keysPipe } from '../public.pipe'
 declare var toastr: any;
 declare var config: any;
 declare var swal: any;
@@ -97,10 +98,7 @@ export class PublicComponent implements OnInit, OnChanges {
 
         }
     }
-    //获取每一个结果的key
-    getKey(res: any) {
-        return Object.keys(res)
-    }
+
 
     ngOnChanges() {
 
