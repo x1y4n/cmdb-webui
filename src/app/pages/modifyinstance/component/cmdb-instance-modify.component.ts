@@ -92,14 +92,16 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
 
     marginBottom:number;
     ngOnInit() {
-        // console.log("初始化",this.editModuleIns)
+        console.log("初始化",this.editModuleIns)
         this.changeNewModInsFlag(1)
 
         
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        console.log(this.selectedInstanceID)
+        console.log("初始化", this.editModuleIns)
+        // if(this.)
+        this.editModuleIns = this.editModuleIns || {}
         if(this.isEdit){
             if(this.selectedInstanceID != -1){
                 this.title = '编辑';

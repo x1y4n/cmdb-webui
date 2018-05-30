@@ -297,7 +297,7 @@
                               <div *ngIf="data.description==''" style="text-align:left;">
                                 无
                               </div>
-                              <div *ngIf="data.description!==''">
+                              <div *ngIf="data.description!=='' && data.description!==null ">
                                   <div *ngFor="let item of data.description.split('，')" style="text-align: left; ">
                                       <ng-container *ngIf="item">
                                         {{item.split("由").join("：")}}

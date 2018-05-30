@@ -472,7 +472,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
             url = "maintainGroup/getConfigRecordByID.do";
 
         }
-        let param = "moduleID=" + moduleID + "&moduleInstanceID=" + id + "&instanceName=" + instanceName;
+        let param = "moduleID=" + moduleID + "&moduleInstanceID=" + id + "&instanceName=" + instanceName + "&pageSize=9999";
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.timelineData = data.data.resultSet;

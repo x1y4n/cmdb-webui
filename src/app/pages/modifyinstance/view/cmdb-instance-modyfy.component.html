@@ -1,15 +1,17 @@
 <!--新建编辑模型实例-->
 <!-- <div class="modal-dialog" role="document"> -->
-    <div class="modal-content" style="width: 800px;height:700px;position: relative;left: -100px;">
-        <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+    <div *ngIf="editModuleIns!==undefined" style="width: 100%;height:100%;position: relative;left: 0px;">
+    <!-- <div style="width: 1100px;height:100%;position: relative;left: -190px;"> -->
+        <!-- <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
             <button type="button" class="close" (click)="removeInsOrder()" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
             </button>
             <h4 class="modal-title">{{title}}{{editModuleIns.name2}}({{editModuleIns.moduleName}})</h4>
-        </div>
-        <div class="modal-body" style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
+        </div> -->
+        <div  style="height:93%;width:100%;overflow: auto;background-color: #F6F6F6;">
+        <!-- <div  style="height:640px;width:100%;background-color: #F6F6F6;"> -->
             <form>
-                <div style="height: 40px; margin-bottom: 24px;background: #FFFFFF;box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10)">
+                <div style="height: 40px; margin-bottom: 0px;background: #FFFFFF;box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10)">
                     <span (click)='changeNewModInsFlag(1)' class="ins-modal-span" [ngClass]="{'selRelaIns':newModInsFlag==1}"> 基本属性 </span>
                     <ng-container *ngFor='let relaTab of allRelaGroup '>
                         <span *ngIf='relaTab.ralationshipGroupName!="基础关系"' class="ins-modal-span" (click)='newModInsFlag=relaTab.ralationshipGroupID'
@@ -21,10 +23,11 @@
                     </span>
                 </div>
                 <div style="clear: both; "></div>
-                <div style="overflow-y:auto;height:500px">
+                <div style="overflow-y:auto;height:93%">
+                <!-- <div style="overflow-y:auto;height:600px"> -->
                     <ng-container *ngIf='newModInsFlag==1'>
                         <ng-container *ngFor="let gp of attrGroup">
-                            <details open *ngIf="gp.attributesGroupName=='基础属性'" style="margin-bottom: 24px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
+                            <details open *ngIf="gp.attributesGroupName=='基础属性'" style="margin-bottom: 0px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
                                 <summary (click)="sildeDown()" style="font-size: medium;outline: none" class="legends">基础属性</summary>
                                 <div *ngIf='isCurrentInstance && gp.editable && isEdit' style="padding-bottom:10px;">
                                     <ng-container *ngFor='let row of this.data'>
@@ -137,7 +140,7 @@
                                 
                             </details>
                         </ng-container>
-                        <details open  style="margin-bottom: 24px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
+                        <details open  style="margin-bottom: 0px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
                             <summary style="font-size: medium;outline: none" class="legends">基础关系</summary>
                             <div style="padding-bottom:20px;">
                                 <ng-container *ngFor="let relaTab of allRelaGroup">
@@ -158,7 +161,7 @@
                             
                         </details>
                         <ng-container *ngFor="let gp of attrGroup">
-                            <details open *ngIf="gp.attributesGroupName!=='基础属性'" style="margin-bottom: 24px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
+                            <details open *ngIf="gp.attributesGroupName!=='基础属性'" style="margin-bottom: 0px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
                                 <summary style="font-size: medium;outline: none" class="legends">{{gp.attributesGroupName}}</summary>
                                 <div *ngIf='isCurrentInstance && gp.editable && isEdit' style="padding-bottom:10px;">
                                     <ng-container *ngFor='let row of this.data'>
@@ -291,7 +294,7 @@
                 </div>
             </form>
         </div>
-        <div class="modal-footer">
+        <div class="modal-footer"  style="background-color:#fff">
 
             <button *ngIf='isCurrentInstance && isEdit' type="submit" value="Submit" data-dismiss="modal" class="new-btn" (click)='saveInstance()'> 保存 </button>
             <button *ngIf='isCurrentInstance && isEdit' type="button" class="cancel-btn" data-dismiss="modal" (click)='removeInsOrder()'>

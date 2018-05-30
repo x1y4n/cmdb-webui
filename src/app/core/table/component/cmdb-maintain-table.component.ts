@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, SimpleChanges } from '@angular/core';
+import { Component, ViewChild, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, SimpleChanges } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -159,7 +159,13 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     exportLoading: number = 0;
 
+    // dialog
+    NewOrEditModalInstance: any
+    relaDetail: any;
 
+    loadDetail: boolean = true;
+
+    @ViewChild('pages') pageComponent: any
     modalWidth: number;
     topologyEditor = new TopologyEditor();
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -167,11 +173,29 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     ngOnInit() {
-        
+
         console.log(this.selName)
         $('#select2-single').select2({
             width: '100%'
         })
+
+
+        // 初始化dialog
+        if ($('#NewOrEditMaintainInstance').length !== 0) {
+            let curThis = this
+            setTimeout(() => {
+                let screenWidth = document.body.offsetWidth
+                curThis.NewOrEditModalInstance = $('#NewOrEditMaintainInstance').dialog({
+                    autoOpen: false,
+                    height: 600,
+                    width: screenWidth * 0.8,
+                    modal: 0,
+                    draggable: !0,
+                    resizable: !0
+                })
+
+            }, 300);
+        }
     }
 
 
@@ -209,6 +233,8 @@ export class CmdbMaintainTableComponent implements OnInit {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+
+
     }
 
     getStyle(name: string) {
@@ -222,7 +248,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             }
         }
     }
-  
+
     //查询当前维护组对应模型下的所有实例数据
     getInstanceListByGroupID() {
         if (this.tabInfo && this.tabInfo != '') {
@@ -237,16 +263,21 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     this.getAllRow();
+                    if (!!this.NewOrEditModalInstance) {
+                        this.NewOrEditModalInstance.dialog("close");
+
+                    }
                     this.selectedData = []
                     this.totalPage = data['data'].pageCount
+                    this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
-                    if(data.data.resultSet.length == 0) {
+                    if (data.data.resultSet.length == 0) {
                         this.exlName = ""
-                    }else {
+                    } else {
                         this.exlName = data.data.resultSet[0]['配置类型']
                     }
-                    
+
                     this.data = data['data']['resultSet']
                     if (this.data.length > 0) {
                         for (let i in this.data) {
@@ -542,17 +573,56 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.getInstanceListByGroupID()
     }
     //分页
+    curPage: number = 1;
     pageChange(selectPage: any) {
-
-        this.selectedInstanceList = [];
-        this.selmtID = [];
-        if (selectPage == undefined) {
-            this.selectPage = 1
+        console.log(this.selectPage)
+        let ngthis = this;
+        let curP = this.curPage
+        let anySelect = this.selectedData.filter(v => {
+            return v.checked
+        })
+        if (anySelect.length > 0) {
+            swal({
+                title: '翻页会清空本页勾选项',
+                text: "是否确定翻页？",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                closeOnConfirm: true,
+                closeOnCancel: true
+            }, function (isConfirm: any) {
+                if (isConfirm) {
+                    ngthis.selectedInstanceList = [];
+                    ngthis.selmtID = [];
+                    if (selectPage == undefined) {
+                        ngthis.selectPage = 1
+                    } else {
+                        ngthis.selectPage = Number(selectPage);
+                    }
+                    ngthis.getInstanceListByGroupID();
+                    ngthis.selectAll = false;
+                } else {
+                    ngthis.curPage = curP
+                    ngthis.selectPage = curP
+                    ngthis.pageComponent.currPage = curP;
+                    // console.log(ngthis.pageComponent)
+                }
+            })
         } else {
-            this.selectPage = Number(selectPage);
+            ngthis.selectedInstanceList = [];
+            ngthis.selmtID = [];
+            if (selectPage == undefined) {
+                ngthis.selectPage = 1
+            } else {
+                ngthis.selectPage = Number(selectPage);
+            }
+            ngthis.getInstanceListByGroupID();
+            ngthis.selectAll = false;
         }
-        this.getInstanceListByGroupID();
-        this.selectAll = false;
+
+
     }
     //取得所有表头给子组件
     getAllRow() {
@@ -683,10 +753,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     checked: boolean = false;
     //移交选中的row
     checkRow(instanceID: any, i: number) {
-        // this.checked = !this.checked;
         this.selmtIDs(instanceID, i)
-        // console.log(this.selmtID, instanceID)
-        console.log("单行是你", instanceID, i)
+        console.log(this.selectedData)
     }
 
     selectAll: boolean = false;
@@ -842,9 +910,9 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 var imagePath = data.data.resultSet[0].imagePath
-            
-                var topoJson = {"id":moduleID + "_" + instanceID,"level":0,"parent":'',"image":imagePath,"state":"0","element":"node","name":data.data.resultSet[0].name2}
-                this.topoGraphSelected = {"consumeGraphID":"moduleRelationshipDiv","type":"viewModule","topologyJson":topoJson,"moduleOrInstance":"module"}                // this.CmdbService.getDataByFullUrl(url).subscribe()
+
+                var topoJson = { "id": moduleID + "_" + instanceID, "level": 0, "parent": '', "image": imagePath, "state": "0", "element": "node", "name": data.data.resultSet[0].name2 }
+                this.topoGraphSelected = { "consumeGraphID": "moduleRelationshipDiv", "type": "viewModule", "topologyJson": topoJson, "moduleOrInstance": "module" }                // this.CmdbService.getDataByFullUrl(url).subscribe()
                 $.ajax({
                     type: 'POST',
                     xhrFields: { withCredentials: true },
@@ -852,14 +920,14 @@ export class CmdbMaintainTableComponent implements OnInit {
                     data: { "moduleID": moduleID, "instanceID": instanceID, "num": 1, "derection": "all" },
                     success: function (data: any) {
                         if (data.code == "000000") {
-                            for(var i = 0; i < data.data.length; i++) {
-                                if(data.data[i].id == null || data.data[i].name == null ) {
-                                    if(data.data[i].node == "link") {
-                                        if(data.data[i].to == null ) {
+                            for (var i = 0; i < data.data.length; i++) {
+                                if (data.data[i].id == null || data.data[i].name == null) {
+                                    if (data.data[i].node == "link") {
+                                        if (data.data[i].to == null) {
                                             data.data = []
                                         }
                                     }
-                                    data.data=[]
+                                    data.data = []
                                 }
                             }
                             let returnJson = data.data;
@@ -867,7 +935,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                             ngthis.topoGraphSelected = { "consumeGraphID": "moduleRelationshipDiv", "type": "viewModule", "topologyJson": returnJson, "moduleOrInstance": "module" };
                         }
                     },
-                    complete: function() {
+                    complete: function () {
                         ngthis.loadingList = 1
                     },
                     dataType: 'json'
@@ -879,21 +947,18 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //新增、编辑、查看实例
     editInstance(index: number) {
-        
+        this.NewOrEditModalInstance.dialog("open");
         if (index != -1) {
             this.selectedInstanceID = this.data[index].ModuleInstanceID;
         } else {
             this.selectedInstanceID = -1;
         }
         this.isEdit = true;
-        setTimeout(function() {
-            $("#NewOrEditModalInstance").modal("show")
-        }, 100)
+        // setTimeout(function() {
+        //     $("#NewOrEditModalInstance").modal("show")
+        // }, 100)
 
-        // var url = "http://localhostdist/#/main/maintain?maintainGroupID=101&instanceID=2323"
-        // window.open(url)
-        // console.log(window.location.href)
-        this.modalWidth =$("#NewOrEditModalInstance").width();
+        this.modalWidth = $("#NewOrEditModalInstance").width();
     }
 
     //显示
@@ -929,44 +994,45 @@ export class CmdbMaintainTableComponent implements OnInit {
         //获取实例id
         this.selectedInstanceID = +this.getSelectedInstanceID.split("_")[1];
         this.isEdit = false;
-        setTimeout(function () { $("#NewOrEditModalInstance").modal("show"); }, 0);
+        // setTimeout(function () { $("#NewOrEditModalInstance").modal("show"); }, 0);
+        this.NewOrEditModalInstance.dialog("close");
     }
 
     tableTitle() {
-        if($(".multiselect-container").length !== 0) {
+        if ($(".multiselect-container").length !== 0) {
             $(".multiselect-container").show()
         }
     }
 
     exportInstance() {
-        if(this.exlName !== "") {
+        if (this.exlName !== "") {
             var _this = this
-            swal({ 
-                title: "确认导出实例", 
-                text: "选择导出当前页还是全部实例", 
+            swal({
+                title: "确认导出实例",
+                text: "选择导出当前页还是全部实例",
                 type: "warning",
-                showCancelButton: true, 
+                showCancelButton: true,
                 confirmButtonColor: "#DD6B55",
-                confirmButtonText: "导出全部", 
+                confirmButtonText: "导出全部",
                 cancelButtonText: "导出当前页",
-                closeOnConfirm: true, 
-                closeOnCancel: true	
+                closeOnConfirm: true,
+                closeOnCancel: true
             },
-            function(isConfirm: any){ 
-                _this.exportLoading = 1
-                if (isConfirm) { 
-                    // swal("正在导出全部实例", "请稍等......", "success") 
-                    // alert("是" + isConfirm)
-                    _this.resposeExportInstance("all")
-                } else { 
-                    // swal("正在导出当页实例", "请稍等......", "success") 
-                    // alert("否" + isConfirm)
-                    _this.resposeExportInstance("sec")
-                } 
+                function (isConfirm: any) {
+                    _this.exportLoading = 1
+                    if (isConfirm) {
+                        // swal("正在导出全部实例", "请稍等......", "success") 
+                        // alert("是" + isConfirm)
+                        _this.resposeExportInstance("all")
+                    } else {
+                        // swal("正在导出当页实例", "请稍等......", "success") 
+                        // alert("否" + isConfirm)
+                        _this.resposeExportInstance("sec")
+                    }
 
-                    
-            });
-        }else {
+
+                });
+        } else {
             toastr["warning"]("当前模型无实例");
         }
     }
@@ -975,29 +1041,29 @@ export class CmdbMaintainTableComponent implements OnInit {
         var _this = this
         var url = config.webServer + "instance/exportInstance.do";
         var data;
-        if(allOrCurrent === "all") {
+        if (allOrCurrent === "all") {
             data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo
         } else {
             data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo + "&pageNum=" + this.selectPage + "&pageSize=" + this.pageLength;
         }
-		
+
         var xhr = new XMLHttpRequest();
         xhr.open('post', url, true);
-        
-        xhr.setRequestHeader("Content-type","application/x-www-form-urlencoded");
+
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
         xhr.responseType = "blob"; // 返回类型blob
         xhr.withCredentials = true;
         xhr.send(data)
 
-        
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState == 4 && xhr.status==200) {
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
                 var blob = xhr.response;
                 var reader = new FileReader();
                 reader.readAsDataURL(blob);
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     _this.exportLoading = 0;
-                    if(allOrCurrent == "all") {
+                    if (allOrCurrent == "all") {
                         swal("成功导出全部实例", "请继续操作", "success")
                     } else {
                         swal("成功导出当页实例", "请继续操作", "success")
@@ -1010,14 +1076,15 @@ export class CmdbMaintainTableComponent implements OnInit {
                 }
             }
         };
-        
+
     }
 
 
     //返回拓扑图时拓扑图的内容不变
     backTopo(event: any) {
-        $("#NewOrEditModalInstance").modal("hide");;
-        setTimeout(function () { $("#moduleInstanceTopology").modal("show"); }, 10)
+        // $("#NewOrEditModalInstance").modal("hide");
+        this.NewOrEditModalInstance.dialog("close");
+        // setTimeout(function () { $("#moduleInstanceTopology").modal("show"); }, 10)
 
     }
 
@@ -1049,5 +1116,5 @@ export class CmdbMaintainTableComponent implements OnInit {
         }
     }
 
-    
+
 }

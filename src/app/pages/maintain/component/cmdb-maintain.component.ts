@@ -516,7 +516,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         let url = 'maintainGroup/checkAdmin.do?';
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                if (data.data['isAdmin'] == true) {
+                if (data.data['isAdmin'] == 30) {
                     this.isAdmin = true;
                 } else {
                     this.isAdmin = false;

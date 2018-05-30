@@ -217,7 +217,7 @@
         </div>
     </div>
 </div>
-<zork-paging [totalPage]="totalPage" [totalNumber]="totalNumber" [end]='totalPage' [length]='totalPage' [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
+<zork-paging #pages [totalPage]="totalPage" [totalNumber]="totalNumber" [end]='totalPage' [length]='totalPage' [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
 
 
 
@@ -298,13 +298,18 @@
 </div>
 
 <!--新建编辑模型实例-->
-<div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<!-- <div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
     aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <cmdb-instance-modify [isTopoViewInstance]="isTopoViewInstance" [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo"
-            (closeModal)="closeEditModal($event)" (backToTopoView)="backTopo($event)"></cmdb-instance-modify>
-    </div>
-</div>
+    <div class="modal-dialog" role="document"> -->
+        
+        <div [title]="'模型CI'" class="easyui-dialog" id="NewOrEditMaintainInstance" style="width:500px;height:500px">
+            <div *ngIf="loadDetail" style="width:100%;height:100%;">
+                <cmdb-instance-modify [isTopoViewInstance]="isTopoViewInstance" [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo"
+                (closeModal)="closeEditModal($event)" (backToTopoView)="backTopo($event)"></cmdb-instance-modify>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->
 
 <!--模型实例拓扑-->
 <div *ngIf="selectedInstanceName" class="modal fade" id="moduleInstanceTopology" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
