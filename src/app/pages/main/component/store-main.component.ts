@@ -16,8 +16,10 @@ export class StoreMainComponent implements OnInit {
     pageHeight: number
     tabHeight: number
 
+
     ngOnInit() {
         this.pageHeight = document.documentElement.clientHeight - 110
+
 
         // 页面监听
         Observable.fromEvent(window, 'resize')

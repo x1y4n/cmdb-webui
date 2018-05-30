@@ -22,6 +22,7 @@
 .inner-li {
     float: left;
     padding: 4px;
-    border: 1px #ccc solid;
-    list-style: none
+    border-right: 1px #bfbfbf solid;
+    list-style: none;
+    margin-right: 4px;
 }

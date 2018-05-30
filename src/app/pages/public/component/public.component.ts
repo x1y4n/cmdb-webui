@@ -7,6 +7,7 @@ import { Subscription } from 'rxjs/Subscription';
 import { keysPipe } from '../public.pipe'
 declare var toastr: any;
 declare var config: any;
+declare var $: any;
 declare var swal: any;
 
 
@@ -33,7 +34,10 @@ export class PublicComponent implements OnInit, OnChanges {
     selectPage: number = 1
     totalNumber: number = 1
 
+    insDetail: any = {}
 
+    // 当前实例
+    curIns: any = {}
 
     constructor(
         private CmdbService: CmdbService,
@@ -74,6 +78,18 @@ export class PublicComponent implements OnInit, OnChanges {
             this.queryES()
         })
 
+        let curThis = this
+        setTimeout(() => {
+            curThis.insDetail = $('#insDetail').dialog({
+                autoOpen: false,
+                height: 700,
+                width: 1000,
+                modal: 0,
+                draggable: !0,
+                resizable: !0
+            })
+        }, 100);
+
     }
 
     // 全局搜索查询
@@ -99,7 +115,23 @@ export class PublicComponent implements OnInit, OnChanges {
         }
     }
 
+    // 跳转详情
+    showDetail(res: any) {
+        console.log(res)
+        // 查出是实例停在原处弹框 mouduleInstance
+        // if (res._TYPE_ == 'mouduleInstance') {
+        this.curIns = res
+        this.insDetail.dialog('open')
+        // } else if (res._TYPE_ == 'maintainGroup') {
+        // 维护组跳到维护
+        // this.router.navigate(['maintain'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
+        // this.CmdbService.setResult(res)
+        // } else if (res._TYPE_ == 'consumeGroup') {
+        //     this.router.navigate(['consume'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
+        //     this.CmdbService.setResult(res)
+        // }
 
+    }
     ngOnChanges() {
 
     }

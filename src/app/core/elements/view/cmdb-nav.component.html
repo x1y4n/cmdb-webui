@@ -12,7 +12,7 @@
                 <span (click)='navToggle(false)'> <img style="zoom: 45%;margin: 15px" src="../../../../../src/assets/img/lm/left btn.png"></span>
             </div>
         </li>-->
-        <li style="    margin-bottom: 8px;">
+        <li style="margin-bottom: 8px;">
             <div style="text-align: center">
                 <span style="cursor:pointer;display:inline-block;margin-top: 25px;margin-bottom: 10px;" id="navToggle" (click)='navToggle(false)'>
                     <img style="zoom: 55%;margin: 15px" src="../../../../../src/assets/img/lm/left btn.png">
@@ -21,7 +21,7 @@
         </li>
         <ng-container *ngFor="let tab of tabs">
             <li *ngIf="tab.show" class="nav-item" name="Foot" routerLinkActive="active">
-                <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
+                <a [routerLink]="tab.link" [queryParams]='tab.name == "模型管理"?{type:"NAV"}:""' class="nav-toggle" style="border:none">
                     <div class="font-style" style="color: white" [ngSwitch]="tab.name">
                         <img style="height:20px;width:20px" *ngSwitchCase="'总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
                         <img style="height:20px;width:20px" *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
