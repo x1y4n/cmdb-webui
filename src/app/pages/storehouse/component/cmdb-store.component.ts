@@ -25,6 +25,7 @@ declare var toastr: any
 export class CmdbStoreComponent implements OnInit, OnChanges {
     constructor(private CmdbService: CmdbService, private router: Router) { }
 
+    @Input() types: boolean = false
     //导航内容
     tabs: Array<any>
     //导航keyword

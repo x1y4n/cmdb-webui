@@ -435,16 +435,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         setTimeout(() => {
             curThis.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
                 autoOpen: false,
-                height: 500,
-                width: 500,
+                height: 700,
+                width: 1000,
                 modal: 0,
                 draggable: !0,
                 resizable: !0
             })
             curThis.relaDetail = $('#relaDetail').dialog({
                 autoOpen: false,
-                height: 500,
-                width: 500,
+                height: 700,
+                width: 1000,
                 modal: 0,
                 draggable: !0,
                 resizable: !0
@@ -2180,6 +2180,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //新建模型CI
     newModalInstance() {
         this.getAllModuleInfo()
+        this.NewOrEditModalInstance.dialog('open')
         this.title = '新建'
         this.insFlag = '0'
         this.saveInsArr = {}
@@ -2196,8 +2197,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.doFlag = Math.random()
     }
 
+    // 取消
+    cancelInstance() {
+        this.NewOrEditModalInstance.dialog('close')
+    }
+
     //保存新建模型CI
-    saveInstance(ind: number) {
+    saveInstance(ind?: number) {
         let curP = this.selectPage
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
@@ -2219,7 +2225,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.relaIns = []
                     swal("保存成功", "", "success");
                     this.instanceChange.emit(Math.random())
-                    $('#NewOrEditModalInstance').modal('hide')
+                    // $('#NewOrEditModalInstance').modal('hide')
+                    this.NewOrEditModalInstance.dialog('close')
                     this.showDatas()
                     this.selectPage = 1
                     this.getmoduleInstance()
@@ -2238,7 +2245,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     swal("保存成功", "", "success");
-                    $('#NewOrEditModalInstance').modal('hide')
+                    // $('#NewOrEditModalInstance').modal('hide')
+                    this.NewOrEditModalInstance.dialog('close')                    
                     // this.instanceChange.emit(Math.random())
                     this.showDatas()
                     this.curPage = curP
@@ -2508,9 +2516,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             // this.getInsInfo(this.insOrder[this.ind - 1])
             // this.insOrder.splice(this.ind - 1, 1)
             this.getRelaGroupSel(this.tabInfos)
-            $('#relaDetail').modal('hide')
+            this.relaDetail.dialog('close')
+            // $('#relaDetail').modal('hide')
             //回到最初的CI
-            $('#NewOrEditModalInstance').modal('show')
+            // $('#NewOrEditModalInstance').modal('show')
             this.newModInsFlag = 1
             this.ind = 0
             this.insOrder = []

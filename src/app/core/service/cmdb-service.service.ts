@@ -28,13 +28,17 @@ export class CmdbService {
     private changeUserSubject: Subject<string> = new Subject()
     private changeUserObservable: Observable<string> = this.changeUserSubject.asObservable()
 
+    //发布当前查询结果 相应组建订阅
+    private searchSubject: Subject<string> = new Subject()
+    private searchObservable: Observable<string> = this.searchSubject.asObservable()
+
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
 
 
     }
 
 
-    
+
     setSize(size: string) {
         this.navSubject.next(size)
     }
@@ -48,6 +52,14 @@ export class CmdbService {
     }
     getUser() {
         return this.changeUserObservable
+    }
+
+    setResult(param: any) {
+        this.searchSubject.next(param)
+    }
+
+    getResult() {
+        return this.searchObservable
     }
 
 
@@ -111,7 +123,7 @@ export class CmdbService {
     loginError(data: any) {
         if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登陆！"}') {
             $('.modal-backdrop').remove();
-            if(document.querySelector(".ui-loading")) {
+            if (document.querySelector(".ui-loading")) {
                 $(".ui-loading").remove()
             }
             swal("登陆过期", "请重新登录", "error")
@@ -241,7 +253,7 @@ export class CmdbService {
     //     }
 
     getAutoFindList() {
-        let list: any = {"code":"000000","data":[{"changeJson":"[{\"attributeName\":\"名称\",\"originValue\":\"minion160\",\"attributeColumnName\":\"Name\",\"autoFindValue\":\"zorkdata-160\"},{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Intel(R) Xeon(R) CPU E5-2683 v3 @ 2.00GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*2\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"4GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"59GB\"}]","ciCode":"ZJ0000271866","description":"","findInstanceID":55,"findName":"采集主机信息","id":3,"instanceName":"minion160","instanceTableName":"MD_45_83_ZHUJI","maintainGroupID":11,"moduleID":83,"moduleInstanceID":41938,"moduleName":"主机","status":"待确认","time":"2018-04-10 12:23:57"},{"changeJson":"[{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Intel(R) Xeon(R) CPU E5-2683 v3 @ 2.00GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*2\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"4GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"35GB\"}]","ciCode":"ZJ0000271865","description":"","findInstanceID":55,"findName":"采集主机信息","id":2,"instanceName":"zorkdata-157","instanceTableName":"MD_45_83_ZHUJI","maintainGroupID":11,"moduleID":83,"moduleInstanceID":41937,"moduleName":"主机","status":"待确认","time":"2018-04-10 12:23:57"},{"changeJson":"[{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Genuine Intel(R) CPU @ 2.20GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*4\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"8GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"28GB\"}]","ciCode":"ZJ0000271862","description":"","findInstanceID":55,"findName":"采集主机信息","id":1,"instanceName":"zorkdata-4","instanceTableName":"MD_45_83_ZHUJI","maintainGroupID":11,"moduleID":83,"moduleInstanceID":41934,"moduleName":"主机","status":"待确认","time":"2018-04-10 12:23:56"}],"message":""}
+        let list: any = { "code": "000000", "data": [{ "changeJson": "[{\"attributeName\":\"名称\",\"originValue\":\"minion160\",\"attributeColumnName\":\"Name\",\"autoFindValue\":\"zorkdata-160\"},{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Intel(R) Xeon(R) CPU E5-2683 v3 @ 2.00GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*2\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"4GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"59GB\"}]", "ciCode": "ZJ0000271866", "description": "", "findInstanceID": 55, "findName": "采集主机信息", "id": 3, "instanceName": "minion160", "instanceTableName": "MD_45_83_ZHUJI", "maintainGroupID": 11, "moduleID": 83, "moduleInstanceID": 41938, "moduleName": "主机", "status": "待确认", "time": "2018-04-10 12:23:57" }, { "changeJson": "[{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Intel(R) Xeon(R) CPU E5-2683 v3 @ 2.00GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*2\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"4GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"35GB\"}]", "ciCode": "ZJ0000271865", "description": "", "findInstanceID": 55, "findName": "采集主机信息", "id": 2, "instanceName": "zorkdata-157", "instanceTableName": "MD_45_83_ZHUJI", "maintainGroupID": 11, "moduleID": 83, "moduleInstanceID": 41937, "moduleName": "主机", "status": "待确认", "time": "2018-04-10 12:23:57" }, { "changeJson": "[{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Genuine Intel(R) CPU @ 2.20GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*4\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"8GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"28GB\"}]", "ciCode": "ZJ0000271862", "description": "", "findInstanceID": 55, "findName": "采集主机信息", "id": 1, "instanceName": "zorkdata-4", "instanceTableName": "MD_45_83_ZHUJI", "maintainGroupID": 11, "moduleID": 83, "moduleInstanceID": 41934, "moduleName": "主机", "status": "待确认", "time": "2018-04-10 12:23:56" }], "message": "" }
 
         return list
     }

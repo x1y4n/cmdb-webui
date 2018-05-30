@@ -6,6 +6,7 @@ import { RouterModule } from '@angular/router';
 import { CmdbService } from '../../core/service/cmdb-service.service';
 import { PublicComponent } from './component/public.component'
 import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
+import { keysPipe } from './public.pipe'
 
 
 
@@ -13,7 +14,7 @@ import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 @NgModule({
     imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule],
     exports: [PublicComponent],
-    declarations: [PublicComponent],
+    declarations: [PublicComponent, keysPipe],
     providers: [CmdbService]
 })
 export class PublicModule { }
