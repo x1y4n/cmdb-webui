@@ -181,21 +181,68 @@ export class CmdbMaintainTableComponent implements OnInit {
 
 
         // 初始化dialog
-        if ($('#NewOrEditMaintainInstance').length !== 0) {
-            let curThis = this
-            setTimeout(() => {
-                let screenWidth = document.body.offsetWidth
-                curThis.NewOrEditModalInstance = $('#NewOrEditMaintainInstance').dialog({
-                    autoOpen: false,
-                    height: 600,
-                    width: screenWidth * 0.8,
-                    modal: 0,
-                    draggable: !0,
-                    resizable: !0
-                })
+        // if ($('#NewOrEditMaintainInstance').length !== 0) {
+        //     let curThis = this
+        //     setTimeout(() => {
+        //         let screenWidth = document.body.offsetWidth
+        //         curThis.NewOrEditModalInstance = $('#NewOrEditMaintainInstance').dialog({
+        //             autoOpen: false,
+        //             height: 600,
+        //             width: screenWidth * 0.8,
+        //             modal: 0,
+        //             draggable: !0,
+        //             resizable: !0,
+        //             open: function(e: any, ui: any) {
+        //                 var $dialog = $(this);
+        //                 var atext = $(".ui-dialog-titlebar-close").replaceWith('<p class="ui-xlgwr"><span class="ui-icon ui-icon-minusthick">minusthick</span> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
+        //                 $(".ui-xlgwr>span").click(function () {
+        //                     var spantext = $(this).text();
+        //                     //alert("ok:ui-span" + spantext);
+        //                     if (spantext == "extlink") {
 
-            }, 300);
-        }
+        //                         if (window.screen) {              //判断浏览器是否支持window.screen判断浏览器是否支持screen
+        //                             var myw = screen.availWidth;   //定义一个myw，接受到当前全屏的宽
+        //                             var myh = screen.availHeight;  //定义一个myw，接受到当前全屏的高
+        //                             //window.moveTo(0, 0);           //把window放在左上脚
+        //                             //window.resizeTo(myw, myh);     //把当前窗体的长宽跳转为myw和myh
+        //                             $dialog.dialog({
+        //                                 position: ['left', 'top'],
+        //                                 width: myw ,
+        //                                 height: myh - 56,
+        //                             }).parent().css({
+        //                                 top: 0,
+        //                                 left: 0
+        //                             });
+
+
+        //                         } else {
+        //                             $dialog.dialog({
+        //                                 position: 'center',
+        //                                 width: 800,
+        //                                 height: 600
+        //                             });
+        //                         }
+        //                     } else if (spantext == "minusthick") {
+        //                         $dialog.dialog({
+        //                             position: 'buttom',
+        //                             width: 810,
+        //                             height: 610
+        //                         })
+        //                     } else if (spantext == "close") {
+        //                         $dialog.dialog("close");
+        //                     } else {
+        //                         alert("请选择正确的图标,谢谢.");
+        //                     }
+        //                 }); 
+        //             }
+
+        //         })
+
+        //     }, 300);
+        // }
+
+
+        this.NewOrEditModalInstance = this.CmdbService.initDialog($("#NewOrEditMaintainInstance"), this)
     }
 
 
@@ -263,7 +310,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     this.getAllRow();
-                    if (!!this.NewOrEditModalInstance) {
+                    if (this.NewOrEditModalInstance) {
                         this.NewOrEditModalInstance.dialog("close");
 
                     }

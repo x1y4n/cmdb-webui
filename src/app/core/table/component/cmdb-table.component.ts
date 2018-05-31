@@ -430,6 +430,27 @@ export class CmdbTableComponent implements OnInit {
         }
     }
 
+    rowInstanceID: number = -1000;
+    showRelationAttr(info: any) {
+        // console.log(info.instanceID)
+        this.rowInstanceID = info.InstanceID;
+        if(info.ModuleID == 82 || info.ModuleID == 83) {
+            this.getRelationship(info.ModuleID, info.ModuleInstanceID)
+        }
+    }
 
-
+    hideRelationAttr() {
+        this.rowInstanceID = -1000
+    }
+    
+    getRelationship(moduleID: number, instanceID: number) {
+        let url = "instance/getRelationshipedInstance.do?moduleID=" + moduleID + "&instanceID=" + instanceID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                console.log(data.data)
+            } else {
+                
+            }
+        })
+    }
 }

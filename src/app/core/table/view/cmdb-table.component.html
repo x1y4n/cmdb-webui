@@ -88,17 +88,22 @@
                             name="selData" [(ngModel)]='selData[name]' />
                     </td>
                 </tr>
-                <tr style="cursor:pointer" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row, maintain)">
-                    <td>
+                <tr style="cursor:pointer;position: relative" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row, maintain)" (mouseover)="showRelationAttr(row)" (mouseleave)="hideRelationAttr()">
+                    <td  style="position:relative;overflow:visible"  >
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select' [disabled]='maintain==1' />
                             <span></span>
                         </label>
+                        <div *ngIf="row.InstanceID==rowInstanceID && (row.ModuleID==82 && row.ModuleID==83)" style="background-color:#ccc;position:absolute;top:100%;width:500px;height:80px;transform:translateX(100px);border: 1px solid #ccc;z-index:9999">
+                            <div class="direction"></div>
+                             
+                        </div>
                     </td>
                     <td *ngFor='let name of selName' [ngStyle]='getStyle(name)' [title]='row[name]'>{{row[name]===false?'否':row[name]===true?'是':row[name]}}</td>
                 </tr>
             </tbody>
         </table>
+        
     </div>
 </div>
 <!--认领时选择所属维护圈-->

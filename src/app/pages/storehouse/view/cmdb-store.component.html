@@ -208,9 +208,12 @@
                         </div>
                     </ng-container>
                 </div>
-                <div style="float: right;width: 292px;overflow-y: hidden;height: 100%; ">
+                <div style="position:absolute;right:0;width: 292px;overflow-y: hidden;height: 100%; ">
+                    <div style="width:20px;text-align:center;height:100%;position:absolute;top:0;left:-20px;background-color:#ccc;">
+                        <span style="position:absolute;top:50%;left:50%;font-size:18px;color:#fff;"><i class="fa fa-angle-double-right" aria-hidden="true"></i></span>
+                    </div>
                     <!--时间轴-->
-                    <div style="position:relative" class="modal-div-title ">
+                    <div style="position:relative;margin:0;background-color:#eee;" class="modal-div-title">
                         <span style="font-size: medium;font-weight: 600;display:inline-block;margin-right:10px;margin-left:10px " (click)='attrOrRela=0'>
                             动态</span>
                         <div *ngIf='selRow["所属维护组"]==null||selRow["所属维护组"]==""' style="position:  absolute;top: 0px;right:  10px;" (mouseleave)='mainMDiv=false'>
@@ -225,7 +228,7 @@
                             </div>
                         </div>
                     </div>
-                    <div style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 490px;background-color:white;width:100%;overflow-y:auto;padding-top:10px; ">
+                    <div style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 525px;background-color:white;width:100%;overflow-y:auto;padding-top:10px; ">
                         <time-line [timelineData]='timelineData'></time-line>
                     </div>
 
