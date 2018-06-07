@@ -9,6 +9,10 @@ export class keysPipe implements PipeTransform {
     transform(value: any) {
         if (!value) return []
         if (Object.keys(value).length == 0) return []
+        let reg = /^[_|a-zA-Z0-9|_]+$/
         return Object.keys(value)
+        .filter(v => {
+            return !reg.test(v) || v == 'moduleName'
+        })
     }
 }

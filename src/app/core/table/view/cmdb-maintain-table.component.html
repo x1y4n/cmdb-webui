@@ -262,7 +262,7 @@
                     </div>
                     <div *ngFor="let instance of selectedInstanceList" class="col-md-11 modal-text" style="margin-left:3%; ">
                         <div style="width: 90%; height:34px; line-height:34px; padding-left: 20px; float:left; background: #F9F9F9; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">{{instance.instanceName}}</div>
-                        <div style="width: 10%; height:34px; line-height:34px; float:left; background: #F9F9F9; " (click)="unSelectInstance(instance.instanceID)">×</div>
+                        <div style="width: 10%; height:34px; line-height:34px; float:left; background: #F9F9F9;cursor:pointer; " (click)="unSelectInstance(instance.instanceID)">×</div>
                     </div>
                     <div class="col-md-11 modal-text" style="margin-left:3%; ">
                         <div style="width: 100%; height:11px; padding-left: 20px; float:left; background: #F9F9F9;"></div>
@@ -302,7 +302,7 @@
     aria-hidden="true">
     <div class="modal-dialog" role="document"> -->
         
-        <div [title]="'模型CI'" class="easyui-dialog" id="NewOrEditMaintainInstance" style="width:500px;height:500px">
+        <div [title]="'模型CI'" class="easyui-dialog" id="NewOrEditMaintainInstance" style=" height:500px">
             <div *ngIf="loadDetail" style="width:100%;height:100%;">
                 <cmdb-instance-modify [isTopoViewInstance]="isTopoViewInstance" [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo"
                 (closeModal)="closeEditModal($event)" (backToTopoView)="backTopo($event)"></cmdb-instance-modify>

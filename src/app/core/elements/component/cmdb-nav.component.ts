@@ -81,7 +81,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 show: true
 
             }, {
-                name: '资源认领',
+                name: '资源管理',
                 // icon:'fa fa-area-chart',
                 link: 'store-main',
                 show: true
@@ -92,12 +92,14 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 show: this.isAdmin == '30' ? true : false
             }
             ]
-            this.tabss = [{
-                name: '自动发现',
-                // icon:'fa fa-tv',
-                link: 'auto-main',
-                show: (this.isAdmin == '30' || this.isAdmin == '20') ? true : false
-            }, {
+            this.tabss = [
+            //     {
+            //     name: '自动发现',
+            //     // icon:'fa fa-tv',
+            //     link: 'auto-main',
+            //     show: (this.isAdmin == '30' || this.isAdmin == '20') ? true : false
+            // },
+             {
                 name: '关系类型管理',
                 // icon:'fa fa-tv',
                 link: 'rela-main',
@@ -179,6 +181,9 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         }
     }
 
+    fadeDialog() {
+        
+    }
 
 
 

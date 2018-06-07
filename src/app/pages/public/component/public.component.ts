@@ -37,7 +37,7 @@ export class PublicComponent implements OnInit, OnChanges {
     insDetail: any = {}
 
     // 当前实例
-    curIns: any = {}
+    curIns: string = ''
 
     constructor(
         private CmdbService: CmdbService,
@@ -80,16 +80,18 @@ export class PublicComponent implements OnInit, OnChanges {
 
         let curThis = this
         setTimeout(() => {
-            curThis.insDetail = $('#insDetail').dialog({
-                autoOpen: false,
-                height: 700,
-                width: 1000,
-                modal: 0,
-                draggable: !0,
-                resizable: !0
-            })
+            // curThis.insDetail = $('#insDetail').dialog({
+            //     autoOpen: false,
+            //     height: 700,
+            //     width: 1000,
+            //     modal: 0,
+            //     draggable: !0,
+            //     resizable: !0
+            // })
+            curThis.insDetail = curThis.CmdbService.initDialog($("#insDetail"), curThis)
         }, 100);
 
+        
     }
 
     // 全局搜索查询
@@ -106,6 +108,11 @@ export class PublicComponent implements OnInit, OnChanges {
         })
     }
 
+    //将返回的实例数据进行过滤，去掉不需要的信息
+   filterData() {
+        let reg = /^[a-zA-Z]+$/
+   }
+
     // 分页
     pageChange(selectPage: any) {
         if (selectPage != undefined && Number(selectPage) != this.selectPage) {
@@ -116,14 +123,14 @@ export class PublicComponent implements OnInit, OnChanges {
     }
 
     // 跳转详情
-    showDetail(res: any) {
-        console.log(res)
+    // showDetail(res: any) {
+    //     console.log(res)
         // 查出是实例停在原处弹框 mouduleInstance
         // if (res._TYPE_ == 'mouduleInstance') {
-        this.curIns = res
-        this.insDetail.dialog('open')
+        // this.curIns = res.moduleName
+        // this.insDetail.dialog('open')
         // } else if (res._TYPE_ == 'maintainGroup') {
-        // 维护组跳到维护
+        // // 维护组跳到维护
         // this.router.navigate(['maintain'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
         // this.CmdbService.setResult(res)
         // } else if (res._TYPE_ == 'consumeGroup') {
@@ -131,9 +138,213 @@ export class PublicComponent implements OnInit, OnChanges {
         //     this.CmdbService.setResult(res)
         // }
 
-    }
+    // }
     ngOnChanges() {
 
+    }
+
+    
+    //点进去
+    //第一次双击row子发送的id ModuleInstanceID ModuleName
+    ind: number = 0;
+    newModInsFlag: number = 1
+    insAttrData: any = [];
+    nextAttrData: any = []
+    isMaintain: any;
+    attrGroup: Array<any> = []
+    allRelaGroup: any;
+    saveAllResult: Array<any> = [];
+    InsRela: Array<any> = [];
+    allTh: any = {}
+    selRowName: string = "";
+    selRow: any = {}
+    saveName: Array<any> = []
+    showDetail(row: any) {
+        this.ind = 0
+        this.newModInsFlag = 1
+        this.selRow = row
+        this.isMaintain = row.isUsable
+        this.saveAllResult[this.ind] = {}
+        this.saveAllResult[this.ind] = {
+            insAttrData: '',
+            attrData: '',
+            InsRela: '',
+            allRelaGroup: '',
+        };
+        let url = 'instance/queryInstance.do?moduleID=' + row.moduleID + '&pageSize=99999&pageNum=1&instanceID=' + row.ID;
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                if(data.data.resultSet.length !== 0) {
+                    this.selRowName = data.data.resultSet[0]['名称'];
+                    this.insAttrData = data.data.resultSet[0];
+                    this.getAttrGroup();
+                    //把结果保存
+                    this.saveAllResult[this.ind]['insAttrData'] = this.insAttrData;
+                    this.saveAllResult[this.ind]['attrData'] = this.getAttrData(row.moduleID);
+                    this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(row.moduleID);
+                    this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(row.moduleID, row.ID);
+                    this.saveName.push(this.selRowName);
+                    // $('#rowDetail').modal('show');
+                    this.insDetail.dialog("open")
+                } else {
+                    toastr["error"]("当前实例不存在", '提示：');
+                }
+                
+            }
+        });
+    }
+
+    
+
+    //从第二次开始 row private_ralationshipModuleID 名称
+    showDetails(row: any) {
+        this.newModInsFlag = 1
+        this.ind += 1
+        this.insAttrData = row
+        this.isMaintain = row.isUsable
+        this.saveAllResult[this.ind] = {}
+        this.saveAllResult[this.ind] = {
+            insAttrData: '',
+            nextAttrData: '',
+            InsRela: '',
+            timelineData: '',
+            allRelaGroup: '',
+        }
+        this.selRowName = row['名称'];
+        this.saveName.push(this.selRowName);
+        this.saveAllResult[this.ind]['insAttrData'] = row;
+        this.getAttrData(row.private_ralationshipModuleID);
+        this.getAllRelaGroup(row.private_ralationshipModuleID)
+        this.getInsRela(row.private_ralationshipModuleID, row.private_id)
+    }
+
+    
+    //获取模型下数据
+    getAttrData(moduleID: any) {
+        let arr = this.saveAllResult
+        let ind = this.ind
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.nextAttrData = data.data
+                console.log(this.nextAttrData)
+                arr[ind]['nextAttrData'] = this.nextAttrData
+                this.saveAllResult = arr
+                // return data.data
+            }
+
+        });
+        // this.data = data['data'];
+    }
+
+    
+    //获取模型属性分组
+    getAttrGroup() {
+        let url = 'attributesGroup/getAttributesGroup.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.attrGroup = data['data']
+            } else {
+                toastr["error"](data['message'], '提示：');
+            }
+        })
+    }
+
+
+
+     //获取所有关系分组 带moduleid则只返回关系组下有CI的组
+     getAllRelaGroup(moduleID?: string) {
+        let ind = this.ind
+        let arr = this.saveAllResult
+        let url = ''
+        if (moduleID && moduleID != undefined) {
+            url = 'ralationshipGroup/getRalationshipGroupList.do?moduleID=' + moduleID
+        } else {
+            url = 'ralationshipGroup/getRalationshipGroupList.do'
+        }
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.allRelaGroup = data.data
+                arr[ind]['allRelaGroup'] = this.allRelaGroup
+                this.saveAllResult = arr
+                // return data['data']
+
+            }
+        })
+    }
+
+    
+ 
+
+    //获取当前模型全部CI关系
+    
+    getInsRela(moduleID: string, insID: string) {
+        let arr = this.saveAllResult
+        let ind = this.ind
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                let insRela = data.data
+                for (let inss of data.data) {
+                    if (inss.instance.length > 0) {
+                        let arr = []
+                        for (let i = 0; i < inss.instance.length; i++) {
+                            if (inss.instance[i].private_selected) {
+                                arr.push(inss.instance[i])
+                            }
+                        }
+                        inss.instance = arr
+                    }
+                }
+                for (let ins of insRela) {
+                    //获取该CI的所有模型属性名
+                    let url2 = 'moduleAttributes/getAttributesList.do?moduleID=' + ins.ralationshipModuleID
+                    this.CmdbService.getDataByFullUrl(url2).subscribe(datas => {
+                        if (datas.code == '000000') {
+                            ins.thData = [];
+                            
+                            for (let attrName of datas.data) {
+                                ins.thData.push({
+                                    name: attrName.attributesName,
+                                    value: attrName.attributesName
+                                })
+                            }
+                            // this.allTh[ins.ralationshipModuleID] = ins.thData
+                            // console.log(this.allTh)
+                            this.InsRela = insRela
+                            arr[ind]['InsRela'] = this.InsRela
+                            this.saveAllResult = arr
+                            return this.InsRela
+                        }
+                    })
+                }
+
+            }
+        })
+    }
+
+    backIns() {
+        this.newModInsFlag = 1
+        this.ind = this.ind - 1
+        this.selRowName = this.saveName[this.ind]
+        this.saveName.splice(this.ind + 1, 1)
+        this.insAttrData = this.saveAllResult[this.ind]['insAttrData']
+        this.nextAttrData = this.saveAllResult[this.ind]['nextAttrData']
+        this.InsRela = this.saveAllResult[this.ind]['InsRela']
+        this.allRelaGroup = this.saveAllResult[this.ind]['allRelaGroup']
+        this.saveAllResult.splice(this.ind + 1, 1)
+    }
+
+    getStyle(name: string) {
+        if (name === '名称') {
+            return {
+                'max-width': 'fit-content'
+            }
+        } else {
+            return {
+                'max-width': '110px'
+            }
+        }
     }
 
 }

@@ -70,27 +70,29 @@
 
             <cmdb-table [curModuleName]='curModuleName' [loadingList]="loadingList" (uploadFlag)='uploadFlag($event)' [isUseable]="isUseable"
                 (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)'
-                (filterChange)='filterChange($event)' (anySelect)='anySelect=$event' [allRow]='allRow' [data]='data' [tabInfo]='tabInfos'></cmdb-table>
+                (filterChange)='filterChange($event)' (anySelect)='anySelect=$event' (relationID)="relationID($event)" [allRow]='allRow'
+                [data]='data' [tabInfo]='tabInfos'></cmdb-table>
             <zork-paging #pages [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage' [currPage]='curPage'
                 (change)='pageChange($event)'></zork-paging>
         </div>
     </div>
 </div>
 <!--展示row细节-->
-<div class="modal fade" id="rowDetail" tabindex="-1" role="dialog" data-backdrop='static' aria-hidden='true' aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content" style="width: 1200px;height:650px;position: relative;left: -224px;">
-            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+<!-- <div class="modal fade" id="rowDetail" tabindex="-1" role="dialog" data-backdrop='static' aria-hidden='true' aria-labelledby="myModalLabel"> -->
+<div [title]="'模型CI'" class="easyui-dialog" id="showDetailInSourceManager" style=" height:500px;padding:0">
+    <!-- <div class="modal-dialog" role="document"> -->
+        <div class="modal-content" style="width: 100%;height:100%;position: relative;">
+            <!-- <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)='closeModal()'>
                     <span aria-hidden="true">&times;</span>
                 </button>
                 <h4 class="modal-title">{{selRowName}}</h4>
-            </div>
-            <div class="modal-body" style="height: 590px;width:100%;background-color: #F6F6F6;">
-                <div style="float: left;width: 860px;height: 100%;">
-                    <div class="modal-div-title">
+            </div> -->
+            <div class="modal-body" style="height: 100%;width:100%;background-color: #F6F6F6;overflow:hidden">
+                <div style="float: left;width:100%;height: 100%;">
+                    <div class="modal-div-title" style="margin-bottom:6px">
                         <div>
-                            <button *ngIf='ind!=0' style="float:right;margin: 10px;" type="button" class="template-btn" (click)='backIns()'> 返回 </button>
+                            <button *ngIf='ind!=0' style="float:right;margin: 10px;font-size:12px" type="button" class="template-btn" (click)='backIns()'> 返回 </button>
                         </div>
                         <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;padding-bottom:  0px;height: 42px;padding-top:  0px;">
                             基本属性 </span>
@@ -99,9 +101,13 @@
                                 style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;padding-bottom:  0px;height: 42px;padding-top:  0px;"
                                 [title]='relaTab.ralationshipGroupName'> {{relaTab.ralationshipGroupName}}</span>
                         </ng-container>
+                        <button *ngIf="isUseable && ind==0" style="float:right;margin: 10px;font-size:12px;" type="button" [style.cursor]="insUseable?'not-allowed':'default'"
+                                [class]="insUseable && ind==0?'cancel-btn':'new-btn'" (click)='insUseable? "": maintain()'>
+                                认领 </button>
+                        <button *ngIf="!isUseable" style="float:right;margin: 10px;cursor:not-allowed;font-size:12px;" type="button" class="cancel-btn"> 认领 </button>
                     </div>
                     <!--基础属性-->
-                    <div *ngIf='newModInsFlag==1' style=" height: 480px;overflow-y: auto; ">
+                    <div *ngIf='newModInsFlag==1' style=" height: 93%;overflow-y: auto; ">
                         <ng-container *ngFor='let group of attrGroup'>
                             <details *ngIf='group.attributesGroupName=="基础属性"' class="modal-div " open>
                                 <summary style="padding-left:10px;height: 38px;background-color:#fafafa;">
@@ -111,7 +117,7 @@
                                     <ng-container [ngSwitch]="row.attributesGroupName ">
                                         <ng-container>
                                             <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
-                                                <span class="attr-span-left ">{{row.attributesName}}:</span>
+                                                <span class="attr-span-left ">{{row.attributesName}} :</span>
                                                 <span [title]='insAttrData[row.attributesName]' [ngClass]="{'attr-span-right-long':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }">{{insAttrData[row.attributesName]}}</span>
                                             </div>
                                         </ng-container>
@@ -129,11 +135,12 @@
                                 </summary>
                                 <div class="detail-modal">
                                     <ng-container *ngFor='let rela of InsRela'>
-                                        <div style="border-bottom: 1px solid #ccc;" *ngIf='relaTab.ralationshipGroupID==rela.ralationshipGroupID'>
+                                        <div style="border-bottom: 1px solid #ccc;" class="clearfix" *ngIf='relaTab.ralationshipGroupID==rela.ralationshipGroupID'>
                                             <span style="margin-top: 12px;text-align: center;" class="rela-spans">
-                                                <strong>{{rela.ralationshipTypeName}}</strong>({{rela.ralationshipModule}}):</span>
+                                                <!-- <strong>{{rela.ralationshipTypeName}}</strong> -->
+                                                {{rela.ralationshipModule}} :</span>
                                             <!--table-->
-                                            <div style="width:100%;overflow-x:auto;margin-bottom: 10px;">
+                                            <div style="width:91%;overflow-x:auto;margin-bottom: 10px;float:left">
                                                 <table class="table-hover" style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
                                                     <tbody>
                                                         <tr>
@@ -163,7 +170,7 @@
                                 <ng-container *ngFor='let row of attrData'>
                                     <ng-container [ngSwitch]="row.attributesGroupName ">
                                         <div class="attr-div " *ngSwitchCase="group.attributesGroupName ">
-                                            <span class="attr-span-left ">{{row.attributesName}}:</span>
+                                            <span class="attr-span-left ">{{row.attributesName}} :</span>
                                             <span [title]='insAttrData[row.attributesName]' class="attr-span-right">{{insAttrData[row.attributesName]}}</span>
                                         </div>
                                     </ng-container>
@@ -208,18 +215,19 @@
                         </div>
                     </ng-container>
                 </div>
-                <div style="position:absolute;right:0;width: 292px;overflow-y: hidden;height: 100%; ">
-                    <div style="width:20px;text-align:center;height:100%;position:absolute;top:0;left:-20px;background-color:#ccc;">
-                        <span style="position:absolute;top:50%;left:50%;font-size:18px;color:#fff;"><i class="fa fa-angle-double-right" aria-hidden="true"></i></span>
+                <div [ngClass]="isFade?'active-change-fade':'active-change'" style="transition:all 0.5s">
+                    <div (click)="fadeShow()" style="width:10px;text-align:center;height:10%;position:absolute;top:50%;transform:translateY(-50%);left:-10px;background-color:#ccc;cursor:pointer">
+                        <span style="position:absolute;top:50%;left:50%;font-size:18px;color:#fff;transform:translate(-50%,-50%)">
+                            <i [ngClass]="isFade?'fa fa-angle-double-left':'fa fa-angle-double-right'" aria-hidden="true"></i>
+                        </span>
                     </div>
                     <!--时间轴-->
-                    <div style="position:relative;margin:0;background-color:#eee;" class="modal-div-title">
+                    <div [class]="isFade?'modal-div-title show-this-active':'modal-div-title'" style="transition:display 0.5s 0.5s;position:relative;margin:0;background-color:#eee;">
                         <span style="font-size: medium;font-weight: 600;display:inline-block;margin-right:10px;margin-left:10px " (click)='attrOrRela=0'>
                             动态</span>
                         <div *ngIf='selRow["所属维护组"]==null||selRow["所属维护组"]==""' style="position:  absolute;top: 0px;right:  10px;" (mouseleave)='mainMDiv=false'>
-                            <button *ngIf="isUseable" style="float:right;margin: 10px;" type="button" [style.cursor]="isMaintain==1?'not-allowed':'default'" [class]="isMaintain==1?'cancel-btn':'new-btn'" (click)='isMaintain? "": maintain()'>
-                                认领 </button>
-                            <button *ngIf="!isUseable" style="float:right;margin: 10px;cursor:not-allowed" type="button" class="cancel-btn"> 认领 </button>
+                            
+                            
                             <!--认领时选择所属维护圈-->
                             <div *ngIf='mainMDiv' class="mainM-div">
                                 <ul style="padding:0px;margin-bottom: 0px;text-align:  center;" id="mainM">
@@ -228,7 +236,7 @@
                             </div>
                         </div>
                     </div>
-                    <div style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 525px;background-color:white;width:100%;overflow-y:auto;padding-top:10px; ">
+                    <div [class]="isFade?'show-this-active':''" style="transition:display 0.5s 0.5s;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 525px;background-color:#eee;width:100%;overflow-y:auto;padding-top:10px; ">
                         <time-line [timelineData]='timelineData'></time-line>
                     </div>
 

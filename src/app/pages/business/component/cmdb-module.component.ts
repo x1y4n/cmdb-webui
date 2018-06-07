@@ -300,7 +300,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     // dialog
     NewOrEditModalInstance: any
-    relaDetail: any
+    relaDetail: any;
+
+    exportLoading: number = 0;
 
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
@@ -349,7 +351,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         })
 
-
+       
     }
 
     // 表格名称长度
@@ -432,24 +434,28 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         // 初始化dialog
         let curThis = this
-        setTimeout(() => {
-            curThis.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
-                autoOpen: false,
-                height: 700,
-                width: 1000,
-                modal: 0,
-                draggable: !0,
-                resizable: !0
-            })
-            curThis.relaDetail = $('#relaDetail').dialog({
-                autoOpen: false,
-                height: 700,
-                width: 1000,
-                modal: 0,
-                draggable: !0,
-                resizable: !0
-            })
-        }, 100);
+        // setTimeout(() => {
+        //     curThis.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
+        //         autoOpen: false,
+        //         height: 700,
+        //         width: 1000,
+        //         modal: 0,
+        //         draggable: !0,
+        //         resizable: !0
+        //     })
+        //     curThis.relaDetail = $('#relaDetail').dialog({
+        //         autoOpen: false,
+        //         height: 700,
+        //         width: 1000,
+        //         modal: 0,
+        //         draggable: !0,
+        //         resizable: !0
+        //     })
+        // }, 100);
+        setTimeout(function() {
+            curThis.NewOrEditModalInstance = curThis.CmdbService.initDialog($('#NewOrEditModalInstance'), curThis);
+            curThis.relaDetail =  curThis.CmdbService.initDialog($('#relaDetail'), curThis);
+        }, 300)
     }
 
 
@@ -2063,10 +2069,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             confirmButtonColor: "#DD6B55",
             confirmButtonText: "导出全部",
             cancelButtonText: "导出当前页",
-            closeOnConfirm: false,
-            closeOnCancel: false
+            closeOnConfirm: true,
+            closeOnCancel: true
         },
             function (isConfirm: any) {
+                _this.exportLoading = 1
                 if (isConfirm) {
                     // swal("正在导出全部实例", "请稍等......", "success") 
                     // alert("是" + isConfirm)
@@ -2115,6 +2122,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 var reader = new FileReader();
                 reader.readAsDataURL(blob);
                 reader.onload = function (e) {
+                    _this.exportLoading = 0;
                     if (allOrCurrent == "all") {
                         swal("正在导出全部实例", "请稍等......", "success")
                     } else {

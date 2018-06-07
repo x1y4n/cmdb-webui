@@ -268,7 +268,19 @@
                 (change)='pageChange($event)'></zork-paging>
         </div>
 
-
+        <div class="container" *ngIf="exportLoading">
+            <div class="mask-screen"></div>
+            <div class="box">
+                <p class="export-title">正在导出，请稍等......</p>
+                <ul class="loading-far">
+                    <li class="circle-loading"></li>
+                    <li class="circle-loading"></li>
+                    <li class="circle-loading"></li>
+                    <li class="circle-loading"></li>
+                    <li class="circle-loading"></li>
+                </ul>
+            </div>
+        </div>
         <!--编辑属性-->
         <div *ngIf='show==4' class="portlet" id="tab_4" style="margin-bottom:0px;height: 98%;margin-bottom: 24px;overflow: hidden;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title" style="position:absolute;right:36px">
@@ -653,7 +665,7 @@
 
 
     <!--新建编辑模型CI-->
-    <div [title]="title+'模型CI'" class="easyui-dialog" id="NewOrEditModalInstance" style="width:500px;height:500px">
+    <div [title]="title+'模型CI'" class="easyui-dialog" id="NewOrEditModalInstance" style="overflow:visible;height:500px">
         <!-- <div class="modal-dialog" role="document"> -->
         <!-- <div class="modal-content" style="width: 800px;height:700px;position: relative;left: -100px;"> -->
         <!-- <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -662,9 +674,9 @@
                     </button>
                     <h4 class="modal-title">{{title}}模型CI</h4>
                 </div> -->
-        <div style="height:570px;width:100%;overflow: hidden;background-color: #F6F6F6;">
-            <form>
-                <div style="margin-bottom: 24px;background: #FFFFFF;box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10)">
+        <div style="height:94%;width:100%;overflow: hidden;background-color: #F6F6F6;">
+            <form style="height:100%;">
+                <div style="margin-bottom: 0;background: #FFFFFF;box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10)">
                     <span (click)='newModInsFlag=1' class="ins-modal-span" [ngClass]="{'selRelaIns ':newModInsFlag==1}"> 基本属性 </span>
                     <!--<span (click)='newModInsFlag=2 ' [ngClass]="{'selRelaIns ':newModInsFlag==2}" style="cursor:pointer;display:inline-block;padding:8px;margin-right:10px"> 关联模型 </span>-->
                     <ng-container *ngFor='let relaTab of allRelaGroup '>
@@ -673,7 +685,7 @@
                             {{relaTab.ralationshipGroupName}}</span>
                     </ng-container>
                 </div>
-                <div style="overflow-y:auto;height:500px">
+                <div style="overflow-y:auto;height:94%">
                     <ng-container *ngIf='newModInsFlag==1'>
                         <!-- 基础属性 -->
                         <details class="modal-div " open>
@@ -848,8 +860,8 @@
                 </div>
             </form>
         </div>
-        <div>
-            <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance()' style="background-color:red">
+        <div style="text-align:right;padding-right:20px;padding-top:10px;">
+            <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance()' style="background-color:red;">
                 删除 </button>
             <button type="button" class="cancel-btn " (click)='cancelInstance() '> 取消 </button>
             <button type="submit" value="Submit" class="new-btn" (click)='saveInstance() '> 保存 </button>
@@ -859,7 +871,7 @@
     </div>
 
     <!--展示row细节-->
-    <div id="relaDetail" [title]="selRowName" class="easyui-dialog" style="width:500px;height:500px">
+    <div id="relaDetail" [title]="selRowName" class="easyui-dialog" style="height:500px">
         <!-- <div class="modal-dialog" role="document">
             <div class="modal-content" style="width:900px;height:650px;position: relative;left: -100px;">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2">

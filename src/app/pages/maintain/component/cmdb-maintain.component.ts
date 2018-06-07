@@ -31,7 +31,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     //搜索维护组关键字
     keyword: string = '';
     //导航栏内容
-    navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态', '自动发现'];
+    // navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态', '自动发现'];
+    navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态'];
     //维护组列表
     maintainGroups: any = [];
     //navTabs选中序号
@@ -130,7 +131,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         
         this.selected = 0;
         this.isDetail = false;
-        this.getMaintainGroupList();
+        this.getMaintainGroupList("private_init");
         
         this.getUserList();
         this.getLabelList();
@@ -151,13 +152,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.getTree();
                 this.isMaintainGroupManager = false;
                 this.checkAdmin();
-                this.getMaintainGroupList();
+                this.getMaintainGroupList("private_init");
             }
         }
         this.selected = index;
         if (this.selected == 1) {
             this.getTree();
-            this.maintainGroupID = this.maintainGroups[0].maintainGroupID;
+            this.maintainGroupID = this.maintainGroups.length>0?this.maintainGroups[0].maintainGroupID : -999;
             this.isMaintainGroupManager = false;
             this.checkAdmin();
             this.isDetail = true;
@@ -175,11 +176,21 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         }
         this.maintainGroupString.substring(0, this.maintainGroupString.lastIndexOf(',') - 1);
     }
-    getMaintainGroupList() {
+    getMaintainGroupList(keyword?: string) {
         let ngthis = this;
+        let maintainList = keyword ? "private_init" : this.keyword
+        if(keyword) {
+            if(this.keyword == "") {
+                maintainList = "private_init";
+            }else {
+                maintainList = this.keyword
+            }
+        }else {
+            maintainList = this.keyword;
+        }
         this.loadingList = 0
         let url = 'maintainGroup/getMaintainGroupList.do?';
-        let param = "keyword=" + this.keyword + "&pageSize=" + 9999;
+        let param = "keyword=" + maintainList + "&pageSize=" + 9999;
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 ngthis.maintainGroups = data['data'].resultSet;

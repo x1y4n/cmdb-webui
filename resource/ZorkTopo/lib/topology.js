@@ -21,6 +21,7 @@ var multiSelectImgContex = document.createElement('div');
 
 //根据模型ID获取实例列表
 function getInstanceListByModule(obj,moduleID, keyword, bool) {   
+    keyword = keyword || '';
     $('.instanceImgUl').remove();
     var pageSize = 10;
     var instanceList = searchInstanceList(moduleID,1,pageSize, keyword);
@@ -211,6 +212,7 @@ function imgListtoggle(i) {
 //分页查询
 function searchInstanceList(moduleID,pageNum,pageSize, keyword){
     var instanceList = null;
+    keyword = keyword || ''
     if(undefined==pageNum){
         pageNum = 1;
     }

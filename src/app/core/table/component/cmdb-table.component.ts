@@ -44,14 +44,14 @@ export class CmdbTableComponent implements OnInit {
     @Input() isUseable: boolean
 
     //高级搜索input
-    showSel: boolean = false
+    showSel: boolean = true
 
     //高级搜索数据
     selData: object = {}
     //关键字搜索
     keywords: string = ''
     //认领1 未认领0
-    maintain: string = '0'
+    maintain: string = '-1'
     //认领选中的表格行id
     instanceID: any
 
@@ -79,6 +79,9 @@ export class CmdbTableComponent implements OnInit {
 
     @Output()
     anySelect: EventEmitter<any> = new EventEmitter<any>()
+
+    @Output()
+    relationID: EventEmitter<any> = new EventEmitter<any>()
 
     //选中的认领id
     selmtID: Array<any> = []
@@ -113,7 +116,7 @@ export class CmdbTableComponent implements OnInit {
 
 
     ngOnInit() {
-
+        console.log(this.tabInfo)
     }
 
     getStyle(name: string) {
@@ -130,12 +133,12 @@ export class CmdbTableComponent implements OnInit {
 
     ngOnChanges(changes: SimpleChanges) {
         if (changes['allRow']) {
-            this.maintain = '0'
+            this.maintain = '-1'
         }
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
-            this.maintain = '0'
+            this.maintain = '-1'
             this.keywords = ''
-            this.showSel = false
+            this.showSel = true
             this.selData = {}
             this.selName = []
             this.data = []
@@ -143,6 +146,7 @@ export class CmdbTableComponent implements OnInit {
             this.selmtID = []
             this.selFilter['name'] = ''
             // this.anySelect.emit(false)
+            this.getModuleRalationshipList() 
             let keys = Object.keys(this.ruleIcon)
             for (let key of keys) {
                 this.ruleIcon[key] = 'asc'
@@ -452,5 +456,23 @@ export class CmdbTableComponent implements OnInit {
                 
             }
         })
+    }
+
+    relationshipModuleList: any = [];
+    relationshipModule: string = "000000"
+    getModuleRalationshipList() {
+        if(this.tabInfo) {
+            let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" +  this.tabInfo
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if(data["code"] == "000000") {
+                    this.relationshipModuleList = data.data
+                    
+                }
+            })
+        }
+    }
+
+    relationshipName() {
+        this.relationID.emit(this.relationshipModule)
     }
 }

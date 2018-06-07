@@ -13,6 +13,13 @@ import { MultiselectComponent } from '../../../core/multiselect/component/multis
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
 import { CmdbAuthorityTableComponent } from '../../../core/table/component/cmdb-authority-table.component'
+// import {
+//     trigger,
+//     state,
+//     style,
+//     animate,
+//     transition
+//   } from '@angular/animations';
 enableProdMode();
 declare var swal: any
 declare var $: any;
@@ -20,7 +27,14 @@ declare var toastr: any
 @Component({
     selector: 'cmdb-store',
     templateUrl: './../view/cmdb-store.component.html',
-    styleUrls: ['./style.css']
+    styleUrls: ['./style.css'],
+    // animations: [
+    //     trigger('signal', [
+    //       state('go', style({
+    //         'background-color': 'green'
+    //       }))
+    //     ])
+    //   ]
 })
 export class CmdbStoreComponent implements OnInit, OnChanges {
     constructor(private CmdbService: CmdbService, private router: Router) { }
@@ -71,7 +85,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
 
     //认领flag
-    maintian: string = '0'
+    maintian: string = '-1'
     //table关键字搜索
     keywords: string = ''
     //高级搜索
@@ -120,7 +134,13 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     loadingList: number = 0;
 
     // 是否有选中
-    anySelect: boolean = false
+    anySelect: boolean = false;
+
+    ralationshipID: number = 0
+
+    showDetailInSourceManager: any;
+
+    insUseable: boolean = false;
 
     @ViewChild('pages') pageComponent: any
 
@@ -128,7 +148,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.getTree()
         this.selectPage = 1
         this.getData()
-
+        let that = this
 
         toastr.options = {
             "closeButton": true,
@@ -154,7 +174,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.width = (document.documentElement.clientWidth - 225) * 0.15
                 console.log(this.width);
             });
-
+        
+        setTimeout(function() {
+            that.showDetailInSourceManager = that.CmdbService.initDialog($("#showDetailInSourceManager"), that)
+        }, 300)
     }
 
     //分页
@@ -224,7 +247,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             let order = this.filterCol && this.filterCol['filter'] || ''
             let loadingList = 0;
             let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.tabInfos + '&maintain=' + this.maintian + '&pageNum=' + Number(this.selectPage) + '&pageSize=18'
-            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&orderBy=' + orderBy + '&order=' + order
+            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&orderBy=' + orderBy + '&order=' + order + "&ralationshipID=" + this.ralationshipID
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     // this.keywords = ''
@@ -235,7 +258,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                         this.selectPage = 1
                         this.totalNumber = 0
                         this.loadingList = 1
-                        this.curModuleName = '当前CI'
+                        this.curModuleName = '当前CI';
+                        this.data = []
                         return
                     }
                     this.curModuleName = data.data.resultSet[0].ModuleName
@@ -249,7 +273,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     }
                     this.data = data['data']['resultSet']
                 } else {
-                    toastr["error"](data['message'], '提示：');
+                    let desc = data['message'] ? data['message'] : '请选择关系'
+                    toastr["error"](desc, '提示：');
+                    this.loadingList = 1
                 }
             });
         }
@@ -357,7 +383,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.loadingList = 0
         this.selectPage = 1
         this.curPage = 1
-        this.maintian = '0'
+        this.maintian = '-1'
         this.keywords = ''
         this.getAllRow()
         this.selectCateID = id2
@@ -394,6 +420,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             for (let tit of params.datas) {
                 obj[tit] = ''
             }
+            obj['所属维护组'] = ''
             this.advancedSearch = JSON.stringify(obj)
         } else {
             this.advancedSearch = JSON.stringify(params.datas)
@@ -433,6 +460,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.selRow = row
         this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
+        this.insUseable = row['所属维护组'] == null ? false : true;
         this.saveAllResult[this.ind] = {
             insAttrData: '',
             attrData: '',
@@ -453,7 +481,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveName.push(this.selRowName);
-                $('#rowDetail').modal('show');
+                // $('#rowDetail').modal('show');
+                this.showDetailInSourceManager.dialog("open")
             }
         });
     }
@@ -668,9 +697,18 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     ngOnChanges() {
         this.getTree()
         this.getData()
-
-        // this.getAllRow()
+        
     }
+
+    isFade: boolean = true
+    fadeShow() {
+        this.isFade = !this.isFade;
+    }
+
+    relationID(e: any) {
+        console.log(e)
+        this.ralationshipID = Number(e)
+     }
 
 }
 

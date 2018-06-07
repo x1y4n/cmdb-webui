@@ -281,6 +281,7 @@ export class CmdbService {
                 open: function(e: any, ui: any) {
                     var $dialog = $(this);
                     var atext = $(".ui-dialog-titlebar-close").replaceWith('<p class="ui-xlgwr"><span class="ui-icon ui-icon-minusthick">minusthick</span> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
+                    var flag = true;
                     $(".ui-xlgwr>span").click(function () {
                         var spantext = $(this).text();
                         //alert("ok:ui-span" + spantext);
@@ -294,7 +295,7 @@ export class CmdbService {
                                 $dialog.dialog({
                                     position: ['left', 'top'],
                                     width: myw ,
-                                    height: myh - 56,
+                                    height: myh - 90,
                                 }).parent().css({
                                     top: 0,
                                     left: 0
@@ -314,17 +315,45 @@ export class CmdbService {
                                 width: 810,
                                 height: 610
                             })
-                        } else if (spantext == "close") {
+                        } else if (spantext == "close" ) {
                             $dialog.dialog("close");
                         } else {
                             alert("请选择正确的图标,谢谢.");
                         }
                     }); 
-                }
-
+                    $(".ui-draggable-handle").dblclick(function() {
+                        console.log("hahahahahaha");
+                        if (window.screen) {              //判断浏览器是否支持window.screen判断浏览器是否支持screen
+                            var myw = screen.availWidth;   //定义一个myw，接受到当前全屏的宽
+                            var myh = screen.availHeight;  //定义一个myw，接受到当前全屏的高
+                            //window.moveTo(0, 0);           //把window放在左上脚
+                            //window.resizeTo(myw, myh);     //把当前窗体的长宽跳转为myw和myh
+                            if(flag) {
+                                flag = false;
+                                $dialog.dialog({
+                                    position: ['left', 'top'],
+                                    width: myw ,
+                                    height: myh - 90,
+                                }).parent().css({
+                                    top: 0,
+                                    left: 0
+                                });
+                            }else {
+                                flag = true;
+                                $dialog.dialog({
+                                    position: ['left', 'top'],
+                                    width: 810,
+                                    height: 610
+                                }).parent().css({
+                                    top: 0,
+                                    left: 0
+                                });
+                            }
+                            
+                        }
+                    })
+                },
             })
-           
-            // }, 300);
         }
      }
 }           

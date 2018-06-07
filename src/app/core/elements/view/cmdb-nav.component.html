@@ -21,12 +21,12 @@
         </li>
         <ng-container *ngFor="let tab of tabs">
             <li *ngIf="tab.show" class="nav-item" name="Foot" routerLinkActive="active">
-                <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
+                <a [routerLink]="tab.link" class="nav-toggle" (click)="fadeDialog()" style="border:none">
                     <div class="font-style" style="color: white" [ngSwitch]="tab.name">
                         <img style="height:20px;width:20px" *ngSwitchCase="'总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
                         <img style="height:20px;width:20px" *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
                         <img style="height:20px;width:20px" *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
-                        <img style="height:20px;width:20px" *ngSwitchCase="'资源认领'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
+                        <img style="height:20px;width:20px" *ngSwitchCase="'资源管理'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
                         <img style="height:20px;width:20px" *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png"> &nbsp; &nbsp;
                         <span *ngIf='showSpan'>{{tab.name}}</span>
                     </div>
@@ -37,9 +37,9 @@
     <ul class="page-sidebar-menu ul-bottom1 slide-nav" id="preUl" data-keep-expanded="false">
         <ng-container *ngFor="let tab of tabss">
             <li *ngIf='tab.show' class="nav-item" name="Foot" (click)='openPage(tab.name)' routerLinkActive="active">
-                <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
+                <a [routerLink]="tab.link" class="nav-toggle" (click)="fadeDialog()" style="border:none">
                     <div style="color: white" [ngSwitch]="tab.name">
-                        <img style="height:20px;width:20px" *ngSwitchCase="'自动发现'" src="../../../../../src/assets/img/lm/zidongfaxian_icon.png">
+                        <!-- <img style="height:20px;width:20px" *ngSwitchCase="'自动发现'" src="../../../../../src/assets/img/lm/zidongfaxian_icon.png"> -->
                         <img style="height:20px;width:20px" *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
                         <img style="height:20px;width:20px" *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
                         <img style="height:20px;width:20px" *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
@@ -74,7 +74,7 @@
                         <img style="height:20px;width:20px" title='总览' *ngSwitchCase="'总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
                         <img style="height:20px;width:20px" title='维护管理' *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
                         <img style="height:20px;width:20px" title='消费管理' *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
-                        <img style="height:20px;width:20px" title='资源认领' *ngSwitchCase="'资源认领'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
+                        <img style="height:20px;width:20px" title='资源管理' *ngSwitchCase="'资源管理'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
                         <img style="height:20px;width:20px" title='模型管理' *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
                     </div>
                 </a>
@@ -86,7 +86,7 @@
             <li *ngIf="tab.show" class="nav-item" name="Foot" (click)='openPage(tab.name)' routerLinkActive="active">
                 <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                     <div style="color: white" [ngSwitch]="tab.name">
-                        <img style="height:20px;width:20px" *ngSwitchCase="'自动发现'" title='自动发现' src="../../../../../src/assets/img/lm/zidongfaxian_icon.png">
+                        <!-- <img style="height:20px;width:20px" *ngSwitchCase="'自动发现'" title='自动发现' src="../../../../../src/assets/img/lm/zidongfaxian_icon.png"> -->
                         <img style="height:20px;width:20px" title='关系类型管理' *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
                         <img style="height:20px;width:20px" title='图标管理' *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
                         <img style="height:20px;width:20px" title='权限管理' *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">

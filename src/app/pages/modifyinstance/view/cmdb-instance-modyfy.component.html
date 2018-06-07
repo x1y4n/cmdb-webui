@@ -8,9 +8,9 @@
             </button>
             <h4 class="modal-title">{{title}}{{editModuleIns.name2}}({{editModuleIns.moduleName}})</h4>
         </div> -->
-        <div  style="height:93%;width:100%;overflow: auto;background-color: #F6F6F6;">
+        <div  style="height:93%;width:100%;background-color: #F6F6F6;">
         <!-- <div  style="height:640px;width:100%;background-color: #F6F6F6;"> -->
-            <form>
+            <form style="height:100%;">
                 <div style="height: 40px; margin-bottom: 0px;background: #FFFFFF;box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10)">
                     <span (click)='changeNewModInsFlag(1)' class="ins-modal-span" [ngClass]="{'selRelaIns':newModInsFlag==1}"> 基本属性 </span>
                     <ng-container *ngFor='let relaTab of allRelaGroup '>
@@ -32,8 +32,8 @@
                                 <div *ngIf='isCurrentInstance && gp.editable && isEdit' style="padding-bottom:10px;">
                                     <ng-container *ngFor='let row of this.data'>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
-                                           <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
-                                                <span *ngSwitchCase="'基础属性'" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                                           <div class="attr-div" *ngSwitchCase="'基础属性'" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
+                                                <span  [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                 style="float:left">
                                                     <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                                         <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
@@ -84,8 +84,8 @@
                                 <div *ngIf='!isCurrentInstance || !gp.editable || !isEdit' style="height:100%;padding-bottom:10px;">
                                     <ng-container *ngFor='let row of this.data'>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
-                                            <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
-                                                <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                                            <div class="attr-div" *ngSwitchCase="gp.attributesGroupName"  [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
+                                                <span [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                     style="float:left">
                                                     <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                                         <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
@@ -166,8 +166,8 @@
                                 <div *ngIf='isCurrentInstance && gp.editable && isEdit' style="padding-bottom:10px;">
                                     <ng-container *ngFor='let row of this.data'>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
-                                            <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34px' }">
-                                                <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                                            <div class="attr-div" *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34px' }">
+                                                <span [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                     style="float:left">
                                                     <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                                         <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
@@ -219,8 +219,8 @@
                                 <div *ngIf='!isCurrentInstance || !gp.editable || !isEdit' style="padding-bottom:10px;">
                                     <ng-container *ngFor='let row of this.data'>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
-                                            <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
-                                                <span *ngSwitchCase="gp.attributesGroupName" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                                            <div class="attr-div" *ngSwitchCase="gp.attributesGroupName"  [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
+                                                <span [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                     style="float:left">
                                                     <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                                         <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>

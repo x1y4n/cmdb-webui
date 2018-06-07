@@ -1,10 +1,17 @@
 <div class="portlet light portlet-fit portlet-datatable" style="overflow: hidden;margin-bottom:0px;height: 91%;">
     <div class="portlet-title" style="margin-bottom:0px;border:none;padding-top:0px;padding-bottom:0px">
-        <div style="width:30%;margin-bottom:10px;float: left;margin-top: 11px;">
+        <div style="width:50%;margin-bottom:10px;float: left;margin-top: 11px;">
             <form>
-                <div class="input-group input-group-sm" style="border:none;width: 130%;margin-top: 18px;margin-left: 10px;">
+                <div style="float:left;width:28%;margin-top:16px;" >
+                    <select style="width:100%" class="form-control input-inline" name="relationshipModule" [(ngModel)]="relationshipModule" (change)="relationshipName()">
+                        <option value="000000">选择关系</option>
+                        <option [value]="item.ralationshipID" *ngFor="let item of relationshipModuleList">{{item.ralationshipModule}}</option>
+                    </select>
+                </div>
+                <div class="input-group input-group-sm" style="border:none;width: 68%;float:right;margin-top: 18px;">
+                    
                     <input name="keywords" maxlength="20" [(ngModel)]='keywords' (keyup)='sechIns($event)' type="text" class="form-control input-circle-left"
-                        (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2" [placeholder]="'请输入'+curModuleName+'关键字'">
+                        (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2" [placeholder]="'请输入'+curModuleName+'关系实例关键字'">
                     <span class="input-group-addon input-circle-right">
                         <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
                     </span>
@@ -14,6 +21,7 @@
         <div style="margin-bottom:10px;float: right">
             <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='maintain' (change)='maintainChange()'
                 name="maintain">
+                <option value="-1">全部</option>                
                 <option value="0">未认领配置数据</option>
                 <option value="1">已认领配置数据</option>
             </select>
@@ -88,7 +96,7 @@
                             name="selData" [(ngModel)]='selData[name]' />
                     </td>
                 </tr>
-                <tr style="cursor:pointer;position: relative" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row, maintain)" (mouseover)="showRelationAttr(row)" (mouseleave)="hideRelationAttr()">
+                <tr style="cursor:pointer;position: relative" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row, maintain)">
                     <td  style="position:relative;overflow:visible"  >
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select' [disabled]='maintain==1' />
