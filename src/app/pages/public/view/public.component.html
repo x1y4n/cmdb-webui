@@ -1,12 +1,23 @@
-<div class="portlet-body" [style.height.px]="pageHeight" style="float: right;width: 83%;margin-bottom: 0px;margin-right: 24px;height: 727px;position:  relative;top: 36px;">
-    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;margin-bottom:24px;background-color: white">
+<div class="portlet-body" [style.height.px]="pageHeight" style="float: right;width: 83%;margin-bottom: 0px;margin-right: 24px;height: 727px;position:  relative;top: 36px;background:white">
+    <div class="tabbable-line" style="/*box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);*/margin-bottom:0px;background-color: white">
         <div class="nav-top-font2"> 查询结果页</div>
     </div>
-    <div class="tab-content" style="box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);height: 89%;background-color: white;padding: 50px;">
-        <ul style="height:97%;overflow:auto;padding:0">
+    <div class="module-nav">
+        <ul>
+            <!-- <li class="maintain-class" *ngFor="let item of moduleList, let i = index">
+                <a href="javascript:;" [class]="index==i?'active':''" (click)="chooseModule(i)">{{item}}</a>
+            </li> -->
+            <li class="maintain-class">
+                    <!-- <a href="javascript:;" [class]="index==0?'active':''" (click)="chooseModule(i)">全部({{totalNumber}})</a> -->
+                    <a href="javascript:;" class="active">全部({{totalNumber}})</a>
+                </li>
+        </ul>
+    </div>
+    <div class="tab-content" style="box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);height: 89%;background-color: white;padding: 20px 0 50px 50px;">
+        <ul style="height:97%;overflow:auto;padding:0 50px 0 0">
             <li class="outer-li" *ngFor='let res of result'>
                 <h4>
-                    <a href="javascript:;"  (click)='showDetail(res)'>{{res.moduleName}}——{{res.name2}}</a>
+                    <a href="javascript:;"  (click)='showDetail(res)'>{{res.name2}}——{{res.moduleName}}</a>
                 </h4>
                 <ul style="padding:0">
                     <li class='inner-li' *ngFor='let keys of res|keysPipe'>

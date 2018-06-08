@@ -270,11 +270,12 @@ export class CmdbService {
         if (element.length !== 0) {
             let _this = self
             // setTimeout(() => {
-            let screenWidth = document.body.offsetWidth
+            let screenWidth = screen.availWidth;
+            let screenHeight = screen.availHeight;
             return element.dialog({
                 autoOpen: false,
-                height: 600,
-                width: screenWidth * 0.8,
+                height: screenHeight * 0.9 - 90,
+                width: screenWidth * 0.7,
                 modal: 0,
                 draggable: !0,
                 resizable: !0,
@@ -342,11 +343,11 @@ export class CmdbService {
                                 flag = true;
                                 $dialog.dialog({
                                     position: ['left', 'top'],
-                                    width: 810,
-                                    height: 610
+                                    width: myw * 0.7,
+                                    height: myh *0.9 -90
                                 }).parent().css({
-                                    top: 0,
-                                    left: 0
+                                    top: 0.05 * myh - 30,
+                                    left: 0.15 * myw
                                 });
                             }
                             

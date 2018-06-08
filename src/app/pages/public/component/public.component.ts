@@ -37,7 +37,12 @@ export class PublicComponent implements OnInit, OnChanges {
     insDetail: any = {}
 
     // 当前实例
-    curIns: string = ''
+    curIns: string = '';
+
+
+    moduleList: Array<any> = ["全部(23422)", "PC服务器(887)", "IP地址(98)", "机柜(40)", "刀片服务器(2123)"]
+
+    index: number = 0;
 
     constructor(
         private CmdbService: CmdbService,
@@ -92,6 +97,10 @@ export class PublicComponent implements OnInit, OnChanges {
         }, 100);
 
         
+    }
+
+    chooseModule(index: number) {
+        this.index = index
     }
 
     // 全局搜索查询

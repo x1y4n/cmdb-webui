@@ -107,3 +107,37 @@ summary {
 .selRelaIns {
     border-bottom: 2px #0077D2 solid;
 }
+
+.module-nav{
+    height: 40px;
+    padding: 0 16px;
+    border-bottom: 1px solid #ccc;
+}
+
+.module-nav ul{
+    height: 40px;
+}
+
+.maintain-class{
+    list-style:  none;
+    height: 100%;
+    float: left;
+}
+
+.maintain-class a{
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: #969696;
+    padding: 0 10px;
+    line-height: 40px;
+    
+}
+
+.active{
+    border: 1px solid #ccc;
+    border-bottom: none;
+    background: white;
+    color: black!important;
+    /* font-weight: 600; */
+}
