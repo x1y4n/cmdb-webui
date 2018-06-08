@@ -945,7 +945,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         //     $("#NewOrEditModalInstance").modal("show")
         // }, 100)
 
-        this.modalWidth = $("#NewOrEditModalInstance").width();
+        // this.modalWidth = $("#NewOrEditModalInstance").width();
     }
 
     //显示

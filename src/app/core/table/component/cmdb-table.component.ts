@@ -44,7 +44,7 @@ export class CmdbTableComponent implements OnInit {
     @Input() isUseable: boolean
 
     //高级搜索input
-    showSel: boolean = true
+    showSel: boolean = false
 
     //高级搜索数据
     selData: object = {}
@@ -116,7 +116,10 @@ export class CmdbTableComponent implements OnInit {
 
 
     ngOnInit() {
-        console.log(this.tabInfo)
+        // if(!this.showSel) {
+        //     this.showSel = true;
+        //     this.multiSelect()
+        // }
     }
 
     getStyle(name: string) {
@@ -138,7 +141,7 @@ export class CmdbTableComponent implements OnInit {
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.maintain = '-1'
             this.keywords = ''
-            this.showSel = true
+            // this.showSel = true
             this.selData = {}
             this.selName = []
             this.data = []
@@ -168,6 +171,7 @@ export class CmdbTableComponent implements OnInit {
         }
         $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
         console.log(this.loadingList)
+       
 
     }
 
@@ -214,6 +218,7 @@ export class CmdbTableComponent implements OnInit {
             flag: 0,
             datas: event
         }
+        this.multiSelect()
         this.selTitChange.emit(params)
     }
 

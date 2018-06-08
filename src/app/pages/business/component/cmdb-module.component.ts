@@ -2271,7 +2271,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //编辑CI
     editInstance(ins: any) {
         // $('#NewOrEditModalInstance').modal('show')
-        this.NewOrEditModalInstance.dialog("open");
+        
         this.getAllModuleInfo(ins.ID)
         this.insFlag = '1'
         this.title = '编辑'
@@ -2302,7 +2302,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             }
         }
-
+        this.NewOrEditModalInstance.dialog("open");
         // this.selOptions[ins.instanceColumnName] = this.editModuleIns[ins.instanceColumnName]
         console.log(this.editModuleIns)
     }
