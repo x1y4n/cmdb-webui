@@ -1953,17 +1953,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             if (curP == 1) {
                                 //如果当前是第一页 页数仍传第一页
                                 curThis.curPage = 1
-                                curThis.pageChange(1)
+                                // curThis.pageChange(1)
                                 curThis.selectPage = 1
                                 curThis.getmoduleInstance()
                             } else if (count == 0) {
                                 //没有删完这一页所有CI时 还是发请求停在这一页
                                 curThis.selectPage = curP
-                                curThis.pageChange(curP)
+                                // curThis.pageChange(curP)
                                 curThis.getmoduleInstance()
                             } else {
                                 //删完此页 回上一页
-                                curThis.pageChange(curP - 1)
+                                // curThis.pageChange(curP - 1)
                                 curThis.selectPage = curP - 1
                                 curThis.getmoduleInstance()
                             }
@@ -2102,9 +2102,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
 
         if (allOrCurrent === "all") {
-            data = "&moduleID=" + this.tabInfos
+            data = "&moduleID=" + this.tabInfos + "&keyword=" + this.insKeyword
         } else {
-            data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize=16";
+            data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize=16" + "&keyword=" + this.insKeyword;
         }
 
         var xhr = new XMLHttpRequest();

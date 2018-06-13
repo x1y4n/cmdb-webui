@@ -141,3 +141,35 @@ summary {
     color: black!important;
     /* font-weight: 600; */
 }
+
+.active-change{
+    position:absolute;
+    right:0;
+    width: 300px;
+    /* overflow-y: hidden; */
+    height: 100%; 
+    
+}
+
+.active-change-fade{
+    position:absolute;
+    right:0;
+    width: 0;
+    /* overflow-y: hidden; */
+    height: 100%; 
+    /* transform: translateX(100%); */
+    /* display: none; */
+}
+
+.show-this-active{
+    display: block;
+}
+
+.modal-div-title {
+    background: #FFFFFF;
+    box-shadow: 2px 2px 8px 0 rgba(0, 0, 0, 0.10);
+    height: 42px;
+    margin-bottom: 24px;
+    line-height: 42px;
+    font-size: larger;
+}

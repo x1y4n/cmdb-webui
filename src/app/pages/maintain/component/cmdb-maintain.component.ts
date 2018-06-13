@@ -31,8 +31,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     //搜索维护组关键字
     keyword: string = '';
     //导航栏内容
-    // navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态', '自动发现'];
-    navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态'];
+    navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态', '自动发现'];
+    // navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态'];
     //维护组列表
     maintainGroups: any = [];
     //navTabs选中序号
@@ -198,7 +198,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 ngthis.isDetail = false;
                 this.getMaintainGroupString();
                 this.getReviewMemberCount();
-                console.log(new Date().getTime())
                 this.delayShow = true;
                 this.loadingList = 1;
                 // this.keyword = '';
@@ -462,7 +461,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 let param = "maintainGroupInfo=" + JSON.stringify(this.maintainGroupInfo);
                 this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
-                        this.getMaintainGroupList();
+                        this.getMaintainGroupList("private_init");
                         $('#addMaintainGroupModal').modal('toggle');
                         swal("保存成功", "", "success");
                     } else {
@@ -476,7 +475,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 let param = "maintainGroupInfo=" + JSON.stringify(this.maintainGroupInfo);
                 this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
-                        this.getMaintainGroupList();
+                        this.getMaintainGroupList("private_init");
                         $('#addMaintainGroupModal').modal('toggle');
                         swal("保存成功", "", "success");
                     } else {
@@ -722,7 +721,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 swal("关闭失败", data.message, "error")
             }
         })
-        this.getMaintainGroupList();
+        this.getMaintainGroupList("private_init");
     }
     cancelCloseGroup() {
         this.isClickCloseGroup = false;

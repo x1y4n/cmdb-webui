@@ -4,13 +4,12 @@
     </div>
     <div class="module-nav">
         <ul>
-            <!-- <li class="maintain-class" *ngFor="let item of moduleList, let i = index">
-                <a href="javascript:;" [class]="index==i?'active':''" (click)="chooseModule(i)">{{item}}</a>
-            </li> -->
-            <li class="maintain-class">
-                    <!-- <a href="javascript:;" [class]="index==0?'active':''" (click)="chooseModule(i)">全部({{totalNumber}})</a> -->
-                    <a href="javascript:;" class="active">全部({{totalNumber}})</a>
-                </li>
+            <li class="maintain-class" >
+                <a href="javascript:;" [class]="index==-1?'active':''" (click)="chooseModule(-1, '')">全部({{allCount}})</a>              
+            </li>
+            <li class="maintain-class" *ngFor="let item of moduleNumber, let i = index">
+                <a href="javascript:;" [class]="index==i?'active':''" (click)="chooseModule(i, item.moduleName)">{{item.moduleName}}({{item.moduleCount}})</a>              
+            </li>
         </ul>
     </div>
     <div class="tab-content" style="box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);height: 89%;background-color: white;padding: 20px 0 50px 50px;">
@@ -168,4 +167,30 @@
         <!-- </div>
      </div> -->
     <!-- </div> -->
+    <div [ngClass]="isFade?'active-change-fade':'active-change'" style="transition:all 0.5s;top:0;">
+        <div (click)="fadeShow()" style="width:10px;text-align:center;height:10%;position:absolute;top:50%;transform:translateY(-50%);left:-10px;background-color:#ccc;cursor:pointer">
+            <span style="position:absolute;top:50%;left:50%;font-size:18px;color:#fff;transform:translate(-50%,-50%)">
+                <i [ngClass]="isFade?'fa fa-angle-double-left':'fa fa-angle-double-right'" aria-hidden="true"></i>
+            </span>
+        </div>
+        <!--时间轴-->
+        <div [class]="isFade?'modal-div-title show-this-active':'modal-div-title'" style="transition:display 0.5s 0.5s;position:relative;margin:0;background-color:#eee;">
+            <span style="font-size: medium;font-weight: 600;display:inline-block;margin-right:10px;margin-left:10px " (click)='attrOrRela=0'>
+                动态</span>
+            <div *ngIf='selRow["所属维护组"]==null||selRow["所属维护组"]==""' style="position:  absolute;top: 0px;right:  10px;" (mouseleave)='mainMDiv=false'>
+                
+                
+                <!--认领时选择所属维护圈-->
+                <div *ngIf='mainMDiv' class="mainM-div">
+                    <ul style="padding:0px;margin-bottom: 0px;text-align:  center;" id="mainM">
+                        <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div [class]="isFade?'show-this-active':''" style="transition:display 0.5s 0.5s;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 90%;background-color:#eee;width:100%;overflow-y:auto;padding-top:10px; ">
+            <time-line [timelineData]='timelineData'></time-line>
+        </div>
+
+    </div>
 </div>

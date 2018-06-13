@@ -40,7 +40,9 @@
                     <div id="jstree2"></div>
                 </div>
                 <div class='modal-right'>
-                    <div class="modal-font" style="margin-bottom:10px"> 选择用户</div>
+                    <div class="modal-font" style="margin-bottom:10px;padding-left:0;">
+                        <input id="search-username" type="text" placeholder="选择用户" [(ngModel)]="userName" (keyup)="userNameList()" style="border:none;outline:none;padding-left:10px;">
+                    </div>
                     <div style="height:330px;overflow:auto">
                         <div *ngFor='let user of allUser'>
                             <!--<input type="checkbox" [value]='user.userid' (click)='selUsers(user)' [(ngModel)]='user.select' />{{user.username}}-->

@@ -93,12 +93,12 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             }
             ]
             this.tabss = [
-            //     {
-            //     name: '自动发现',
-            //     // icon:'fa fa-tv',
-            //     link: 'auto-main',
-            //     show: (this.isAdmin == '30' || this.isAdmin == '20') ? true : false
-            // },
+                {
+                name: '自动发现',
+                // icon:'fa fa-tv',
+                link: 'auto-main',
+                show: (this.isAdmin == '30' || this.isAdmin == '20') ? true : false
+            },
              {
                 name: '关系类型管理',
                 // icon:'fa fa-tv',

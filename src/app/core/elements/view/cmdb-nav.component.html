@@ -39,7 +39,7 @@
             <li *ngIf='tab.show' class="nav-item" name="Foot" (click)='openPage(tab.name)' routerLinkActive="active">
                 <a [routerLink]="tab.link" class="nav-toggle" (click)="fadeDialog()" style="border:none">
                     <div style="color: white" [ngSwitch]="tab.name">
-                        <!-- <img style="height:20px;width:20px" *ngSwitchCase="'自动发现'" src="../../../../../src/assets/img/lm/zidongfaxian_icon.png"> -->
+                        <img style="height:20px;width:20px" *ngSwitchCase="'自动发现'" src="../../../../../src/assets/img/lm/zidongfaxian_icon.png">
                         <img style="height:20px;width:20px" *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
                         <img style="height:20px;width:20px" *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
                         <img style="height:20px;width:20px" *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
@@ -86,7 +86,7 @@
             <li *ngIf="tab.show" class="nav-item" name="Foot" (click)='openPage(tab.name)' routerLinkActive="active">
                 <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                     <div style="color: white" [ngSwitch]="tab.name">
-                        <!-- <img style="height:20px;width:20px" *ngSwitchCase="'自动发现'" title='自动发现' src="../../../../../src/assets/img/lm/zidongfaxian_icon.png"> -->
+                        <img style="height:20px;width:20px" *ngSwitchCase="'自动发现'" title='自动发现' src="../../../../../src/assets/img/lm/zidongfaxian_icon.png">
                         <img style="height:20px;width:20px" title='关系类型管理' *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
                         <img style="height:20px;width:20px" title='图标管理' *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
                         <img style="height:20px;width:20px" title='权限管理' *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">

@@ -4,7 +4,8 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Observable } from 'rxjs/Observable';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
-import { keysPipe } from '../public.pipe'
+import { keysPipe } from '../public.pipe';
+import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 declare var toastr: any;
 declare var config: any;
 declare var $: any;
@@ -36,13 +37,18 @@ export class PublicComponent implements OnInit, OnChanges {
 
     insDetail: any = {}
 
+    //时间轴数据
+    timelineData: Array<any> = []
+
     // 当前实例
     curIns: string = '';
 
 
     moduleList: Array<any> = ["全部(23422)", "PC服务器(887)", "IP地址(98)", "机柜(40)", "刀片服务器(2123)"]
 
-    index: number = 0;
+    index: number = -1;
+
+    moduleNumber: any = []
 
     constructor(
         private CmdbService: CmdbService,
@@ -99,22 +105,53 @@ export class PublicComponent implements OnInit, OnChanges {
         
     }
 
-    chooseModule(index: number) {
-        this.index = index
+    moduleName: string = ""
+
+    chooseModule(index: number, name: string) {
+        this.moduleName = name || "";
+        this.curPage = this.selectPage = 1
+        this.index = index;
+        this.queryES(name)
     }
 
     // 全局搜索查询
-    queryES() {
+    queryES(muduleName?: string) {
+        muduleName = muduleName || ""
         let url = 'es/search.do?'
-        let params = 'queryItem=' + this.keyword + '&pageNum=' + this.selectPage + '&pageSize=' + this.pageLength
+        let params = 'queryItem=' + this.keyword + '&pageNum=' + this.selectPage + '&pageSize=' + this.pageLength + "&moduleName=" + muduleName
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data.code == '000000') {
+                if(!muduleName) {
+                    this.moduleNumber = this.transformData(data.data.moduleCount);
+                    // this.curPage = 1;
+                } 
                 this.result = data.data.resultSet
-                this.totalPage = data.data.pageCount
                 this.curPage = data.data.pageNum
+                this.totalPage = data.data.pageCount
                 this.totalNumber = data.data.resultCount
+                console.log(this.moduleNumber)
             }
         })
+    }
+
+    allCount: number = 0;
+
+    transformData(obj: any) {
+        if(obj !== null && Object.prototype.toString.call(obj) == "[object Object]") {
+            let transfoemedData = []
+            let all = 0
+            for( let key in obj) {
+                if(obj.hasOwnProperty(key)) {
+                    all += Number(obj[key])
+                    transfoemedData.push({
+                        moduleName: key,
+                        moduleCount: obj[key]
+                    })
+                }
+            }
+            this.allCount = all;
+            return transfoemedData
+        }
     }
 
     //将返回的实例数据进行过滤，去掉不需要的信息
@@ -126,7 +163,7 @@ export class PublicComponent implements OnInit, OnChanges {
     pageChange(selectPage: any) {
         if (selectPage != undefined && Number(selectPage) != this.selectPage) {
             this.selectPage = Number(selectPage);
-            this.queryES()
+            this.queryES(this.moduleName)
 
         }
     }
@@ -178,6 +215,7 @@ export class PublicComponent implements OnInit, OnChanges {
             insAttrData: '',
             attrData: '',
             InsRela: '',
+            timelineData: '',
             allRelaGroup: '',
         };
         let url = 'instance/queryInstance.do?moduleID=' + row.moduleID + '&pageSize=99999&pageNum=1&instanceID=' + row.ID;
@@ -191,6 +229,7 @@ export class PublicComponent implements OnInit, OnChanges {
                     this.saveAllResult[this.ind]['insAttrData'] = this.insAttrData;
                     this.saveAllResult[this.ind]['attrData'] = this.getAttrData(row.moduleID);
                     this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(row.moduleID);
+                    this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(row.moduleID, row.ID);
                     this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(row.moduleID, row.ID);
                     this.saveName.push(this.selRowName);
                     // $('#rowDetail').modal('show');
@@ -225,6 +264,8 @@ export class PublicComponent implements OnInit, OnChanges {
         this.getAttrData(row.private_ralationshipModuleID);
         this.getAllRelaGroup(row.private_ralationshipModuleID)
         this.getInsRela(row.private_ralationshipModuleID, row.private_id)
+        this.getTimeLineData(row.private_ralationshipModuleID, row.private_id)
+
     }
 
     
@@ -338,6 +379,7 @@ export class PublicComponent implements OnInit, OnChanges {
         this.selRowName = this.saveName[this.ind]
         this.saveName.splice(this.ind + 1, 1)
         this.insAttrData = this.saveAllResult[this.ind]['insAttrData']
+        this.timelineData = this.saveAllResult[this.ind]['timelineData']
         this.nextAttrData = this.saveAllResult[this.ind]['nextAttrData']
         this.InsRela = this.saveAllResult[this.ind]['InsRela']
         this.allRelaGroup = this.saveAllResult[this.ind]['allRelaGroup']
@@ -354,6 +396,51 @@ export class PublicComponent implements OnInit, OnChanges {
                 'max-width': '110px'
             }
         }
+    }
+
+    //动态时间轴
+    isFade: boolean = true
+    fadeShow() {
+        this.isFade = !this.isFade;
+    }
+
+
+     //所选择的维护圈
+     selMainID: string = ''
+
+    //选择所属的维护圈子
+    chooseGroup(id: string) {
+        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id
+        let params = 'instanceID=' + this.selRow.InstanceID
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data['code'] == '000000') {
+                swal("认领成功", "", "success");
+                //提醒父组件重新发请求获取数据
+                // this.mainMDiv = false
+                this.selRow.InstanceID = ''
+                this.selMainID = ''
+                // this.getData()
+                $('#rowDetail').modal('hide')
+            } else {
+                swal("认领失败", data.message, "error");
+            }
+        })
+    }
+
+     //获取时间轴数据
+     getTimeLineData(moduleID: string, instanceID: string) {
+        let ind = this.ind
+        let arr = this.saveAllResult
+        let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.timelineData = data.data
+                arr[ind]['timelineData'] = this.timelineData
+                this.saveAllResult = arr
+                // return data.data
+
+            }
+        })
     }
 
 }

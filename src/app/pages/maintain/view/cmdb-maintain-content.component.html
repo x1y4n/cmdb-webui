@@ -4,13 +4,18 @@
 <!-- 待审批实例模块视图 -->
 <div *ngIf="!isDetail && selected==2" style="width:100%;">
   <div [style.height.px]="pageHeight*0.8" style="width: 98.4%; background-color:#fff; margin-top:150px" (click)="boxPosition($event)" >
-    <div class="dropdown" style="background-color:white;height:56px; padding: 11px;position: relative;">
+    <div class="dropdown" style="background-color:white;height:56px; padding:11px 11px 5px;position: relative;border-bottom:1px solid #ccc;margin-bottom:5px;">
      
       <group-select [groupList]="groupList" [chooseTitle]="chooseTitle" (selectedMaintainGroup)="selectedMaintainGroup($event)"></group-select>
+      <!-- <div style="height: 28px;border:1px solid #ccc;width:60px;"> -->
+        <div  [class]="isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'" style="margin-left: 40px;" (click)="revokeInstanceList(true)">审批</div>
+        <div [class]="!isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'" (click)="revokeInstanceList(false)">撤回</div>
+      <!-- </div> -->
       <div class="pull-right" style="padding: 3px">
-        <button class="pass-btn" (click)="ifAgree(1,paramId)">同意</button>
-        <button class="delete-btn" (click)="ifAgree(0,paramId)" type="button" data-toggle="modal" data-target="#myModal" >拒绝</button>
-        <div *ngIf="selected==2" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <button *ngIf="isRevokeList" class="pass-btn" (click)="ifAgree(1,paramId)">同意</button>
+        <button *ngIf="isRevokeList" class="delete-btn" (click)="ifAgree(0,paramId)" type="button" data-toggle="modal" data-target="#myModal" >拒绝</button>
+        <button *ngIf="!isRevokeList" class="delete-btn" (click)="mulRevokeInstance(paramId)" type="button" data-toggle="modal" data-target="#myModal" >撤回</button>
+        <div *ngIf="selected==2 && isRevokeList" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
           <div class="modal-dialog" role="document">
             <div class="modal-content">
               <div class="modal-header" style="background-color: rgb(58, 110, 255)">
@@ -70,8 +75,10 @@
             <td style="text-align: center;">{{item.maintainGroupName}}</td>
             <td style="text-align: center;">{{item.userName}}</td>
             <td style="text-align: center;">{{item.time}}</td>
-            
-            <td style="text-align: center; color:var(--bule-style)">
+            <td *ngIf="!isRevokeList" style="text-align: center; color:var(--bule-style)">
+              <a href="javascript:;" (click)="revokeInstance(item.configReviewedID)">撤回</a>
+            </td>
+            <td *ngIf="isRevokeList" style="text-align: center; color:var(--bule-style)">
               <a href="javascript:;" (click)="ifAgree(1,item.configReviewedID)">同意</a>
               <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-sm">Small modal</button> -->
               <span style="padding: 0 3px">|</span>

@@ -108,6 +108,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             } else {
                 this.title = '新增';
                 // this.saveArg = [...this.editModuleIns]
+                this.editModuleIns = {}
                 this.initEmptyData();
             }
         } else {
@@ -408,7 +409,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"](data['message'], "模型CI");
-                    $('#NewOrEditModalInstance').modal('hide')
                     this.removeInsOrder();
                 } else {
                     toastr["error"](data['message'], "模型CI");

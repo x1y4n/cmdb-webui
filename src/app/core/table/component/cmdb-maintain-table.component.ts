@@ -200,6 +200,8 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.showSel = false
             this.selData = {}
             this.mainMDiv = false
+            this.selectAll = false;
+            this.getAllRow();
             $(".resertMaintainGroup").attr("data-target", "");
         }
         this.selectPage = 1;
@@ -247,7 +249,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             }
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
-                    this.getAllRow();
+                    
                     if (this.NewOrEditModalInstance) {
                         this.NewOrEditModalInstance.dialog("close");
 
@@ -612,20 +614,23 @@ export class CmdbMaintainTableComponent implements OnInit {
     //取得所有表头给子组件
     getAllRow() {
         this.allRow = []
-        let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfo
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.allRow.push({ attributesName: "名称" })
-                this.allRow.push({ attributesName: "标签" })
-                for (let i = 0; i < data['data'].length; i++) {
-                    if ("名称" != data['data'][i].attributesName) {
-                        this.allRow.push(data['data'][i])
+        if(this.tabInfo) {
+            let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfo
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data["code"] == "000000") {
+                    this.allRow.push({ attributesName: "名称" })
+                    this.allRow.push({ attributesName: "标签" })
+                    for (let i = 0; i < data['data'].length; i++) {
+                        if ("名称" != data['data'][i].attributesName) {
+                            this.allRow.push(data['data'][i])
+                        }
                     }
+                } else {
+                    toastr["error"](data['message'], '提示：');
                 }
-            } else {
-                toastr["error"](data['message'], '提示：');
-            }
-        });
+            });
+        }
+        
     }
 
     upload() {
@@ -934,7 +939,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //新增、编辑、查看实例
     editInstance(index: number) {
-        this.NewOrEditModalInstance.dialog("open");
+        
         if (index != -1) {
             this.selectedInstanceID = this.data[index].ModuleInstanceID;
         } else {
@@ -944,7 +949,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         // setTimeout(function() {
         //     $("#NewOrEditModalInstance").modal("show")
         // }, 100)
-
+        this.NewOrEditModalInstance.dialog("open");
         // this.modalWidth = $("#NewOrEditModalInstance").width();
     }
 

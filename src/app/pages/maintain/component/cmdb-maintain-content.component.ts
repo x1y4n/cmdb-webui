@@ -60,6 +60,24 @@ declare let $: any;
             white-space:nowrap;
             text-overflow:ellipsis;
         }
+        .b-sel-opt{
+            height: 43px;
+            line-height: 43px;
+            text-align: center;
+            padding: 0 49px;
+            background-color: transparent;
+            display: inline-block;
+            float: left;
+            outline: none;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .active-sel {
+            color: black;
+            border: 1px solid #ccc;
+            border-bottom: 1px solid #fff;
+        }
         `
     ],
 
@@ -169,27 +187,22 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
         this.displayList = false;
         this.selectAll = 0;
         this.currentPage = 1;
-        
-        // console.log("我是维护组的列表", this.maintainGroups)
-        // this.getActiveGroup()
-        console.log("ngOnInit")
     }
 
     ngOnChanges() {
-        console.log("ngOnChanges")
         this.getActiveGroup()
         
     }
 
     selectedMaintainGroup(event: any) {
-        console.log(event)
         if(event == -999) {
             // this.chooseTitle = "全部"
+            this.groupID = event;
             this.getChooseList(event)
         }else {
             this.getChooseList(event.maintainGroupID, event.groupName)
         }
-       
+
     }
 
 
@@ -223,19 +236,16 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
                     return v.isReviewer == true;
                 })
                 this.maintainGroupID = this.allgroupListID(this.groupList);
-                console.log(this.maintainGroupID)
                 this.getGroupList(this.maintainGroupID);
             }
             if(this.selected == 3) {
-                if (this.sel == 1 || this.sel == 2) {
-                    this.groupList = arr.filter(function (v: any, i: number) {
-                        return v.inThisGroup == true;
-                    })
-                } else if (this.sel == 3) {
-                    this.groupList = arr.filter(function (v: any, i: number) {
-                        return v.isReviewer == true;
-                    })
-                }
+                // if (this.sel == 1 || this.sel == 2) {
+                    this.groupList = arr.filter( (v: any) =>  v.inThisGroup == true )
+                // } else if (this.sel == 3) {
+                //     this.groupList = arr.filter(function (v: any, i: number) {
+                //         return v.isReviewer == true;
+                //     })
+                // }
                 this.maintainGroupID = this.allgroupListID(this.groupList);
                 this.getActiveList();
             }
@@ -269,9 +279,9 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
         }
     }
 
-    //
+    isRevokeList: boolean = true; //true是实例列表，false可撤回列表
+
     getGroupList(id: any) {
-        console.log("调用几次")
         this.loadingList = 0;
         let url = "maintainGroup/getConfigReviewList.do";
         let param = "maintainGroupID=" + id + "&pageSize=10&pageNum=" + this.currentPage;
@@ -288,6 +298,22 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
         })
     }
 
+    getRevokeList(id?: any) {
+        this.loadingList = 0;
+        let url = "maintainGroup/getConfigRevokeList.do";
+        let param = "pageSize=10&pageNum=" + this.currentPage;
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.loadingList = 1
+                this.instanceList = data.data.resultSet;
+                var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
+                this.endPage = this.pageLength = pageNum;
+                this.totalNumber = data.data.resultCount;
+            } else {
+                toastr["error"](data['message'], "维护组管理")
+            }
+        })
+    }
     //打开筛选框下拉列表
     openList() {
         this.displayList = !this.displayList;
@@ -417,7 +443,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
             if (id == -999) {
                 //todo 存在bug, 待解决
                 this.getDropDownList()
-                this.getActiveList();
+                // this.getActiveList();
             } else {
                 this.maintainGroupID = id
                 this.getActiveList();
@@ -493,7 +519,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
                 }
                 var pageNum = data.data.pageCount == 0 ? 1 : data.data.pageCount;
                 this.endPage = this.pageLength = pageNum;
-                this.pageSize = data.pageSize
+                this.pageSize = data.data.pageSize
                 this.totalNumber = data.data.resultCount;
             } else {
                 // toastr["error"](data['message'], "维护组管理")
@@ -562,5 +588,32 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
                 this.boxPositionY = e.clientY;
             }
         }
+    }
+
+    revokeInstanceList(bool: boolean) {
+        this.isRevokeList = bool
+        if(bool) {
+            this.getDropDownList()
+        }else {
+            this.getRevokeList()
+        }
+        
+    }
+
+    revokeInstance(revokeID: any) {
+        let url = "maintainGroup/revokeConfig.do";
+        let param = "configReviewedID=" + revokeID + "&decription='已撤销该实例'";
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if(data['code'] == '000000') {
+                toastr["success"](data['message'], "维护组管理")
+                this.revokeInstanceList(false)
+            }else {
+                toastr["error"](data['message'], "维护组管理")
+            }
+        })
+    }
+
+    mulRevokeInstance(mulID: string) {
+        this.revokeInstance(mulID)
     }
 }
