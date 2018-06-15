@@ -142,6 +142,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
 
     //新建人员1 编辑
     newOrEditRole(data: any, ind?: number) {
+        this.fileList = null
         let curThis = this
         if (ind && ind == 1) {
             this.state = '新建'
