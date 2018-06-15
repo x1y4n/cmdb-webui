@@ -42,7 +42,7 @@
                     <button class="delete-btn" (click)="comfirmClo(0, item.id)">拒绝</button>
                 </td>
                 <td>
-                    <button class="new-btn" (click)="showChange(i)">查看</button>
+                    <button class="new-btn" (click)="showChange(i, item)">查看</button>
                     <div class="change-find" *ngIf="detail==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
                         <div style="width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
                         <div [style.bottom.px]="i==6?-44:-44*(6-i)" (click)="flag=false" style="width:740px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
@@ -67,6 +67,20 @@
                                     <td style="text-align: center;" title="{{key.autoFindValue}}">{{key.autoFindValue}}</td>
                                 </tr>
 
+                                <!-- <tr *ngFor="let key of changeJson.attributes;let j=index">
+                                    <td style="text-align: center;">--</td>
+                                    <td style="text-align: center;" title="{{key.attributeName}}">{{key.attributeName}}</td>
+                                    <td style="text-align: center;" title="{{key.ariginValue}}">{{key.originValue}}</td>
+                                    <td style="text-align: center;" title="{{key.autoFindValue}}">{{key.autoFindValue}}</td>
+                                </tr>
+                                <ng-container *ngFor="let key of changeJson.relationship;let j=index">
+                                    <tr *ngFor="let item of key.oprData;let j=index">
+                                        <td style="text-align: center;" title="{{item.targetModule.moduleName}}">{{item.targetModule.moduleName}}</td>
+                                        <td style="text-align: center;" title="{{item.fieldName}}">{{item.fieldName}}</td>
+                                        <td style="text-align: center;" title="{{item.fieldValue}}">{{item.fieldValue}}({{findForm[key.oprType]}})</td>
+                                        <td style="text-align: center;" title="{{item.resultValue}}">{{item.resultValue}}</td>
+                                    </tr>
+                                </ng-container> -->
                               </tbody>
                             </table>
                           </div>

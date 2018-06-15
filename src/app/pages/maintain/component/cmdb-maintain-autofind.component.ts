@@ -68,6 +68,12 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
     endPage: number;
 
     maintainGroupID: number = -999;
+
+    findForm: any = {
+        insert: "增",
+        delete: "删",
+        update: "改"
+    }
     
     ngOnChanges() {
         
@@ -124,8 +130,11 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         
     }
 
-    showChange(index: number) {
+    changeJson: any
+
+    showChange(index: number, item: any) {
         this.detail = index;
+        this.changeJson = JSON.parse(item.changeJson)
     }
 
     bodyMask(index: number) {
