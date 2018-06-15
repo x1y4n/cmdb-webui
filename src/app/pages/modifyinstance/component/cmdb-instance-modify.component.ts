@@ -410,6 +410,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
                 if (data['code'] == '000000') {
                     toastr["success"](data['message'], "模型CI");
                     this.removeInsOrder();
+                    this.CmdbService.treeFresh.emit(true)
                 } else {
                     toastr["error"](data['message'], "模型CI");
                     return false

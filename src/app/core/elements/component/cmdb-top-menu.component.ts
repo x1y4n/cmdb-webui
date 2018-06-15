@@ -43,7 +43,7 @@ export class CmdbTopMenuComponent implements OnInit {
     // 全局搜索关键字
     keywords: string = ''
 
-
+    searchBoxWidth: string;
 
 
 
@@ -82,16 +82,30 @@ export class CmdbTopMenuComponent implements OnInit {
             this.userName = this.CmdbService.getUserName()
             this.userImg = config.webServer + this.CmdbService.getUserImg()
         })
+
+        this.getSearchBoxWidth()
     }
 
 
     // 全局搜索search-bar
     slideSearch() {
-        this.barWidth = this.barFlag ? '0px' : '770px';
+        this.barWidth = this.barFlag ? '0px' : '90%';
         setTimeout(() => {
             this.barFlag = !this.barFlag
         }, 100);
 
+    }
+
+    getSearchBoxWidth() {
+        let _this = this
+        window.addEventListener("resize", function() {
+            if(document.body) {
+                let screenWidth = document.body.offsetWidth;
+                _this.searchBoxWidth = screenWidth - 700 + "px";
+                console.log(screenWidth)
+            }
+        })
+        
     }
 
     // class

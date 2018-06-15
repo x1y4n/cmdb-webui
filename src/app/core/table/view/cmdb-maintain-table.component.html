@@ -37,7 +37,7 @@
                     <img class="" (click)='clickRemoveInstanceButton(-1)' title="删除" style="padding-left: 5px; cursor: pointer; zoom: 50%;margin-right: 20px;"
                         src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                     <button class="export-btn" (click)="exportInstance()">导出</button>
-                    <button *ngIf='selected == 0' type="button" class="new-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(-1)'>
+                    <button *ngIf='selected == 0' type="button" class="new-btn" (click)='editInstance(-1)'>
                         <img style="zoom: 25%; margin:0 10px 5px 10px; " src="../../../../../src/assets/img/lm/add.png"> 新增实例
                     </button>
                     <!-- <button *ngIf="selected == 0" button type="button" class="template-btn" (click)='back()'>返回</button> -->

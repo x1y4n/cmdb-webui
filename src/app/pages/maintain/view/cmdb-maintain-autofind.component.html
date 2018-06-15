@@ -45,7 +45,7 @@
                     <button class="new-btn" (click)="showChange(i)">查看</button>
                     <div class="change-find" *ngIf="detail==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
                         <div style="width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
-                        <div [style.bottom.px]="i==6?-44:-44*(6-i)" (click)="flag=false" style="width:600px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
+                        <div [style.bottom.px]="i==6?-44:-44*(6-i)" (click)="flag=false" style="width:740px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
                           <div style="width:100%;height:44px;background-color:#0077D2">
                             <a href="javascript:;" class="pull-left auto-find-instance-name" style="height:100%;display:block;color:white;font-size:16px;line-height:44px;padding-left:24px;">{{item.instanceName}}</a>
                           </div>
@@ -53,17 +53,20 @@
                             <table class="table table-hover table-content" style="margin:0;">
                               <thead>
                                 <tr>
+                                    <th style="text-align: center;width:10%;">模型</th>
                                     <th style="text-align: center;width:20%;">属性名</th>
-                                    <th style="text-align: center;width:40%;">原属性值</th>
-                                    <th style="text-align: center;width:40%;">发现属性值</th>
+                                    <th style="text-align: center;width:35%;">原属性值</th>
+                                    <th style="text-align: center;width:35%;">发现属性值</th>
                                 </tr>
                               </thead>
                               <tbody>
-                                <tr *ngFor="let key of item.changeObject;let j=index">
-                                  <td style="text-align: center;" title="{{key.attributeName}}">{{key.attributeName}}</td>
-                                  <td style="text-align: center;" title="{{key.ariginValue}}">{{key.originValue}}</td>
-                                  <td style="text-align: center;" title="{{key.autoFindValue}}">{{key.autoFindValue}}</td>
+                                <tr *ngFor="let key of item.changeJson | jsonParse;let j=index">
+                                    <td style="text-align: center;">--</td>
+                                    <td style="text-align: center;" title="{{key.attributeName}}">{{key.attributeName}}</td>
+                                    <td style="text-align: center;" title="{{key.ariginValue}}">{{key.originValue}}</td>
+                                    <td style="text-align: center;" title="{{key.autoFindValue}}">{{key.autoFindValue}}</td>
                                 </tr>
+
                               </tbody>
                             </table>
                           </div>

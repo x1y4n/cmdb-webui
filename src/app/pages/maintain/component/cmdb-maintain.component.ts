@@ -136,6 +136,12 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.getUserList();
         this.getLabelList();
         this.checkAdmin();
+        this.CmdbService.treeFresh.subscribe((value: any) => {
+            if(value) {
+                // alert("hehe")
+                this.getTree("", "fresh")
+            }
+        })
     }
 
     ngAfterViewInit() {
@@ -549,13 +555,14 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     }
 
     reMoveInstance() {
-        this.getTree(this.tabKeyword)
+        this.getTree(this.tabKeyword, "fresh")
     }
 
     //取得资源管理树数据
     //获取模型组列表/根据关键字搜索    
-    getTree(tabKeyword?: string) {
+    getTree(tabKeyword?: string, value?: string) {
         (tabKeyword == '' || tabKeyword == undefined) ? this.tabKeyword = '' : this.tabKeyword = tabKeyword;
+        
         let maintainGrouoID = '';
         if (this.selected == 0) {
             maintainGrouoID = this.maintainGroupID + '';
@@ -567,58 +574,57 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-                for (let group of this.tabs) {
-                    var str = group.ParentCategoryName
-                    var count = str.substr(str.indexOf("(") + 1, 1)
-                    if (group['Children'] != [] && Number(count) > 0) {
-                        for (let modgroup of group['Children']) {
-                            var str1 = modgroup.CategoryName
-                            var count1 = str1.substr(str1.indexOf("(") + 1, 1)
-                            if (modgroup['Children'] != [] && Number(count1) > 0) {
-                                this.tabInfos = modgroup['Children'][0]['moduleID']
-                                this.isUseable = modgroup['Children'][0]['isUsable']
-                                this.selectModelID = this.tabInfos
-                                this.ulShowF1 = 1
-                                this.ulShowF2 = 1
-                                this.selectCateID = modgroup.CategoryID
-                                this.selectParID = group.ParentCategoryID
-                                return
-                            }
-                        }
-                    }
-                }
-                for (let group of this.tabs) {
-                    if (group['Children'] != []) {
-                        //获取第一个组下的第一个模型id 第一组下没就找第二组
-                        for (let modgroup of group['Children']) {
-                            if (modgroup['Children'] != []) {
-                                this.tabInfos = modgroup['Children'][0]['moduleID']
-                                this.isUseable = modgroup['Children'][0]['isUsable']
-                                this.selectModelID = this.tabInfos
-                                this.ulShowF1 = 1
-                                this.ulShowF2 = 1
-                                this.selectCateID = modgroup.CategoryID
-                                this.selectParID = group.ParentCategoryID
-                                return
-                            }
-                        }
-                    }
-                }
-                this.ulShowF1 = 0
-                this.ulShowF2 = 0
-                this.tabInfos = ''
-                this.selectParID = ''
-                this.selectCateID = ''
-                this.selectModelID = ''
-                this.keyword = ''
-            } else {
-                toastr["error"](data['message'], '提示：');
+                if(value !== "fresh") this.openTree(this.tabs);
             }
-
         });
     }
 
-
+    openTree(info: any) {
+        for (let group of info) {
+            var str = group.ParentCategoryName
+            var count = str.substr(str.indexOf("(") + 1, 1)
+            if (group['Children'] != [] && Number(count) > 0) {
+                for (let modgroup of group['Children']) {
+                    var str1 = modgroup.CategoryName
+                    var count1 = str1.substr(str1.indexOf("(") + 1, 1)
+                    if (modgroup['Children'] != [] && Number(count1) > 0) {
+                        this.tabInfos = modgroup['Children'][0]['moduleID']
+                        this.isUseable = modgroup['Children'][0]['isUsable']
+                        this.selectModelID = this.tabInfos
+                        this.ulShowF1 = 1
+                        this.ulShowF2 = 1
+                        this.selectCateID = modgroup.CategoryID
+                        this.selectParID = group.ParentCategoryID
+                        return
+                    }
+                }
+            }
+        }
+        for (let group of info) {
+            if (group['Children'] != []) {
+                //获取第一个组下的第一个模型id 第一组下没就找第二组
+                for (let modgroup of group['Children']) {
+                    if (modgroup['Children'] != []) {
+                        this.tabInfos = modgroup['Children'][0]['moduleID']
+                        this.isUseable = modgroup['Children'][0]['isUsable']
+                        this.selectModelID = this.tabInfos
+                        this.ulShowF1 = 1
+                        this.ulShowF2 = 1
+                        this.selectCateID = modgroup.CategoryID
+                        this.selectParID = group.ParentCategoryID
+                        return
+                    }
+                }
+            }
+        }
+        this.ulShowF1 = 0
+        this.ulShowF2 = 0
+        this.tabInfos = ''
+        this.selectParID = ''
+        this.selectCateID = ''
+        this.selectModelID = ''
+        this.keyword = ''
+    }
 
     //第一层par收缩手撸方法 改变选中样式
     togglePar(index: any) {
@@ -750,7 +756,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.isShowDownList = !this.isShowDownList;
         if(bool) {
             this.downOption = this.downOptions.filter((v: any) => {
-                return v.indexOf(this.groupName) > -1;
+                return v.name.indexOf(this.groupName) > -1;
             })
         }else {
             this.isShowDownList = bool;
@@ -761,28 +767,46 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     
     getSystemList() {
         //http://192.168.30.13:8080/instance/getInstanceByModuleName.do?moduleName=应用系统
-        let url = "instance/getInstanceByModuleName.do?moduleName=应用系统";
+        let url = "instance/getInstanceByModuleName.do?moduleName=应用子系统";
         // let params = "moduleName=应用系统";
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if(data.code == "000000") {
-                for(let item of data.data) {
-                    this.downOptions.push(item.name)
-                }
+                // for(let item of data.data) {
+                //     this.downOptions.push(item)
+                // }
+                this.downOptions = data.data;
             }
         })
     }
-    selectedItem(item: string) {
-        this.groupName = item;
-        // alert("hehe")
-        this.selectLabelList[0] = {name: this.groupName};
-        this.isShowDownList = false;
+    selectedItem(item: any) {
         
+        let systemName = []
+        let url = "instance/getRelationshipedInstance.do?moduleID=" + item.moduleID + "&instanceID=" + item.moduleInstanceID;
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            // console.log(data)
+            if(data['code'] == "000000") {
+                systemName = data.data.filter((v:any) => {
+                    return v.ralationshipModule == "应用系统"
+                })
+                console.log(systemName, systemName[0].instance)
+                if(systemName.length > 0 && systemName[0].instance.length > 0) {
+                    this.groupName = systemName[0].instance[0]["名称"] + "_" + item.name;
+                    this.selectLabelList[0] = {name: systemName[0].instance[0]["名称"]}
+                    this.selectLabelList[1] = {name: item.name};
+                } else {
+                    this.groupName = item.name;
+                    this.selectLabelList[0] = {name: item.name}
+                }
+                
+            }
+        })
+        this.isShowDownList = false;
     }
 
     filterList() {
         this.isShowDownList = true;
         this.downOption = this.downOptions.filter((v: any) => {
-            return v.indexOf(this.groupName) > -1;
+            return v.name.indexOf(this.groupName) > -1;
         })
         this.selectLabelList[0] = {name: this.groupName};
         

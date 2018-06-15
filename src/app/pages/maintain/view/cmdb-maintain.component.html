@@ -209,7 +209,7 @@
                         <input placeholder="请输入维护组名称" (keyup)="filterList()" (click)="showDownList(true)" [(ngModel)]="groupName"
                         name="keyword" style="width: 310px; height: 32px; line-height: 32px;"/>
                         <ul *ngIf="isShowDownList" style="padding:0;background-color:#fff;overflow-y:auto;width:310px;max-height:200px;border:1px solid #c2cad8;list-style:none;position:absolute;">
-                            <li class="list-select" *ngFor="let item of downOption, let i = index" (click)="selectedItem(item)" style="color:#666;padding:4px 5px;">{{item}}</li>
+                            <li class="list-select" *ngFor="let item of downOption, let i = index" (click)="selectedItem(item)" style="color:#666;padding:4px 5px;">{{item.name}}</li>
                         </ul>
                     </div>
 				</div>

@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Injectable, OnChanges, EventEmitter, Output } from '@angular/core';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { jsonParse } from "../cmdb-JSONparse.pipe"
 declare let toastr: any;
 declare let swal: any;
 declare let $: any;

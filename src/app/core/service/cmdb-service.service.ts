@@ -1,8 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, EventEmitter } from '@angular/core';
 import { Jsonp, Http, Headers, URLSearchParams, ResponseContentType, RequestOptions } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { Subject } from 'rxjs/Subject';
 import { ActivatedRoute, Router } from '@angular/router';
+// import { EventEmitter } from 'elenium-webdriver';
 declare var config: any;
 declare let toastr: any;
 declare let cookie: any;
@@ -19,6 +20,8 @@ export class CmdbService {
     //修改后的用户名
     changeUsername: string = ''
 
+    treeFresh: any;
+
     //发布nav收缩 相应组件订阅 延迟被发布
     private navSubject: Subject<string> = new Subject()
     private navObservable: Observable<string> = this.navSubject.asObservable()
@@ -33,8 +36,7 @@ export class CmdbService {
     private searchObservable: Observable<string> = this.searchSubject.asObservable()
 
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
-
-
+        this.treeFresh = new EventEmitter()
     }
 
 
@@ -281,7 +283,7 @@ export class CmdbService {
                 resizable: !0,
                 open: function(e: any, ui: any) {
                     var $dialog = $(this);
-                    var atext = $(".ui-dialog-titlebar-close").replaceWith('<p class="ui-xlgwr"><span class="ui-icon ui-icon-minusthick">minusthick</span> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
+                    var atext = $(".ui-dialog-titlebar-close").replaceWith('<p class="ui-xlgwr"> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
                     var flag = true;
                     $(".ui-xlgwr>span").click(function () {
                         var spantext = $(this).text();
@@ -310,12 +312,12 @@ export class CmdbService {
                                     height: 600
                                 });
                             }
-                        } else if (spantext == "minusthick") {
-                            $dialog.dialog({
-                                position: 'buttom',
-                                width: 810,
-                                height: 610
-                            })
+                        // } else if (spantext == "minusthick") {
+                        //     $dialog.dialog({
+                        //         position: 'buttom',
+                        //         width: 810,
+                        //         height: 610
+                        //     })
                         } else if (spantext == "close" ) {
                             $dialog.dialog("close");
                         } else {
