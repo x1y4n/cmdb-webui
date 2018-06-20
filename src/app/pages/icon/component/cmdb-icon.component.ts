@@ -39,6 +39,7 @@ export class CmdbIconComponent implements OnInit {
     @Input()
     tabInfo: any
 
+    webServer: any = config.webServer
 
     //页面的高度自适应
     pageHeight: number

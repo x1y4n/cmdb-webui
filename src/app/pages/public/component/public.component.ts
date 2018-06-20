@@ -44,11 +44,11 @@ export class PublicComponent implements OnInit, OnChanges {
     curIns: string = '';
 
 
-    moduleList: Array<any> = ["全部(23422)", "PC服务器(887)", "IP地址(98)", "机柜(40)", "刀片服务器(2123)"]
-
     index: number = -1;
 
     moduleNumber: any = []
+
+    globalSearch: any;
 
     constructor(
         private CmdbService: CmdbService,
@@ -59,7 +59,7 @@ export class PublicComponent implements OnInit, OnChanges {
     ngOnInit() {
         this.pageHeight = document.documentElement.clientHeight - 105
         this.tabHeight = document.documentElement.clientHeight - 145
-
+        this.globalSearch = document.body.offsetWidth - 270
         // 页面监听
         Observable.fromEvent(window, 'resize')
             .debounceTime(100) // 以免频繁处理
@@ -67,6 +67,8 @@ export class PublicComponent implements OnInit, OnChanges {
                 // 这里处理页面变化时的操作
                 this.pageHeight = document.documentElement.clientHeight - 105
                 this.tabHeight = document.documentElement.clientHeight - 145
+
+                this.globalSearch = document.body.offsetWidth - 270
                 // console.log(this.pageHeight);
             });
         toastr.options = {

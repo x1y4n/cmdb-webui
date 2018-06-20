@@ -22,7 +22,7 @@
             <div class="portlet-body" style="margin:0px;width:100%">
                 <div *ngFor='let icon of this.iconInUnit' (mouseover)='showDeleteID=icon.imageID' (mouseleave)='showDeleteID=""' style="width: 96px;float: left;position:relative;padding: 1%;">
                     <div style="height:auto;width: 100%">
-                        <img [src]='icon.imagePath' style="height:auto;width:98%;padding-left:  20px;padding-right:  20px;" />
+                        <img [src]='webServer + icon.imagePath' style="height:auto;width:98%;padding-left:  20px;padding-right:  20px;" />
                     </div>
                     <p style="margin-top:10px;margin-bottom:0px">
                         <span class="icon-name">{{icon['imageName']}}</span>

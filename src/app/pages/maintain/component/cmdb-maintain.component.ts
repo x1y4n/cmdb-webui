@@ -682,7 +682,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.isDetail = isDetail;
         this.isGroupMember = false;
         this.maintainGroupID = -999;
-        this.getMaintainGroupList();
+        this.getMaintainGroupList("private_init");
     }
     getSelectManagerList(currentList: any) {
         this.selectManagerList = currentList;

@@ -358,5 +358,7 @@ export class CmdbService {
                 },
             })
         }
+        var aaa = element.parent().attr("aria-describedby")
+       
      }
 }           

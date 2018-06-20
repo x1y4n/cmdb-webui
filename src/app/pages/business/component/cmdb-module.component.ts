@@ -352,6 +352,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
 
        
+       
     }
 
     // 表格名称长度
@@ -433,29 +434,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
 
         // 初始化dialog
+        
         let curThis = this
-        // setTimeout(() => {
-        //     curThis.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
-        //         autoOpen: false,
-        //         height: 700,
-        //         width: 1000,
-        //         modal: 0,
-        //         draggable: !0,
-        //         resizable: !0
-        //     })
-        //     curThis.relaDetail = $('#relaDetail').dialog({
-        //         autoOpen: false,
-        //         height: 700,
-        //         width: 1000,
-        //         modal: 0,
-        //         draggable: !0,
-        //         resizable: !0
-        //     })
-        // }, 100);
         setTimeout(function() {
-            curThis.NewOrEditModalInstance = curThis.CmdbService.initDialog($('#NewOrEditModalInstance'), curThis);
-            curThis.relaDetail =  curThis.CmdbService.initDialog($('#relaDetail'), curThis);
+            if(!($('#NewOrEditModalInstance').parent().length !== 0 && $('#NewOrEditModalInstance').parent().attr("aria-describedby") == "NewOrEditModalInstance")){
+                curThis.NewOrEditModalInstance = curThis.CmdbService.initDialog($('#NewOrEditModalInstance'), curThis);
+                curThis.relaDetail =  curThis.CmdbService.initDialog($('#relaDetail'), curThis);
+            }
         }, 300)
+        
     }
 
 
@@ -2188,7 +2175,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //新建模型CI
     newModalInstance() {
         this.getAllModuleInfo()
-        this.NewOrEditModalInstance.dialog('open')
         this.title = '新建'
         this.insFlag = '0'
         this.saveInsArr = {}
@@ -2203,6 +2189,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.selOptions = {}
         this.selRef = {}
         this.doFlag = Math.random()
+        this.NewOrEditModalInstance.dialog('open')
     }
 
     // 取消
