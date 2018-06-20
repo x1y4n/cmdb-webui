@@ -174,18 +174,15 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     ngOnInit() {
 
-        console.log(this.selName)
         $('#select2-single').select2({
             width: '100%'
         })
-        console.log("NewOrEditModalInstance:", $("#NewOrEditMaintainInstance").length)
         this.NewOrEditModalInstance = this.CmdbService.initDialog($("#NewOrEditMaintainInstance"), this)
         
     }
 
 
     ngOnChanges(changes: SimpleChanges) {
-        console.log(this.isUseable)
         if (changes["selectedInstanceName"]) {
             this.showInstanceTopo(this.n)
         }
@@ -562,7 +559,6 @@ export class CmdbMaintainTableComponent implements OnInit {
     //分页
     curPage: number = 1;
     pageChange(selectPage: any) {
-        console.log(this.selectPage)
         let ngthis = this;
         let curP = this.curPage
         let anySelect = this.selectedData.filter(v => {
@@ -594,7 +590,6 @@ export class CmdbMaintainTableComponent implements OnInit {
                     ngthis.curPage = curP
                     ngthis.selectPage = curP
                     ngthis.pageComponent.currPage = curP;
-                    // console.log(ngthis.pageComponent)
                 }
             })
         } else {
@@ -745,12 +740,10 @@ export class CmdbMaintainTableComponent implements OnInit {
     //移交选中的row
     checkRow(instanceID: any, i: number) {
         this.selmtIDs(instanceID, i)
-        console.log(this.selectedData)
     }
 
     selectAll: boolean = false;
     checkAllRow(state: any, i: number) {
-        // console.log(this.data)
         if (state) {
             this.selectedData.forEach((v: any) => {
                 v.checked = true;
@@ -768,23 +761,6 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.selmtID = [];
             this.selectedInstanceList = []
         }
-
-        // if(state== "all") {
-        //     this.checked = !this.checked;
-        //     // console.log(this.data)
-        //     if(this.checked) {
-        //         console.log("woshi list", this.data)
-        //         this.data.forEach((v:any) => {
-        //             console.log(v.名称)
-        //             this.selmtID.push(v.InstanceID);
-        //             this.selectedInstanceList.push({instanceName: v.名称, instanceID: v.instanceID})
-        //         })
-        //     }else {
-        //         this.selmtID = [];
-        //         this.selectedInstanceList = []
-        //     }
-        // }
-        console.log(this.selectedInstanceList, this.selmtID)
     }
     //获取待移交id arr
     selmtIDs(id: string, index: number) {

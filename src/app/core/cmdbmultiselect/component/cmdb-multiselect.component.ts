@@ -42,7 +42,6 @@ export class CmdbMultiSelectComponent implements OnInit{
     }
 
     ngOnInit() {
-        console.log("新名字" + this.newName)
     }
     ngOnChanges(changes: SimpleChanges) {
         this.tempList = [...this.totalList];

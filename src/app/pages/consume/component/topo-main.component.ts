@@ -117,7 +117,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     ngAfterViewInit() {
         this.loadingFun();
         this.width = (this.pageHeight * 0.45 -20 ) * 0.446
-        console.log(this.delayShow)
     }    
 
     loadingFun() {
@@ -136,7 +135,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             url: url,
             success: function(info: any) {
                 if(info['code'] === "000000") {
-                    console.log(info)
                     _this.topoGraphSelected = info.data.consumeGraph
                 }
             },
@@ -171,10 +169,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                    ngthis.loadingList = 1;
                     if($(".topo-pic-box").length > 0) {
                         this.width = $(".topo-pic-box").height();
-                        // this.getWidth.emit(this.width);
-                        console.log(this.width)
                     }
-                    console.log(new Date().getTime())
                 },
                 dataType: 'json'
             });
@@ -201,7 +196,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         }else{
             this.isSubmit = 0;
         }
-        console.log(this.topoName.trim() == "", !this.topoName, this.isSubmit)
         //可提交
         if(this.isSubmit == 0){
             document.getElementById("top_close").click();
@@ -304,7 +298,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     getWidth(event: any) {
         this.width = event;
-        console.log(this.width)
     }
     //重置是否可提交标记
     resertAdding(editType:string,topoInfo:any){
@@ -470,7 +463,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                         ngthis.correctness = false;
                     }
                     ngthis.loadingList = 1
-                    console.log(ngthis.topoGraphs.length)
                 }
                 ngthis.keywords = '';
             },

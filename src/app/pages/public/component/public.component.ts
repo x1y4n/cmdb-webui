@@ -88,19 +88,12 @@ export class PublicComponent implements OnInit, OnChanges {
         this.route.queryParams.subscribe(keywords => {
             console.log(keywords.keywords)
             this.keyword = keywords.keywords
+            this.index = -1;
             this.queryES()
         })
 
         let curThis = this
         setTimeout(() => {
-            // curThis.insDetail = $('#insDetail').dialog({
-            //     autoOpen: false,
-            //     height: 700,
-            //     width: 1000,
-            //     modal: 0,
-            //     draggable: !0,
-            //     resizable: !0
-            // })
             curThis.insDetail = curThis.CmdbService.initDialog($("#insDetail"), curThis)
         }, 100);
 
@@ -125,19 +118,18 @@ export class PublicComponent implements OnInit, OnChanges {
             if (data.code == '000000') {
                 if(!muduleName) {
                     this.moduleNumber = this.transformData(data.data.moduleCount);
-                    // this.curPage = 1;
                 } 
                 this.result = data.data.resultSet
                 this.curPage = data.data.pageNum
                 this.totalPage = data.data.pageCount
                 this.totalNumber = data.data.resultCount
-                console.log(this.moduleNumber)
             }
         })
     }
 
     allCount: number = 0;
 
+    //统计全部的实例数
     transformData(obj: any) {
         if(obj !== null && Object.prototype.toString.call(obj) == "[object Object]") {
             let transfoemedData = []
@@ -187,6 +179,12 @@ export class PublicComponent implements OnInit, OnChanges {
         // }
 
     // }
+
+    jump() {
+        this.router.navigate(['maintain'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
+    }
+
+
     ngOnChanges() {
 
     }

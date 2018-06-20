@@ -98,11 +98,11 @@ export class CmdbTopMenuComponent implements OnInit {
 
     getSearchBoxWidth() {
         let _this = this;
-        this.searchBoxWidth = document.body.offsetWidth - 700 + "px";
+        this.searchBoxWidth = document.body.offsetWidth - 800 + "px";
         window.addEventListener("resize", function() {
             if(document.body) {
                 let screenWidth = document.body.offsetWidth;
-                _this.searchBoxWidth = screenWidth - 700 + "px";
+                _this.searchBoxWidth = screenWidth - 800 + "px";
                 console.log(screenWidth)
             }
         })

@@ -84,7 +84,6 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         this.getGroupList();
         // this.maintainGroupID = this.groupList[0].maintainGroupID;
         this.getFindList();
-        console.log(this.maintainGroups)
     }
 
     getGroupList() {
@@ -96,7 +95,6 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
     }
 
     pageChange(event: any) {
-        console.log(event)
         this.currentPage = event;
     }
 
@@ -147,12 +145,10 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         }else {
             this.maintainGroupID = event.maintainGroupID
         }
-        console.log(this.maintainGroupID)
         this.getFindList()
     }
 
     comfirmClo(num: number, id: number) {
-        console.log(num)
         let url = "autoFindConfirm/confirm.do?confirm=" + num + "&id=" + id + "&description=";
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {

@@ -170,9 +170,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             .debounceTime(100) // 以免频繁处理
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
-                // console.log('ddd' + document.documentElement.clientHeight );
                 this.width = (document.documentElement.clientWidth - 225) * 0.15
-                console.log(this.width);
             });
         
         setTimeout(function() {
@@ -182,7 +180,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //分页
     pageChange(selectPage: any) {
-        console.log(this.anySelect)
         let curP = this.curPage
         let curThis = this
         if (curThis.anySelect) {
@@ -297,7 +294,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     attributesName: '标签'
                 }
                 this.allRow.splice(1, 0, obj)
-                console.log('allrow' + this.allRow)
+                
             } else {
 
             }
@@ -706,7 +703,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
     relationID(e: any) {
-        console.log(e)
+        
         this.ralationshipID = Number(e)
      }
 

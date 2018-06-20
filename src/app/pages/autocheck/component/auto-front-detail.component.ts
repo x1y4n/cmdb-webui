@@ -183,8 +183,8 @@ export class AutoFrontDetailComponent implements OnInit {
                 toastr["warning"]('请选择机器', "提示：");
                 return
             }
-            console.log(this.selectShellInfo)
-            console.log(this.shellArgs)
+            // console.log(this.selectShellInfo)
+            // console.log(this.shellArgs)
             let obj: any = {}
             obj['findName'] = this.selectShell.name
             obj['findType'] = this.selectShell.groupInfo
@@ -262,7 +262,7 @@ export class AutoFrontDetailComponent implements OnInit {
     //table传来的选中脚本信息
     selectShellChange(row: any) {
         this.selectShellPre = row
-        console.log(row)
+        // console.log(row)
         // $('#chooseShell').modal('hide')
     }
 

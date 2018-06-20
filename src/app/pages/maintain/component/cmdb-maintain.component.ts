@@ -783,12 +783,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         let systemName = []
         let url = "instance/getRelationshipedInstance.do?moduleID=" + item.moduleID + "&instanceID=" + item.moduleInstanceID;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            // console.log(data)
             if(data['code'] == "000000") {
                 systemName = data.data.filter((v:any) => {
                     return v.ralationshipModule == "应用系统"
                 })
-                console.log(systemName, systemName[0].instance)
                 if(systemName.length > 0 && systemName[0].instance.length > 0) {
                     this.groupName = systemName[0].instance[0]["名称"] + "_" + item.name;
                     this.selectLabelList[0] = {name: systemName[0].instance[0]["名称"]}

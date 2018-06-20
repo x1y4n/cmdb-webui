@@ -170,7 +170,6 @@ export class CmdbTableComponent implements OnInit {
             "hideMethod": "fadeOut"
         }
         $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
-        console.log(this.loadingList)
        
 
     }
@@ -456,7 +455,7 @@ export class CmdbTableComponent implements OnInit {
         let url = "instance/getRelationshipedInstance.do?moduleID=" + moduleID + "&instanceID=" + instanceID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                console.log(data.data)
+                // console.log(data.data)
             } else {
                 
             }
