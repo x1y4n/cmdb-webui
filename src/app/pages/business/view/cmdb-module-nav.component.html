@@ -223,7 +223,7 @@
                                         <div class="row" style="height:230px;overflow-y:auto;overflow-x:hidden;padding-left:10px;padding-right:5px">
                                             <div *ngFor="let icon of iconInGroup" (click)='chooseIcon(icon.imageID,icon.imageName)' [id]='icon.imageID' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
                                                 style="width: 95px;height:45px;border: none;text-align:center;cursor:pointer;">
-                                                <img style="height:43px" [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" [src]="icon.imagePath" />
+                                                <img style="height:43px" [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" [src]="webServer + icon.imagePath" />
                                                 <p style="margin:5px auto;width:  100%;"> {{icon['imageName']}} </p>
                                             </div>
                                         </div>

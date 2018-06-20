@@ -108,6 +108,8 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     @Input()
     refreshTree: number
 
+    webServer: any = config.webServer
+
     selectIsUseable: Array<any> = [
         {Useable: true, name: "可认领"},
         {Useable: false, name: "不可认领"},
