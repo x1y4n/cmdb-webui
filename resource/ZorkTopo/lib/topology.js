@@ -3130,7 +3130,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 + '         </div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';
             var imgListInGroup = imgList[i].Children;
             for(var j=0;j<imgListInGroup.length;j++){
-                imgMenuHtml += '<span id=\"'+'normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID+'\" style=\"width:50px; height:50px; margin:0px; padding:0; display:inline-block\"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+imgListInGroup[j].imagePath+'\"/></span>'
+                imgMenuHtml += '<span id=\"'+'normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID+'\" style=\"width:50px; height:50px; margin:0px; padding:0; display:inline-block\"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+config.webServer+imgListInGroup[j].imagePath+'\"/></span>'
             }
             imgMenuHtml += '</div>';
         }
@@ -3140,7 +3140,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         for(var i=0;i<imgList.length;i++){
             var imgListInGroup = imgList[i].Children;
             for(var j=0;j<imgListInGroup.length;j++){
-                demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,imgListInGroup[j].imagePath, 'demo.normalImg');	
+                demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,config.webServer+imgListInGroup[j].imagePath, 'demo.normalImg');	
             }
         } 
 

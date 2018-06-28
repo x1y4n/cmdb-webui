@@ -91,15 +91,33 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     saveArg: any;
 
     marginBottom:number;
+
+    CICodeData: any = {
+        "attributesGroupID": 0,
+        "attributesGroupName": '基础属性',
+        "attributesID": -1,
+        "attributesName": 'CICode',
+        "attributesType": 'STRING',
+        "createTime": 0,
+        "createUser": '',
+        "instanceColumnName": '',
+        "isCode": false,
+        "isRequired": false,
+        "islabel": false,
+        "issable": true,
+        "length": '',
+        "level": '',
+        "moduleID": ''
+    };
     ngOnInit() {
-        console.log("初始化",this.editModuleIns)
+        // console.log("初始化",this.editModuleIns)
         this.changeNewModInsFlag(1)
 
         
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        console.log("初始化", this.editModuleIns)
+        // console.log("初始化", this.editModuleIns)
         // if(this.)
         this.editModuleIns = this.editModuleIns || {}
         if(this.isEdit){
@@ -195,6 +213,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.data = data['data'];
+                this.data.splice(1, 0, this.CICodeData)
+                console.log("this.data:" , this.data)                
                 this.getOptionData();
             }
         })

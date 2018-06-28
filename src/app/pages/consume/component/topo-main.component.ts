@@ -164,6 +164,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                         ngthis.totalNumber = data.data.resultCount;
                         ngthis.topoGraphs = data.data.resultSet;
+                        if(ngthis.topoGraphs.length == 0) {
+                            toastr["warning"]("搜索结果不存在","消费管理-我的视图");
+                        }
                 },
                 complete: function() {
                    ngthis.loadingList = 1;
@@ -455,7 +458,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     }else {
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount
                     }
+                
                     ngthis.topoGraphs = data.data.resultSet;
+
+                    
                     ngthis.totalNumber = data.data.resultCount;
                     if(ngthis.topoGraphs.length == 0) {
                         ngthis.correctness = true;

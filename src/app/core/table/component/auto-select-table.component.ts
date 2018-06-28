@@ -109,4 +109,10 @@ export class AutoSelectTableComponent implements OnInit {
         }
     }
 
+    choseMachine: EventEmitter<any> = new EventEmitter<any>()
+
+    requireMachin() {
+        this.choseMachine.emit("close")
+    }
+
 }

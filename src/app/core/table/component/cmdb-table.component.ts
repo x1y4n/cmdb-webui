@@ -83,6 +83,9 @@ export class CmdbTableComponent implements OnInit {
     @Output()
     relationID: EventEmitter<any> = new EventEmitter<any>()
 
+    @Output()
+    exportList: any = new EventEmitter()
+
     //选中的认领id
     selmtID: Array<any> = []
     //所属维护组为多个时
@@ -108,6 +111,8 @@ export class CmdbTableComponent implements OnInit {
 
     //排序图标
     ruleIcon: any = {}
+
+    
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -141,7 +146,7 @@ export class CmdbTableComponent implements OnInit {
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.maintain = '-1'
             this.keywords = ''
-            // this.showSel = true
+            this.showSel = true
             this.selData = {}
             this.selName = []
             this.data = []
@@ -199,6 +204,18 @@ export class CmdbTableComponent implements OnInit {
             event.splice(1, 0, '标签')
             this.selName = event
         }
+        // if (event.indexOf('CICode') == -1) {
+        //     //不存在标签了
+        //     event.splice(2, 0, 'CICode')
+        //     this.selName = event
+        // } else {
+        //     //存在标签移到第一位
+        //     let index = event.indexOf('CICode')
+        //     event.splice(index, 1)
+        //     event.splice(2, 0, 'CICode')
+        //     this.selName = event
+        // }
+        console.log(this.selName)
         //排序图标 asc ||desc
         let ruleName = []
         let iconObj = this.ruleIcon
@@ -217,7 +234,15 @@ export class CmdbTableComponent implements OnInit {
             flag: 0,
             datas: event
         }
-        this.multiSelect()
+        // this.multiSelect()
+        for (let name of this.selName) {
+            this.selData[name] = ''
+            let params = {
+                flag: 1,
+                datas: this.selData
+            }
+            this.selTitChange.emit(params)
+        }
         this.selTitChange.emit(params)
     }
 
@@ -479,4 +504,11 @@ export class CmdbTableComponent implements OnInit {
     relationshipName() {
         this.relationID.emit(this.relationshipModule)
     }
+
+    //导出实例
+    exportInstance() {
+       this.exportList.emit(true)
+    }
+
+    
 }

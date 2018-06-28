@@ -2,7 +2,7 @@
     <div class="col-md-12" style="margin:30px 0 0 0 ; width:98.4%; height:100px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
         <div *ngIf='selected == 0 && !isDetail'  class="col-md-12" style="margin:20px 0 0 24%;">
             <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; height: 36px; width:45%; padding-left:15px;">
-                <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" 
+                <input placeholder="请输入关键字,搜索可查询所有维护组" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" 
                 style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
                 <span style="display:inline-block;height:100%; "> <img src="../../../../../src/assets/img/ic_search_black_24px.png"style="width:20px;border: none" (click)="getMaintainGroupList()"></span>
             </div>
@@ -102,8 +102,17 @@
                 </div>
             </div>
         </ng-container>
-        <div *ngIf="(maintainGroups==null || maintainGroups.length==0) && loadingList" style="height:300px; width:98%;margin-top:24px;text-align:center;background:#fff;">
-            <img src="../../../../assets/img/timg.jpg" alt="">
+        <div *ngIf="(maintainGroups==null || maintainGroups.length==0) && loadingList" style="height:100%; width:98%;margin-top:24px;text-align:center;background:#fff;padding-top:60px">
+            <!-- <img src="../../../../assets/img/timg.jpg" alt=""> -->
+            <span style="color:#ccc;font-size:80px;"><i class="fa fa-terminal" aria-hidden="true"></i></span>
+            <p style="color:#969696">
+                暂无数据
+                <ng-container *ngIf="!(keyword!=='private_init'&&keyword!=='')">
+                    ，点击
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                    查询所有维护组
+                </ng-container>
+            </p>
         </div>
         <div style="height:100px; width:100%; background:#F0F2F5; clear:both;"></div>
     </div>   

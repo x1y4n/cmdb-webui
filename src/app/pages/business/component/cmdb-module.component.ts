@@ -84,6 +84,24 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         "moduleID": ''
     }]
 
+    //CICode特殊处理
+    CICodeData: any = {
+        "attributesGroupID": 0,
+        "attributesGroupName": '基础属性',
+        "attributesID": -1,
+        "attributesName": 'CICode',
+        "attributesType": 'STRING',
+        "createTime": 0,
+        "createUser": '',
+        "instanceColumnName": 'CICode',
+        "isCode": false,
+        "isRequired": false,
+        "islabel": false,
+        "issable": true,
+        "length": '',
+        "level": '',
+        "moduleID": ''
+    };
 
     //接父组件传来的tabid
     @Input()
@@ -325,7 +343,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 // 这里处理页面变化时的操作
                 this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
                 this.tabHeight = document.documentElement.clientHeight - 160
-                console.log(this.pageHeight);
+                // console.log(this.pageHeight);
             });
         toastr.options = {
             "closeButton": true,
@@ -409,6 +427,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.type = 'viewModule'
             this.relaSelRow = ''
             this.editRelaFlag = false
+            this.attrModuleSel = {}            
             this.showData()
             this.showDatas()
             this.cancelEdit()
@@ -454,6 +473,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
             if (datas["code"] == "000000") {
                 this.data = datas['data'];
+                this.data.splice(1, 0, this.CICodeData)
+                console.log("this.data:", this.data)
                 //模型CI表头
                 for (let i in this.data) {
                     this.moduleInstanceName.push(datas['data'][i].attributesName)
@@ -491,7 +512,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                                 } else {
                                     this.allOptionData[par.attributesName] = arr1
                                 }
-                                console.log(this.allOptionData)
+                                // console.log(this.allOptionData)
                             } else {
 
                             }
@@ -993,7 +1014,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     getSelOpn(event: any) {
         //event： arr-->obj
         this.selRole[this.selGp] = event
-        console.log('in' + this.selRole)
+        // console.log('in' + this.selRole)
     }
 
 
@@ -1001,7 +1022,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //接受子组件的选中raletionship
     getSelRale(event: any) {
         this.saveRole = event
-        console.log('in' + event)
+        // console.log('in' + event)
     }
 
 
@@ -1324,7 +1345,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.showReference = false
             this.showOption = true
             this.optionEdit = []
-
+            
             if (this.allOptionData.hasOwnProperty(row.attributesName)) {
                 //ii:["grrrrr", "ttttt"]
                 let obj: any = {};
@@ -1370,6 +1391,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.showReference = true
             this.showOption = false
             this.optionName = row.attributesName
+            // this.attrModuleSel[this.optionName] = '网卡'
+            // console.log(this.allModuleInfo)
             if (this.attrModuleSel.hasOwnProperty(row.attributesName)) {
                 return
             }
@@ -1447,14 +1470,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             // 引用
         } else if (this.showReference) {
             this.showReference = false
-            console.log(this.refData)
+            // console.log(this.refData)
         }
     }
     //获取原来attrname值
     getPreName(preName: string, type: string) {
         //在获取焦点是移除拖动
         this.draggable = false
-        console.log(preName)
+        // console.log(preName)
         if (type == 'OPTION') {
             this.attrPreName = preName
         } else if (type == 'REFERENCE') {
@@ -1467,7 +1490,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     getCurName(curName: string, type: string) {
         //失去焦点添加拖动
         this.draggable = true
-        console.log(curName)
+        // console.log(curName)
         if (type == 'OPTION') {
             if (this.allOptionData.hasOwnProperty(this.attrPreName)) {
                 let obj: any = {}
@@ -1503,7 +1526,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         //     toastr["warning"]('请先', "提示：");
 
         // }
-        console.log('drag' + ind)//起的序号
+        // console.log('drag' + ind)//起的序号
         this.curRowID = ind
     }
     dropRow(ind: number) {  //落
@@ -1511,7 +1534,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             toastr["warning"]('名称必须至于首位，不可移动', "提示：");
             return
         }
-        console.log('drop' + ind)
+        // console.log('drop' + ind)
         //落下时先移除原本行
         let curRow = this.datas.splice(this.curRowID, 1)
         //再把原本行插入新的位置
@@ -1534,11 +1557,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         //     toastr["warning"]('请先', "提示：");
 
         // }
-        console.log('drag' + ind)//起的序号
+        // console.log('drag' + ind)//起的序号
         this.curRowID = ind
     }
     dropRela(ind: number) {  //落
-        console.log('drop' + ind)
+        // console.log('drop' + ind)
         //落下时先移除原本行
         let curRow = this.relaData.splice(this.curRowID, 1)
         //再把原本行插入新的位置
@@ -1868,7 +1891,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //查询CIinput为空
     sechIns(event: any) {
-        console.log(event)
+        // console.log(event)
         if (event.keyCode == '8' && this.insKeyword == '') {
             this.getmoduleInstance()
         }
@@ -1903,7 +1926,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //删除CI通过复选框
     deleteInsByCheck() {
-        console.log(this.instanceCheckbox)
+        // console.log(this.instanceCheckbox)
         let curP = this.selectPage
         let curThis = this
         let result: Array<any> = []
@@ -1973,7 +1996,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         if (ind == 1) {
             this.upFile1 = flag
             this.fileList = event.target.files
-            console.log(this.fileList)
+            // console.log(this.fileList)
         } else if (ind == 2) {
             //CI
             this.upFile2 = flag
@@ -2291,7 +2314,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
         this.NewOrEditModalInstance.dialog("open");
         // this.selOptions[ins.instanceColumnName] = this.editModuleIns[ins.instanceColumnName]
-        console.log(this.editModuleIns)
+        // console.log(this.editModuleIns)
     }
 
     //删除CI
@@ -2360,12 +2383,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //CI下拉菜单选择 key：instanceColumnName  value：选中value
     changeOpt(row: any) {
-        console.log(this.selOptions)
+        // console.log(this.selOptions)
     }
 
     //CI引用选择 key：instanceColumnName  value：选中的ins id
     changeRef(row: any) {
-        console.log(this.selRef)
+        // console.log(this.selRef)
     }
 
     //获取CI信息 双击后调用
@@ -2410,12 +2433,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //得到点进去的CI信息
     getInsInfo(data: any) {
-        console.log(data)
+        // console.log(data)
         this.selRowID = data.ID
         this.selRowName = data['名称']
         this.selModuleID = data.moduleID
         this.getAttrData(this.selModuleID)
-        console.log(this.selRowID)
+        // console.log(this.selRowID)
         this.getAttrGroupSel()
         this.getInsRela(this.selModuleID, data.ID)
     }
@@ -2561,6 +2584,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     editOptRow(value: any) {
-        console.log(value)
+        // console.log(value)
+
     }
 }

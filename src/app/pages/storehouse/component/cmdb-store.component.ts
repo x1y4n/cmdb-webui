@@ -24,6 +24,7 @@ enableProdMode();
 declare var swal: any
 declare var $: any;
 declare var toastr: any
+declare var config: any
 @Component({
     selector: 'cmdb-store',
     templateUrl: './../view/cmdb-store.component.html',
@@ -141,6 +142,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     showDetailInSourceManager: any;
 
     insUseable: boolean = false;
+
+    exportLoading: number = 0;
 
     @ViewChild('pages') pageComponent: any
 
@@ -707,5 +710,84 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.ralationshipID = Number(e)
      }
 
+    //  exportList(event: any) {
+    //     console.log("hehehehehehe")
+    //  }
+     exportList() {
+        if (this.curModuleName !== "") {
+            var _this = this
+            swal({
+                title: "确认导出实例",
+                text: "选择导出当前页还是全部实例",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: "导出全部",
+                cancelButtonText: "导出当前页",
+                closeOnConfirm: true,
+                closeOnCancel: true
+            },
+                function (isConfirm: any) {
+                    _this.exportLoading = 1
+                    if (isConfirm) {
+                        // swal("正在导出全部实例", "请稍等......", "success") 
+                        // alert("是" + isConfirm)
+                        _this.resposeExportInstance("all")
+                    } else {
+                        // swal("正在导出当页实例", "请稍等......", "success") 
+                        // alert("否" + isConfirm)
+                        _this.resposeExportInstance("sec")
+                    }
+
+
+                });
+        } else {
+            toastr["warning"]("当前模型无实例");
+        }
+    }
+
+    resposeExportInstance(allOrCurrent: string) {
+        var _this = this
+        var url = config.webServer + "instance/exportInstance.do";
+        let order = this.filterCol && this.filterCol['filter'] || ''
+        let orderBy = this.filterCol && this.filterCol['name'] || ''        
+        var data = "keyword=" + this.keywords + "&moduleID=" + this.tabInfos + "&orderBy=" + orderBy+ "&order=" + order + "&advancedSearch=" + this.advancedSearch + "&maintain=" + this.maintian + "&ralationshipID=" + this.ralationshipID;
+        if (allOrCurrent !== "all") {
+            data += "&pageNum=" + this.selectPage + "&pageSize=18";
+        } else {
+            data += "&pageNum=1&pageSize=999999";
+        }
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('post', url, true);
+
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhr.responseType = "blob"; // 返回类型blob
+        xhr.withCredentials = true;
+        xhr.send(data)
+
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var blob = xhr.response;
+                var reader = new FileReader();
+                reader.readAsDataURL(blob);
+                reader.onload = function (e) {
+                    _this.exportLoading = 0;
+                    if (allOrCurrent == "all") {
+                        swal("成功导出全部实例", "请继续操作", "success")
+                    } else {
+                        swal("成功导出当页实例", "请继续操作", "success")
+                    }
+                    var a = document.createElement('a');
+                    a.download = _this.curModuleName + '实例.xls';
+                    a.href = e.target['result'];
+                    document.getElementsByTagName("body")[0].appendChild(a);
+                    a.click();
+                }
+            }
+        };
+
+    }
 }
 

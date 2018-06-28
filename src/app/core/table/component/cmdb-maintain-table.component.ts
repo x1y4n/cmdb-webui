@@ -509,7 +509,13 @@ export class CmdbMaintainTableComponent implements OnInit {
         if (event.lastIndexOf("名称") == 2 || event.lastIndexOf("标签") == 3) {
             event.splice(2, 2)
         }
+        // if(event.indexOf("CICode") == -1) {
+        //     event.splice()
+        // }
         this.selName = event
+        // if(this.selName.indexOf("CICode") == -1) {
+        //     this.selName.splice(2, 0, "CICode")
+        // }
         let tempSelData: any = {}
         for (let i in this.selName) {
             tempSelData[this.selName[i]] = this.selData[this.selName[i]]
@@ -1008,11 +1014,11 @@ export class CmdbMaintainTableComponent implements OnInit {
     resposeExportInstance(allOrCurrent: string) {
         var _this = this
         var url = config.webServer + "instance/exportInstance.do";
-        var data;
-        if (allOrCurrent === "all") {
-            data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo
+        var data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo + "&orderBy=" + this.cursel + "&order=" + this.order + "&advancedSearch=" + this.advancedSearch;
+        if (allOrCurrent !== "all") {
+            data += "&pageNum=" + this.selectPage + "&pageSize=" + this.pageLength;
         } else {
-            data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo + "&pageNum=" + this.selectPage + "&pageSize=" + this.pageLength;
+            data += "&pageNum=1&pageSize=999999";
         }
 
         var xhr = new XMLHttpRequest();

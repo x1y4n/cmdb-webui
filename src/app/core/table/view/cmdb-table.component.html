@@ -41,7 +41,7 @@
 
                 <img style="cursor:pointer;zoom:50%" title="下载模板" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
                 <!--<img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_delete_48px.png">-->
-
+                <button class="export-btn" type="button" (click)="exportInstance()">导出</button>
                 <button type="button" class="push-btn" (click)='multiSelect()'> 高级搜索 </button>
 
                 <button *ngIf="isUseable" [disabled]="maintain=='1'||selmtID==[]" type="button" [style.cursor]="maintain==1?'not-allowed': 'default'" [class]="maintain=='1'?'cancel-btn':'new-btn'" (click)='maintain==1?"":setMaintainGroup()'> 认领 </button>

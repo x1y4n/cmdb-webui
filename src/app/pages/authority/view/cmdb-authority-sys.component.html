@@ -22,13 +22,13 @@
                     <div class="input-out-div">
                         <span class="input-left2">
                             <span style="color:red">*</span> 姓名</span>
-                        <input type="text" class="form-control input-inline input-right2" maxLength="20" placeholder="20位内首位不能为数字" name="username"
+                        <input type="text" class="form-control input-inline input-right2" maxLength="24" placeholder="20位内首位不能为数字" name="username"
                             [(ngModel)]='newOrEditData.username' required="required" />
                     </div>
                     <div class="input-out-div">
                         <span class="input-left2">
                             <span style="color:red">*</span> 登录名</span>
-                        <input type="text" class="form-control input-inline input-right2" maxLength="20" placeholder="20位内首位不能为数字" name="loginname"
+                        <input type="text" class="form-control input-inline input-right2" maxLength="24" placeholder="20位内首位不能为数字" name="loginname"
                             [(ngModel)]='newOrEditData.loginname' required="required" />
                     </div>
                     <div class="input-out-div">
@@ -47,7 +47,7 @@
                     <div>
                         <span class="input-left2">
                             <span style="visibility:hidden">*</span> 邮箱</span>
-                        <input type="text" class="form-control input-inline input-right2" maxLength="20" name="email" [(ngModel)]='newOrEditData.email'
+                        <input type="text" class="form-control input-inline input-right2" maxLength="50" name="email" [(ngModel)]='newOrEditData.email'
                         /> </div>
                 </div>
                 <div style="width:330px;float:right">

@@ -703,7 +703,7 @@
                                                     <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span> {{row.attributesName}}:
                                                 </span>
                                                 <!-- 短文本 -->
-                                                <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="50"
+                                                <input class="form-control input-inline input-ins-right" [disabled]="row.instanceColumnName=='CICode'" [(ngModel)]='editModuleIns[row.instanceColumnName]' maxlength="50"
                                                     *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" />
                                                 <!-- 整数 -->
                                                 <input #text class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="20"

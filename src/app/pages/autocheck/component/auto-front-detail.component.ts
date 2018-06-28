@@ -68,8 +68,8 @@ export class AutoFrontDetailComponent implements OnInit {
     selectPage: number = 1
     totalRow: number = 1
     totalNumber: number
-
-
+    findName: string = "";
+    scriptDescription: string = ""
     // 第三步
     // 执行结果
     resultData: Array<any> = []
@@ -129,9 +129,11 @@ export class AutoFrontDetailComponent implements OnInit {
             //编辑任务
             let taskInfo = this.autoService.getTaskInfo()
             this.selectShell.name = taskInfo['scriptName']
+            this.findName = taskInfo['findName']?'':taskInfo['scriptName']
             this.selectShell.type = taskInfo['scriptType']
             this.selectShell.content = taskInfo['scriptText']
-            this.selectShell.description = taskInfo['description']
+            // this.selectShell.description = taskInfo['description']
+            this.scriptDescription = taskInfo['description']
             this.selectShell.groupInfo = taskInfo['findType']
             this.selectShell.id = taskInfo['scriptID']
             this.selectShell.timeout = taskInfo['timeout']
@@ -186,17 +188,19 @@ export class AutoFrontDetailComponent implements OnInit {
             // console.log(this.selectShellInfo)
             // console.log(this.shellArgs)
             let obj: any = {}
-            obj['findName'] = this.selectShell.name
-            obj['findType'] = this.selectShell.groupInfo
+            // obj['findName'] = this.selectShell.name
+            obj['findName'] = this.findName? this.findName:this.selectShell.name
+            obj['findType'] = this.selectShell.groupInfoString
             obj['scriptID'] = this.selectShell.id
             obj['scriptName'] = this.selectShell.name
+            // obj['scriptName'] = this.scriptName
             obj['scriptType'] = this.selectShell.type
             obj['scriptText'] = this.selectShell.content
             obj['inputParam'] = this.selectShellInfo.args
             obj['outputParam'] = this.selectShellInfo.outputArgs
             obj['runTime'] = this.cronTime
             obj['timeOut'] = this.selectShell.timeout
-            obj['description'] = ''
+            obj['description'] = this.scriptDescription
             obj['pcList'] = this.selectMachine
             let url = 'autoFindInstance/addAutoFindInstance.do'
             let param = 'autoFindInstance=' + JSON.stringify(obj)
@@ -273,7 +277,7 @@ export class AutoFrontDetailComponent implements OnInit {
     }
     // 获取 搜索脚本列表
     searchShell() {
-        console.log(this.shellKey)
+        // console.log(this.shellKey)
     }
 
     //确认选择的脚本
@@ -311,12 +315,12 @@ export class AutoFrontDetailComponent implements OnInit {
         }
         let selectMachine: Array<any> = []
         selectMachine = this.selectMachine // 保存记录
-        console.log(maintainGroupID)
-        console.log(this.keyword)
+        // console.log(maintainGroupID)
+        // console.log(this.keyword)
         let url = 'autoFindPCList/queryAutoFindPCList.do?'
         let param = 'moduleName=主机&keyword=' + this.keyword + '&maintainGroupID=' + this.machineGp + '&pageSize=16&pageNum=' + this.selectPage
         this.cmdbService.postDataByFullUrl(url, param).subscribe(data => {
-            if (data.code = '000000') {
+            if (data.code == '000000') {
                 this.curPage = data.data.currPage
                 this.totalPage = data.data.pageCount
                 this.selectPage = data.data.currPage
@@ -335,6 +339,8 @@ export class AutoFrontDetailComponent implements OnInit {
                 } else {
                     this.machineData = data.data.resultSet
                 }
+            }else if(data.code == "000999") {
+                toastr["error"](data.message, "提示")
             }
         })
     }
@@ -387,5 +393,10 @@ export class AutoFrontDetailComponent implements OnInit {
     toAuto() {
         window.open("http://192.168.1.97/#/login")
         // window.open("http://10.187.113.110/#/login")
+    }
+
+    choseMachine(event: any) {
+        this.confirmShell()
+        $("#chooseShell").modal("hide")
     }
 }

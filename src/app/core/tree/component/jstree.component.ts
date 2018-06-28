@@ -54,13 +54,14 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
-
+        console.log($("#jsTree"))
         this.showTree()
 
 
     }
     ngAfterViewInit() {
-
+        console.log($("#jsTree"))
+        // 
     }
     //组织树开始
     //刷新树
@@ -90,7 +91,9 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
                         'data': this.dataSysTree, // 生成节点的数据，nodeData是后台返回的JSON数据
                         'dblclick_toggle': true   //允许tree的双击展开
                     }
-                }).on("changed.jstree", function (data: any) {
+                })
+                
+                $("#jsTree").on("changed.jstree", function (data: any) {
                     // alert(data.instance.get_node(data.selected).text);   //存储当前选中的区域的名称
                     // alert($('#jsTree').jstree(true).get_selected(true)[0]);
                     curThis.treeSelNodeID.emit($('#jsTree').jstree(true).get_selected(true)[0].id)
