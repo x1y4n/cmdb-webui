@@ -57,6 +57,7 @@ export class AutoSelectTableComponent implements OnInit {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+        console.log("this.multiple:" + this.multiple)
     }
     ngOnChanges(changes: SimpleChanges) {
         //拼接表格数据添加select字段
@@ -85,14 +86,8 @@ export class AutoSelectTableComponent implements OnInit {
             }
         } else {
             if (this.multiple) {
-                //多选
-                let arr = []
-                for (let data of this.datas) {
-                    if (data.select) {
-                        arr.push(data)
-                    }
-                }
-                this.selectChange.emit(arr)
+                //多选 
+                this.selectChange.emit(row)
             } else {
                 //单选
                 for (let data of this.datas) {

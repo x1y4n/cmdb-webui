@@ -8,7 +8,8 @@ import { sharedStylesheetJitUrl } from '@angular/compiler';
 import { SimpleChange } from '@angular/core/src/change_detection/change_detection_util';
 declare var $: any
 declare var toastr: any;
-declare var swal: any
+declare var swal: any;
+declare var config: any;
 @Component({
     selector: 'auto-front-detail',
     templateUrl: './../view/auto-front-detail.component.html',
@@ -381,18 +382,36 @@ export class AutoFrontDetailComponent implements OnInit {
 
     //table传来的选中机器信息
     selectMachineChange(row: any) {
-        this.selectMachine = row
+        let flag = false;
+        if(row.select) {
+            for(let item of this.selectMachine) {
+                if(item.ciCide == row.ciCode) {
+                    flag = true
+                }
+            }
+            if(!flag) {
+                this.selectMachine.push(row)
+            }
+        }else {
+            //说明传过来的选项被取消选中了
+            this.selectMachine = this.selectMachine.filter((val:any) => {
+                return val.ciCode !== row.ciCode
+            })
+        }
+        
         console.log(row)
+
+       
     }
     // 查看已选机器
     viewMachine() {
         this.showMachine = true;
+        console.log(this.selectMachine)
     }
     // 第二步结束
 
     toAuto() {
-        window.open("http://192.168.1.97/#/login")
-        // window.open("http://10.187.113.110/#/login")
+        window.open(config.urlAuto)
     }
 
     choseMachine(event: any) {
