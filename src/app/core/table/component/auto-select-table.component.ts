@@ -103,11 +103,14 @@ export class AutoSelectTableComponent implements OnInit {
             // 拼数据  { name: '', selected: false, id: 1 }
         }
     }
-
+    @Output()
     choseMachine: EventEmitter<any> = new EventEmitter<any>()
 
-    requireMachin() {
-        this.choseMachine.emit("close")
+    requireMachin(item: any) {
+        // alert("haha")
+        // this.checkRow(item)
+        item.select = true;
+        this.choseMachine.emit(item)
     }
 
 }

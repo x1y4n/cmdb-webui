@@ -26,7 +26,7 @@
         </thead>
         <tbody>
             <tr *ngFor="let item of getAutoFindList, let i = index">
-                <td>01</td>
+                <td>{{(i+1)+(currentPage-1)*pageSize}}</td>
                 <td title="{{item.moduleName}}">{{item.moduleName}}</td>
                 <td title="{{item.instanceName}}">{{item.instanceName}}</td>
                 <td title="{{item.maintainGroupName}}">{{item.maintainGroupName}}</td>
@@ -97,5 +97,5 @@
     line-height:30px;
     text-align:center;
     color:#666;">暂无数据</div>
-    <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber" [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
+    <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber" [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChanged($event)"></zork-paging>
 </div>

@@ -12,7 +12,7 @@
         </tr>
     </thead>
     <tbody>
-        <tr *ngFor='let i=index;let data of datas' class="odd gradeX" (dblclick)="requireMachin()">
+        <tr *ngFor='let i=index;let data of datas' class="odd gradeX" (dblclick)="requireMachin(data)">
             <td>
                 <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                     <input type="checkbox" name="checkbox" class="checkboxes" [(ngModel)]='data.select' (change)='checkRow(data)' />

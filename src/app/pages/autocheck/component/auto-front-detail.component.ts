@@ -130,7 +130,7 @@ export class AutoFrontDetailComponent implements OnInit {
             //编辑任务
             let taskInfo = this.autoService.getTaskInfo()
             this.selectShell.name = taskInfo['scriptName']
-            this.findName = taskInfo['findName']?'':taskInfo['scriptName']
+            this.findName = taskInfo['scriptName']
             this.selectShell.type = taskInfo['scriptType']
             this.selectShell.content = taskInfo['scriptText']
             // this.selectShell.description = taskInfo['description']
@@ -415,7 +415,9 @@ export class AutoFrontDetailComponent implements OnInit {
     }
 
     choseMachine(event: any) {
+        this.selectShellPre = event
         this.confirmShell()
         $("#chooseShell").modal("hide")
+        // alert('hehe')
     }
 }

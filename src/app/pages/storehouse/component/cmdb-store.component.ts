@@ -444,8 +444,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.getData()
     }
     uploadFlag(flag: any) {
-        this.selectPage = 1
-        this.curPage = 1
+        // this.selectPage = 1
+        // this.curPage = 1
+        this.anySelect = false;
         this.getData()
 
     }

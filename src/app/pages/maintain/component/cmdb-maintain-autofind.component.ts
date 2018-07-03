@@ -65,6 +65,8 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
 
     currentPage: number = 1;
 
+    pageSize: number = 10
+
     endPage: number;
 
     maintainGroupID: number = -999;
@@ -94,8 +96,10 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         }
     }
 
-    pageChange(event: any) {
+    pageChanged(event: any) {
         this.currentPage = event;
+        this.getFindList()
+        // console.log("event:", event)
     }
 
     getFindList() {
@@ -105,12 +109,12 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         }else {
             idStr = this.maintainGroupID;
         }
-        let url = "autoFindConfirm/getList.do?maintainGroupID=" + idStr + "&pageSize=10&currentPage=" + this.currentPage;
+        let url = "autoFindConfirm/getList.do?maintainGroupID=" + idStr + "&pageSize=" + this.pageSize + "&pageNum=" + this.currentPage;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.getAutoFindList = data.data.resultSet;
                 this.totalNumber = data.data.resultCount;
-                this.endPage = this.pageLength = data.data.pageNum;
+                this.endPage = this.pageLength = data.data.pageCount;
             } else {
                 toastr["error"](data['message'], "维护组管理")
             }
