@@ -217,7 +217,7 @@
                         <a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top: 0px;margin-left:-3px" data-provides="fileinput">
                             <span class="btn btn-file btn-xs" style="padding:0px;border:none">
                                 <a class="btn fileinput-new import-btn btn" style="cursor:pointer"> 导入</a>
-                                <input type="file" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(2,true,$event)"> </span>
+                                <input type="file" id="J_FileUpload" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(2,true,$event)"> </span>
                             <a *ngIf='upFile2' class="btn import-btn" (click)="uploadfile(2)">上传 </a>
                             <a href="javascript:;" class="close fileinput-exists" id="closeUpload2" (click)='disUploadBtn(2,false)' data-dismiss="fileinput">
                             </a>
@@ -229,7 +229,7 @@
                 <i class="fa fa-spinner fa-spin fa-4x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
             </div>
             <div class="portlet-body" style="padding:0px;height: 79%;">
-                <div class="table-scrollable" style="border:none;height:  99%;overflow-y:  auto;">
+                <div class="table-scrollable scroll-style" style="border:none;height:  99%;overflow-y:  auto;">
                     <table style="text-align:center" class="table table-hover">
                         <thead>
                             <tr>
@@ -239,7 +239,7 @@
                                         <span></span>
                                     </label>
                                 </th>
-                                <th style="text-align:center;width:  50px;"> 序号 </th>
+                                <!-- <th style="text-align:center;width:  50px;"> 序号 </th> -->
                                 <th *ngFor='let mIName of this.data' [title]='mIName.attributesName' [ngStyle]='getStyle(mIName.attributesName)' style="text-align:center">
                                     {{mIName.attributesName}} </th>
                             </tr>
@@ -261,7 +261,7 @@
                                         </label>
                                     </td>
                                 </ng-container>
-                                <td style="overflow:unset;padding-left: 0px;padding-right:  0px;width:  50px;"> {{(moduleInst['currPage']-1)*16+i+1}} </td>
+                                <!-- <td style="overflow:unset;padding-left: 0px;padding-right:  0px;width:  50px;"> {{(moduleInst['currPage']-1)*16+i+1}} </td> -->
                                 <td *ngFor='let name of this.moduleInstanceName' [ngStyle]='getStyle(name)' [title]='cont[name]'> {{cont[name]}} </td>
                             </tr>
                             <!--</ng-container>-->

@@ -378,7 +378,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     // 表格名称长度
     getStyle(th: string) {
-        if (th === '名称') {
+        if (th === '名称' || th === '机柜编号') {
             return {
                 'min-width': '50px',
                 'max-width': 'fit-content',
@@ -2043,10 +2043,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     swal("上传成功", "", "success");
                     this.showDatas()
                     this.upFile1 = false
+                    $("#J_FileUpload").val("")
                     $('#closeUpload1').click()
                 } else {
                     swal("导入失败", data.message, "error");
                     this.upFile1 = false
+                    $("#J_FileUpload").val("")
                     $('#closeUpload1').click()
                 }
             })
@@ -2060,15 +2062,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.showDatas()
                     this.upFile2 = false
                     this.getmoduleInstance()
+                    $("#J_FileUpload").val("")
                     $('#closeUpload2').click()
                 } else {
                     swal("导入失败", data.message, "error");
                     this.upFile2 = false
+                    $("#J_FileUpload").val("")
                     $('#closeUpload2').click()
                 }
             })
         }
-
+       
     }
 
 

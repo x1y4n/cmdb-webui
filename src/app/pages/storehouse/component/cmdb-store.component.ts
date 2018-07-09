@@ -227,7 +227,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
 
     getStyle(name: string) {
-        if (name === '名称') {
+        if (name === '名称' || name === '机柜编号') {
             return {
                 'max-width': 'fit-content'
             }
