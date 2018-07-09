@@ -119,7 +119,10 @@ module.exports = {
       'jquery-ui': 'jquery-ui'
     }),
 
+
+
     new webpack.BannerPlugin('CMDB开发版权所有') // banner 
   ]
 };
+
 

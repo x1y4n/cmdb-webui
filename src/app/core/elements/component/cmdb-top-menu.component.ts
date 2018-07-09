@@ -37,9 +37,9 @@ export class CmdbTopMenuComponent implements OnInit {
     flag: number = 1
 
     // bar收缩
-    barFlag: boolean = false
+    barFlag: boolean = true;
 
-    barWidth: string = '0px'
+    barWidth: string = '90%'
     // 全局搜索关键字
     keywords: string = ''
 

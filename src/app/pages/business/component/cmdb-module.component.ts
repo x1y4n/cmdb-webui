@@ -10,6 +10,7 @@ import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.co
 import 'rxjs/Observable';
 declare var $: any;
 declare var jQuery: any;
+declare var toastr: any;
 // require('jquery-ui')
 import 'jquery-ui'
 // import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component';
@@ -322,6 +323,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     exportLoading: number = 0;
 
+    isReferenceAttr: any = false;
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -427,7 +430,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.type = 'viewModule'
             this.relaSelRow = ''
             this.editRelaFlag = false
-            this.attrModuleSel = {}            
+            this.attrModuleSel = {}         
+            this.isReferenceAttr = false;   
             this.showData()
             this.showDatas()
             this.cancelEdit()
@@ -1058,7 +1062,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             "issable": true,
             "length": 0,
             "level": this.datas.length + 1,
-            "moduleID": this.tabInfos
+            "moduleID": this.tabInfos,
+            // "ralationshipID": null
         }
         this.datas.push(obj)
         // this.datas.unshift(obj)
@@ -1396,10 +1401,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             if (this.attrModuleSel.hasOwnProperty(row.attributesName)) {
                 return
             }
-            for (let obj of this.allModuleInfo[row.attributesName]) {
-                //取得selected为1的模型id 放到refData中初始化显示
-                if (obj['selected'] == 1) {
-                    this.attrModuleSel[row.attributesName] = obj.ModuleID
+            if(row.attributesName == '') {
+                toastr['warning']("请先输入属性名称", "提示");
+                return;
+            } 
+            
+            if(this.allModuleInfo.hasOwnProperty(row.attributesName)) {
+                for (let obj of this.allModuleInfo[row.attributesName]) {
+                    //取得selected为1的模型id 放到refData中初始化显示
+                    if (obj['selected'] == 1) {
+                        this.attrModuleSel[row.attributesName] = obj.ModuleID
+                    }
                 }
             }
             if (this.allModuleInfo.hasOwnProperty(row.attributesName)) {
@@ -1420,6 +1432,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     // let obj1: any = {}
                     // obj1[row.attributesName] = data['data']
                     this.allModuleInfo[row.attributesName] = data['data']
+                    console.log(this.allModuleInfo[row.attributesName])
                 } else {
 
                 }
@@ -1601,6 +1614,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.topoGraphSelected = {
                         "topologyJson": [{
                             "id": "module_" + this.relaData[0].selectedModuleID,
+                            // "relaid": "module_" + this.relaData[0].ralationModuleID,
                             "parent": null,
                             "image": this.relaData[0].selectedModuleImagePath,
                             "state": "0",
@@ -1697,6 +1711,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //新建模型建关系
     newRela() {
+        this.isReferenceAttr = false;
         if (this.allRelaData.length > 0 && this.allModule.length > 0 && this.tabInfos != undefined) {
             this.newRelaData = {
                 "ralationshipTypeID": this.allRelaData[0]['ralationshipTypeID'],
@@ -1705,7 +1720,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 "ralationshipLevel": 0,
                 "ralationshipGroupID": 0,
                 "limitCodition": 0,
-                "isSystemDefined": 'false'
+                "isSystemDefined": 'false',
+                "asReferenceAttribute": this.isReferenceAttr
             }
         } else {
             return false
@@ -1724,8 +1740,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.newRelaData['ralationshipModuleID'] = modData.moduleID
             }
         }
-        let url = 'ralationship/addModuleRalaitionship.do'
-        let params = 'addJson=' + JSON.stringify(this.newRelaData)
+        this.newRelaData['asReferenceAttribute'] = this.isReferenceAttr;
+        let url = 'ralationship/addModuleRalaitionship.do?';
+        let params = 'addJson=' + JSON.stringify(this.newRelaData) ;
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {
                 $('#newRelaModal').modal('hide')
@@ -2223,14 +2240,25 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //保存新建模型CI
     saveInstance(ind?: number) {
         let curP = this.selectPage
+        console.log(this.tabInfos)
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
-            if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
-                if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
-                    toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
-                    return false
+            if(this.tabInfos == rela.selectedModuleID) {
+                if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
+                    if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
+                        toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
+                        return false
+                    }
+                }
+            } else if(this.tabInfos == rela.ralationshipModuleID) {
+                if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
+                    if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
+                        toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
+                        return false
+                    }
                 }
             }
+           
         }
         if (this.title == '新建') {
             Object.assign(this.editModuleIns, this.selRef, this.selOptions)
@@ -2586,5 +2614,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     editOptRow(value: any) {
         // console.log(value)
 
+    }
+
+    changeSel() {
+        this.isReferenceAttr = false;
+        // alert("hehe")
     }
 }

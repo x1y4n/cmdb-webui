@@ -50,6 +50,9 @@ export class PublicComponent implements OnInit, OnChanges {
 
     globalSearch: any;
 
+    //定义一个加载变量
+    loading: number = 0;
+
     constructor(
         private CmdbService: CmdbService,
         private router: Router,
@@ -111,10 +114,12 @@ export class PublicComponent implements OnInit, OnChanges {
 
     // 全局搜索查询
     queryES(muduleName?: string) {
+        this.loading = 0
         muduleName = muduleName || ""
         let url = 'es/search.do?'
         let params = 'queryItem=' + this.keyword + '&pageNum=' + this.selectPage + '&pageSize=' + this.pageLength + "&moduleName=" + muduleName
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            this.loading = 1;
             if (data.code == '000000') {
                 if(!muduleName) {
                     this.moduleNumber = this.transformData(data.data.moduleCount);
@@ -158,7 +163,6 @@ export class PublicComponent implements OnInit, OnChanges {
         if (selectPage != undefined && Number(selectPage) != this.selectPage) {
             this.selectPage = Number(selectPage);
             this.queryES(this.moduleName)
-
         }
     }
 

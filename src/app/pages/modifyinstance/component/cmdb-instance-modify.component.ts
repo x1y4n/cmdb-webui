@@ -414,10 +414,19 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         instanceAttributes['instanceID'] = this.editModuleIns['ID']
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
-            if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
-                if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
-                    toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
-                    return false
+            if(this.tabInfos == rela.selectedModuleID) {
+                if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
+                    if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
+                        toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
+                        return false
+                    }
+                }
+            } else if(this.tabInfos == rela.ralationshipModuleID) {
+                if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
+                    if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
+                        toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
+                        return false
+                    }
                 }
             }
         }

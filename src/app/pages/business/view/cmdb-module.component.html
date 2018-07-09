@@ -129,10 +129,12 @@
                                 <th style="text-align:center"> 关联模型名称 </th>
                                 <th style="text-align:center"> 上下层关系 </th>
                                 <th style="text-align:center"> 关系类型 </th>
+                                
                                 <th style="text-align:center"> 关系分组
                                     <i title="编辑关系分组" style="cursor:pointer;color:#0077D2;position:  relative;top: 1px;left:  2px;" data-toggle="modal" data-target="#editRelaGroup"
                                         (click)='editRelaGroup()' class="icon-settings"></i>
                                 </th>
+                                <th style="text-align:center">引用属性</th>
                                 <th style="text-align:center"> 限制条件 </th>
                                 <th> </th>
                             </tr>
@@ -148,6 +150,7 @@
                                 <td> {{data.ralationshipLevelName}} </td>
                                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.ralationshipTypeName}} </td>
                                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.ralationshipGroupName}} </td>
+                                
                                 <td *ngIf='data.ralationshipID==relaSelRow'>
                                     <select style="width: 70px;height:25px;margin-top:-4px;text-indent: 10px;" class="input-inline" [(ngModel)]='ralationshipTypeID'
                                         name="ralationGroupType">
@@ -160,6 +163,8 @@
                                         <option *ngFor='let group of allRelaGroup' [value]="group.ralationshipGroupID"> {{group.ralationshipGroupName}} </option>
                                     </select>
                                 </td>
+                                <td *ngIf='data.attributesID==null'>否</td>
+                                <td *ngIf="data.attributesID!==null">是</td>
                                 <td> {{data.limitCoditionName}} </td>
                                 <td>
                                     <ng-container *ngIf="isSuperAdmin=='true'||!data.isSystemDefined">
@@ -336,7 +341,7 @@
                                                 (blur)='getCurName(row.attributesName,row.attributesType)' required="required"
                                             /> </td>
                                         <td (mouseleave)='cancelOption()' (mouseenter)='editOptOrRef(row,i)' style="overflow:visible;position:relative">
-                                            <select [disabled]="row.attributesName=='名称'" class="input-inline" style="height:25px;width: 80px;" (change)='modChangeOpt(row,i)'
+                                            <select [disabled]="row.attributesName=='名称'||(row.ralationshipID!==null&&row.ralationshipID!==undefined)" class="input-inline" style="height:25px;width: 80px;" (change)='modChangeOpt(row,i)'
                                                 name='attributesType' [(ngModel)]='row.attributesType'>
                                                 <option value="STRING">短文本</option>
                                                 <option value="LONGSTRING">长文本</option>
@@ -369,7 +374,7 @@
                                             <!-- <div class="ref-float" *ngIf='true'> -->
                                             <div class="ref-float" *ngIf='showReference&&rowInd==i'>
                                                 <span style="font-size:16px;position:relative;top: 5px;">请选择引用的模型： </span>
-                                                <select class="input-inline" style="height: 30px;width: 180px;margin-top: 6px;" name="referenceName" (change)='chooseRef() '
+                                                <select [disabled]="row.ralationshipID!==null&&row.ralationshipID!==undefined" class="input-inline" style="height: 30px;width: 180px;margin-top: 6px;" name="referenceName" (change)='chooseRef() '
                                                     [(ngModel)]='attrModuleSel[optionName] '>
                                                     <option *ngFor='let info of allModuleInfo[optionName] ' [value]='info.ModuleID '>{{info.ModuleName}}</option>
                                                 </select>
@@ -567,23 +572,23 @@
                                             <span class="modal-span-left"> 模型关系：</span>
                                             <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 一对多
-                                                <input type="radio" style='width: 30px;display: inline-block;margin-left: -2px;margin-top:10px' [(ngModel)]='newRelaData.limitCodition '
+                                                <input type="radio" style='width: 30px;display: inline-block;margin-left: -2px;margin-top:10px' (change)="changeSel()" [(ngModel)]='newRelaData.limitCodition '
                                                     name="limitCodition" [value]="1" />
                                                 <span></span>
                                             </label>
                                             <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 一对一
-                                                <input type="radio" [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="0" [checked]="checked" />
+                                                <input type="radio" [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" (change)="changeSel()" [value]="0" [checked]="checked" />
                                                 <span></span>
                                             </label>
                                             <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 多对多
-                                                <input type="radio" [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="3" />
+                                                <input type="radio" [(ngModel)]='newRelaData.limitCodition ' (change)="changeSel()" name="limitCodition" [value]="3" />
                                                 <span></span>
                                             </label>
                                             <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 多对一
-                                                <input type="radio" [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" [value]="2" />
+                                                <input type="radio" [(ngModel)]='newRelaData.limitCodition ' (change)="changeSel()" name="limitCodition" [value]="2" />
                                                 <span></span>
                                             </label>
                                         </div>
@@ -643,13 +648,31 @@
                                     <td>
                                         <div class="input-group">
                                             <span class="modal-span-left">关系模型名称：</span>
-                                            <div style="position:fixed;height:200px">
+                                            <div style="position:fixed;height:42px;z-index:9999">
                                                 <single-search [textPosition]="'-100px'" [width]="'420px'" [data]='allModule' [tit]="'请选择模型'" [param2]="'moduleID'" [doFlag]='doFlag'
                                                     [selectedDate]='newRelaData.ralationshipModuleID' [param1]="'moduleName'"
                                                     (dataSubmit)='newRelaData.ralationshipModuleID=$event'></single-search>
                                             </div>
                                         </div>
                                     </td>
+                                </tr>
+                                <tr>
+                                   <td>
+                                        <div class="input-group">
+                                            <span class="modal-span-left">是否引用属性：</span>
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                                是
+                                                <input type="radio" name="isReferenceAttr" [(ngModel)]="isReferenceAttr" [value]="true" 
+                                                    [disabled]="newRelaData.limitCodition==3||newRelaData.limitCodition==1" />
+                                                <span></span>
+                                            </label>
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                                否
+                                                <input type="radio" name="isReferenceAttr" [(ngModel)]="isReferenceAttr" [value]="false" [checked]="checked" />
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                   </td>
                                 </tr>
                             </tbody>
                         </table>
