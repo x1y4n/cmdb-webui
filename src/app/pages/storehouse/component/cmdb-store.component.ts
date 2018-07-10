@@ -145,6 +145,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     exportLoading: number = 0;
 
+    title: string = '模型'
+
     @ViewChild('pages') pageComponent: any
 
     ngOnInit() {
@@ -462,6 +464,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
         this.insUseable = row['所属维护组'] == null ? false : true;
+        this.title = row.ModuleName;
         this.saveAllResult[this.ind] = {
             insAttrData: '',
             attrData: '',
@@ -483,7 +486,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveName.push(this.selRowName);
                 // $('#rowDetail').modal('show');
-                this.showDetailInSourceManager.dialog("open")
+                this.showDetailInSourceManager.dialog("option", "title", row.ModuleName).dialog("open")
             }
         });
     }

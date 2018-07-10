@@ -2344,7 +2344,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             }
         }
-        this.NewOrEditModalInstance.dialog("open");
+        this.NewOrEditModalInstance.dialog("option", "title", ins.moduleName).dialog("open");
         // this.selOptions[ins.instanceColumnName] = this.editModuleIns[ins.instanceColumnName]
         // console.log(this.editModuleIns)
     }

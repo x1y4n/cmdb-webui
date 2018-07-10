@@ -931,7 +931,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         // setTimeout(function() {
         //     $("#NewOrEditModalInstance").modal("show")
         // }, 100)
-        this.NewOrEditModalInstance.dialog("open");
+        this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
         // this.modalWidth = $("#NewOrEditModalInstance").width();
     }
 

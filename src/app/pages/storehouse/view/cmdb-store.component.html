@@ -92,7 +92,7 @@
 </div>
 <!--展示row细节-->
 <!-- <div class="modal fade" id="rowDetail" tabindex="-1" role="dialog" data-backdrop='static' aria-hidden='true' aria-labelledby="myModalLabel"> -->
-<div [title]="'模型CI'" class="easyui-dialog" id="showDetailInSourceManager" style=" height:500px;padding:0">
+<div [title]="title" class="easyui-dialog" id="showDetailInSourceManager" style=" height:500px;padding:0">
     <!-- <div class="modal-dialog" role="document"> -->
         <div class="modal-content" style="width: 100%;height:100%;position: relative;">
             <!-- <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
@@ -162,7 +162,7 @@
                                                 <!-- <strong>{{rela.ralationshipTypeName}}</strong> -->
                                                 {{rela.ralationshipModule}} :</span>
                                             <!--table-->
-                                            <div style="width:91%;overflow-x:auto;margin-bottom: 10px;float:left">
+                                            <div class="scroll-style" style="width:91%;overflow-x:auto;margin-bottom: 10px;float:left">
                                                 <table class="table-hover" style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
                                                     <tbody>
                                                         <tr>
@@ -212,7 +212,7 @@
                                                 <span class="rela-spans" style="margin-top:10px;">
                                                     {{rela.ralationshipModule}}:</span>
                                                 <!--table-->
-                                                <div style="width:100%;overflow-x:auto;margin-bottom: 24px;">
+                                                <div class="scroll-style" style="width:100%;overflow-x:auto;margin-bottom: 24px;">
                                                     <table class="table-hover" style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
                                                         <tbody>
                                                             <tr>
