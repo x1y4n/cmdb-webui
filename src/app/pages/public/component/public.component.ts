@@ -1,11 +1,13 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, Injectable } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Observable } from 'rxjs/Observable';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { keysPipe } from '../public.pipe';
-import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
+import { highLight } from '../highLight.pipe';
+import { TimelineComponent } from '../../../core/timeline/component/timeline.component';
+import { HtmlPipe } from '../htmlPipe.pipe'
 declare var toastr: any;
 declare var config: any;
 declare var $: any;
@@ -17,6 +19,7 @@ declare var swal: any;
     templateUrl: './../view/public.component.html',
     styleUrls: ['../view/style.css']
 })
+@Injectable()
 export class PublicComponent implements OnInit, OnChanges {
     //页面的高度自适应
     pageHeight: number
@@ -27,6 +30,8 @@ export class PublicComponent implements OnInit, OnChanges {
 
     // 结果
     result: Array<any> = []
+
+    htmlTxt: string = '<span style="color:red">hahah</span>'
 
     // 分页
     curPage: number = 1
@@ -124,7 +129,7 @@ export class PublicComponent implements OnInit, OnChanges {
                 if(!muduleName) {
                     this.moduleNumber = this.transformData(data.data.moduleCount);
                 } 
-                this.result = data.data.resultSet
+                this.result = this.transformhighLight(data.data.resultSet)
                 this.curPage = data.data.pageNum
                 this.totalPage = data.data.pageCount
                 this.totalNumber = data.data.resultCount
@@ -447,4 +452,20 @@ export class PublicComponent implements OnInit, OnChanges {
         })
     }
 
+    transformhighLight(res: Array<any>) {
+        let tag = '<span style="color: red">' + this.keyword + '</span>';
+        let re = new RegExp(this.keyword, 'g');
+        let blank;
+        if(Array.isArray(res)) {
+            for(let item of res) {
+                for(let key of Object.keys(item)) {
+                    blank = item[key].toString()
+                    if(blank.indexOf(this.keyword) > -1) {
+                        item[key] = blank.replace(re, tag)
+                    }
+                }
+            }
+        }
+        return res;
+    }
 }

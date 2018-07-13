@@ -19,15 +19,26 @@
         <ul *ngIf="loading==1" class="scroll-style" style="height:97%;overflow:auto;padding:0 50px 0 0;">
             <li class="outer-li" *ngFor='let res of result'>
                 <h4>
-                    <a href="javascript:;"  (click)='showDetail(res)'>{{res.name2==''?res['名称']:res.name2}}——{{res.moduleName}}</a>
+                    <a href="javascript:;"  (click)='showDetail(res)'>
+                        <!-- <ng-container *ngIf='res.name2==""' [innerHTML]='res['名称'] | html'></ng-container> -->
+                        
+                        <!-- {{res.name2==''?res['名称']:res.name2}} -->
+                        <span *ngIf='res.name2!==""'  [innerHTML]='res.name2 | html'></span>
+                        <!-- <span *ngIf='res.name2==""'  [innerHTML]='res.['名称'] | html'></span> -->
+                            —— 
+                        <!-- {{res.moduleName}} -->
+                        <span [innerHTML]='res.moduleName | html'></span>
+                    </a>
                 </h4>
                 <ul style="padding:0">
                     <li class='inner-li' *ngFor='let keys of res|keysPipe'>
                         <ng-container *ngIf="keys=='moduleName'">
-                            模型名称:{{res[keys]}}
+                            模型名称:
+                            <span [innerHTML]='res[keys] | html'></span>
                         </ng-container>
                         <ng-container *ngIf="keys!=='moduleName'">
-                            {{keys}}:{{res[keys]}}
+                            <span>{{keys}}</span><span>:</span><span [innerHTML]='res[keys] | html'></span>
+                            <!-- {{keys}}:{{res[keys] | highLight: keyword}} -->
                         </ng-container>
                     </li>
                 </ul>

@@ -12,7 +12,7 @@ export class keysPipe implements PipeTransform {
         let reg = /^[_|a-zA-Z0-9|_]+$/
         return Object.keys(value)
         .filter(v => {
-            return !reg.test(v) || v == 'moduleName'
+            return !reg.test(v) || v == 'moduleName' || v == 'CPU'
         })
     }
 }
