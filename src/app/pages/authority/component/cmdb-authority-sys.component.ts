@@ -325,7 +325,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 swal("保存成功", "", "success");
                 this.getTableData()
             } else {
-                // $('#newIconUpload').modal('hide')
+                $('#newIconUpload').modal('hide')
                 swal("保存失败", data.message, "error")
             }
         })

@@ -463,7 +463,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.selRow = row
         this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
-        this.insUseable = row['所属维护组'] == null ? false : true;
+        this.insUseable = row['MaintainGroupID'] == null ? false : true;
         this.title = row.ModuleName;
         this.saveAllResult[this.ind] = {
             insAttrData: '',

@@ -20,13 +20,8 @@
             <li class="outer-li" *ngFor='let res of result'>
                 <h4>
                     <a href="javascript:;"  (click)='showDetail(res)'>
-                        <!-- <ng-container *ngIf='res.name2==""' [innerHTML]='res['名称'] | html'></ng-container> -->
-                        
-                        <!-- {{res.name2==''?res['名称']:res.name2}} -->
                         <span *ngIf='res.name2!==""'  [innerHTML]='res.name2 | html'></span>
-                        <!-- <span *ngIf='res.name2==""'  [innerHTML]='res.['名称'] | html'></span> -->
                             —— 
-                        <!-- {{res.moduleName}} -->
                         <span [innerHTML]='res.moduleName | html'></span>
                     </a>
                 </h4>
@@ -38,7 +33,6 @@
                         </ng-container>
                         <ng-container *ngIf="keys!=='moduleName'">
                             <span>{{keys}}</span><span>:</span><span [innerHTML]='res[keys] | html'></span>
-                            <!-- {{keys}}:{{res[keys] | highLight: keyword}} -->
                         </ng-container>
                     </li>
                 </ul>

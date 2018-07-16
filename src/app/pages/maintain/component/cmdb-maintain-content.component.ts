@@ -343,6 +343,14 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
 
     //单行同意和拒绝按钮
     ifAgree(agree: number, id: any) {
+        if(this.instanceList.length == 0) {
+            toastr['warning']('当前没有实例', '提示：')
+            return
+        }
+        if(id == '') {
+            toastr['warning']('请选择实例', '提示')
+            return
+        }
         // alert(agree)
         let url = "maintainGroup/reviewConfig.do";
         let param;
@@ -358,6 +366,9 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
                 }
             })
         } else {
+            if(this.instanceList.length > 0) {
+                $("#myModal").modal('show')
+            }
             if (typeof id !== "number") {
                 this.listID = id.toString();
             } else {

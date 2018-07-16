@@ -99,7 +99,7 @@
                 <tr style="cursor:pointer;position: relative" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row, maintain)">
                     <td  style="position:relative;overflow:visible"  >
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select' [disabled]='maintain==1' />
+                            <input [disabled]='row.MaintainGroupID!==null' type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select' [disabled]='maintain==1' />
                             <span></span>
                         </label>
                         <div *ngIf="row.InstanceID==rowInstanceID && (row.ModuleID==82 && row.ModuleID==83)" style="background-color:#ccc;position:absolute;top:100%;width:500px;height:80px;transform:translateX(100px);border: 1px solid #ccc;z-index:9999">
