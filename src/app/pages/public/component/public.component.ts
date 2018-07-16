@@ -5,7 +5,6 @@ import { Observable } from 'rxjs/Observable';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { keysPipe } from '../public.pipe';
-import { highLight } from '../highLight.pipe';
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component';
 import { HtmlPipe } from '../htmlPipe.pipe'
 declare var toastr: any;
