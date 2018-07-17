@@ -921,7 +921,8 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //新增、编辑、查看实例
     editInstance(index: number) {
-        
+        console.log(this.isAdmin, this.isGroupMember);
+        console.log(this.tabInfo)
         if (index != -1) {
             this.selectedInstanceID = this.data[index].ModuleInstanceID;
         } else {

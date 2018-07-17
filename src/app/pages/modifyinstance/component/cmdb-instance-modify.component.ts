@@ -129,6 +129,12 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
                 this.editModuleIns = {}
                 this.initEmptyData();
             }
+            // console.log(this.isCurrentInstance)
+            this.isCurrentInstance = true;
+            // console.log('this.lastInstanceInfo', this.lastInstanceInfo)
+            if(this.lastInstanceInfo.length !== 0) {
+                this.tabInfos = this.lastInstanceInfo[0].moduleID
+            }
         } else {
             this.title = '查看'
         }
