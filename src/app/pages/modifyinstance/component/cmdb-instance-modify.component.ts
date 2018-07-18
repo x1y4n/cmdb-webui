@@ -132,6 +132,11 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             // console.log(this.isCurrentInstance)
             this.isCurrentInstance = true;
             // console.log('this.lastInstanceInfo', this.lastInstanceInfo)
+            if(changes['tabInfos'] !== undefined) {
+                if(changes['tabInfos'].currentValue != changes['tabInfos'].previousValue) {
+                    this.lastInstanceInfo = []
+                }
+            }
             if(this.lastInstanceInfo.length !== 0) {
                 this.tabInfos = this.lastInstanceInfo[0].moduleID
             }
