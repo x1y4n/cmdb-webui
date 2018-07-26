@@ -246,7 +246,7 @@
                 <div *ngIf="item.state=='待审批'">
                     <a href="javascript:;" (click)="memberAgree(1, item.memberRecordID)" >同意</a>
                     <span style="padding: 0 3px">|</span>
-                    <a href="javascript:;" type="button" data-toggle="modal" data-target="#myModal" (click)="memReject(i)">拒绝</a>
+                    <a href="javascript:;" type="button"  data-target="#myModal" (click)="memReject(i)">拒绝</a>
                     <div *ngIf="selected==3 && n===i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                       <div class="modal-dialog" role="document">
                         <div class="modal-content">
