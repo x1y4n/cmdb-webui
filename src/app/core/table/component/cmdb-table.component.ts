@@ -112,7 +112,7 @@ export class CmdbTableComponent implements OnInit {
     //排序图标
     ruleIcon: any = {}
 
-    
+    isOpenAppSys: boolean = false;
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -359,14 +359,11 @@ export class CmdbTableComponent implements OnInit {
         let url = 'warehouse/setMaintainGroup.do?'
         let params = 'instanceID=' + this.selmtID
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                swal("认领成功", "", "success");
-                this.selmtID = []
-                //提醒父组件重新发请求获取数据
-                this.uploadFlag.emit(Math.random())
-            } else if (data['code'] == '000002') {
-                //如果该人属于多个维护组 发请求得到该人所属组信息供选择
-                //先显示隐藏的div
+            if (data['code'] == '000000' || data['code'] == '000002') {
+                // swal("认领成功", "", "success");
+                // this.selmtID = []
+                // //提醒父组件重新发请求获取数据
+                // this.uploadFlag.emit(Math.random())
                 $('#maintain').modal('show')
                 let url2 = 'maintainGroupMember/getMaintainGroup.do'
                 this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
@@ -380,13 +377,21 @@ export class CmdbTableComponent implements OnInit {
         })
     }
 
+    appSystemID: number;
+    chooseMaintain(id: number, maintainID: string) {
+        // alert(id)
+        this.appSystemID = id
+        this.selMainID = maintainID
+    }
+
     //选择所属的维护圈子
     chooseGroup(id: string) {
-        this.selMainID = id
+        this.selMainID = id;
+        this.isOpenAppSys = !this.isOpenAppSys;
     }
     //保存所属的维护圈
     saveGroup() {
-        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + this.selMainID
+        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + this.selMainID + '&appSystemID=' + this.appSystemID
         let params = 'instanceID=' + this.selmtID
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {

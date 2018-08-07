@@ -803,15 +803,24 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //获取其他维护组列表
     getOtherMaintainGroup() {
-        let tempGroupItem = { groupID: '-1', groupName: "仓库" };
+        // let tempGroupItem = { groupID: '-1', groupName: "仓库", systemList: new Array(0)};
         this.otherMaintainGroupList = [];
-        this.otherMaintainGroupList.push(tempGroupItem);
-        for (let i in this.maintainGroupList) {
-            if (this.maintainGroupID != this.maintainGroupList[i].maintainGroupID) {
-                tempGroupItem = { groupID: this.maintainGroupList[i].maintainGroupID, groupName: this.maintainGroupList[i].groupName }
-                this.otherMaintainGroupList.push(tempGroupItem);
+        // this.otherMaintainGroupList.push(tempGroupItem);
+        // for (let i in this.maintainGroupList) {
+            // if (this.maintainGroupID != this.maintainGroupList[i].maintainGroupID) {
+            //     tempGroupItem = { groupID: this.maintainGroupList[i].maintainGroupID, groupName: this.maintainGroupList[i].groupName }
+            //     this.otherMaintainGroupList.push(tempGroupItem);
+            // }
+        // }
+        this.CmdbService.getDataByFullUrl("maintainGroupMember/getMaintainGroup.do").subscribe(data => {
+            for(let i in data.data) {
+                if (this.maintainGroupID != data.data[i].maintainGroupID) {
+                    // tempGroupItem = { groupID: data.data[i].maintainGroupID, groupName: data.data[i].groupName, systemList: data.data[i].systemList}
+                    this.otherMaintainGroupList.push(data.data[i]);
+
+                }
             }
-        }
+        })
     }
     //点击移交图标
     resertMaintainGroup() {
@@ -825,9 +834,10 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //确认移交
     saveResertMaintainGroup() {
-        this.selectedmaintainGroupID = $('#select2-single').select2('data')[0].id;
+        // this.selectedmaintainGroupID = $('#select2-single').select2('data')[0].id;
+        this.selectedmaintainGroupID = this.selMainID
         if (this.selectedmaintainGroupID) {
-            let url = 'maintainGroup/resertMaintainGroup.do?maintainGroupID=' + this.selectedmaintainGroupID
+            let url = 'maintainGroup/resertMaintainGroup.do?maintainGroupID=' + this.selectedmaintainGroupID + "&appSystemID=" + this.isOpenAppSys;
             let params = 'instanceIDList=' + this.selmtID
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
@@ -1054,7 +1064,20 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     }
 
+    selMainID: string = ''
+    isOpenAppSys: boolean = false
+    appSystemID: number
+      //选择所属的维护圈子
+    chooseGroupItem(id: string) {
+        this.selMainID = id;
+        this.isOpenAppSys = !this.isOpenAppSys;
+    }
 
+    chooseMaintain(id: number, maintainID: string) {
+        // alert(id)
+        this.appSystemID = id
+        this.selMainID = maintainID
+    }
     //返回拓扑图时拓扑图的内容不变
     backTopo(event: any) {
         // $("#NewOrEditModalInstance").modal("hide");

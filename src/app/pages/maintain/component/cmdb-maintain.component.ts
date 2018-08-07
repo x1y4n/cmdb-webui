@@ -142,6 +142,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.getTree("", "fresh")
             }
         })
+        
     }
 
     ngAfterViewInit() {

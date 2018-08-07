@@ -44,7 +44,8 @@
                 <button class="export-btn" type="button" (click)="exportInstance()">导出</button>
                 <button type="button" class="push-btn" (click)='multiSelect()'> 高级搜索 </button>
 
-                <button *ngIf="isUseable" [disabled]="maintain=='1'||selmtID==[]" type="button" [style.cursor]="maintain==1?'not-allowed': 'default'" [class]="maintain=='1'?'cancel-btn':'new-btn'" (click)='maintain==1?"":setMaintainGroup()'> 认领 </button>
+                <button *ngIf="isUseable" [disabled]="maintain=='1'||selmtID==[]" type="button" [style.cursor]="maintain==1?'not-allowed': 'default'"
+                             [class]="maintain=='1'?'cancel-btn':'new-btn'" (click)='maintain==1?"":setMaintainGroup()'> 认领 </button>
                 <button *ngIf="!isUseable" [disabled]="maintain=='1'||selmtID==[]" type="button" class="cancel-btn" style="cursor:not-allowed">
                 认领 </button>
 
@@ -125,8 +126,18 @@
             </div>
             <div class="modal-body" style="height: 300px;width:98%;overflow-y: hidden;">
                 <p style="margin-top:0px;margin-bottom:10px;font-size: 16px;text-align:  center;">请选择维护组：</p>
-                <ul style="padding:0px;margin-bottom: 0px;height:250px;overflow-y: auto;width: 85%;margin:  0 auto;" id="mainM">
-                    <li *ngFor='let groupInfo of mainMGroup' [ngClass]="{'selMainLi':selMainID==groupInfo.maintainGroupID}" (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
+                <ul style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:  0 auto;" id="mainM"> 
+                    <li  *ngFor='let groupInfo of mainMGroup'  >
+                        <a href="javascript:;" [ngClass]="{'selMainLi':selMainID==groupInfo.maintainGroupID}" (click)='chooseGroup(groupInfo.maintainGroupID)'>
+                            {{groupInfo.groupName}}
+                            <span style="float:right" *ngIf="groupInfo.systemList.length!==0"><i class="fa fa-angle-right" [class]="selMainID==groupInfo.maintainGroupID?'fa fa-angle-down':'fa fa-angle-right'" aria-hidden="true"></i></span>
+                        </a>
+                        <ul *ngIf="groupInfo.systemList.length!==0 && selMainID==groupInfo.maintainGroupID" style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+                            <li *ngFor="let item of groupInfo.systemList" >
+                                <a href="javascript:;" [ngClass]="{'selMainLi':appSystemID==item.ID}" (click)='chooseMaintain(item.ID, groupInfo.maintainGroupID)'>{{item.Name}}</a>
+                            </li>
+                        </ul>
+                    </li>  
                 </ul>
             </div>
             <div class="modal-footer">

@@ -1,3 +1,7 @@
+a:hover{
+    text-decoration: none
+}
+
 .page-sidebar .page-sidebar-menu>li:hover>a {
     background-color: rgba(231, 231, 231, 0.75);
     color: #637185;
@@ -249,7 +253,7 @@ td {
     float: right;
     max-height: 300px;
     overflow-y: auto;
-    width: 195px;
+    width: 230px;
     position: absolute;
     background-color: white;
     right: 8px;

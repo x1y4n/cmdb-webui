@@ -21,18 +21,22 @@
     top: -2px
 }
 
-#mainM li {
+#mainM li a{
     cursor: pointer;
     list-style: none;
     padding: 8px 6px;
     border: 1px solid #eee;
-    text-align: center;
+    text-align: left;
+    display: block;
+    color: #666;
+    text-decoration: none
 }
 
-#mainM li:hover {
+#mainM li a:hover {
     background-color: rgba(0, 119, 210, 0.16);
     font-weight: bold;
     box-shadow: 0px 0px 1px #0077D2;
+    text-decoration: none
 }
 
 .selMainLi {

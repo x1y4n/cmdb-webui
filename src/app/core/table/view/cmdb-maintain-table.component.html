@@ -274,8 +274,8 @@
                 <div class="row" style="margin-bottom:20px;">
                     <div class="col-md-11 ant-form-item-required" style="margin-left:3%; ">
                         <div style="width:100%; float: left;">
-                            <select id="select2-single" class="form-control select2-multiple">
-                                <!-- <option value=""></option> -->
+                            <!-- <select id="select2-single" class="form-control select2-multiple">
+                                
                                 <ng-container *ngFor="let maintainGroupItem of otherMaintainGroupList">
                                     <ng-container *ngIf="selectedmaintainGroupID.indexOf(maintainGroupItem.groupID+'')>-1">
                                         <option selected value="{{maintainGroupItem.groupID}}">{{maintainGroupItem.groupName}}</option>
@@ -284,13 +284,31 @@
                                         <option value="{{maintainGroupItem.groupID}}">{{maintainGroupItem.groupName}}</option>
                                     </ng-container>
                                 </ng-container>
-                            </select>
+                            </select> -->
+                            <ul style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:  0 auto;" id="mainM"> 
+                                <li>
+                                    <a href="javascript:;" [ngClass]="{'selMainLi':selMainID==-1}" (click)='chooseGroupItem(-1)'>
+                                        仓库
+                                    </a>
+                                </li>
+                                <li  *ngFor='let groupInfo of otherMaintainGroupList'  >
+                                    <a href="javascript:;" [ngClass]="{'selMainLi':selMainID==groupInfo.maintainGroupID}" (click)='chooseGroupItem(groupInfo.maintainGroupID)'>
+                                        {{groupInfo.groupName}}
+                                        <span style="float:right" *ngIf="groupInfo.systemList.length!==0"><i class="fa fa-angle-right" [class]="selMainID==groupInfo.maintainGroupID?'fa fa-angle-down':'fa fa-angle-right'" aria-hidden="true"></i></span>
+                                    </a>
+                                    <ul *ngIf="groupInfo.systemList.length!==0 && selMainID==groupInfo.maintainGroupID" style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+                                        <li *ngFor="let item of groupInfo.systemList" >
+                                            <a href="javascript:;" [ngClass]="{'selMainLi':appSystemID==item.ID}" (click)='chooseMaintain(item.ID, groupInfo.maintainGroupID)'>{{item.Name}}</a>
+                                        </li>
+                                    </ul>
+                                </li>  
+                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id="top_save" type="button" class="new-btn" data-dismiss="modal" (click)="saveResertMaintainGroup()">保存</button>
+                <button id="top_save" type="button" class="new-btn" (click)="saveResertMaintainGroup()">保存</button>
                 <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal">取消</button>
             </div>
         </div>

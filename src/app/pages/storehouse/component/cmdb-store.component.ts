@@ -678,24 +678,28 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         })
     }
 
-
+    appSystemID: number;
     //选择所属的维护圈子
-    chooseGroup(id: string) {
-        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id
-        let params = 'instanceID=' + this.selRow.InstanceID
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                swal("认领成功", "", "success");
-                //提醒父组件重新发请求获取数据
-                this.mainMDiv = false
-                this.selRow.InstanceID = ''
-                this.selMainID = ''
-                this.getData()
-                $('#rowDetail').modal('hide')
-            } else {
-                swal("认领失败", data.message, "error");
-            }
-        })
+    chooseGroup(id: string, appId: number, len: number) {
+        this.selMainID = id;
+        this.appSystemID = appId;
+        if(len == 0 || len == -1) {
+            let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id + "&appSystemID=" + this.appSystemID
+            let params = 'instanceID=' + this.selRow.InstanceID
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data['code'] == '000000') {
+                    swal("认领成功", "", "success");
+                    //提醒父组件重新发请求获取数据
+                    this.mainMDiv = false
+                    this.selRow.InstanceID = ''
+                    this.selMainID = ''
+                    this.getData()
+                    $('#rowDetail').modal('hide')
+                } else {
+                    swal("认领失败", data.message, "error");
+                }
+            })
+        }
     }
 
     ngOnChanges() {
@@ -793,5 +797,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         };
 
     }
+
+
 }
 

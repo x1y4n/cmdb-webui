@@ -189,7 +189,7 @@ export class PublicComponent implements OnInit, OnChanges {
     // }
 
     jump() {
-        this.router.navigate(['maintain'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
+        // this.router.navigate(['maintain'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
     }
 
 
