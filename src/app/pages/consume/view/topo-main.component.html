@@ -154,14 +154,17 @@
             </div>
         </div>
     </div> 
-    <div class="col-md-12" [style.height.px]="pageHeight*0.87" style="padding:0; margin:0 10px 10px 10px; width:99.2%">
+    <div *ngIf="consumeGraphType==0" class="col-md-12" [style.height.px]="pageHeight*0.87" style="padding:0; margin:0 10px 10px 10px; width:99.2%">
         <div class="col-md-12"  *ngIf="type=='edit'||type=='new'" style="height:100%; padding:0; margin:0;">
             <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
         </div>
         <div class="col-md-12"  *ngIf="type!='edit'&&type!='new'" style="height:100%; padding:0; margin:0;">
             <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance"></zork-topo>
         </div>
-    </div>  
+    </div>
+    <ng-container *ngIf="consumeGraphType==1">
+        <refer-relationship [topoGraphSelected]='topoGraphSelected' [pageHeight]="pageHeight" [consumeGraphID]="consumeGraphID" [consumeGraphType]="consumeGraphType" >我在组建里面添加了文本内容会出现什么结果</refer-relationship>
+    </ng-container>  
 </div>
 
 <!--新建拓扑图时拓扑图属性弹框-->
@@ -170,14 +173,14 @@
 		<div class="modal-content" (click)="removeDownLst()">
 			<div class="modal-header" style="color:#ffffff;background-color:#0077D2">
 				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-				<h4 class="modal-title" id="myModalLabel">{{editType=='1'?'新建拓扑图':editType=='2'?'修改拓扑图':'删除拓扑图'}}</h4>
+				<h4 class="modal-title" id="myModalLabel">{{editType=='1'?'新建消费':editType=='2'?'修改消费':'删除消费'}}</h4>
 			</div>
 			<div class="modal-body" style="padding-left:15px">
                 <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-2 ant-form-item-required" style="text-align:right">名称：</div>
 					<div class="col-md-9" style="padding-left:0;">
-                    <input class="form-control input-large" placeholder="请输入拓扑图名称" [(ngModel)]="topoName"
-                       name="keywords" style="width:90%;height:34px;"/>
+                        <input class="form-control input-large" placeholder="请输入拓扑图名称" [(ngModel)]="topoName"
+                        name="keywords" style="width:90%;height:34px;"/>
                     </div>
 				</div>
                 <div class="row" *ngIf="isSubmit==1||isSubmit==3" style="margin-bottom:10px;">
@@ -214,7 +217,23 @@
                         name="keywords" style="width:90%;height:34px;"/> -->
                         <!-- <cmdb-multiselect [currentList]="currentList" [totalList]="totalList" [outerWith]="outerWith" [outerHeight]="outerHeight" [multiple]="multiple" ></cmdb-multiselect> -->
                     </div>
-				</div>
+                </div>
+                <div class="row" style="margin-bottom:10px;">
+                    <div class="col-md-2 ant-form-item-required" style="text-align:right">选项：</div>
+                    <div class="col-md-7" style="padding-left:0">
+                        <label *ngFor="let item of opt, let i=index" class="mt-checkbox mt-checkbox-single mt-checkbox-outline" style="margin-right:10px;padding-left:22px;">
+                            <input type="checkbox" class="checkboxes-whole" [(ngModel)]="item.select" [value]="" (change)="optionChange(item)"/>
+                            <span></span>
+                            {{item.name}}
+                        </label>
+                    </div>
+                </div>
+                <!-- <div class="row" *ngIf="" style="margin-bottom:10px;">
+					<div class="col-md-2"></div>
+					<div class="col-md-7" style="color:red; ">
+                    请选择视图类型！
+                    </div>
+				</div> -->
                 <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-2" style="text-align:right">描述：</div>
 					<div class="col-md-7" style="padding-left:0;">
@@ -222,12 +241,7 @@
                        name="keywords" style="width:90%;height:100px;"></textarea>
                     </div>
 				</div>
-                <!-- <div class="row"  *ngIf="isSubmit==2||isSubmit==3" style="margin-bottom:10px;">
-					<div class="col-md-2"></div>
-					<div class="col-md-7" style="color:red; ">
-                    拓扑图描述不能为空
-                    </div>
-				</div> -->
+                
 			</div>
 			<div class="modal-footer">
 				<button id="top_save" type="button" class="new-btn" (click)="addConsumeGraph()">确定</button>

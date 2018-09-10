@@ -1,3 +1,15 @@
+li{
+    list-style: none;
+}
+
+a{
+    color: #000;
+    text-decoration: none;
+}
+
+a:hover, a:focus{
+    text-decoration: none;
+}
 
 .nav nav-tabs>li>a{
     font-family: PingFangSC-Medium;font-size: 24px;color: rgba(0,0,0,0.50);letter-spacing: 0.34px;width:100px;height:33px;margin-right:50px;
@@ -22,4 +34,60 @@ p{
 .user-message li div{
     text-align: center;
     white-space: nowrap;
+}
+
+.down-relation ul li, .down-relation ul li {
+    /* float: left; */
+    list-style: none;
+}
+
+.relation-title {
+    display: block;
+    height: 34px;
+    line-height: 34px;
+    color: #666;
+    font-weight: 400;
+    font-size: 14px;
+    padding: 0 28px;
+    background: -webkit-linear-gradient(#f6f6f6, #eee);
+    background: -moz-linear-gradient(#f6f6f6, #eee);
+    background: -o-linear-gradient(#f6f6f6, #eee);
+    background: linear-gradient(#f6f6f6, #eee);
+
+}
+
+
+.relation-list{
+    list-style: none;
+    height: 32px;
+    line-height: 32px;
+    font-size: 15px;
+    padding-left: 32px;
+}
+
+.relation-list:hover{
+    background-color: #eee;
+}
+
+.unorder-list{
+    transition: all 0.4s linear;
+}
+
+.close-list {
+    height: 0;
+    overflow: hidden;
+}
+
+.choosed{
+    /* background-color: #0090ff; */
+    color: #0090ff;
+}
+
+/* .choosed:hover {
+    background-color: #0090ff;
+} */
+
+.list-select:hover{
+  background-color: #4D89FF;
+  color: white!important;
 }

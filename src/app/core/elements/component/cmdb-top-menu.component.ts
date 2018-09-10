@@ -45,7 +45,7 @@ export class CmdbTopMenuComponent implements OnInit {
 
     searchBoxWidth: string;
 
-
+    currentSite: string = this.CmdbService.currentSite;
 
     constructor(private router: Router,
         private CmdbService: CmdbService,
@@ -254,5 +254,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this.renderer.setElementStyle(alertInfo[0], "display", "");
     }
 
-
+    redirectAll() {
+        this.router.navigate(['/main/front-page'])
+    }
 }

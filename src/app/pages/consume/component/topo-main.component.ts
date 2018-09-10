@@ -86,6 +86,14 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     loadingList: number = 0;
 
+    consumeGraphType: number = 1;
+
+    opt: Array<any> = [
+        {name: "拓扑", select: true, code: 0},
+        {name: "自定义查询列表", select: false, code: 1},
+        {name: "报表", select: false, code: 2}
+    ]
+
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
 
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
@@ -124,11 +132,13 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
+        this.consumeGraphType = obj.consumeGraphType || 0
+        this.consumeGraphID = obj.consumeGraphID
         var _this = this
         this.topoGraphSelected = obj;
         this.topoName = this.topoGraphSelected.consumeGraphName;
         this.type = 'view';
-        var url = config.webServer + "/consumeGraph/getConsumeGraphInfo.do?consumeGraphID=" + obj.consumeGraphID
+        var url = config.webServer + "/consumeGraph/getConsumeGraphInfo.do?consumeGraphID=" + obj.consumeGraphID + "&consumeGraphType=" + this.consumeGraphType
         $.ajax({
             type: 'get',
             xhrFields:{withCredentials:true},
@@ -199,6 +209,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         }else{
             this.isSubmit = 0;
         }
+        let consumeGraphType = this.opt.filter(val => {
+            return val.select == true
+        })
         //可提交
         if(this.isSubmit == 0){
             document.getElementById("top_close").click();
@@ -219,7 +232,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 this.consumeGraphID = null;
             }else{
                 url = config.webServer+'consumeGraph/addConsumeGraph.do';
-                data = {"consumeGraphName":this.topoName,"description":this.topoDiscription,"label": labelString};
+                data = {"consumeGraphName":this.topoName, "consumeGraphType":consumeGraphType[0].code, "description":this.topoDiscription,"label": labelString};
             }
             $.ajax({
                 type: 'POST',
@@ -630,6 +643,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     goback() {
         this.whichSel = 1;
         this.currentPage = +localStorage.getItem("pageCur");
+        // this.CmdbService.moduleNodeInfo.unsubscribe()
         // this.getMaintainGroupList()
     }
 
@@ -644,7 +658,14 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.flag = true;
     }
 
-
-   
+    //新增功能：添加列表
+    optionChange(op: any) {
+        for(let ele of this.opt) {
+            if(ele.name !== op.name) {
+                ele.select = false
+            }
+        }
+        console.log(op)
+    }
   
 }

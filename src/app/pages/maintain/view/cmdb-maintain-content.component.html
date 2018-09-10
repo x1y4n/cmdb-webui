@@ -82,7 +82,7 @@
               <a href="javascript:;" (click)="ifAgree(1,item.configReviewedID)">同意</a>
               <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-sm">Small modal</button> -->
               <span style="padding: 0 3px">|</span>
-              <span  type="button" data-toggle="modal" data-target="#myModal" style="color:#337ab7;cursor:pointer;" (click)="ifAgree(0,item.configReviewedID,i)">拒绝</span>
+              <span  type="button" data-toggle="modal" style="color:#337ab7;cursor:pointer;" (click)="ifAgree(0,item.configReviewedID,i)">拒绝</span>
               <!-- Modal -->
               <div *ngIf="reject==i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                 <div class="modal-dialog" role="document">

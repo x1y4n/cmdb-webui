@@ -23,6 +23,10 @@ export class CmdbService {
     treeFresh: any;
 
     tabInfos: any;
+
+    moduleNodeInfo: any;
+
+    currentSite: string = "CMDB";
     //发布nav收缩 相应组件订阅 延迟被发布
     private navSubject: Subject<string> = new Subject()
     private navObservable: Observable<string> = this.navSubject.asObservable()
@@ -38,7 +42,8 @@ export class CmdbService {
 
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
         this.treeFresh = new EventEmitter();
-        this.tabInfos = new EventEmitter()
+        this.tabInfos = new EventEmitter();
+        this.moduleNodeInfo = new EventEmitter()
     }
 
 
@@ -362,5 +367,7 @@ export class CmdbService {
         }
         var aaa = element.parent().attr("aria-describedby")
        
-     }
+    }
+
+
 }           

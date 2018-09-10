@@ -1,10 +1,10 @@
 <div style="margin-right:50px;height:62px">
     <div style="float:left">
         <img style="width: 24px;top: 18px;left: 32px;position:  relative;height:  24px;" src="../../../../../src/assets/img/lm/more.png"
-        />
+        (click)="redirectAll()"/>
     </div>
     <div style="float:left;font-family: PingFangSC-Medium;font-size: 16px;color: rgba(0,0,0,0.70);letter-spacing: 0.23px;font-weight: 550;line-height:  62px;margin-left:  50px;">
-        当前位置：CMDB
+        当前位置：{{currentSite}}
     </div>
     <ul style="float:right;font-family: PingFangSC-Regular;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;">
         <li (click)='changePass()' style="float:left;list-style: none;margin-right: 15px;">

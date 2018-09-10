@@ -1,0 +1,16 @@
+<ul>
+  <ng-container  *ngFor="let item of relationTreeModule">
+    <li >
+      <a href="javascript:;" [style.color]="wordColor" >
+        <label class="demo--label">
+            <input class="demo--radio" type="radio" name="demo-radio">
+            <span class="demo--radioInput" (click)="showRelationInstance($event, item)"></span>{{item.relaModuleName}}
+        </label>
+      </a>
+    </li>
+    <relation-tree *ngIf="item.relationModuleList && item.relationModuleList.length>0" 
+        [wordColor]="wordColor"
+        [relationTreeModule]="item.relationModuleList"  ></relation-tree>
+  </ng-container>
+  
+</ul>
