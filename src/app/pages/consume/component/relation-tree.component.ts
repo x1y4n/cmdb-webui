@@ -14,7 +14,7 @@ import { Observable } from 'rxjs/Observable';
       height: 28px;
       line-height: 28px;
     }
-    
+
     .demo--label{
         display:inline-block
     }
@@ -51,6 +51,25 @@ import { Observable } from 'rxjs/Observable';
         border:2px solid #00A1E9;
     }
 
+    .selected-module{
+      background-color: #e2efff;
+      color: #498fe0!important;
+    }
+    a:hover{
+      background-color: #e2efff;
+      color: #498fe0!important;
+    }
+
+    .back-up{
+      height: 24px;
+    }
+
+    .go-up:hover{
+        background: #bfbfbf;
+        transform:scale(0.8);
+        font-size: 20px;
+        border-radius: 7px!important;
+    }
   `],
 })
 
@@ -62,8 +81,25 @@ export class relationTree implements OnInit, OnChanges {
     @Output()
     moduleNodeInfo: EventEmitter<any> = new EventEmitter<any>()
 
+    @Output()
+    nextModuleInfo: EventEmitter<any> = new EventEmitter<any>()
+
     @Input()
     wordColor: string = "#000"
+
+    @Input()
+    relationTreeModuleUp: Array<any>
+
+    recordHistory: Array<any> = []
+
+    selected: number = -99;
+
+    selectedUp: number = -9
+    flag: any = {
+        isSelect: false,
+        i: 1,
+        next: {}
+    }
 
     constructor(private CmdbService: CmdbService) {
 
@@ -74,12 +110,38 @@ export class relationTree implements OnInit, OnChanges {
     }
 
     ngOnChanges() {
+        // this.recordHistory.push(this.relationTreeModule)
         console.log(this.relationTreeModule)
+        console.log("relationTreeModuleUp", this.relationTreeModuleUp)
     }
 
-    showRelationInstance(e: any, item: any) {
+    showRelationInstance(e: any, item: any, i: number, up?: string) {
         // console.log(item)
-        console.log(e.target)
-        this.CmdbService.moduleNodeInfo.emit(item)
+        if(up == 'up') {
+          this.selectedUp = i
+          item['up'] = 'up'
+        } else {
+          this.selected = i
+        }
+        this.moduleNodeInfo.emit(item)
+    }
+
+    getNextModule(item: any, index: number) {
+        console.log(item.relaModuleName)
+        this.flag.i = index
+        this.flag.isSelect = !this.flag.isSelect
+    }
+
+    nextModule(e, item: any) {
+      e.stopPropagation()
+      this.recordHistory.push(this.relationTreeModule)
+      this.nextModuleInfo.emit(item)
+    }
+
+    goPreRelationship() {
+        let getHistory = this.recordHistory.pop()
+        // this.relationTreeModule = getHistory
+        this.nextModuleInfo.emit(getHistory)
+        console.log(getHistory)
     }
 }

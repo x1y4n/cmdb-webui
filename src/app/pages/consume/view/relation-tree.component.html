@@ -1,16 +1,36 @@
-<ul>
-  <ng-container  *ngFor="let item of relationTreeModule">
-    <li >
-      <a href="javascript:;" [style.color]="wordColor" >
-        <label class="demo--label">
-            <input class="demo--radio" type="radio" name="demo-radio">
-            <span class="demo--radioInput" (click)="showRelationInstance($event, item)"></span>{{item.relaModuleName}}
-        </label>
-      </a>
-    </li>
-    <relation-tree *ngIf="item.relationModuleList && item.relationModuleList.length>0" 
-        [wordColor]="wordColor"
-        [relationTreeModule]="item.relationModuleList"  ></relation-tree>
-  </ng-container>
-  
+<div class="back-up" *ngIf="recordHistory.length > 0">
+  <span class="pull-right" style="color:#127dec;display:block;margin-right:20px;cursor:pointer" (click)="goPreRelationship()"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i>返回上一层</span>
+</div>
+<ul style="padding-left:10px;">
+    <ng-container *ngFor="let item of relationTreeModule, let i = index">
+        <li style="padding-left:10px">
+            <a href="javascript:;" style="display:block;padding-left:10px" [class]='selected==i?"selected-module":""' (click)="showRelationInstance($event, item, i)" >
+                {{item.relaModuleName}}
+                <span *ngIf="item.relationModuleList&&item.relationModuleList.length>0"
+                      class="pull-right go-up"
+                      style="margin-right:20px;display:inline-block;width:28px;text-align:center;"
+                      title="进入下一层关系"
+                      (click)="nextModule($event, item)">
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </span>
+            </a>
+        </li>
+    </ng-container>
+</ul>
+
+<ul style="padding-left:10px;">
+    <ng-container *ngFor="let item of relationTreeModuleUp, let i = index">
+        <li style="padding-left:10px">
+            <a href="javascript:;" style="display:block;padding-left:10px" [class]='selectedUp==i?"selected-module":""' (click)="showRelationInstance($event, item, i, 'up')" >
+                {{item.relaModuleName}}
+                <!-- <span *ngIf="item.relationModuleList&&item.relationModuleList.length>0"
+                      class="pull-right go-up"
+                      style="margin-right:20px;display:inline-block;width:28px;text-align:center;"
+                      title="进入下一层关系"
+                      (click)="nextModule($event, item)">
+                    <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </span> -->
+            </a>
+        </li>
+    </ng-container>
 </ul>

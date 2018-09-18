@@ -31,6 +31,7 @@ import { CmdbStepModule } from './core/step/cmdb-step.module'
 import { CodeMirrorModule } from './core/codeMirror/codeMirror.module'
 import { CronModule } from './core/cron/cron.module'
 import { PublicModule } from './pages/public/public.module'
+// import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 
 // import { PermissionGuard } from './pages/main/permissionGuard'
 
@@ -71,7 +72,8 @@ import { PublicModule } from './pages/public/public.module'
         CmdbStepModule,
         CodeMirrorModule,
         CronModule,
-        PublicModule
+        PublicModule,
+        // BrowserAnimationsModule
     ],
     declarations: [AppComponent],
     providers: [Title, { provide: LocationStrategy, useClass: HashLocationStrategy }],
