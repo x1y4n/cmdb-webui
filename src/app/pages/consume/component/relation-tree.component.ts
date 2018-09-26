@@ -90,8 +90,12 @@ export class relationTree implements OnInit, OnChanges {
     @Input()
     relationTreeModuleUp: Array<any>
 
+    @Input()
+    ralationshipLevel: string
+
     recordHistory: Array<any> = []
 
+    recordHistoryUp: Array<any> = []
     selected: number = -99;
 
     selectedUp: number = -9
@@ -117,11 +121,13 @@ export class relationTree implements OnInit, OnChanges {
 
     showRelationInstance(e: any, item: any, i: number, up?: string) {
         // console.log(item)
-        if(up == 'up') {
-          this.selectedUp = i
-          item['up'] = 'up'
+        if (up == 'up') {
+            this.selectedUp = i
+            this.selected = -99
+            item['up'] = 'up'
         } else {
-          this.selected = i
+            this.selected = i
+            this.selectedUp = -9
         }
         this.moduleNodeInfo.emit(item)
     }
@@ -132,15 +138,28 @@ export class relationTree implements OnInit, OnChanges {
         this.flag.isSelect = !this.flag.isSelect
     }
 
-    nextModule(e, item: any) {
-      e.stopPropagation()
-      this.recordHistory.push(this.relationTreeModule)
-      this.nextModuleInfo.emit(item)
+    nextModule(e: any, item: any, up?: any) {
+        e.stopPropagation() 
+        if (up == 1) {
+            item.direction = 1
+            this.recordHistoryUp.push(this.relationTreeModuleUp)//上层关系
+        } else{
+            this.recordHistory.push(this.relationTreeModule)
+        }
+        this.nextModuleInfo.emit(item)
     }
 
     goPreRelationship() {
         let getHistory = this.recordHistory.pop()
         // this.relationTreeModule = getHistory
+        this.nextModuleInfo.emit(getHistory)
+        console.log(getHistory)
+    }
+
+    goPreRelationshipUp(up: number) {
+        let getHistory = this.recordHistoryUp.pop()
+        // this.relationTreeModule = getHistory
+        getHistory.direction = 1
         this.nextModuleInfo.emit(getHistory)
         console.log(getHistory)
     }

@@ -1,5 +1,13 @@
 <div class="col-md-12" [style.height.px]="pageHeight*0.87" style="padding:0; margin:0 10px 10px 10px; width:99.2%;background:white">
     <div class="col-md-3" style="height:100%">
+        <div style="width:15px;height:82px;background:#ccc;position:absolute;right:0;top:50%;margin-top:-41px;border-radius:18px 0 0 18px!important;    line-height: 82px;
+        text-align: center;
+        color: white;
+        cursor: pointer;">
+            <span>
+                <i class="fa fa-chevron-left" aria-hidden="true"></i>
+            </span>
+        </div>
         <div style="border-bottom: 1px solid #ccc;height:142px;z-index:999">
             <div style="height:42px;border-bottom:1px solid #ccc;margin:5px 0;">
                 <h4 style="line-height:42px">查询关系模型</h4>
@@ -19,7 +27,7 @@
             </div>
             <!--  *ngIf="ModuleID!==-1"  -->
             <div style="margin-top:10px;margin-bottom: 20px;position:relative">
-                <select class="form-control" style="width:25%;float:left" [(ngModel)]="ralationshipLevel" (change)="selectQueryWay()">
+                <select class="form-control" style="width:25%;float:left" [(ngModel)]="ralationshipLevel">
                     <!-- <option value="-1">请选择上下级关系</option> -->
                     <option value="0">包含</option>
                     <option value="1">全部</option>
@@ -27,19 +35,22 @@
                 <input [placeholder]="ModuleIDAndTableName==-1?'':'请输入模型实例名称'"
                     autocomplete="off" [disabled]='ModuleIDAndTableName==-1'
                     [style.cursor]='ModuleIDAndTableName==-1?"not-allowed":"unset"'
-                    [(ngModel)]="instanceName" (input)="selectIns()" name="keyword" style="width: 75%; height: 34px; line-height: 34px;"
+                    [(ngModel)]="instanceName" (input)="selectIns()"
+                    (keyup.enter)="hideInputList()"
+                    name="keyword" style="width: 75%; height: 34px; line-height: 34px;"
                     (focus)="focusInput()" (blur)="blurInput()" />
                 <ul *ngIf="isShowDownList" style="padding:0;background-color:#fff;overflow-y:auto;width:75%;max-height:200px;border:1px solid #c2cad8;list-style:none;position:absolute;left:25%">
                     <li style="color:#666;padding:4px 5px;" *ngIf="relationInstanceList.length==0">没有数据</li>
-                    <li class="list-select" *ngFor="let item of relationInstanceList" (click)="getRelationInstance(item)" style="cursor:pointer;color:#666;padding:4px 5px;">{{item.name2}}</li>
+                    <li class="list-select" *ngFor="let item of relationInstanceList" (click)="getRelationInstance(item)" style="cursor:pointer;color:#666;padding:4px 5px;">{{item['名称']}}</li>
                 </ul>
             </div>
+            <!-- <button *ngIf="ralationshipLevel==0" type="button" name="button" class="btn btn-info" (change)="selectQueryWay()">查询</button> -->
         </div>
         <div [style.height.px]="pageHeight*0.87-198" style="box-sizing:border-box;margin-top:14px;overflow:auto">
-            <div *ngIf="relationTreeModule.length!==0" style="width:100%">
-                <relation-tree [relationTreeModule]='relationTreeModule' [relationTreeModuleUp]='relationTreeModuleUp' (nextModuleInfo)="nextModuleInfo($event)" (moduleNodeInfo)="moduleNode($event)"></relation-tree>
+            <div *ngIf="relationTreeModule.length!==0||relationTreeModuleUp.length!==0" style="width:100%">
+                <relation-tree [ralationshipLevel]="ralationshipLevel" [relationTreeModule]='relationTreeModule' [relationTreeModuleUp]='relationTreeModuleUp' (nextModuleInfo)="nextModuleInfo($event)" (moduleNodeInfo)="moduleNode($event)"></relation-tree>
             </div>
-            <span *ngIf="relationTreeModule.length==0" class="reminder-info">
+            <span *ngIf="relationTreeModule.length==0&&relationTreeModuleUp.length==0" class="reminder-info">
                 暂无关系
             </span>
         </div>
@@ -55,48 +66,80 @@
                     </span>
                 </div>
             </form>
-            <p style="position:absolute;bottom:0;padding-left:20px;">
+            <p style="position:absolute;bottom:0;padding-left:20px;" *ngIf="ralationshipLevel==1">
                 <span *ngFor="let item of relationshipModuleName,let i = index" >
                     <a style="font-style:normal;cursor:pointer;color:black" (click)="goUpperStory(item, i)">
                         {{item.ralaModuleName}}
-                        <!-- <ng-container *ngIf="i==0">({{instanceName}})</ng-container>
-                        <ng-container *ngIf="i!==0">({{res[item.ralaModuleName]?res[item.ralaModuleName]:0}})</ng-container> -->
                         <ng-container>({{moduleCount[item.ralaModuleName]?moduleCount[item.ralaModuleName]:0}})</ng-container>
                     </a>
                     <i *ngIf="i!==relationshipModuleName.length-1">--></i>
                 </span>
             </p>
+            <p style="position:absolute;bottom:0;padding-left:20px;" *ngIf="ralationshipLevel==0&&queryModuleResult.length>1">
+                <span *ngFor="let item of queryModuleResult,let i = index" >
+                    <a style="font-style:normal;cursor:pointer;color:black">
+                        {{item.moduleName}}({{item.count}})
+                    </a>
+                    <i *ngIf="i!==queryModuleResult.length-1">--></i>
+                    <!-- <span style="width:20px;height:20px;display:inline-block;backgound:#ccc;text-align:center;line-height:20px;border-redius:10px!important;color:white;">
+                        <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                    </span> -->
+                </span>
+            </p>
         </div>
-        <div [style.height.px]="pageHeight*0.87-80" style="overflow:auto;">
-            <div *ngIf="relationshipModuleName && relationshipModuleName.length==0" class="reminder-info">
+        <div [style.height.px]="pageHeight*0.87-80" class="scroll-style" style="overflow:auto;">
+          <div *ngIf="!loadingList" style="width:92%;height:100%;position:absolute;text-align:center;">
+            <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
+          </div>
+          <ng-container *ngIf="ralationshipLevel==1">
+            <div *ngIf="(relationshipModuleName && relationshipModuleName.length==0)" class="reminder-info">
                 请选择查询的模型或者实例
             </div>
-            <div *ngIf="!loadingList" style="width:92%;height:100%;position:absolute;text-align:center;">
-              <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
-            </div>
-            <table *ngIf="loadingList" class="table table-striped table-hover" >
-                <thead>
-                    <tr>
-                        <ng-container *ngFor="let item of relationshipModuleName, let i= index">
-                            <th *ngIf="i!==0" style="white-space:nowrap">
-                                <ng-container>{{item.ralaModuleName}}</ng-container>
-                            </th>
-                        </ng-container>
-                        <th *ngFor="let info of InstanceAttribute, let i = index" style="white-space:nowrap"> {{info.attributesName}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let item of detailRelationListArray, let ins=index" (click)="getDetaillInstanceInfo(item)">
 
-                        <ng-container *ngFor="let el of relationshipModuleName, let i= index">
-                            <td *ngIf="i!==0" style="white-space:nowrap;cursor:pointer" (dblclick)="getInstanceDetailInfo(item, el.ralaModuleName)"><ng-container *ngIf="item[el.ralaModuleName]!==undefined">{{item[el.ralaModuleName].InstanceName}}</ng-container></td>
-                        </ng-container>
-                        <ng-container>
-                            <td *ngFor="let info of InstanceAttribute, let i = index" style="white-space:nowrap"><ng-container *ngIf="instanceAttributeList[ins]">{{instanceAttributeList[ins][info.attributesName]}}</ng-container></td>
-                        </ng-container>
-                    </tr>
-                </tbody>
-            </table>
+
+              <table *ngIf="loadingList&&!(relationshipModuleName && relationshipModuleName.length==0)" class="table table-striped table-hover" >
+                  <thead>
+                      <tr>
+                          <!-- ng-containe -->
+                          <ng-container *ngFor="let item of relationshipModuleName, let i= index">
+                              <th *ngIf="i!==0" style="white-space:nowrap">
+                                  <ng-container>{{item.ralaModuleName}}</ng-container>
+                              </th>
+                          </ng-container>
+                          <th *ngFor="let info of InstanceAttribute, let i = index" style="white-space:nowrap"> {{info.attributesName}}</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr *ngFor="let item of detailRelationListArray, let ins=index" (click)="getDetaillInstanceInfo(item)">
+
+                          <ng-container *ngFor="let el of relationshipModuleName, let i= index">
+                              <td *ngIf="i!==0" style="white-space:nowrap;cursor:pointer" (dblclick)="getInstanceDetailInfo(item, el.ralaModuleName)"><ng-container *ngIf="item[el.ralaModuleName]!==undefined">{{item[el.ralaModuleName].InstanceName}}</ng-container></td>
+                          </ng-container>
+                          <ng-container>
+                              <td *ngFor="let info of InstanceAttribute, let i = index" style="white-space:nowrap"><ng-container *ngIf="instanceAttributeList[ins]">{{instanceAttributeList[ins][info.attributesName]}}</ng-container></td>
+                          </ng-container>
+                      </tr>
+                  </tbody>
+               </table>
+            </ng-container>
+            <ng-container *ngIf="ralationshipLevel==0">
+                <table class="table table-striped table-hover" >
+                    <thead>
+                        <tr>
+                          <th *ngIf="InstanceAttribute.length!==0" style="white-space:nowrap"> {{firstModuleName}}</th>
+                            <th *ngFor="let info of InstanceAttribute, let i = index" style="white-space:nowrap"> {{info.attributesName}}</th>
+                        </tr>
+                    </thead>
+                    <tbody *ngIf="loadingList">
+                        <tr *ngFor="let item of instanceAttributeList, let ins=index" (dblclick)="getInstanceDetailInfoQuery(item)">
+                            <ng-container *ngFor="let el of firstModuleNameInstance">
+                                <td style="white-space:nowrap" *ngIf="el.ModuleInstanceID==item.parentID">{{el['名称']}}</td>
+                            </ng-container>
+                            <td style="white-space:nowrap" *ngFor="let info of InstanceAttribute, let i = index">{{item[info.attributesName]}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </ng-container>
             <!-- <zork-paging ></zork-paging> -->
         </div>
 
