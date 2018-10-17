@@ -204,3 +204,21 @@ summary {
   user-select: none;
   outline: 0;
 }
+
+.direction-left{
+    border-radius: 18px 0 0 18px!important;
+    opacity: 0.5
+}
+
+.direction-right{
+    border-radius: 0 18px 18px 0!important;
+    opacity: 0.5
+}
+
+.direction-left:hover {
+    opacity: 1
+}
+
+.direction-right:hover {
+    opacity: 1
+}

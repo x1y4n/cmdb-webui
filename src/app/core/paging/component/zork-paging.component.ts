@@ -23,6 +23,9 @@ export class ZorkPagingComponent implements OnInit, OnChanges {
     @Output()
     change = new EventEmitter<number>();
 
+    @Input()
+    isShow: boolean = true
+
     beginNum: number;
 
     endNum: number;

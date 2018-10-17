@@ -300,7 +300,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     //取消保存
-    cancelSaveTopology(){
+    cancelSaveTopology(e?: any){
         this.type = 'small';
         this.currentPage = 1;
         this.topoGraphSelected = null;

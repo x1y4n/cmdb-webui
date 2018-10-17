@@ -9,11 +9,12 @@ import { HttpModule } from '@angular/http';
 import { referRelationshipComponent } from './component/refer-relationship.component';
 import { reModuleName } from './rename.pipe'
 import { relationTree } from './component/relation-tree.component'
+import { DragDirective } from './drag.directive';
 
 @NgModule({
     imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, ZorkTopoModule],
     exports: [TopoMainComponent, referRelationshipComponent, relationTree],
-    declarations: [TopoMainComponent, referRelationshipComponent, reModuleName, relationTree],
+    declarations: [TopoMainComponent, referRelationshipComponent, reModuleName, relationTree, DragDirective],
     providers: []
 })
 export class CmdbConsumeModule { }

@@ -1,17 +1,19 @@
-<div class="back-up" *ngIf="recordHistory.length > 0">
-  <span class="pull-right" style="color:#127dec;display:block;margin-right:20px;cursor:pointer" (click)="goPreRelationship()"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i>返回上一层</span>
+
+<div class="back-up" >
+    <button *ngIf="this.flagS" class="new-btn" (click)="selectedM(1)">双选</button>
+    <button *ngIf="!this.flagS" class="new-btn" (click)="selectedM(0)">单选</button>
+    <span *ngIf="recordHistory.length > 0" class="pull-right" style="color:#127dec;display:block;margin-right:20px;cursor:pointer" (click)="goPreRelationship()"><i
+            class="fa fa-chevron-circle-left" aria-hidden="true"></i>返回上一层</span>
 </div>
-<ul style="padding-left:10px;">
+<ul style="padding-left:5px;">
     <ng-container *ngFor="let item of relationTreeModule, let i = index">
-        <li style="padding-left:10px">
-            <a href="javascript:;" style="display:block;padding-left:10px" [class]='selected==i?"selected-module":""' (click)="showRelationInstance($event, item, i)" >
-                {{item.relaModuleName}}
+        <li style="padding-left:0px" *ngIf="item.ralationshipModuleID != ModuleID"  (mouseover)="show(i)" (mouseout)="hide(i)">
+            <a href="javascript:;" style="display:block;padding-left:10px" [class]='selected==i||selectTwo==i?"selected-module":""'
+                (click)="showRelationInstance($event, item, i)">
+                {{item.ralationshipModule}}
                 <ng-container *ngIf="ralationshipLevel==1">
-                    <span *ngIf="item.relationModuleList&&item.relationModuleList.length>0"
-                          class="pull-right go-up"
-                          style="margin-right:20px;display:inline-block;width:28px;text-align:center;"
-                          title="进入下一层关系"
-                          (click)="nextModule($event, item)">
+                    <span class="pull-right go-up" style="margin-right:22px;display:inline-block;width:24px;height:24px;line-height:24px;border-radius:6px!important;margin-top:2px;text-align:center;"
+                        title="进入下一层关系" (click)="nextModule($event, item)">
                         <i class="fa fa-angle-right" aria-hidden="true"></i>
                     </span>
                 </ng-container>
@@ -19,64 +21,3 @@
         </li>
     </ng-container>
 </ul>
-
-<div class="back-up" *ngIf="recordHistoryUp.length > 0">
-  <span class="pull-right" style="color:#127dec;display:block;margin-right:20px;cursor:pointer" (click)="goPreRelationshipUp(1)"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i>返回上一层</span>
-</div>
-<ul style="padding-left:10px;">
-    <ng-container *ngFor="let item of relationTreeModuleUp, let i = index">
-        <li style="padding-left:10px">
-            <a href="javascript:;" style="display:block;padding-left:10px" [class]='selectedUp==i?"selected-module":""' (click)="showRelationInstance($event, item, i, 'up')" >
-                {{item.relaModuleName}}
-                <span *ngIf="item.relationModuleList&&item.relationModuleList.length>0"
-                      class="pull-right go-up"
-                      style="margin-right:20px;display:inline-block;width:28px;text-align:center;"
-                      title="进入下一层关系"
-                      (click)="nextModule($event, item, 1)">
-                    <i class="fa fa-angle-right" aria-hidden="true"></i>
-                </span>
-            </a>
-        </li>
-    </ng-container>
-</ul>
-
-
-<!-- <div class="back-up" *ngIf="recordHistory.length > 0">
-  <span class="pull-right" style="color:#127dec;display:block;margin-right:20px;cursor:pointer" (click)="goPreRelationship()"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i>返回上一层</span>
-</div>
-<ul style="padding-left:10px;">
-    <ng-container *ngFor="let item of relationTreeModule, let i = index">
-        <li style="padding-left:10px">
-            <a href="javascript:;" style="display:block;padding-left:10px" [class]='selected==i?"selected-module":""' (click)="showRelationInstance($event, item, i)" >
-                {{item.ralationshipModule}}
-                <ng-container *ngIf="ralationshipLevel==1">
-                    <span class="pull-right go-up"
-                          style="margin-right:20px;display:inline-block;width:28px;text-align:center;"
-                          title="进入下一层关系"
-                          (click)="nextModule($event, item)">
-                        <i class="fa fa-angle-right" aria-hidden="true"></i>
-                    </span>
-                </ng-container>
-            </a>
-        </li>
-    </ng-container>
-</ul>
-
-<div class="back-up" *ngIf="recordHistoryUp.length > 0">
-  <span class="pull-right" style="color:#127dec;display:block;margin-right:20px;cursor:pointer" (click)="goPreRelationshipUp(1)"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i>返回上一层</span>
-</div>
-<ul style="padding-left:10px;">
-    <ng-container *ngFor="let item of relationTreeModuleUp, let i = index">
-        <li style="padding-left:10px">
-            <a href="javascript:;" style="display:block;padding-left:10px" [class]='selectedUp==i?"selected-module":""' (click)="showRelationInstance($event, item, i, 'up')" >
-                {{item.ralationshipModule}}
-                <span class="pull-right go-up"
-                      style="margin-right:20px;display:inline-block;width:28px;text-align:center;"
-                      title="进入下一层关系"
-                      (click)="nextModule($event, item, 1)">
-                    <i class="fa fa-angle-right" aria-hidden="true"></i>
-                </span>
-            </a>
-        </li>
-    </ng-container>
-</ul> -->

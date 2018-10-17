@@ -66,7 +66,6 @@ import { Observable } from 'rxjs/Observable';
 
     .go-up:hover{
         background: #bfbfbf;
-        transform:scale(0.8);
         font-size: 20px;
         border-radius: 7px!important;
     }
@@ -93,12 +92,24 @@ export class relationTree implements OnInit, OnChanges {
     @Input()
     ralationshipLevel: string
 
-    recordHistory: Array<any> = []
+    @Input()
+    ModuleID: number;
 
-    recordHistoryUp: Array<any> = []
-    selected: number = -99;
+    @Input()
+    recordHistory: Array<any> = [] 
 
-    selectedUp: number = -9
+    @Input()
+    selectedModuleName: string
+
+    selected: number = -99; 
+
+    showNextTag: number = -1
+
+    selectTwo: number = -1
+
+    @Input()
+    history: Array<any> 
+
     flag: any = {
         isSelect: false,
         i: 1,
@@ -110,24 +121,25 @@ export class relationTree implements OnInit, OnChanges {
     }
 
     ngOnInit() {
-
+        // this.recordHistory = this.history.splice(this.history.length - 1)
+    
     }
 
     ngOnChanges() {
-        // this.recordHistory.push(this.relationTreeModule)
-        console.log(this.relationTreeModule)
-        console.log("relationTreeModuleUp", this.relationTreeModuleUp)
+        this.relationTreeModule.forEach((val: any, i: any) => {
+            if(this.selectedModuleName == val.ralationshipModule) {
+                this.selected = i
+            }
+        })
     }
 
-    showRelationInstance(e: any, item: any, i: number, up?: string) {
-        // console.log(item)
-        if (up == 'up') {
-            this.selectedUp = i
-            this.selected = -99
-            item['up'] = 'up'
+    showRelationInstance(e: any, item: any, i: number, up?: string) { 
+        
+        if(this.flagS == 1) {
+            this.selectTwo = i
         } else {
-            this.selected = i
-            this.selectedUp = -9
+            this.selected = i // add+
+            this.selectTwo = -1
         }
         this.moduleNodeInfo.emit(item)
     }
@@ -140,12 +152,8 @@ export class relationTree implements OnInit, OnChanges {
 
     nextModule(e: any, item: any, up?: any) {
         e.stopPropagation() 
-        if (up == 1) {
-            item.direction = 1
-            this.recordHistoryUp.push(this.relationTreeModuleUp)//上层关系
-        } else{
-            this.recordHistory.push(this.relationTreeModule)
-        }
+        this.selected = -9 
+        this.recordHistory.push(this.relationTreeModule) // add+
         this.nextModuleInfo.emit(item)
     }
 
@@ -154,13 +162,22 @@ export class relationTree implements OnInit, OnChanges {
         // this.relationTreeModule = getHistory
         this.nextModuleInfo.emit(getHistory)
         console.log(getHistory)
+    }  
+    
+    show(index: number) {
+        this.showNextTag = index;
     }
 
-    goPreRelationshipUp(up: number) {
-        let getHistory = this.recordHistoryUp.pop()
-        // this.relationTreeModule = getHistory
-        getHistory.direction = 1
-        this.nextModuleInfo.emit(getHistory)
-        console.log(getHistory)
+    hide(index: number) {
+        this.showNextTag = -1;
+    }
+
+    flagS: number = 0
+    
+    @Output()
+    selectedMul: EventEmitter<any> = new EventEmitter<any>()
+    selectedM(n: number) {
+        this.flagS = n == 1? 0 : 1
+        this.selectedMul.emit(n)
     }
 }

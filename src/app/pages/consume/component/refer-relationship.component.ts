@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Output, Input, EventEmitter, OnDestroy, SimpleChanges } from '@angular/core'
+import { Component, OnInit, OnChanges, Output, Input, EventEmitter, OnDestroy, SimpleChanges, ElementRef, ViewChild } from '@angular/core'
 import { CmdbService } from '../../../core/service/cmdb-service.service'
 import { Observable } from 'rxjs/Observable';
 import { relationTree } from './relation-tree.component'
@@ -16,12 +16,30 @@ declare var swal: any;
 @Component({
     selector: "refer-relationship",
     templateUrl: "../view/refer-relationship.component.html",
-    styleUrls: ['./style.css'],
+    styleUrls: ['./style.css',
+        `.float_header {
+        position: relative;
+        top: expression(eval(this.parentElement.parentElement.parentElement.scrollTop-2));
+        background-color: #5D7B9D;
+        color: White;
+        font-weight: bold;
+        height: 20px;
+        z-index: 2;
+        }
+        .table tbody tr td{
+            font-size: 12px;
+            padding:5px
+        }
+        .table thead tr th{
+            font-size: 12px;
+            padding:5px
+        }
+    `],
 
 
 })
 
-export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy {
+export class referRelationshipComponent implements OnInit, OnChanges {
 
     @Input()
     pageHeight: number
@@ -29,19 +47,31 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
     @Input()
     consumeGraphType: number
 
+    @ViewChild('mainScreen') elementView: ElementRef;
+    viewWidth: number;
+
+
+    //分页使用
+    currentPage: number = 1; //当前页
+    endPage: number = 1 //结束页
+    pageLength: number = 1 //页长
+
+    ishow: boolean = false
     // 获取模型列表
     moduleList: Array<any> = []
 
-    loadingList: boolean = true;
+    loadingList: boolean = true;  //正在加载中的列表
 
-    //获取属性列表
+    //获取属性列表，获取实例的属性
     attributeList: Array<any> = []
 
     // 选中模型的ID
     ModuleID: any = -1;
 
+    // 模型对应的数据库的表名
     ModuleIDAndTableName: string = '-1'
 
+    
     ModuleTableName: string = ""
 
     attributeID: any = -1;
@@ -59,9 +89,7 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
         down: false
     };
 
-    moduleNodeInfo: Object
-
-    firstModuleInstance: any = { Attr: '', name: '' }
+    moduleNodeInfo: Object  //当前的模型信息
 
     relationshipModuleName: Array<any> = []
 
@@ -84,19 +112,46 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
     @Input()
     topoGraphSelected: any
 
+    selectedModuleName: string = ''
+
+    isInit: boolean = false;
+
+    @Input()
+    selectedOption: number
+
+    isShare: boolean = false
+
+    @Input()
+    topoName: string
     //   instanceName: string
     ngOnInit() {
+
+        // 初始化时获取所有的模型，
         this.getModuleList()
+        let url = `maintainGroup/getMaintainGroupList.do`
+        let param = `inThisGroup=true&pageSize=9999`
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data.code == '000000') {
 
+                //所有的模型列表
+                this.consumeList = data.data.resultSet
+                var id = [];
+
+                for (var i = 0; i < this.consumeList.length; i++) {
+                    id.push(this.consumeList[i].maintainGroupID)
+                }
+                var oMuneIcon = $("#consume").select2({
+                    width: "100%",
+                    multiple: true,
+                });
+                oMuneIcon.val(id).trigger("change")
+            }
+        })
     }
 
-    ngOnDestroy() {
-        //   this.CmdbService.moduleNodeInfo.unsubscribe()
-        console.log("组件销毁了没")
-    }
 
     ngOnChanges() {
-        // this.initQueryRelationship()
+        this.initQueryRelationship()
 
     }
     // 获取模型接口 ralationship/getModuleRalationshipList.do?selectedModuleID=83
@@ -104,63 +159,82 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
     // 获取关系模型接口 instance/getRelationshipedInstance.do?moduleID=101&instanceID=6
     // 获取查询关系实例接口 consumeGraph/getCurInstanceRelation.do
 
+    pageChange(e: any) {
+        if (this.currentModuleInfo) {
+            this.currentPage = e
+            if (this.queryModuleResult && this.queryModuleResult.length == 2) {
+                // this.fuzzySearch(this.currentModuleInfo)
+            }
+        }
+    }
 
     initQueryRelationship() {
+        this.isInit = true
         let { instanceObjectJson, topologyJson } = this.topoGraphSelected
-        instanceObjectJson = JSON.parse(instanceObjectJson)
-        this.relationshipModuleName = instanceObjectJson
+
         if (topologyJson !== '') {
+            instanceObjectJson = JSON.parse(instanceObjectJson)[0]
+            this.ralationModuleInfo = instanceObjectJson
+            this.count = this.ralationModuleInfo.length >= 2 ? this.ralationModuleInfo.length - 1 : 1
             topologyJson = JSON.parse(topologyJson)
             this.resultSearch = this.detailRelationListArray = this.revealRelation(topologyJson)
             let arr = instanceObjectJson.filter((val: any) => val.ralationShipID == null)[0]
             this.ModuleIDAndTableName = arr.selectedModuleID + ',' + arr.instanceTableName + "," + arr.ralaModuleName
             this.ModuleID = arr.selectedModuleID
-            this.instanceID = arr.attrAndVal.split("=")[1]
-            let instanceID = arr.attrAndVal.split("=")[1]
-            this.moduleNode(instanceObjectJson[instanceObjectJson.length - 1])
+            this.instanceID = arr.attrAndVal.split("&")[0].split("=")[1]
+            // this.instanceName = arr.attrAndVal.split("&")[1].split("=")[1]
+            if (this.instanceName == '') {
+                this.CmdbService.getDataByFullUrl(`instance/queryInstance.do?instanceID=${this.instanceID}&moduleID=${this.ModuleID}`).subscribe(info => {
+                    console.log("aksjdhflksajhflksahfksahdfks", info)
+                    this.instanceName = info.data.resultSet[0]['名称']
+                })
+            }
+            this.ModuleTableName = this.ModuleIDAndTableName.split(",")[1]
+            this.firstModuleName = this.ModuleIDAndTableName.split(",")[2].split("(")[0]
+            this.fixedColumnIndex[0] = this.relationshipModuleName.length - 1
+            this.selectedModuleName = this.ralationModuleInfo[this.ralationModuleInfo.length - 1].ralaModuleName
+            this.getHistoryModules()
             this.getAttributeList().then(info => {
-                let insId = info.filter(val => val.ID == instanceID)[0]
+                let insId = info.filter(val => val.ID == this.instanceID)[0]
                 if (insId) {
                     this.instanceName = insId.name2
+                    // this.relationshipModuleName = instanceObjectJson
                 }
             })
+
         }
     }
 
-    async getFirstModuleInfo() {
-        try {
+    historyList: Array<any> = []
+    getHistoryModules() {
+        let url = "ralationship/getModuleRalationshipList.do";
+        let param
+        for (var i = 0; i < this.relationshipModuleName.length - 1; i++) {
+            if (i !== this.relationshipModuleName.length - 2) {
+                param = "selectedModuleID=" + this.relationshipModuleName[i].selectedModuleID
+                this.CmdbService.postDataByFullUrl(url, param).subscribe(info => {
 
-            var rootMudule = {}
-            rootMudule['selectedModuleID'] = Number(this.ModuleID);
-            rootMudule['ralationShipID'] = null
-            rootMudule['attrAndVal'] = "ID=" + this.instanceID
-            rootMudule['instanceTableName'] = this.ModuleTableName
-            rootMudule['ralaModuleName'] = this.firstModuleName
-            this.relationshipModuleName.unshift(rootMudule)
-            let url = "consumeGraph/modifyConsumeGraph.do?ID=" + this.instanceID
-            let arg = {
-                consumeGraphID: this.consumeGraphID,
-                consumeGraphType: this.consumeGraphType,
-                instanceObjectJson: JSON.stringify(this.relationshipModuleName),
+                    this.historyList.push(info.data)
+                })
             }
-            let getInstanceRelationshipData = await this.getData(url, arg)
-            if (getInstanceRelationshipData["code"] === '000000') {
-                // console.log('getInstanceRelationshipData', getInstanceRelationshipData)
-                let consumeParam = 'consumeGraphID=' + this.consumeGraphID + '&consumeGraphType=' + this.consumeGraphType
-                let consumeUrl = "consumeGraph/getConsumeGraphInfo.do?" + consumeParam
-                let getConsumeData = await this.getData(consumeUrl)
-                if (getConsumeData['code'] == '000000') {
-                    this.detailRelationList = JSON.parse(getConsumeData['data']['consumeGraph']['topologyJson'])
-                    console.log('它的长度', this.detailRelationList.length)
-                    let result = this.revealRelation(this.detailRelationList)
-                    this.resultSearch = this.detailRelationListArray = result
-                    return result
-                    console.log("这个结果是什么？", result)
-                }
+        }
+
+    }
+
+    initQueryResult(value: any) {
+
+        this.currentModuleInfo = value
+        if (this.ralationshipLevel == 1) {
+
+            if (this.instanceID == -1) {
+                toastr["warning"]('请选择实例', '消费管理-我的视图')
+            } else {
+                this.loadingList = false
+                this.selectModuleRelationship(value)
+                this.moduleNodeInfo = value
+                this.queryModuleID = value['ralationshipModuleID']
+
             }
-        } catch (e) {
-            console.log("this.relationshipModuleName", this.relationshipModuleName)
-            console.log(e)
         }
     }
 
@@ -169,10 +243,12 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
 
     ModuleInstanceCount: any = []
     revealRelation(data: Array<any>) {
-        var _this = this
         this.moduleCount = {}
+        if (this.isSelectedMul == 1) {
+            this.relationshipModuleName = JSON.parse(JSON.stringify(this.ralationModuleInfo))
+        }
         let relaName = this.relationshipModuleName.map(val => val.ralaModuleName) //头键
-        var len = relaName.length
+        let len = relaName.length
         let lastName = relaName[len - 1] //最后一个模型
         var resultEle = {}
         relaName.forEach(val => {
@@ -221,7 +297,7 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
             } else {
                 option['type'] = "get"
             }
-            option['success'] = function (info: any) {
+            option['success'] = function(info: any) {
                 resolve(info)
             }
             $.ajax(option)
@@ -236,54 +312,6 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
     saveRelationTreeModule: Array<any> = []
     relationTreeModuleUp: Array<any> = []
     saveRelationTreeModuleUp: Array<any> = []
-    async getAttributeList() {
-        try {
-            var allrelation = await this.getData("ralationship/getModuleRalationshipByLevel.do",
-                {
-                    selectedModuleID: this.ModuleID,
-                    ralationshipLevel: 0
-                })
-            console.log(allrelation)
-            if (allrelation['code'] == '000000') {
-                this.saveRelationTreeModule = this.relationTreeModule = allrelation['data']
-            }
-
-            var allrelationUp = await this.getData("ralationship/getModuleRalationshipByLevel.do",
-                {
-                    selectedModuleID: this.ModuleID,
-                    ralationshipLevel: 1
-                })
-            if (allrelationUp['code'] == '000000') {
-                this.saveRelationTreeModuleUp = this.relationTreeModuleUp = allrelationUp['data']
-            }
-            console.log("haha", this.relationTreeModuleUp)
-            console.log("xiacengguanxi", this.relationTreeModule)
-            // let param = {
-            //     moduleID: this.ModuleID,
-            //     pageSize: 30,
-            //     pageNum: 1,
-            //     maintain: -1,
-            //     advancedSearch: {"名称":""}
-            // }
-            let param = 'moduleID=' + this.ModuleID + "&pageSize=30&pageNum=1&maintain=-1&advancedSearch={'名称':''}"
-            let instanceData = await this.getData("warehouse/getWarehouseInstance.do", param)
-            if (instanceData['code'] == '000000') {
-                this.instanceList = instanceData['data']
-                this.relationInstanceList = this.instanceList['resultSet']
-                return this.relationInstanceList
-            }
-
-        } catch (e) {
-            console.log(e)
-        }
-
-    }
-
-
-    selectQueryWay() {
-
-    }
-
 
     async getModuleList() {
         let info = await this.getModuleData()
@@ -294,7 +322,7 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
         this.ModuleID = this.ModuleIDAndTableName.split(",")[0]
         this.ModuleTableName = this.ModuleIDAndTableName.split(",")[1]
         this.firstModuleName = this.ModuleIDAndTableName.split(",")[2].split("(")[0]
-        this.getAttributeList()
+
         this.instanceName = ''
         this.selected = -1
         this.isOpenList.up = false;
@@ -303,6 +331,11 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
         this.relationInstanceList = []
         this.detailRelationListArray = []
         this.relationshipModuleName = []
+        // this.ralationModuleInfo = []
+        this.fixedColumnIndex = []
+        this.count = 1;
+        this.ralationModuleInfo.splice(this.count)
+        this.getAttributeList()
     }
 
     async getRelationList() {
@@ -356,36 +389,36 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
     hideInputList() {
         this.isShowDownList = false
         this.instanceID = -1
+        if(this.ralationshipLevels == 0) {
+            this.fuzzySearch() 
+        }
         if (this.currentModuleInfo) {
             this.moduleNode(this.currentModuleInfo)
         }
     }
 
     instanceName: string = ""
+
+    ralationshipLevels: number = 1
+
     getRelationInstance(item: any) {
 
         this.instanceName = item['名称']
         this.instanceID = item.ModuleInstanceID
-        // this.ralationModuleInfo[0] = {
-        //     selectedModuleID: this.ModuleID,
-        //     ralationShipID: null,
-        //     attrAndVal: 'ID=' + this.instanceID,
-        //     instanceTableName: this.ModuleTableName
-        // }
+        
+        this.ralationModuleInfo[0] = {
+            selectedModuleID: this.ModuleID,
+            ralationShipID: null,
+            attrAndVal: `ID=${this.instanceID}`,
+            instanceTableName: this.ModuleTableName,
+            ralaModuleName: this.firstModuleName
+        }
         this.getRelationList()
     }
 
     relationInstanceList: Array<any> = []
 
-    //待优化： 函数防抖动，避免触发多次
     selectIns() {
-        // let param = {
-        //     moduleID: this.ModuleID,
-        //     pageSize: 30,
-        //     pageNum: 1,
-        //     maintain: -1,
-        //     advancedSearch: {"名称": this.instanceName}
-        // }
         this.isShowDownList = true;
         let param = 'moduleID=' + this.ModuleID + "&pageSize=30&pageNum=1&maintain=-1&advancedSearch={'名称':'" + this.instanceName + "'}"
         this.getData("warehouse/getWarehouseInstance.do", param).then(info => {
@@ -394,12 +427,13 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
             }
             console.log(this.relationInstanceList)
         })
+
     }
 
     getNodePath(node: Array<any>, key?: number | string, value?: string | number) {
         // this.temppath = []
         this.temppath.push({
-            selectedModuleID: node['ralationshipModuleID'],
+            selectedModuleID: Number(node['ralationshipModuleID']),
             ralationShipID: node['ralationshipID'],
             ralationshipID: node['ralationshipID'],
             ralaModuleName: node['relaModuleName']
@@ -443,6 +477,7 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
         })
     }
 
+    row: number = -11
     //获取详情的实例
     getDetaillInstanceInfo(info: any) {
         let target = {}
@@ -455,89 +490,7 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
 
     queryModuleResult: Array<any> = []
     currentModuleInfo: any
-    //单击
-    moduleNode(value: any) {
 
-        this.currentModuleInfo = value
-        if (this.ralationshipLevel == 1) {
-            console.log("子组件传过来的值", value)
-            //   this.loadingList = false;
-            if (this.instanceID == -1) {
-                toastr["warning"]('请选择实例', '消费管理-我的视图')
-            } else {
-                this.loadingList = false
-                this.selectModuleRelationship(value)
-                this.moduleNodeInfo = value
-                this.queryModuleID = value['ralationshipModuleID']
-                console.log(value)
-                if (value.up == 'up') {
-                    this.relationshipModuleName = this.getAllNodeInfo(value['ralationshipID'], 'ralationshipID', this.saveRelationTreeModuleUp)
-                } else {
-                    this.relationshipModuleName = this.getAllNodeInfo(value['ralationshipID'], 'ralationshipID', this.saveRelationTreeModule)
-                }
-                this.getFirstModuleInfo().then(res => {
-                    if (res.length !== 0) {
-                        let ModuleName = value.relaModuleName
-                        let resuletModule = res.map(v => v[ModuleName])
-                        let { ralationshipID } = value
-                        let instanceIDs: Array<number> = []
-                        resuletModule.forEach(val => {
-                            instanceIDs.push(val.preInstanceID)
-                        })
-                        instanceIDs = Array.from(new Set(instanceIDs))
-                        let params = {
-                            selectedModuleInstanceIDs: instanceIDs.join(","),
-                            selectedModuleID: resuletModule[0].preModuleID,
-                            relationModuleID: resuletModule[0].ModuleID,
-                            ralationshipID: ralationshipID,
-                        }
-                        return params
-                    } else {
-                        return false
-                    }
-
-                }).then(param => {
-                    if (param) {
-                        this.getInstance(param)
-                    } else {
-                        toastr['info']("此模型下没有关联的实例", "提示：")
-                    }
-                    this.loadingList = true
-                })
-            }
-        } else {
-
-            // instanceTableName: "MD_44_82_PCFUWUQI"
-            // ralationshipID: 150
-            // ralationshipLevel: 0
-            // ralationshipModuleID: 82
-            // relaModuleName: "PC服务器"
-            this.loadingList = false;
-            this.queryModuleResult = []
-            let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.ModuleID + '&pageSize=6&pageNum=1&maintain=-1';
-            let instanceParam = 'advancedSearch=' + '{"名称": "' + this.instanceName + '"}'
-            this.CmdbService.postDataByFullUrl(url, instanceParam).subscribe(data => {
-                console.log(data)
-                let instanceIDs = this.firstModuleNameInstance = data.data.resultSet
-                this.queryModuleResult.push({ moduleName: this.firstModuleName, count: instanceIDs.length })
-                instanceIDs = instanceIDs.map((val: any) => {
-                    return val.ModuleInstanceID
-                })
-                var param = {
-                    selectedModuleInstanceIDs: instanceIDs.join(","),
-                    selectedModuleID: this.ModuleID,
-                    relationModuleID: value.ralationshipModuleID,
-                    ralationshipID: value.ralationshipID,
-                }
-                this.queryModuleID = value['ralationshipModuleID']
-                this.getInstance(param).then(info => {
-                    this.queryModuleResult.push({ moduleName: value.relaModuleName, count: info.length })
-                    this.loadingList = true
-                })
-            })
-            this.selectModuleRelationship(value)
-        }
-    }
 
     firstModuleNameInstance: Array<any> = []
     instanceAttributeList: Array<any> = [];
@@ -560,26 +513,10 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
         return id
     }
 
-    nextModuleInfo(value: any) {
-        if (Object.prototype.toString.call(value) == '[object Object]') {
-
-            if (value.direction == 1) {
-                this.relationTreeModuleUp = value.relationModuleList
-            } else {
-                this.relationTreeModule = value.relationModuleList
-            }
-        } else {
-            if (value.direction == 1) {
-                this.relationTreeModuleUp = value
-            } else {
-                this.relationTreeModule = value
-            }
-
-        }
-    }
 
     //返回上一层关系
     async goUpperStory(item: any, index: number) {
+        console.log(item)
         if (index !== 0) {
             try {
                 let insAttrUrl = "warehouse/getWarehouseInstanceAttributes.do?moduleID=" + this.queryModuleID
@@ -635,7 +572,7 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
 
     getInstanceDetailInfo(info: any, name: any) {
         console.log(info, name)
-        $(".slidebar-wrapper").show(0, function () {
+        $(".slidebar-wrapper").show(0, function() {
             $(".sideslider").css({ "transform": "translateX(0)" })
         })
         this.showDetail(info[name].ModuleID, info[name].ModuleInstanceID)
@@ -646,7 +583,8 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
     }
 
     getInstanceDetailInfoQuery(item: any) {
-        $(".slidebar-wrapper").show(0, function () {
+        // this.row = index
+        $(".slidebar-wrapper").show(0, function() {
             $(".sideslider").css({ "transform": "translateX(0)" })
         })
         this.showDetail(item.moduleID, item.ID)
@@ -764,119 +702,502 @@ export class referRelationshipComponent implements OnInit, OnChanges, OnDestroy 
 
 
     //改进部分
-    // async getAttributeList() {
-    //     try {
-    //         var allrelation = await this.getData("ralationship/getModuleRalationshipList.do",
-    //             {
-    //                 selectedModuleID: this.ModuleID,
-    //             })
-    //         if (allrelation['code'] == '000000') {
-    //             console.table(allrelation['data'])
-    //             this.saveRelationTreeModule = allrelation['data']  //ralationshipLevel上下层关系： 1、下层关系； 0、上层关系
-    //             this.relationTreeModule = allrelation['data'].filter((val: any) => val.ralationshipLevel == 0) //选中的模型作为上层关系
-    //             this.relationTreeModuleUp = allrelation['data'].filter((val: any) => val.ralationshipLevel == 1) //选中的模型作为上层关系
-    //         }
-    //         let param = 'moduleID=' + this.ModuleID + "&pageSize=30&pageNum=1&maintain=-1&advancedSearch={'名称':''}"
-    //         let instanceData = await this.getData("warehouse/getWarehouseInstance.do", param)
-    //         if (instanceData['code'] == '000000') {
-    //             this.instanceList = instanceData['data']
-    //             this.relationInstanceList = this.instanceList['resultSet']
-    //             return this.relationInstanceList
-    //         }
+    //这里是精确的查找
+    async getAttributeList() {
+        try {
+            var len = this.ralationModuleInfo.length
+            var moduleId = len >= 2 ? this.ralationModuleInfo[len - 2].selectedModuleID : this.ModuleID
+            var allrelation = await this.getData("ralationship/getModuleRalationshipList.do",
+                { selectedModuleID: moduleId })
+            if (allrelation['code'] == '000000') {
+                this.saveRelationTreeModule = allrelation['data']  //ralationshipLevel上下层关系： 1、下层关系； 0、上层关系
+                this.relationTreeModule = allrelation['data'] // add+
+                if (this.ralationModuleInfo.length > 0) {
+                    this.currentModuleInfo = allrelation['data'].filter((val: any) => {
+                        return val.ralationshipModuleID == this.ralationModuleInfo[this.ralationModuleInfo.length - 1].selectedModuleID
+                    })[0]
+                }
+            }
+            let param = 'moduleID=' + this.ModuleID + "&pageSize=30&pageNum=1&maintain=-1&advancedSearch={'名称':''}"
+            let instanceData = await this.getData("warehouse/getWarehouseInstance.do", param)
+            if (instanceData['code'] == '000000') {
+                this.instanceList = instanceData['data']
+                this.relationInstanceList = this.instanceList['resultSet']
+                if (this.instanceID == -1) {
+                    this.instanceID = this.relationInstanceList[0].ModuleInstanceID
+                    this.instanceName = this.relationInstanceList[0]['名称']
 
-    //     } catch (e) {
-    //         console.log(e)
-    //     }
+                } else {
+                    let insId = this.relationInstanceList.filter(val => val.ModuleInstanceID == this.instanceID)[0]
+                    if (insId) {
+                        this.instanceName = insId['名称']
+                        this.instanceID = insId.ModuleInstanceID
+                    }
+                }
+                this.ralationModuleInfo[0] = {
+                    selectedModuleID: Number(this.ModuleID),
+                    ralationShipID: null,
+                    attrAndVal: "ID=" + this.instanceID,
+                    instanceTableName: this.ModuleTableName,
+                    ralaModuleName: this.firstModuleName
+                }
+                return this.relationInstanceList
+            }
 
-    // }
+        } catch (e) {
+            console.log(e)
+        }
+
+    }
+
+
 
 
     // //保存关系路径的模型信息
-    // ralationModuleInfo: Array<any> = []
-    // moduleNode(value: any) {
+    ralationModuleInfo: Array<any> = []
+    mulModuleName: any = {}
+    moduleNode(value: any) {
+        if (this.isSelectedMul == 0) {
+            this.mulModuleName = value
+        } else {
+            this.mulModuleName = {}
+        }
+        this.isInit = false
+        let isExit = this.ralationModuleInfo.filter((val, index) => {
+            return val.selectedModuleID == value.ralationshipModuleID && index !== this.count
+        })
+
+        if (isExit.length > 0) {
+            toastr["warning"]("选择的关系已存在，请重新选择！", "提示：")
+            return
+        }
+        this.ralationModuleInfo[this.count] = {
+            selectedModuleID: value.ralationshipModuleID,
+            ralationShipID: value.ralationshipID,
+            ralaModuleName: value.ralationshipModule
+        }
+        this.currentModuleInfo = value
+        if (this.ralationshipLevel == 1) {
+
+            // if (this.instanceID !== -1) {
+            //     toastr["warning"]('请选择实例', '消费管理-我的视图')
+            // } else {
+                this.loadingList = false
+                if (this.isSelectedMul == 1) {
+                    this.selectModuleRelationship(value)
+                }
+                this.moduleNodeInfo = value
+                this.queryModuleID = value['ralationshipModuleID']
+                console.log("ralationModuleInfo", this.ralationModuleInfo)
+                this.getFirstModuleInfo().then(res => {
+                    console.log("res", res)
+                    if (res && res.length !== 0) {
+                        if (this.isSelectedMul == 1) {
+                            let ModuleName = value.ralationshipModule
+                            let resuletModule = res.map(v => v[ModuleName])
+                            let { ralationshipID } = value
+                            let instanceIDs: Array<number> = []
+                            this.fixedColumnIndex[0] = this.relationshipModuleName.length - 1 // add
+                            resuletModule.forEach(val => {
+                                instanceIDs.push(val.preInstanceID)
+                            })
+                            instanceIDs = Array.from(new Set(instanceIDs))
+                            let params = {
+                                selectedModuleInstanceIDs: instanceIDs.join(","),
+                                selectedModuleID: resuletModule[0].preModuleID,
+                                relationModuleID: resuletModule[0].ModuleID,
+                                ralationshipID: ralationshipID,
+                            }
+                            return params
+                        } else {
+                            return 1
+                        }
+
+                    } else {
+                        return 2
+                    }
+
+                }).then(param => {
+                    if (typeof param == 'object') {
+                        this.getInstance(param).then(info => {
+                            //info实例的属性值
+                            var selectModule = this.relationshipModuleName[this.relationshipModuleName.length - 1].ralaModuleName
+                            console.log("前", this.detailRelationListArray)
+                            this.detailRelationListArray.forEach((val, i) => {
+                                Object.assign(val, this.instanceAttributeList[i])
+                            })
+                            console.log("后", this.detailRelationListArray)
+                        })
+                    } else if (param == 2) {
+                        toastr['info']("此模型下没有关联的实例", "提示：")
+                    } else {
+                        this.detailRelationListArray.forEach((val, i) => {
+                            Object.assign(val, this.instanceAttributeList[i])
+                            var queryName = this.ralationModuleInfo[this.ralationModuleInfo.length - 2].ralaModuleName
+                            val[this.mulModuleName.ralationshipModule] = []
+                            this.detailRelationList.filter(ele => {
+                                return ele.ModuleName == this.mulModuleName.ralationshipModule
+                            }).forEach(el => {
+                                if (val[queryName].ModuleInstanceID == el.preInstanceID) {
+
+                                    val[this.mulModuleName.ralationshipModule].push(el.InstanceName)
+                                }
+                            })
+                        })
+                        console.log(this.instanceAttributeList, this.detailRelationListArray)
+                        console.log("this.detailRelationList", this.mulModuleName, this.detailRelationList)
+
+                    }
+                    this.loadingList = true
+                    this.viewWidth = (this.elementView && this.elementView.nativeElement.offsetWidth > 100) ? this.elementView.nativeElement.offsetWidth : 100
+                })
+            // }
+        } else {
+            // this.fuzzySearch(value)
+        }
+    }
+
+    instanceIDS: Array<any> = []
+    //模糊查询方法： 传一个参数，改参数为需要查询的模型数据
+    fuzzySearch( ) {
+        let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.ModuleID + '&pageSize=6&pageNum=' + this.currentPage + '&maintain=-1';
+        let instanceParam = 'advancedSearch=' + '{"名称": "' + this.instanceName + '"}'
+        this.CmdbService.postDataByFullUrl(url, instanceParam).subscribe(data => {
+            console.log(data)
+            this.endPage = this.pageLength = data.data ? data.data.pageCount : 1
+            this.currentPage = data.data.pageNum
+            let instanceIDs = this.firstModuleNameInstance = data.data.resultSet
+            this.queryModuleResult.push({ moduleName: this.firstModuleName, count: data.data.resultCount })
+            this.instanceIDS = instanceIDs.map((val: any) => {
+                return val.ModuleInstanceID
+            })
+           this.ralationModuleInfo[0] = {
+                selectedModuleID: this.ModuleID,
+                ralationShipID: null,
+                attrAndVal: `ID=${this.instanceIDS.join(",")}`,
+                instanceTableName: this.ModuleTableName,
+                ralaModuleName: this.firstModuleName
+            }
+            console.log("this.lsadjflkdsaj", this.ralationModuleInfo)
+
+        }) 
+    }
+
+    // fuzzySearch(value: any) {
+    //     this.queryModuleResult = []
     //     this.loadingList = false
-    //     this.currentModuleInfo = value
-    //     if (this.ralationshipLevel == 1) {
-    //         console.log("子组件传过来的值", value)
-
-    //         //点击查询的模型时保存的模型信息
-    //         let currentModuleInfo = {
+    //     let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.ModuleID + '&pageSize=6&pageNum=' + this.currentPage + '&maintain=-1';
+    //     let instanceParam = 'advancedSearch=' + '{"名称": "' + this.instanceName + '"}'
+    //     this.CmdbService.postDataByFullUrl(url, instanceParam).subscribe(data => {
+    //         console.log(data)
+    //         this.endPage = this.pageLength = data.data ? data.data.pageCount : 1
+    //         this.currentPage = data.data.pageNum
+    //         let instanceIDs = this.firstModuleNameInstance = data.data.resultSet
+    //         this.queryModuleResult.push({ moduleName: this.firstModuleName, count: data.data.resultCount })
+    //         instanceIDs = instanceIDs.map((val: any) => {
+    //             return val.ModuleInstanceID
+    //         })
+    //         var param = {
+    //             selectedModuleInstanceIDs: instanceIDs.join(","),
+    //             selectedModuleID: this.ModuleID,
+    //             relationModuleID: value.ralationshipModuleID,
     //             ralationshipID: value.ralationshipID,
-    //             selectedModuleID: value.ralationshipModuleID,
-    //             ralaModuleName: value.ralationshipModule
     //         }
-    //         //   this.loadingList = false;
-    //         if (this.instanceID == -1) {
-    //             toastr["warning"]('请选择实例', '消费管理-我的视图')
-    //         } else {
-    //             this.selectModuleRelationship(value)
-    //             this.moduleNodeInfo = value
-    //             this.queryModuleID = value['ralationshipModuleID']
-    //             console.log(value)
-    //             if (value.up == 'up') {
-    //                 this.relationshipModuleName = this.getAllNodeInfo(value['ralationshipID'], 'ralationshipID', this.saveRelationTreeModuleUp)
-    //             } else {
-    //                 this.relationshipModuleName = this.getAllNodeInfo(value['ralationshipID'], 'ralationshipID', this.saveRelationTreeModule)
-    //             }
-    //             this.getFirstModuleInfo().then(res => {
-    //                 if (res.length !== 0) {
-    //                     let ModuleName = value.relaModuleName
-    //                     let resuletModule = res.map(v => v[ModuleName])
-    //                     let { ralationshipID } = value
-    //                     let instanceIDs: Array<number> = []
-    //                     resuletModule.forEach(val => {
-    //                         instanceIDs.push(val.preInstanceID)
-    //                     })
-    //                     instanceIDs = Array.from(new Set(instanceIDs))
-    //                     let params = {
-    //                         selectedModuleInstanceIDs: instanceIDs.join(","),
-    //                         selectedModuleID: resuletModule[0].preModuleID,
-    //                         relationModuleID: resuletModule[0].ModuleID,
-    //                         ralationshipID: ralationshipID,
-    //                     }
-    //                     return params
-    //                 } else {
-    //                     return false
-    //                 }
-
-    //             }).then(param => {
-    //                 if (param) {
-    //                     this.getInstance(param)
-    //                 } else {
-    //                     toastr['info']("此模型下没有关联的实例", "提示：")
-    //                 }
-    //                 this.loadingList = true
-    //             })
-    //         }
-    //     }
+    //         this.queryModuleID = value['ralationshipModuleID']
+    //         this.getInstance(param).then(info => {
+    //             this.queryModuleResult.push({ moduleName: value.ralationshipModule, count: info.length })
+    //             this.loadingList = true
+    //         })
+    //     })
+    //     this.selectModuleRelationship(value)
     // }
+    selectQueryWay() {
+        this.isInit = false;
+        if (this.currentModuleInfo && this.currentModuleInfo.ralationshipModuleID) {
 
-    // async getFirstModuleInfo() {
-    //     try {
+            if (this.ralationshipLevels == 0) {
+                this.hideInputList()
+            } else {
+                this.moduleNode(this.currentModuleInfo)
+            }
+        } else {
+            toastr['warning']("请选择查询的模型", "提示：")
+        }
 
-    //         let url = "consumeGraph/modifyConsumeGraph.do?ID=" + this.instanceID
-    //         let arg = {
-    //             consumeGraphID: this.consumeGraphID,
-    //             consumeGraphType: this.consumeGraphType,
-    //             instanceObjectJson: JSON.stringify(this.relationshipModuleName),
-    //         }
-    //         let getInstanceRelationshipData = await this.getData(url, arg)
-    //         if (getInstanceRelationshipData["code"] === '000000') {
-    //             // console.log('getInstanceRelationshipData', getInstanceRelationshipData)
-    //             let consumeParam = 'consumeGraphID=' + this.consumeGraphID + '&consumeGraphType=' + this.consumeGraphType
-    //             let consumeUrl = "consumeGraph/getConsumeGraphInfo.do?" + consumeParam
-    //             let getConsumeData = await this.getData(consumeUrl)
-    //             if (getConsumeData['code'] == '000000') {
-    //                 this.detailRelationList = JSON.parse(getConsumeData['data']['consumeGraph']['topologyJson'])
-    //                 console.log('它的长度', this.detailRelationList.length)
-    //                 let result = this.revealRelation(this.detailRelationList)
-    //                 this.resultSearch = this.detailRelationListArray = result
-    //                 return result
-    //             }
-    //         }
-    //     } catch (e) {
-    //         console.log("this.relationshipModuleName", this.relationshipModuleName)
-    //         console.log(e)
-    //     }
-    // }
+
+    }
+
+    count: number = 1 //记录查询的层数是多少
+    //进入下一层关系前，先保存本层的选中模型
+    nextModuleInfo(value: any) {
+        //获取子组件历史记录
+        //从子组件会传过来两种数据，数组和对象，当为对象时获取模型的参数信息，为数组时获取得是历史数据
+        if (Object.prototype.toString.call(value) == '[object Object]') {
+            this.ralationModuleInfo[this.count++] = {
+                selectedModuleID: value.ralationshipModuleID,
+                ralationShipID: value.ralationshipID,
+                ralaModuleName: value.ralationshipModule
+            }
+            var level = value.direction == 1 ? 1 : 0;
+            this.getnextModule(value.ralationshipModuleID, level)
+        } else {
+            this.ralationModuleInfo.splice(this.count--, 1)
+            this.relationTreeModule = value
+            this.selectedModuleName = this.ralationModuleInfo[this.ralationModuleInfo.length - 1].ralaModuleName
+        }
+
+    }
+
+    async getFirstModuleInfo() {
+        try {
+            if (this.isSelectedMul == 1) {
+                this.relationshipModuleName = JSON.parse(JSON.stringify(this.ralationModuleInfo))
+            }
+            let url = "consumeGraph/modifyConsumeGraph.do?ID=" + this.instanceID
+            let valueJson = this.isSelectedMul == 1 ? JSON.stringify([this.relationshipModuleName]) : JSON.stringify([this.relationshipModuleName, this.ralationModuleInfo])
+            let arg = {
+                consumeGraphID: this.consumeGraphID,
+                consumeGraphType: this.consumeGraphType,
+                instanceObjectJson: valueJson,
+            }
+            console.log("arg", arg)
+            let getInstanceRelationshipData = await this.getData(url, arg)
+            if (getInstanceRelationshipData["code"] === '000000') {
+                // console.log('getInstanceRelationshipData', getInstanceRelationshipData)
+                let consumeParam = 'consumeGraphID=' + this.consumeGraphID + '&consumeGraphType=' + this.consumeGraphType
+                let consumeUrl = "consumeGraph/getConsumeGraphInfo.do?" + consumeParam
+                let getConsumeData = await this.getData(consumeUrl)
+                console.log('getConsumeData', getConsumeData)
+                if (getConsumeData['code'] == '000000') {
+                    this.detailRelationList = JSON.parse(getConsumeData['data']['consumeGraph']['topologyJson'])
+                    // console.log('它的长度', this.detailRelationList.length)
+                    let result = this.revealRelation(this.detailRelationList)
+                    this.resultSearch = this.detailRelationListArray = result
+                    return result
+                }
+            }
+        } catch (e) {
+            console.log(e)
+        }
+    }
+
+    async getnextModule(moduleID: number, level?: number) {
+        let param = { selectedModuleID: moduleID }
+        var allrelation = await this.getData("ralationship/getModuleRalationshipList.do", param)
+        if (allrelation['code'] == '000000') {
+            // console.table(allrelation['data'])
+            if (allrelation['data'].length == 0) {
+                // this.count--
+                this.ralationModuleInfo.splice(this.count--)
+                toastr["warning"]("下层无关系可查询", "提示")
+            } else {
+                this.saveRelationTreeModule = allrelation['data']  //ralationshipLevel上下层关系： 1、下层关系； 0、上层关系
+                this.relationTreeModule = allrelation['data'] //add+ 
+            }
+
+        }
+    }
+
+    fuzzyQueryModule() {
+        this.instanceName = ''
+        this.instanceID = -1
+        this.instanceAttributeList = []
+        this.InstanceAttribute = []
+        this.getnextModule(this.ModuleID)
+    }
+
+    isDisplayEdite: boolean = true;
+    editeRalation() {
+        this.isDisplayEdite = !this.isDisplayEdite
+    }
+
+    getDirStyle() {
+        if (this.isDisplayEdite) {
+            return {
+                "border-radius": "18px 0 0 18px!important",
+                "left": "-15px"
+            }
+        } else {
+            return {
+                "border-radius": " 0 18px 18px 0 !important",
+                "left": "-15px"
+            }
+        }
+    }
+
+    deepClone(obj: any): Array<any> {
+        let objClone: Array<any> = [];
+        if (obj && typeof obj === "object") {
+            for (let key in obj) {
+                if (obj.hasOwnProperty(key)) {
+                    //判断ojb子元素是否为对象，如果是，递归复制
+                    if (obj[key] && typeof obj[key] === "object") {
+                        objClone[key] = this.deepClone(obj[key]);
+                    } else {
+                        //如果不是，简单复制
+                        objClone[key] = obj[key];
+                    }
+                }
+            }
+        }
+        return objClone;
+    }
+
+    chooseRow(index: number) {
+        this.row = index
+    }
+
+    dragoverRow(ind: number) {
+        event.preventDefault()
+    }
+
+    //拖动
+    curRowID: number;
+    dragRela(ind: number) {  //起
+        this.curRowID = ind
+    }
+    dropRela(ind: number) {  //落
+        console.log('drop' + ind)
+        //落下时先移除原本行
+        let curRow = this.InstanceAttribute.splice(this.curRowID, 1)
+        // //再把原本行插入新的位置
+        this.InstanceAttribute.splice(ind, 0, curRow[0])
+    }
+
+
+    fixedColumnIndex: Array<number> = []
+
+    //固定的列数
+    fixedColumnCount: number = 2
+    fixedColumn(index: number) {
+        let ind = this.fixedColumnIndex.indexOf(index)
+        if (ind > -1) {
+            this.fixedColumnIndex.splice(ind, 1)
+        } else {
+            if (this.fixedColumnIndex.length < this.fixedColumnCount) {
+                this.fixedColumnIndex.push(index)
+            } else {
+                this.fixedColumnIndex.splice(this.fixedColumnCount - 1, 1, index)
+            }
+        }
+
+        console.log(this.fixedColumnIndex)
+    }
+
+    //分享发布
+    ConsumeIssue() {
+        swal({
+            title: "确认发布",
+            text: "选择是否发布至消费广场",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: true,
+            closeOnCancel: true
+        }, (isConfirm: any) => {
+            if (isConfirm) {
+                console.log(this.consumeGraphID)
+                let url = "consumeGraph/modifyConsumeGraph.do"
+                let param = "isIssued=1&consumeGraphID=" + this.consumeGraphID
+                this.CmdbService.postDataByFullUrl(url, param).subscribe(info => {
+                    toastr['success']("已成功发布至消费广场")
+                })
+
+            }
+
+        });
+    }
+
+    consumeList: Array<any> = []
+
+    @ViewChild("shareBox") shareElement: ElementRef
+    shareToMaintain(flag: number) {
+        if (flag == 0) {
+            this.shareElement.nativeElement.style.display = "block"
+        } else if (flag == 1) {
+            var paramID = $("#consume").select2("val");
+            let url = "consumeGraph/modifyConsumeGraph.do"
+            let param = `consumeGraphID=${this.consumeGraphID}&groupID=${paramID.join(",")}`
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(info => {
+                if (info.code == '000000') {
+                    swal("分享成功", "请继续操作！", "success")
+                } else {
+                    swal("分享失败", "请继续操作！", "error")
+                }
+                this.isShare = false;
+            })
+        } else {
+            this.shareElement.nativeElement.style.display = "none"
+        }
+    }
+
+    sortCol: boolean = false
+    sort(name: string, f?: number) {
+        this.sortCol = !this.sortCol
+        if (!f) {
+            this.detailRelationListArray.sort((a, b): any => {
+                if (this.sortCol) {
+                    return a[name].localeCompare(b[name])
+                } else {
+                    return b[name].localeCompare(a[name])
+                }
+
+            })
+        } else {
+            this.detailRelationListArray.sort((a, b): any => {
+                if (this.sortCol) {
+                    return a[name]['InstanceName'].localeCompare(b[name]['InstanceName'])
+                } else {
+                    return b[name]['InstanceName'].localeCompare(a[name]['InstanceName'])
+                }
+
+            })
+        }
+    }
+
+    @Output()
+    gobackConumeList: EventEmitter<any> = new EventEmitter<any>()
+
+    cancelSaveTopology() {
+        this.gobackConumeList.emit(true)
+    }
+
+    isSelectedMul: number = 1 // 1.为单选；0.为多选
+    selectedMul(e: any) {
+        console.log(e)
+        this.isSelectedMul = e
+    }
+
+    sortShow: string = ''
+    enter(n: string) {
+        this.sortShow = n
+    }
+
+    add: boolean = false  //treu为展开， false为折叠
+    section: any = {}
+    folder(str: string, i: number) {
+        if (str == 'all') {
+            let flag = true;
+            this.add = !this.add
+            flag = this.add
+            this.detailRelationListArray.forEach((val, ind) => {
+                this.section[ind] = flag
+            })
+        } else {
+            this.section[i] = !this.section[i]
+            let tag = true
+            for(var key in this.section) {
+                tag = false
+                if(this.section[key]) {
+                    tag = true
+                }
+            }
+            if(tag) {
+                this.add = true
+            }
+        }
+
+    }
 }
