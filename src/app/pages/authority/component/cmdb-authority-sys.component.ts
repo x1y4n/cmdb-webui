@@ -142,6 +142,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
 
     //新建人员1 编辑
     newOrEditRole(data: any, ind?: number) {
+        this.fileList = null
         let curThis = this
         if (ind && ind == 1) {
             this.state = '新建'
@@ -324,7 +325,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 swal("保存成功", "", "success");
                 this.getTableData()
             } else {
-                // $('#newIconUpload').modal('hide')
+                $('#newIconUpload').modal('hide')
                 swal("保存失败", data.message, "error")
             }
         })

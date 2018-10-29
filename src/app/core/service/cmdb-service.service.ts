@@ -1,8 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, EventEmitter } from '@angular/core';
 import { Jsonp, Http, Headers, URLSearchParams, ResponseContentType, RequestOptions } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { Subject } from 'rxjs/Subject';
 import { ActivatedRoute, Router } from '@angular/router';
+// import { EventEmitter } from 'elenium-webdriver';
 declare var config: any;
 declare let toastr: any;
 declare let cookie: any;
@@ -19,6 +20,13 @@ export class CmdbService {
     //修改后的用户名
     changeUsername: string = ''
 
+    treeFresh: any;
+
+    tabInfos: any;
+
+    moduleNodeInfo: any;
+
+    currentSite: string = "CMDB";
     //发布nav收缩 相应组件订阅 延迟被发布
     private navSubject: Subject<string> = new Subject()
     private navObservable: Observable<string> = this.navSubject.asObservable()
@@ -28,13 +36,18 @@ export class CmdbService {
     private changeUserSubject: Subject<string> = new Subject()
     private changeUserObservable: Observable<string> = this.changeUserSubject.asObservable()
 
+    //发布当前查询结果 相应组建订阅
+    private searchSubject: Subject<string> = new Subject()
+    private searchObservable: Observable<string> = this.searchSubject.asObservable()
+
     constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
-
-
+        this.treeFresh = new EventEmitter();
+        this.tabInfos = new EventEmitter();
+        this.moduleNodeInfo = new EventEmitter()
     }
 
 
-    
+
     setSize(size: string) {
         this.navSubject.next(size)
     }
@@ -48,6 +61,14 @@ export class CmdbService {
     }
     getUser() {
         return this.changeUserObservable
+    }
+
+    setResult(param: any) {
+        this.searchSubject.next(param)
+    }
+
+    getResult() {
+        return this.searchObservable
     }
 
 
@@ -111,7 +132,7 @@ export class CmdbService {
     loginError(data: any) {
         if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登陆！"}') {
             $('.modal-backdrop').remove();
-            if(document.querySelector(".ui-loading")) {
+            if (document.querySelector(".ui-loading")) {
                 $(".ui-loading").remove()
             }
             swal("登陆过期", "请重新登录", "error")
@@ -241,8 +262,112 @@ export class CmdbService {
     //     }
 
     getAutoFindList() {
-        let list: any = {"code":"000000","data":[{"changeJson":"[{\"attributeName\":\"名称\",\"originValue\":\"minion160\",\"attributeColumnName\":\"Name\",\"autoFindValue\":\"zorkdata-160\"},{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Intel(R) Xeon(R) CPU E5-2683 v3 @ 2.00GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*2\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"4GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"59GB\"}]","ciCode":"ZJ0000271866","description":"","findInstanceID":55,"findName":"采集主机信息","id":3,"instanceName":"minion160","instanceTableName":"MD_45_83_ZHUJI","maintainGroupID":11,"moduleID":83,"moduleInstanceID":41938,"moduleName":"主机","status":"待确认","time":"2018-04-10 12:23:57"},{"changeJson":"[{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Intel(R) Xeon(R) CPU E5-2683 v3 @ 2.00GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*2\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"4GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"35GB\"}]","ciCode":"ZJ0000271865","description":"","findInstanceID":55,"findName":"采集主机信息","id":2,"instanceName":"zorkdata-157","instanceTableName":"MD_45_83_ZHUJI","maintainGroupID":11,"moduleID":83,"moduleInstanceID":41937,"moduleName":"主机","status":"待确认","time":"2018-04-10 12:23:57"},{"changeJson":"[{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Genuine Intel(R) CPU @ 2.20GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*4\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"8GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"28GB\"}]","ciCode":"ZJ0000271862","description":"","findInstanceID":55,"findName":"采集主机信息","id":1,"instanceName":"zorkdata-4","instanceTableName":"MD_45_83_ZHUJI","maintainGroupID":11,"moduleID":83,"moduleInstanceID":41934,"moduleName":"主机","status":"待确认","time":"2018-04-10 12:23:56"}],"message":""}
+        let list: any = { "code": "000000", "data": [{ "changeJson": "[{\"attributeName\":\"名称\",\"originValue\":\"minion160\",\"attributeColumnName\":\"Name\",\"autoFindValue\":\"zorkdata-160\"},{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Intel(R) Xeon(R) CPU E5-2683 v3 @ 2.00GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*2\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"4GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"59GB\"}]", "ciCode": "ZJ0000271866", "description": "", "findInstanceID": 55, "findName": "采集主机信息", "id": 3, "instanceName": "minion160", "instanceTableName": "MD_45_83_ZHUJI", "maintainGroupID": 11, "moduleID": 83, "moduleInstanceID": 41938, "moduleName": "主机", "status": "待确认", "time": "2018-04-10 12:23:57" }, { "changeJson": "[{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Intel(R) Xeon(R) CPU E5-2683 v3 @ 2.00GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*2\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"4GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"35GB\"}]", "ciCode": "ZJ0000271865", "description": "", "findInstanceID": 55, "findName": "采集主机信息", "id": 2, "instanceName": "zorkdata-157", "instanceTableName": "MD_45_83_ZHUJI", "maintainGroupID": 11, "moduleID": 83, "moduleInstanceID": 41937, "moduleName": "主机", "status": "待确认", "time": "2018-04-10 12:23:57" }, { "changeJson": "[{\"attributeName\":\"CPU\",\"originValue\":\"\",\"attributeColumnName\":\"CPU_369\",\"autoFindValue\":\"Genuine Intel(R) CPU @ 2.20GHz\"},{\"attributeName\":\"CPU数量核数\",\"originValue\":\"\",\"attributeColumnName\":\"CPUSHULIANGHESHU_370\",\"autoFindValue\":\"1*4\"},{\"attributeName\":\"内存\",\"originValue\":\"\",\"attributeColumnName\":\"NEICUN_371\",\"autoFindValue\":\"8GB\"},{\"attributeName\":\"本地磁盘\",\"originValue\":\"\",\"attributeColumnName\":\"BENDICIPAN_372\",\"autoFindValue\":\"28GB\"}]", "ciCode": "ZJ0000271862", "description": "", "findInstanceID": 55, "findName": "采集主机信息", "id": 1, "instanceName": "zorkdata-4", "instanceTableName": "MD_45_83_ZHUJI", "maintainGroupID": 11, "moduleID": 83, "moduleInstanceID": 41934, "moduleName": "主机", "status": "待确认", "time": "2018-04-10 12:23:56" }], "message": "" }
 
         return list
     }
+
+    
+    /**
+     * 
+     * @param element
+     * @param arg
+     * @param self
+     */
+
+     initDialog(element: any, self: any) {
+        if (element.length !== 0) {
+            let _this = self
+            // setTimeout(() => {
+            let screenWidth = screen.availWidth;
+            let screenHeight = screen.availHeight;
+            return element.dialog({
+                autoOpen: false,
+                height: screenHeight * 0.9 - 90,
+                width: screenWidth * 0.7,
+                modal: 0,
+                draggable: !0,
+                resizable: !0,
+                open: function(e: any, ui: any) {
+                    var $dialog = $(this);
+                    var atext = $(".ui-dialog-titlebar-close").replaceWith('<p class="ui-xlgwr"> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
+                    var flag = true;
+                    $(".ui-xlgwr>span").click(function () {
+                        var spantext = $(this).text();
+                        //alert("ok:ui-span" + spantext);
+                        if (spantext == "extlink") {
+
+                            if (window.screen) {              //判断浏览器是否支持window.screen判断浏览器是否支持screen
+                                var myw = screen.availWidth;   //定义一个myw，接受到当前全屏的宽
+                                var myh = screen.availHeight;  //定义一个myw，接受到当前全屏的高
+                                //window.moveTo(0, 0);           //把window放在左上脚
+                                //window.resizeTo(myw, myh);     //把当前窗体的长宽跳转为myw和myh
+                                $dialog.dialog({
+                                    position: ['left', 'top'],
+                                    width: myw ,
+                                    height: myh - 90,
+                                }).parent().css({
+                                    top: 0,
+                                    left: 0
+                                });
+
+
+                            } else {
+                                $dialog.dialog({
+                                    position: 'center',
+                                    width: 800,
+                                    height: 600
+                                });
+                            }
+                        // } else if (spantext == "minusthick") {
+                        //     $dialog.dialog({
+                        //         position: 'buttom',
+                        //         width: 810,
+                        //         height: 610
+                        //     })
+                        } else if (spantext == "close" ) {
+                            $dialog.dialog("close");
+                        } else {
+                            alert("请选择正确的图标,谢谢.");
+                        }
+                    }); 
+                    $(".ui-draggable-handle").dblclick(function() {
+                        console.log("hahahahahaha");
+                        if (window.screen) {              //判断浏览器是否支持window.screen判断浏览器是否支持screen
+                            var myw = screen.availWidth;   //定义一个myw，接受到当前全屏的宽
+                            var myh = screen.availHeight;  //定义一个myw，接受到当前全屏的高
+                            //window.moveTo(0, 0);           //把window放在左上脚
+                            //window.resizeTo(myw, myh);     //把当前窗体的长宽跳转为myw和myh
+                            if(flag) {
+                                flag = false;
+                                $dialog.dialog({
+                                    position: ['left', 'top'],
+                                    width: myw ,
+                                    height: myh - 90,
+                                }).parent().css({
+                                    top: 0,
+                                    left: 0
+                                });
+                            }else {
+                                flag = true;
+                                $dialog.dialog({
+                                    position: ['left', 'top'],
+                                    width: myw * 0.7,
+                                    height: myh *0.9 -90
+                                }).parent().css({
+                                    top: 0.05 * myh - 30,
+                                    left: 0.15 * myw
+                                });
+                            }
+                            
+                        }
+                    })
+                },
+            })
+        }
+        var aaa = element.parent().attr("aria-describedby")
+       
+    }
+
+
 }           

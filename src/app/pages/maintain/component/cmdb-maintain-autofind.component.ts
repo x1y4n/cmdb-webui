@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Injectable, OnChanges, EventEmitter, Output } from '@angular/core';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { jsonParse } from "../cmdb-JSONparse.pipe"
 declare let toastr: any;
 declare let swal: any;
 declare let $: any;
@@ -64,9 +65,17 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
 
     currentPage: number = 1;
 
+    pageSize: number = 10
+
     endPage: number;
 
     maintainGroupID: number = -999;
+
+    findForm: any = {
+        insert: "增",
+        delete: "删",
+        update: "改"
+    }
     
     ngOnChanges() {
         
@@ -77,7 +86,6 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         this.getGroupList();
         // this.maintainGroupID = this.groupList[0].maintainGroupID;
         this.getFindList();
-        console.log(this.maintainGroups)
     }
 
     getGroupList() {
@@ -88,9 +96,10 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         }
     }
 
-    pageChange(event: any) {
-        console.log(event)
+    pageChanged(event: any) {
         this.currentPage = event;
+        this.getFindList()
+        // console.log("event:", event)
     }
 
     getFindList() {
@@ -100,12 +109,12 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         }else {
             idStr = this.maintainGroupID;
         }
-        let url = "autoFindConfirm/getList.do?maintainGroupID=" + idStr + "&pageSize=10&currentPage=" + this.currentPage;
+        let url = "autoFindConfirm/getList.do?maintainGroupID=" + idStr + "&pageSize=" + this.pageSize + "&pageNum=" + this.currentPage;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.getAutoFindList = data.data.resultSet;
                 this.totalNumber = data.data.resultCount;
-                this.endPage = this.pageLength = data.data.pageNum;
+                this.endPage = this.pageLength = data.data.pageCount;
             } else {
                 toastr["error"](data['message'], "维护组管理")
             }
@@ -123,8 +132,11 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         
     }
 
-    showChange(index: number) {
+    changeJson: any
+
+    showChange(index: number, item: any) {
         this.detail = index;
+        this.changeJson = JSON.parse(item.changeJson)
     }
 
     bodyMask(index: number) {
@@ -137,12 +149,10 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         }else {
             this.maintainGroupID = event.maintainGroupID
         }
-        console.log(this.maintainGroupID)
         this.getFindList()
     }
 
     comfirmClo(num: number, id: number) {
-        console.log(num)
         let url = "autoFindConfirm/confirm.do?confirm=" + num + "&id=" + id + "&description=";
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {

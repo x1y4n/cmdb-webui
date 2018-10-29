@@ -9,7 +9,8 @@ import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { CmdbTableModule } from '../../core/table/cmdb-table.module';
 import { CmdbChartModule } from '../../core/chart/cmdb-chart.module';
 import { MultiselectModule } from '../../core/multiselect/multiselect.module';
-import { TimelineModule } from '../../core/timeline/timeline.module'
+import { TimelineModule } from '../../core/timeline/timeline.module';
+
 
 
 @NgModule({

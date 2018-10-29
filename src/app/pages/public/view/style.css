@@ -1,0 +1,175 @@
+.nav-top-font2 {
+    color: rgba(0, 0, 0, 0.50);
+    letter-spacing: 0.29px;
+    text-indent: 5px;
+    font-weight: 500;
+    font-size: medium;
+    padding-left: 8px;
+    margin-left: 10px;
+    height: 43px;
+    margin-bottom: 10px;
+    line-height: 43px;
+    padding-bottom: 0;
+    padding-top: 0;
+}
+
+.outer-li {
+    height: auto;
+    padding-bottom: 16px;
+    overflow: hidden;
+}
+
+.inner-li {
+    float: left;
+    padding: 4px;
+    /* border-right: 1px #bfbfbf solid; */
+    list-style: none;
+    margin-right: 4px;
+}
+
+.attr-span-left {
+    display: inline-block;
+    width: 125px;
+    text-align: right;
+    font-size: 14px
+}
+
+.attr-span-right-long {
+    display: inline-block;
+    text-indent: 5px;
+    font-size: 14px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    position: relative;
+    top: 5px;
+    width: 650px
+}
+
+.attr-span-right {
+    display: inline-block;
+    text-indent: 5px;
+    font-size: 14px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    position: relative;
+    top: 5px;
+    width: 250px
+}
+
+.attr-div {
+    margin-top: 8px;
+    display: inline-block;
+}
+
+.modal-div {
+    /* min-height: 200px; */
+    width: 99%;
+    margin-bottom: 6px;
+    background: #FFFFFF;
+    box-shadow: 2px 2px 8px 0 rgba(0, 0, 0, 0.10);
+    color: black;
+    padding-bottom: 10px;
+}
+
+
+.rela-spans {
+    color: black;
+    font-size: 14px;
+    width: 7%;
+    height: 34px;
+    line-height: 17px;
+    margin-left: 10px;
+    display: block;
+    float:left;
+    text-align: right;
+}
+
+td {
+    min-width: 80px;
+    max-width: 110px;
+    text-align: center;
+    word-break: keep-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+summary {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    outline: 0;
+}
+
+.selRelaIns {
+    border-bottom: 2px #0077D2 solid;
+}
+
+.module-nav{
+    height: 40px;
+    padding: 0 16px;
+    border-bottom: 1px solid #ccc;
+}
+
+.module-nav ul{
+    height: 40px;
+}
+
+.maintain-class{
+    list-style:  none;
+    height: 100%;
+    float: left;
+}
+
+.maintain-class a{
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    color: #969696;
+    padding: 0 10px;
+    line-height: 40px;
+    
+}
+
+.active{
+    border: 1px solid #ccc;
+    border-bottom: none;
+    background: white;
+    color: black!important;
+    /* font-weight: 600; */
+}
+
+.active-change{
+    position:absolute;
+    right:0;
+    width: 300px;
+    /* overflow-y: hidden; */
+    height: 100%; 
+    
+}
+
+.active-change-fade{
+    position:absolute;
+    right:0;
+    width: 0;
+    /* overflow-y: hidden; */
+    height: 100%; 
+    /* transform: translateX(100%); */
+    /* display: none; */
+}
+
+.show-this-active{
+    display: block;
+}
+
+.modal-div-title {
+    background: #FFFFFF;
+    box-shadow: 2px 2px 8px 0 rgba(0, 0, 0, 0.10);
+    height: 42px;
+    margin-bottom: 24px;
+    line-height: 42px;
+    font-size: larger;
+}

@@ -110,7 +110,7 @@ export class CmdbLoginComponent implements OnInit {
             new cookie().deleteCookie("remember", "/");
         }
         let url = "user/login.do";
-        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&loginUrl=' + this.curUrl
+        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&pwd=' + new Base64().encode(this.password)
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.data = data["data"];
@@ -124,9 +124,12 @@ export class CmdbLoginComponent implements OnInit {
                 let url = 'maintainGroup/checkAdmin.do'
                 this.service.getDataByFullUrl(url).subscribe(data => {
                     if (data.code == '000000') {
+                        if(data.data["isAdmin"] == 30) {
+                            data.data["isAdmin"] = 30
+                        }
                         new cookie().setCookie("isAdmin", data.data["isAdmin"], 30, "/");
-                        //跳转 超级管理员到首页 其他人到维护
-                        if (data.data["isAdmin"]) {
+                        //跳转 超级管理员到首页 其他人到维护 30 系统管理20 普通10
+                        if (data.data["isAdmin"] == '30') {
                             let link = ['/main/front-page'];
                             this.router.navigate(link);
                         } else {

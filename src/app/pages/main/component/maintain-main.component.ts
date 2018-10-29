@@ -27,6 +27,7 @@ export class MaintainMainComponent implements OnInit {
                 this.pageHeight = document.documentElement.clientHeight - 110
                 // console.log(this.pageHeight);
             });
+
     }
 
 

@@ -12,12 +12,13 @@ import { MultiselectModule } from '../../core/multiselect/multiselect.module';
 import { CmdbMultiSelectModule } from '../../core/cmdbmultiselect/cmdb-multiselect.module';
 import { CmdbMaintainContentComponent } from './component/cmdb-maintain-content.component';
 import { CmdbMaintainAutofindComponent } from './component/cmdb-maintain-autofind.component';
-import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module'
+import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module';
+import { jsonParse } from "./cmdb-JSONparse.pipe"
  
 @NgModule({
     imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, CmdbTableModule, CmdbChartModule, MultiselectModule,CmdbMultiSelectModule, CmdbDropDownModule],
     exports: [CmdbMaintainComponent, CmdbMaintainContentComponent, CmdbMaintainAutofindComponent],
-    declarations: [CmdbMaintainComponent, CmdbMaintainContentComponent, CmdbMaintainAutofindComponent],
+    declarations: [CmdbMaintainComponent, CmdbMaintainContentComponent, CmdbMaintainAutofindComponent, jsonParse],
     providers: [CmdbService],
 })
 export class CmdbMaintainModule { }

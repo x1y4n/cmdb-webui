@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode } from '@angular/core';
+import { Component, ViewChild, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -13,18 +13,34 @@ import { MultiselectComponent } from '../../../core/multiselect/component/multis
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
 import { CmdbAuthorityTableComponent } from '../../../core/table/component/cmdb-authority-table.component'
+// import {
+//     trigger,
+//     state,
+//     style,
+//     animate,
+//     transition
+//   } from '@angular/animations';
 enableProdMode();
 declare var swal: any
 declare var $: any;
 declare var toastr: any
+declare var config: any
 @Component({
     selector: 'cmdb-store',
     templateUrl: './../view/cmdb-store.component.html',
-    styleUrls: ['./style.css']
+    styleUrls: ['./style.css'],
+    // animations: [
+    //     trigger('signal', [
+    //       state('go', style({
+    //         'background-color': 'green'
+    //       }))
+    //     ])
+    //   ]
 })
 export class CmdbStoreComponent implements OnInit, OnChanges {
     constructor(private CmdbService: CmdbService, private router: Router) { }
 
+    @Input() types: boolean = false
     //导航内容
     tabs: Array<any>
     //导航keyword
@@ -49,6 +65,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //传选中模型id给子
     tabInfos: string = ''
+    // 当前模型名称
+    curModuleName: string = ''
 
     //表格数据
     data: Array<any> = []
@@ -68,7 +86,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
 
     //认领flag
-    maintian: string = '0'
+    maintian: string = '-1'
     //table关键字搜索
     keywords: string = ''
     //高级搜索
@@ -112,11 +130,30 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //CI顺序名字
     saveName: Array<any> = []
 
+    isUseable: boolean;
+
+    loadingList: number = 0;
+
+    // 是否有选中
+    anySelect: boolean = false;
+
+    ralationshipID: number = 0
+
+    showDetailInSourceManager: any;
+
+    insUseable: boolean = false;
+
+    exportLoading: number = 0;
+
+    title: string = '模型'
+
+    @ViewChild('pages') pageComponent: any
+
     ngOnInit() {
         this.getTree()
         this.selectPage = 1
         this.getData()
-
+        let that = this
 
         toastr.options = {
             "closeButton": true,
@@ -138,24 +175,70 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             .debounceTime(100) // 以免频繁处理
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
-                // console.log('ddd' + document.documentElement.clientHeight );
                 this.width = (document.documentElement.clientWidth - 225) * 0.15
-                console.log(this.width);
             });
-
+        
+        setTimeout(function() {
+            that.showDetailInSourceManager = that.CmdbService.initDialog($("#showDetailInSourceManager"), that)
+        }, 300)
     }
 
     //分页
     pageChange(selectPage: any) {
-        if (selectPage == undefined) {
-            this.selectPage = 1
+        let curP = this.curPage
+        let curThis = this
+        if (curThis.anySelect) {
+            swal({
+                title: '翻页会清空本页勾选项',
+                text: "是否确定翻页？",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "确定",
+                cancelButtonText: "取消",
+                closeOnConfirm: true,
+                closeOnCancel: true
+            },
+                function (isConfirm: any) {
+                    if (isConfirm) {
+                        if (selectPage == undefined) {
+                            curThis.selectPage = 1
+                        } else {
+                            curThis.selectPage = Number(selectPage);
+                        }
+                        curThis.loadingList = 0;
+                        curThis.anySelect = false
+                        curThis.getData()
+                    } else {
+                        curThis.curPage = curP
+                        curThis.selectPage = curP
+                        curThis.pageComponent.currPage = curP
+                    }
+                });
         } else {
-            this.selectPage = Number(selectPage);
+            if (selectPage == undefined) {
+                curThis.selectPage = 1
+            } else {
+                curThis.selectPage = Number(selectPage);
+            }
+            curThis.loadingList = 0;
+            curThis.anySelect = false
+            curThis.getData()
         }
-        this.getData()
     }
 
 
+    getStyle(name: string) {
+        if (name === '名称' || name === '机柜编号') {
+            return {
+                'max-width': 'fit-content'
+            }
+        } else {
+            return {
+                'max-width': '110px'
+            }
+        }
+    }
     //取得表格数据 params:moduleID maintain  keyword advancedSearch
     getData() {
         if (this.selectPage == undefined) {
@@ -164,24 +247,37 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         if (this.tabInfos && this.tabInfos != '') {
             let orderBy = this.filterCol && this.filterCol['name'] || ''
             let order = this.filterCol && this.filterCol['filter'] || ''
+            let loadingList = 0;
             let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.tabInfos + '&maintain=' + this.maintian + '&pageNum=' + Number(this.selectPage) + '&pageSize=18'
-            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&orderBy=' + orderBy + '&order=' + order
+            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&orderBy=' + orderBy + '&order=' + order + "&ralationshipID=" + this.ralationshipID
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     // this.keywords = ''
                     if (data.data.resultSet.length == 0) {
                         toastr["warning"]('无匹配CI信息', "提示：");
+                        this.totalPage = 1
+                        this.curPage = 1
+                        this.selectPage = 1
+                        this.totalNumber = 0
+                        this.loadingList = 1
+                        this.curModuleName = '当前CI';
+                        this.data = []
+                        return
                     }
+                    this.curModuleName = data.data.resultSet[0].ModuleName
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
+                    this.loadingList = 1
                     for (let datas of data['data']['resultSet']) {
                         datas.select = false
                     }
                     this.data = data['data']['resultSet']
                 } else {
-                    toastr["error"](data['message'], '提示：');
+                    let desc = data['message'] ? data['message'] : '请选择关系'
+                    toastr["error"](desc, '提示：');
+                    this.loadingList = 1
                 }
             });
         }
@@ -203,7 +299,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     attributesName: '标签'
                 }
                 this.allRow.splice(1, 0, obj)
-                console.log('allrow' + this.allRow)
+                
             } else {
 
             }
@@ -225,6 +321,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                         for (let modgroup of group['Children']) {
                             if (modgroup['Children'] != []) {
                                 this.tabInfos = modgroup['Children'][0]['moduleID']
+                                this.isUseable = modgroup['Children'][0]['isUsable']
                                 this.selectModelID = this.tabInfos
                                 this.ulShowF1 = 1
                                 this.ulShowF2 = 1
@@ -282,11 +379,13 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
     //第三层tab收缩手撸方法 id发送给父 改变选中样式
-    tabClick(tabInfos: any, id2: any) {
+    tabClick(tabInfos: any, id2: any, useable: boolean) {
+        this.isUseable = useable
         this.tabInfos = tabInfos
+        this.loadingList = 0
         this.selectPage = 1
         this.curPage = 1
-        this.maintian = '0'
+        this.maintian = '-1'
         this.keywords = ''
         this.getAllRow()
         this.selectCateID = id2
@@ -311,6 +410,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.keywords = keyChange
         this.selectPage = 1
         this.curPage = 1
+        this.loadingList = 0;
         this.getData()
     }
     //获取table选中表头
@@ -322,6 +422,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             for (let tit of params.datas) {
                 obj[tit] = ''
             }
+            obj['所属维护组'] = ''
             this.advancedSearch = JSON.stringify(obj)
         } else {
             this.advancedSearch = JSON.stringify(params.datas)
@@ -341,11 +442,13 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.maintian = maintain
         this.selectPage = 1
         this.curPage = 1
+        this.loadingList = 0;
         this.getData()
     }
     uploadFlag(flag: any) {
-        this.selectPage = 1
-        this.curPage = 1
+        // this.selectPage = 1
+        // this.curPage = 1
+        this.anySelect = false;
         this.getData()
 
     }
@@ -358,7 +461,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.ind = 0
         this.newModInsFlag = 1
         this.selRow = row
+        this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
+        this.insUseable = row['MaintainGroupID'] == null ? false : true;
+        this.title = row.ModuleName;
         this.saveAllResult[this.ind] = {
             insAttrData: '',
             attrData: '',
@@ -379,17 +485,20 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveName.push(this.selRowName);
-                $('#rowDetail').modal('show');
+                // $('#rowDetail').modal('show');
+                this.showDetailInSourceManager.dialog("option", "title", row.ModuleName).dialog("open")
             }
         });
     }
 
+    isMaintain: any;
 
     //从第二次开始 row private_ralationshipModuleID 名称
     showDetails(row: any) {
         this.newModInsFlag = 1
         this.ind += 1
         this.insAttrData = row
+        this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
         this.saveAllResult[this.ind] = {
             insAttrData: '',
@@ -569,32 +678,126 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         })
     }
 
-
+    appSystemID: number;
     //选择所属的维护圈子
-    chooseGroup(id: string) {
-        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id
-        let params = 'instanceID=' + this.selRow.InstanceID
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                swal("认领成功", "", "success");
-                //提醒父组件重新发请求获取数据
-                this.mainMDiv = false
-                this.selRow.InstanceID = ''
-                this.selMainID = ''
-                this.getData()
-                $('#rowDetail').modal('hide')
-            } else {
-                swal("认领失败", data.message, "error");
-            }
-        })
+    chooseGroup(id: string, appId: number, len: number) {
+        this.selMainID = id;
+        this.appSystemID = appId;
+        if(len == 0 || len == -1) {
+            let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id + "&appSystemID=" + this.appSystemID
+            let params = 'instanceID=' + this.selRow.InstanceID
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data['code'] == '000000') {
+                    swal("认领成功", "", "success");
+                    //提醒父组件重新发请求获取数据
+                    this.mainMDiv = false
+                    this.selRow.InstanceID = ''
+                    this.selMainID = ''
+                    this.getData()
+                    $('#rowDetail').modal('hide')
+                } else {
+                    swal("认领失败", data.message, "error");
+                }
+            })
+        }
     }
 
     ngOnChanges() {
         this.getTree()
         this.getData()
-
-        // this.getAllRow()
+        
     }
+
+    isFade: boolean = true
+    fadeShow() {
+        this.isFade = !this.isFade;
+    }
+
+    relationID(e: any) {
+        
+        this.ralationshipID = Number(e)
+     }
+
+    //  exportList(event: any) {
+    //     console.log("hehehehehehe")
+    //  }
+     exportList() {
+        if (this.curModuleName !== "") {
+            var _this = this
+            swal({
+                title: "确认导出实例",
+                text: "选择导出当前页还是全部实例",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: "导出全部",
+                cancelButtonText: "导出当前页",
+                closeOnConfirm: true,
+                closeOnCancel: true
+            },
+                function (isConfirm: any) {
+                    _this.exportLoading = 1
+                    if (isConfirm) {
+                        // swal("正在导出全部实例", "请稍等......", "success") 
+                        // alert("是" + isConfirm)
+                        _this.resposeExportInstance("all")
+                    } else {
+                        // swal("正在导出当页实例", "请稍等......", "success") 
+                        // alert("否" + isConfirm)
+                        _this.resposeExportInstance("sec")
+                    }
+
+
+                });
+        } else {
+            toastr["warning"]("当前模型无实例");
+        }
+    }
+
+    resposeExportInstance(allOrCurrent: string) {
+        var _this = this
+        var url = config.webServer + "instance/exportInstance.do";
+        let order = this.filterCol && this.filterCol['filter'] || ''
+        let orderBy = this.filterCol && this.filterCol['name'] || ''        
+        var data = "keyword=" + this.keywords + "&moduleID=" + this.tabInfos + "&orderBy=" + orderBy+ "&order=" + order + "&advancedSearch=" + this.advancedSearch + "&maintain=" + this.maintian + "&ralationshipID=" + this.ralationshipID;
+        if (allOrCurrent !== "all") {
+            data += "&pageNum=" + this.selectPage + "&pageSize=18";
+        } else {
+            data += "&pageNum=1&pageSize=999999";
+        }
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('post', url, true);
+
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhr.responseType = "blob"; // 返回类型blob
+        xhr.withCredentials = true;
+        xhr.send(data)
+
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var blob = xhr.response;
+                var reader = new FileReader();
+                reader.readAsDataURL(blob);
+                reader.onload = function (e) {
+                    _this.exportLoading = 0;
+                    if (allOrCurrent == "all") {
+                        swal("成功导出全部实例", "请继续操作", "success")
+                    } else {
+                        swal("成功导出当页实例", "请继续操作", "success")
+                    }
+                    var a = document.createElement('a');
+                    a.download = _this.curModuleName + '实例.xls';
+                    a.href = e.target['result'];
+                    document.getElementsByTagName("body")[0].appendChild(a);
+                    a.click();
+                }
+            }
+        };
+
+    }
+
 
 }
 

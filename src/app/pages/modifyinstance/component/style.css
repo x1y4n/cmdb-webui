@@ -110,7 +110,7 @@
     margin: 8px
 }
 .legends{
-       margin-bottom: 24px;
+       margin-bottom: 10px;
     text-indent: 10px;
     position: relative;
     font-weight: 540;
@@ -204,7 +204,10 @@ td{
     
 }
 .attr-div{    
-    margin: 15px auto;
+    margin: 3px auto;
+    display: inline-block;
+    height: 34px;
+    float: left
 }
 .attr-span-left{
     display: inline-block;
@@ -269,3 +272,4 @@ thead{
     /* animation: slideDown 1s ease-in;
     overflow:hidden;
 } */
+

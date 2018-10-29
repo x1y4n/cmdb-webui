@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpModule } from '@angular/http';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { FileUploadModule } from "ng2-file-upload";
 import { CmdbModuleComponent } from './component/cmdb-module.component';
 import { CmdbModuleNavComponent } from './component/cmdb-module-nav.component';
@@ -12,10 +12,22 @@ import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
 import { SelTableModule } from '../../core/selTable/sel-table.module'
 import { TimelineModule } from '../../core/timeline/timeline.module'
 import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module'
+import { Route, ActivatedRoute } from '@angular/router';
 // import { CmdbModuleInsComponent } from './component/cmdb-module-ins.component'
 
+
+
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, TimelineModule, CmdbDropDownModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, SelTableModule],
+    imports: [CommonModule,
+        RouterModule,
+        FormsModule,
+        TimelineModule,
+        CmdbDropDownModule,
+        HttpModule,
+        ZorkPagingModule,
+        FileUploadModule,
+        ZorkTopoModule,
+        SelTableModule],
     exports: [CmdbModuleNavComponent, CmdbModuleComponent],
     declarations: [CmdbModuleNavComponent, CmdbModuleComponent],
     providers: [CmdbService],

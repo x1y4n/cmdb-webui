@@ -4,7 +4,8 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
-require('../../../../../resource/global/plugins/bootstrap/js/bootstrap.min.js')
+// require('../../../../../resource/global/plugins/bootstrap-multiselect/js/bootstrap-multiselect.js')
+// import '../../../../../resource/global/plugins/bootstrap/js/bootstrap.min.js'
 
 declare var $: any;
 @Component({
@@ -35,7 +36,14 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
     ngOnInit() {
         this.initData()
         this.getData()
+        // this.addCICode()
+        console.log("this.allRow", this.allRow)
 
+    }
+
+    addCICode() {
+        let CICodeRow = {attributesName: "CICode"}
+        this.allRow.push(CICodeRow)
     }
     initData() {
         // $(document).ready(function () {
@@ -93,6 +101,7 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
 
     ngOnChanges() {
         var curThis = this
+        this.addCICode()
         if (this.allRow.length > 0) {
             setTimeout(() => {
                 // $('.multiselect').css('width', '5px');
@@ -112,6 +121,7 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
                     curSel.push(row['attributesName'])
                 }
             }
+            
             curThis.selected.emit(curSel)
             console.log(this.allRow)
         }

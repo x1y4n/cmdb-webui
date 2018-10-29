@@ -32,16 +32,16 @@ export class groupSelectComponent implements OnChanges, OnInit {
 
     displayList: boolean = false;
 
-    title: string = this.sign ? "仓库" : "全部";
+    title: string = "全部";
 
     openList() {
         this.displayList = !this.displayList;
     }
 
     getChooseList(item:any) {
-        this.chooseTitle = item.maintainGroupID == -999?  (this.sign ? "仓库" : "全部") : item.groupName ;
+        this.chooseTitle = item.maintainGroupID == -999?  "全部" : item.groupName ;
         if(item == -999) {
-            this.chooseTitle = this.sign ? '全部' : '仓库';
+            this.chooseTitle = "全部";
         }
         this.displayList = false;
         this.selectedMaintainGroup.emit(item);

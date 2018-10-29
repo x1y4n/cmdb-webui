@@ -7,7 +7,6 @@ declare var $: any;
 declare var config: any;
 declare var toastr:any;
 declare var swal: any;
-declare var Loading: any;
 @Component({
     
     selector: 'topo-main',
@@ -83,9 +82,17 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     customLabelList: Array<any> = []
 
-    loading: any = new Loading();
-
     width: any = "41%";
+
+    loadingList: number = 0;
+
+    consumeGraphType: number = 1;
+
+    opt: Array<any> = [
+        {name: "拓扑", select: true, code: 0},
+        {name: "自定义查询列表", select: false, code: 1},
+        {name: "报表", select: false, code: 2}
+    ]
 
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
 
@@ -118,30 +125,26 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     ngAfterViewInit() {
         this.loadingFun();
         this.width = (this.pageHeight * 0.45 -20 ) * 0.446
-        console.log(this.delayShow)
     }    
 
     loadingFun() {
-        this.loading.init({
-            target: ".consume-topo-list"
-        })
-        this.loading.start()
     }
 
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
+        this.consumeGraphType = obj.consumeGraphType || 0
+        this.consumeGraphID = obj.consumeGraphID
         var _this = this
         this.topoGraphSelected = obj;
         this.topoName = this.topoGraphSelected.consumeGraphName;
         this.type = 'view';
-        var url = config.webServer + "/consumeGraph/getConsumeGraphInfo.do?consumeGraphID=" + obj.consumeGraphID
+        var url = config.webServer + "/consumeGraph/getConsumeGraphInfo.do?consumeGraphID=" + obj.consumeGraphID + "&consumeGraphType=" + this.consumeGraphType
         $.ajax({
             type: 'get',
             xhrFields:{withCredentials:true},
             url: url,
             success: function(info: any) {
                 if(info['code'] === "000000") {
-                    console.log(info)
                     _this.topoGraphSelected = info.data.consumeGraph
                 }
             },
@@ -160,6 +163,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             }else {
                 pageNum = 7;
             }
+            this.loadingList = 0
             $.ajax({
                 type: 'POST',
                 xhrFields:{withCredentials:true},
@@ -170,17 +174,15 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                         ngthis.totalNumber = data.data.resultCount;
                         ngthis.topoGraphs = data.data.resultSet;
+                        if(ngthis.topoGraphs.length == 0) {
+                            toastr["warning"]("搜索结果不存在","消费管理-我的视图");
+                        }
                 },
                 complete: function() {
-                    if(document.querySelector(".ui-loading")) {
-                        ngthis.loading.stop();
-                    }
+                   ngthis.loadingList = 1;
                     if($(".topo-pic-box").length > 0) {
                         this.width = $(".topo-pic-box").height();
-                        // this.getWidth.emit(this.width);
-                        console.log(this.width)
                     }
-                    console.log(new Date().getTime())
                 },
                 dataType: 'json'
             });
@@ -207,7 +209,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         }else{
             this.isSubmit = 0;
         }
-        console.log(this.topoName.trim() == "", !this.topoName, this.isSubmit)
+        let consumeGraphType = this.opt.filter(val => {
+            return val.select == true
+        })
         //可提交
         if(this.isSubmit == 0){
             document.getElementById("top_close").click();
@@ -228,7 +232,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 this.consumeGraphID = null;
             }else{
                 url = config.webServer+'consumeGraph/addConsumeGraph.do';
-                data = {"consumeGraphName":this.topoName,"description":this.topoDiscription,"label": labelString};
+                data = {"consumeGraphName":this.topoName, "consumeGraphType":consumeGraphType[0].code, "description":this.topoDiscription,"label": labelString};
             }
             $.ajax({
                 type: 'POST',
@@ -296,7 +300,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     //取消保存
-    cancelSaveTopology(){
+    cancelSaveTopology(e?: any){
         this.type = 'small';
         this.currentPage = 1;
         this.topoGraphSelected = null;
@@ -308,10 +312,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         
     }
 
-    width: number
     getWidth(event: any) {
         this.width = event;
-        console.log(this.width)
     }
     //重置是否可提交标记
     resertAdding(editType:string,topoInfo:any){
@@ -411,6 +413,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     getMaintainGroupList() {
 
         let ngthis = this;
+        this.loadingList = 0
         $.ajax({
             url: config.webServer + "maintainGroup/getMaintainGroupList.do",
             xhrFields:{withCredentials:true},
@@ -422,9 +425,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 ngthis.maintainGroupList = data.data;
             },
             complete: function() {
-                if(document.querySelector(".ui-loading")) {
-                    ngthis.loading.stop();
-                }
+                ngthis.loadingList = 1;
             },
             dataType: 'json'
         })
@@ -435,7 +436,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     thisGroupID: number;
     intoConumeList(id: number, count: number) {
+        
         if( count !== 0 ) {
+            this.loadingList = 0;
             this.whichSel = 2;
             this.thisGroupID = id;
             localStorage.setItem("groupID", id + '')
@@ -447,12 +450,13 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 toastr["warning"]("当前维护组无列表", "消费组管理")
             }
         }
-            this.delayShow = true
+        
     }
     //新增函数
     correctness: boolean;
     getGroupConsumeList(id:number) {
         let ngthis = this;
+        this.loadingList = 0
         // id = +localStorage.getItem("groupID")
         $.ajax({
             type: 'POST',
@@ -467,14 +471,17 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     }else {
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount
                     }
+                
                     ngthis.topoGraphs = data.data.resultSet;
+
+                    
                     ngthis.totalNumber = data.data.resultCount;
                     if(ngthis.topoGraphs.length == 0) {
                         ngthis.correctness = true;
                     }else{
                         ngthis.correctness = false;
                     }
-                    console.log(ngthis.topoGraphs.length)
+                    ngthis.loadingList = 1
                 }
                 ngthis.keywords = '';
             },
@@ -636,6 +643,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     goback() {
         this.whichSel = 1;
         this.currentPage = +localStorage.getItem("pageCur");
+        // this.CmdbService.moduleNodeInfo.unsubscribe()
         // this.getMaintainGroupList()
     }
 
@@ -650,7 +658,14 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.flag = true;
     }
 
-
-   
+    //新增功能：添加列表
+    optionChange(op: any) {
+        for(let ele of this.opt) {
+            if(ele.name !== op.name) {
+                ele.select = false
+            }
+        }
+        console.log(op)
+    }
   
 }

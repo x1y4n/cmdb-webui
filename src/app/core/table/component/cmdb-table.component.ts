@@ -38,6 +38,10 @@ export class CmdbTableComponent implements OnInit {
     //接受传递来的id
     @Input()
     tabInfo: string
+    // 模型名字
+    @Input() curModuleName: string = ''
+
+    @Input() isUseable: boolean
 
     //高级搜索input
     showSel: boolean = false
@@ -47,7 +51,7 @@ export class CmdbTableComponent implements OnInit {
     //关键字搜索
     keywords: string = ''
     //认领1 未认领0
-    maintain: string = '0'
+    maintain: string = '-1'
     //认领选中的表格行id
     instanceID: any
 
@@ -69,6 +73,19 @@ export class CmdbTableComponent implements OnInit {
     // 排序方式传给父
     @Output()
     filterChange: EventEmitter<any> = new EventEmitter<any>()
+
+    @Output()
+    maintainToStroe: EventEmitter<any> = new EventEmitter<any>()
+
+    @Output()
+    anySelect: EventEmitter<any> = new EventEmitter<any>()
+
+    @Output()
+    relationID: EventEmitter<any> = new EventEmitter<any>()
+
+    @Output()
+    exportList: any = new EventEmitter()
+
     //选中的认领id
     selmtID: Array<any> = []
     //所属维护组为多个时
@@ -85,11 +102,17 @@ export class CmdbTableComponent implements OnInit {
     @Input()
     data: Array<any> = []
 
+    //控制加载列表旋转时间
+    @Input()
+    loadingList: number
+
     //全选
     allCheck: boolean = false
 
     //排序图标
     ruleIcon: any = {}
+
+    isOpenAppSys: boolean = false;
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -98,22 +121,40 @@ export class CmdbTableComponent implements OnInit {
 
 
     ngOnInit() {
-
+        // if(!this.showSel) {
+        //     this.showSel = true;
+        //     this.multiSelect()
+        // }
     }
+
+    getStyle(name: string) {
+        if (name === '名称' || name === '机柜编号') {
+            return {
+                'max-width': 'fit-content'
+            }
+        } else {
+            return {
+                'max-width': '100px'
+            }
+        }
+    }
+
     ngOnChanges(changes: SimpleChanges) {
         if (changes['allRow']) {
-            this.maintain = '0'
+            this.maintain = '-1'
         }
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
-            this.maintain = '0'
+            this.maintain = '-1'
             this.keywords = ''
-            this.showSel = false
+            this.showSel = true
             this.selData = {}
             this.selName = []
             this.data = []
             this.mainMDiv = false
             this.selmtID = []
             this.selFilter['name'] = ''
+            // this.anySelect.emit(false)
+            this.getModuleRalationshipList() 
             let keys = Object.keys(this.ruleIcon)
             for (let key of keys) {
                 this.ruleIcon[key] = 'asc'
@@ -134,6 +175,7 @@ export class CmdbTableComponent implements OnInit {
             "hideMethod": "fadeOut"
         }
         $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
+       
 
     }
 
@@ -162,6 +204,18 @@ export class CmdbTableComponent implements OnInit {
             event.splice(1, 0, '标签')
             this.selName = event
         }
+        // if (event.indexOf('CICode') == -1) {
+        //     //不存在标签了
+        //     event.splice(2, 0, 'CICode')
+        //     this.selName = event
+        // } else {
+        //     //存在标签移到第一位
+        //     let index = event.indexOf('CICode')
+        //     event.splice(index, 1)
+        //     event.splice(2, 0, 'CICode')
+        //     this.selName = event
+        // }
+        console.log(this.selName)
         //排序图标 asc ||desc
         let ruleName = []
         let iconObj = this.ruleIcon
@@ -180,10 +234,20 @@ export class CmdbTableComponent implements OnInit {
             flag: 0,
             datas: event
         }
+        // this.multiSelect()
+        for (let name of this.selName) {
+            this.selData[name] = ''
+            let params = {
+                flag: 1,
+                datas: this.selData
+            }
+            this.selTitChange.emit(params)
+        }
         this.selTitChange.emit(params)
     }
 
     showDetails(row: any) {
+        row["isUsable"] = this.maintain;
         this.showDetail.emit(row)
 
     }
@@ -254,12 +318,24 @@ export class CmdbTableComponent implements OnInit {
         if (this.allCheck) {
             for (let datas of this.data) {
                 datas.select = true
+                this.anySelect.emit(true)
             }
         } else {
             for (let datas of this.data) {
                 datas.select = false
+                this.anySelect.emit(false)
             }
         }
+    }
+
+    changeSel() {
+        for (let data of this.data) {
+            if (data.select) {
+                this.anySelect.emit(true)
+                return
+            }
+        }
+        this.anySelect.emit(false)
     }
 
     //点击认领
@@ -283,14 +359,11 @@ export class CmdbTableComponent implements OnInit {
         let url = 'warehouse/setMaintainGroup.do?'
         let params = 'instanceID=' + this.selmtID
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                swal("认领成功", "", "success");
-                this.selmtID = []
-                //提醒父组件重新发请求获取数据
-                this.uploadFlag.emit(Math.random())
-            } else if (data['code'] == '000002') {
-                //如果该人属于多个维护组 发请求得到该人所属组信息供选择
-                //先显示隐藏的div
+            if (data['code'] == '000000' || data['code'] == '000002') {
+                // swal("认领成功", "", "success");
+                // this.selmtID = []
+                // //提醒父组件重新发请求获取数据
+                // this.uploadFlag.emit(Math.random())
                 $('#maintain').modal('show')
                 let url2 = 'maintainGroupMember/getMaintainGroup.do'
                 this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
@@ -304,13 +377,21 @@ export class CmdbTableComponent implements OnInit {
         })
     }
 
+    appSystemID: number;
+    chooseMaintain(id: number, maintainID: string) {
+        // alert(id)
+        this.appSystemID = id
+        this.selMainID = maintainID
+    }
+
     //选择所属的维护圈子
     chooseGroup(id: string) {
-        this.selMainID = id
+        this.selMainID = id;
+        this.isOpenAppSys = !this.isOpenAppSys;
     }
     //保存所属的维护圈
     saveGroup() {
-        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + this.selMainID
+        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + this.selMainID + '&appSystemID=' + this.appSystemID
         let params = 'instanceID=' + this.selmtID
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {
@@ -387,4 +468,52 @@ export class CmdbTableComponent implements OnInit {
         }
     }
 
+    rowInstanceID: number = -1000;
+    showRelationAttr(info: any) {
+        // console.log(info.instanceID)
+        this.rowInstanceID = info.InstanceID;
+        if(info.ModuleID == 82 || info.ModuleID == 83) {
+            this.getRelationship(info.ModuleID, info.ModuleInstanceID)
+        }
+    }
+
+    hideRelationAttr() {
+        this.rowInstanceID = -1000
+    }
+    
+    getRelationship(moduleID: number, instanceID: number) {
+        let url = "instance/getRelationshipedInstance.do?moduleID=" + moduleID + "&instanceID=" + instanceID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                // console.log(data.data)
+            } else {
+                
+            }
+        })
+    }
+
+    relationshipModuleList: any = [];
+    relationshipModule: string = "000000"
+    getModuleRalationshipList() {
+        if(this.tabInfo) {
+            let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" +  this.tabInfo
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if(data["code"] == "000000") {
+                    this.relationshipModuleList = data.data
+                    
+                }
+            })
+        }
+    }
+
+    relationshipName() {
+        this.relationID.emit(this.relationshipModule)
+    }
+
+    //导出实例
+    exportInstance() {
+       this.exportList.emit(true)
+    }
+
+    
 }

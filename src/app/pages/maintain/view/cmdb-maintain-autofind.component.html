@@ -15,7 +15,7 @@
                
                 <th class="col-md-1">序号</th>
                 <th class="col-md-1">模型名称</th>
-                <th class="col-md-1">实例名称</th>
+                <th class="col-md-2">实例名称</th>
                 <th  class="col-md-2">所属维护组</th>
                 <th class="col-md-1">状态</th>
                 <th class="col-md-2">时间</th>
@@ -26,7 +26,7 @@
         </thead>
         <tbody>
             <tr *ngFor="let item of getAutoFindList, let i = index">
-                <td>01</td>
+                <td>{{(i+1)+(currentPage-1)*pageSize}}</td>
                 <td title="{{item.moduleName}}">{{item.moduleName}}</td>
                 <td title="{{item.instanceName}}">{{item.instanceName}}</td>
                 <td title="{{item.maintainGroupName}}">{{item.maintainGroupName}}</td>
@@ -42,10 +42,10 @@
                     <button class="delete-btn" (click)="comfirmClo(0, item.id)">拒绝</button>
                 </td>
                 <td>
-                    <button class="new-btn" (click)="showChange(i)">查看</button>
+                    <button class="new-btn" (click)="showChange(i, item)">查看</button>
                     <div class="change-find" *ngIf="detail==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
                         <div style="width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
-                        <div [style.bottom.px]="i==6?-44:-44*(6-i)" (click)="flag=false" style="width:600px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
+                        <div [style.bottom.px]="i==6?-44:-44*(6-i)" (click)="flag=false" style="width:740px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
                           <div style="width:100%;height:44px;background-color:#0077D2">
                             <a href="javascript:;" class="pull-left auto-find-instance-name" style="height:100%;display:block;color:white;font-size:16px;line-height:44px;padding-left:24px;">{{item.instanceName}}</a>
                           </div>
@@ -53,17 +53,34 @@
                             <table class="table table-hover table-content" style="margin:0;">
                               <thead>
                                 <tr>
-                                    <th style="text-align: center;width:20%;">属性名</th>
-                                    <th style="text-align: center;width:40%;">原属性值</th>
-                                    <th style="text-align: center;width:40%;">发现属性值</th>
+                                    <th style="text-align: center;width:15%;">模型</th>
+                                    <th style="text-align: center;width:15%;">属性名</th>
+                                    <th style="text-align: center;width:35%;">原属性值</th>
+                                    <th style="text-align: center;width:35%;">发现属性值</th>
                                 </tr>
                               </thead>
                               <tbody>
-                                <tr *ngFor="let key of item.changeObject;let j=index">
-                                  <td style="text-align: center;" title="{{key.attributeName}}">{{key.attributeName}}</td>
-                                  <td style="text-align: center;" title="{{key.ariginValue}}">{{key.originValue}}</td>
-                                  <td style="text-align: center;" title="{{key.autoFindValue}}">{{key.autoFindValue}}</td>
+                                <!-- <tr *ngFor="let key of item.changeJson | jsonParse;let j=index">
+                                    <td style="text-align: center;">--</td>
+                                    <td style="text-align: center;" title="{{key.attributeName}}">{{key.attributeName}}</td>
+                                    <td style="text-align: center;" title="{{key.ariginValue}}">{{key.originValue}}</td>
+                                    <td style="text-align: center;" title="{{key.autoFindValue}}">{{key.autoFindValue}}</td>
+                                </tr> -->
+
+                                <tr *ngFor="let key of changeJson.attributes;let j=index">
+                                    <td style="text-align: center;">--</td>
+                                    <td style="text-align: center;" title="{{key.attributeName}}">{{key.attributeName}}</td>
+                                    <td style="text-align: center;" title="{{key.ariginValue}}">{{key.originValue}}</td>
+                                    <td style="text-align: center;" title="{{key.autoFindValue}}">{{key.autoFindValue}}</td>
                                 </tr>
+                                <ng-container *ngFor="let key of changeJson.relationships;let j=index">
+                                    <tr *ngFor="let item of key.oprData;let j=index">
+                                        <td style="text-align: center;" title="{{item.targetModule.moduleName}}">{{item.targetModule.moduleName}}</td>
+                                        <td style="text-align: center;" title="{{item.fieldName}}">{{item.fieldName}}</td>
+                                        <td style="text-align: center;" title="{{item.fieldValue}}">{{item.fieldValue==''?'--':item.fieldValue}}({{findForm[key.oprType]}})</td>
+                                        <td style="text-align: center;" title="{{item.resultValue}}">{{item.resultValue}}</td>
+                                    </tr>
+                                </ng-container>
                               </tbody>
                             </table>
                           </div>
@@ -80,5 +97,5 @@
     line-height:30px;
     text-align:center;
     color:#666;">暂无数据</div>
-    <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber" [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
+    <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber" [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChanged($event)"></zork-paging>
 </div>

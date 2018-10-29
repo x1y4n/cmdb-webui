@@ -91,6 +91,24 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     saveArg: any;
 
     marginBottom:number;
+
+    CICodeData: any = {
+        "attributesGroupID": 0,
+        "attributesGroupName": '基础属性',
+        "attributesID": -1,
+        "attributesName": 'CICode',
+        "attributesType": 'STRING',
+        "createTime": 0,
+        "createUser": '',
+        "instanceColumnName": '',
+        "isCode": false,
+        "isRequired": false,
+        "islabel": false,
+        "issable": true,
+        "length": '',
+        "level": '',
+        "moduleID": ''
+    };
     ngOnInit() {
         // console.log("初始化",this.editModuleIns)
         this.changeNewModInsFlag(1)
@@ -99,14 +117,28 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        console.log(this.selectedInstanceID)
+        // console.log("初始化", this.editModuleIns)
+        // if(this.)
+        this.editModuleIns = this.editModuleIns || {}
         if(this.isEdit){
             if(this.selectedInstanceID != -1){
                 this.title = '编辑';
             } else {
                 this.title = '新增';
                 // this.saveArg = [...this.editModuleIns]
+                this.editModuleIns = {}
                 this.initEmptyData();
+            }
+            // console.log(this.isCurrentInstance)
+            this.isCurrentInstance = true;
+            // console.log('this.lastInstanceInfo', this.lastInstanceInfo)
+            if(changes['tabInfos'] !== undefined) {
+                if(changes['tabInfos'].currentValue != changes['tabInfos'].previousValue) {
+                    this.lastInstanceInfo = []
+                }
+            }
+            if(this.lastInstanceInfo.length !== 0) {
+                this.tabInfos = this.lastInstanceInfo[0].moduleID
             }
         } else {
             this.title = '查看'
@@ -192,6 +224,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.data = data['data'];
+                this.data.splice(1, 0, this.CICodeData)
+                console.log("this.data:" , this.data)                
                 this.getOptionData();
             }
         })
@@ -391,10 +425,19 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         instanceAttributes['instanceID'] = this.editModuleIns['ID']
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
-            if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
-                if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
-                    toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
-                    return false
+            if(this.tabInfos == rela.selectedModuleID) {
+                if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
+                    if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
+                        toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
+                        return false
+                    }
+                }
+            } else if(this.tabInfos == rela.ralationshipModuleID) {
+                if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
+                    if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
+                        toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
+                        return false
+                    }
                 }
             }
         }
@@ -406,8 +449,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"](data['message'], "模型CI");
-                    $('#NewOrEditModalInstance').modal('hide')
                     this.removeInsOrder();
+                    this.CmdbService.treeFresh.emit(true)
                 } else {
                     toastr["error"](data['message'], "模型CI");
                     return false

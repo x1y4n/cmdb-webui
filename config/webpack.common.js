@@ -21,19 +21,28 @@ module.exports = {
       'swal': helpers.root('src', 'assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js'),
       'datatables.net': helpers.root('src', 'assets/global/scripts/datatable.js'),
       'datatables.net-buttons': helpers.root('src', 'assets/global/scripts/datatable.js'),
-      'ComponentsSelect2': helpers.root('src', 'assets/pages/scripts/components-select2.min.js')
+      'ComponentsSelect2': helpers.root('src', 'assets/pages/scripts/components-select2.min.js'),
+      'jquery-ui': helpers.root('src', 'assets/jquery-ui/jquery-ui.min.js')
     }
   },
 
   module: {
     rules: [
+
       {
         test: /\.ts$/,
         loaders: [
           {
             loader: 'awesome-typescript-loader',
             options: { configFileName: helpers.root('src', 'tsconfig.json') }
-          }, 'angular2-template-loader'
+          },
+          {
+            loader: 'angular2-template-loader'
+          }
+          ,
+          {
+            loader: 'angular2-router-loader'
+          }
         ]
       },
       {
@@ -41,7 +50,7 @@ module.exports = {
         loader: 'html-loader'
       },
       {
-        test: /\.(png|jpe?g|gif|svg|woff|woff2|ttf|eot|otf|ico)$/,
+        test: /\.(png|jpe?g|gif|svg|woff|woff2|ttf|eot|ico)$/,
         use: [{
           loader: 'url-loader',
           options: {
@@ -80,9 +89,9 @@ module.exports = {
     }),
 
     new HtmlWebpackPlugin({
-      template: 'src/index.html'
+      template: 'src/index.html',
+      favicon:'src/favicon.ico'
     }),
-
     new CopyWebpackPlugin([
       {
         from: path.resolve(__dirname, '../resource/**/*'),
@@ -106,10 +115,14 @@ module.exports = {
       swal: 'swal',
       "datatables.net": 'datatables.net',
       'datatables.net-buttons': 'datatables.net-buttons',
-      ComponentsSelect2: 'ComponentsSelect2'
+      ComponentsSelect2: 'ComponentsSelect2',
+      'jquery-ui': 'jquery-ui'
     }),
+
+
 
     new webpack.BannerPlugin('CMDB开发版权所有') // banner 
   ]
 };
+
 

@@ -32,12 +32,12 @@
                         <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn-a btn-sm blue-btn" (click)="disUploadBtn()">取消</a>
                     </div>
                     <img *ngIf='selected == 0' title="下载模板" style="cursor:pointer;zoom:50%" (click)="downLoadSimple()" src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
-                    <img class="resertMaintainGroup" (mouseup)='resertMaintainGroup()' (mousedown)='setModalTarget()' data-toggle="modal" data-target="#resertMaintainGroup"
+                    <img *ngIf='isUseable' class="resertMaintainGroup" (mouseup)='resertMaintainGroup()' (mousedown)='setModalTarget()' data-toggle="modal" data-target="#resertMaintainGroup"
                         title="移交" style="padding-left: 10px; cursor: pointer; zoom: 100%; border-left: 1px solid #2D7AFF;" src="../../../../../src/assets/img/lm/yijiao btn.png">
                     <img class="" (click)='clickRemoveInstanceButton(-1)' title="删除" style="padding-left: 5px; cursor: pointer; zoom: 50%;margin-right: 20px;"
                         src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                     <button class="export-btn" (click)="exportInstance()">导出</button>
-                    <button *ngIf='selected == 0' type="button" class="new-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(-1)'>
+                    <button *ngIf='selected == 0' type="button" class="new-btn" (click)='editInstance(-1)'>
                         <img style="zoom: 25%; margin:0 10px 5px 10px; " src="../../../../../src/assets/img/lm/add.png"> 新增实例
                     </button>
                     <!-- <button *ngIf="selected == 0" button type="button" class="template-btn" (click)='back()'>返回</button> -->
@@ -50,10 +50,24 @@
                                 <img style="zoom:100%;" src="../../../../../src/assets/img/lm/danger icon.png">
                             </div>
                             <div (click)="clearList()" style="float:left; margin:20px 0 20px 50px; height: 22px; line-height:22px; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">确定要删除选中配置吗？</div>
-                            <div (click)="clearList()" style="float:left; height:36px; width:100%; ">
-                                <button type="button" class="new" (click)="removeInstances(-1)" style=" margin-left:20px;">确定</button>
-                                <button type="button" class="btn btn-default" (click)="cancelRemoveInstances(-1)" style=" margin-left:20px;">取消</button>
+                            <div (click)="clearList()" style="float:left; height:36px; width:100%;text-align:right">
+                                <button type="button" class="new-btn" (click)="removeInstances(-1)" style=" margin: 0 5px;">确定</button>
+                                <button type="button" class="cancel-btn" (click)="cancelRemoveInstances(-1)" style=" margin: 0 5px;">取消</button>
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="container" *ngIf="exportLoading">
+                        <div class="mask-screen"></div>
+                        <div class="box">
+                            <p class="export-title">正在导出，请稍等......</p>
+                            <ul class="loading-far">
+                                <li class="circle-loading"></li>
+                                <li class="circle-loading"></li>
+                                <li class="circle-loading"></li>
+                                <li class="circle-loading"></li>
+                                <li class="circle-loading"></li>
+                            </ul>
                         </div>
                     </div>
                     <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #2D7AFF;float:right;height:fit-content;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
@@ -76,7 +90,10 @@
         </div>
 
     </div>
-    <div *ngIf='allRow.length>0' class="portlet-body" style="padding:0 0 25px 0;overflow:auto; height:90%;" (scroll)="autoScroll($event)">
+    <div *ngIf="allRow.length==0" style="width:74%;height:73%;position:absolute;text-align:center;">
+        <i class="fa fa-spinner fa-spin fa-4x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
+    </div>
+    <div *ngIf='allRow.length>0' class="portlet-body scroll-style" style="padding:0 0 25px 0;overflow:auto; height:90%;" (scroll)="autoScroll($event)">
         <table class="table table-striped table-hover">
             <thead>
                 <tr style="background-color:#eaeaea;width:10%">
@@ -107,7 +124,7 @@
                     <td></td>
                 </tr>
                 <tr class="odd gradeX" *ngFor='let row of selectedData, let i = index' style="cursor: pointer;" (mouseover)='showLabelButton(i)'
-                    (mouseleave)='resertLableButton()'>
+                    (mouseleave)='resertLableButton()' (dblclick)="(isGroupMember || isAdmin) ? editInstance(i) : showDetails(i)">
                     <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" [(ngModel)]="row.checked" 
@@ -116,7 +133,7 @@
                             <span></span>
                         </label>
                     </td>
-                    <td *ngFor='let name of selName' [title]='name=="标签"?this.data[i][name]:row[name]'>
+                    <td *ngFor='let name of selName' [ngStyle]="getStyle(name)" [title]='name=="标签"?this.data[i][name]:row[name]'>
                         <ng-container *ngIf='name=="标签"'>
                             <div *ngFor='let label of row[name]' style="float: left; height:16px; background: #2D7AFF; margin: 2px; padding: 0 4px 0 4px; border-radius: 8px !important;">
                                 <span style="float: left; height:16px; line-height:16px; text-align:center; font-size: 12px; -webkit-transform: scale(0.84,0.84); transform: scale(0.84,0.84); color: #FFFFFF; letter-spacing: 0.17px; display: block;">{{label['labelName']}}</span>
@@ -163,9 +180,9 @@
                     </td>
                     <td *ngIf="isGroupMember || isAdmin" style="min-width:135px;">
                         <div style="display: inline-block;"><button type="button" class="new-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)'>拓扑</button></div>
-                        <div style="display: inline-block;">
+                        <!-- <div style="display: inline-block;">
                             <button type="button" class="edit-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(i)'>编辑</button>
-                        </div>
+                        </div> -->
                         <div style="display: inline-block;">
                             <button type="button" class="delete-btn" (click)='clickRemoveInstanceButton(i)' style="background:#F26363;  border:none;">删除</button>
                             <div *ngIf='showRemoveInstanceDiv==i' style="position: fixed !important; z-index:10001; margin-left: -9px; ">
@@ -200,7 +217,7 @@
         </div>
     </div>
 </div>
-<zork-paging [totalPage]="totalPage" [totalNumber]="totalNumber" [end]='totalPage' [length]='totalPage' [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
+<zork-paging #pages [totalPage]="totalPage" [totalNumber]="totalNumber" [end]='totalPage' [length]='totalPage' [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
 
 
 
@@ -245,7 +262,7 @@
                     </div>
                     <div *ngFor="let instance of selectedInstanceList" class="col-md-11 modal-text" style="margin-left:3%; ">
                         <div style="width: 90%; height:34px; line-height:34px; padding-left: 20px; float:left; background: #F9F9F9; font-size: 16px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">{{instance.instanceName}}</div>
-                        <div style="width: 10%; height:34px; line-height:34px; float:left; background: #F9F9F9; " (click)="unSelectInstance(instance.instanceID)">×</div>
+                        <div style="width: 10%; height:34px; line-height:34px; float:left; background: #F9F9F9;cursor:pointer; " (click)="unSelectInstance(instance.instanceID)">×</div>
                     </div>
                     <div class="col-md-11 modal-text" style="margin-left:3%; ">
                         <div style="width: 100%; height:11px; padding-left: 20px; float:left; background: #F9F9F9;"></div>
@@ -257,8 +274,8 @@
                 <div class="row" style="margin-bottom:20px;">
                     <div class="col-md-11 ant-form-item-required" style="margin-left:3%; ">
                         <div style="width:100%; float: left;">
-                            <select id="select2-single" class="form-control select2-multiple">
-                                <!-- <option value=""></option> -->
+                            <!-- <select id="select2-single" class="form-control select2-multiple">
+                                
                                 <ng-container *ngFor="let maintainGroupItem of otherMaintainGroupList">
                                     <ng-container *ngIf="selectedmaintainGroupID.indexOf(maintainGroupItem.groupID+'')>-1">
                                         <option selected value="{{maintainGroupItem.groupID}}">{{maintainGroupItem.groupName}}</option>
@@ -267,13 +284,31 @@
                                         <option value="{{maintainGroupItem.groupID}}">{{maintainGroupItem.groupName}}</option>
                                     </ng-container>
                                 </ng-container>
-                            </select>
+                            </select> -->
+                            <ul style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:  0 auto;" id="mainM"> 
+                                <li>
+                                    <a href="javascript:;" [ngClass]="{'selMainLi':selMainID==-1}" (click)='chooseGroupItem(-1)'>
+                                        仓库
+                                    </a>
+                                </li>
+                                <li  *ngFor='let groupInfo of otherMaintainGroupList'  >
+                                    <a href="javascript:;" [ngClass]="{'selMainLi':selMainID==groupInfo.maintainGroupID}" (click)='chooseGroupItem(groupInfo.maintainGroupID)'>
+                                        {{groupInfo.groupName}}
+                                        <span style="float:right" *ngIf="groupInfo.systemList.length!==0"><i class="fa fa-angle-right" [class]="selMainID==groupInfo.maintainGroupID?'fa fa-angle-down':'fa fa-angle-right'" aria-hidden="true"></i></span>
+                                    </a>
+                                    <ul *ngIf="groupInfo.systemList.length!==0 && selMainID==groupInfo.maintainGroupID" style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+                                        <li *ngFor="let item of groupInfo.systemList" >
+                                            <a href="javascript:;" [ngClass]="{'selMainLi':appSystemID==item.ID}" (click)='chooseMaintain(item.ID, groupInfo.maintainGroupID)'>{{item.Name}}</a>
+                                        </li>
+                                    </ul>
+                                </li>  
+                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id="top_save" type="button" class="new-btn" data-dismiss="modal" (click)="saveResertMaintainGroup()">保存</button>
+                <button id="top_save" type="button" class="new-btn" (click)="saveResertMaintainGroup()">保存</button>
                 <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal">取消</button>
             </div>
         </div>
@@ -281,17 +316,25 @@
 </div>
 
 <!--新建编辑模型实例-->
-<div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<!-- <div *ngIf="selectedInstanceID!=-10000" class="modal fade" id="NewOrEditModalInstance" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
     aria-hidden="true">
-    <cmdb-instance-modify [isTopoViewInstance]="isTopoViewInstance" [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo"
-        (closeModal)="closeEditModal($event)" (backToTopoView)="backTopo($event)"></cmdb-instance-modify>
-</div>
+    <div class="modal-dialog" role="document"> -->
+        
+        <div [title]="'模型CI'" class="easyui-dialog" id="NewOrEditMaintainInstance" style=" height:500px">
+            <div *ngIf="loadDetail" style="width:100%;height:100%;">
+                <cmdb-instance-modify [isTopoViewInstance]="isTopoViewInstance" [isEdit]="isEdit" [maintainGroupID]="maintainGroupID" [selectedInstanceID]="selectedInstanceID" [tabInfos]="tabInfo"
+                (closeModal)="closeEditModal($event)" (backToTopoView)="backTopo($event)"></cmdb-instance-modify>
+            </div>
+        </div>
+    <!-- </div>
+</div> -->
 
 <!--模型实例拓扑-->
 <div *ngIf="selectedInstanceName" class="modal fade" id="moduleInstanceTopology" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
     aria-hidden="true">
     <div class="modal-dialog" style="height:80%; width:70%; margin:5% 15% 5% 15%;padding:0;">
         <div class="modal-content" style="height: 100%;">
+            
             <div class="modal-header" style="color: #ffffff; background-color: #0077D2; height: 48px;padding:12px">
                 <button (click)="closeTopoView()" type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                 <h4 class="modal-title" id="myModalLabel">实例{{selectedInstanceName}}关系拓扑</h4>
@@ -300,6 +343,9 @@
                     <zork-topo [topoGraphSelected]="topoGraphSelected" [indicator]="indicator" [type]="type" [moduleOrInstance]="moduleOrInstance" (event)="getInstanceID($event)"></zork-topo>
                 
                 
+            </div>
+            <div *ngIf="!loadingList" style="position: absolute;top:48px;height:82%;width:100%;background-color:rgba(0,0,0,0.03)">
+                <span style="position:absolute;top:50%;left:50%;z-index:999;transform: translate(-50%);"> <i class="fa fa-spinner fa-spin fa-4x fa-fw" style="color:#969696;"></i></span>
             </div>
             <div class="modal-footer" style="height: 5%;">
                 <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal" aria-hidden="true" (click)="closeTopoView()">关闭</button>

@@ -13,7 +13,7 @@ import { ZorkPagingComponent } from '../../core/paging/component/zork-paging.com
 import { ZorkTopoComponent } from '../../core/topology/component/zork-topo.component';
 import { AuthorityMainComponent } from './component/authority-main.component'
 import { AutoMainComponent } from './component/auto-main.component'
-
+import { PublicComponent } from '../public/component/public.component'
 
 
 export const pageMainRoutes: Route[] = [{
@@ -62,9 +62,8 @@ export const pageMainRoutes: Route[] = [{
     }, {
         path: 'maintain',
         component: MaintainMainComponent
-    }
-
-    ]
-
-},
-]
+    }, {
+        path: 'global-search',
+        component: PublicComponent
+    }]
+}]

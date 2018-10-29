@@ -20,23 +20,37 @@ demo = {};
 var multiSelectImgContex = document.createElement('div');
 
 //根据模型ID获取实例列表
-function getInstanceListByModule(obj,moduleID) {   
+function getInstanceListByModule(obj,moduleID, keyword, bool) {   
+    keyword = keyword || '';
     $('.instanceImgUl').remove();
     var pageSize = 10;
-    var instanceList = searchInstanceList(moduleID,1,pageSize);
+    var instanceList = searchInstanceList(moduleID,1,pageSize, keyword);
     var instanceHtml = "<ul style=\"display:none; \" class=\"instanceImgUl\">\n";
     for(var i=0;i<instanceList.length;i++){
         instanceHtml += "<li style=\"list-style: none;\"><a href=\"javascript:;\" style=\"white-space: nowrap; font-size: 14px;\" ><span class=\"instanceImgDiv\" id=\""+moduleID+"_"+instanceList[i].ID+"\" style=\"width:30px;  heigth:30px; display:inline\"></span><span class=\"instanceNameSpan\" style=\"white-space: nowrap;\" wholeName=\""+instanceList[i].名称+"\">"+instanceList[i].名称+"</span></a></li>\n"
     }
-    var instanceNum = searchInstanceList(moduleID,2,pageSize).length;
+    var instanceNum = searchInstanceList(moduleID,2,pageSize, keyword).length;
     if(instanceNum==0)instanceHtml += "</ul>";
-    else instanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+")\">加载更多</button></li></ul>";
+    else instanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+",'"+ keyword+"')\">加载更多</button></li></ul>";
     $(obj).after(instanceHtml);
     for(var j=0;j<instanceList.length;j++){
         demo.Util.addDraggableButton(document.getElementById(moduleID+"_"+instanceList[j].ID),instanceList[j].名称,instanceList[j].imagePath, 'demo.Img');	
     }
     $(".instanceImgUl").find("a").css("font-size", "14px");
-    navToggle(obj);
+    if(bool) {
+        // navToggle(obj);
+        var parent = $(obj).parent().parent();//获取当前页签的父级的父级
+        var labeul =$(obj).parent("li").find(">ul")	 
+            //展开未展开
+        parent.find('ul').slideUp(300);
+        parent.find("li").removeClass("open")
+        parent.find('li a').removeClass("active").find(".arrow").removeClass("open")
+        $(obj).parent("li").addClass("open").find(labeul).slideDown(300);
+        $(obj).addClass("active").find(".arrow").addClass("open")
+        
+    }else {
+        navToggle(obj)
+    }
     autoCalLength();
     $('#leftPane').parent().on('mouseup',function(){
         autoCalLength();
@@ -45,15 +59,15 @@ function getInstanceListByModule(obj,moduleID) {
 }
 
 //显示更多实例
-function showMoreList(moduleID,pageSize) {
+function showMoreList(moduleID,pageSize, keyword) {
     var currentCount = $('.instanceImgUl').children().length-1;
-    var addInstanceList = searchInstanceList(moduleID,currentCount/pageSize+1,pageSize);
+    var addInstanceList = searchInstanceList(moduleID,currentCount/pageSize+1,pageSize, keyword);
     var addInstanceHtml = "";
     for(var i=0;i<addInstanceList.length;i++){
         addInstanceHtml += "<li style=\"list-style: none;\"><a href=\"javascript:;\" style=\"white-space: nowrap;\" ><span class=\"instanceImgDiv\" id=\""+moduleID+"_"+addInstanceList[i].ID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span class=\"instanceNameSpan\" style=\"white-space: nowrap;\" wholeName=\""+addInstanceList[i].名称+"\">"+addInstanceList[i].名称+"</span></a></li>\n"
     }
-    var addInstanceNum = searchInstanceList(moduleID,currentCount/pageSize+2,pageSize).length;
-    if(addInstanceNum!=0)addInstanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+")\">加载更多</button></li>"
+    var addInstanceNum = searchInstanceList(moduleID,currentCount/pageSize+2,pageSize, keyword).length;
+    if(addInstanceNum!=0)addInstanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+", '" + keyword +"')\">加载更多</button></li>"
     $('.showMoreList').parent().remove();
     $('.instanceImgUl').append(addInstanceHtml);
     for(var j=0;j<addInstanceList.length;j++){
@@ -73,6 +87,41 @@ function showMoreListStyle() {
         $(this).css('color','#ABB1B7');
     })
 }
+
+//寻找到模型的元素
+function queryOpenInstance(element) {
+    if(element && element.length > 0) {
+        var elChildren = element.children("li")
+        for(var i = 0; i < elChildren.length; i++) {
+            if(elChildren[i].className == "open") {
+                if($(elChildren[i]).children("ul").length > 0) {
+                    var secChild = $(elChildren[i]).children("ul").children("li")
+                    for(var j = 0; j < secChild.length; j++) {
+                        if(secChild[j].className = "open") {
+                             // console.log(secChild[j])
+                             var thChild = $(secChild[j]).children("ul").children("li")
+                             var obj = {}
+                             var nodeA 
+                             for(var k = 0; k < thChild.length; k++) {
+                                 if(thChild[k].className == 'open') {
+                                    
+                                     obj.element = $(thChild[k]).children("a")[0]
+                                     nodeA = $(thChild[k]).children("a")[0]
+                                     obj.moduleID = $(nodeA).data("id")
+                                     return obj
+                                 }
+                             }
+                             obj.element = $(thChild[0]).children("a")[0]
+                             nodeA = $(thChild[0]).children("a")[0]
+                             obj.moduleID = $(nodeA).data("id")
+                             return obj
+                        }
+                    }
+                }
+            }
+        }
+    }
+ }
 
 //改变工具栏下拉菜单背景颜色
 function changeBackgroundColor(obj) {
@@ -161,8 +210,9 @@ function imgListtoggle(i) {
 }
 
 //分页查询
-function searchInstanceList(moduleID,pageNum,pageSize){
+function searchInstanceList(moduleID,pageNum,pageSize, keyword){
     var instanceList = null;
+    keyword = keyword || ''
     if(undefined==pageNum){
         pageNum = 1;
     }
@@ -170,7 +220,7 @@ function searchInstanceList(moduleID,pageNum,pageSize){
         type: 'post',
         xhrFields:{withCredentials:true},
         url: config.webServer+'instance/queryInstance.do',
-        data: {"pageSize":pageSize,"pageNum":pageNum,"moduleID":moduleID},
+        data: {"pageSize":pageSize,"pageNum":pageNum,"moduleID":moduleID,"instanceName": keyword},
         async:false,
         success: function (data) {
             if (data.code == "000000") {
@@ -375,7 +425,7 @@ demo.Util = {
                             +'                       \n<span style="width:30px; height:30px; background: none;  margin: 0; padding-left: 10px; ">'
                             +'                      \n<img style="width:20px; " src="../../../../../src/assets/img/toolbar/'+actionType[i]+name+'.png"/>'
                             +'                     \n</span>'
-                            +'                   \n<span style="background: none;  margin: 0; padding-left: 10px; font-family: PingFangSC-Medium; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                            +'                   \n<span style="background: none;  margin: 0; padding-left: 10px; font-family: 微软雅黑; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                             +'                 \n</li>';
                     }else{
                         if('text' == contextType){
@@ -1866,7 +1916,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                             $(input).css('color', e.element.getStyle('lable.color'));
                             $(input).css('font-size', parseInt($(input).css('font-size')) * self.network.getZoom()*2 + 'px');
                         }else{
-                            e.element.setStyle('lable.font','12px PingFangSC-Medium')
+                            e.element.setStyle('lable.font','12px 微软雅黑')
                             $(input).css('font', parseInt($(input).css('font-size')) * self.network.getZoom() + 'px Arial');
                         }
                         
@@ -3030,12 +3080,12 @@ twaver.Util.ext('TopologyEditor', Object, {
         var imgMenuHtml = '';
         var html = "<div class=\"navMenubox\" style=\"width:100%; \">\n" +
                 "<div style=\"margin:0; height:44px; \">\n" +
-                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; letter-spacing: 0.34px; \">模型实例</div>\n" +
-                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: PingFangSC-Medium; font-size: 16px; letter-spacing: 0.34px;\">图标</div>\n" +
+                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 16px; letter-spacing: 0.34px; \">模型实例</div>\n" +
+                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 16px; letter-spacing: 0.34px;\">图标</div>\n" +
                 "</div>\n" +
                 "<div style=\"margin:20px 0 10px 10px; border: 1px solid rgba(48,59,66,0.6); border-radius:16px !important; width: 250px;height: 32px; padding:0;\">\n" +
-                "\t<input placeholder=\"请输入关键字搜索\" class=\"search-enter\" name=\"keyword\" value=\""+instanceKeyword+"\" \n" +
-                "\t style=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: PingFangSC-Medium; font-size: 14px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
+                "\t<input placeholder=\"请输入CI关键字搜索\" class=\"search-enter\" name=\"keyword\" value=\""+instanceKeyword+"\" \n" +
+                "\t style=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: 微软雅黑; font-size: 14px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
                 "\t<span> <img class=\"searchModelList\" src=\"../../../../../src/assets/img/ic_search_black_24px.png\" style=\"width: 28px; height: 28px; border: none\" ></span>\n" +
                 "</div>\n"+
 				"  <div id=\"slimtest1\">\n" +
@@ -3051,7 +3101,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                     tempHtml +=  "<li><a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span class=\"arrow\"></span><span id=\""+moduleList[i].ParentCategoryName+"_"+moduleList[i].Children[j].CategoryID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].CategoryName+"</span></a>" +
                             "        <ul class=\"sub-menu\">\n";
                     for(var k=0; k < moduleList[i].Children[j].Children.length; k++){
-                        tempHtml +=  "<li><a href=\"javascript:; \" style=\"font-size:14px;\"  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
+                        tempHtml +=  "<li><a href=\"javascript:; \" class='module-name-" +  moduleList[i].Children[j].Children[k].moduleID +"' style=\"font-size:14px;\" data-id=" + moduleList[i].Children[j].Children[k].moduleID + "  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
                     }
                     tempHtml += "</ul>\n</li>";
                 }
@@ -3074,13 +3124,13 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         imgMenuHtml += '<div class=\"imgListDiv\"  style=\"display:'+displayImg+'; width:279px; \">';
         for(var i=0;i<imgList.length;i++){
-            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+')\" class=\"imageGroupName\" style=\"margin:11px; width:279px; border: none; outline:none; font-family: PingFangSC-Medium; font-size: 14px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
+            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+')\" class=\"imageGroupName\" style=\"margin:11px; width:279px; border: none; outline:none; font-family: 微软雅黑; font-size: 14px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
                 + '          <div class=\"imageGroupArrow\" style=\"float:left; width: 0;height: 0; margin:5px; border-top: 5px solid transparent;border-left: 10px solid rgba(0,0,0,0.5);border-bottom: 5px solid transparent;\"></div>'
                 + imgList[i].imageGroupName + '(' + imgList[i].Children.length + ')' 
                 + '         </div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';
             var imgListInGroup = imgList[i].Children;
             for(var j=0;j<imgListInGroup.length;j++){
-                imgMenuHtml += '<span id=\"'+'normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID+'\" style=\"width:50px; height:50px; margin:0px; padding:0; display:inline-block\"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+imgListInGroup[j].imagePath+'\"/></span>'
+                imgMenuHtml += '<span id=\"'+'normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID+'\" style=\"width:50px; height:50px; margin:0px; padding:0; display:inline-block\"><img style=\"width:30px; height:30px; margin:10px; padding:0; \" src=\"'+config.webServer+imgListInGroup[j].imagePath+'\"/></span>'
             }
             imgMenuHtml += '</div>';
         }
@@ -3090,7 +3140,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         for(var i=0;i<imgList.length;i++){
             var imgListInGroup = imgList[i].Children;
             for(var j=0;j<imgListInGroup.length;j++){
-                demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,imgListInGroup[j].imagePath, 'demo.normalImg');	
+                demo.Util.addDraggableButton(document.getElementById('normalImgID_'+imgListInGroup[j].imageName+'_'+imgListInGroup[j].imageID), imgListInGroup[j].imageName,config.webServer+imgListInGroup[j].imagePath, 'demo.normalImg');	
             }
         } 
 
@@ -3098,16 +3148,21 @@ twaver.Util.ext('TopologyEditor', Object, {
         searchModule(arr)
         function searchModule(arr) {
             if(arr) {
-                var $targetNode = $(".navMenu li").eq(arr[0])
+                var $targetNode = $(".navMenu").children("li").eq(arr[0])
                 $targetNode.addClass("open")
+                $targetNode.find("a ").find(".arrow").addClass("open")
                 $targetNode.find("a").eq(0).addClass("active");
                 $targetNode.find("ul").eq(0).show()
-                var $targetChild = $(".navMenu .open>ul li").eq(arr[1])
+                var $targetChild = $(".navMenu .open>ul").children("li").eq(arr[1])
                 $targetChild.addClass("open");
-                $targetChild.find("a").eq(0).addClass("active");
+                // $targetChild.find("a").find(".arrow").addClass("open")
+                // $targetChild.find("a").eq(0).addClass("active");
                 $targetChild.find("ul").eq(0).show()
             }
+            
         }
+
+        
 
         function searchInput() {
             var tabNumber = 0;
@@ -3118,13 +3173,18 @@ twaver.Util.ext('TopologyEditor', Object, {
             self.refreshTree(keyword, tabNumber);
         }
 
-        $(".searchModelList")[0].addEventListener('click',function(){
-            searchInput()
+        $(".searchModelList")[0].addEventListener('click',function(e){
+            // searchInput()
+
+            
         })             
 
         $(".search-enter").on("keydown", function(e) {
             if(e.keyCode == 13) {
-                searchInput()
+                var keyword = $(".search-enter").val()
+                var obj = queryOpenInstance($(".navMenu"))
+
+                getInstanceListByModule(obj.element, obj.moduleID, keyword, true)
             }
         })
         this.changeTab(tabNumber);
@@ -3135,12 +3195,12 @@ twaver.Util.ext('TopologyEditor', Object, {
             for(var i = 0, len = tabs.length; i < len; i++) {
                 var str = tabs[i].ParentCategoryName
                 var count = str.substr(str.indexOf("(") + 1, 1);
-                if(Number(count) > 0 && tabs[i].Children.length !== 0) {
+                if(Number(count) > 0 && tabs[i].Children.length !== 0 && str.indexOf("业务应用层") > -1) {
                     count1 = i;
                     for(var j = 0; j < tabs[i].Children.length; j++) {
                         var str1 = tabs[i].Children[j].CategoryName
                         var SecCount = str1.substr(str1.indexOf("(") + 1, 1);
-                        if(Number(SecCount) > 0) {
+                        if(Number(SecCount) > 0 && str1.indexOf("应用系统") > -1) {
                             count2 = j
                             return [count1, count2]
                         }

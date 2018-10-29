@@ -81,7 +81,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     dataSysTree: Array<any> = []
 
     //当前选中叶子节点id
-    treeSelNode: any = {}
+    treeSelNode: any = "";
 
     //当前选中叶子节点信息
     treeSelNodeInfo: any = {}
@@ -90,6 +90,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     labelSearch: string = ''
     attrSearch: string = ''
     relaSearch: string = ''
+
+    userName: string = '';
 
     constructor(private CmdbService: CmdbService) { }
 
@@ -122,12 +124,14 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         }
         this.showOrNot(1)
         this.showTree()
+        // this.userNameList()
     }
     ngOnChanges() {
         this.allUser = []
         this.checkTabData = []
         this.checkAttrData = []
         this.checkRelaData = []
+        this.userName = ''
         if (this.show == '1') {
             this.tableData = this.userData
         } else if (this.show == '2') {
@@ -401,7 +405,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     //获取组织下已有用户
     getUserInOrg() {
         this.allUser = []
-        let url = 'user/getUserByOrgID.do?organizationID=' + this.treeSelNode
+        let url = 'user/getUserByOrgID.do?organizationID=' + this.treeSelNode + "&keyword=" + this.userName
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 //查到已有实用户改变this.alluser数据
@@ -424,6 +428,23 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             }
         })
     }
+
+    userNameList() {
+        // let _this = this
+        // if(this.treeSelNode) {
+        //     Observable.fromEvent(
+        //          document.getElementById("search-username"), 
+        //          "keyup" 
+        //         ).debounceTime(300).subscribe(e => {
+        //             _this.getUserInOrg()
+        //         })
+        this.getUserInOrg()
+        // this.allUser = this.allUser.filter(v => {
+        //     return v.username.indexOf(this.userName) > -1
+        // })
+        // }
+    }
+        
     //选择用户拼接入this.allUsersData
     selUsers(user: any) {
         if (user.select == true) {

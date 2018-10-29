@@ -98,7 +98,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     //鼠标右键选中分组
     rightClickID: string = ''
 
-
+    isUseable: any = '';
 
     //接收父组件的值
     @Input()
@@ -107,6 +107,13 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     //实例改变刷新树
     @Input()
     refreshTree: number
+
+    webServer: any = config.webServer
+
+    selectIsUseable: Array<any> = [
+        {Useable: true, name: "可认领"},
+        {Useable: false, name: "不可认领"},
+    ]
 
     //传递tab改变给父
     @Output()
@@ -361,10 +368,12 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
     //新建或者编辑model
     newOrEditModal(ind: number, tab?: any) {
+        
         this.flag1 = false
         this.flag2 = false
         if (ind == 1) {
             //新建
+            this.isUseable = ''
             this.modelTitle = '新建'
             this.iconSelID = ''
             this.iconGrID = '0'
@@ -375,19 +384,20 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             this.getIconGroup()
             this.modelInfo = {
                 "imageID": '',
-                "isUsable": false,
+                "isUsable": '',
                 "createTime": new Date().valueOf(),
                 "isSystemDefined": false,
                 "moduleNum": '',
                 "moduleName": '',
                 "createUser": "admin",
                 "categoryID": '',
-                "parentID": 0
+                "parentID": 0,
             }
 
         } else if (ind == 2) {
             //编辑
             this.modelTitle = '编辑'
+            this.isUseable = tab.isUsable
             this.iconSelID = tab.imageID
             this.iconName = tab.imageName
             this.iconGrID = tab.imageGroupID
@@ -454,7 +464,9 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     saveModel() {
         //字母数字汉字下划线^[a-zA-Z0-9_\u4e00-\u9fa5]+$
         //字母数字下划线/^\w+$/
+        console.log(this.isUseable)
         this.modelInfo['imageID'] = this.iconSelID
+        this.modelInfo['isUsable'] = this.isUseable == 'false' ? false : true;
         if (this.modelInfo['moduleName'] == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.modelInfo['moduleName']))) {
             toastr["warning"]("请输入正确的模型名称", "新建模型");
             document.getElementsByName("moduleName")[0].focus();
@@ -471,7 +483,10 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             toastr["warning"]("请选择模型图标", "新建模型");
             document.getElementsByName('iconGroupName')[0].focus()
             return false;
-        } else {
+        } else if(this.isUseable === '' || this.isUseable == undefined) {
+            toastr["warning"]("请选择模型是否可认领", "新建模型");
+            document.getElementsByName('claimantChoice')[0].focus()
+        } else{
             //有moduleID是编辑 反之是新建
             if (this.modelInfo.hasOwnProperty('moduleID')) {
                 //编辑
