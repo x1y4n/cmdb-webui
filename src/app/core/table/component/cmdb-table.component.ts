@@ -388,7 +388,11 @@ export class CmdbTableComponent implements OnInit {
                 let param: any = {}
                 param['ciCode'] = datas.CICode
                 param['ModuleName'] = datas.ModuleName
-                param['名称'] = datas.名称
+                if(this.curModuleName == '机柜') {
+                    param['名称'] = datas.名称
+                } else {
+                    param['产品序列号'] = datas.产品序列号
+                }
                 params.push(param)
             }
         }
