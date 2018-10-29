@@ -139,9 +139,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     ralationshipGroupID: string = ''
 
 
-    //显示文件选择 1属性 2CI
+    //显示文件选择 1属性 2CI 3CI 初始化导入
     upFile1: boolean = false
     upFile2: boolean = false
+    upFile3: boolean = false
 
     //创建模型关系
     newRelaData: object = {}
@@ -449,6 +450,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAllRelaGroup()
             this.upFile1 = false
             this.upFile2 = false
+            this.upFile3 = false
             this.selectPage = 1
             this.editRelaFlag = false
             this.isRefresh = false;
@@ -583,6 +585,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.show = state
         this.upFile1 = false
         this.upFile2 = false
+        this.upFile3 = false
         this.selectPage = 1
         this.relaTabFlag = 1
         this.insKeyword = ""
@@ -2018,14 +2021,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             //CI
             this.upFile2 = flag
             this.fileList = event.target.files
+        } else if (ind == 3) {
+            //CI 初始化导入
+            this.upFile3 = flag
+            this.fileList = event.target.files
         }
     }
     //隐藏上传btn
     disUploadBtn(ind: number, flag: boolean) {
         if (ind == 1) {
             this.upFile1 = flag
-        } else {
+        } else if(ind == 2){
             this.upFile2 = flag
+        } else if(ind == 3){
+            this.upFile3 = flag
         }
     }
     // 定义事件，上传文件     
@@ -2052,7 +2061,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     $('#closeUpload1').click()
                 }
             })
-        } else {
+        } else if(ind == 2){
             //CI
             let url = 'instance/importInstance.do?moduleID=' + this.tabInfos
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
@@ -2067,6 +2076,25 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 } else {
                     swal("导入失败", data.message, "error");
                     this.upFile2 = false
+                    $("#J_FileUpload").val("")
+                    $('#closeUpload2').click()
+                }
+            })
+        }else if(ind == 3){
+            //CI 初始化导入
+            let url = 'instance/initImportInstance.do?moduleID=' + this.tabInfos
+            this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
+                if (data['code'] == '000000') {
+                    swal("上传成功", "", "success");
+                    this.selectPage = 1
+                    this.showDatas()
+                    this.upFile3 = false
+                    this.getmoduleInstance()
+                    $("#J_FileUpload").val("")
+                    $('#closeUpload2').click()
+                } else {
+                    swal("导入失败", data.message, "error");
+                    this.upFile3 = false
                     $("#J_FileUpload").val("")
                     $('#closeUpload2').click()
                 }
