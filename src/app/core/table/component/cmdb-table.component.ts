@@ -114,6 +114,9 @@ export class CmdbTableComponent implements OnInit {
 
     isOpenAppSys: boolean = false;
 
+    //二维码图片预览
+    imageBase64: String
+
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
@@ -373,6 +376,65 @@ export class CmdbTableComponent implements OnInit {
                 })
             } else {
                 swal("认领失败", data.message, "error")
+            }
+        })
+    }
+
+    //点击打印
+    printQRCode() {
+        let params: Array<any> = []
+        for (let datas of this.data) {
+            if (datas.select) {
+                let param: any = {}
+                param['ciCode'] = datas.CICode
+                param['ModuleName'] = datas.ModuleName
+                param['名称'] = datas.名称
+                params.push(param)
+            }
+        }
+        let curThis = this
+        if (this.data.length == 0) {
+            toastr["warning"]('请勾选需要打印的CI', '提示：');
+            return
+        }
+        let url = 'warehouse/batchPrintQRCode.do?param=' + JSON.stringify(params)
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                $('#printOverview').modal('show')
+                swal("打印成功", data.message, "success")
+            } else {
+                swal("打印失败", data.message, "error")
+            }
+        })
+    }
+    //打印预览
+    printOverview() {
+        let params: Array<any> = []
+        for (let datas of this.data) {
+            if (datas.select) {
+                let param: any = {}
+                param['ciCode'] = datas.CICode
+                param['ModuleName'] = datas.ModuleName
+                param['名称'] = datas.名称
+                params.push(param)
+            }
+        }
+        if (params.length == 0) {
+            toastr["warning"]('请勾选需要预览的CI', '提示：');
+            return
+        }
+        if(params.length > 1) {
+            toastr["warning"]('请选择单个CI预览', '提示：');
+            return
+        }
+        let url = 'warehouse/queryQRCode.do?ciCode=' + params[0].ciCode
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                $('#printOverview').modal('show')
+                this.imageBase64 = 'data:image/png;base64,' + data['data']
+                // this.imageBase64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMAQAAAACGu3yTAAAA3UlEQVR42s2WMRLDIAwERaVn8FMwP+UJKVVxkUTixE4tTRjGw6wLC3F3hnAfD8pHi2x0qQdPW3E8Yv3wbFQHZgdWBprEhpY9qWUh3fZAKmqMn7rikDeaoUd77X0YcjE1q+OqrzC0XWIv+OqhMLRcuEWowzpeMhAV4CBD5QyFSAQhq0BIPaNrb3QsMjGJ+hMD8FxIQK4hDwWyGY5eYuLd5W99RaHTMJpELqx45KGgR6s7H1KRgT5R2y2PklBz26z3LzMBdVcwbnVFob2a26UrAW0xkV5EbNsd4egfrndPerWn/J+wYKkAAAAASUVORK5CYII='
+            } else {
+                swal("预览失败", data.message, "error")
             }
         })
     }

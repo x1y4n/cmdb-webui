@@ -1,6 +1,6 @@
 <div class="portlet light portlet-fit portlet-datatable" style="overflow: hidden;margin-bottom:0px;height: 91%;">
     <div class="portlet-title" style="margin-bottom:0px;border:none;padding-top:0px;padding-bottom:0px">
-        <div style="width:50%;margin-bottom:10px;float: left;margin-top: 11px;">
+        <div style="width:45%;margin-bottom:10px;float: left;margin-top: 11px;">
             <form>
                 <div style="float:left;width:28%;margin-top:16px;" >
                     <select style="width:100%" class="form-control input-inline" name="relationshipModule" [(ngModel)]="relationshipModule" (change)="relationshipName()">
@@ -44,10 +44,18 @@
                 <button class="export-btn" type="button" (click)="exportInstance()">导出</button>
                 <button type="button" class="push-btn" (click)='multiSelect()'> 高级搜索 </button>
 
-                <button *ngIf="isUseable" [disabled]="maintain=='1'||selmtID==[]" type="button" [style.cursor]="maintain==1?'not-allowed': 'default'"
-                             [class]="maintain=='1'?'cancel-btn':'new-btn'" (click)='maintain==1?"":setMaintainGroup()'> 认领 </button>
-                <button *ngIf="!isUseable" [disabled]="maintain=='1'||selmtID==[]" type="button" class="cancel-btn" style="cursor:not-allowed">
+                <button *ngIf="isUseable" [disabled]="maintain!='0'||selmtID==[]" type="button" [style.cursor]="maintain!='0'?'not-allowed': 'default'"
+                             [class]="maintain!='0'?'cancel-btn':'new-btn'" (click)="maintain!='0'?'':setMaintainGroup()"> 认领 </button>
+                <button *ngIf="!isUseable" [disabled]="maintain!='0'||selmtID==[]" type="button" class="cancel-btn" style="cursor:not-allowed">
                 认领 </button>
+                <button *ngIf="curModuleName=='机柜' || curModuleName=='PC服务器'" type="button" [style.cursor]="'default'"
+                             [class]="'new-btn'" (click)='printQRCode()'> 打印 </button>
+                <button *ngIf="!(curModuleName=='机柜' || curModuleName=='PC服务器')" type="button" class="cancel-btn" style="cursor:not-allowed">
+                打印 </button>
+                <button *ngIf="curModuleName=='机柜' || curModuleName=='PC服务器'" type="button" [style.cursor]="'default'"
+                             [class]="'new-btn'" (click)='printOverview()'> 打印预览 </button>
+                <button *ngIf="!(curModuleName=='机柜' || curModuleName=='PC服务器')" type="button" class="cancel-btn" style="cursor:not-allowed">
+                打印预览</button>
 
                 <!--认领时选择所属维护圈-->
                 <!-- <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;max-height:158px;overflow-y:auto;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
@@ -74,7 +82,7 @@
                     </th>-->
                     <th>
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input type="checkbox" class="checkboxes" (change)='selectAll()' [(ngModel)]='allCheck' [disabled]='maintain==1' />
+                            <input type="checkbox" class="checkboxes" (change)='selectAll()' [(ngModel)]='allCheck'/>
                             <span></span>
                         </label>
                     </th>
@@ -100,7 +108,8 @@
                 <tr style="cursor:pointer;position: relative" class="odd gradeX" *ngFor='let row of data' (dblclick)="showDetails(row, maintain)">
                     <td  style="position:relative;overflow:visible"  >
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input [disabled]='row.MaintainGroupID!==null' type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select' [disabled]='maintain==1' />
+                            <!--<input [disabled]='row.MaintainGroupID!==null' type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select'/>                            -->
+                            <input type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select'/>
                             <span></span>
                         </label>
                         <div *ngIf="row.InstanceID==rowInstanceID && (row.ModuleID==82 && row.ModuleID==83)" style="background-color:#ccc;position:absolute;top:100%;width:500px;height:80px;transform:translateX(100px);border: 1px solid #ccc;z-index:9999">
@@ -143,6 +152,24 @@
             <div class="modal-footer">
                 <button type="button" class="cancel-btn" data-dismiss="modal" (click)="selMainID=''"> 取消 </button>
                 <button type="submit" value="Submit" class="new-btn " (click)='saveGroup() '> 保存 </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--打印预览-->
+<div class="modal fade" id="printOverview" tabindex="-1" role="dialog" aria-hidden='true' data-backdrop='static' aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="width: 300px;height: 400px;position:relative;top:100px;left:100px">
+            <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="height: 300px;width:98%;overflow-y: hidden;" [style.backgroudImage]="imageBase64">
+                <img style="width:100%;height:100%" [src]="imageBase64" alt=""/>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="cancel-btn" data-dismiss="modal" (click)="imageBase64=''"> 关闭 </button>
             </div>
         </div>
     </div>
