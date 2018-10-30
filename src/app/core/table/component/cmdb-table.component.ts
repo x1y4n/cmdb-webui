@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, SimpleChanges } from '@angular/core';
-import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
+import { SafeHtml, SafeResourceUrl,DomSanitizer, SafeUrl, SafeStyle } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
@@ -115,7 +115,7 @@ export class CmdbTableComponent implements OnInit {
     isOpenAppSys: boolean = false;
 
     //二维码图片预览
-    imageBase64: String
+    imageBase64: any
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
@@ -435,7 +435,8 @@ export class CmdbTableComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 $('#printOverview').modal('show')
-                this.imageBase64 = 'data:image/png;base64,' + data['data']
+                console.info(this.sanitizer.bypassSecurityTrustUrl("data:image/png;base64," + data['data']))
+                this.imageBase64 = this.sanitizer.bypassSecurityTrustHtml('<img style="width:100%;height:100%" src="data:image/png;base64,'+ data['data']+ '" alt=""/>' )
                 // this.imageBase64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMAQAAAACGu3yTAAAA3UlEQVR42s2WMRLDIAwERaVn8FMwP+UJKVVxkUTixE4tTRjGw6wLC3F3hnAfD8pHi2x0qQdPW3E8Yv3wbFQHZgdWBprEhpY9qWUh3fZAKmqMn7rikDeaoUd77X0YcjE1q+OqrzC0XWIv+OqhMLRcuEWowzpeMhAV4CBD5QyFSAQhq0BIPaNrb3QsMjGJ+hMD8FxIQK4hDwWyGY5eYuLd5W99RaHTMJpELqx45KGgR6s7H1KRgT5R2y2PklBz26z3LzMBdVcwbnVFob2a26UrAW0xkV5EbNsd4egfrndPerWn/J+wYKkAAAAASUVORK5CYII='
             } else {
                 swal("预览失败", data.message, "error")

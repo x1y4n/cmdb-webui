@@ -165,8 +165,11 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <div class="modal-body" style="height: 300px;width:98%;overflow-y: hidden;" [style.backgroudImage]="imageBase64">
+            <!-- <div class="modal-body" style="height: 300px;width:98%;overflow-y: hidden;" [style.backgroudImage]="imageBase64">
                 <img style="width:100%;height:100%" [src]="imageBase64" alt=""/>
+            </div> -->
+            <div class="modal-body" style="height: 300px;width:98%;overflow-y: hidden;" [innerHtml]="imageBase64">
+                <!-- <img style="width:100%;height:100%" [src]="imageBase64" alt=""/> -->
             </div>
             <div class="modal-footer">
                 <button type="button" class="cancel-btn" data-dismiss="modal" (click)="imageBase64=''"> 关闭 </button>
