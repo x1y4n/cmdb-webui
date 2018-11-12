@@ -196,6 +196,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             }
             
         }
+        console.log(this.topoGraphs);
     }
 
     //新增一条拓扑图信息
@@ -226,11 +227,15 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                
             }
             //提交数据，保存成功后将生成的拓扑图信息返回（与编辑时获取的拓扑图信息相比只有拓扑JSON是空的）
-            if(this.consumeGraphID){
+            //修改消费
+            if(this.consumeGraphID && this.consumeGraphID!=null){
                 url = config.webServer+'consumeGraph/modifyConsumeGraph.do';
                 data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription,"label":labelString};
+                console.log(this.consumeGraphID);
                 this.consumeGraphID = null;
-            }else{
+            }
+            //新增消费
+            else{ 
                 url = config.webServer+'consumeGraph/addConsumeGraph.do';
                 data = {"consumeGraphName":this.topoName, "consumeGraphType":consumeGraphType[0].code, "description":this.topoDiscription,"label": labelString};
             }

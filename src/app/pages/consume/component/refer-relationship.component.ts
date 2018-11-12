@@ -1,12 +1,18 @@
-import { Component, OnInit, OnChanges, Output, Input, EventEmitter, OnDestroy, SimpleChanges, ElementRef, ViewChild } from '@angular/core'
-import { CmdbService } from '../../../core/service/cmdb-service.service'
+import { Component, OnInit, OnChanges, Output, Input, EventEmitter, AfterViewInit, OnDestroy, SimpleChanges, ElementRef, ViewChild, ViewRef, ViewChildren, QueryList } from '@angular/core'
+import { debounce } from 'lodash';
 import { Observable } from 'rxjs/Observable';
-import { relationTree } from './relation-tree.component'
+
+import * as XLSX from 'xlsx';
+
 import { Serializer } from '@angular/compiler';
 import { forEach } from '@angular/router/src/utils/collection';
+
+import { relationTree } from './relation-tree.component'
+
+import { CmdbService } from '../../../core/service/cmdb-service.service'
 import { jsonParse } from '../../maintain/cmdb-JSONparse.pipe';
 
-import { debounce } from 'lodash'
+
 
 declare var $: any;
 declare var config: any;
@@ -147,6 +153,8 @@ export class referRelationshipComponent implements OnInit, OnChanges {
                 oMuneIcon.val(id).trigger("change")
             }
         })
+        console.log('relationShipModule', this.relationshipModuleName);
+        // let relationshipModuleName = [];
     }
 
 
@@ -201,6 +209,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
                     // this.relationshipModuleName = instanceObjectJson
                 }
             })
+            // this.relationshipModuleName = [];
 
         }
     }
@@ -752,6 +761,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
 
 
 
+    detailRelationTable: Array<any> = []
 
     // //保存关系路径的模型信息
     ralationModuleInfo: Array<any> = []
@@ -776,6 +786,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
             ralationShipID: value.ralationshipID,
             ralaModuleName: value.ralationshipModule
         }
+        
         this.currentModuleInfo = value
         if (this.ralationshipLevel == 1) {
 
@@ -789,6 +800,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
                 this.moduleNodeInfo = value
                 this.queryModuleID = value['ralationshipModuleID']
                 console.log("ralationModuleInfo", this.ralationModuleInfo)
+   
                 this.getFirstModuleInfo().then(res => {
                     console.log("res", res)
                     if (res && res.length !== 0) {
@@ -822,11 +834,14 @@ export class referRelationshipComponent implements OnInit, OnChanges {
                         this.getInstance(param).then(info => {
                             //info实例的属性值
                             var selectModule = this.relationshipModuleName[this.relationshipModuleName.length - 1].ralaModuleName
+                        //    console.log("te", this.detailRelationListArray[0][this.relationshipModuleName[0].ralaModuleName])
                             console.log("前", this.detailRelationListArray)
                             this.detailRelationListArray.forEach((val, i) => {
                                 Object.assign(val, this.instanceAttributeList[i])
                             })
                             console.log("后", this.detailRelationListArray)
+                            
+                            
                         })
                     } else if (param == 2) {
                         toastr['info']("此模型下没有关联的实例", "提示：")
@@ -848,6 +863,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
                         console.log("this.detailRelationList", this.mulModuleName, this.detailRelationList)
 
                     }
+                    this.detailRelationTable = this.detailRelationListArray;
                     this.loadingList = true
                     this.viewWidth = (this.elementView && this.elementView.nativeElement.offsetWidth > 100) ? this.elementView.nativeElement.offsetWidth : 100
                 })
@@ -1200,4 +1216,69 @@ export class referRelationshipComponent implements OnInit, OnChanges {
         }
 
     }
+
+    // 导出表格文档事件
+    // 加载第三方包将json转换成excel
+    
+    exportExcel(): void {
+        swal({
+            title: "确认导出",
+            text: "选择是否导出文件",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "确定",
+            cancelButtonText: "取消",
+            closeOnConfirm: true,
+            closeOnCancel: true
+        }, (isConfirm: any) => {
+            if (isConfirm) {
+                let excelTable : Array<any> = [];
+
+                for(let i = 0; i < this.detailRelationTable.length; i++){
+                    let excelRow: object={};
+                    //module name message
+                    for(let k = 0; k < this.relationshipModuleName.length; k++){
+                         excelRow[this.relationshipModuleName[k].ralaModuleName] = this.detailRelationTable[i][this.relationshipModuleName[k].ralaModuleName].InstanceName;
+                    }
+                    // relation option message
+                    if(this.detailRelationTable[i][this.mulModuleName.ralationshipModule] && this.detailRelationTable[i][this.mulModuleName.ralationshipModule]!= ''){
+                        let relation: Array<string> = this.detailRelationTable[i][this.mulModuleName.ralationshipModule];
+                        excelRow[this.mulModuleName.ralationshipModule] = '';
+                        for(let index = 0; index < relation.length; index ++ ){
+                            if(index == 0){
+                                excelRow[this.mulModuleName.ralationshipModule] += relation[index];
+                            }else{
+                                excelRow[this.mulModuleName.ralationshipModule] += ',' + relation[index];
+                            }
+                            
+                         
+                        }
+                    }
+                    //instance message
+                    for(let j = 0; j < this.InstanceAttribute.length; j++){
+                        let name = this.InstanceAttribute[j]['attributesName'];
+                        excelRow[name] = this.detailRelationTable[i][name];     
+                    }
+                    excelTable.push(excelRow);
+                }
+                //console.log('array',this.detailRelationListArray);
+                this.jsonToSheet(excelTable, 'excel.xls');
+                excelTable=[];  
+            }   
+        });
+    }
+
+    //json转excel方法
+    public jsonToSheet(json: any[], filename: string): void {
+        //gengerate worksheet
+        const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json);
+        //generate workbook and worhsheet
+        const workbook: XLSX.WorkBook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+        //save file
+        XLSX.writeFile(workbook, filename);
+    }
+    
 }
+

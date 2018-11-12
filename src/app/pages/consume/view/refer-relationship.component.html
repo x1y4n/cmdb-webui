@@ -90,7 +90,9 @@
             <div  style="margin-top: -10px; position: absolute;margin-top: 0; right: 20px; height: 44px; padding: 8px; margin-right: 0;">
                 <button *ngIf="selectedOption==3&&ralationshipLevel==1" class="export-btn share-topo" (click)='shareToMaintain(0)'>分享</button>
                 <button *ngIf="selectedOption==3&&ralationshipLevel==1" class="new-btn publish-topo" (click)="ConsumeIssue()">发布</button>
-                <button type="button" (click)="cancelSaveTopology()" class="template-btn">退出</button>
+                <button type="button" class="edit-btn" (click)="exportExcel()">导出</button>
+                <button style="padding: 1px 16px;" type="button" (click)="cancelSaveTopology()" class="template-btn">退出</button>
+                
             </div>
             <div #shareBox style="display:none;width:400px;background:#fff;z-index:999;border:1px solid #ccc;position:absolute;top:48px;right:0px;transition: all 0.5s">
                 <div style="height: 44px; background-color:rgb(58, 110, 255);width:100%;color:white;font-size:14px;line-height:44px;text-align:center;">分享至维护组</div>
@@ -144,7 +146,7 @@
                     </table>
                 </div>
                 <div  [style.marginLeft.px]="fixedColumnIndex.length==0?'0':viewWidth" style="overflow-x:auto;min-height:100%">
-                    <table  *ngIf="loadingList&&!(relationshipModuleName && relationshipModuleName.length==0)" class="table drag-title table-striped easyui-datagrid">
+                    <table  *ngIf="loadingList&&!(relationshipModuleName && relationshipModuleName.length==0)" class="table drag-title table-striped easyui-datagrid" >
                         <thead>
                             <tr>
                                 <!-- ng-containe -->
@@ -160,7 +162,7 @@
                                     {{mulModuleName.ralationshipModule}}
                                     <i [class]="!add?'fa fa-plus-square-o':'fa fa-minus-square-o'" (click)="folder('all')" aria-hidden="true"></i>
                                 </th>
-                                <ng-container *ngFor="let info of InstanceAttribute, let i = index">
+                                <ng-container *ngFor="let info of InstanceAttribute, let i = index" >
                                     <th draggable="true" (mouseenter)="enter(info.attributesName)" (mouseleave)="sortShow=''" (drag)='dragRela(i)' (drop)='dropRela(i)' (dragover)='dragoverRow(i)' *ngIf="info.attributesName!=='机柜编号'" style="white-space:nowrap">
                                         {{info.attributesName}}
                                         <ng-container *ngIf="sortShow==info.attributesName">
