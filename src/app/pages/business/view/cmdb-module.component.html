@@ -224,10 +224,18 @@
                         </a>
                         <a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top: 0px;margin-left:-3px" data-provides="fileinput">
                             <span class="btn btn-file btn-xs" style="padding:0px;border:none">
-                                <a class="btn fileinput-new import-btn btn" style="cursor:pointer"> 初始化导入</a>
+                                <a class="btn fileinput-new import-btn btn" style="cursor:pointer"> 入库</a>
                                 <input type="file" id="J_FileUpload3" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(3,true,$event)"> </span>
                             <a *ngIf='upFile3' class="btn import-btn" (click)="uploadfile(3)">上传 </a>
                             <a href="javascript:;" class="close fileinput-exists" id="closeUpload3" (click)='disUploadBtn(3,false)' data-dismiss="fileinput">
+                            </a>
+                        </a>
+                        <a class="fileinput fileinput-new btn btn-sm file-in-btn" style="padding-top: 0px;margin-left:-3px" data-provides="fileinput">
+                            <span class="btn btn-file btn-xs" style="padding:0px;border:none">
+                                <a class="btn fileinput-new import-btn btn" style="cursor:pointer"> 上架</a>
+                                <input type="file" id="J_FileUpload3" name="upload" ng2FileSelect [uploader]="uploader" (change)="importModule(4,true,$event)"> </span>
+                            <a *ngIf='upFile4' class="btn import-btn" (click)="uploadfile(4)">上传 </a>
+                            <a href="javascript:;" class="close fileinput-exists" id="closeUpload3" (click)='disUploadBtn(4,false)' data-dismiss="fileinput">
                             </a>
                         </a>
                     </div>

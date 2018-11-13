@@ -404,7 +404,7 @@ export class CmdbTableComponent implements OnInit {
         let url = 'warehouse/batchPrintQRCode.do?param=' + JSON.stringify(params)
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                $('#printOverview').modal('show')
+                // $('#printOverview').modal('show')
                 swal("打印成功", data.message, "success")
             } else {
                 swal("打印失败", data.message, "error")
