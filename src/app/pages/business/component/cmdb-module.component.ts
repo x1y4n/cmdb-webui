@@ -8,11 +8,13 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component';
 import { ZorkTopoComponent } from '../../../core/topology/component/zork-topo.component'
 import 'rxjs/Observable';
+
 declare var $: any;
 declare var jQuery: any;
 declare var toastr: any;
 // require('jquery-ui')
 import 'jquery-ui'
+
 // import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component';
 // import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
 
@@ -324,6 +326,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     relaDetail: any;
 
     exportLoading: number = 0;
+    // loading flag
+    // anchor
+    loading: number = 0;
+    loadingType: string = '';
 
     isReferenceAttr: any = false;
 
@@ -2028,6 +2034,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             //入库
             this.upFile3 = flag
             this.fileList = event.target.files
+            // this.loading = 1;
+            // console.log("111");
         } else if (ind == 4) {
             //上架
             this.upFile4 = flag
@@ -2048,15 +2056,21 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     // 定义事件，上传文件     
     uploadfile(ind: number) {
+        console.log("23");
+        // this.loading = 1;
+        // console.log("2345")
+        // $("#loadView").show;
+
         let file: File = this.fileList[0];
         let formData = new FormData();
         formData.append('file', file, file.name);
-
-
+        
         // 开始上传     
         if (ind == 1) {
+
             let url = 'moduleAttributes/importAttribute.do?moduleID=' + this.tabInfos
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
+                // this.loading = 1;
                 if (data['code'] == '000000') {
                     swal("上传成功", "", "success");
                     this.showDatas()
@@ -2070,6 +2084,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     $('#closeUpload1').click()
                 }
             })
+            // this.loading = 0;
         } else if(ind == 2){
             //CI
             let url = 'instance/importInstance.do?moduleID=' + this.tabInfos
@@ -2080,17 +2095,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.showDatas()
                     this.upFile2 = false
                     this.getmoduleInstance()
-                    $("#J_FileUpload").val("")
+                    $("#J_FileUpload2").val("")
                     $('#closeUpload2').click()
                 } else {
                     swal("导入失败", data.message, "error");
                     this.upFile2 = false
-                    $("#J_FileUpload").val("")
+                    $("#J_FileUpload2").val("")
                     $('#closeUpload2').click()
                 }
             })
+            // this.loading = 0;
         } else if(ind == 3){
             //入库
+            this.loading = 1;
+            this.loadingType = "入库";
             let url = 'instance/initImportInstance.do?moduleID=' + this.tabInfos
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 if (data['code'] == '000000') {
@@ -2099,34 +2117,45 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.showDatas()
                     this.upFile3 = false
                     this.getmoduleInstance()
-                    $("#J_FileUpload").val("")
-                    $('#closeUpload2').click()
+                    $("#J_FileUpload3").val("")
+                    $('#closeUpload3').click()
                 } else {
                     swal("导入失败", data.message, "error");
                     this.upFile3 = false
-                    $("#J_FileUpload").val("")
-                    $('#closeUpload2').click()
+                    $("#J_FileUpload3").val("")
+                    $('#closeUpload3').click()
                 }
             })
+            this.loading = 0;
         } else if(ind == 4){
             //上架
+            //console.log("上架前")
+            this.loading = 1;
+            this.loadingType = "上架";
             let url = 'instance/overheadMachine.do?moduleID=' + this.tabInfos
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
+                console.log("2234");
+                // this.loading = 1;
+                //$("#loadView").show();
                 if (data['code'] == '000000') {
                     swal("上传成功", "", "success");
                     this.selectPage = 1
                     this.showDatas()
                     this.upFile4 = false
                     this.getmoduleInstance()
-                    $("#J_FileUpload").val("")
-                    $('#closeUpload2').click()
+                    $("#J_FileUpload4").val("")
+                    $('#closeUpload4').click()
+                    console.log("success")
                 } else {
                     swal("导入失败", data.message, "error");
                     this.upFile4 = false
-                    $("#J_FileUpload").val("")
-                    $('#closeUpload2').click()
+                    $("#J_FileUpload4").val("")
+                    $('#closeUpload4').click()
+                    console.log("fail")
                 }
+                this.loading = 0;
             })
+            
         }
        
     }
