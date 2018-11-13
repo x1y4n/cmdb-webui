@@ -209,7 +209,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
                     // this.relationshipModuleName = instanceObjectJson
                 }
             })
-            // this.relationshipModuleName = [];
+             this.relationshipModuleName = [];
 
         }
     }
