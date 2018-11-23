@@ -1,10 +1,10 @@
-<div class="portlet-body" style="height:100%;width:102%">
+<div class="portlet-body" style="height:100%;width:100%; margin-top: -20px;">
     <div style="height:100%">
-        <div class="divShadow" style="float:left;width:22%;height: 97%;margin-top: 20px;margin-right: 24px;">
+        <div class="divShadow" style="float:left;width:18%;height: 100%; margin-top: 15px;margin-right: 24px;">
             <div class="scroll-style" style="overflow-y:auto;height:100%;overflow-x:hidden">
                 <div class="page-sidebar-wrapper" style="height:100%">
                     <div class="page-sidebar" style="width: 100%;background-color:#ffffff;overflow-y: auto;">
-                        <div class="nav-top-font"> 资源管理</div>
+                        <div class="nav-top-font" style="font-size: 12px;"> 资源管理</div>
                         <div style="height:auto">
                             <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="list-style:none;margin-top:-5px;height:100%">
                                 <li class="sidebar-search-wrapper liPosition" style="margin-bottom: 5px;">
@@ -29,7 +29,7 @@
                                     <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                                         (click)='togglePar(tab1.ParentCategoryID)'>
                                         <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
-                                        <span class="title">{{tab1.ParentCategoryName}}</span>
+                                        <span class="title" style="font-size: 12px;">{{tab1.ParentCategoryName}}</span>
                                         <!-- <span class="arrow"></span> -->
                                         <i [class]="(selectParID == tab1.ParentCategoryID && ulShowF1==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:0;font-size:16px;color:#a6adb6;"
                                             aria-hidden="true"></i>
@@ -40,7 +40,7 @@
                                             <a style="text-decoration:none;color:#555;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                                                 (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
                                                 <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
-                                                <span class="title">{{tab2.CategoryName}}</span>
+                                                <span class="title" style="font-size: 12px;">{{tab2.CategoryName}}</span>
                                                 <!-- <span class="arrow"></span> -->
                                                 <i [class]="(selectCateID == tab2.CategoryID && ulShowF2==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:15px;font-size:16px;color:#a6adb6;"
                                                     aria-hidden="true"></i>
@@ -50,7 +50,7 @@
                                                 <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
                                                     <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID, tab3.isUsable)'>
                                                         <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
-                                                        <span class="title">{{tab3.moduleName}}</span>
+                                                        <span class="title" style="font-size: 12px; ">{{tab3.moduleName}}</span>
                                                     </a>
                                                 </li>
                                             </ul>
@@ -66,7 +66,7 @@
                 </div>
             </div>
         </div>
-        <div class="divShadow" style="float:left;width: 73%;height: 97%;overflow-y:auto;margin-top: 20px;margin-left: 4px;">
+        <div class="divShadow" style="float:left;width: 80%;height: 100%;overflow-y:auto;margin-top: 15px;margin-left: -15px;">
 
             <cmdb-table [curModuleName]='curModuleName' [loadingList]="loadingList" (uploadFlag)='uploadFlag($event)' [isUseable]="isUseable"
                 (showDetail)='showDetail($event)' (maintChange)='maintChange($event)' (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)'
@@ -107,11 +107,11 @@
                         <div>
                             <button *ngIf='ind!=0' style="float:right;margin: 10px;font-size:12px" type="button" class="template-btn" (click)='backIns()'> 返回 </button>
                         </div>
-                        <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;padding-bottom:  0px;height: 42px;padding-top:  0px;">
+                        <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}" style="font-size: 12px;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;padding-bottom:  0px;height: 42px;padding-top:  0px;">
                             基本属性 </span>
                         <ng-container *ngFor='let relaTab of allRelaGroup '>
                             <span *ngIf='relaTab.ralationshipGroupName!="基础关系"' (click)='newModInsFlag=relaTab.ralationshipGroupID' [ngClass]="{'selRelaIns':newModInsFlag==relaTab.ralationshipGroupID}"
-                                style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;padding-bottom:  0px;height: 42px;padding-top:  0px;"
+                                style="font-size: 12px;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;padding-bottom:  0px;height: 42px;padding-top:  0px;"
                                 [title]='relaTab.ralationshipGroupName'> {{relaTab.ralationshipGroupName}}</span>
                         </ng-container>
                         <button *ngIf="isUseable && ind==0" style="float:right;margin: 10px;font-size:12px;" type="button" [style.cursor]="insUseable?'not-allowed':'default'"
@@ -124,7 +124,7 @@
                         <ng-container *ngFor='let group of attrGroup'>
                             <details *ngIf='group.attributesGroupName=="基础属性"' class="modal-div " open>
                                 <summary style="padding-left:10px;height: 38px;background-color:#fafafa;">
-                                    <span style="line-height:34px;font-size: medium; ">基础属性</span>
+                                    <span style="line-height:34px;font-size: 12px; ">基础属性</span>
                                 </summary>
                                 <div class="attr-div" >
                                         <span class="attr-span-left ">名称 :</span>
@@ -153,7 +153,7 @@
                             <details style="border-bottom: #eee 1px solid;background-color:#fafafa;width: 99%;" class="modal-div" *ngIf='relaTab.ralationshipGroupName=="基础关系"'
                                 open>
                                 <summary style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;">
-                                    <span style="line-height:34px;font-size: medium;">基础关系</span>
+                                    <span style="line-height:34px;font-size: 12px;">基础关系</span>
                                 </summary>
                                 <div class="detail-modal">
                                     <ng-container *ngFor='let rela of InsRela'>
@@ -166,11 +166,11 @@
                                                 <table class="table-hover" style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
                                                     <tbody>
                                                         <tr>
-                                                            <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 14px;height: 26px; " *ngFor="let th of rela.thData">{{th.value}}</th>
+                                                            <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 12px;height: 26px; " *ngFor="let th of rela.thData">{{th.value}}</th>
                                                         </tr>
                                                         <tr (dblclick)='showDetails(ins)' style="cursor:pointer " *ngFor="let ins of rela.instance">
                                                             <!--<ng-container *ngIf='ins.private_selected'>-->
-                                                            <td style="font-size: 14px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; " *ngFor='let th of rela.thData'
+                                                            <td style="font-size: 12px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; " *ngFor='let th of rela.thData'
                                                                 [title]='ins[th.value]' [ngStyle]='getStyle(th.value)'> {{ins[th.value]}}</td>
                                                             <!--</ng-container>-->
                                                         </tr>
@@ -187,7 +187,7 @@
                         <ng-container *ngFor='let group of attrGroup '>
                             <details *ngIf='group.attributesGroupName!="基础属性"' class="modal-div " open>
                                 <summary style="padding-left:10px;height: 38px;background-color:#fafafa;">
-                                    <span style="line-height:34px;font-size: medium; ">{{group.attributesGroupName}}</span>
+                                    <span style="line-height:34px;font-size: 12px; ">{{group.attributesGroupName}}</span>
                                 </summary>
                                 <ng-container *ngFor='let row of attrData'>
                                     <ng-container [ngSwitch]="row.attributesGroupName ">
@@ -216,11 +216,11 @@
                                                     <table class="table-hover" style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; " *ngIf="rela.instance.length>0&&rela.instance!=underfined">
                                                         <tbody>
                                                             <tr>
-                                                                <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 14px;height: 26px; " *ngFor="let th of rela.thData">{{th.value}}</th>
+                                                                <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 12px;height: 26px; " *ngFor="let th of rela.thData">{{th.value}}</th>
                                                             </tr>
                                                             <tr (dblclick)='showDetails(ins)' style="cursor:pointer " *ngFor="let ins of rela.instance">
                                                                 <!--<ng-container *ngIf='ins.private_selected'>-->
-                                                                <td style="font-size: 14px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; " *ngFor='let th of rela.thData'
+                                                                <td style="font-size: 12px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; " *ngFor='let th of rela.thData'
                                                                     [title]='ins[th.value]' [ngStyle]='getStyle(th.value)'> {{ins[th.value]}}</td>
                                                                 <!--</ng-container>-->
                                                             </tr>
@@ -245,7 +245,7 @@
                     </div>
                     <!--时间轴-->
                     <div [class]="isFade?'modal-div-title show-this-active':'modal-div-title'" style="transition:display 0.5s 0.5s;position:relative;margin:0;background-color:#eee;">
-                        <span style="font-size: medium;font-weight: 600;display:inline-block;margin-right:10px;margin-left:10px " (click)='attrOrRela=0'>
+                        <span style="font-size: 12px;font-weight: 600;display:inline-block;margin-right:10px;margin-left:10px " (click)='attrOrRela=0'>
                             动态</span>
                         <div *ngIf='selRow["所属维护组"]==null||selRow["所属维护组"]==""' style="position:  absolute;top: 0px;right:  10px;" (mouseleave)='mainMDiv=false'>
                             

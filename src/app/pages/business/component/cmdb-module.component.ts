@@ -47,7 +47,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //初始化页面
     isOninit: number = 1;
     //切换tab页面
-    show: number = 1;
+    show: number = 3; //初始化为ci页面
     isClickNode: boolean = false;
     //模型数据
     data: Array<any> = [{
@@ -330,6 +330,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     // anchor
     loading: number = 0;
     loadingType: string = '';
+    // row checked flag
+    clickedNum: number;
 
     isReferenceAttr: any = false;
 
@@ -341,7 +343,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     ngOnInit() {
         this.isSuperAdmin = this.CmdbService.getIsAdmin()
         this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
-        this.tabHeight = document.documentElement.clientHeight - 160
+        this.tabHeight = document.documentElement.clientHeight - 125
 
         // this.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
         //     autoOpen: false
@@ -353,7 +355,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
-                this.tabHeight = document.documentElement.clientHeight - 160
+                this.tabHeight = document.documentElement.clientHeight - 125
                 // console.log(this.pageHeight);
             });
         toastr.options = {
@@ -447,10 +449,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.show = 2
                 this.isClickNode = false
             } else {
-                this.show = 1
+                this.show = 3; // anchor
             }
             this.getModuleRale()
-            // this.getmoduleInstance()
+            this.getmoduleInstance()  // 获取ci实例内容
             this.getAllModule()
             this.getAllRela()
             this.getAttrGroup()
@@ -495,6 +497,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             }
         })
+        console.log("CI");
     }
 
     //显示模型属性数据 包括不可用
@@ -568,7 +571,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         });
         // this.data = data['data'];
-        this.insKeyword = ""
+        // this.insKeyword = ""
+        console.log("属性");
     }
 
     //CI取引用attrid发请求获取属性下引用模型中的CI
@@ -1916,7 +1920,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.curPage = data['data'].currPage
                 this.getInstanceCheckbox(data['data']['resultSet'])
             }
+            console.log("inst",this.moduleInst);
         })
+        
     }
     //查询CIinput为空
     sechIns(event: any) {
@@ -2124,9 +2130,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.upFile3 = false
                     $("#J_FileUpload3").val("")
                     $('#closeUpload3').click()
+                    console.log("fail");
                 }
+                this.loading = 0;
             })
-            this.loading = 0;
+            
         } else if(ind == 4){
             //上架
             //console.log("上架前")
@@ -2396,9 +2404,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //编辑CI
-    editInstance(ins: any) {
+    editInstance(ins: any,i: number) {
         // $('#NewOrEditModalInstance').modal('show')
+        this.clickedNum = i ;
         
+        console.log(ins);
         this.getAllModuleInfo(ins.ID)
         this.insFlag = '1'
         this.title = '编辑'

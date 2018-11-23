@@ -74,6 +74,7 @@ export class ZorkTopoComponent implements OnInit {
                 consumeGraphID: this.topoGraphSelected.consumeGraphID,
                 groupID: this.topoGraphSelected.groupID,
                 divId: this.id,  //承载页面的Div id
+                topoName: this.topoGraphSelected.consumeGraphName, // 承载页面的name
                 
                 viewType:this.type,//显示页面的类型，small，view，edit,new,viewInstance
                 topoGraphSelected: this.topoGraphSelected.topologyJson,//拓扑图信息

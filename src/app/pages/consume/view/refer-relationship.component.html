@@ -88,6 +88,7 @@
                 </span>
             </p>
             <div  style="margin-top: -10px; position: absolute;margin-top: 0; right: 20px; height: 44px; padding: 8px; margin-right: 0;">
+                <button class="new-btn" (click)="saveInstance()" >保存</button>
                 <button *ngIf="selectedOption==3&&ralationshipLevel==1" class="export-btn share-topo" (click)='shareToMaintain(0)'>分享</button>
                 <button *ngIf="selectedOption==3&&ralationshipLevel==1" class="new-btn publish-topo" (click)="ConsumeIssue()">发布</button>
                 <button type="button" class="edit-btn" (click)="exportExcel()">导出</button>

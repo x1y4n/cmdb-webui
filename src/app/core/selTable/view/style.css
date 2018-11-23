@@ -1,7 +1,8 @@
 
 .input-left{
     color: #FFFFFF;
-    width: 150px
+    width: 150px;
+    font-size: 12px;
 }
 table{
     border: 1px solid #ddd;

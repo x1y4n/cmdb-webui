@@ -99,7 +99,7 @@
                 <tr style="background-color:#eaeaea;width:10%">
                     <td *ngIf="!(!isGroupMember && selected == 0 && !isAdmin)">
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                            <input type="checkbox" class="checkboxes-whole"  [(ngModel)]="selectAll" (change)='checkAllRow(selectAll, -1)' [value]="" />
+                            <input type="checkbox" class="checkboxes-whole"  [(ngModel)]="selectAll" (change)='checkAllRow(selectAll, -1)' [value]="" style="position: fixed;"/>
                             <span></span>
                         </label>
                     </td>
@@ -129,7 +129,7 @@
                         <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                             <input #instanceID type="checkbox" class="checkboxes" [(ngModel)]="row.checked" 
                             (change)='checkRow(instanceID.value,i)' 
-                            [value]="data[i].InstanceID"/>
+                            [value]="data[i].InstanceID" style="position: fixed;" />
                             <span></span>
                         </label>
                     </td>

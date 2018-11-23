@@ -27,7 +27,7 @@ function getInstanceListByModule(obj,moduleID, keyword, bool) {
     var instanceList = searchInstanceList(moduleID,1,pageSize, keyword);
     var instanceHtml = "<ul style=\"display:none; \" class=\"instanceImgUl\">\n";
     for(var i=0;i<instanceList.length;i++){
-        instanceHtml += "<li style=\"list-style: none;\"><a href=\"javascript:;\" style=\"white-space: nowrap; font-size: 14px;\" ><span class=\"instanceImgDiv\" id=\""+moduleID+"_"+instanceList[i].ID+"\" style=\"width:30px;  heigth:30px; display:inline\"></span><span class=\"instanceNameSpan\" style=\"white-space: nowrap;\" wholeName=\""+instanceList[i].名称+"\">"+instanceList[i].名称+"</span></a></li>\n"
+        instanceHtml += "<li style=\"list-style: none;\"><a href=\"javascript:;\" style=\"white-space: nowrap; font-size: 12px;\" ><span class=\"instanceImgDiv\" id=\""+moduleID+"_"+instanceList[i].ID+"\" style=\"width:30px;  heigth:30px; display:inline\"></span><span class=\"instanceNameSpan\" style=\"white-space: nowrap;\" wholeName=\""+instanceList[i].名称+"\">"+instanceList[i].名称+"</span></a></li>\n"
     }
     var instanceNum = searchInstanceList(moduleID,2,pageSize, keyword).length;
     if(instanceNum==0)instanceHtml += "</ul>";
@@ -36,7 +36,7 @@ function getInstanceListByModule(obj,moduleID, keyword, bool) {
     for(var j=0;j<instanceList.length;j++){
         demo.Util.addDraggableButton(document.getElementById(moduleID+"_"+instanceList[j].ID),instanceList[j].名称,instanceList[j].imagePath, 'demo.Img');	
     }
-    $(".instanceImgUl").find("a").css("font-size", "14px");
+    $(".instanceImgUl").find("a").css("font-size", "12px");
     if(bool) {
         // navToggle(obj);
         var parent = $(obj).parent().parent();//获取当前页签的父级的父级
@@ -381,9 +381,9 @@ demo.Util = {
         }
         var buttonHtml = '<div id=\"'+name+'Div\" style=\"width:25px; height:30px;line-height:30px; float:left;\"><img style=\"width:25px;\" src=\"'+src+'\"/></div>';
         if(!hasImage){
-            buttonHtml = '<div id=\"'+name+'Div\" style=\"height:30px; float:left; margin-top:6px; font-family: '+actionType[0]+'; font-size: 14px; color: rgba(0,0,0,0.60);\">'+actionType[0]+'</div>';
+            buttonHtml = '<div id=\"'+name+'Div\" style=\"height:30px; float:left; margin-top:6px; font-family: '+actionType[0]+'; font-size: 12px; color: rgba(0,0,0,0.60);\">'+actionType[0]+'</div>';
             if(actionType == demo.FONT_COLOR || actionType == demo.LINK_COLOR){
-                buttonHtml = '<div id=\"'+name+'Div\" style=\"height:30px; float:left; margin-top:6px; font-size: 14px; color: '+actionType[0]+';\">'+actionType[0]+'</div>';
+                buttonHtml = '<div id=\"'+name+'Div\" style=\"height:30px; float:left; margin-top:6px; font-size: 12px; color: '+actionType[0]+';\">'+actionType[0]+'</div>';
             }
         }
         buttonHtml += '<div style=\"width:0; height: 0; float:left; margin:14px 0 0 7px; border-top:4px solid  rgba(0,0,0,0.50); border-left:4px solid transparent; border-right:4px solid transparent; \"></div>';
@@ -425,20 +425,20 @@ demo.Util = {
                             +'                       \n<span style="width:30px; height:30px; background: none;  margin: 0; padding-left: 10px; ">'
                             +'                      \n<img style="width:20px; " src="../../../../../src/assets/img/toolbar/'+actionType[i]+name+'.png"/>'
                             +'                     \n</span>'
-                            +'                   \n<span style="background: none;  margin: 0; padding-left: 10px; font-family: 微软雅黑; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                            +'                   \n<span style="background: none;  margin: 0; padding-left: 10px; font-family: 微软雅黑; font-size: 12px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                             +'                 \n</li>';
                     }else{
                         if('text' == contextType){
                             toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding-top: 10px; " onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
-                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: '+actionType[i]+'; letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 12px; color: '+actionType[i]+'; letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                                 +'                 \n</li>';
                         }else if('color' == contextType){
                             toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding-top: 10px; " onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
-                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: '+actionType[i]+'; letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 12px; color: '+actionType[i]+'; letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                                 +'                 \n</li>';
                         }else{
                             toggleButtonDivHtml += '\n<li class="toggleButtonLi" style="width:130px; height:30px; background: white; margin: 0; padding-top: 10px; " onmouseover="changeBackgroundColor(this)" onclick="doTopoAction(\''+name+'\',this)">'
-                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 14px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
+                                +'                   \n<span style="background: none;  margin: 0 0 0 10px; padding: 0; font-family: '+actionZHType[i]+'; font-size: 12px; color: rgba(0,0,0,0.60); letter-spacing: 0.26px;">'+actionZHType[i]+'</span>'
                                 +'                 \n</li>';
                         }
                     }  
@@ -1459,7 +1459,7 @@ demo.Util = {
                             right: "0",
                             opacity: "1"
                         }, 500);
-                        var select = "<div style='height: 44px; background-color:rgb(58, 110, 255);width:100%;color:white;font-size:14px;line-height:44px;text-align:center;'>分享至维护组</div><div style='padding:20px 10%;width: 100%;'><select id='e9'>" 
+                        var select = "<div style='height: 44px; background-color:rgb(58, 110, 255);width:100%;color:white;font-size:12px;line-height:44px;text-align:center;'>分享至维护组</div><div style='padding:20px 10%;width: 100%;'><select id='e9'>" 
                         for(var i = 0; i < arr.length; i++) {
                             data.push({id: arr[i].maintainGroupID, tag: arr[i].groupName})
                             select += "<option data-id=" + arr[i].maintainGroupID +" value='" + arr[i].maintainGroupID +"'>" + arr[i].groupName + "</option>"
@@ -2363,6 +2363,9 @@ twaver.Util.ext('TopologyEditor', Object, {
                 setTimeout(function() {
                     self.network.zoomOverview(true)
                 },300)  
+                // setTimeout(function() {
+                //     self.network.zoomOverview(true)
+                // },0)  
             }
         }
         // this.network.setZoom(0.4);   
@@ -2387,6 +2390,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
     //获取模型组列表/根据关键字搜索
     searchModel:function(instanceKeyword) {
+        this.refreshTopology();
         var tabs = null;
         (instanceKeyword == '' || instanceKeyword == undefined) ? this.instanceKeyword = '' : this.instanceKeyword = instanceKeyword;
         $.ajax({
@@ -2414,7 +2418,10 @@ twaver.Util.ext('TopologyEditor', Object, {
         var that = this;
         // var json = this.moveElementsToCenter();
         var json = new twaver.JsonSerializer(that.box).serialize();
+        that.refreshTopology();
         var consumeGraphID = that.params.divId;
+        var topoName = that.params.topoName;
+        console.log("params",that.params);
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
@@ -2423,7 +2430,13 @@ twaver.Util.ext('TopologyEditor', Object, {
             // data: {"consumeGraphID": consumeGraphID, "topologyJson": json},
             success: function (e) {
                 if (e.code == '000000') {
-                    swal('保存成功！', '请继续操作！', 'success');
+                    if(topoName==null || topoName.trim() == ""){
+                        console.log("隐藏了保存成功");      
+                    }
+                    else{
+                        console.log("ladaoba");
+                        swal('保存成功！', '请继续操作！', 'success');
+                    }
                 }
                 else swal('保存失败！', '请继续操作！', 'error');
             },
@@ -3058,7 +3071,13 @@ twaver.Util.ext('TopologyEditor', Object, {
             });
     },
     refreshTree: function (instanceKeyword, tabNumber) {
-        $(".navMenubox").remove();
+        var x = $(".navMenubox").remove();
+        if(x==true){
+            console.log("true");
+        }
+        else{
+            console.log("false");
+        }
         this.initTree(instanceKeyword, tabNumber);
     },
     initTree: function (instanceKeyword, tabNumber) {
@@ -3078,14 +3097,16 @@ twaver.Util.ext('TopologyEditor', Object, {
             imgList = this.getImgList(instanceKeyword);
         }
         var imgMenuHtml = '';
+        // this.refreshTopology();
+        
         var html = "<div class=\"navMenubox\" style=\"width:100%; \">\n" +
                 "<div style=\"margin:0; height:44px; \">\n" +
-                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 16px; letter-spacing: 0.34px; \">模型实例</div>\n" +
-                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 16px; letter-spacing: 0.34px;\">图标</div>\n" +
+                "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 12px; letter-spacing: 0.34px; \">模型实例</div>\n" +
+                "  <div id=\"moduleImg\" style=\"float:right;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 12px; letter-spacing: 0.34px;\">图标</div>\n" +
                 "</div>\n" +
                 "<div style=\"margin:20px 0 10px 10px; border: 1px solid rgba(48,59,66,0.6); border-radius:16px !important; width: 250px;height: 32px; padding:0;\">\n" +
                 "\t<input placeholder=\"请输入CI关键字搜索\" class=\"search-enter\" name=\"keyword\" value=\""+instanceKeyword+"\" \n" +
-                "\t style=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: 微软雅黑; font-size: 14px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
+                "\t style=\"width: 180px;height: 22px;border: none; padding:0 0 0 5px; margin:0 0 2px 15px; outline:none; font-family: 微软雅黑; font-size: 12px; color: #007BD4; letter-spacing: 0.34px;\"/> \n" +
                 "\t<span> <img class=\"searchModelList\" src=\"../../../../../src/assets/img/ic_search_black_24px.png\" style=\"width: 28px; height: 28px; border: none\" ></span>\n" +
                 "</div>\n"+
 				"  <div id=\"slimtest1\">\n" +
@@ -3094,14 +3115,14 @@ twaver.Util.ext('TopologyEditor', Object, {
 				"    <ul class=\"navMenu\" style=\"display:"+displayModuleList+"\">\n" ;
         var tempHtml = '';
             for(var i=0; i < moduleList.length; i++){
-                tempHtml += "<li> <a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span>"+moduleList[i].ParentCategoryName+"</span> <span class=\"arrow\"></span> </a>\n" +
-                            "        <ul class=\"sub-menu\" style=\"font-size: 14px\">\n" ;
+                tempHtml += "<li> <a onclick=\"moduleToggle(this)\" style=\"font-size: 12px\" href=\"javascript:;\" class=\"afinve\"><span>"+moduleList[i].ParentCategoryName+"</span> <span class=\"arrow\"></span> </a>\n" +
+                            "        <ul class=\"sub-menu\" style=\"font-size: 12px\">\n" ;
                 //以下部分为四层树菜单
                 for(var j=0; j < moduleList[i].Children.length; j++){
-                    tempHtml +=  "<li><a onclick=\"moduleToggle(this)\" style=\"font-size: 14px\" href=\"javascript:;\" class=\"afinve\"><span class=\"arrow\"></span><span id=\""+moduleList[i].ParentCategoryName+"_"+moduleList[i].Children[j].CategoryID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].CategoryName+"</span></a>" +
+                    tempHtml +=  "<li><a onclick=\"moduleToggle(this)\" style=\"font-size: 12px\" href=\"javascript:;\" class=\"afinve\"><span class=\"arrow\"></span><span id=\""+moduleList[i].ParentCategoryName+"_"+moduleList[i].Children[j].CategoryID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].CategoryName+"</span></a>" +
                             "        <ul class=\"sub-menu\">\n";
                     for(var k=0; k < moduleList[i].Children[j].Children.length; k++){
-                        tempHtml +=  "<li><a href=\"javascript:; \" class='module-name-" +  moduleList[i].Children[j].Children[k].moduleID +"' style=\"font-size:14px;\" data-id=" + moduleList[i].Children[j].Children[k].moduleID + "  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
+                        tempHtml +=  "<li><a href=\"javascript:; \" class='module-name-" +  moduleList[i].Children[j].Children[k].moduleID +"' style=\"font-size:12px;\" data-id=" + moduleList[i].Children[j].Children[k].moduleID + "  onclick=\"getInstanceListByModule(this,"+moduleList[i].Children[j].Children[k].moduleID+")\"><span class=\"arrow\"></span><span class=\"moduleImgDiv\"  id=\""+moduleList[i].Children[j].CategoryName+"_"+moduleList[i].Children[j].Children[k].moduleID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span>"+moduleList[i].Children[j].Children[k].moduleName+"</span></a></li>\n"
                     }
                     tempHtml += "</ul>\n</li>";
                 }
@@ -3112,6 +3133,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 tempHtml += "</ul>\n</li>";
             }
             html += tempHtml + "  </ul>\n</div>\n</div>";
+            
         $("#leftPane").append(html);
         //为每个模型添加可以拖动的图标
         for(var i=0;i<moduleList.length;i++){
@@ -3124,7 +3146,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         imgMenuHtml += '<div class=\"imgListDiv\"  style=\"display:'+displayImg+'; width:279px; \">';
         for(var i=0;i<imgList.length;i++){
-            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+')\" class=\"imageGroupName\" style=\"margin:11px; width:279px; border: none; outline:none; font-family: 微软雅黑; font-size: 14px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
+            imgMenuHtml += '<div onclick=\"imgListtoggle('+i+')\" class=\"imageGroupName\" style=\"margin:11px; width:279px; border: none; outline:none; font-family: 微软雅黑; font-size: 12px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;\">\n'
                 + '          <div class=\"imageGroupArrow\" style=\"float:left; width: 0;height: 0; margin:5px; border-top: 5px solid transparent;border-left: 10px solid rgba(0,0,0,0.5);border-bottom: 5px solid transparent;\"></div>'
                 + imgList[i].imageGroupName + '(' + imgList[i].Children.length + ')' 
                 + '         </div>\n<div class=\"imgListInGroup\" style=\"width:279px; float:left; display:none; \">';
@@ -3224,6 +3246,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         
         $('#moduleInstance').on('click',function(){
             self.refreshTree('', tabNumber);
+            console.log(tabNumber);
             $(".imgListDiv").css("display","none");
             $(".navMenu").show();
             $('#moduleImg').css("color","rgba(0,0,0,0.60)");
@@ -3319,7 +3342,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 + '                 <h4 class="modal-title">信息</h4>                                                                                                            '
                 + '             </div>                                                                                                                                           '
                 + '             <div class="modal-body">                                                                                                                         '
-                + '                 <div style="font-weight:bold;font-size:15px;color:green;" id="infoMsg">保存成功。</div>                                                      '
+                + '                 <div style="font-weight:bold;font-size:12px;color:green;" id="infoMsg">保存成功。</div>                                                      '
                 + '             </div>                                                                                                                                           '
                 + '             <div class="modal-footer">                                                                                                                       '
                 + '                 <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>                                                             '

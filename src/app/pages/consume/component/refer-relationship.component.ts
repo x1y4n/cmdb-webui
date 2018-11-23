@@ -47,6 +47,17 @@ declare var swal: any;
 
 export class referRelationshipComponent implements OnInit, OnChanges {
 
+    topoLable:string;
+
+    topoDiscription: string;
+
+    consumeGraphID: number;
+
+    isSubmit:number;
+
+    currentLable: Array<any> = [];
+    type: string;
+
     @Input()
     pageHeight: number
 
@@ -209,7 +220,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
                     // this.relationshipModuleName = instanceObjectJson
                 }
             })
-             this.relationshipModuleName = [];
+            this.relationshipModuleName = [];
 
         }
     }
@@ -1270,7 +1281,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
     }
 
     //json转excel方法
-    public jsonToSheet(json: any[], filename: string): void {
+    jsonToSheet(json: any[], filename: string): void {
         //gengerate worksheet
         const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(json);
         //generate workbook and worhsheet
@@ -1279,6 +1290,9 @@ export class referRelationshipComponent implements OnInit, OnChanges {
         //save file
         XLSX.writeFile(workbook, filename);
     }
-    
-}
 
+    saveInstance() {
+        $('#addTopoModal').modal('show');
+    }
+    //新增一条拓扑图信息
+}

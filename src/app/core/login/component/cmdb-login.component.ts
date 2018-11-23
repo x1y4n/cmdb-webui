@@ -136,7 +136,7 @@ export class CmdbLoginComponent implements OnInit {
                             let link = ['/main/maintain'];
                             this.router.navigate(link);
                         }
-
+                        console.log(data);
                     }
                 })
 
@@ -145,8 +145,10 @@ export class CmdbLoginComponent implements OnInit {
 
 
             } else {
-                this.error = data["message"];
+                // this.error = data["message"];
+                this.error = "用户名或密码不正确";
                 this.openAlert();
+                console.log("登录失败");
             }
         });
 

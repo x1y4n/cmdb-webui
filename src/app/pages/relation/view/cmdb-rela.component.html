@@ -1,16 +1,16 @@
 <div class="portlet-body" [style.height.px]="pageHeight" style="float: right;width: 72%;margin-bottom: 0px;margin-right: 24px;">
-    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;margin-bottom:24px;background-color: white">
+    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;margin-bottom:24px;background-color: white; margin-top: -10px;margin-left:-27px;">
         <div class="nav-top-font2"> 关系管理</div>
     </div>
-    <div class="tab-content" style="box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);height: 89%;background-color: white;padding: 50px;">
+    <div class="tab-content" style="box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);height: 95%;background-color: white;padding: 50px; margin-top: -15px; margin-left: -27px;">
         <div class="row-div">
             <div class="left-div">关系名称：</div>
-            <input [disabled]='deal=="edit"' [(ngModel)]="resultSet.name" name='relaName' class="form-control input-inline" type="text"
+            <input [disabled]='deal=="edit"' style="font-size: 12px;" [(ngModel)]="resultSet.name" name='relaName' class="form-control input-inline" type="text"
             />
         </div>
         <div class="row-div">
             <div class="left-div">线条颜色：</div>
-            <div style="width:85%;display:inline-block">
+            <div style="width:85%;display:inline-block; font-size: 12px;">
                 <div *ngFor='let color of colors' [ngStyle]="{'background-color': color}" [ngClass]="{'selectColor':color==resultSet['link.color'],'color-div':color!=resultSet['link.color']}"
                     (click)='selectLineColor(color)'>
 
@@ -22,7 +22,7 @@
         </div>
         <div class="row-div">
             <div class="left-div">线条粗细：</div>
-            <select class="input-inline" [(ngModel)]="resultSet['link.width']" style="height: 34px;width: 176px;" name='lineWidth'>
+            <select class="input-inline" [(ngModel)]="resultSet['link.width']" style="height: 34px;width: 176px; font-size: 12px;" name='lineWidth'>
                 <option *ngFor='let width of lineWidth' [value]='width.value'>{{width.name}}</option>
             </select>
         </div>
@@ -36,10 +36,10 @@
             </div>
         </div>
         <div class="row-div">
-            <div class="left-div">虚线吗：</div>
+            <div class="left-div">虚线：</div>
             <div style="width:85%;display:inline-block">
                 <div *ngFor='let lineS of linePattern' [ngClass]="{'selectDiv':lineS.value[0]==resultSet['link.pattern'][0]&&lineS.value[1]==resultSet['link.pattern'][1],'line-div':lineS.value[0]!=resultSet['link.pattern'][0]||lineS.value[1]!=resultSet['link.pattern'][1]}"
-                    (click)='selectLinePattern(lineS.value)'>
+                    (click)='selectLinePattern(lineS.value)'style="font-size: 12px;">
                     <img style="width:25px" [src]="lineS.url" /> {{lineS.name}}
                 </div>
             </div>

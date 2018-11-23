@@ -1,5 +1,5 @@
 <div class="page-sidebar-wrapper" style="width:24%;float:left">
-    <div class="page-sidebar" [style.height.px]='pageHeight' style="margin-right:0;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;overflow-y: auto;background-color:#ffffff;width:100%">
+    <div class="page-sidebar" [style.height.px]='pageHeight' style="margin-right:0;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;overflow-y: auto;background-color:#ffffff;width:100%; margin-top:-10px">
         <div class="nav-top-font"> 关系管理</div>
         <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;list-style: none">
             <li class="sidebar-search-wrapper">
@@ -9,7 +9,7 @@
             </li>
             <li *ngFor='let rela of this.allRela' class="nav-item" [ngClass]="{'selectLi':selectRela.ralationshipTypeID==rela.ralationshipTypeID}"
                 [value]='rela.ralationshipTypeID' style='list-style:circle'>
-                <a (click)='selRela(rela)' style="text-decoration:none;display:inline-block;width:74%;color:#637185;border-top:none;">
+                <a (click)='selRela(rela)' style="text-decoration:none;display:inline-block;width:74%;color:#637185;border-top:none; font-size: 12px;">
                     <span class="title">{{rela.ralationshipTypeName}}</span>
                 </a>
                 <!--<img *ngIf='rela.isSystemDefined==0' style="cursor:pointer;zoom: 42%" src="../../../../../src/assets/img/lm/ic_create_48px.png">-->

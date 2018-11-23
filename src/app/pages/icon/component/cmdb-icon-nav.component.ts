@@ -45,7 +45,7 @@ export class CmdbIconNavComponent implements OnInit {
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
     }
     ngOnInit() {
-        this.pageHeight = document.documentElement.clientHeight - 105
+        this.pageHeight = document.documentElement.clientHeight - 85
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -53,7 +53,7 @@ export class CmdbIconNavComponent implements OnInit {
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
                 // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = document.documentElement.clientHeight - 105
+                this.pageHeight = document.documentElement.clientHeight - 85
                 // console.log(this.pageHeight);
             });
 

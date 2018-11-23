@@ -37,3 +37,9 @@ th {
     height: 84%;
     overflow-y: auto;
 }
+
+.left-content {
+    margin-left: 235px;
+    height: 100%;
+    width: 85%;
+}

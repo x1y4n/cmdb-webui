@@ -1,0 +1,37 @@
+<div class="prolate-body">
+    <div class="col-md-12 select-tab">
+        <div style="margin:10px 0 0 32%;padding-top:1px; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; width: 36%; height: 36%; padding-left:15px;">
+            <input placeholder="请输入拓扑图名称、创建人关键字" (keyup.enter)="getConsumeGraphList()" [(ngModel)]="keywords" name="keywords" 
+            style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
+            <span style="display:inline-block;height:100%"> <img src="../../../../../src/assets/img/ic_search_black_24px.png"style="width:20px; border: none" (click)="getConsumeGraphList()"></span>
+        </div>
+    </div>
+    <div class="left-nav">
+        <div>
+            <ul class="ul-y nav">
+                <div class="li-group">
+                    <li>
+                        <button [ngClass]= "{'active':selected==1}" (click)="showOrNot(1)">消费广场</button>
+                    </li>
+                    <li>
+                        <button [ngClass]= "{'active':selected==2}" (click)="showOrNot(2)">小组</button>
+                    </li>
+                    <li>
+                        <button [ngClass]= "{'active':selected==3}" (click)="showOrNot(3)">我的视图</button>
+                    </li>
+                </div>
+                <div class="li-group">
+                    <li>
+                        <button [ngClass]= "{'active':selected==4}" (click)="showOrNot(4)">拓扑视图</button>
+                    </li>
+                    <li>
+                        <button [ngClass]= "{'active':selected==5}" (click)="showOrNot(5)">自定义查询</button>
+                    </li>
+                    <li>
+                        <button [ngClass]= "{'active':selected==6}" (click)="showOrNot(6)">报表视图</button>
+                    </li>
+                </div>               
+            </ul>
+        </div>
+    </div>
+</div>

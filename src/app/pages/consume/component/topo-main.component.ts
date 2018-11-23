@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, AfterViewInit, ComponentFactory, ComponentFactoryResolver, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, OnInit, Input, AfterViewInit, AfterViewChecked, ComponentFactory, ComponentFactoryResolver, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
@@ -31,7 +31,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     type: string;
     //拓扑图列表搜索关键字
     keywords: string;
-    level: number;
+    level: number; //消费广场/小组/我的视图
     deleted:boolean;
     //搜索模型实例分组关键字
     instanceKeyword:string;
@@ -53,6 +53,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     moduleOrInstance:string;
     //控制拓扑图tab页
     selected :number;
+    // 视图类型
+    selectedtopoType: number;
     //页面高度自适应
     pageHeight: number;
 
@@ -88,6 +90,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     consumeGraphType: number = 1;
 
+    //当前类型：消费广场1，小组2；我的视图3；默认选择消费广场
+    // 选择的类型topo自定义报表
+    currentType: number = 0;
+    // 新建topo视图标志
+    isNewTopoGraph: number = 0;
+
     opt: Array<any> = [
         {name: "拓扑", select: true, code: 0},
         {name: "自定义查询列表", select: false, code: 1},
@@ -106,13 +114,18 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.moduleOrInstance = 'instance';
         let ngthis = this;
         this.selected = 1;
+        this.selectedtopoType = 10;
         this.level = 1;
         this.deleted = false;
         this.delayShow = false;
         // this.getWidth(this.width)
-        this.getConsumeGraphList();
+        this.getConsumeGraphList(); 
+        // this.getConsumeGraphListByType()
         // this.getMaintainGroupList()
-        this.pageHeight = document.documentElement.clientHeight - 80
+        // console.log("clientHeight",document.documentElement.clientHeight);
+        this.pageHeight = document.documentElement.clientHeight - 80;
+        console.log("oninit");
+        
         // 页面监听
         Observable.fromEvent(window, 'resize')
             .debounceTime(100) // 以免频繁处理
@@ -123,15 +136,46 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     ngAfterViewInit() {
+        console.log("afterviewinit");
         this.loadingFun();
         this.width = (this.pageHeight * 0.45 -20 ) * 0.446
+        // this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
     }    
+    
+    // ngAfterViewChecked(){
+    //     // this.loadingFun();
+    //     // this.width = (this.pageHeight * 0.45 -20 ) * 0.446
+    //     //this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
+
+    // }
 
     loadingFun() {
     }
-
+    // 直接展示编辑页面
+    shownewTopo(obj:any){
+        // console.log(obj);
+        this.consumeGraphType = obj.consumeGraphType || 0
+        this.consumeGraphID = obj.consumeGraphID
+        var _this = this
+        this.topoGraphSelected = obj;
+        this.topoName = this.topoGraphSelected.consumeGraphName;
+        this.type = 'edit';
+        var url = config.webServer + "/consumeGraph/getConsumeGraphInfo.do?consumeGraphID=" + obj.consumeGraphID + "&consumeGraphType=" + this.consumeGraphType
+        $.ajax({
+            type: 'get',
+            xhrFields:{withCredentials:true},
+            url: url,
+            success: function(info: any) {
+                if(info['code'] === "000000") {
+                    _this.topoGraphSelected = info.data.consumeGraph
+                }
+            },
+            dataType: "json"
+        })
+    }
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
+        // console.log(obj);
         this.consumeGraphType = obj.consumeGraphType || 0
         this.consumeGraphID = obj.consumeGraphID
         var _this = this
@@ -157,12 +201,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         if(this.selected !== 2) {
             // this.topoGraphs = null;
             let ngthis = this;
-            let pageNum
-            if(this.selected == 1) {
-                pageNum = 8;
-            }else {
-                pageNum = 7;
-            }
+            let pageNum =10000;
+            // if(this.selected == 1) {
+            //     pageNum = 8;
+            // }else {
+            //     pageNum = 7;
+            // }
             this.loadingList = 0
             $.ajax({
                 type: 'POST',
@@ -197,6 +241,139 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             
         }
         console.log(this.topoGraphs);
+    }
+
+    //根据类型显示列表
+    getConsumeGraphListByType(level: number,type: number){
+        if(this.selected !== 2) {
+            // this.topoGraphs = null;
+            let ngthis = this;
+            let pageNum = 10000;
+            
+            this.loadingList = 0
+            $.ajax({
+                type: 'POST',
+                async:false,
+                xhrFields:{withCredentials:true},
+                url: config.webServer+'consumeGraph/getConsumeGraphList.do',
+                data: {"pageNum":ngthis.currentPage,"consumeGraphType": type,"level":level,"isDeleted":ngthis.deleted,"pageSize":pageNum },
+                success: function (data:any) {
+                        console.log("ajax",level,type);
+                        ngthis.delayShow = true;
+                        ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
+                        ngthis.totalNumber = data.data.resultCount;
+                        ngthis.topoGraphs = data.data.resultSet;
+                        if(ngthis.topoGraphs.length == 0) {
+                            toastr["warning"]("搜索结果不存在","消费管理-我的视图");
+                        }
+                },
+                complete: function() {
+                   ngthis.loadingList = 1;
+                    if($(".topo-pic-box").length > 0) {
+                        this.width = $(".topo-pic-box").height();
+                    }
+                },
+                dataType: 'json'
+            });
+        }else {
+            if(this.whichSel == 2) {
+                let id = +localStorage.getItem("groupID");
+               
+                this.getGroupConsumeList(id);
+            }else {
+                this.getMaintainGroupList();
+            }
+            
+        }
+        console.log(this.topoGraphs);
+    }
+
+    // 新增拓扑图信息,先获取id，后展开初始页面，
+    openNewgraph(consumeGraphType: number) {
+        let self = this;
+        let url:string, data: any;
+        url = config.webServer+'consumeGraph/addConsumeGraph.do';
+        data = { "consumeGraphType": consumeGraphType};
+        $.ajax({
+            // async: false,
+            type: 'POST',
+            xhrFields:{withCredentials:true},
+            url: url,
+            data: data,
+            success: function (data:any) {
+                console.log(data);
+                if(data.code=='000000'){
+                    if(this.consumeGraphID){
+                        // self.type = 'new';
+                        self.topoGraphSelected = data.data;
+                    }
+                    // console.log("创建新视图");
+                    //传回id,展开视图
+                    console.log(data.data);
+                    console.log(self.topoGraphSelected);
+                    // self.type = 'edit';
+                    self.shownewTopo(data.data);
+                    
+                                       
+                }else{
+                    console.log("创建失败");
+                    console.log(data.message);
+                }
+            },
+            dataType: 'json'
+        });
+        // this.showTopoDetail(this.topoGraphSelected);
+    }
+
+    // 修改topoGraph message
+    saveNewTopology() {
+        this.topoDiscription = this.topoDiscription || "";
+        if(!this.topoName || this.topoName.trim() == "") {
+            this.isSubmit = 1;
+        }
+        else {
+            this.isSubmit = 0;
+        }
+        let consumeGraphType = this.consumeGraphType;
+        if(this.isSubmit == 0) {
+            document.getElementById("top_close").click();
+            let url:string, data:any;
+            let labelString: string = "";
+            for(let i = 0; i < this.currentLable.length; i++) {
+                if(i == 0) {
+                    labelString += this.currentLable[0].labelName;
+                }else {
+                    labelString += "," + this.currentLable[i].labelName
+                }
+               
+            }
+            url = config.webServer+'consumeGraph/modifyConsumeGraph.do';
+            data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription,"label":labelString};
+            console.log(this.consumeGraphID);
+            this.consumeGraphID = null;
+            $.ajax({
+                type: 'POST',
+                xhrFields:{withCredentials:true},
+                url: url,
+                data: data,
+                success: function (data:any) {
+                    if(data.code=='000000'){
+                        if(this.consumeGraphID){
+                            this.type = 'new';
+                            this.topoGraphSelected = data.data;
+                        }
+                        // this.getConsumeGraphList();
+                        // alert("保存成功！")  
+                        console.log("bbab");  
+                        swal("保存成功", "请继续操作！", "success")                    
+                    }else{
+                        swal("保存失败", data.message, "error")
+                    }
+                    this.currentLable = []
+                },
+                dataType: 'json'
+            });
+        }
     }
 
     //新增一条拓扑图信息
@@ -251,7 +428,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             ngthis.topoGraphSelected = data.data;
                         }
                         ngthis.getConsumeGraphList();
+                        //ngthis.getConsumeGraphListByType(3,ngthis.selectedtopoType);
                         // alert("保存成功！")    
+                        console.log("bab");
                         swal("保存成功", "请继续操作！", "success")                    
                     }else{
                         swal("保存失败", data.message, "error")
@@ -264,18 +443,57 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     //切换tab
-    showOrNot(state: number) {
+    // showOrNot(state: number) {
+    //     this.delayShow = false;
+    //     this.currentPage = 1;
+    //     this.selected = state;
+    //     this.level = state;
+    //     if(state !== 2) {
+    //         this.whichSel = 1;
+    //     }
+    //     this.loadingFun();
+    //     this.getConsumeGraphList();
+    // }
+
+    showOrNot(state:number) {
         this.delayShow = false;
         this.currentPage = 1;
         this.selected = state;
         this.level = state;
+        this.currentType = state;
+        this.selectedtopoType = 10;
         if(state !== 2) {
             this.whichSel = 1;
         }
         this.loadingFun();
         this.getConsumeGraphList();
     }
-   
+
+    //   根据选择场景切换tab
+    showType(type: number) {
+       this.delayShow = false;
+       this.loadingFun();
+       //this.getConsumeGraphList(type);
+      //  let currentType = this.currentType || 1;
+       this.consumeGraphType = type;
+       this.selectedtopoType = type;
+       console.log(this.selected);
+       console.log(this.selectedtopoType);
+       this.getConsumeGraphListByType(this.selected, this.selectedtopoType);
+       switch(this.selected){
+            case 1:
+                console.log("消费广场下");
+                break;
+            case 2:
+                console.log("小组下");
+                break;
+            case 3:
+                console.log("我的视图");
+                break;
+            default:
+                console.log("未选择类型");
+       }
+   }
 
     //点击编辑按钮
     editTopology(){
@@ -302,6 +520,15 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         //         swal("保存成功", "请继续操作！", "success")
         //     }
         // })
+        
+        if(this.topoName =='' || this.topoName.trim() == ''){
+            this.resertAdding('1', null );
+            console.log("新加的")
+            $('#addTopoModal').modal('show');
+        }
+        else {
+            console.log("不弹出了");
+        }
     }
 
     //取消保存
@@ -312,7 +539,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         if(this.selected == 2) {
             this.intoConumeList(this.thisGroupID, 1)
         }else {
-            this.getConsumeGraphList();
+            console.log("cancelSaveTopo");
+            // this.getConsumeGraphList();
+            this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
         }
         
     }
@@ -364,9 +593,11 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     pageChange(event:any){
+        console.log("pageChange");
         if(this.currentPage!=event){
             this.currentPage = event;
-            this.getConsumeGraphList();
+            //this.getConsumeGraphList();
+            this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
         }
         
     }
@@ -648,6 +879,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     goback() {
         this.whichSel = 1;
         this.currentPage = +localStorage.getItem("pageCur");
+        console.log(this.selected,this.selectedtopoType);
         // this.CmdbService.moduleNodeInfo.unsubscribe()
         // this.getMaintainGroupList()
     }

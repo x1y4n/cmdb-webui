@@ -52,3 +52,18 @@
 .no-search {
     border: none;
 }
+
+.smaller-font {
+    font-size: 14px;
+    color: #FFFFFF;
+    letter-spacing: 0.23px;
+}
+
+.nav-item-gap-smaller {
+    margin-bottom: -5px;
+}
+
+.icon-18 {
+    height:18px;
+    width:18px;
+}

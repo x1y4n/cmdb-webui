@@ -1,9 +1,9 @@
 <!--初始化-->
-<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="margin-bottom:0px;float: right;width: 72%;margin-right: 24px;box-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px 0px;background-color:  white">
+<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="margin-bottom:0px;float: right;width: 78%;margin-right: 24px;box-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px 0px;background-color:  white">
 </div>
 
-<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float: right;width: 72%;margin-right: 24px;">
-    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);margin-bottom: 24px;background-color:  #ffffff;">
+<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float: right;width: 78%;margin-right: 24px;">
+    <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);margin-bottom: 24px;background-color:  #ffffff; margin-left: -25px;">
         <ul class="nav nav-tabs">
             <li [ngClass]="{'active':show==1}">
                 <a href="#" [ngClass]="{'active':show==1}" data-toggle="tab" (click)=showOrNot(1)> 模型属性定义 </a>
@@ -16,7 +16,7 @@
             </li>
         </ul>
     </div>
-    <div class="tab-content" [style.height.px]="tabHeight">
+    <div class="tab-content" [style.height.px]="tabHeight+10" style="margin-top: -15px; margin-left: -25px;">
         <!--属性定义-->
         <div *ngIf='show==1' class="portlet scroll-style" id="tab_1" style="margin-bottom:0px;height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
             <div class="portlet-title">
@@ -45,7 +45,7 @@
                     </div>
                 </div>
             </div>
-            <div *ngIf="!loadingList" style="height:72%;width:61.5%;position:absolute;text-align:center;">
+            <div *ngIf="!loadingList" style="height:78%;width:61.5%;position:absolute;text-align:center;">
                 <i class="fa fa-spinner fa-spin fa-4x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
             </div>
             <div class="portlet-body" style="padding:0px">
@@ -193,7 +193,7 @@
             <div class="portlet-title">
                 <form>
                     <div class="input-group input-group-sm" style="border:none;width: 43%;margin-top: 8px;margin-left: 28px;float:  left;">
-                        <input name="insKeyword" maxlength="20" [(ngModel)]='insKeyword' (keyup)='sechIns($event)' type="text" class="form-control input-circle-left"
+                        <input name="insKeyword" maxlength="40" [(ngModel)]='insKeyword' (keyup)='sechIns($event)' type="text" class="form-control input-circle-left"
                             (keyup.enter)='getmoduleInstanceKeyEnter()' style="background-color:#ffffff;color:#a2a2a2" [placeholder]="'请输入'+curModuleName+'关键字'">
                         <span class="input-group-addon input-circle-right">
                             <i class="icon-magnifier" (click)='getmoduleInstanceKeyEnter()' style="color:#a2a2a2"></i>
@@ -241,10 +241,10 @@
                     </div>
                 </div>
             </div>
-            <div *ngIf="!loadingList" style="height:72%;width:61.5%;position:absolute;text-align:center;">
+            <div *ngIf="!loadingList" style="height:78%;width:61.5%;position:absolute;text-align:center;">
                 <i class="fa fa-spinner fa-spin fa-4x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
             </div>
-            <div class="portlet-body" style="padding:0px;height: 79%;">
+            <div class="portlet-body" style="padding:0px;height: 85%;">
                 <div class="table-scrollable scroll-style" style="border:none;height:  99%;overflow-y:  auto;">
                     <table style="text-align:center" class="table table-hover">
                         <thead>
@@ -262,7 +262,7 @@
                         </thead>
                         <tbody *ngIf="loadingList">
                             <!--<ng-container *ngFor='let name of this.moduleInstanceName'>-->
-                            <tr *ngFor='let i = index;let cont of this.moduleInstance' style="cursor:pointer" (dblclick)="editInstance(cont)">
+                            <tr *ngFor='let i = index;let cont of this.moduleInstance' style="cursor:pointer" (dblclick)="editInstance(cont,i)" [ngStyle]="{'color':i == clickedNum ? 'red' : ''}">
                                 <!-- <td style="min-width:64px"> -->
                                 <!-- <img style="cursor:pointer;zoom: 45%" (click)="editInstance(cont)" data-toggle="modal" data-target="#NewOrEditModalInstance"
                                         src="../../../../../src/assets/img/lm/ic_create_48px.png"> -->
@@ -385,7 +385,7 @@
                                             <!-- 下拉菜单  -->
                                             <div class="opt-float" *ngIf='showOption&&rowInd==i'>
                                                 <div style="text-indent: 2%">
-                                                    <span style="font-size:16px">请输入下拉菜单设置值： </span>
+                                                    <span style="font-size:12px">请输入下拉菜单设置值： </span>
                                                     <input style="width:150px;" placeholder="按回车添加" type="text" name="optionName" [(ngModel)]='options' (keyup.enter)='addOptRow()'
                                                         required="required" />
                                                     <!--<i style="cursor:pointer;color:#0077D2;margin-left: 10px;display:inline" class="glyphicon glyphicon-ok"></i>-->
@@ -402,7 +402,7 @@
                                             <!--引用-->
                                             <!-- <div class="ref-float" *ngIf='true'> -->
                                             <div class="ref-float" *ngIf='showReference&&rowInd==i'>
-                                                <span style="font-size:16px;position:relative;top: 5px;">请选择引用的模型： </span>
+                                                <span style="font-size:12px;position:relative;top: 5px;">请选择引用的模型： </span>
                                                 <select [disabled]="row.ralationshipID!==null&&row.ralationshipID!==undefined" class="input-inline" style="height: 30px;width: 180px;margin-top: 6px;" name="referenceName" (change)='chooseRef() '
                                                     [(ngModel)]='attrModuleSel[optionName] '>
                                                     <option *ngFor='let info of allModuleInfo[optionName] ' [value]='info.ModuleID '>{{info.ModuleName}}</option>
@@ -459,7 +459,7 @@
     <div class="modal fade" id="editAttrGroup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="width:600px;height:560px">
-                <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <div class="modal-header" style="color:#ffffff;background-color:#0077D2; height: 50px;">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -522,7 +522,7 @@
     <div class="modal fade" id="editRelaGroup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document">
             <div class="modal-content" style="width:600px;height:560px">
-                <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <div class="modal-header" style="color:#ffffff;background-color:#0077D2; height: 50px;">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -583,39 +583,42 @@
 
     <!--新建关系-->
     <div class="modal fade" id="newRelaModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog" role="document" style="width: 450px">
             <div class="modal-content">
-                <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
+                <div class="modal-header" style="color:#ffffff;background-color:#0077D2; height: 50px;">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                     <h4 class="modal-title" id="myModalLabel">新建模型关系</h4>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body" style="width: 450px; padding-bottom: 0;">
                     <div class="table-scrollable" style="overflow-x:hidden;border:none">
                         <table class="table table-hover" style="border:none">
                             <tbody>
                                 <tr>
                                     <td>
-                                        <div class="input-group" style="width:500px">
-                                            <span class="modal-span-left"> 模型关系：</span>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                        <div class="input-group" style="width:450px">
+                                            <div class="modal-span-left">
+                                                <span style="float: right;padding-right: 10px;">模型关系：</span>
+                                            </div>
+                                            <!-- <span class="modal-span-left"> 模型关系：</span> -->
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 12px;margin-left: -55px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 一对多
-                                                <input type="radio" style='width: 30px;display: inline-block;margin-left: -2px;margin-top:10px' (change)="changeSel()" [(ngModel)]='newRelaData.limitCodition '
+                                                <input type="radio" style='width: 8px;display: inline-block;margin-left: -2px;margin-top:10px' (change)="changeSel()" [(ngModel)]='newRelaData.limitCodition '
                                                     name="limitCodition" [value]="1" />
                                                 <span></span>
                                             </label>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 12px;margin-left: 8px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 一对一
                                                 <input type="radio" [(ngModel)]='newRelaData.limitCodition ' name="limitCodition" (change)="changeSel()" [value]="0" [checked]="checked" />
                                                 <span></span>
                                             </label>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 12px;margin-left: 8px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 多对多
                                                 <input type="radio" [(ngModel)]='newRelaData.limitCodition ' (change)="changeSel()" name="limitCodition" [value]="3" />
                                                 <span></span>
                                             </label>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 12px;margin-left: 8px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 多对一
                                                 <input type="radio" [(ngModel)]='newRelaData.limitCodition ' (change)="changeSel()" name="limitCodition" [value]="2" />
                                                 <span></span>
@@ -623,27 +626,30 @@
                                         </div>
                                     </td>
                                 </tr>
-                                <tr>
+                                <!-- <tr>
                                     <td>
                                         <div class="input-group" style="float:right;margin-right: 132px;">
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  0px;"> 系统内置
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 12px;margin-left: 10px;margin-bottom:  0px;"> 系统内置
                                                 <input [disabled]="isSuperAdmin=='false'" type="radio" name="isSystemDefined" [(ngModel)]='newRelaData.isSystemDefined '
                                                     value='true' />
                                                 <span></span>
                                             </label>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 120px;margin-bottom:  0px;"> 非系统内置
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 12px; margin-left: 120px;margin-bottom:  0px;"> 非系统内置
                                                 <input [disabled]="isSuperAdmin=='false'" type="radio" name="isSystemDefined" [(ngModel)]='newRelaData.isSystemDefined '
                                                     [checked]="checked" value='false' />
                                                 <span></span>
                                             </label>
                                         </div>
                                     </td>
-                                </tr>
+                                </tr> -->
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="modal-span-left">上下层关系：</span>
-                                            <select style="padding-left: 22px" class="form-control input-inline input-right" [(ngModel)]='newRelaData.ralationshipLevel '
+                                            <div class="modal-span-left">
+                                                <span style="float: right;padding-right: 10px;">上下层关系：</span>
+                                            </div>
+                                            
+                                            <select style="padding-left: 22px; font-size: 12px; width:250px;" class="form-control input-inline input-right" [(ngModel)]='newRelaData.ralationshipLevel '
                                                 name="ralationshipType">
                                                 <option value="0"> 上层模型 </option>
                                                 <option value="1"> 下层模型 </option>
@@ -654,8 +660,11 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="modal-span-left">关系分组：</span>
-                                            <select style="padding-left: 22px" class="form-control input-inline input-right" [(ngModel)]='newRelaData.ralationshipGroupID '
+                                            <div class="modal-span-left">
+                                                <span style="float: right;padding-right: 10px;">关系分组：</span>
+                                            </div>
+                                            <!-- <span class="modal-span-left">关系分组：</span> -->
+                                            <select style="padding-left: 22px; font-size: 12px; width:250px;" class="form-control input-inline input-right" [(ngModel)]='newRelaData.ralationshipGroupID '
                                                 name="ralationshipGroupName">
                                                 <option *ngFor='let relaGp of allRelaGroup ' [value]="relaGp.ralationshipGroupID"> {{relaGp.ralationshipGroupName}}</option>
                                             </select>
@@ -665,8 +674,11 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="modal-span-left">关系类型：</span>
-                                            <select style="padding-left: 22px" class="form-control input-inline input-right" [(ngModel)]='newRelaData.ralationshipTypeID '
+                                            <div class="modal-span-left">
+                                                <span style="float: right;padding-right: 10px;">关系类型：</span>
+                                            </div>
+                                            <!-- <span class="modal-span-left">关系类型：</span> -->
+                                            <select style="padding-left: 22px; font-size:12px; width:250px;" class="form-control input-inline input-right" [(ngModel)]='newRelaData.ralationshipTypeID '
                                                 name="ralationshipType">
                                                 <option *ngFor='let rela of allRelaData ' [value]="rela.ralationshipTypeID"> {{rela.ralationshipTypeName}} </option>
                                             </select>
@@ -676,9 +688,12 @@
                                 <tr>
                                     <td>
                                         <div class="input-group">
-                                            <span class="modal-span-left">关系模型名称：</span>
+                                            <div class="modal-span-left">
+                                                <span style="float: right;padding-right: 10px;">关系模型名称：</span>
+                                            </div>
+                                            <!-- <span class="modal-span-left">关系模型名称：</span> -->
                                             <div style="position:fixed;height:42px;z-index:9999">
-                                                <single-search [textPosition]="'-100px'" [width]="'420px'" [data]='allModule' [tit]="'请选择模型'" [param2]="'moduleID'" [doFlag]='doFlag'
+                                                <single-search style="font-size:12px; width:250px;" [textPosition]="'-100px'" [data]='allModule' [tit]="'请选择模型'" [param2]="'moduleID'" [doFlag]='doFlag'
                                                     [selectedDate]='newRelaData.ralationshipModuleID' [param1]="'moduleName'"
                                                     (dataSubmit)='newRelaData.ralationshipModuleID=$event'></single-search>
                                             </div>
@@ -686,16 +701,19 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                   <td>
+                                   <td style="padding-bottom: 0;">
                                         <div class="input-group">
-                                            <span class="modal-span-left">是否引用属性：</span>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                            <div class="modal-span-left">
+                                                <span style="float: right;padding-right: 10px;">是否引用属性：</span>
+                                            </div>
+                                            <!-- <span class="modal-span-left">是否引用属性：</span> -->
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 12px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 是
                                                 <input type="radio" name="isReferenceAttr" [(ngModel)]="isReferenceAttr" [value]="true" 
                                                     [disabled]="newRelaData.limitCodition==3||newRelaData.limitCodition==1" />
                                                 <span></span>
                                             </label>
-                                            <label class="mt-radio mt-radio-outline" style="font-size: 16px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                                            <label class="mt-radio mt-radio-outline" style="font-size: 12px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
                                                 否
                                                 <input type="radio" name="isReferenceAttr" [(ngModel)]="isReferenceAttr" [value]="false" [checked]="checked" />
                                                 <span></span>
@@ -742,11 +760,11 @@
                         <!-- 基础属性 -->
                         <details class="modal-div " open>
                             <summary style="padding-left:10px;height: 38px;background-color:#fafafa;">
-                                <span style="line-height:34px;font-size: medium; ">基础属性</span>
+                                <span style="line-height:34px;font-size: 12px; ">基础属性</span>
                             </summary>
                             <ng-container *ngFor='let row of this.data '>
                                 <ng-container [ngSwitch]="row.attributesGroupName">
-                                    <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
+                                    <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }" style="font-size: 12px; ">
                                         <span *ngSwitchCase="'基础属性'" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '722px ' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                             style="float:left">
                                             <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
@@ -789,11 +807,11 @@
                                                     cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
                                                 <!-- 布尔 -->
                                                 <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px;position:  relative;top: 6px;">
-                                                    <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 是
+                                                    <label class="mt-radio mt-radio-outline" style="font-size: 12px"> 是
                                                         <input value='是' [(ngModel)]='editModuleIns[row.instanceColumnName] ' type='radio' [name]="row.instanceColumnName" />
                                                         <span></span>
                                                     </label>
-                                                    <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 否
+                                                    <label class="mt-radio mt-radio-outline" style="font-size: 12px"> 否
                                                         <input type='radio' value='否' style='width: 30px;display: inline-block;margin-left:-2px;margin-top: 10px; ' [name]="row.instanceColumnName"
                                                             [(ngModel)]='editModuleIns[row.instanceColumnName] ' />
                                                         <span></span>
@@ -809,12 +827,12 @@
                         <!-- 基础关系 -->
                         <details style="border-bottom: #eee 1px solid;background-color:#fafafa;width: 99%;" class="modal-div" open>
                             <summary style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;">
-                                <span style="line-height:34px;font-size: medium;">基础关系</span>
+                                <span style="line-height:34px;font-size: 12px;">基础关系</span>
                             </summary>
                             <ng-container *ngFor='let relaTab of allRelaGroup '>
                                 <ng-container *ngIf='relaTab.ralationshipGroupName=="基础关系"'>
                                     <div *ngFor='let info of allInfo;let i=index '>
-                                        <div style="width:100%;overflow: visible;margin-left: 3px;" *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
+                                        <div style="width:100%;overflow: visible;margin-left: 3px; font-size: 12px;" *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
                                             <sel-table [data]='info' [selectedInstanceID]="editModuleIns['instanceID']" [isRelationShipEditable]=true (insChange)='clickInsInfo($event)'
                                                 (dataSubmit)='getRelaData($event) '></sel-table>
                                         </div>
@@ -827,11 +845,11 @@
                             <details *ngIf='gp.attributesGroupName!="基础属性"' style="border-bottom: #eee 1px solid;background-color:#fafafa;width: 99%;"
                                 class="modal-div" open>
                                 <summary style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;">
-                                    <span style="line-height:34px;font-size: medium;">{{gp.attributesGroupName}}</span>
+                                    <span style="line-height:34px;font-size: 12px;">{{gp.attributesGroupName}}</span>
                                 </summary>
                                 <ng-container *ngFor='let row of this.data '>
                                     <ng-container [ngSwitch]="row.attributesGroupName">
-                                        <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }" *ngSwitchCase="gp.attributesGroupName">
+                                        <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }" *ngSwitchCase="gp.attributesGroupName" style="font-size: 12px; ">
                                             <span [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '722px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                 style="float:left">
                                                 <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
@@ -875,11 +893,11 @@
                                                         cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
                                                     <!-- 布尔 -->
                                                     <span *ngSwitchCase="'BOOLEAN'" style="width: 164px;display: inline-block;padding-left: 20px;position:  relative;top: 6px;">
-                                                        <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 是
+                                                        <label class="mt-radio mt-radio-outline" style="font-size: 12px"> 是
                                                             <input value='是' [(ngModel)]='editModuleIns[row.instanceColumnName] ' type='radio' [name]="row.instanceColumnName" />
                                                             <span></span>
                                                         </label>
-                                                        <label class="mt-radio mt-radio-outline" style="font-size: 16px"> 否
+                                                        <label class="mt-radio mt-radio-outline" style="font-size: 12px"> 否
                                                             <input type='radio' value='否' style='width: 30px;display: inline-block;margin-left:-2px;margin-top: 10px; ' [name]="row.instanceColumnName"
                                                                 [(ngModel)]='editModuleIns[row.instanceColumnName] ' />
                                                             <span></span>
@@ -938,11 +956,11 @@
             <div>
                 <button style="float:right;margin: 10px;" type="button" class="template-btn" (click)='backIns() '> 返回 </button>
             </div>
-            <span (click)='newModInsFlag=1 ' [ngClass]="{'selRelaIns ':newModInsFlag==1}" style="font-size: medium;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px">
+            <span (click)='newModInsFlag=1 ' [ngClass]="{'selRelaIns ':newModInsFlag==1}" style="font-size: 12px;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px">
                 基本属性 </span>
             <ng-container *ngFor='let relaTab of allRelaGroup '>
                 <span *ngIf='relaTab.ralationshipGroupName!="基础关系"' (click)='newModInsFlag=relaTab.ralationshipGroupID' [ngClass]="{'selRelaIns ':newModInsFlag==relaTab.ralationshipGroupID}"
-                    style="font-weight: 600;font-size: medium;cursor:pointer;display:inline-block;padding:8px;margin-right:10px"
+                    style="font-weight: 600;font-size: 12px;cursor:pointer;display:inline-block;padding:8px;margin-right:10px"
                     [title]='relaTab.ralationshipGroupName '> {{relaTab.ralationshipGroupName}}</span>
             </ng-container>
         </div>
@@ -952,11 +970,11 @@
                 <ng-container *ngFor='let group of attrGroup '>
                     <details *ngIf='group.attributesGroupName=="基础属性"' class="modal-div" open>
                         <summary style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;">
-                            <span style="line-height:34px;font-size: medium;">基础属性</span>
+                            <span style="line-height:34px;font-size: 12px;">基础属性</span>
                         </summary>
                         <ng-container *ngFor='let row of nextAttrData '>
                             <ng-container [ngSwitch]="row.attributesGroupName">
-                                <div class="attr-div" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '820px ' :row.attributesType === 'TEXT' ? '820px':'410px' }"
+                                <div class="attr-div" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '820px ' :row.attributesType === 'TEXT' ? '820px':'410px' }" style="font-size: 12px; "
                                     *ngSwitchCase="'基础属性'">
                                     <span class="attr-span-left">{{row.attributesName}}:</span>
                                     <span class="attr-span-right" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '650px ' :row.attributesType === 'TEXT' ? '650px':'250px' }"
@@ -972,7 +990,7 @@
                 <ng-container *ngFor='let relaTab of allRelaGroup '>
                     <details class="modal-div" *ngIf='relaTab.ralationshipGroupName=="基础关系"' open>
                         <summary style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;">
-                            <span style="line-height:34px;font-size: medium;">基础关系</span>
+                            <span style="line-height:34px;font-size: 12px;">基础关系</span>
                         </summary>
                         <div class="detail-modal">
                             <ng-container *ngFor='let rela of InsRela '>
@@ -1005,11 +1023,11 @@
                 <ng-container *ngFor='let group of attrGroup '>
                     <details *ngIf='group.attributesGroupName!="基础属性"' class="modal-div" open>
                         <summary style="padding-left:10px;height: 38px;border-bottom: #eee 1px solid;;background-color:#fafafa;">
-                            <span style="line-height:34px;font-size: medium;">{{group.attributesGroupName}}</span>
+                            <span style="line-height:34px;font-size: 12px;">{{group.attributesGroupName}}</span>
                         </summary>
                         <ng-container *ngFor='let row of nextAttrData '>
                             <ng-container [ngSwitch]="row.attributesGroupName">
-                                <div class="attr-div" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '820px' :row.attributesType === 'TEXT' ? '820px':'410px' }"
+                                <div class="attr-div" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '820px' :row.attributesType === 'TEXT' ? '820px':'410px' }" style="font-size: 12px; "
                                     *ngSwitchCase="group.attributesGroupName">
                                     <span class="attr-span-left">{{row.attributesName}}:</span>
                                     <span class="attr-span-right" [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '650px' :row.attributesType === 'TEXT' ? '650px':'250px' }"

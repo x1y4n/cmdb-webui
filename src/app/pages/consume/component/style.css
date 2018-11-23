@@ -222,3 +222,57 @@ summary {
 .direction-right:hover {
     opacity: 1
 }
+
+.li-group {
+    
+    padding-top: 5px;
+    padding-bottom: 5px;
+    margin: auto;
+}
+
+.left-nav {
+    height: 100%;
+    width: 15%;
+    background-color: #fff;
+    margin-top: 4.5%;
+    position: fixed;
+}
+
+a.nav {
+    border: none;
+    /* width: 100%; */
+    background: inherit;
+    font-size: 12px;
+    text-align: center;
+    padding-bottom: 5px
+}
+
+a.nav span:focus{
+    border-bottom: 2px solid  #36c6d3;
+}
+
+a.nav.active span{
+    border-bottom: 2px solid #36c6d3;
+    outline: none;
+
+}
+
+ul {
+    padding-inline-start: 0;
+}
+
+li.nav {
+    padding: 5px 0;
+    margin: 5px 0;
+}
+
+.nav-bg {
+    text-align: center;
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+li.nav-bg.active{
+    background-color: rgba(208, 208, 208, 0.25)
+}
+

@@ -21,6 +21,11 @@
     top: -2px
 }
 
+.input-inline {
+    font-size: 12px;
+    height: 30px;
+}
+
 #mainM li a{
     cursor: pointer;
     list-style: none;
@@ -57,12 +62,20 @@
     background-color: #bebebe;
 }
 
+table td {
+    font-size: 12px;
+}
+.table thead tr th {
+    font-size: 12px;
+}
+
 th {
-    text-align: center
+    text-align: center;
+    font-size: 2px;
 }
 
 td {
-    min-width: 100px;
+    min-width: 50px;
     /* max-width: 100px; */
     text-align: center;
     word-break: keep-all;
@@ -83,9 +96,10 @@ td {
 /* 高级查询input */
 
 .search-input {
-    height: 28px;
+    height: 25px;
     padding-right: 0px;
     padding-left: 4px;
+    font-size: 12px;
 }
 
 .btn-a:hover{

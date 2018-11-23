@@ -4,7 +4,7 @@
     border-left: 2px solid #0077D2;
     text-indent: 5px;
     font-weight: 500;
-    font-size: medium;
+    font-size: 12px;
     padding-left: 8px;
     margin-left: 10px;
     margin-top: 10px;
@@ -16,7 +16,7 @@
     letter-spacing: 0.29px;
     text-indent: 5px;
     font-weight: 500;
-    font-size: medium;
+    font-size: 12px;
     padding-left: 8px;
     margin-left: 10px;
     height: 43px;
@@ -86,4 +86,8 @@
     top: -2px;
     right: 0px;
     border: 1px rgba(45, 122, 255, 0.24) solid;
+}
+
+.title {
+    font-size: 12px;
 }

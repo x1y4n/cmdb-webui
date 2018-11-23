@@ -1,6 +1,6 @@
 <div style="height:100%;background-color:#fff;">
     <div style="height:57px;padding:13px 24px;">
-        <input type="text" class="input-control" (keyup.enter)="getFindList()" placeholder="请输入搜索关键字">
+        <input type="text" class="input-control" (keyup.enter)="getFindList()" placeholder="请输入搜索关键字" style="font-size:12px;">
         <button class="high-search" (click)="getFindList()">
             <img src="../../../../assets/img/ic_search_black_24px.png" alt="">
         </button>
@@ -13,30 +13,30 @@
         <thead>
             <tr style="background-color:#f9f9f9">
                
-                <th class="col-md-1">序号</th>
-                <th class="col-md-1">模型名称</th>
-                <th class="col-md-2">实例名称</th>
-                <th  class="col-md-2">所属维护组</th>
-                <th class="col-md-1">状态</th>
-                <th class="col-md-2">时间</th>
-                <th class="col-md-1">操作</th>
-                <th class="col-md-1">发现详情</th>
+                <th class="col-md-1" style="font-size: 12px;">序号</th>
+                <th class="col-md-1" style="font-size: 12px;">模型名称</th>
+                <th class="col-md-2" style="font-size: 12px;">实例名称</th>
+                <th  class="col-md-2" style="font-size: 12px;">所属维护组</th>
+                <th class="col-md-1" style="font-size: 12px;">状态</th>
+                <th class="col-md-2" style="font-size: 12px;">时间</th>
+                <th class="col-md-1" style="font-size: 12px;">操作</th>
+                <th class="col-md-1" style="font-size: 12px;">发现详情</th>
                 
             </tr>
         </thead>
         <tbody>
             <tr *ngFor="let item of getAutoFindList, let i = index">
-                <td>{{(i+1)+(currentPage-1)*pageSize}}</td>
-                <td title="{{item.moduleName}}">{{item.moduleName}}</td>
-                <td title="{{item.instanceName}}">{{item.instanceName}}</td>
-                <td title="{{item.maintainGroupName}}">{{item.maintainGroupName}}</td>
-                <td title="{{item.status}}">{{item.status}}</td>
+                <td style="font-size: 12px;">{{(i+1)+(currentPage-1)*pageSize}}</td>
+                <td style="font-size: 12px;" title="{{item.moduleName}}">{{item.moduleName}}</td>
+                <td style="font-size: 12px;" title="{{item.instanceName}}">{{item.instanceName}}</td>
+                <td style="font-size: 12px;" title="{{item.maintainGroupName}}">{{item.maintainGroupName}}</td>
+                <td style="font-size: 12px;" title="{{item.status}}">{{item.status}}</td>
                 <!-- <td>
                     <span class="label">
                         标签1
                     </span>
                 </td> -->
-                <td title="{{item.time}}">{{item.time}}</td>
+                <td style="font-size: 12px;" title="{{item.time}}">{{item.time}}</td>
                 <td>
                     <button class="edit-btn" (click)="comfirmClo(1, item.id)">确认</button>
                     <button class="delete-btn" (click)="comfirmClo(0, item.id)">拒绝</button>
@@ -47,7 +47,7 @@
                         <div style="width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
                         <div [style.bottom.px]="i==6?-44:-44*(6-i)" (click)="flag=false" style="width:740px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
                           <div style="width:100%;height:44px;background-color:#0077D2">
-                            <a href="javascript:;" class="pull-left auto-find-instance-name" style="height:100%;display:block;color:white;font-size:16px;line-height:44px;padding-left:24px;">{{item.instanceName}}</a>
+                            <a href="javascript:;" class="pull-left auto-find-instance-name" style="height:100%;display:block;color:white;font-size:12px;line-height:44px;padding-left:24px;">{{item.instanceName}}</a>
                           </div>
                           <div style="height:514px;overflow:auto">
                             <table class="table table-hover table-content" style="margin:0;">
