@@ -25,7 +25,7 @@
                         <span [innerHTML]='res.moduleName | html'></span>
                     </a>
                 </h4>
-                <ul style="padding:0">
+                <ul style="padding:0; font-size: 12px;">
                     <li class='inner-li' *ngFor='let keys of res|keysPipe'>
                         <ng-container *ngIf="keys=='moduleName'">
                             模型名称:

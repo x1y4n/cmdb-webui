@@ -28,7 +28,7 @@
                     <ng-container *ngIf='newModInsFlag==1'>
                         <ng-container *ngFor="let gp of attrGroup">
                             <details open *ngIf="gp.attributesGroupName=='基础属性'" style="margin-bottom: 0px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
-                                <summary (click)="sildeDown()" style="font-size: medium;outline: none" class="legends">基础属性</summary>
+                                <summary (click)="sildeDown()" style="font-size: 12px;outline: none" class="legends">基础属性</summary>
                                 <div *ngIf='isCurrentInstance && gp.editable && isEdit' style="padding-bottom:10px;">
                                     <ng-container *ngFor='let row of this.data'>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
@@ -50,7 +50,7 @@
                                                         <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' *ngSwitchCase="'DATE'"
                                                             type='date' [name]="row.attributesName" />
                                                         <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
-                                                            style="width: 585px;position: relative;top: -2px;float: left;" type='text'
+                                                            style="width: 585px;position: relative;top: -2px;float: left;     font-size: 12px;" type='text'
                                                             [name]="row.attributesName" />
 
                                                         <ng-container *ngSwitchCase="'OPTION'">
@@ -103,7 +103,7 @@
                                                         <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
                                                             *ngSwitchCase="'DATE'" type='date' [name]="row.attributesName" />
                                                         <input disabled='disabled' class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000"
-                                                            *ngSwitchCase="'LONGSTRING'" style="width: 585px;position: relative;top: -2px;float: left;"
+                                                            *ngSwitchCase="'LONGSTRING'" style="width: 585px;position: relative;top: -2px;float: left; font-size: 12px;"
                                                             type='text' [name]="row.attributesName" />
                                                         <select disabled='disabled' *ngSwitchCase="'OPTION'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
                                                             [name]='row.attributesName'>
@@ -141,7 +141,7 @@
                             </details>
                         </ng-container>
                         <details open  style="margin-bottom: 0px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
-                            <summary style="font-size: medium;outline: none" class="legends">基础关系</summary>
+                            <summary style="font-size: 12px;outline: none" class="legends">基础关系</summary>
                             <div style="padding-bottom:20px;">
                                 <ng-container *ngFor="let relaTab of allRelaGroup">
                                     <ng-container *ngIf='relaTab.ralationshipGroupName=="基础关系"'>
@@ -162,7 +162,7 @@
                         </details>
                         <ng-container *ngFor="let gp of attrGroup">
                             <details open *ngIf="gp.attributesGroupName!=='基础属性'" style="margin-bottom: 0px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
-                                <summary style="font-size: medium;outline: none" class="legends">{{gp.attributesGroupName}}</summary>
+                                <summary style="font-size: 12px;outline: none" class="legends">{{gp.attributesGroupName}}</summary>
                                 <div *ngIf='isCurrentInstance && gp.editable && isEdit' style="padding-bottom:10px;">
                                     <ng-container *ngFor='let row of this.data'>
                                         <ng-container [ngSwitch]="row.attributesGroupName">
@@ -184,7 +184,7 @@
                                                         <input class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]' *ngSwitchCase="'DATE'"
                                                             type='date' [name]="row.attributesName" />
                                                         <input class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000" *ngSwitchCase="'LONGSTRING'"
-                                                            style="width: 585px;position: relative;top: -2px;float: left;" type='text'
+                                                            style="width: 585px;position: relative;top: -2px;float: left; font-size: 12px;" type='text'
                                                             [name]="row.attributesName" />
     
                                                         <ng-container *ngSwitchCase="'OPTION'">
@@ -238,7 +238,7 @@
                                                         <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
                                                             *ngSwitchCase="'DATE'" type='date' [name]="row.attributesName" />
                                                         <input disabled='disabled' class="form-control input-inline" [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000"
-                                                            *ngSwitchCase="'LONGSTRING'" style="width: 585px;position: relative;top: -2px;float: left;"
+                                                            *ngSwitchCase="'LONGSTRING'" style="width: 585px;position: relative;top: -2px;float: left;     font-size: 12px;"
                                                             type='text' [name]="row.attributesName" />
                                                         <select disabled='disabled' *ngSwitchCase="'OPTION'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
                                                             [name]='row.attributesName'>

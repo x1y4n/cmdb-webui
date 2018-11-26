@@ -38,6 +38,7 @@ export class ZorkTopoComponent implements OnInit {
     i:number;
 
 
+    isNew: boolean = false;
     
         
     
@@ -55,12 +56,33 @@ export class ZorkTopoComponent implements OnInit {
 
     ngOnChanges(changes: SimpleChanges) {
         this.addParamsObj();
+        console.log("onchange")
     }
 
     ngAfterViewInit() {
         this.addParamsObj()
+        console.log("afterViewInit");
         
             
+    }
+
+    clearParasObj() {
+        if(document.getElementById(this.id) != null) {
+            let element = document.getElementById(this.id);
+            let childNodes = element.childNodes;
+            let subChild = childNodes[0].childNodes;
+            console.log('sub',subChild);
+            if (childNodes != null && childNodes.length > 0) {
+                console.log(element.childNodes[0].childNodes[0]);
+                console.log(element.childNodes[0].childNodes[0].childNodes.length);   
+                element.childNodes[0].childNodes[0].removeChild(element.childNodes[0].childNodes[0].childNodes[0]);
+                
+            }
+            console.log("child",childNodes);
+            console.log( "child1",childNodes[0].childNodes);
+            console.log("clear");
+        }
+        this.isNew = false;
     }
 
     addParamsObj() {
@@ -83,6 +105,7 @@ export class ZorkTopoComponent implements OnInit {
             };
             console.log("params")
             this.topologyEditor.init(params);
+            this.isNew = true;
         }
     }
 

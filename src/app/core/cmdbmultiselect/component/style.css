@@ -12,13 +12,13 @@
     float: left; height:20px; 
     line-height:20px; 
     text-align:center; 
-    font-size: 14px; 
+    font-size: 12px; 
     /*-webkit-transform: scale(0.84,0.84); d
     transform: scale(0.84,0.84); */
     letter-spacing: 0.17px;
 }
 .removableobj {
-    font-size: 14px; 
+    font-size: 12px; 
     letter-spacing: 0.17px;
     cursor: pointer;
 }
@@ -35,7 +35,7 @@
     /*width:100%; 
     height:25px; 
     line-height:25px; */
-    font-size: 14px; 
+    font-size: 12px; 
     letter-spacing: 0.17px;
 }
 .subObjListDiv {
@@ -54,7 +54,7 @@
     padding:0;  
     margin:0; 
     list-style: none; 
-    font-size: 14px;  
+    font-size: 12px;  
     letter-spacing: 0.17px;
 }
 .subObjList-selected {
@@ -62,7 +62,7 @@
     padding:0;  
     margin:0; 
     list-style: none; 
-    font-size: 14px; 
+    font-size: 12px; 
     letter-spacing: 0.17px;
 }
 .subObjList :hover {

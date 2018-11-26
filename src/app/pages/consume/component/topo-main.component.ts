@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, AfterViewInit, AfterViewChecked, ComponentFactory, ComponentFactoryResolver, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, OnInit, Input, AfterViewInit, ComponentFactory, ComponentFactoryResolver, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
@@ -141,13 +141,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.width = (this.pageHeight * 0.45 -20 ) * 0.446
         // this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
     }    
-    
-    // ngAfterViewChecked(){
-    //     // this.loadingFun();
-    //     // this.width = (this.pageHeight * 0.45 -20 ) * 0.446
-    //     //this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
-
-    // }
 
     loadingFun() {
     }
@@ -310,9 +303,11 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     // console.log("创建新视图");
                     //传回id,展开视图
                     console.log(data.data);
-                    console.log(self.topoGraphSelected);
-                    // self.type = 'edit';
+                    // console.log(self.topoGraphSelected);
+                    //self.showTopoDetail(data.data);
+                    //  self.type = 'edit';
                     self.shownewTopo(data.data);
+                    //self.shownewTopo();
                     
                                        
                 }else{

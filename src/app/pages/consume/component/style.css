@@ -47,7 +47,7 @@ p{
     line-height: 34px;
     color: #666;
     font-weight: 400;
-    font-size: 14px;
+    font-size: 12px;
     padding: 0 28px;
     background: -webkit-linear-gradient(#f6f6f6, #eee);
     background: -moz-linear-gradient(#f6f6f6, #eee);
@@ -103,7 +103,7 @@ p{
 }
 
 .slidebar-wrapper {
-  font-size: 14px;
+  font-size: 12px;
   -webkit-transition: all .2s;
   transition: all .2s;
   width: 100%;
@@ -138,12 +138,12 @@ p{
   display: inline-block;
   width: 125px;
   text-align: right;
-  font-size: 14px
+  font-size: 12px
 }
 .attr-span-right {
   display: inline-block;
   text-indent: 5px;
-  font-size: 14px;
+  font-size: 12px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -154,7 +154,7 @@ p{
 .attr-span-right-long {
   display: inline-block;
   text-indent: 5px;
-  font-size: 14px;
+  font-size: 12px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -164,7 +164,7 @@ p{
 }
 .rela-spans {
   color: black;
-  font-size: 14px;
+  font-size: 12px;
   width: 14%;
   height: 18px;
   line-height: 17px;

@@ -3071,13 +3071,7 @@ twaver.Util.ext('TopologyEditor', Object, {
             });
     },
     refreshTree: function (instanceKeyword, tabNumber) {
-        var x = $(".navMenubox").remove();
-        if(x==true){
-            console.log("true");
-        }
-        else{
-            console.log("false");
-        }
+
         this.initTree(instanceKeyword, tabNumber);
     },
     initTree: function (instanceKeyword, tabNumber) {
@@ -3098,7 +3092,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         }
         var imgMenuHtml = '';
         // this.refreshTopology();
-        
+
         var html = "<div class=\"navMenubox\" style=\"width:100%; \">\n" +
                 "<div style=\"margin:0; height:44px; \">\n" +
                 "  <div id=\"moduleInstance\" style=\"float:left;width:50%;height:100%; background:#F2F2F2; padding:15px 0 0 0; text-align:center; font-family: 微软雅黑; font-size: 12px; letter-spacing: 0.34px; \">模型实例</div>\n" +
@@ -3133,7 +3127,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 tempHtml += "</ul>\n</li>";
             }
             html += tempHtml + "  </ul>\n</div>\n</div>";
-            
+        $("#leftPane").empty();
         $("#leftPane").append(html);
         //为每个模型添加可以拖动的图标
         for(var i=0;i<moduleList.length;i++){

@@ -95,6 +95,7 @@
     white-space: nowrap;
     margin-right: 5px;
     text-overflow: ellipsis;
+    font-size: 12px;
 }
 .input-right2{
     width: 200px;margin-left: -2px
@@ -104,7 +105,8 @@
 }
 .input-ins-right{
     width: 220px;margin-bottom:5px; 
-    top: -2px
+    top: -2px;
+    font-size:12px;
 }
 .span-input{
     margin: 8px

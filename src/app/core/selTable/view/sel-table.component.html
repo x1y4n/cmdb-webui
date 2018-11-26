@@ -33,14 +33,14 @@
         <table style="margin-top:5px;float:left" *ngIf='selectData && selectData.length>0'>
             <tbody>
                 <tr>
-                    <th *ngIf='isRelationShipEditable' style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;width:50px">操作</th>
-                    <th style="padding:5px;background-color:#ddd;font-size: small;font-weight: 400;" [ngStyle]="getStyle(th)" *ngFor='let th of allTh'>{{th}}</th>
+                    <th *ngIf='isRelationShipEditable' style="padding:5px;background-color:#ddd;font-size: 12px;font-weight: 400;width:50px">操作</th>
+                    <th style="padding:5px;background-color:#ddd;font-size: 12px;font-weight: 400;" [ngStyle]="getStyle(th)" *ngFor='let th of allTh'>{{th}}</th>
                 </tr>
                 <tr *ngFor='let sel of selectData;let i= index' (dblclick)='showDetail(sel)' style="cursor:pointer">
-                    <td *ngIf='isRelationShipEditable' style="font-size: small;">
+                    <td *ngIf='isRelationShipEditable' style="font-size: 12px;">
                         <img style="cursor:pointer;zoom: 55%" (click)='remove(i,sel)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                     </td>
-                    <td style="font-size: small;" *ngFor='let th of allTh' [ngStyle]="getStyle(th)" [title]='sel[th]'>
+                    <td style="font-size: 12px;" *ngFor='let th of allTh' [ngStyle]="getStyle(th)" [title]='sel[th]'>
                         {{sel[th]}}</td>
                 </tr>
             </tbody>

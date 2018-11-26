@@ -85,7 +85,8 @@
 }
 .input-ins-right{
     width: 220px;margin-bottom:5px; 
-    top: -2px
+    top: -2px;
+    font-size: 12px;
 }
 .span-input{
     margin: 8px
@@ -197,7 +198,7 @@
     text-align: right; 
     height: 34px; 
     line-height: 34px;
-    font-size: 14px;
+    font-size: 12px;
     letter-spacing: 0.23px;
 }
 .checkbox-normal{

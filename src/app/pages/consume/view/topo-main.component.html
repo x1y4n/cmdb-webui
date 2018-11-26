@@ -1,6 +1,6 @@
 <div *ngIf="null==topoGraphSelected" class="col-md-12" [style.height.px]="pageHeight" style="width:100%; background-color:#F0F2F5; padding-right:0;overflow-y:auto!important; margin-left: -10px;">
     <div class="col-md-12" style="margin:10px 0 10px 0 ; width:98.4%; height:45px; background-color:white;padding:0; position: fixed;">
-        <div style="margin:10px 0 0 32%;padding-top:1px; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; width: 36%; height: 50%; padding-left:15px;">
+        <div style="margin:10px 0 0 32%;padding-top:1px; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; width: 30%; height: 50%; padding-left:15px;">
             <input placeholder="请输入拓扑图名称、创建人关键字" (keyup.enter)="getConsumeGraphList()" [(ngModel)]="keywords" name="keywords" 
             style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none"/> 
             <span style="display:inline-block;height:100%"> <img src="../../../../../src/assets/img/ic_search_black_24px.png"style="width:20px; border: none" (click)="getConsumeGraphList()"></span>
@@ -94,15 +94,15 @@
                     
                         <div style="height:25%;overflow:hidden">
                             <ul class="user-message" style="padding:0 30px;height:100%;display:flex;justify-content:space-around;">
-                                <li style="width:33%">
+                                <li style="width:33%; font-size: 12px;">
                                     <img src="../../../../assets/img/ic_person_black_24px.png" alt="" title="管理员">
                                     <div>{{key.groupManagerTrueName}}</div>
                                 </li>
-                                <li style="width:33%">
+                                <li style="width:33%; font-size: 12px">
                                     <img src="../../../../assets/img/ic_visibility_black_24px.png" alt="" title="消费展示数">
                                     <div>{{key.consumeGraphCount}}</div>
                                 </li>
-                                <li style="width:33%">
+                                <li style="width:33%; font-size: 12px;">
                                     <img src="../../../../assets/img/ic_people_black_24px.png" alt="" title="成员数">
                                     <div>{{key.userList.length}}</div>
                                 </li>

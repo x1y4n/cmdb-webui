@@ -225,7 +225,7 @@
           <div class="col-md-3 modal-text ant-form-item-required">维护组名称：</div>
           <div class="col-md-9" style="padding:0;z-index:999;" (mouseleave)="showDownList(false)">
             <input placeholder="请输入维护组名称" autocomplete="off" (keyup)="filterList()" (click)="showDownList(true)" [(ngModel)]="groupName"
-              name="keyword" style="width: 310px; height: 32px; line-height: 32px;" />
+              name="keyword" style="width: 310px; height: 32px; line-height: 32px; font-size: 12px;" />
             <ul *ngIf="isShowDownList" style="padding:0;background-color:#fff;overflow-y:auto;width:310px;max-height:200px;border:1px solid #c2cad8;list-style:none;position:absolute;">
               <li class="list-select" *ngFor="let item of downOption, let i = index" (click)="selectedItem(item)" style="color:#666;padding:4px 5px;">{{item.name}}</li>
             </ul>
@@ -236,14 +236,14 @@
           <div class="col-md-9" style="padding:0;">
             <div style="width: 310px; float: left;">
               <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userListWithoutMember" [currentList]="selectManagerList"
-                (getSelectedList)="getSelectManagerList($event)" (addItem)="addItem($event)"></cmdb-multiselect>
+                (getSelectedList)="getSelectManagerList($event)" (addItem)="addItem($event)" style="font-size:12px;"></cmdb-multiselect>
             </div>
           </div>
         </div>
         <div class="row" style="margin-bottom: 10px;">
           <div class="col-md-3 modal-text">描述：</div>
           <div class="col-md-9" style="padding: 0;">
-            <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription" name="keyword" style="width: 310px; height: 100px; resize:vertical;"></textarea>
+            <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription" name="keyword" style="width: 310px; height: 100px; resize:vertical; font-size: 12px;"></textarea>
           </div>
         </div>
         <div class="row" style="margin-bottom: 10px;">
@@ -280,13 +280,13 @@
               <div>
                 <input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed" (click)="refreshMultiSelect(1)" />
               </div>
-              <div>新增实例审核</div>
+              <div style="font-size: 12px;">新增实例审核</div>
             </div>
             <div class="checkbox-normal">
               <div>
                 <input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed" (click)="refreshMultiSelect(2)" />
               </div>
-              <div>实例变更审核</div>
+              <div style="font-size: 12px;">实例变更审核</div>
             </div>
           </div>
         </div>

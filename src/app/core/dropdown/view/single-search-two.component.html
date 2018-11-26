@@ -1,12 +1,12 @@
 <div style="width:220px">
     <div (mouseleave)="fade()" (mouseover)='showX=true' style="margin-bottom: 5px;position:relative;left:115px">
         <div (click)="show()" class="contain" #c>
-            <div class="tit">{{title}}</div>
+            <div class="tit" style="font-size: 12px;">{{title}}</div>
             <!-- <div *ngIf="attributesType=='REFERENCE'" class="tit">{{title.Name}}</div> -->
             <span *ngIf='showX' (click)='empty()' class='empty-x'>×</span>
             <span class="caret"></span>
         </div>
-        <div [style.width]="c.offsetWidth" *ngIf="listShow" class="listbottom">
+        <div [style.width]="c.offsetWidth" *ngIf="listShow" class="listbottom" style="font-size: 12px;">
             <input type="text" #i [style.width]="c.offsetWidth-4" (keyup)="search(i.value)">
             <ul *ngIf="attributesType=='OPTION'" class="list-unstyled list" [style.width]="c.offsetWidth-4">
                 <ng-container *ngIf="param1==''">
