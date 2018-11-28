@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, AfterViewInit, ComponentFactory, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, OnInit, Input, AfterViewInit, ComponentFactory, EventEmitter, Output, OnChanges, SimpleChanges, SimpleChange, ComponentRef, ViewChild, ViewContainerRef, AfterViewChecked } from '@angular/core';
 import { Jsonp } from '@angular/http';
 import { NgSwitch } from '@angular/common';
 import { Observable } from 'rxjs/Observable';
@@ -480,7 +480,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         
     }
 
+    // ngAfterViewChecked(): void {
+    //     //Called after every check of the component's view. Applies to components only.
+    //     //Add 'implements AfterViewChecked' to the class.
+    //     this.clickedNum = 10000;
+    // }
 
+    // ngAfterContentChecked(): void {
+    //     //Called after every check of the component's or directive's content.
+    //     //Add 'implements AfterContentChecked' to the class.
+    //     this.clickedNum = 1;
+    // }
 
     //模型CI数据 不包括不可用
     showData() {
@@ -1922,7 +1932,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
             console.log("inst",this.moduleInst);
         })
-        
+         this.clickedNum = 10000;
     }
     //查询CIinput为空
     sechIns(event: any) {
@@ -2393,7 +2403,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     // this.instanceChange.emit(Math.random())
                     this.showDatas()
                     this.curPage = curP
-                    this.getmoduleInstance()
+                    // this.getmoduleInstance()
                     // this.pageChange(curP)
                     this.editModuleIns = {}
                 } else {
@@ -2401,6 +2411,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             })
         }
+        
     }
 
     //编辑CI

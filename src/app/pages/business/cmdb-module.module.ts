@@ -11,7 +11,8 @@ import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
 import { SelTableModule } from '../../core/selTable/sel-table.module'
 import { TimelineModule } from '../../core/timeline/timeline.module'
-import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module'
+import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module';
+import { CmdbMultiSelectModule } from '../../core/cmdbmultiselect/cmdb-multiselect.module';
 import { Route, ActivatedRoute } from '@angular/router';
 // import { CmdbModuleInsComponent } from './component/cmdb-module-ins.component'
 
@@ -27,7 +28,9 @@ import { Route, ActivatedRoute } from '@angular/router';
         ZorkPagingModule,
         FileUploadModule,
         ZorkTopoModule,
-        SelTableModule],
+        SelTableModule,
+        CmdbMultiSelectModule
+    ],
     exports: [CmdbModuleNavComponent, CmdbModuleComponent],
     declarations: [CmdbModuleNavComponent, CmdbModuleComponent],
     providers: [CmdbService],

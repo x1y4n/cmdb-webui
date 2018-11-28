@@ -1702,6 +1702,7 @@ twaver.Util.ext('TopologyEditor', Object, {
     init: function (params) {
         var self = this;
         this.params = params;
+        console.log("pa",this.params);
         this.box = new ElementBox();
         this.layerBox = this.box.getLayerBox();
         if(this.params.viewType == 'edit' || this.params.viewType == 'view' || this.params.viewType == 'viewInstance'){
@@ -2327,31 +2328,38 @@ twaver.Util.ext('TopologyEditor', Object, {
         document.getElementById("saveTopology").addEventListener('click',function(){
             
             var datas = JSON.parse(new twaver.JsonSerializer(self.box).serialize()); //
-            var min_x=max_x=parseFloat(datas.datas[0].p.location.x),min_y=max_y=parseFloat(datas.datas[0].p.location.y);
-            var ArrayX = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.x);
-            var ArrayY = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.y);
-            var max_x = Math.max.apply(null, ArrayX);
-            var min_x = Math.min.apply(null, ArrayX);
-            var max_y = Math.max.apply(null, ArrayY);
-            var min_y = Math.min.apply(null, ArrayY);
-            var extral = 80;
-            var ImgSize, offsetNumX, offsetNumY
-            if(max_x - min_x > max_y - min_y) {
-                ImgSize = max_x - min_x + extral
-                offsetNumX = 0;
-                offsetNumY = (ImgSize - (max_y - min_y) - extral) / 2 
-            } else {
-                ImgSize = max_y - min_y + extral;
-                offsetNumX = (ImgSize - (max_x - min_x) - extral) / 2
-                offsetNumY = 0;
+            console.log(datas);
+            if(!datas.datas || datas.datas == ''){
+                swal('内容不能为空！', '请继续操作！', 'error');
+                console.log("空内容");
             }
-            var w = self.network.getView()
-            var canvas = self.network.toCanvasByRegion({ x: min_x - offsetNumX, y: min_y - offsetNumY, width: ImgSize, height: ImgSize }, 120/ImgSize)
-            var base64 = canvas.toDataURL("image/png")
-            // document.body.innerHTML = "<img src='" + base64 + "'>"
-            self.saveTopology(base64);
-            // self.box.clear()
-            // new twaver.JsonSerializer(self.box).deserialize(JSON.stringify(datas))
+            else {
+                var min_x=max_x=parseFloat(datas.datas[0].p.location.x),min_y=max_y=parseFloat(datas.datas[0].p.location.y);
+                var ArrayX = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.x);
+                var ArrayY = datas.datas.filter(v => v.p.location !== undefined).map(v => v.p.location.y);
+                var max_x = Math.max.apply(null, ArrayX);
+                var min_x = Math.min.apply(null, ArrayX);
+                var max_y = Math.max.apply(null, ArrayY);
+                var min_y = Math.min.apply(null, ArrayY);
+                var extral = 80;
+                var ImgSize, offsetNumX, offsetNumY
+                if(max_x - min_x > max_y - min_y) {
+                    ImgSize = max_x - min_x + extral
+                    offsetNumX = 0;
+                    offsetNumY = (ImgSize - (max_y - min_y) - extral) / 2 
+                } else {
+                    ImgSize = max_y - min_y + extral;
+                    offsetNumX = (ImgSize - (max_x - min_x) - extral) / 2
+                    offsetNumY = 0;
+                }
+                var w = self.network.getView()
+                var canvas = self.network.toCanvasByRegion({ x: min_x - offsetNumX, y: min_y - offsetNumY, width: ImgSize, height: ImgSize }, 120/ImgSize)
+                var base64 = canvas.toDataURL("image/png")
+                // document.body.innerHTML = "<img src='" + base64 + "'>"
+                self.saveTopology(base64);
+                // self.box.clear()
+                // new twaver.JsonSerializer(self.box).deserialize(JSON.stringify(datas))
+            }
         });
         if (this.params.viewType == 'edit'){
             
@@ -2411,37 +2419,175 @@ twaver.Util.ext('TopologyEditor', Object, {
             });
         return tabs;
     },
-
+    // top_save: function(json, topoGraphSelected){
+    //     var newtopoName = $('#topoName').val();
+    //     var subCustomLabelListDiv = $('#subCustomLabelListDiv').val();
+    //     // var subCustomLabelListDiv = document.getElementById("subCustomLabelListDiv").value;
+    //     var topoDiscription = $('#topoDiscription').val();
+    //     // var topoDiscription = document.getElementById("topoDiscription").value;
+    //     console.log(newtopoName);
+    //     console.log(subCustomLabelListDiv);
+    //     console.log(topoDiscription);
+    //     console.log(json);
+    //     if(!newtopoName || newtopoName.trim()==""){
+    //         $("#isSubmit").show();
+    //         console.log("isSubmit");
+    //     }
+    //     else{                
+    //         $.ajax({
+    //             type: 'POST',
+    //             xhrFields:{withCredentials:true},
+    //             url: config.webServer + 'consumeGraph/addConsumeGraph.do',
+    //             data: {"consumeGraphName":newtopoName, "consumeGraphType": 0, "description":topoDiscription,"label": ''},
+    //             success: function (e) {
+    //                 if(e.code=='000000'){
+                        
+    //                     topoGraphSelected = e.data;
+                        
+    //                     console.log(topoGraphSelected);
+    //                     newtopoName = '';
+    //                     subCustomLabelListDiv ='';
+    //                     topoDiscription = '';
+    //                     console.log("name",newtopoName);
+    //                     console.log('2458',json);
+    //                     $.ajax({
+    //                         type: 'POST',
+    //                         xhrFields:{withCredentials:true},
+    //                         url: config.webServer+'consumeGraph/modifyConsumeGraph.do',
+    //                         data: {"consumeGraphID":topoGraphSelected.consumeGraphID,"topologyJson":json, "thumbnailPath": imgUrl},
+    //                         // data: {"consumeGraphID": consumeGraphID, "topologyJson": json},
+    //                         success: function (e) {
+    //                             if (e.code == '000000') {
+    //                                 console.log("ladaoba");
+    //                                 swal('保存成功！', '请继续操作！', 'success');
+    //                                 // topoGraphSelected = null;
+    //                                 console.log("topo",topoGraphSelected);
+    //                                 console.log('json',json);
+    //                                 // json = null;
+    //                                 console.log('json2',json);
+    //                             }
+    //                             else swal('保存失败！', '请继续操作！', 'error');
+    //                         },
+    //                         dataType: 'json'
+    //                     });
+    //                     swal("保存成功", "请继续操作！", "success")                    
+    //                 }else{
+    //                     swal("保存失败", e.message, "error")
+    //                 }
+    //             },
+    //             dataType: 'json'
+    //         });
+    //     }
+    // },
     //保存拓扑图
     saveTopology: function (imgUrl){
         imgUrl = imgUrl || ""
         var that = this;
         // var json = this.moveElementsToCenter();
+        // that.refreshTopology();
         var json = new twaver.JsonSerializer(that.box).serialize();
-        that.refreshTopology();
-        var consumeGraphID = that.params.divId;
-        var topoName = that.params.topoName;
-        console.log("params",that.params);
-        $.ajax({
-            type: 'POST',
-            xhrFields:{withCredentials:true},
-            url: config.webServer+'consumeGraph/modifyConsumeGraph.do',
-            data: {"consumeGraphID":consumeGraphID,"topologyJson":json, "thumbnailPath": imgUrl},
-            // data: {"consumeGraphID": consumeGraphID, "topologyJson": json},
-            success: function (e) {
-                if (e.code == '000000') {
-                    if(topoName==null || topoName.trim() == ""){
-                        console.log("隐藏了保存成功");      
-                    }
-                    else{
-                        console.log("ladaoba");
-                        swal('保存成功！', '请继续操作！', 'success');
-                    }
+        console.log(json);
+        var topoGraphSelected;
+        if(that.params.divId ==-1){
+            console.log($('#addTopoModal'));
+            $('#addTopoModal').modal('show');
+            console.log("params",that.params);
+            // that.refreshTopology();
+            
+            // document.getElementById('top_save').addEventListener('click',top_save(json,topoGraphSelected), false);
+            // document.getElementById('top_save').addEventListener('click',function(){
+            document.getElementById('top_save').onclick =function(){
+                var newtopoName = $('#topoName').val();
+                var lab = $('#labelStri').text();
+                var labelstr = that.params.labstr;
+                // var subCustomLabelListDiv = document.getElementById("subCustomLabelListDiv").value;
+                var topoDiscription = $('#topoDiscription').val();
+                // var topoDiscription = document.getElementById("topoDiscription").value;
+                console.log(newtopoName);
+                console.log(lab);
+                console.log(topoDiscription);
+                console.log(json);
+                if(!newtopoName || newtopoName.trim()==""){
+                    $("#isSubmit").show();
+                    console.log("isSubmit");
                 }
-                else swal('保存失败！', '请继续操作！', 'error');
-            },
-            dataType: 'json'
-        });
+                else{                
+                    $.ajax({
+                        type: 'POST',
+                        xhrFields:{withCredentials:true},
+                        url: config.webServer + 'consumeGraph/addConsumeGraph.do',
+                        data: {"consumeGraphName":newtopoName, "consumeGraphType": 0, "description":topoDiscription,"label": lab},
+                        success: function (e) {
+                            if(e.code=='000000'){
+                                
+                                topoGraphSelected = e.data;
+                                
+                                console.log(topoGraphSelected);
+                                newtopoName = '';
+                                subCustomLabelListDiv ='';
+                                topoDiscription = '';
+                                console.log("name",newtopoName);
+                                console.log('2458',json);
+                                $.ajax({
+                                    type: 'POST',
+                                    xhrFields:{withCredentials:true},
+                                    url: config.webServer+'consumeGraph/modifyConsumeGraph.do',
+                                    data: {"consumeGraphID":topoGraphSelected.consumeGraphID,"topologyJson":json, "thumbnailPath": imgUrl},
+                                    // data: {"consumeGraphID": consumeGraphID, "topologyJson": json},
+                                    success: function (e) {
+                                        if (e.code == '000000') {
+                                            console.log("ladaoba");
+                                            swal('保存成功！', '请继续操作！', 'success');
+                                            // topoGraphSelected = null;
+                                            console.log("topo",topoGraphSelected);
+                                            console.log('json',json);
+                                            // json = null;
+                                            console.log('json2',json);
+                                        }
+                                        else swal('保存失败！', '请继续操作！', 'error');
+                                    },
+                                    dataType: 'json'
+                                });
+                                swal("保存成功", "请继续操作！", "success")                    
+                            }else{
+                                swal("保存失败", e.message, "error")
+                            }
+                        },
+                        dataType: 'json'
+                    });
+                }
+            }
+            console.log("params",that.params);
+            //document.getElementById('top_save').removeEventListener('click',top_save(json,topoGraphSelected), false);
+
+            //url = config.webServer+'consumeGraph/addConsumeGraph.do';
+             //data = {"consumeGraphName":this.topoName, "consumeGraphType":consumeGraphType[0].code, "description":this.topoDiscription,"label": labelString};
+        } 
+        else{
+            var consumeGraphID = that.params.divId;
+            var topoName = that.params.topoName;
+            console.log("params",that.params);
+            $.ajax({
+                type: 'POST',
+                xhrFields:{withCredentials:true},
+                url: config.webServer+'consumeGraph/modifyConsumeGraph.do',
+                data: {"consumeGraphID":consumeGraphID,"topologyJson":json, "thumbnailPath": imgUrl},
+                // data: {"consumeGraphID": consumeGraphID, "topologyJson": json},
+                success: function (e) {
+                    if (e.code == '000000') {
+                        if(topoName==null || topoName.trim() == ""){
+                            console.log("隐藏了保存成功");      
+                        }
+                        else{
+                            console.log("ladaoba");
+                            swal('保存成功！', '请继续操作！', 'success');
+                        }
+                    }
+                    else swal('保存失败！', '请继续操作！', 'error');
+                },
+                dataType: 'json'
+            });
+        }
     },  
 
     registerImages: function () {
@@ -3127,7 +3273,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 tempHtml += "</ul>\n</li>";
             }
             html += tempHtml + "  </ul>\n</div>\n</div>";
-        $("#leftPane").empty();
+        // $("#leftPane").empty();
         $("#leftPane").append(html);
         //为每个模型添加可以拖动的图标
         for(var i=0;i<moduleList.length;i++){

@@ -92,7 +92,7 @@
                 <button *ngIf="selectedOption==3&&ralationshipLevel==1" class="export-btn share-topo" (click)='shareToMaintain(0)'>分享</button>
                 <button *ngIf="selectedOption==3&&ralationshipLevel==1" class="new-btn publish-topo" (click)="ConsumeIssue()">发布</button>
                 <button type="button" class="edit-btn" (click)="exportExcel()">导出</button>
-                <button style="padding: 1px 16px;" type="button" (click)="cancelSaveTopology()" class="template-btn">退出</button>
+                <button id="cancelSaveTopo" style="padding: 1px 16px;" type="button" (click)="cancelSaveTopology()" class="template-btn">退出</button>
                 
             </div>
             <div #shareBox style="display:none;width:400px;background:#fff;z-index:999;border:1px solid #ccc;position:absolute;top:48px;right:0px;transition: all 0.5s">

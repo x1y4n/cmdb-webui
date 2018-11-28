@@ -38,7 +38,8 @@ export class ZorkTopoComponent implements OnInit {
     i:number;
 
 
-    isNew: boolean = false;
+    @Input()
+    labelStr: string;
     
         
     
@@ -66,24 +67,24 @@ export class ZorkTopoComponent implements OnInit {
             
     }
 
-    clearParasObj() {
-        if(document.getElementById(this.id) != null) {
-            let element = document.getElementById(this.id);
-            let childNodes = element.childNodes;
-            let subChild = childNodes[0].childNodes;
-            console.log('sub',subChild);
-            if (childNodes != null && childNodes.length > 0) {
-                console.log(element.childNodes[0].childNodes[0]);
-                console.log(element.childNodes[0].childNodes[0].childNodes.length);   
-                element.childNodes[0].childNodes[0].removeChild(element.childNodes[0].childNodes[0].childNodes[0]);
+    // clearParasObj() {
+    //     if(document.getElementById(this.id) != null) {
+    //         let element = document.getElementById(this.id);
+    //         let childNodes = element.childNodes;
+    //         let subChild = childNodes[0].childNodes;
+    //         console.log('sub',subChild);
+    //         if (childNodes != null && childNodes.length > 0) {
+    //             console.log(element.childNodes[0].childNodes[0]);
+    //             console.log(element.childNodes[0].childNodes[0].childNodes.length);   
+    //             element.childNodes[0].childNodes[0].removeChild(element.childNodes[0].childNodes[0].childNodes[0]);
                 
-            }
-            console.log("child",childNodes);
-            console.log( "child1",childNodes[0].childNodes);
-            console.log("clear");
-        }
-        this.isNew = false;
-    }
+    //         }
+    //         console.log("child",childNodes);
+    //         console.log( "child1",childNodes[0].childNodes);
+    //         console.log("clear");
+    //     }
+    //     this.isNew = false;
+    // }
 
     addParamsObj() {
         if (document.getElementById(this.id) != null) {
@@ -93,11 +94,11 @@ export class ZorkTopoComponent implements OnInit {
                 element.removeChild(element.childNodes[0])
             }
             var params = {
-                consumeGraphID: this.topoGraphSelected.consumeGraphID,
+                // consumeGraphID: this.topoGraphSelected.consumeGraphID,
                 groupID: this.topoGraphSelected.groupID,
                 divId: this.id,  //承载页面的Div id
                 topoName: this.topoGraphSelected.consumeGraphName, // 承载页面的name
-                
+                labstr: this.labelStr, // 标签内容
                 viewType:this.type,//显示页面的类型，small，view，edit,new,viewInstance
                 topoGraphSelected: this.topoGraphSelected.topologyJson,//拓扑图信息
                 moduleOrInstance:this.moduleOrInstance,
@@ -105,7 +106,7 @@ export class ZorkTopoComponent implements OnInit {
             };
             console.log("params")
             this.topologyEditor.init(params);
-            this.isNew = true;
+            // this.isNew = true;
         }
     }
 

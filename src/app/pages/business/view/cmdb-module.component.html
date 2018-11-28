@@ -1,8 +1,8 @@
 <!--初始化-->
-<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="margin-bottom:0px;float: right;width: 78%;margin-right: 24px;box-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px 0px;background-color:  white">
+<div *ngIf='isOninit==1' [ngStyle]="{'height':pageHeight}" class="jumbotron portlet-body" style="margin-bottom:0px;float: right;width: 78%;margin-right: 18px;box-shadow: rgba(0, 0, 0, 0.1) 2px 2px 4px 0px;background-color:  white">
 </div>
 
-<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float: right;width: 78%;margin-right: 24px;">
+<div *ngIf='isOninit==2' [ngStyle]="{'height':pageHeight}" class="portlet-body" style="float: right;width: 78%;margin-right: 18px;">
     <div class="tabbable-line" style="box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);margin-bottom: 24px;background-color:  #ffffff; margin-left: -25px;">
         <ul class="nav nav-tabs">
             <li [ngClass]="{'active':show==1}">
@@ -802,6 +802,14 @@
                                                         [doFlag]='doFlag' [selectedDate]='selRef[row.instanceColumnName]' [param1]="'Name'"
                                                         (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>
                                                 </ng-container>
+                                                <!-- <ng-container *ngSwitchCase="'REFERENCE'">
+                                                    <cmdb-multiselect [outerWith]="220" [outerHeight]="32" [totalList]="insRefData[row.instanceColumnName]" [currentList]="insRefData[row.instanceColumnName]"
+                                                    (getSelectedList)="selRef[row.instanceColumnName]"
+                                                    (addItem)="'selRef[row.instanceColumnName]=$event'" [multiple]="true">
+                                                    <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userList" [currentList]="selectUserList" (getSelectedList)="getSelectUserList($event)"
+                                                    (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>
+                                                    </cmdb-multiselect>
+                                                </ng-container> -->
                                                 <!-- 文章 -->
                                                 <textarea *ngSwitchCase="'TEXT'" class="form-control" style="width: 586px;position: relative;top: -2px;left: 8px;" [(ngModel)]='editModuleIns[row.instanceColumnName] '
                                                     cols="50" rows="6" [name]="row.instanceColumnName"></textarea>
