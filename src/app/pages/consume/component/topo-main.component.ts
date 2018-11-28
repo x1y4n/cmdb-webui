@@ -709,7 +709,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                         dataType:'json',
                         success:function(data:any){
                             if(data.code=='000000'){
-                                ngthis.getConsumeGraphList();
+                                // ngthis.getConsumeGraphList();
+                                ngthis.getConsumeGraphListByType(ngthis.selected,ngthis.selectedtopoType)
                                 swal("删除成功", "请继续操作！", "success")
                             }
                             else swal("删除失败", "请继续操作！", "error");
