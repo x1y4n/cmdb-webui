@@ -2486,30 +2486,22 @@ twaver.Util.ext('TopologyEditor', Object, {
         // var json = this.moveElementsToCenter();
         // that.refreshTopology();
         var json = new twaver.JsonSerializer(that.box).serialize();
-        console.log(json);
         var topoGraphSelected;
         if(that.params.divId ==-1){
-            console.log($('#addTopoModal'));
+            //调用新建模态窗口
             $('#addTopoModal').modal('show');
-            console.log("params",that.params);
             // that.refreshTopology();
-            
             // document.getElementById('top_save').addEventListener('click',top_save(json,topoGraphSelected), false);
             // document.getElementById('top_save').addEventListener('click',function(){
-            document.getElementById('top_save').onclick =function(){
+            document.getElementById('top_save').onclick = function(){
                 var newtopoName = $('#topoName').val();
                 var lab = $('#labelStri').text();
                 var labelstr = that.params.labstr;
                 // var subCustomLabelListDiv = document.getElementById("subCustomLabelListDiv").value;
                 var topoDiscription = $('#topoDiscription').val();
                 // var topoDiscription = document.getElementById("topoDiscription").value;
-                console.log(newtopoName);
-                console.log(lab);
-                console.log(topoDiscription);
-                console.log(json);
                 if(!newtopoName || newtopoName.trim()==""){
                     $("#isSubmit").show();
-                    console.log("isSubmit");
                 }
                 else{                
                     $.ajax({
@@ -2519,15 +2511,10 @@ twaver.Util.ext('TopologyEditor', Object, {
                         data: {"consumeGraphName":newtopoName, "consumeGraphType": 0, "description":topoDiscription,"label": lab},
                         success: function (e) {
                             if(e.code=='000000'){
-                                
                                 topoGraphSelected = e.data;
-                                
-                                console.log(topoGraphSelected);
                                 newtopoName = '';
                                 subCustomLabelListDiv ='';
                                 topoDiscription = '';
-                                console.log("name",newtopoName);
-                                console.log('2458',json);
                                 $.ajax({
                                     type: 'POST',
                                     xhrFields:{withCredentials:true},
@@ -2536,13 +2523,8 @@ twaver.Util.ext('TopologyEditor', Object, {
                                     // data: {"consumeGraphID": consumeGraphID, "topologyJson": json},
                                     success: function (e) {
                                         if (e.code == '000000') {
-                                            console.log("ladaoba");
                                             swal('保存成功！', '请继续操作！', 'success');
                                             // topoGraphSelected = null;
-                                            console.log("topo",topoGraphSelected);
-                                            console.log('json',json);
-                                            // json = null;
-                                            console.log('json2',json);
                                         }
                                         else swal('保存失败！', '请继续操作！', 'error');
                                     },
@@ -2557,13 +2539,12 @@ twaver.Util.ext('TopologyEditor', Object, {
                     });
                 }
             }
-            console.log("params",that.params);
             //document.getElementById('top_save').removeEventListener('click',top_save(json,topoGraphSelected), false);
-
             //url = config.webServer+'consumeGraph/addConsumeGraph.do';
              //data = {"consumeGraphName":this.topoName, "consumeGraphType":consumeGraphType[0].code, "description":this.topoDiscription,"label": labelString};
         } 
         else{
+			//保存拓扑图
             var consumeGraphID = that.params.divId;
             var topoName = that.params.topoName;
             console.log("params",that.params);

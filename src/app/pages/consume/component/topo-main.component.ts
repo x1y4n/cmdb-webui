@@ -255,7 +255,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 url: config.webServer+'consumeGraph/getConsumeGraphList.do',
                 data: {"pageNum":ngthis.currentPage,"consumeGraphType": type,"level":level,"isDeleted":ngthis.deleted,"pageSize":pageNum },
                 success: function (data:any) {
-                        console.log("ajax",level,type);
                         ngthis.delayShow = true;
                         ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                         ngthis.totalNumber = data.data.resultCount;
@@ -282,7 +281,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             }
             
         }
-        console.log(this.topoGraphs);
+        //console.log(this.topoGraphs);
     }
 
     createNewgraph(consumeGraphType: number) {
@@ -531,8 +530,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
       //  let currentType = this.currentType || 1;
        this.consumeGraphType = type;
        this.selectedtopoType = type;
-       console.log(this.selected);
-       console.log(this.selectedtopoType);
        this.getConsumeGraphListByType(this.selected, this.selectedtopoType);
        switch(this.selected){
             case 1:
