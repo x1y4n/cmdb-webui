@@ -244,9 +244,10 @@ export class CmdbMaintainTableComponent implements OnInit {
                 this.isGroupMember = true;
                 url = 'maintainGroup/getInstanceListByGroupMember.do?moduleID=' + this.tabInfo + '&pageNum=' + Number(this.selectPage) + '&orderBy=' + this.cursel + '&order=' + this.order;
             }
+            console.log("url:::: "+url)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
-                    
+                    console.log("-----"+ data)
                     if (this.NewOrEditModalInstance) {
                         this.NewOrEditModalInstance.dialog("close");
 
@@ -931,18 +932,22 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //新增、编辑、查看实例
     editInstance(index: number) {
-        console.log(this.isAdmin, this.isGroupMember);
-        console.log(this.tabInfo)
+        console.log("Isadmin: "+this.isAdmin, this.isGroupMember);
         if (index != -1) {
             this.selectedInstanceID = this.data[index].ModuleInstanceID;
+            //编辑
+            this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
         } else {
             this.selectedInstanceID = -1;
+            //新增
+            this.NewOrEditModalInstance.dialog("option", "title", '新增').dialog("open");
         }
         this.isEdit = true;
         // setTimeout(function() {
         //     $("#NewOrEditModalInstance").modal("show")
         // }, 100)
-        this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
+        //this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
+        //this.NewOrEditModalInstance.dialog("option", "title", '新增').dialog("open");
         // this.modalWidth = $("#NewOrEditModalInstance").width();
     }
 

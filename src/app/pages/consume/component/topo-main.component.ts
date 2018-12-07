@@ -458,7 +458,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             if(this.consumeGraphID && this.consumeGraphID!=null&& this.consumeGraphID!=-1){
                 url = config.webServer+'consumeGraph/modifyConsumeGraph.do';
                 data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription,"label":labelString};
-                console.log(data);
                 // this.consumeGraphID = null;
 
                 $.ajax({

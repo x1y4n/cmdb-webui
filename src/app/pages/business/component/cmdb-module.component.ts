@@ -2403,8 +2403,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     // this.instanceChange.emit(Math.random())
                     this.showDatas()
                     this.curPage = curP
-                    // this.getmoduleInstance()
-                    // this.pageChange(curP)
+                    this.getmoduleInstance()
+                    this.pageChange(curP)
                     this.editModuleIns = {}
                 } else {
                     swal("保存失败", data.message, "error")

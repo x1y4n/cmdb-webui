@@ -262,7 +262,7 @@
                         </thead>
                         <tbody *ngIf="loadingList">
                             <!--<ng-container *ngFor='let name of this.moduleInstanceName'>-->
-                            <tr *ngFor='let i = index;let cont of this.moduleInstance' style="cursor:pointer" (dblclick)="editInstance(cont,i)" [ngStyle]="{'color':i == clickedNum ? 'red' : ''}">
+                            <tr *ngFor='let i = index;let cont of this.moduleInstance' style="cursor:pointer" (dblclick)="editInstance(cont,i)" [ngStyle]="{'background-color':i == clickedNum ? '#ddd' : ''}">
                                 <!-- <td style="min-width:64px"> -->
                                 <!-- <img style="cursor:pointer;zoom: 45%" (click)="editInstance(cont)" data-toggle="modal" data-target="#NewOrEditModalInstance"
                                         src="../../../../../src/assets/img/lm/ic_create_48px.png"> -->

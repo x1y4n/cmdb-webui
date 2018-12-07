@@ -234,15 +234,16 @@ summary {
     height: 100%;
     width: 15%;
     background-color: #fff;
-    margin-top: 3.5%;
+    margin-top: 65px;
     position: fixed;
+    margin-right: 10px;
 }
 
 a.nav {
     border: none;
     /* width: 100%; */
     background: inherit;
-    font-size: 12px;
+    font-size: 14px;
     text-align: center;
     padding-bottom: 5px
 }
@@ -268,7 +269,7 @@ li.nav {
 
 .nav-bg {
     text-align: center;
-    font-size: 12px;
+    font-size: 14px;
     margin: 5px 0;
 }
 
