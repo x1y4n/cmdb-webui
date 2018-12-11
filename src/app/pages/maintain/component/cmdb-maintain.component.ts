@@ -469,7 +469,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList("private_init");
-                        $('#addMaintainGroupModal').modal('toggle');
+                        // $('#addMaintainGroupModal').modal('toggle');
                         swal("保存成功", "", "success");
                     } else {
                         swal("保存失败", data.message, "error")
@@ -483,7 +483,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
                         this.getMaintainGroupList("private_init");
-                        $('#addMaintainGroupModal').modal('toggle');
+                        // $('#addMaintainGroupModal').modal('toggle');
                         swal("保存成功", "", "success");
                     } else {
                         swal("保存失败", data.message, "error")
