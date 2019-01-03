@@ -27,20 +27,20 @@
             <p style="font-size: 14px; padding-left: 10px;font-weight:bold;">消费管理</p>
         </div>
         
-        <div class="li-group  nav" style="border-bottom: 1px solid #ccc;">
+        <div class="li-group  nav" style="border-bottom: 1px solid #ccc;padding-top:20%">
             <ul>
-                <li class="nav" [ngClass]= "{'active':selected==1}">
+                <li class="nav" [ngClass]= "{'active':selected==1}" style="margin-left: -15%;">
                     <a class="nav col-md-12" [ngClass]= "{'active':selected==1}" (click)="showOrNot(1)" >
                         <span style="padding-bottom: 5px;">消费广场</span> 
                     </a>    
                 </li>
-                <li class="nav" [ngClass]= "{'active':selected==2}">
+                <li class="nav" [ngClass]= "{'active':selected==2}" style="margin-left: -15%;">
                     <a class="nav col-md-12" [ngClass]= "{'active':selected==2}" (click)="showOrNot(2)">
                         <span style="padding-bottom: 5px;">小&emsp;&emsp;组</span>
                     </a>
                     
                 </li>
-                <li class="nav" [ngClass]= "{'active':selected==3}">
+                <li class="nav" [ngClass]= "{'active':selected==3}" style="margin-left: -15%;">
                     <a class="nav col-md-12" [ngClass]= "{'active':selected==3}" (click)="showOrNot(3)">
                         <span style="padding-bottom: 5px;">我的视图</span>
                     </a>
@@ -48,19 +48,19 @@
                 </li>
             </ul>
         </div>
-        <div class="li-group nav">
+        <div class="li-group nav" style="margin-left: -20%;">
             <ul>
                 <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==0}">
-                    <a class="nav-bg col-md-11" [ngClass]= "{'active':selectedtopoType==0}" (click)="showType(0)">拓扑视图</a>
-                    <span style="margin-right: 1px; display: inline-block; padding: 5px 0;">></span>
+                    <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==0}" (click)="showType(0)">拓扑视图<span style="margin-left: 2px;">></span></a>
+                    <!-- <span style="margin-right: 1px; display: inline-block; padding: 5px 0;">></span> -->
                 </li>
                 <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==1}">
-                    <a class="nav-bg col-md-11" [ngClass]= "{'active':selectedtopoType==1}" (click)="showType(1)">自定义查询</a>
-                    <span style="margin-right: 1px; display: inline-block; padding: 5px 0;">></span>
+                    <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==1}" (click)="showType(1)">自定义查询<span style="margin-left: 2px;">></span></a>
+                    <!-- <span style="margin-right: 1px; display: inline-block; padding: 5px 0;">></span> -->
                 </li>
                 <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==2}">
-                    <a class="nav-bg col-md-11" [ngClass]= "{'active':selectedtopoType==2}" (click)="showType(2)">报表视图</a>
-                    <span style="margin-right: 1px; display: inline-block; padding: 5px 0;">></span>
+                    <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==2}" (click)="showType(2)">报表视图<span style="margin-left: 2px;">></span></a>
+                    <!-- <span style="margin-right: 1px; display: inline-block; padding: 5px 0;">></span> -->
                 </li>              
             </ul>
         </div>
@@ -86,7 +86,7 @@
                 
                         <div style=" height:70%;" (click)="intoConumeList(key.maintainGroupID, key.consumeGraphCount)">
                             <div class="col-md-12 group-pic-box" style="height:100%;">
-                                <div class="group-pic-box" [style.width.px]="width-28" [style.height.px]="width-28"  [style.borderColor]="bgColor[i]" style="border:1px solid;transform:translateX(-50%);text-align:center;position:absolute;left:50%;top:18px; padding: 0px; background-color: white; border-radius: 50% !important; overflow: hidden;">
+                                <div class="group-pic-box" [style.borderColor]="bgColor[i]" style="width:55%;height:90%;border:1px solid;transform:translateX(-50%);text-align:center;position:absolute;left:50%;top:18px; padding: 0px; background-color: white; border-radius: 50% !important; overflow: hidden;">
                                     <img src="../../../../assets/img/suoluetu.png" style="width:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">
                                 </div>
                             </div>
@@ -134,17 +134,17 @@
                             <div style="height:80%;" (click)="showTopoDetail(topoGraph)">
                                 <div class="col-md-12" style="height:95%;margin-bottom:2%;">
 
-                                    <div class="col-md-12 topo-pic-box" [style.borderColor]="bgColor" [style.width.px]="width-28" [style.height.px]="width-28" style="position:absolute;left:50%;transform:translateX(-50%); margin:3% 0;border:1px solid #F78459; padding:0px; background-color: white; border-radius:50% !important;"  id='{{id}}'>
-                                        <img src="{{topoGraph.thumbnailPath}}" style="width: 70.2%;display:block;position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);" alt="">
+                                    <div class="col-md-12 topo-pic-box" [style.borderColor]="bgColor" style="width:55%;height:90%;position:absolute;left:50%;transform:translateX(-50%); margin:5% 0;border:1px solid #F78459; padding:0px; background-color: white; border-radius:50% !important;"  id='{{id}}'>
+                                        <img src="{{topoGraph.thumbnailPath}}" style="width: 65%;height:65%;display:block;position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);" alt="">
                                     </div>
                                 </div>
                                
                             </div>
                             
-                            <div class="deleteTopoDiv" style="text-align:center; display:none; padding:8px 0 0 0 ;">
-                                <span><img width="6%" src="../../../../../src/assets/img/ic_create_48px.png" 
+                            <div class="deleteTopoDiv" style="text-align:center; display:none;">
+                                <span><img width="8%" src="../../../../../src/assets/img/ic_create_48px.png" 
                                         data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('2',topoGraph)"/></span>
-                                <span><img width="6%" src="../../../../../src/assets/img/ic_delete_48px.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
+                                <span><img width="8%" src="../../../../../src/assets/img/ic_delete_48px.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
                             </div>
                             <div *ngIf="topoGraph.label!==''" style="text-align:center;" class="topoLableDiv">
                                 <ng-container class="topoLableDiv" *ngFor="let lable of topoGraph.label.split(',')" style="float:left; ">
@@ -154,14 +154,14 @@
                             
                        </div>
                     </div>
-                    <div style="height:25%;background-color:#fff;overflow:hidden;">
+                    <div style="height:28%;background-color:#fff;overflow:hidden;">
                         <div style="height:20%; width: 100%; background-color:white;margin-top:10px;position: relative;">
-                            <div style=" width: 100%; text-align:center; font-family: PingFangSC-Medium; font-size: 12px; color: rgba(0,0,0);position: absolute;top:50%;transform: translateY(-50%); letter-spacing: 0.34px;">
+                            <div style=" width: 100%;height:100%; text-align:center; font-family: PingFangSC-Medium; font-size: 12px; color: rgba(0,0,0);position: absolute;top:30%;transform: translateY(-50%);">
                                 {{topoGraph.consumeGraphName}}
                             </div>
                         </div>
                         
-                        <div style="width:100%; margin:12px 8px 0 0;text-align:center; font-family: PingFangSC-Medium; font-size: 10px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px;">
+                        <div style="width:100%;margin-top:3%;text-align:center; font-family: PingFangSC-Medium; font-size: 10px; color: rgba(0,0,0,0.50);">
                             管理员：{{topoGraph.modifyUser}}
                         </div>
                     </div>

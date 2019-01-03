@@ -2636,7 +2636,8 @@ twaver.Util.ext('TopologyEditor', Object, {
             url:config.webServer+'consumeGraph/refreshTopology.do',
             data:{"topologyJson":topologyJson},
             success:function(data){
-                new twaver.JsonSerializer(self.box).deserialize(data.data);  
+                 new twaver.JsonSerializer(self.box).deserialize(data.data);               
+                //console.log('fanhuizhi'+JSON.stringify(data.data))
             },
             dataType:'json'
         }) 
@@ -3254,7 +3255,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                 tempHtml += "</ul>\n</li>";
             }
             html += tempHtml + "  </ul>\n</div>\n</div>";
-        // $("#leftPane").empty();
+        $("#leftPane").empty();
         $("#leftPane").append(html);
         //为每个模型添加可以拖动的图标
         for(var i=0;i<moduleList.length;i++){

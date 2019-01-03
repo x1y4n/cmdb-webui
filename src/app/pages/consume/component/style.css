@@ -12,7 +12,13 @@ a:hover, a:focus{
 }
 
 .nav nav-tabs>li>a{
-    font-family: PingFangSC-Medium;font-size: 24px;color: rgba(0,0,0,0.50);letter-spacing: 0.34px;width:100px;height:33px;margin-right:50px;
+    font-family: PingFangSC-Medium;
+    font-size: 24px;
+    color: rgba(0,0,0,0.50);
+    letter-spacing: 0.34px;
+    width:100px;
+    height:33px;
+    margin-right:50px;
 }
 
 .user-message li {
@@ -225,18 +231,18 @@ summary {
 
 .li-group {
     
-    padding-top: 5px;
+    
     padding-bottom: 5px;
     margin: auto;
 }
 
 .left-nav {
     height: 100%;
-    width: 15%;
+    width: 14%;
     background-color: #fff;
     margin-top: 65px;
     position: fixed;
-    margin-right: 10px;
+    margin-right: 5%;
 }
 
 a.nav {
@@ -265,12 +271,13 @@ ul {
 li.nav {
     padding: 5px 0;
     margin: 5px 0;
+
 }
 
 .nav-bg {
     text-align: center;
     font-size: 14px;
-    margin: 5px 0;
+    margin: 8px 0;
 }
 
 li.nav-bg.active{
