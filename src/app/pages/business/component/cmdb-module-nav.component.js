@@ -442,6 +442,7 @@ var CmdbModuleNavComponent = (function () {
                         _this.ulShowF2 = 1;
                         _this.tabChange.emit(_this.tabInfos);
                         _this.moduleInfoChange.emit(true);
+                        
                     }
                     else {
                         swal("保存失败", data['message'], "error");
@@ -454,8 +455,8 @@ var CmdbModuleNavComponent = (function () {
                 var params = 'module=' + JSON.stringify(this.modelInfo);
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(function (data) {
                     if (data["code"] == "000000") {
-                        swal("保存模型成功", "", "success");
                         $('#newOrEditModal').modal('hide');
+                        swal("保存模型成功", "", "success");
                         _this.modelInfo = {};
                         _this.iconSelID = '';
                         _this.iconGrID = '0';
@@ -476,11 +477,15 @@ var CmdbModuleNavComponent = (function () {
                         _this.ulShowF2 = 1;
                         _this.tabChange.emit(_this.tabInfos);
                         _this.moduleInfoChange.emit(true);
+                        this.showNewCat1 = false
+        
+                        
                     }
                     else {
                         swal("保存失败", data['message'], "error");
                     }
                 });
+                window.location.reload();
             }
         }
     };

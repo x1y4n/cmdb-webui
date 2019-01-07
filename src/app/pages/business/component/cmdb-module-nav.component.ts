@@ -529,8 +529,8 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 let params = 'module=' + JSON.stringify(this.modelInfo)
                 this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                     if (data["code"] == "000000") {
-                        swal("保存模型成功", "", "success")
                         $('#newOrEditModal').modal('hide')
+                        swal("保存模型成功", "", "success")
                         this.modelInfo = {}
                         this.iconSelID = ''
                         this.iconGrID = '0'
@@ -551,10 +551,13 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.ulShowF2 = 1
                         this.tabChange.emit(this.tabInfos)
                         this.moduleInfoChange.emit(true);
+                        this.showNewCat1 = false
+       
                     } else {
                         swal("保存失败", data['message'], "error")
                     }
                 });
+                window.location.reload();
             }
         }
     }

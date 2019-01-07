@@ -83,7 +83,7 @@
     <div class="modal fade" style="height:auto!important" id="newOrEditModal" aria-hidden='true' data-backdrop='static' tabindex="-1"
         role="dialog" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="width:600px">
-            <div class="modal-content">
+            <div class="modal-content" style="width:700px;left:-5%;">
                 <div class="modal-header" style="color:#ffffff;background-color:#0077D2; height: 50px;">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -180,7 +180,7 @@
                                             </select>
 
                                             <button *ngIf='newCatBtn1' type="button" (click)='showNewCategory(1)' class='new-btn' style="margin-top: 6px;margin-left:  10px;">新建分层</button>
-                                            <span *ngIf='showNewCat1' style="position: absolute;left: 380px;">
+                                            <span *ngIf='showNewCat1' style="position: absolute;left: 360px;">
                                                 <input type="text" class="form-control input-inline input-right3" maxLength="6" style="left:  10px; font-size: 12px;" placeholder="请输入6位内中英文数字和下划线"
                                                     name="categoryName" [(ngModel)]='ParentCategoryName' required="required"
                                                 />
@@ -217,7 +217,7 @@
                                             </optgroup>-->
                                             </select>
                                             <button *ngIf='newCatBtn2' type="button" (click)='showNewCategory(2)' class='new-btn' style="margin-top: 6px;margin-left:  10px;">新建分组</button>
-                                            <span *ngIf='showNewCat2' style="position: absolute;left: 380px;">
+                                            <span *ngIf='showNewCat2' style="position: absolute;left: 360px;">
                                                 <input type="text" class="form-control input-inline input-right3" maxLength="6" style="left:  10px; font-size: 12px;" placeholder="请输入6位内中英文数字和下划线"
                                                     name="categoryName" [(ngModel)]='categoryInfo.categoryName' required="required"
                                                 />

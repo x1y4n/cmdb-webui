@@ -1825,17 +1825,22 @@ var CmdbModuleComponent = (function () {
         }
     };
     //导出 1属性 2CI
-    CmdbModuleComponent.prototype.exportModule = function (ind) {
-        if (ind == 1) {
-            var url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfos;
-            window.open(config.webServer + url);
-        }
-        else {
-            //CI
-            var url = 'instance/exportInstance.do?moduleID=' + this.tabInfos;
-            window.open(config.webServer + url);
-        }
+    CmdbModuleComponent.prototype.exportModule1 = function () {
+
+         var url = 'moduleAttributes/exportAttribute.do?moduleID=' + this.tabInfos;
+         window.open(config.webServer + url);
+    
     };
+
+    //导出 2属性 
+    CmdbModuleComponent.prototype.exportModule2 = function () {
+       
+        //CI
+        var url = 'instance/exportInstance.do?moduleID=' + this.tabInfos;
+        window.open(config.webServer + url);
+
+    };
+    
     //下载模板 1属性 2CI
     CmdbModuleComponent.prototype.downLoadSimple = function (ind) {
         if (ind == 1) {

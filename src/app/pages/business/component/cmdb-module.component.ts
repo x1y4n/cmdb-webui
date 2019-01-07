@@ -2192,7 +2192,68 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     // }
     // }
 
-    exportModule(ind: number) {
+    exportModule1() {
+        this.getModuleName(this.tabInfos)
+        var _this = this
+        swal({
+            title: "确认导出模型属性",
+            // text: "选择导出当前页还是全部实例",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "导出全部",
+            // cancelButtonText: "导出当前页",
+            closeOnConfirm: true,
+            closeOnCancel: true
+        },
+            function () {
+                _this.exportLoading = 1
+                
+                // swal("正在导出全部实例", "请稍等......", "success") 
+                // alert("是" + isConfirm)
+                _this.resposeExportInstance1()
+               
+            });
+    }
+    tableN1: string;
+    resposeExportInstance1() {
+        let _this = this;
+        let url, data;
+
+        url = config.webServer + 'moduleAttributes/exportAttribute.do'
+        this.tableN1 = "模型属性"
+       
+        data = "&moduleID=" + this.tabInfos + "&keyword=" + this.insKeyword
+        
+        var xhr = new XMLHttpRequest();
+        xhr.open('post', url, true);
+
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhr.responseType = "blob"; // 返回类型blob
+        xhr.withCredentials = true;
+        xhr.send(data)
+
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var blob = xhr.response;
+                var reader = new FileReader();
+                reader.readAsDataURL(blob);
+                reader.onload = function (e) {
+                    _this.exportLoading = 0;
+                   swal("正在导出全部实例", "请稍等......", "success")
+                   var a = document.createElement('a');
+                    a.download = _this.exlName + _this.tableN1 + '.xls';
+                    a.href = e.target['result'];
+                    document.getElementsByTagName("body")[0].appendChild(a);
+                    a.click();
+                }
+            }
+        };
+
+    }
+
+    exportModule2() {
         this.getModuleName(this.tabInfos)
         var _this = this
         swal({
@@ -2211,30 +2272,25 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 if (isConfirm) {
                     // swal("正在导出全部实例", "请稍等......", "success") 
                     // alert("是" + isConfirm)
-                    _this.resposeExportInstance("all", ind)
+                    _this.resposeExportInstance2("all")
                 } else {
                     // swal("正在导出当页实例", "请稍等......", "success") 
                     // alert("否" + isConfirm)
-                    _this.resposeExportInstance("sec", ind)
+                    _this.resposeExportInstance2("sec")
                 }
 
 
             });
     }
-    tableN: string;
-    resposeExportInstance(allOrCurrent: string, ind: number) {
+    tableN2: string;
+    resposeExportInstance2(allOrCurrent: string) {
         let _this = this;
         let url, data;
 
-        if (ind == 1) {
-            url = config.webServer + 'moduleAttributes/exportAttribute.do'
-            this.tableN = "模型属性"
-        } else {
-            //CI
-            url = config.webServer + 'instance/exportInstance.do'
-            this.tableN = "实例"
-        }
-
+         //CI
+        url = config.webServer + 'instance/exportInstance.do'
+        this.tableN2 = "实例"
+       
         if (allOrCurrent === "all") {
             data = "&moduleID=" + this.tabInfos + "&keyword=" + this.insKeyword
         } else {
@@ -2263,7 +2319,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         swal("正在导出当页实例", "请稍等......", "success")
                     }
                     var a = document.createElement('a');
-                    a.download = _this.exlName + _this.tableN + '.xls';
+                    a.download = _this.exlName + _this.tableN2 + '.xls';
                     a.href = e.target['result'];
                     document.getElementsByTagName("body")[0].appendChild(a);
                     a.click();
