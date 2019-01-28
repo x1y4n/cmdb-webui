@@ -3,6 +3,9 @@ import { ActivatedRoute, Params } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { setTimeout } from 'timers';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+import { isType } from '@angular/core/src/type';
+import { forEach } from '@angular/router/src/utils/collection';
 declare var $: any;
 declare var config: any;
 declare var toastr:any;
@@ -20,6 +23,11 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     indicator: any;
 
     topoGraphs: any = null;
+
+    machineInfoList: Array<any> = [];
+    cabinetList:Array<any> = [];
+    cabinetDetailList:Array<any> = [];
+
 
     @Input()
     currentPage: number;
@@ -88,7 +96,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     width: any = "41%";
 
-    loadingList: number = 0;
+    loadingList: string = "";
 
     consumeGraphType: number = 0;
 
@@ -97,6 +105,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     currentType: number = 0;
     // 新建topo视图标志
     isNewTopoGraph: number = 0;
+    showContent:string ="";
+    currentMachine:string ="";
 
     opt: Array<any> = [
         {name: "拓扑", select: true, code: 0},
@@ -107,6 +117,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
 
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
+    
 
     ngOnInit() {
         this.type = 'small';
@@ -120,6 +131,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.level = 1;
         this.deleted = false;
         this.delayShow = false;
+        this.showContent= "machine"
         // this.getWidth(this.width)
         // this.getConsumeGraphList(); 
         this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
@@ -127,6 +139,13 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         // console.log("clientHeight",document.documentElement.clientHeight);
         this.pageHeight = document.documentElement.clientHeight - 80;
         console.log("oninit");
+        for(let j=1;j<=42;j++){
+            let newItem ={"statsu":false,name:'空',id:''}
+            newItem.id = j
+            this.cabinetDetailList.unshift(newItem)
+        }
+          //
+        // 
         
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -199,6 +218,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             // this.topoGraphs = null;
             let ngthis = this;
             let pageNum =10000;
+          
             // if(this.selected == 1) {
             //     pageNum = 8;
             // }else {
@@ -246,31 +266,71 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             // this.topoGraphs = null;
             let ngthis = this;
             let pageNum = 10000;
-            
-            this.loadingList = 0
-            $.ajax({
-                type: 'POST',
-                async:false,
-                xhrFields:{withCredentials:true},
-                url: config.webServer+'consumeGraph/getConsumeGraphList.do',
-                data: {"pageNum":ngthis.currentPage,"consumeGraphType": type,"level":level,"isDeleted":ngthis.deleted,"pageSize":pageNum },
-                success: function (data:any) {
-                        ngthis.delayShow = true;
-                        ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
-                        ngthis.totalNumber = data.data.resultCount;
-                        ngthis.topoGraphs = data.data.resultSet;
-                        if(ngthis.topoGraphs.length == 0) {
-                            toastr["warning"]("搜索结果不存在","消费管理-我的视图");
+            ngthis.loadingList = ""
+
+            //当前选中为机柜视图时
+            if(type==4){
+                console.log("切换为机房视图")
+                ngthis.delayShow = true;
+                ngthis.topoGraphs =null;
+                $.ajax({
+                    type: 'POST',
+                    async:false,
+                    xhrFields:{withCredentials:true},
+                    url: config.webServer+'instance/queryInstance.do',
+                    data: {"pageNum":ngthis.currentPage,"moduleID":118,"pageSize":pageNum },
+                    success: function (data:any) {
+                             ngthis.loadingList = 1;
+                            // ngthis.delayShow = true;
+                            // ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
+                            ngthis.machineInfoList =[]
+                            ngthis.totalNumber = data.data.rowCount;
+                            ngthis.machineInfoList = data.data.resultSet;
+                            if(ngthis.machineInfoList.length == 0) {
+                                toastr["warning"]("搜索结果不存在","消费管理-机柜视图");
+                            }
+
+                    },
+                    complete: function() {
+                      
+                        if($(".topo-pic-box").length > 0) {
+                            this.width = $(".topo-pic-box").height();
                         }
-                },
-                complete: function() {
-                   ngthis.loadingList = 1;
-                    if($(".topo-pic-box").length > 0) {
-                        this.width = $(".topo-pic-box").height();
-                    }
-                },
-                dataType: 'json'
-            });
+                    },
+                    dataType: 'json'
+                });
+
+            
+                if($(".topo-pic-box").length > 0) {
+                    this.width = $(".topo-pic-box").height();
+                }
+
+            }else{
+                $.ajax({
+                    type: 'POST',
+                    async:false,
+                    xhrFields:{withCredentials:true},
+                    url: config.webServer+'consumeGraph/getConsumeGraphList.do',
+                    data: {"pageNum":ngthis.currentPage,"consumeGraphType": type,"level":level,"isDeleted":ngthis.deleted,"pageSize":pageNum },
+                    success: function (data:any) {
+                            ngthis.delayShow = true;
+                            ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
+                            ngthis.totalNumber = data.data.resultCount;
+                            ngthis.topoGraphs = data.data.resultSet;
+                            if(ngthis.topoGraphs.length == 0) {
+                                toastr["warning"]("搜索结果不存在","消费管理-我的视图");
+                            }
+                    },
+                    complete: function() {
+                       ngthis.loadingList = 1;
+                        if($(".topo-pic-box").length > 0) {
+                            this.width = $(".topo-pic-box").height();
+                        }
+                    },
+                    dataType: 'json'
+                });
+            }
+            
         }else {
             if(this.whichSel == 2) {
                 let id = +localStorage.getItem("groupID");
@@ -333,6 +393,167 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     }
 
+    //获取机柜信息
+    getCabinetInfo(moduleID:number,instanceID:number,currentMachine:string){
+        this.loadingList = "";
+        let self = this
+        let subData = {"moduleID":moduleID,instanceID:instanceID};
+        this.currentMachine = currentMachine
+        this.showContent ="cabinet";
+       
+        $.ajax({
+            type: 'POST',
+            async:false,
+            xhrFields:{withCredentials:true},
+            url: config.webServer+'consumeGraph/getCabinetWithState.do',
+            data:subData,
+            success: function (data:any) {
+                
+                self.loadingList = 1;
+                self.cabinetList = [];
+                let CabFilterList: Array<any> = [] ;
+                //  data.data.filter(item=>{
+                //     return item.ralationshipModule =="机柜"
+                // }).map(item=>{
+                //    return  CabFilterList =[...CabFilterList,...item.instance]
+                // });
+                CabFilterList = data.data
+            // //根据机柜编号后四位进行筛选出机柜进行排列
+
+            
+            for(let i of CabFilterList){
+                let startLength = i["机柜编号"].length -4
+                let endLength = i["机柜编号"].length -2
+                let newItem ={
+                    id:'',
+                    children:[]
+                };
+                if(self.cabinetList.length ==0){
+                    newItem.id = i["机柜编号"].substring(startLength,endLength)
+                    newItem.children.push(i)
+                    self.cabinetList.push(newItem)
+                }else{
+                    let filterLength =[]
+                    filterLength = self.cabinetList.filter(v => {
+                        return v.id == i["机柜编号"].substring(startLength,endLength)
+                    })
+                     if(filterLength.length>0){
+                       
+                         for(let j of self.cabinetList){
+                            if(j.id == i["机柜编号"].substring(startLength,endLength)){
+                                j.children.push(i)
+                            }
+                         }
+                     }else{
+                        newItem.id = i["机柜编号"].substring(startLength,endLength)
+                        newItem.children.push(i)
+                        self.cabinetList.push(newItem)
+                     }
+                }  
+            }
+            
+                   
+            },
+            complete: function() {
+               
+                if($(".topo-pic-box").length > 0) {
+                    this.width = $(".topo-pic-box").height();
+                }
+            },
+            dataType: 'json'
+        });
+
+    
+
+    }
+
+    //获取机柜详细信息
+    getCabinetDetailInfo(moduleID:number,instanceID:number){
+        let subData ={moduleID:moduleID,instanceID:instanceID}
+        let self =this
+        // self.cabinetDetailList =[]
+        self.loadingList = "";
+        // for(let j=1;j<=42;j++){
+        //     let newItem ={"statsu":false,name:'空',id:''}
+        //     newItem.id = j
+        //     this.cabinetDetailList.push(newItem)
+        // }
+        for(let i of  self.cabinetDetailList){
+           i.status = false
+           i.name ="空"
+        }
+        $.ajax({
+            type: 'POST',
+            async:false,
+            xhrFields:{withCredentials:true},
+            url: config.webServer+'instance/getRelationshipedInstance.do',
+            data:subData,
+            success: function (data:any) {
+              
+
+            self.loadingList = 1;
+            let filterList : Array<any> = [] ;
+              for(let i of data.data){
+                  if(i.ralationshipModule =='PC服务器'){
+                    filterList =[...filterList,...i.instance]
+                  }
+              }
+              filterList.map(item=>{
+                  
+                  if( !!item['所在机柜内部坐标'] &&(item['所在机柜内部坐标'].indexOf("-") )!=-1){
+                        let arr =[]
+                        arr = item['所在机柜内部坐标'].substring(1).split("-")
+                        
+                        let startIndex = arr[0]
+                        let endIndex = arr[arr.length-1]
+                       for(let i =startIndex; i<=endIndex;i++){
+                           
+                        self.cabinetDetailList[i].name = !!item['名称'] ? item['名称'] :"名称暂时缺失！"
+                        self.cabinetDetailList[i].status = true
+                       }
+                  }else if(!!item['所在机柜内部坐标']){
+                      
+                      let index =item['所在机柜内部坐标'].substring(1)
+                       self.cabinetDetailList[index].name =!!item['名称'] ? item['名称'] :"名称暂时缺失！"
+                       self.cabinetDetailList[index].status = true
+                  }
+              })
+              
+            },
+            complete: function() {
+                self.loadingList = 1;
+                if($(".topo-pic-box").length > 0) {
+                    this.width = $(".topo-pic-box").height();
+                }
+            },
+            dataType: 'json'
+        });
+    }
+
+    //
+    gobackMachine(){
+        console.log("返回机房列表")
+        
+        if(this.showContent =="machine"){
+        this.selected = 1;
+        this.selectedtopoType = 0;
+        this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
+        }else if(this.showContent= "machine"){
+            this.showContent= "machine"
+        }
+    }
+
+
+    computedClass(data:number){
+        let num= (data/42).toFixed(2) * 100;
+        if( num>=0 && num <50){
+            return "Boxgreen"
+        }else if(num >=50 && num<=80){
+            return "Boxyellow"
+        }else{
+            return "Boxred"
+        }
+    }
     // 新增拓扑图信息,先获取id，后展开初始页面，
     // openNewgraph(consumeGraphType: number) {
     //     let self = this;
@@ -716,6 +937,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             }
         )
     }
+
+    
     
     
     ngOnChanges(){
