@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode, ComponentFactoryResolver } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -35,6 +35,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
     xDatas: Array<any> = []
     series1s: Array<any> = []
     series2s: Array<any> = []
+    chartDate: Array<any> = []
 
     //配置趋势数据
     legend: Array<any> = ["主机", "服务器", "应用系统"]
@@ -166,7 +167,28 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
                 let xDatas = []
                 let series1s = []
                 let series2s = []
-                for (let datas of data['data']) {
+                let chartDate = []
+                // for(let i =0;i<=29;i++){
+                    chartDate.push(data['data'][29])
+                    chartDate.push(data['data'][18])
+                    chartDate.push(data['data'][32])
+                    chartDate.push(data['data'][37])
+                    chartDate.push(data['data'][34])
+                    chartDate.push(data['data'][39])
+                    chartDate.push(data['data'][16])
+                    chartDate.push(data['data'][13])
+                    chartDate.push(data['data'][37])
+                    chartDate.push(data['data'][8])
+                    chartDate.push(data['data'][0])
+                    chartDate.push(data['data'][25])
+                    chartDate.push(data['data'][3])
+                    chartDate.push(data['data'][26])
+                    chartDate.push(data['data'][19])
+                // }
+                this.chartDate = chartDate;
+                console.log("真好啊，你好")
+                console.log(this.chartDate)
+                for (let datas of chartDate) {
                     xDatas.push(datas['moduleName'])
                     series1s.push(datas['instance']['maintain'])
                     series2s.push(datas['instance']['notMaintain'])

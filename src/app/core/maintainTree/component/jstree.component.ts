@@ -92,7 +92,7 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
                     'types': {
                         'default': {
                             // 'icon': false , // 删除默认图标
-                            "icon" : "../../../../../resource/img/zhuji2.png"
+                            "icon" : "../../../../../src/assets/img/zhuji2.png"
                         },
                     },
                     'core': {
