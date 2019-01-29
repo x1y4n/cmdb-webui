@@ -179,7 +179,9 @@
                         <ng-container *ngIf='name!="标签"'>{{row[name]}}</ng-container>
                     </td>
                     <td *ngIf="isGroupMember || isAdmin" style="min-width:135px;">
-                        <div style="display: inline-block;"><button type="button" class="new-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)'>拓扑</button></div>
+                        <div style="display: inline-block;">
+                            <button type="button" class="new-btn" data-toggle="modal" data-target="#moduleInstanceTopology" (click)='showInstanceTopo(i)'>拓扑</button>
+                        </div>
                         <!-- <div style="display: inline-block;">
                             <button type="button" class="edit-btn" data-toggle="modal" data-target="#NewOrEditModalInstance" (click)='editInstance(i)'>编辑</button>
                         </div> -->

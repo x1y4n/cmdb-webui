@@ -149,7 +149,7 @@ export class CmdbTableComponent implements OnInit {
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
             this.maintain = '-1'
             this.keywords = ''
-            this.showSel = true
+            this.showSel = false
             this.selData = {}
             this.selName = []
             this.data = []
@@ -359,22 +359,13 @@ export class CmdbTableComponent implements OnInit {
             toastr["warning"]('请勾选需要认领的CI', '提示：');
             return
         }
-        let url = 'warehouse/setMaintainGroup.do?'
-        let params = 'instanceID=' + this.selmtID
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000' || data['code'] == '000002') {
-                // swal("认领成功", "", "success");
-                // this.selmtID = []
-                // //提醒父组件重新发请求获取数据
-                // this.uploadFlag.emit(Math.random())
-                $('#maintain').modal('show')
-                let url2 = 'maintainGroupMember/getMaintainGroup.do'
-                this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
-                    if (data['code'] == '000000') {
-                        this.mainMGroup = data['data']
-                    }
-                })
-            } else {
+        
+        $('#maintain').modal('show')
+        let url2 = 'maintainGroupMember/getMaintainGroup.do'
+        this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.mainMGroup = data['data']
+            }else {
                 swal("认领失败", data.message, "error")
             }
         })

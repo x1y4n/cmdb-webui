@@ -21,6 +21,7 @@ import { CmdbMultiSelectModule } from './core/cmdbmultiselect/cmdb-multiselect.m
 import { TimelineModule } from './core/timeline/timeline.module'
 import { SelTableModule } from './core/selTable/sel-table.module'
 import { CmdbTreeModule } from './core/tree/cmdb-tree.module'
+import { CmdbMaintainTreeModule } from './core/maintainTree/cmdb-maintaintree.module'
 import { SimpleNavtModule } from './core/simpNav/simple-nav.module'
 import { SearchPipeModule } from './core/pipe/cmdb-filter.module'
 import { CmdbDropDownModule } from './core/dropdown/dropdown.module'
@@ -61,6 +62,7 @@ import { PublicModule } from './pages/public/public.module'
         CmdbConsumeModule,
         CmdbMaintainModule,
         CmdbTreeModule,
+        CmdbMaintainTreeModule,
         SimpleNavtModule,
         SelTableModule,
         SearchPipeModule,

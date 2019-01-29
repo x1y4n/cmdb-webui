@@ -41,18 +41,18 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
 
     ngOnInit() {
         toastr.options = {
-            "closeButton": true,
-            "debug": true,
-            "positionClass": "toast-bottom-right",
-            "onclick": null,
-            "showDuration": "1000",
-            "hideDuration": "1000",
+            "closeButton":true,          //是否显示关闭按钮（提示框右上角关闭按钮）
+            "debug": true,               //是否为调试
+            "positionClass": "toast-bottom-right",  //消息框在页面显示的位置
+            "onclick": null,              //点击消息框自定义事件
+            "showDuration": "1000",      //显示动作的时间
+            "hideDuration": "1000",      //隐藏动作的时间
             "timeOut": "5000",
             "extendedTimeOut": "1000",
             "showEasing": "swing",
             "hideEasing": "linear",
-            "showMethod": "fadeIn",
-            "hideMethod": "fadeOut"
+            "showMethod": "fadeIn",    //显示的方式
+            "hideMethod": "fadeOut"   //隐藏的方式
         }
         console.log($("#jsTree"))
         this.showTree()
@@ -89,9 +89,11 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
                     'core': {
                         'multiple': true,  // 可否多选
                         'data': this.dataSysTree, // 生成节点的数据，nodeData是后台返回的JSON数据
-                        'dblclick_toggle': true   //允许tree的双击展开
+                        'dblclick_toggle': true ,  //允许tree的双击展开
+        
                     }
                 })
+                console.log(this.dataSysTree)
                 
                 $("#jsTree").on("changed.jstree", function (data: any) {
                     // alert(data.instance.get_node(data.selected).text);   //存储当前选中的区域的名称
@@ -102,7 +104,7 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
             }
         })
 
-        console.log(curThis.sysTreeData)
+        console.log(JSON.stringify(curThis.sysTreeData))
     }
 
     //组织树结构整理
@@ -110,8 +112,8 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
         let curThis = this
         data.forEach((value: any) => {
             let node = {};
-            node["id"] = value["OrganizationID"];
-            node["text"] = value["OrganizationName"];
+            node["id"] = value["OrganizationID"];    //organizationID是切换时显示右边数据的参照值
+            node["text"] = value["OrganizationName"];  //
             node["parent"] = value["ParentID"];
             node['organizationKind'] = value["OrganizationKind"]
             node['organizationCode'] = value['OrganizationCode']

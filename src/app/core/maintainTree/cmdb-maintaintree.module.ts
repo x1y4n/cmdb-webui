@@ -1,0 +1,21 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { HttpModule } from '@angular/http';
+import { RouterModule } from '@angular/router';
+import { FileUploadModule } from "ng2-file-upload";
+import { JstreeComponent } from './component/jstree.component';
+import { CmdbService } from '../../core/service/cmdb-service.service';
+import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
+import { ZorkTopoModule } from '../../core/topology/zork-topo.module'
+import { MultiselectModule } from '../../core/multiselect/multiselect.module'
+import { JstreeService } from './service/jstree.service'
+
+
+@NgModule({
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, MultiselectModule],
+    exports: [JstreeComponent],
+    declarations: [JstreeComponent],
+    providers: [CmdbService],
+})
+export class CmdbMaintainTreeModule { }

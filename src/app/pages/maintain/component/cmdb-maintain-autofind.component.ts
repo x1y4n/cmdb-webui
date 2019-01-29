@@ -65,6 +65,14 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
 
     currentPage: number = 1;
 
+    showSel: boolean = false;
+
+    selData: object = {};
+
+    keyWord: string = "";
+
+    selName: Array<any> = []
+
     pageSize: number = 10
 
     endPage: number;
@@ -109,7 +117,7 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
         }else {
             idStr = this.maintainGroupID;
         }
-        let url = "autoFindConfirm/getList.do?maintainGroupID=" + idStr + "&pageSize=" + this.pageSize + "&pageNum=" + this.currentPage;
+        let url = "autoFindConfirm/getList.do?maintainGroupID=" + idStr + "&pageSize=" + this.pageSize + "&pageNum=" + this.currentPage+ "&keyword=" + this.keyWord;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.getAutoFindList = data.data.resultSet;
@@ -119,6 +127,17 @@ export class CmdbMaintainAutofindComponent  implements OnInit, OnChanges {
                 toastr["error"](data['message'], "维护组管理")
             }
         })
+    }
+
+
+    //高级搜索
+    multiSelect() {
+        this.selData = {}
+        if (!this.showSel) {
+            this.showSel = true
+        } else {
+            this.showSel = false
+        }
     }
 
     getIDString() {

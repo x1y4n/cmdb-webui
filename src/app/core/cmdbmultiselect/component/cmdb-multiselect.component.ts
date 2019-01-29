@@ -15,6 +15,7 @@ export class CmdbMultiSelectComponent implements OnInit{
     //完整列表
     @Input()
     totalList: Array<any>;
+    
     @Input()
     outerWith: number;
     @Input()

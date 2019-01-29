@@ -64,7 +64,7 @@ function showMoreList(moduleID,pageSize, keyword) {
     var addInstanceList = searchInstanceList(moduleID,currentCount/pageSize+1,pageSize, keyword);
     var addInstanceHtml = "";
     for(var i=0;i<addInstanceList.length;i++){
-        addInstanceHtml += "<li style=\"list-style: none;\"><a href=\"javascript:;\" style=\"white-space: nowrap;\" ><span class=\"instanceImgDiv\" id=\""+moduleID+"_"+addInstanceList[i].ID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span class=\"instanceNameSpan\" style=\"white-space: nowrap;\" wholeName=\""+addInstanceList[i].名称+"\">"+addInstanceList[i].名称+"</span></a></li>\n"
+        addInstanceHtml += "<li style=\"list-style: none;\"><a href=\"javascript:;\" style=\"white-space: nowrap;font-size: 12px;\" ><span class=\"instanceImgDiv\" id=\""+moduleID+"_"+addInstanceList[i].ID+"\" style=\"width:30px; heigth:30px; display:inline\"></span><span class=\"instanceNameSpan\" style=\"white-space: nowrap;\" wholeName=\""+addInstanceList[i].名称+"\">"+addInstanceList[i].名称+"</span></a></li>\n"
     }
     var addInstanceNum = searchInstanceList(moduleID,currentCount/pageSize+2,pageSize, keyword).length;
     if(addInstanceNum!=0)addInstanceHtml += "<li style=\"list-style: none;\"><button class=\"showMoreList\" onclick=\"showMoreList("+moduleID+","+pageSize+", '" + keyword +"')\">加载更多</button></li>"
@@ -1439,6 +1439,7 @@ demo.Util = {
             "opacity": "0"
         })
         $(ele).on("click", ".share-topo", function() {
+            console.log("ffff")
             $.ajax({
                 url: config.webServer + "maintainGroup/getMaintainGroupList.do?",
                 xhrFields:{withCredentials:true},
@@ -1495,7 +1496,7 @@ demo.Util = {
                 url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
                 type: "post",
                 xhrFields:{withCredentials:true},
-                data: {"consumeGraphID": params.consumeGraphID, "groupID": paramID.join(",")},
+                data: {"consumeGraphID": params.divId, "groupID": paramID.join(",")},
                 success: function (e) {
                     if (e.code == '000000') {
                         swal("分享成功", "请继续操作！", "success")
@@ -1508,6 +1509,7 @@ demo.Util = {
                 },
                 dataType: "json"
             })
+            console.log("jfljglf")
         })
         $(ele).on("click", ".publish-topo", function() {
             if($(box)) {
@@ -1531,7 +1533,7 @@ demo.Util = {
                             url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
                             type: "post",
                             xhrFields:{withCredentials:true},
-                            data: {"isIssued": 1, "consumeGraphID": params.consumeGraphID},
+                            data: {"isIssued": 1, "consumeGraphID": params.divId},
                             success: function (e) {
                                 if (e.code == '000000') {
                                     setTimeout(function() {

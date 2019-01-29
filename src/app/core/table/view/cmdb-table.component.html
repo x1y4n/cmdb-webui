@@ -44,9 +44,9 @@
                 <button class="export-btn" type="button" (click)="exportInstance()">导出</button>
                 <button type="button" class="push-btn" (click)='multiSelect()'> 高级搜索 </button>
 
-                <button *ngIf="isUseable" [disabled]="maintain!='0'||selmtID==[]" type="button" [style.cursor]="maintain!='0'?'not-allowed': 'default'"
-                             [class]="maintain!='0'?'cancel-btn':'new-btn'" (click)="maintain!='0'?'':setMaintainGroup()"> 认领 </button>
-                <button *ngIf="!isUseable" [disabled]="maintain!='0'||selmtID==[]" type="button" class="cancel-btn" style="cursor:not-allowed">
+                <button *ngIf="isUseable" [disabled]="maintain=='1'||selmtID==[]" type="button" [style.cursor]="maintain=='1'?'not-allowed': 'default'"
+                             [class]="maintain=='1'?'cancel-btn':'new-btn'" (click)="maintain=='1'?'':setMaintainGroup()"> 认领 </button>
+                <button *ngIf="!isUseable" [disabled]="maintain=='1'||selmtID==[]" type="button" class="cancel-btn" style="cursor:not-allowed">
                 认领 </button>
                 <button *ngIf="curModuleName=='机柜' || curModuleName=='PC服务器'" type="button" [style.cursor]="'default'"
                              [class]="'new-btn'" (click)='printQRCode()'> 打印 </button>

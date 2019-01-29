@@ -36,7 +36,7 @@
     position: relative;
 }
 .nav-top-font{
-    color: rgba(0,0,0,0.50);
+    color: rgba(0,0,0,0.70);
     letter-spacing: 0.29px;
     border-left: 2px solid #0077D2;
     text-indent: 5px;
@@ -141,6 +141,7 @@
     background: white; 
     margin-top: 10px; 
     float:left; 
+    margin-right:1.5%;
     box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); 
     border-radius: 2px !important;
 }

@@ -1,15 +1,15 @@
 <div style="height:100%;background-color:#fff;">
     <div style="height:57px;padding:13px 24px;">
-        <input type="text" class="input-control" (keyup.enter)="getFindList()" placeholder="请输入搜索关键字" style="font-size:12px;">
+        <input type="text" class="input-control" [(ngModel)]="keyWord" (keyup.enter)="getFindList()" placeholder="请输入搜索关键字" style="font-size:12px;">
         <button class="high-search" (click)="getFindList()">
             <img src="../../../../assets/img/ic_search_black_24px.png" alt="">
         </button>
-        <button class="high-search Word">高级搜索</button>
-        <div style="float:right;display:inline-block;">
+        <!-- <button class="high-search Word">高级搜索</button> -->
+        <div style="float:right;display:inline-block;width:16%;">
             <group-select [groupList]="groupList" [sign]="sign" (selectedMaintainGroup)="selectedMaintainGroup($event)" ></group-select>
         </div>
     </div>
-    <table class="table table-hover" style="table-layout:fixed">
+    <table class="table table-hover" style="table-layout:fixed;overflow:auto;">
         <thead>
             <tr style="background-color:#f9f9f9">
                
@@ -24,7 +24,9 @@
                 
             </tr>
         </thead>
+
         <tbody>
+
             <tr *ngFor="let item of getAutoFindList, let i = index">
                 <td style="font-size: 12px;">{{(i+1)+(currentPage-1)*pageSize}}</td>
                 <td style="font-size: 12px;" title="{{item.moduleName}}">{{item.moduleName}}</td>

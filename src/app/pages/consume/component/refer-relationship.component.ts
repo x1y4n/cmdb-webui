@@ -51,7 +51,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
 
     topoDiscription: string;
 
-    consumeGraphID: number;
+    // consumeGraphID: number;
 
     isSubmit:number;
 
@@ -124,7 +124,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
     }
 
     @Input()
-    consumeGraphID: number | string
+    consumeGraphID: number;
 
     @Input()
     topoGraphSelected: any
@@ -1125,9 +1125,10 @@ export class referRelationshipComponent implements OnInit, OnChanges {
             closeOnCancel: true
         }, (isConfirm: any) => {
             if (isConfirm) {
-                console.log(this.consumeGraphID)
+                console.log("kkkk"+this.consumeGraphID)
                 let url = "consumeGraph/modifyConsumeGraph.do"
                 let param = "isIssued=1&consumeGraphID=" + this.consumeGraphID
+                console.log("llllll"+param)
                 this.CmdbService.postDataByFullUrl(url, param).subscribe(info => {
                     toastr['success']("已成功发布至消费广场")
                 })

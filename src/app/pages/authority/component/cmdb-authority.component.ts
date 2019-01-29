@@ -181,6 +181,7 @@ export class CmdbAuthorityComponent implements OnChanges {
     //选择组织树节点 取当前组织下角色信息 传给子
     getUserInOrg(id: string) {
         this.selectOrgID = id
+        console.log("ooooooooo===="+this.selectOrgID)
         let url = 'user/getUserByOrgID.do?organizationID=' + id
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {

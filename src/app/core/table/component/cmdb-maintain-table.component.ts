@@ -736,6 +736,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     back() {
         this.data = [];
         this.goBack.emit(false)
+         
     }
 
     uploadFlag(flag: any) {
@@ -977,7 +978,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     //接收到的拓扑实例的模型id和实例id的拼接形式  (moduleID_instanceID)
     getSelectedInstanceID: string;
     getInstanceID(event: any) {
-        $("#moduleInstanceTopology").modal("hide");
+        // $("#moduleInstanceTopology").modal("hide");
         this.getSelectedInstanceID = event;
         //获取模型id
         this.tabInfo = this.getSelectedInstanceID.split("_")[0];
