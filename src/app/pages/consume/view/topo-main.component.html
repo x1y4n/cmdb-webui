@@ -1,4 +1,4 @@
-<div *ngIf="null==topoGraphSelected" class="col-md-12" [style.height.px]="pageHeight" style="width:100%; background-color:#F0F2F5; padding-right:0;overflow-y:auto!important; margin-left: -10px;">
+<div *ngIf="null==topoGraphSelected && selectedtopoType !=4" class="col-md-12" [style.height.px]="pageHeight" style="width:100%; background-color:#F0F2F5; padding-right:0;overflow-y:auto!important; margin-left: -10px;">
     <div class="col-md-12" style="margin:10px 0 10px 0 ; height:45px; background-color:white;padding:0;">
         <div style="margin:6px 0 0 32%;padding-top:1px; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; width: 30%; height: 70%; padding-left:15px;">
             <input placeholder="请输入拓扑图名称、创建人关键字" (keyup.enter)="getConsumeGraphList()" [(ngModel)]="keywords" name="keywords" 
@@ -61,7 +61,12 @@
                 <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==2}">
                     <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==2}" (click)="showType(2)">报表视图</a>
                     <span style="margin-right: 1px; display: inline-block;">></span>
-                </li>              
+                </li> 
+                <li class="nav-bg" *ngIf="selected==1" [ngClass]= "{'active':selectedtopoType==0}">
+                    <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==0}" (click)="showType(4)">机柜视图<span style="margin-left: 2px;" >></span></a>
+                    <!-- <span style="margin-right: 1px; display: inline-block; padding: 5px 0;">></span> -->
+                </li> 
+                          
             </ul>
         </div>
     </div>
@@ -71,7 +76,7 @@
         </div>
         
         <!-- <div style="height:100%;width:99%;background-color:#fff;" *ngIf="topoGraphs==[] && selected==2 && whichSel==2"></div> -->
-        <div style="width:100%;height:100%;" *ngIf="selected==2 && whichSel==1">
+        <div style="width:100%;height:100%;" *ngIf="selected==2 && whichSel==1 && selectedtopoType !==4">
             <div *ngIf="!loadingList" style="width:100%;height:100%;position:absolute;text-align:center;">
                 <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
             </div>
@@ -117,56 +122,62 @@
                 </div>
             </ng-container>
         </div>
-        <div  style="width:100%;height:100%;" *ngIf="(selected!==2 || whichSel==2)">
+        <div  style="width:100%;height:100%;" *ngIf="(selected!==2 || whichSel==2) && selectedtopoType !==4">
+        
             <div *ngIf="!loadingList" style="width:100%;height:100%;position:absolute;text-align:center;">
                 <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
             </div>
-            <ng-container *ngIf="loadingList">
+            <ng-container *ngIf="loadingList"   >
                 <div style="height:100%;width:98%;background-color:#fff;margin-left:1%" *ngIf="(topoGraphs==null || topoGraphs.length==0) && selected==1">
                     <img src="../../../../assets/img/timg.jpg" style="display:block;margin:0 auto" alt="">
                 </div>
-            
-                <div class="col-md-2" *ngFor="let topoGraph of topoGraphs, let i=index" style="height:33.3%; padding: 10px; width: 20%"  (mouseover)="showDeleteTopoDiv($event)" (mouseleave)="showDeleteTopoDiv($event)">                
-                    <div style=" height:75%;  background-color: rgba(89,168,247,0.04);"  >
-                        <span [style.borderLeftColor]="bgColor[i]" [style.borderTopColor]="bgColor[i]" style="width:0;height:0;position:absolute;border-left:12px solid;border-top:12px solid;border-right:12px solid transparent;border-bottom:12px solid transparent;" ></span>
+                <!-- <div *ngIf="selectedtopoType !=4"> -->
+                    <div class="col-md-2" *ngFor="let topoGraph of topoGraphs, let i=index" style="height:33.3%; padding: 10px; width: 20%"  (mouseover)="showDeleteTopoDiv($event)" (mouseleave)="showDeleteTopoDiv($event)">                
+                        <div style=" height:75%;  background-color: rgba(89,168,247,0.04);"  >
+                            <span [style.borderLeftColor]="bgColor[i]" [style.borderTopColor]="bgColor[i]" style="width:0;height:0;position:absolute;border-left:12px solid;border-top:12px solid;border-right:12px solid transparent;border-bottom:12px solid transparent;" ></span>
+        
+                            <div style="height:100%;padding-top: 0; background-color: rgba(89,168,247,0.04);">
+                                <div style="height:80%;" (click)="showTopoDetail(topoGraph)">
+                                    <div class="col-md-12" style="height:95%;margin-bottom:2%;">
     
-                        <div style="height:100%;padding-top: 0; background-color: rgba(89,168,247,0.04);">
-                            <div style="height:80%;" (click)="showTopoDetail(topoGraph)">
-                                <div class="col-md-12" style="height:95%;margin-bottom:2%;">
-
-                                    <div class="col-md-12 topo-pic-box" [style.borderColor]="bgColor" style="width:55%;height:90%;position:absolute;left:50%;transform:translateX(-50%); margin:5% 0;border:1px solid #F78459; padding:0px; background-color: white; border-radius:50% !important;"  id='{{id}}'>
-                                        <img src="{{topoGraph.thumbnailPath}}" style="width: 65%;height:65%;display:block;position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);" alt="">
+                                        <div class="col-md-12 topo-pic-box" [style.borderColor]="bgColor" style="width:55%;height:90%;position:absolute;left:50%;transform:translateX(-50%); margin:5% 0;border:1px solid #F78459; padding:0px; background-color: white; border-radius:50% !important;"  id='{{id}}'>
+                                            <img src="{{topoGraph.thumbnailPath}}" style="width: 65%;height:65%;display:block;position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);" alt="">
+                                        </div>
                                     </div>
+                                   
                                 </div>
-                               
+                                
+                                <div class="deleteTopoDiv" style="text-align:center; display:none;">
+                                    <span><img width="8%" src="../../../../../src/assets/img/ic_create_48px.png" 
+                                            data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('2',topoGraph)"/></span>
+                                    <span><img width="8%" src="../../../../../src/assets/img/ic_delete_48px.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
+                                </div>
+                                <div *ngIf="topoGraph.label!==''" style="text-align:center;" class="topoLableDiv">
+                                    <ng-container class="topoLableDiv" *ngFor="let lable of topoGraph.label.split(',')" style="float:left; ">
+                                        <span [style.backgroundColor]="bgColor[i]" style="height:15px;line-height:15px; transform: scale(0.83333) ;padding:2px 5px; border:none; border-radius:10px !important; background:#F78459; margin:3px 0 0 0; font-family: PingFangSC-Medium; font-size: 12px; color:  #FFFFFF; letter-spacing: 0.23px;">{{lable}}</span>
+                                    </ng-container>
+                                </div>
+                                
+                           </div>
+                        </div>
+                        <div style="height:28%;background-color:#fff;overflow:hidden;">
+                            <div style="height:20%; width: 100%; background-color:white;margin-top:10px;position: relative;">
+                                <div style=" width: 100%;height:100%; text-align:center; font-family: PingFangSC-Medium; font-size: 12px; color: rgba(0,0,0);position: absolute;top:30%;transform: translateY(-50%);">
+                                    {{topoGraph.consumeGraphName}}
+                                </div>
                             </div>
                             
-                            <div class="deleteTopoDiv" style="text-align:center; display:none;">
-                                <span><img width="8%" src="../../../../../src/assets/img/ic_create_48px.png" 
-                                        data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('2',topoGraph)"/></span>
-                                <span><img width="8%" src="../../../../../src/assets/img/ic_delete_48px.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
-                            </div>
-                            <div *ngIf="topoGraph.label!==''" style="text-align:center;" class="topoLableDiv">
-                                <ng-container class="topoLableDiv" *ngFor="let lable of topoGraph.label.split(',')" style="float:left; ">
-                                    <span [style.backgroundColor]="bgColor[i]" style="height:15px;line-height:15px; transform: scale(0.83333) ;padding:2px 5px; border:none; border-radius:10px !important; background:#F78459; margin:3px 0 0 0; font-family: PingFangSC-Medium; font-size: 12px; color:  #FFFFFF; letter-spacing: 0.23px;">{{lable}}</span>
-                                </ng-container>
-                            </div>
-                            
-                       </div>
-                    </div>
-                    <div style="height:28%;background-color:#fff;overflow:hidden;">
-                        <div style="height:20%; width: 100%; background-color:white;margin-top:10px;position: relative;">
-                            <div style=" width: 100%;height:100%; text-align:center; font-family: PingFangSC-Medium; font-size: 12px; color: rgba(0,0,0);position: absolute;top:30%;transform: translateY(-50%);">
-                                {{topoGraph.consumeGraphName}}
+                            <div style="width:100%;margin-top:3%;text-align:center; font-family: PingFangSC-Medium; font-size: 10px; color: rgba(0,0,0,0.50);">
+                                管理员：{{topoGraph.modifyUser}}
                             </div>
                         </div>
-                        
-                        <div style="width:100%;margin-top:3%;text-align:center; font-family: PingFangSC-Medium; font-size: 10px; color: rgba(0,0,0,0.50);">
-                            管理员：{{topoGraph.modifyUser}}
-                        </div>
                     </div>
-                </div>
+                <!-- </div> -->
+              
+                
             </ng-container>
+
+         
             <!-- 新建视图按钮，传递当前视图类型作为参数 -->
             <div class="col-md-2" *ngIf="selected==3 && selectedtopoType!= 10" style="height:33.3%;width: 20%; padding: 10px;" (click)="(createNewgraph(consumeGraphType))">
                 <div style="text-align:center; height:100%; background-color:#fff;display:flex;justify-content:center;align-items:center;">
@@ -187,12 +198,101 @@
             </div> -->
             
         </div>
+       
+
         <!-- <div *ngIf="topoGraphs" class="col-md-6" style="margin-left:10%;padding: 0; ">
             <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber"  [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
         </div> -->
     </div>        
 </div>
-<div *ngIf="topoGraphSelected" class="col-md-12"  [style.height.px]="pageHeight" style="width:100%; background-color:#F6F6F6; padding:0; overflow:auto !important;">
+
+<div class="col-md-12"  [style.height.px]="pageHeight" style="width:100%; background-color:#F6F6F6; padding:0; overflow:auto !important;" *ngIf="selectedtopoType ==4 && !topoGraphSelected ">
+
+   <div  *ngIf="!!!loadingList">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696;left: 50%;
+    transform: translate(-50%,-50%) !important;z-index: 999;"></i>
+   </div>
+      
+    
+    <div  class="col-md-12" style="height:50px; width:99.2%; background-color:white; padding:0; margin:20px 10px 0;">
+        <div style="font-family: PingFangSC-Medium; font-size: 16px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;">
+                <div style="display:inline-block;padding-left:10px;" *ngIf="showContent=='cabinet'">  当前机房：{{currentMachine}}</div>
+            <div  style="float:right;">
+                <button type="button"  class="template-btn"  (click)="gobackMachine()" >返回</button>
+            </div>
+        </div>
+    </div> 
+    
+
+    
+    <div  class="col-md-12" [style.height.px]="pageHeight*0.87" style="padding:0; margin:0 10px 10px 10px; width:99.2%">
+     
+            <ng-container *ngIf="showContent=='machine' && loadingList"   > 
+                    <ng-container *ngIf="machineInfoList==null">
+                       
+                           <div class="col-md-12">
+                                <img src="../../../../assets/img/timg.jpg" style="display:block;margin:0 auto" alt="">
+                           </div>
+                    </ng-container>
+                  
+                    <ng-container *ngIf="machineInfoList.length>0">
+                            <div class="col-md-3" *ngFor="let machineInfo of machineInfoList, let i=index" (click)="(getCabinetInfo(machineInfo.moduleID,machineInfo.ID,machineInfo.name2))" style=" padding: 10px;cursor: pointer;">
+                                    <div style="height:28%;background-color:#fff;overflow:hidden;">
+                        
+                                            <div class="machineBox" >
+                                                <p class="maintain-group-info2">
+                                                    <span> 机房名称:</span>
+                                                    {{machineInfo.name2}}
+                                                </p>
+                                            
+                                                <p class="maintain-group-info2">
+                                                        <span> 共有机柜:</span>
+                                                 0
+                                                </p>
+                                                <p class="maintain-group-info2">
+                                                <span> 共有U位:</span>
+                                                 0
+                                                </p>
+                                            
+                                            </div>
+            
+                                            
+                                        </div>
+                                </div>
+                    </ng-container>
+                </ng-container>
+                <ng-container  *ngIf="showContent =='cabinet' && loadingList ">
+                        <div class="col-md-12" *ngFor="let canbinet of cabinetList,let i=index " >
+                                <div style="padding-left: 10px;font-size: 16px;margin-top: 10px;">
+                                    第{{canbinet.id}}排机柜  &nbsp;&nbsp;>>
+                                </div>
+                                <div class="col-md-12" *ngIf=" canbinet.children.length==0  " >
+                                    <div class="cabinetListBox">
+                                        <span>当前机柜数暂时为空！！！</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
+                                        <!--  -->
+                                    <div  class="cabinetListBox" style="font-size: 12px !important;"
+                                    data-toggle="modal" data-target="#cabinetDeitalInfo">
+
+                                        <div  [class]="computedClass(canbinetInstance['PC所占总U位']) ">
+                                                <span class="cabinetListLabel"
+                                                >{{i+1}}</span>
+                                                {{canbinetInstance["名称"]}}
+                                               
+                                        </div>
+                                       
+                                    </div>
+                                    
+                                </div>
+                
+                        </div>
+                </ng-container>
+    </div>
+
+</div>
+<div *ngIf="topoGraphSelected && selectedtopoType !=4 " class="col-md-12"  [style.height.px]="pageHeight" style="width:100%; background-color:#F6F6F6; padding:0; overflow:auto !important;">
     <div *ngIf="consumeGraphType!==1" class="col-md-12" style="height:50px; width:99.2%; background-color:white; padding:0; margin:20px 10px 0;">
         <div style="font-family: PingFangSC-Medium; font-size: 16px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;">
             <div _ngcontent-c4="" style="float:left;height:33px; width:4px; margin:0 5px 0 10px; background:#007BD4;"></div>
@@ -404,4 +504,34 @@
 			</div>
 		</div>
 	</div>
+</div>
+
+<div class="modal fade" id="cabinetDeitalInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+   <div class="cabinetDetailInfo" >
+                    <div  style="display: flex;flex-flow: column;width：200px" >
+                            <div class="col-md-6" style="padding-left:0;" *ngFor="let cabinetDetail of cabinetDetailList.slice(0,21),let i =index">
+                            <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 20px;cursor: none;">
+                             
+                                <div [class]='cabinetDetail.status?"label-full":"label-empty"' style="justify-content: flex-start; display: flex;align-items: center;">
+                                        {{cabinetDetail.id}}
+                                        <span style="padding-left: 5px;white-space: nowrap;" >{{cabinetDetail.name}}</span>
+                                </div>
+                            
+                            </div>
+                            </div>     
+            </div>
+        <div style="display: flex;flex-flow: column;width：200px" >
+        <div class="col-md-6" style="padding-left:0;" *ngFor="let cabinetDetail of cabinetDetailList.slice(21),let i =index">
+        <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 20px;cursor: none;">
+           
+            <div [class]='cabinetDetail.status?"label-full":"label-empty"' style="justify-content: flex-start; display: flex;align-items: center;">
+                    {{cabinetDetail.id}}
+                    <span style="padding-left: 5px;white-space: nowrap;" >{{cabinetDetail.name}}</span>
+            </div>
+        
+        </div>
+        </div>   
+    <div>
+           
+</div>
 </div>

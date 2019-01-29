@@ -284,3 +284,106 @@ li.nav-bg.active{
     background-color: rgba(208, 208, 208, 0.85)
 }
 
+
+.cabinetListBox{
+    height: 35px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    
+    margin: 5px;
+   
+    cursor:pointer;
+    padding-left:10px; 
+    color: #FFFFFF;
+}
+
+.cabinetListLabel{
+    width: 15px;
+    height: 25px;
+    display: inline-block;
+    line-height: 25px;
+    text-align: center;
+    margin-right: 2px;
+    
+    color: #ffffff;
+   
+}
+.cabinetDetailInfo{
+    max-width: 500px;
+    
+    display: flex;
+    flex-flow: row;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) !important;
+    background: #ffffffe0;
+    border-radius: 5px !important;
+    -webkit-transform: translate(-50%,-50%) !important;
+    -moz-transform: translate(-50%,-50%) !important;
+    -ms-transform: translate(-50%,-50%) !important;
+    -o-transform: translate(-50%,-50%) !important;
+}
+.machineBox{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 150px;
+    /* height: auto; */
+    flex-flow: column;
+    border-radius:5px !important ;
+    padding-left:10px;
+
+    -webkit-border-radius:5px !important ;
+    -moz-border-radius:5px !important ;
+    -ms-border-radius:5px !important ;
+    -o-border-radius:5px !important ;
+}
+
+.Boxgreen{
+    background: #008000eb;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px !important;
+    -webkit-border-radius: 5px !important;
+    -moz-border-radius: 5px !important;
+    -ms-border-radius: 5px !important;
+    -o-border-radius: 5px !important;
+}
+.Boxyellow{
+    background: #ff8900de;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px !important;
+    -webkit-border-radius: 5px !important;
+    -moz-border-radius: 5px !important;
+    -ms-border-radius: 5px !important;
+    -o-border-radius: 5px !important;
+}
+.Boxred{
+    background: #ff0000f2;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px !important;
+    -webkit-border-radius: 5px !important;
+    -moz-border-radius: 5px !important;
+    -ms-border-radius: 5px !important;
+    -o-border-radius: 5px !important;
+}
+.label-full{
+    color: #008000eb
+}
+.label-empty{
+        color:#ff0000f2
+}
