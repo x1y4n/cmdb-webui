@@ -263,7 +263,7 @@
                 </ng-container>
                 <ng-container  *ngIf="showContent =='cabinet' && loadingList ">
                         <div class="col-md-12" *ngFor="let canbinet of cabinetList,let i=index " >
-                                <div style="padding-left: 10px;font-size: 20px;margin-top: 10px;">
+                                <div style="padding-left: 10px;font-size: 16px;margin-top: 10px;">
                                     第{{canbinet.id}}排机柜 &nbsp;&nbsp;>>
                                 </div>
                                 <div class="col-md-12" *ngIf=" canbinet.children.length==0  " >
@@ -273,7 +273,7 @@
                                 </div>
                                 <div class="col-md-3" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
                                         <!--  -->
-                                    <div  class="cabinetListBox"
+                                    <div  class="cabinetListBox" style="font-size: 12px !important;"
                                     data-toggle="modal" data-target="#cabinetDeitalInfo">
 
                                         <div  [class]="computedClass(canbinetInstance['PC所占总U位']) ">
