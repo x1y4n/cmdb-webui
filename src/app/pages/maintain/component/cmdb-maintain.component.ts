@@ -220,6 +220,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.treeSelNode = datas
         console.log("new happy")
         console.log(this.treeSelNode)
+        console.log(datas)
 
     }
 

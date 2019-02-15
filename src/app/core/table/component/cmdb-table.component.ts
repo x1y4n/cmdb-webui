@@ -566,6 +566,7 @@ export class CmdbTableComponent implements OnInit {
 
     relationshipName() {
         this.relationID.emit(this.relationshipModule)
+        
     }
 
     //导出实例

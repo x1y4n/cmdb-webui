@@ -73,6 +73,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     delayShow: boolean;
 
     newLabelNameLast: string;
+    
 
     tempcustomLabelList: Array<any> = []
 
@@ -426,7 +427,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 let endLength = i["机柜编号"].length -2
                 let newItem ={
                     id:'',
-                    children:[]
+                    children: []
+                   
                 };
                 if(self.cabinetList.length ==0){
                     newItem.id = i["机柜编号"].substring(startLength,endLength)

@@ -107,6 +107,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //时间轴数据
     timelineData: Array<any> = []
 
+    timelineDatas: Array<any> = []
 
     //所有关系分组
     allRelaGroup: Array<any> = []
@@ -470,6 +471,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             attrData: '',
             InsRela: '',
             timelineData: '',
+            timelineDatas:'',
             allRelaGroup: '',
         };
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=99999&pageNum=1&instanceID=' + row.ModuleInstanceID;
@@ -484,6 +486,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos);
                 this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
+                this.saveAllResult[this.ind]['timelineDatas'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveName.push(this.selRowName);
                 // $('#rowDetail').modal('show');
                 this.showDetailInSourceManager.dialog("option", "title", row.ModuleName).dialog("open")
@@ -505,6 +508,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             attrData: '',
             InsRela: '',
             timelineData: '',
+            timelineDatas: '',
             allRelaGroup: '',
         }
         this.selRowName = row['名称'];
@@ -588,7 +592,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
 
-
     //获取时间轴数据
     getTimeLineData(moduleID: string, instanceID: string) {
         let ind = this.ind
@@ -596,8 +599,18 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.timelineData = data.data
-                arr[ind]['timelineData'] = this.timelineData
+                this.timelineDatas = data.data
+                var curThis = this
+                curThis.timelineData = []
+                this.timelineDatas.forEach((item: any)=>{
+                 const T = {'user':item.content.substring(0,item.content.indexOf(" ")),'type':item.content.substring(item.content.indexOf(" ")+1,item.content.indexOf("实")),'oldData':item.description.substring(item.description.indexOf("由[")+2,item.description.indexOf("]改")),'newData':item.description.substring(item.description.indexOf("为[")+2,item.description.indexOf("]，")),'time':item.time}
+                 curThis.timelineData.push(T)
+                })
+
+                console.log(curThis.timelineData);
+
+                arr[ind]['timelineDatas'] = this.timelineDatas
+                arr[ind]['timelineData'] = curThis.timelineData
                 this.saveAllResult = arr
                 // return data.data
 
@@ -641,6 +654,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.attrData = this.saveAllResult[this.ind]['attrData']
         this.InsRela = this.saveAllResult[this.ind]['InsRela']
         this.timelineData = this.saveAllResult[this.ind]['timelineData']
+        this.timelineDatas = this.saveAllResult[this.ind]['timelineDatas']
         this.allRelaGroup = this.saveAllResult[this.ind]['allRelaGroup']
         this.saveAllResult.splice(this.ind + 1, 1)
     }

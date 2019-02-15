@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Renderer } from '@angular/core';
+import { Component, OnInit, OnChanges,Input, EventEmitter, Output, Renderer } from '@angular/core';
 import { Route, ActivatedRoute, Router } from '@angular/router';
 import { CmdbService } from '../../service/cmdb-service.service';
 declare var config: any;
@@ -27,6 +27,7 @@ export class CmdbTopMenuComponent implements OnInit {
     userTrueName: string
     userID: string
 
+    total: number
 
     oldpassword: string = ''
     newpassword: string = ''
@@ -40,6 +41,48 @@ export class CmdbTopMenuComponent implements OnInit {
     barFlag: boolean = true;
 
     barWidth: string = '90%'
+
+
+    //上传完后发送标记给父刷新table
+    @Output()
+    uploadFlag: EventEmitter<any> = new EventEmitter<any>()
+
+    @Output()
+    anyPcSelect: EventEmitter<any> = new EventEmitter<any>()
+
+    @Output()
+    anyHostSelect: EventEmitter<any> = new EventEmitter<any>()
+
+    //pc待认领
+    pcDatas: Array<any> = []
+
+    //host待认领
+    hostDatas: Array<any> = []
+
+    //切换tab页面
+    show: number = 2; //初始化为ci页面
+
+    showChangeLabelDiv: number
+
+    //pc全选
+    allPcCheck: boolean = false
+
+    //Host全选
+    allHostCheck: boolean = false
+
+    isOpenAppSys: boolean = false;
+
+    //选中的认领id
+    selmtID: Array<any> = []
+
+     //所选维护组id
+     selMainID: string = ''
+
+     
+
+    //所属维护组为多个时
+    mainMGroup: Array<any> = []
+
     // 全局搜索关键字
     keywords: string = ''
 
@@ -54,6 +97,11 @@ export class CmdbTopMenuComponent implements OnInit {
 
 
     ngOnInit() {
+
+        this.getTable()
+        this.getPcTable()
+        this.getHostTable()
+
         toastr.options = {
             "closeButton": true,
             "debug": true,
@@ -117,6 +165,225 @@ export class CmdbTopMenuComponent implements OnInit {
             return 'no-search'
         }
     }
+
+    getTable() {
+        let url = 'warehouse/oneShouldClaim.do?'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+              let datas = data['data']
+            
+              this.total = datas.pc.rowCount + datas.host.rowCount
+              console.log("woshizuihaode")
+              console.log(this.total)
+
+            } else {
+            }
+        });
+    }
+
+    
+    //获取pc待认领
+    getPcTable(){
+        let url = 'warehouse/oneShouldClaim.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.pcDatas = data['data']['pc']['resultSet']
+                // this.pcCount = data['data'].pc.rowCount
+                // console.log(this.pcCount)
+            } else {
+            }
+        });
+    }
+
+    //获取host待认领
+    getHostTable(){
+        let url = 'warehouse/oneShouldClaim.do'
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.hostDatas = data['data']['host']['resultSet']
+                // this.hostCount = data['data'].host.rowCount
+                // console.log(this.hostCount)
+                // this.total = this.pcCount + this.hostCount
+                // console.log(this.total)
+            } else {
+            }
+        });
+    }
+
+
+    showOrNot(state: number){
+        this.show = state
+    }
+
+    //Host全选
+    selectHostAll() {
+        if (this.allHostCheck) {
+            for (let datas of this.hostDatas) {
+                datas.select = true
+                this.anyHostSelect.emit(true)
+            }
+        } else {
+            for (let datas of this.hostDatas) {
+                datas.select = false
+                this.anyHostSelect.emit(false)
+            }
+        }
+    }
+
+    changeSelHost() {
+        for (let data of this.hostDatas) {
+            if (data.select) {
+                this.anyHostSelect.emit(true)
+                return
+            }
+        }
+        this.anyHostSelect.emit(false)
+    }
+
+    //host点击认领
+    setMaintainGroupHost(index: number){
+        this.selmtID = []
+        let arr: Array<any> = []
+        for (let datas of this.hostDatas) {
+            if (datas.select) {
+                arr.push(datas.InstanceID)
+            }
+        }
+        this.selmtID = arr
+
+        let curThis = this
+        if (this.selmtID.length == 0) {
+            toastr["warning"]('请勾选需要认领的CI', '提示：');
+            return
+        }
+        
+        this.addWindowMask();
+        this.showChangeLabelDiv = index;
+
+        
+        let url2 = 'maintainGroupMember/getMaintainGroup.do'
+        this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.mainMGroup = data['data']
+            }else {
+                swal("认领失败", data.message, "error")
+            }
+        })
+    }
+
+    //添加遮罩层
+    addWindowMask() {
+        let ngthis = this;
+        let mask = '<div id="windowMask" unselectable="on" style="display:display;background:#000;filter:alpha(opacity=10);opacity:0.3;left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:90;"></div>';
+        $('body').append(mask);
+        $('#windowMask').on('click', function () {
+            $('#windowMask').remove();
+            ngthis.showChangeLabelDiv = -1;
+        })
+    }
+
+
+    //pc全选
+    selectPcAll() {
+        if (this.allPcCheck) {
+            for (let datas of this.pcDatas) {
+                datas.select = true
+                this.anyPcSelect.emit(true)
+            }
+        } else {
+            for (let datas of this.pcDatas) {
+                datas.select = false
+                this.anyPcSelect.emit(false)
+            }
+        }
+    }
+
+    changeSelPc() {
+        for (let data of this.pcDatas) {
+            if (data.select) {
+                this.anyPcSelect.emit(true)
+                return
+            }
+        }
+        this.anyPcSelect.emit(false)
+    }
+
+    //pc点击认领
+    setMaintainGroupPc(index: number){
+        this.selmtID = []
+        let arr: Array<any> = []
+        for (let datas of this.pcDatas) {
+            if (datas.select) {
+                arr.push(datas.InstanceID)
+            }
+        }
+        this.selmtID = arr
+
+        let curThis = this
+        if (this.selmtID.length == 0) {
+            toastr["warning"]('请勾选需要认领的CI', '提示：');
+            return
+        }
+        
+        this.addWindowMask();
+        this.showChangeLabelDiv = index;
+
+        let url2 = 'maintainGroupMember/getMaintainGroup.do'
+        this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.mainMGroup = data['data']
+            }else {
+                swal("认领失败", data.message, "error")
+            }
+        })
+    }
+
+    appSystemID: number;
+    chooseMaintain(id: number, maintainID: string) {
+        // alert(id)
+        this.appSystemID = id
+        this.selMainID = maintainID
+    }
+
+    //选择所属的维护圈子
+    chooseGroup(id: string) {
+        this.selMainID = id;
+        this.isOpenAppSys = !this.isOpenAppSys;
+    }
+
+    cancelGroup(){
+        this.selMainID=''
+        $('#windowMask').remove();
+        this.showChangeLabelDiv = -1;
+    }
+
+    //保存所属的维护圈
+    saveGroup() {
+        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + this.selMainID + '&appSystemID=' + this.appSystemID
+        let params = 'instanceID=' + this.selmtID
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data['code'] == '000000') {
+                swal("认领成功", "", "success");
+                //提醒父组件重新发请求获取数据
+                this.uploadFlag.emit(Math.random())
+                this.selmtID = []
+                this.selMainID = ''
+                // $('#shareModal').modal('hide')
+                // $('.modal-backdrop').remove()
+
+                this.getHostTable()
+                this.getPcTable()
+                this.getTable()
+
+            } else {
+                swal("认领失败", data.message, "error");
+            }
+        })
+        $('#windowMask').remove();
+        this.showChangeLabelDiv = -1;
+
+    }
+    
 
     // 全局搜索查询
     search() {
@@ -256,5 +523,11 @@ export class CmdbTopMenuComponent implements OnInit {
 
     redirectAll() {
         this.router.navigate(['/main/front-page'])
+    }
+
+    ngOnChanges() {
+        this.getTable()
+        this.getPcTable()
+        this.getHostTable()
     }
 }

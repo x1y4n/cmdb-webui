@@ -110,6 +110,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     @Input()
     tabInfos: any;
 
+    clickInsInfoID: any
+
     //当前模型名称
     curModuleName: string = ''
 
@@ -162,8 +164,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //newModuleInsRela: object = {}
     //新建模型CItab页
     newModInsFlag: number = 1
+
     //CI编辑模型
     editModuleIns: object = {}
+
+    editModuleInsRole: object = {}
     //验证CI输入
     validInsFlag: string = ''
 
@@ -265,6 +270,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //CI引用的最终数据
     selRef: any = {}
 
+    //输入keyword传给父
+    @Output()
+    keyChange: EventEmitter<any> = new EventEmitter<any>()
+    //关键字搜索
+    relaKeyword: string = ''
+
+    ralationshipID: string = ''
+    @Output()
+    relationID: EventEmitter<any> = new EventEmitter<any>()
+
     //拖动当前rowid
     curRowID: number
 
@@ -341,6 +356,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     ngOnInit() {
+        console.log('oooooo')
         this.isSuperAdmin = this.CmdbService.getIsAdmin()
         this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
         this.tabHeight = document.documentElement.clientHeight - 125
@@ -453,10 +469,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
             this.getModuleRale()
             this.getmoduleInstance()  // 获取ci实例内容
+            this.sinSelectInstance()
             this.getAllModule()
             this.getAllRela()
             this.getAttrGroup()
             this.getAllRelaGroup()
+            this.getModuleRalationshipList()
             this.upFile1 = false
             this.upFile2 = false
             this.upFile3 = false
@@ -1904,6 +1922,71 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
+    relationshipModuleList: any = [];
+    relationshipModule: string = "000000"
+    getModuleRalationshipList() {
+        if(this.tabInfos) {
+            let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" +  this.tabInfos
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if(data["code"] == "000000") {
+                    this.relationshipModuleList = data.data
+                    
+                }
+            })
+        }
+    }
+
+    relationshipName() {
+        this.relationID.emit(this.relationshipModule)
+        console.log("---happy++++")
+        console.log(this.relationshipModule)
+        this.ralationshipID = this.relationshipModule
+        console.log("---happy day++++")
+        console.log(this.ralationshipID)
+    }
+    
+   
+    
+
+    //关键字搜索
+    sinSelect() {
+        if (this.relaKeyword != '') {
+            this.selectPage = 1
+        }
+        this.sinSelectInstance()
+
+        console.log("tanqy")
+        console.log(this.ralationshipID)
+    }
+
+    sinSelectInstance(){
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
+        let param = 'keyword=' + this.relaKeyword+'&ralationshipID='+this.ralationshipID
+        this.loadingList = 0
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if(data['code'] == '000000'){
+                if (data.data.resultSet.length == 0) {
+                    toastr["warning"]('无匹配CI信息', "提示：");
+                }
+                this.loadingList = 1
+                this.moduleInst = data['data']
+                this.moduleInstance = data['data']['resultSet']
+                this.totalPage = data['data'].pageCount
+                this.totalNumber = data['data'].rowCount
+                this.curPage = data['data'].currPage
+                this.getInstanceCheckbox(data['data']['resultSet'])
+
+            }
+        })
+        this.clickedNum = 10000;
+    }
+
+    sechIn(event: any) {
+        if (event.keyCode == '8' && this.relaKeyword == '') {
+            this.sinSelectInstance()
+        }
+    }
+
     //回车或点搜索图标时获取模型CI数据表
     getmoduleInstanceKeyEnter() {
         if (this.insKeyword != '') {
@@ -2476,6 +2559,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.clickedNum = i ;
         
         console.log(ins);
+        console.log(ins.ID)
         this.getAllModuleInfo(ins.ID)
         this.insFlag = '1'
         this.title = '编辑'
@@ -2506,6 +2590,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             }
         }
+        console.log(this.editModuleIns)
         this.NewOrEditModalInstance.dialog("option", "title", ins.moduleName).dialog("open");
         // this.selOptions[ins.instanceColumnName] = this.editModuleIns[ins.instanceColumnName]
         // console.log(this.editModuleIns)
@@ -2605,6 +2690,37 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //子发送来的双击row的id
     clickInsInfo(data: any) {
+        this.clickInsInfoID = data.private_moduleID
+        console.log("啦啦啦")
+        console.log(this.clickInsInfoID)
+        this.saveInsArr = {}
+        this.editModuleInsRole = {}
+        // this.newModInsFlag = 1
+        this.validInsFlag = ''
+        // this.ind = 0
+        // this.getRelaGroupSel(this.tabInfos)
+        this.selTableInfo = {}
+        this.allTh = {}
+        this.insOrder = []
+        this.selOptions = {}
+        this.selRef = {}
+        this.doFlag = Math.random()
+        this.editModuleInsRole['instanceID'] = data.ID
+        for (let i in this.data) {
+            this.editModuleInsRole[this.data[i]['instanceColumnName']] = data[this.data[i]['attributesName']]
+            if (this.data[i]['attributesType'] == 'OPTION') {
+                this.selOptions[this.data[i]['instanceColumnName']] = data[this.data[i]['attributesName']]
+            } else if (this.data[i]['attributesType'] == 'REFERENCE') {
+                for (let obj of this.insRefData[this.data[i]['instanceColumnName']]) {
+                    if (data[this.data[i]['attributesName']] == obj.Name) {
+                        this.selRef[this.data[i]['instanceColumnName']] = obj.ID
+                    }
+                }
+            }
+        }
+
+        console.log(this.editModuleInsRole)
+        console.log(data)
         this.ind = 0
         this.newModInsFlag = 1
         let param = {
@@ -2613,16 +2729,34 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             moduleID: data.private_ralationshipModuleID,
             insAttrData: data
         }
-        // this.getSelIns(data)
         this.insAttrData = data
         this.getNextAttrData(data.private_ralationshipModuleID)
-        // $('#NewOrEditModalInstance').modal('hide')
-        // $('#relaDetail').modal('show')
         this.relaDetail.dialog('open')
         this.getInsInfo(param)
         this.getRelaGroupSel(data.private_ralationshipModuleID)
         this.insOrder.push(param)
         this.ind += 1
+    }
+
+    saveInstanceRole(){
+        
+        // let curP = this.selectPage
+        Object.assign(this.editModuleInsRole,this.selRef, this.selOptions)
+        let url = 'instance/modifyInstance.do?moduleID=' + this.clickInsInfoID
+        let params = 'instance=' + JSON.stringify(this.editModuleInsRole) + '&relationship=' + JSON.stringify(this.saveInsArr)
+        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+            if (data['code'] == '000000') {
+                swal("保存成功", "", "success");
+                this.relaDetail.dialog('close')                    
+                this.showDatas()
+                // this.curPage = curP
+                this.getmoduleInstance()
+                // this.pageChange(curP)
+                this.editModuleInsRole = {}
+            } else {
+                swal("保存失败", data.message, "error")
+            }
+        })
     }
 
     //得到点进去的CI信息
@@ -2715,7 +2849,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
 
-
+    
 
     //返回记住顺序
     backIns() {

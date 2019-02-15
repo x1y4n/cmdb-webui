@@ -62,8 +62,8 @@
                     <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==2}" (click)="showType(2)">报表视图<span style="margin-left: 2px;" >></span></a>
                     <span style="margin-right: 1px; display: inline-block;"> </span>
                 </li> 
-                <li class="nav-bg" *ngIf="selected==1" [ngClass]= "{'active':selectedtopoType==0}">
-                    <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==0}" (click)="showType(4)">机柜视图<span style="margin-left: 2px;" >></span></a>
+                <li class="nav-bg" *ngIf="selected==1" [ngClass]= "{'active':selectedtopoType==4}">
+                    <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==4}" (click)="showType(4)">机柜视图<span style="margin-left: 2px;" >></span></a>
                     <!-- <span style="margin-right: 1px; display: inline-block; padding: 5px 0;">></span> -->
                 </li> 
                           
@@ -508,7 +508,7 @@
 
 <div class="modal fade" id="cabinetDeitalInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
    <div class="cabinetDetailInfo" >
-                    <div  style="display: flex;flex-flow: column;width：200px" >
+                    <div  style="display: flex;flex-flow: column;width:200px;" >
                             <div class="col-md-6" style="padding-left:0;" *ngFor="let cabinetDetail of cabinetDetailList.slice(0,21),let i =index">
                             <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 20px;cursor: none;">
                              
@@ -520,7 +520,7 @@
                             </div>
                             </div>     
             </div>
-        <div style="display: flex;flex-flow: column;width：200px" >
+        <div style="display: flex;flex-flow: column;width:200px;" >
         <div class="col-md-6" style="padding-left:0;" *ngFor="let cabinetDetail of cabinetDetailList.slice(21),let i =index">
         <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 20px;cursor: none;">
            
