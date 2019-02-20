@@ -238,10 +238,10 @@ summary {
 
 .left-nav {
     height: 100%;
-    width: 14%;
+    /* width: 14%; */
     background-color: #fff;
     margin-top: 65px;
-    position: fixed;
+    /* position: fixed; */
     margin-right: 5%;
 }
 
@@ -259,7 +259,7 @@ a.nav span:focus{
 }
 
 a.nav.active span{
-    border-bottom: 2px solid #36c6d3;
+    border-bottom: 4px solid #3A88FF ;
     outline: none;
 
 }
@@ -275,29 +275,49 @@ li.nav {
 }
 
 .nav-bg {
-    text-align: center;
+   
     font-size: 14px;
     margin: 8px 0;
 }
-
-li.nav-bg.active{
-    background-color: rgba(208, 208, 208, 0.85);
-    width:75%;
-    margin-left:13.5%;
+li.nav-bg a
+{
+   
+    height: 32px;
+    line-height: 32px;
+    
+    padding-left: 20%;
+}
+li.nav-bg a.active{
+    background: #ECEFFF;
+    border-right: 4px solid;
+    color: #3781F2;
+   
 }
 
+.cabinetListBoxContent{
+    padding-left: 5px;
+    width: 200px;
+    background: #F2F9FE;
+    border: 1px solid #3AA1FF;
+    margin-left: 5px;
+    border-radius: 4px !important;
+    margin-top: 5px;
+}
+.cabinetListBoxContent :last-child{
+    margin-bottom: 5px;
+}
 
 .cabinetListBox{
     height: 35px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    
     margin: 5px;
-   
     cursor:pointer;
-    padding-left:10px; 
-    color: #FFFFFF;
+    /* padding-left:10px;  */
+    font-family: PingFangSC-Semibold;
+    font-size: 12px;
+    color: rgba(0,0,0,0.85);
 }
 
 .cabinetListLabel{
@@ -307,13 +327,13 @@ li.nav-bg.active{
     line-height: 25px;
     text-align: center;
     margin-right: 2px;
-    
-    color: #ffffff;
+    font-family: PingFangSC-Semibold;
+    font-size: 12px;
+    color: rgba(0,0,0,0.85);
    
 }
 .cabinetDetailInfo{
-    max-width: 500px;
-    
+    width: 420px;
     display: flex;
     flex-flow: row;
     height: auto;
@@ -323,69 +343,142 @@ li.nav-bg.active{
     transform: translate(-50%,-50%) !important;
     background: #ffffffe0;
     border-radius: 5px !important;
+    padding-bottom: 10px;
+    margin-top: 10px;
     -webkit-transform: translate(-50%,-50%) !important;
     -moz-transform: translate(-50%,-50%) !important;
     -ms-transform: translate(-50%,-50%) !important;
     -o-transform: translate(-50%,-50%) !important;
 }
+.machine-content{
+    background-color:#fff;
+    overflow:hidden;
+    display:flex;
+    align-items: center;
+    box-shadow: 1px 1px 5px 2px rgba(0,0,0,0.20);
+    height:112px;
+}
 .machineBox{
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    height: 150px;
+    height: 100px;
     /* height: auto; */
     flex-flow: column;
     border-radius:5px !important ;
-    padding-left:10px;
+    padding-left:20px;
 
     -webkit-border-radius:5px !important ;
     -moz-border-radius:5px !important ;
     -ms-border-radius:5px !important ;
     -o-border-radius:5px !important ;
 }
-
+.machineBox .machineName{
+    font-family: PingFang-SC-Medium;
+    font-size: 14px;
+    color: #000000;
+}
+.machineBox .machineNumber{
+    font-family: PingFang-SC-Regular;
+    font-size: 12px;
+    color: #000000;
+}
+.machineBox  p{
+    margin: 5px 0;
+}
 .Boxgreen{
-    background: #008000eb;
+    background: #CDF2A9;
+    border: 1px solid #8BCF0B;
     height: 100%;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 5px !important;
-    -webkit-border-radius: 5px !important;
-    -moz-border-radius: 5px !important;
-    -ms-border-radius: 5px !important;
-    -o-border-radius: 5px !important;
+    border-radius: 4px !important;
+    -webkit-border-radius: 4px !important;
+    -moz-border-radius: 4px !important;
+    -ms-border-radius: 4px !important;
+    -o-border-radius: 4px !important;
 }
 .Boxyellow{
-    background: #ff8900de;
+    background: #FFDA9B;
+    border: 1px solid #FF5500;
     height: 100%;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 5px !important;
-    -webkit-border-radius: 5px !important;
-    -moz-border-radius: 5px !important;
-    -ms-border-radius: 5px !important;
-    -o-border-radius: 5px !important;
+    border-radius: 4px !important;
+    -webkit-border-radius: 4px !important;
+    -moz-border-radius: 4px !important;
+    -ms-border-radius: 4px !important;
+    -o-border-radius: 4px !important;
 }
 .Boxred{
-    background: #ff0000f2;
-    height: 100%;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 5px !important;
-    -webkit-border-radius: 5px !important;
-    -moz-border-radius: 5px !important;
-    -ms-border-radius: 5px !important;
-    -o-border-radius: 5px !important;
+   background: #FFB0B0;
+   border: 1px solid #FF2323;
+   height: 100%;
+   width: 100%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border-radius:4px !important ;
+   -webkit-border-radius:4px !important ;
+   -moz-border-radius:4px !important ;
+   -ms-border-radius:4px !important ;
+   -o-border-radius:4px !important ;
 }
 .label-full{
     color: #008000eb
 }
 .label-empty{
         color:#ff0000f2
+}
+
+.TopologyBox{
+    box-shadow: 1px 2px 5px 2px rgba(0,0,0,0.20);
+    border-radius: 2px !important;
+    height: 220px;
+    padding: 10px;
+    margin-top: 15px;
+    
+}
+.TopologyBox .labelText{
+    background :#84B0FF;
+    height:15px;
+    line-height:15px; 
+    transform: scale(0.83333) ;
+    padding:2px 5px;
+     border:none; 
+     border-radius:10px !important;
+   
+    margin:3px 0 0 0; 
+   
+    font-size: 12px; 
+    color:  #FFFFFF; 
+    letter-spacing: 0.23px;
+    font-family: PingFangSC-Regular;
+    font-size: 10px;
+    color: #FFFFFF;
+    letter-spacing: 0.14px;
+    text-align: center;
+}
+
+.group_title{
+    height: 22px;
+    margin-bottom: 30px;
+    border-left: 4px solid #3A88FF;
+    font-family: PingFangSC-Medium;
+    font-size: 14px;
+    color: rgba(0,0,0,0.64);
+    padding-left: 10px;
+}
+.consume-left-nav-class{
+    margin-top:0; 
+    margin-right:0;
+    position:relative;
+    border-right: 1px solid #eee;
+    height:90%;
+    border-radius: 2px;
+    padding: 0;
 }

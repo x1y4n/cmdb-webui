@@ -132,7 +132,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.level = 1;
         this.deleted = false;
         this.delayShow = false;
-        this.showContent= "machine"
+        
         // this.getWidth(this.width)
         // this.getConsumeGraphList(); 
         this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
@@ -267,10 +267,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             // this.topoGraphs = null;
             let ngthis = this;
             let pageNum = 10000;
-            ngthis.loadingList = ""
+            ngthis.loadingList = 0
 
             //当前选中为机柜视图时
-            if(type==4){
+            if(type==4 && this.showContent=="machine"){
                 console.log("切换为机房视图")
                 ngthis.delayShow = true;
                 ngthis.topoGraphs =null;
@@ -281,7 +281,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     url: config.webServer+'instance/queryInstance.do',
                     data: {"pageNum":ngthis.currentPage,"moduleID":118,"pageSize":pageNum },
                     success: function (data:any) {
-                             ngthis.loadingList = 1;
+                            
                             // ngthis.delayShow = true;
                             // ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                             ngthis.machineInfoList =[]
@@ -293,10 +293,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
                     },
                     complete: function() {
-                      
-                        if($(".topo-pic-box").length > 0) {
-                            this.width = $(".topo-pic-box").height();
-                        }
+                        ngthis.loadingList = 1;
+                        // if($(".topo-pic-box").length > 0) {
+                        //     this.width = $(".topo-pic-box").height();
+                        // }
                     },
                     dataType: 'json'
                 });
@@ -410,7 +410,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             data:subData,
             success: function (data:any) {
                 
-                self.loadingList = 1;
+                // self.loadingList = 1;
                 self.cabinetList = [];
                 let CabFilterList: Array<any> = [] ;
                 //  data.data.filter(item=>{
@@ -457,10 +457,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                    
             },
             complete: function() {
-               
-                if($(".topo-pic-box").length > 0) {
-                    this.width = $(".topo-pic-box").height();
-                }
+                self.loadingList = 1;
+                // if($(".topo-pic-box").length > 0) {
+                //     this.width = $(".topo-pic-box").height();
+                // }
             },
             dataType: 'json'
         });
@@ -493,7 +493,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             success: function (data:any) {
               
 
-            self.loadingList = 1;
+           
             let filterList : Array<any> = [] ;
               for(let i of data.data){
                   if(i.ralationshipModule =='PC服务器'){
@@ -524,9 +524,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             },
             complete: function() {
                 self.loadingList = 1;
-                if($(".topo-pic-box").length > 0) {
-                    this.width = $(".topo-pic-box").height();
-                }
+                // if($(".topo-pic-box").length > 0) {
+                //     this.width = $(".topo-pic-box").height();
+                // }
             },
             dataType: 'json'
         });
@@ -735,13 +735,15 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.selected = state;
         this.level = state;
         this.currentType = state;
+        this.selectedtopoType =0
         // this.selectedtopoType = 10;
         if(state !== 2) {
             this.whichSel = 1;
         }
         this.loadingFun();
         // this.getConsumeGraphList();
-        this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
+        this.showType(this.selectedtopoType)
+        // this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
     }
 
     //   根据选择场景切换tab
@@ -752,20 +754,25 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
       //  let currentType = this.currentType || 1;
        this.consumeGraphType = type;
        this.selectedtopoType = type;
-       this.getConsumeGraphListByType(this.selected, this.selectedtopoType);
+       
        switch(this.selected){
             case 1:
                 console.log("消费广场下");
+                this.showContent="machine"
                 break;
             case 2:
                 console.log("小组下");
+                this.showContent=""
                 break;
             case 3:
                 console.log("我的视图");
+                this.showContent=""
                 break;
             default:
                 console.log("未选择类型");
+                this.showContent=""
        }
+       this.getConsumeGraphListByType(this.selected, this.selectedtopoType);
    }
 
     //点击编辑按钮
