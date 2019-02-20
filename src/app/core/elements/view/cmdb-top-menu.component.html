@@ -8,9 +8,9 @@
     </div>
     <ul style="float:right;font-family: PingFangSC-Regular;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;">
         <li class="dropdown dropdown-extended dropdown-inbox open" id="header_inbox_bar" style="float:left;list-style: none;text-decoration: none;margin-right: 25px;margin-top: 2px;">
-            <a data-target="#shareModal" data-toggle="modal" style="text-decoration: none;">
-                <span style="top:4px;color:black;font-weight:300;">待认领</span>
-                <span class="badge badge-default" style="background-color:#3598dc;color:#fff;font-weight:300;position: absolute;top:9px;right:80%;">{{this.total}}</span>
+            <a (click)='showModal()' style="text-decoration: none;">
+                <span class="icon-bell" style="font-size:22px;color:#79869a;"></span>
+                <span class="badge badge-default" style="background-color:#3598dc;color:#fff;font-weight:300;position: absolute;top:9px;right:60%;">{{this.total}}</span>
             </a>
         </li>
         <li (click)='changePass()' style="float:left;list-style: none;margin-right: 15px;">
@@ -89,7 +89,7 @@
 
  <!--更多待认领模态框-->
  <div class="modal fade" style="height:auto!important;z-index:9999;" id="shareModal" aria-hidden='true' data-backdrop='static' tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="height:80%; width:70%; margin:5% 15% 5% 15%;padding:0;">
+    <div class="modal-dialog" id="modalDialog" role="document" style="height:80%; width:70%; margin:5% 15% 5% 15%;padding:0;">
         <div class="modal-content" style="height: 100%;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2; height: 50px;">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -213,7 +213,7 @@
     </div>
 </div>
 
-<div *ngIf='showChangeLabelDiv==1' style="position:fixed;top:60px;left:550px;width:20%;height:60%;background: #FFFFFF;z-index:10005;">
+<div *ngIf='showChangeLabelDiv==1' id="showChangeLabe" style="position:fixed;top:60px;left:550px;width:20%;height:60%;background: #FFFFFF;z-index:10005;">
         <div class="header" style="color:#ffffff;background-color:#0077D2;height:40px;">
         </div>
         <div style="height: 300px;width:98%;overflow-y: hidden;">

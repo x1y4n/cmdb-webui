@@ -361,6 +361,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
         this.tabHeight = document.documentElement.clientHeight - 125
 
+        // this.ready()
+        // this.drog()
         // this.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
         //     autoOpen: false
         // })
@@ -475,6 +477,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAttrGroup()
             this.getAllRelaGroup()
             this.getModuleRalationshipList()
+            // this.drog()
+            // this.ready()
             this.upFile1 = false
             this.upFile2 = false
             this.upFile3 = false
@@ -2553,6 +2557,51 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         
     }
 
+    // drog(){
+    //     $('#NewOrEditModalInstance').mousedown(function(e:any){
+    //         console.log("mousedown")
+    //         var scrollLeft = document.body.scrollLeft;
+    //         var scrollTop = document.body.scrollTop;
+    //         let offset = $(this).offset(); //DIV在页面的位置
+    //         var x = e.pageX - offset.left;//获得鼠标指针离DIV元素左边界的距离
+    //         var y = e.pageY - offset.top;//获得鼠标指针离DIV元素上边界的距离
+    //         console.log(offset)
+    //         console.log(x)
+    //         console.log(y)
+    //         $(document).bind("mousemove",function(ev:any){//绑定鼠标的移动事件，因为光标在DIV元素外面也要有效果，所以要用doucment的事件，而不用DIV元素的事件
+    //             console.log("mousemove")
+    //             $(".window").add('#NewOrEditModalInstance').stop();//加上这个之后
+    //             var _x = ev.pageX - x;//获得X轴方向移动的值
+    //             var _y = ev.pageY - y;//获得Y轴方向移动的值
+    //              //在该DIV的范围内拖动
+    //             var pElement = $("body"),
+    //             pWidth = pElement.width(),
+    //             pHeight = pElement.height();
+    //             //移动的div，以window为例
+    //             var element = $(".window"),
+    //             eWidth = element.width(),
+    //             eHeight = element.height();
+    //             if(_x+eWidth>pWidth){
+    //                 _x=_x;
+    //             }
+    //             if(_x<0){
+    //                 _x=_x;
+    //             }
+    //             if(_y<0){
+    //                 _y=_x;
+    //             }
+    //             if(_y+eHeight>pHeight){
+    //                 _y=_y;
+    //             }
+    //             $(".window").add('#NewOrEditModalInstance').animate({left:_x+"px",top:_y+"px"},10);
+    //         })
+    //     })
+    //     $(document).mouseup(function(e:any){
+    //         console.log("mouseup")
+    //         $(this).unbind("mousemove");
+    //     })
+    // }
+
     //编辑CI
     editInstance(ins: any,i: number) {
         // $('#NewOrEditModalInstance').modal('show')
@@ -2590,12 +2639,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             }
         }
-        console.log(this.editModuleIns)
+        console.log(this.editModuleIns)       
         this.NewOrEditModalInstance.dialog("option", "title", ins.moduleName).dialog("open");
         // this.selOptions[ins.instanceColumnName] = this.editModuleIns[ins.instanceColumnName]
         // console.log(this.editModuleIns)
     }
 
+  
     //删除CI
     delInstance() {
         let curP = this.selectPage

@@ -53,6 +53,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //选中第三层id
     selectModelID: string = ''
 
+    isShow: boolean = true
+
     //收缩nav flag 第一层1 第二层2 1展开 0关闭
     ulShowF1: number = 0
     ulShowF2: number = 0
@@ -603,12 +605,18 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 var curThis = this
                 curThis.timelineData = []
                 this.timelineDatas.forEach((item: any)=>{
-                 const T = {'user':item.content.substring(0,item.content.indexOf(" ")),'type':item.content.substring(item.content.indexOf(" ")+1,item.content.indexOf("实")),'oldData':item.description.substring(item.description.indexOf("由[")+2,item.description.indexOf("]改")),'newData':item.description.substring(item.description.indexOf("为[")+2,item.description.indexOf("]，")),'time':item.time}
+                 const T = {'user':item.content.substring(0,item.content.indexOf(" ")),'type':item.description.substring(item.description.indexOf("[")+1,item.description.indexOf("]由")),'oldData':item.description.substring(item.description.indexOf("由[")+2,item.description.indexOf("]改")),'newData':item.description.substring(item.description.indexOf("为[")+2,item.description.indexOf("]，")),'time':item.time}
                  curThis.timelineData.push(T)
                 })
 
                 console.log(curThis.timelineData);
 
+                if(curThis.timelineData.length==0){
+                    this.isShow = false
+                    console.log("klkkklll")
+                }else{
+                    this.isShow = true
+                }
                 arr[ind]['timelineDatas'] = this.timelineDatas
                 arr[ind]['timelineData'] = curThis.timelineData
                 this.saveAllResult = arr

@@ -57,10 +57,10 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
     //今日入库
     today: string = ''
     
-    //准确率
+    //空白率
     accuracyRate: string = ''
 
-    //自动化率
+    //自动发现率
     automationRate: string = ''
 
     //配置动态

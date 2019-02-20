@@ -42,6 +42,7 @@ export class CmdbTopMenuComponent implements OnInit {
 
     barWidth: string = '90%'
 
+    shareModal: any
 
     //上传完后发送标记给父刷新table
     @Output()
@@ -101,6 +102,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this.getTable()
         this.getPcTable()
         this.getHostTable()
+        this.ready()
 
         toastr.options = {
             "closeButton": true,
@@ -257,7 +259,7 @@ export class CmdbTopMenuComponent implements OnInit {
             return
         }
         
-        this.addWindowMask();
+        // this.addWindowMask();
         this.showChangeLabelDiv = index;
 
         
@@ -271,16 +273,30 @@ export class CmdbTopMenuComponent implements OnInit {
         })
     }
 
-    //添加遮罩层
-    addWindowMask() {
-        let ngthis = this;
-        let mask = '<div id="windowMask" unselectable="on" style="display:display;background:#000;filter:alpha(opacity=10);opacity:0.3;left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:90;"></div>';
-        $('body').append(mask);
-        $('#windowMask').on('click', function () {
-            $('#windowMask').remove();
-            ngthis.showChangeLabelDiv = -1;
-        })
+    
+
+    showModal(){
+        
+        $('#shareModal').modal('show')
+        
     }
+
+    
+
+    ready(){
+        $("#modalDialog").draggable();//为模态对话框添加拖拽
+    }
+
+    //添加遮罩层
+    // addWindowMask() {
+    //     let ngthis = this;
+    //     let mask = '<div id="windowMask" unselectable="on" style="display:display;background:#000;filter:alpha(opacity=10);opacity:0.3;left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:90;"></div>';
+    //     $('body').append(mask);
+    //     $('#windowMask').on('click', function () {
+    //         $('#windowMask').remove();
+    //         ngthis.showChangeLabelDiv = -1;
+    //     })
+    // }
 
 
     //pc全选
@@ -325,7 +341,7 @@ export class CmdbTopMenuComponent implements OnInit {
             return
         }
         
-        this.addWindowMask();
+        // this.addWindowMask();
         this.showChangeLabelDiv = index;
 
         let url2 = 'maintainGroupMember/getMaintainGroup.do'
@@ -529,5 +545,6 @@ export class CmdbTopMenuComponent implements OnInit {
         this.getTable()
         this.getPcTable()
         this.getHostTable()
+        this.ready()
     }
 }

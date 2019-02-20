@@ -15,14 +15,16 @@ export class TimelineComponent implements OnInit {
     @Input()
     timelineData: Array<any> = []
 
+    isShow: boolean = true
+
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
     ngOnInit() {
-
+        
     }
 
-
+  
 
 
 }  

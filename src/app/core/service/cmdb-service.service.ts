@@ -15,6 +15,13 @@ export class CmdbService {
 
     option: any
 
+    options: any
+
+    draggable: any
+
+    Magnify: any
+
+    TOUCH_START_EVENT:any
     session: string;
 
     //修改后的用户名
@@ -293,7 +300,8 @@ export class CmdbService {
 
                     console.log("我是")
                     var $dialog = $(this);
-                    var atext = $(".ui-dialog-titlebar-close").replaceWith('<p class="ui-xlgwr"> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
+                    var atext = $(".ui-dialog-titlebar-close")
+                               .replaceWith('<p class="ui-xlgwr"> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
                     var flag = true;
                     $(".ui-xlgwr>span").click(function () {
                         console.log("嗨")
@@ -367,7 +375,7 @@ export class CmdbService {
                         }
                     })
 
-                    // $(".ui-draggable-handle").mousedown(function(e:any){
+                    // $('#NewOrEditModalInstance').mousedown(function(e:any){
                     //     console.log("mousedown")
                     //     var scrollLeft = document.body.scrollLeft;
                     //     var scrollTop = document.body.scrollTop;
@@ -377,26 +385,49 @@ export class CmdbService {
                     //     console.log(offset)
                     //     console.log(x)
                     //     console.log(y)
-                        
-
-
-                    //      // 当弹出框被拖动到浏览器外时，将弹出框定位至浏览器边缘
-                    //     if (offset.left>screenWidth * 0.7) {
-                            
-                    //    }
-                       
+                    //     $(document).bind("mousemove",function(ev:any){//绑定鼠标的移动事件，因为光标在DIV元素外面也要有效果，所以要用doucment的事件，而不用DIV元素的事件
+                    //         console.log("mousemove")
+                    //         $(".window").add('#NewOrEditModalInstance').stop();//加上这个之后
+                    //         var _x = ev.pageX - x;//获得X轴方向移动的值
+                    //         var _y = ev.pageY - y;//获得Y轴方向移动的值
+                    //          //在该DIV的范围内拖动
+                    //         var pElement = $("body"),
+                    //         pWidth = pElement.width(),
+                    //         pHeight = pElement.height();
+                    //         //移动的div，以window为例
+                    //         var element = $(".window"),
+                    //         eWidth = element.width(),
+                    //         eHeight = element.height();
+                    //         if(_x+eWidth>pWidth){
+                    //             _x=_x;
+                    //         }
+                    //         if(_x<0){
+                    //             _x=_x;
+                    //         }
+                    //         if(_y<0){
+                    //             _y=_x;
+                    //         }
+                    //         if(_y+eHeight>pHeight){
+                    //             _y=_y;
+                    //         }
+                    //         $(".window").add('#NewOrEditModalInstance').animate({left:_x+"px",top:_y+"px"},10);
+                    //     })
+                    // })
+                    // $(document).mouseup(function(e:any){
+                    //     console.log("mouseup")
+                    //     $(this).unbind("mousemove");
                     // })
                 },
+                
             })
+            
         }
-        // console.log("啦啦啦啦哈哈哈")
+        
         // console.log(screen.availWidth)
         // console.log(screen.availHeight)
         // console.log(window.screenLeft)
         // console.log(window.screenTop)
         var aaa = element.parent().attr("aria-describedby")
-       
+        }
     }
 
-
-}           
