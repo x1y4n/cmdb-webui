@@ -17,7 +17,8 @@
         </div>
     </div>
 </div>-->
-<div *ngFor='let data of timelineData' style="width:100%;padding-left:10px">
+
+<!-- <div *ngFor='let data of timelineData' style="width:100%;padding-left:10px">
     <div style="width:35%;float:left">
         <img style="zoom:80%;position: relative;left: 113px;top:-5px" src="../../../../assets/img/lm/time.png" />
         <div style="padding-top:15px">
@@ -30,4 +31,33 @@
         <span class="tl-span">类型：{{data.moduleName}}</span><br/>
         <span style="word-break:break-all">动态描述：{{data.description}}</span>
     </div>
+</div> -->
+
+
+
+
+<div class="scroll-style" style="width:105%;overflow-x:auto;overflow: auto;margin-bottom: 10px;">
+    <table class="table-hover" style="border: 1px solid #ddd;margin-left: 1px;margin-bottom:12px; ">
+        <tbody>
+            <tr>
+                <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 12px;height: 20px; ">用户</th>
+                <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 12px;height: 20px; ">类型</th>
+                <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 12px;height: 20px; ">原值</th>
+                <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 12px;height: 20px; ">现值</th>
+                <th style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 12px;height: 20px; ">时间</th>
+            </tr>
+            <tr *ngFor='let data of timelineData'>
+                <td class="td-style" style="font-size: 12px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; ">
+                    {{data.user}}</td>
+                <td class="td-style" style="font-size: 12px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; ">
+                    {{data.type}}</td>
+                <td class="td-style" style="font-size: 12px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; ">
+                    {{data.oldData}}</td> 
+                <td class="td-style" style="font-size: 12px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; ">
+                    {{data.newData}}</td>
+                <td class="td-style" style="font-size: 12px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; ">
+                    {{data.time}}</td>            
+            </tr>
+        </tbody>
+    </table>
 </div>

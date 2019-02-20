@@ -71,7 +71,9 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
     //部分待认领
     typedatas: Array<any> = []
 
-    
+    pcCount: number
+    hostCount: number
+    total: number
 
     //pc待认领
     pcDatas: Array<any> = []
@@ -112,8 +114,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
         this.getDashChart()
         this.getTables()
         this.getTable()
-        this.getPcTable()
-        this.getHostTable()
+        
 
 
 
@@ -186,7 +187,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
                     chartDate.push(data['data'][19])
                 // }
                 this.chartDate = chartDate;
-                console.log("真好啊，你好")
+               
                 console.log(this.chartDate)
                 for (let datas of chartDate) {
                     xDatas.push(datas['moduleName'])
@@ -278,7 +279,9 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
                       })
                    }
                }
-              
+              this.total = datas.pc.rowCount + datas.host.rowCount
+              console.log("woshizuihaode")
+              console.log(this.total)
                console.log(curThis.typedatas);
 
             } else {
@@ -287,196 +290,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
     }
 
 
-    //获取pc待认领
-    getPcTable(){
-        let url = 'warehouse/oneShouldClaim.do'
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.pcDatas = data['data']['pc']['resultSet']
-            } else {
-            }
-        });
-    }
-
-    //获取host待认领
-    getHostTable(){
-        let url = 'warehouse/oneShouldClaim.do'
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.hostDatas = data['data']['host']['resultSet']
-            } else {
-            }
-        });
-    }
-
-
-    showOrNot(state: number){
-        this.show = state
-    }
-
-    //Host全选
-    selectHostAll() {
-        if (this.allHostCheck) {
-            for (let datas of this.hostDatas) {
-                datas.select = true
-                this.anyHostSelect.emit(true)
-            }
-        } else {
-            for (let datas of this.hostDatas) {
-                datas.select = false
-                this.anyHostSelect.emit(false)
-            }
-        }
-    }
-
-    changeSelHost() {
-        for (let data of this.hostDatas) {
-            if (data.select) {
-                this.anyHostSelect.emit(true)
-                return
-            }
-        }
-        this.anyHostSelect.emit(false)
-    }
-
-    //host点击认领
-    setMaintainGroupHost(index: number){
-        this.selmtID = []
-        let arr: Array<any> = []
-        for (let datas of this.hostDatas) {
-            if (datas.select) {
-                arr.push(datas.InstanceID)
-            }
-        }
-        this.selmtID = arr
-
-        let curThis = this
-        if (this.selmtID.length == 0) {
-            toastr["warning"]('请勾选需要认领的CI', '提示：');
-            return
-        }
-        
-        this.addWindowMask();
-        this.showChangeLabelDiv = index;
-
-        
-        let url2 = 'maintainGroupMember/getMaintainGroup.do'
-        this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.mainMGroup = data['data']
-            }else {
-                swal("认领失败", data.message, "error")
-            }
-        })
-    }
-
-    //添加遮罩层
-    addWindowMask() {
-        let ngthis = this;
-        let mask = '<div id="windowMask" unselectable="on" style="display:display;background:#000;filter:alpha(opacity=10);opacity:0.3;left:0px;top:0px;position:fixed;height:100%;width:100%;overflow:hidden;z-index:10000;"></div>';
-        $('body').append(mask);
-        $('#windowMask').on('click', function () {
-            $('#windowMask').remove();
-            ngthis.showChangeLabelDiv = -1;
-        })
-    }
-
-
-    //pc全选
-    selectPcAll() {
-        if (this.allPcCheck) {
-            for (let datas of this.pcDatas) {
-                datas.select = true
-                this.anyPcSelect.emit(true)
-            }
-        } else {
-            for (let datas of this.pcDatas) {
-                datas.select = false
-                this.anyPcSelect.emit(false)
-            }
-        }
-    }
-
-    changeSelPc() {
-        for (let data of this.pcDatas) {
-            if (data.select) {
-                this.anyPcSelect.emit(true)
-                return
-            }
-        }
-        this.anyPcSelect.emit(false)
-    }
-
-    //pc点击认领
-    setMaintainGroupPc(index: number){
-        this.selmtID = []
-        let arr: Array<any> = []
-        for (let datas of this.pcDatas) {
-            if (datas.select) {
-                arr.push(datas.InstanceID)
-            }
-        }
-        this.selmtID = arr
-
-        let curThis = this
-        if (this.selmtID.length == 0) {
-            toastr["warning"]('请勾选需要认领的CI', '提示：');
-            return
-        }
-        
-        this.addWindowMask();
-        this.showChangeLabelDiv = index;
-
-        let url2 = 'maintainGroupMember/getMaintainGroup.do'
-        this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.mainMGroup = data['data']
-            }else {
-                swal("认领失败", data.message, "error")
-            }
-        })
-    }
-
-    appSystemID: number;
-    chooseMaintain(id: number, maintainID: string) {
-        // alert(id)
-        this.appSystemID = id
-        this.selMainID = maintainID
-    }
-
-    //选择所属的维护圈子
-    chooseGroup(id: string) {
-        this.selMainID = id;
-        this.isOpenAppSys = !this.isOpenAppSys;
-    }
-
-    cancelGroup(){
-        this.selMainID=''
-        $('#windowMask').remove();
-        this.showChangeLabelDiv = -1;
-    }
-
-    //保存所属的维护圈
-    saveGroup() {
-        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + this.selMainID + '&appSystemID=' + this.appSystemID
-        let params = 'instanceID=' + this.selmtID
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                swal("认领成功", "", "success");
-                //提醒父组件重新发请求获取数据
-                this.uploadFlag.emit(Math.random())
-                this.selmtID = []
-                this.selMainID = ''
-                $('#shareModal').modal('hide')
-                $('.modal-backdrop').remove()
-            } else {
-                swal("认领失败", data.message, "error");
-            }
-        })
-        $('#windowMask').remove();
-        this.showChangeLabelDiv = -1;
-
-    }
+    
 
 
 
@@ -487,8 +301,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
         this.getDashChart()
         this.getTables()
         this.getTable()
-        this.getPcTable()
-        this.getHostTable()
+        
     }
 
 }

@@ -10,11 +10,11 @@ import { CmdbTableModule } from '../../core/table/cmdb-table.module';
 import { CmdbChartModule } from '../../core/chart/cmdb-chart.module';
 import { MultiselectModule } from '../../core/multiselect/multiselect.module';
 import { TimelineModule } from '../../core/timeline/timeline.module';
-
+import { CmdbModuleModule } from '../../pages/business/cmdb-module.module';
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, CmdbTableModule, CmdbChartModule, MultiselectModule, TimelineModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, CmdbTableModule, CmdbChartModule, MultiselectModule, TimelineModule,CmdbModuleModule],
     exports: [CmdbStoreComponent],
     declarations: [CmdbStoreComponent],
     providers: [CmdbService],

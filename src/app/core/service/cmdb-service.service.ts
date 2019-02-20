@@ -279,20 +279,24 @@ export class CmdbService {
         if (element.length !== 0) {
             let _this = self
             // setTimeout(() => {
-            let screenWidth = screen.availWidth;
-            let screenHeight = screen.availHeight;
+            let screenWidth = screen.availWidth;      //浏览器的宽
+            let screenHeight = screen.availHeight;    //浏览器的高
             return element.dialog({
                 autoOpen: false,
                 height: screenHeight * 0.9 - 90,
                 width: screenWidth * 0.7,
+                
                 modal: 0,
                 draggable: !0,
                 resizable: !0,
                 open: function(e: any, ui: any) {
+
+                    console.log("我是")
                     var $dialog = $(this);
                     var atext = $(".ui-dialog-titlebar-close").replaceWith('<p class="ui-xlgwr"> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
                     var flag = true;
                     $(".ui-xlgwr>span").click(function () {
+                        console.log("嗨")
                         var spantext = $(this).text();
                         //alert("ok:ui-span" + spantext);
                         if (spantext == "extlink") {
@@ -362,9 +366,34 @@ export class CmdbService {
                             
                         }
                     })
+
+                    // $(".ui-draggable-handle").mousedown(function(e:any){
+                    //     console.log("mousedown")
+                    //     var scrollLeft = document.body.scrollLeft;
+                    //     var scrollTop = document.body.scrollTop;
+                    //     let offset = $(this).offset(); //DIV在页面的位置
+                    //     var x = e.pageX - offset.left;//获得鼠标指针离DIV元素左边界的距离
+                    //     var y = e.pageY - offset.top;//获得鼠标指针离DIV元素上边界的距离
+                    //     console.log(offset)
+                    //     console.log(x)
+                    //     console.log(y)
+                        
+
+
+                    //      // 当弹出框被拖动到浏览器外时，将弹出框定位至浏览器边缘
+                    //     if (offset.left>screenWidth * 0.7) {
+                            
+                    //    }
+                       
+                    // })
                 },
             })
         }
+        // console.log("啦啦啦啦哈哈哈")
+        // console.log(screen.availWidth)
+        // console.log(screen.availHeight)
+        // console.log(window.screenLeft)
+        // console.log(window.screenTop)
         var aaa = element.parent().attr("aria-describedby")
        
     }
