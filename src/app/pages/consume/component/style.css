@@ -302,10 +302,12 @@ li.nav-bg a.active{
     margin-left: 5px;
     border-radius: 4px !important;
     margin-top: 5px;
+    padding-right: 0;
+    overflow: hidden;
 }
-.cabinetListBoxContent :last-child{
+/* .cabinetListBoxContent :last-child{
     margin-bottom: 5px;
-}
+} */
 
 .cabinetListBox{
     height: 35px;
