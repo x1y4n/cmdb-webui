@@ -15,7 +15,7 @@
                 <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(3)> CI管理 </a>
             </li>
             <li [ngClass]="{'active':show==4}">
-                <button data-method="setTop" class="layui-btn" (click)="showLayer()">弹框</button>
+                <button data-method="setTop" class="layui-btn"  id="layerdemo"(click)="showLayer()">弹框</button>
             </li>
         </ul>
     </div>

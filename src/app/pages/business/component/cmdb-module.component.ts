@@ -432,18 +432,19 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     showLayer(){
-    
-        var active = {
-            setTop: function(){
-                console.log("lalalalaaaa")
+
+       
+        
+          
               var that = this; 
+          
               //多窗口模式，层叠置顶
               layer.open({
                 type: 1 ,//此处以iframe举例
                 title: '当你选择该窗体时，即会在最顶端',
                 area: ['958px', '566px'] ,
                 shade: 0,
-                id:'',
+                // id: 'layerDemo'+type,
                 maxmin: true ,
                 moveOut: true,
                 offset: [ //为了演示，随机坐标
@@ -465,15 +466,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                   layer.setTop(layero); //重点2
                 }
               });
-            }
-          };
+           
 
-          $('.layui-btn').on('click', function(){
-              console.log("我我我")
-            var othis = $(this),
-            method = othis.data('method');
-            active[method] ? active[method].call(this, othis) : '';
-          });        
+           
+     
+
+               
     }
 
     //nav改变传递moduleID显示相应模型数据
