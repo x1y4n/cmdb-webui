@@ -51,15 +51,15 @@
                 <ul>
                     <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==0}">
                         <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==0}" (click)="showType(0)">拓扑视图</a>
-                        <div style="margin-right: 1px; display: inline-block;"> </div>
+                        <!-- <div style="margin-right: 1px; display: inline-block;"> </div> -->
                     </li>
                     <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==1}">
                         <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==1}" (click)="showType(1)">自定义查询</a>
-                        <span style="margin-right: 1px; display: inline-block;"> </span>
+                        <!-- <span style="margin-right: 1px; display: inline-block;"> </span> -->
                     </li>
                     <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==2}">
                         <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==2}" (click)="showType(2)">报表视图</a>
-                        <span style="margin-right: 1px; display: inline-block;"> </span>
+                        <!-- <span style="margin-right: 1px; display: inline-block;"> </span> -->
                     </li> 
                     <li class="nav-bg" *ngIf="selected==1" [ngClass]= "{'active':selectedtopoType==4}">
                         <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==4}" (click)="showType(4)">机柜视图</a>
@@ -161,6 +161,9 @@
                                             <div  *ngIf="selectedtopoType ==1" class="group-pic-box" style="display: flex;justify-content: center;align-items: center;">
                                                 <img src="../../../../assets/img/group_8.png">
                                             </div>
+                                            <div  *ngIf="selectedtopoType ==2" class="group-pic-box" style="display: flex;justify-content: center;align-items: center;">
+                                                <img src="../../../../assets/img/group_4.png">
+                                            </div>
                                         </div>
                                        
                                     </div>
@@ -235,7 +238,7 @@
     </div>
           
 </div>
-
+<!-- 消费广场机柜视图部分-->
 <div class="col-md-12"  [style.height.px]="pageHeight" style="width:100%; background-color:#F0F2F5; padding:0; overflow:hidden !important;" *ngIf="selectedtopoType ==4 && !topoGraphSelected ">
    <div class="col-md-12" style="margin:10px 0 10px 0 ; height:45px; background-color:white;padding:0;">
     <div class="li-group  nav">
@@ -276,15 +279,15 @@
                 <ul>
                     <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==0}">
                         <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==0}" (click)="showType(0)">拓扑视图</a>
-                        <div style="margin-right: 1px; display: inline-block;"> </div>
+                        <!-- <div style="margin-right: 1px; display: inline-block;"> </div> -->
                     </li>
                     <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==1}">
                         <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==1}" (click)="showType(1)">自定义查询</a>
-                        <span style="margin-right: 1px; display: inline-block;"> </span>
+                        <!-- <span style="margin-right: 1px; display: inline-block;"> </span> -->
                     </li>
                     <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==2}">
                         <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==2}" (click)="showType(2)">报表视图</a>
-                        <span style="margin-right: 1px; display: inline-block;"> </span>
+                        <!-- <span style="margin-right: 1px; display: inline-block;"> </span> -->
                     </li> 
                     <li class="nav-bg" *ngIf="selected==1" [ngClass]= "{'active':selectedtopoType==4}">
                         <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==4}" (click)="showType(4)">机柜视图</a>
@@ -340,7 +343,7 @@
                                                 </div>
                 
                                                 
-                                            </div>
+                                     </div>
                                     </div>
                         </ng-container>
                     </ng-container>
@@ -354,14 +357,14 @@
                                             <span>当前机柜数暂时为空！！！</span>
                                         </div>
                                     </div>
-                                    <div class="col-md-3" style="padding: 0;" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
+                                    <div class="col-md-1" style="padding: 0;" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
                                             <!--  -->
                                         <div  class="cabinetListBox" style="font-size: 12px !important;"
                                         data-toggle="modal" data-target="#cabinetDeitalInfo">
     
                                             <div  [class]="computedClass(canbinetInstance['PC所占总U位']) ">
-                                                    <span class="cabinetListLabel">{{i+1}}</span>
-                                                    {{canbinetInstance["名称"]}}
+                                                    <!-- <span class="cabinetListLabel">{{i+1}}</span> -->
+                                                    {{canbinetInstance.cabinetName}}
                                                    
                                             </div>
                                            
@@ -375,6 +378,8 @@
     </div>
 
 </div>
+
+<!-- 显示拓扑图-->
 <div *ngIf="topoGraphSelected && selectedtopoType !=4 " class="col-md-12"  [style.height.px]="pageHeight" style="width:100%; background-color:#F6F6F6; padding:0; overflow:auto !important;">
     <div *ngIf="consumeGraphType!==1" class="col-md-12" style="height:50px; width:99.2%; background-color:white; padding:0; margin:20px 10px 0;">
         <div style="font-family: PingFangSC-Medium; font-size: 16px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;">
@@ -596,8 +601,10 @@
                             <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 25px;cursor: none;">
                              
                                 <div [class]='cabinetDetail.status?"label-full":"label-empty"' style="justify-content: flex-start; display: flex;align-items: center;">
+                                       <span>
                                         {{cabinetDetail.id}}
-                                        <span style="padding-left: 5px;white-space: nowrap;padding-top: 5px" >{{cabinetDetail.name}}</span>
+                                       </span>
+                                        <p style="padding-left: 5px;margin:0;white-space: nowrap;" >{{cabinetDetail.name}}</p>
                                 </div>
                             
                             </div>
@@ -608,8 +615,8 @@
         <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 20px;cursor: none;">
            
             <div [class]='cabinetDetail.status?"label-full":"label-empty"' style="justify-content: flex-start; display: flex;align-items: center;">
-                    {{cabinetDetail.id}}
-                    <span style="padding-left: 5px;white-space: nowrap;padding-top: 5px" >{{cabinetDetail.name}}</span>
+                    <span>{{cabinetDetail.id}}</span>
+                    <p style="padding-left: 5px;margin:0;white-space: nowrap;" >{{cabinetDetail.name}}</p>
             </div>
         
         </div>

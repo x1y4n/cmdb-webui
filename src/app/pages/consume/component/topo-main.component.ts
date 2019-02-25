@@ -413,15 +413,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 // self.loadingList = 1;
                 self.cabinetList = [];
                 let CabFilterList: Array<any> = [] ;
-                //  data.data.filter(item=>{
-                //     return item.ralationshipModule =="机柜"
-                // }).map(item=>{
-                //    return  CabFilterList =[...CabFilterList,...item.instance]
-                // });
+                
                 CabFilterList = data.data
-            // //根据机柜编号后四位进行筛选出机柜进行排列
-
-            
+             //根据机柜编号后四位进行筛选出机柜进行排列
             for(let i of CabFilterList){
                 let startLength = i["机柜编号"].length -4
                 let endLength = i["机柜编号"].length -2
@@ -430,15 +424,23 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     children: []
                    
                 };
+                //对机柜名称进行修改，只取最后标识符“-”后边
+                let nameArray =i["名称"].split("-")
+                i.cabinetName = nameArray[nameArray.length-1]
+                //如果当前所筛选数组长度为0直接将机柜信息push到当前数组中
                 if(self.cabinetList.length ==0){
                     newItem.id = i["机柜编号"].substring(startLength,endLength)
                     newItem.children.push(i)
                     self.cabinetList.push(newItem)
                 }else{
+                    //对当前机柜数组内进行筛选，判断当前机柜数组中是否存在与cabinetList的id一样的，从而将其分组
                     let filterLength =[]
                     filterLength = self.cabinetList.filter(v => {
                         return v.id == i["机柜编号"].substring(startLength,endLength)
                     })
+
+                    //如果存在则将其push到children元素中，否则新建newItem
+
                      if(filterLength.length>0){
                        
                          for(let j of self.cabinetList){
@@ -446,7 +448,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                                 j.children.push(i)
                             }
                          }
+
                      }else{
+
+
                         newItem.id = i["机柜编号"].substring(startLength,endLength)
                         newItem.children.push(i)
                         self.cabinetList.push(newItem)
