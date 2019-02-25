@@ -12,6 +12,7 @@ import 'rxjs/Observable';
 declare var $: any;
 declare var jQuery: any;
 declare var toastr: any;
+declare var layer: any;
 // require('jquery-ui')
 import 'jquery-ui'
 
@@ -125,6 +126,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     attrGroup: Array<any> = []
 
 
+    layui: any
     //关系列表展现方式 1为表格 2为图形
     relaTabFlag: number = 1
 
@@ -427,6 +429,51 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 'text-overflow': 'ellipsis'
             }
         }
+    }
+
+    showLayer(){
+    
+        var active = {
+            setTop: function(){
+                console.log("lalalalaaaa")
+              var that = this; 
+              //多窗口模式，层叠置顶
+              layer.open({
+                type: 1 ,//此处以iframe举例
+                title: '当你选择该窗体时，即会在最顶端',
+                area: ['958px', '566px'] ,
+                shade: 0,
+                id:'',
+                maxmin: true ,
+                moveOut: true,
+                offset: [ //为了演示，随机坐标
+                  Math.random()*($(window).height()-300),
+                  Math.random()*($(window).width()-390)
+                ] ,
+                content: '<p>啦啦啦啦啦啦啊啊啊啊</p>',
+                // btn: ['继续弹出', '全部关闭'], 
+                yes: function(){
+                  $(that).click(); 
+                },
+                btn2: function(){
+                  layer.closeAll();
+                },
+                
+                zIndex: layer.zIndex  ,//重点1
+               success: function(layero:any){
+                   console.log("他他他")
+                  layer.setTop(layero); //重点2
+                }
+              });
+            }
+          };
+
+          $('.layui-btn').on('click', function(){
+              console.log("我我我")
+            var othis = $(this),
+            method = othis.data('method');
+            active[method] ? active[method].call(this, othis) : '';
+          });        
     }
 
     //nav改变传递moduleID显示相应模型数据
@@ -1965,7 +2012,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     sinSelectInstance(){
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
-        let param = 'keyword=' + this.relaKeyword+'&ralationshipID='+this.ralationshipID
+        let param = 'relaKeyword=' + this.relaKeyword+'&ralationshipID='+this.ralationshipID
         this.loadingList = 0
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if(data['code'] == '000000'){
@@ -2554,56 +2601,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             })
         }
-        
+    
     }
 
-    // drog(){
-    //     $('#NewOrEditModalInstance').mousedown(function(e:any){
-    //         console.log("mousedown")
-    //         var scrollLeft = document.body.scrollLeft;
-    //         var scrollTop = document.body.scrollTop;
-    //         let offset = $(this).offset(); //DIV在页面的位置
-    //         var x = e.pageX - offset.left;//获得鼠标指针离DIV元素左边界的距离
-    //         var y = e.pageY - offset.top;//获得鼠标指针离DIV元素上边界的距离
-    //         console.log(offset)
-    //         console.log(x)
-    //         console.log(y)
-    //         $(document).bind("mousemove",function(ev:any){//绑定鼠标的移动事件，因为光标在DIV元素外面也要有效果，所以要用doucment的事件，而不用DIV元素的事件
-    //             console.log("mousemove")
-    //             $(".window").add('#NewOrEditModalInstance').stop();//加上这个之后
-    //             var _x = ev.pageX - x;//获得X轴方向移动的值
-    //             var _y = ev.pageY - y;//获得Y轴方向移动的值
-    //              //在该DIV的范围内拖动
-    //             var pElement = $("body"),
-    //             pWidth = pElement.width(),
-    //             pHeight = pElement.height();
-    //             //移动的div，以window为例
-    //             var element = $(".window"),
-    //             eWidth = element.width(),
-    //             eHeight = element.height();
-    //             if(_x+eWidth>pWidth){
-    //                 _x=_x;
-    //             }
-    //             if(_x<0){
-    //                 _x=_x;
-    //             }
-    //             if(_y<0){
-    //                 _y=_x;
-    //             }
-    //             if(_y+eHeight>pHeight){
-    //                 _y=_y;
-    //             }
-    //             $(".window").add('#NewOrEditModalInstance').animate({left:_x+"px",top:_y+"px"},10);
-    //         })
-    //     })
-    //     $(document).mouseup(function(e:any){
-    //         console.log("mouseup")
-    //         $(this).unbind("mousemove");
-    //     })
-    // }
-
+    showMethod(){
+        
+    }
+ 
     //编辑CI
     editInstance(ins: any,i: number) {
+
+    
+
         // $('#NewOrEditModalInstance').modal('show')
         this.clickedNum = i ;
         
@@ -2643,7 +2652,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.NewOrEditModalInstance.dialog("option", "title", ins.moduleName).dialog("open");
         // this.selOptions[ins.instanceColumnName] = this.editModuleIns[ins.instanceColumnName]
         // console.log(this.editModuleIns)
-    }
+}
 
   
     //删除CI

@@ -14,6 +14,9 @@
             <li [ngClass]="{'active':show==3}">
                 <a href="#" data-toggle="tab" [ngClass]="{'active':show==3}" (click)=showOrNot(3)> CI管理 </a>
             </li>
+            <li [ngClass]="{'active':show==4}">
+                <button data-method="setTop" class="layui-btn" (click)="showLayer()">弹框</button>
+            </li>
         </ul>
     </div>
     <div class="tab-content" [style.height.px]="tabHeight+10" style="margin-top: -15px; margin-left: -25px;">
@@ -748,26 +751,8 @@
             </div>
         </div>
     </div>
-    
 
-    <!-- <div class="magnify-modal" style="z-index:1094;width:709px;height:578px;left:298.5px;top:17px;">
-        <div class="magnify-header">
-            <div class="magnify-toolbar magnify-head-toolbar" style="float:right;">
-                <button class="magnify-button magnify-button-maximize" title="maxmize"></button>
-                <button class="magnify-button magnify-button-close" title="close"></button>
-            </div>
-            <div class="magnify-title">机柜</div>
-        </div>
-        <div class="magnify-stage is-grab">
-            djljdsjfdik
-        </div>
-        <div class="magnify-footer" style="text-align:right;padding-right:20px;padding-top:10px;">
-            <button type="submit" value="Submit" class="new-btn" (click)='saveInstance() '> 保存 </button>
-            <button type="button" class="cancel-btn " (click)='cancelInstance() '> 取消 </button>
-            <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance()' style="background-color:red;">
-                删除 </button>
-        </div>
-    </div> -->
+
 
     <!--新建编辑模型CI-->
     <div [title]="title+'模型CI'" class="easyui-dialog" id="NewOrEditModalInstance" style="overflow:visible;height:500px">
