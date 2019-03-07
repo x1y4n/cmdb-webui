@@ -1,3 +1,4 @@
+
 var webpack = require('webpack');
 var HtmlWebpackPlugin = require('html-webpack-plugin');
 var ExtractTextPlugin = require('extract-text-webpack-plugin');
@@ -22,7 +23,8 @@ module.exports = {
       'datatables.net': helpers.root('src', 'assets/global/scripts/datatable.js'),
       'datatables.net-buttons': helpers.root('src', 'assets/global/scripts/datatable.js'),
       'ComponentsSelect2': helpers.root('src', 'assets/pages/scripts/components-select2.min.js'),
-      'jquery-ui': helpers.root('src', 'assets/jquery-ui/jquery-ui.min.js')
+      'jquery-ui': helpers.root('src', 'assets/jquery-ui/jquery-ui.min.js'),
+      'layui': helpers.root('src', 'assets/layui/layui.js')
     }
   },
 
@@ -116,7 +118,8 @@ module.exports = {
       "datatables.net": 'datatables.net',
       'datatables.net-buttons': 'datatables.net-buttons',
       ComponentsSelect2: 'ComponentsSelect2',
-      'jquery-ui': 'jquery-ui'
+      'jquery-ui': 'jquery-ui',
+      'layui': 'layui'
     }),
 
 
