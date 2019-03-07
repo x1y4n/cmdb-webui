@@ -125,6 +125,7 @@
                 </div>
 
                 <div *ngIf="fixedColumnIndex.length!==0" style="float:left;min-width:100px" #mainScreen>
+                       
                     <table class="table table-striped easyui-datagrid" *ngIf="loadingList&&!(relationshipModuleName && relationshipModuleName.length==0)">
                         <thead>
                             <tr>
@@ -135,6 +136,8 @@
                                 </ng-container>
                             </tr>
                         </thead>
+
+                      
                         <tbody>
                             <tr *ngFor="let item of detailRelationListArray, let ins=index" (click)="chooseRow(ins)" (click)="getDetaillInstanceInfo(item, ins)">
                                 <ng-container *ngFor="let el of relationshipModuleName, let i= index">
@@ -148,9 +151,11 @@
                     </table>
                 </div>
                 <div  [style.marginLeft.px]="fixedColumnIndex.length==0?'0':viewWidth" style="overflow-x:auto;min-height:100%">
+                    
                     <table  *ngIf="loadingList&&!(relationshipModuleName && relationshipModuleName.length==0)" class="table drag-title table-striped easyui-datagrid" >
                         <thead>
                             <tr>
+                              
                                 <!-- ng-containe -->
                                 <ng-container *ngFor="let item of relationshipModuleName, let i= index">
                                     <th *ngIf="!fixedColumnIndex.includes(i)" style="white-space:nowrap" (mouseenter)="enter(item.ralaModuleName)" (mouseleave)="sortShow=''" (dblclick)="fixedColumn(i)">
@@ -176,6 +181,7 @@
                             </tr>
                         </thead>
                         <tbody >
+                               
                             <tr *ngFor="let item of detailRelationListArray, let ins=index"  [style.backgroundColor]="row==ins?'#c8f1ee':''" (click)="chooseRow(ins)" (click)="getDetaillInstanceInfo(item, ins)">
     
                                 <ng-container *ngFor="let el of relationshipModuleName, let i= index">
@@ -200,6 +206,7 @@
                                         <i [class]="sortCol?'fa fa-sort-amount-desc':'fa fa-sort-amount-asc'" aria-hidden="true"></i>
                                     </span> -->
                                 </td>
+                               
                                 <ng-container *ngFor="let info of InstanceAttribute, let i = index">
                                     <td *ngIf="info.attributesName!=='机柜编号'" style="white-space:nowrap;height:29px">
                                         <a href="javascript:;" *ngIf="instanceAttributeList[ins]" style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.attributesName]}}</a>
@@ -207,6 +214,7 @@
                                     </td>
                                 </ng-container>
                             </tr>
+                            
                         </tbody>
                     </table>
                 </div>

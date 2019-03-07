@@ -108,12 +108,22 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     isNewTopoGraph: number = 0;
     showContent:string ="";
     currentMachine:string ="";
+    reportDetail:string="";
+    reportType:string=""
 
     opt: Array<any> = [
+
         {name: "拓扑", select: true, code: 0},
         {name: "自定义查询列表", select: false, code: 1},
         {name: "报表", select: false, code: 2}
     ]
+    ReportViewData: Array<any> =[
+        {name:'设备出入库',type:'Device_in_and_out'},
+        {name:'设备到期时查询',type:'Equipment_expires'},
+        {name:'设备健康状态',type:'Equipment_health_status'},
+        {name:'核对查询',type:'Check_query'}
+    ]
+
 
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
 
@@ -278,15 +288,15 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     type: 'POST',
                     async:false,
                     xhrFields:{withCredentials:true},
-                    url: config.webServer+'instance/queryInstance.do',
-                    data: {"pageNum":ngthis.currentPage,"moduleID":118,"pageSize":pageNum },
+                    url: config.webServer+'consumeGraph/getMechainRoomWithCabinetCount.do',
+                    data: {},
                     success: function (data:any) {
                             
                             // ngthis.delayShow = true;
                             // ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                             ngthis.machineInfoList =[]
-                            ngthis.totalNumber = data.data.rowCount;
-                            ngthis.machineInfoList = data.data.resultSet;
+                            // ngthis.totalNumber = data.data.rowCount;
+                            ngthis.machineInfoList = data.data;
                             if(ngthis.machineInfoList.length == 0) {
                                 toastr["warning"]("搜索结果不存在","消费管理-机柜视图");
                             }
@@ -755,6 +765,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     showType(type: number) {
        this.delayShow = false;
        this.loadingFun();
+       this.reportDetail =""
        //this.getConsumeGraphList(type);
       //  let currentType = this.currentType || 1;
        this.consumeGraphType = type;
@@ -1219,6 +1230,13 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             }
         }
         console.log(op)
+    }
+
+    //
+    getReportDetail(type:string){
+        console.log(type)
+        this.reportDetail = "reportDetail"
+        this.reportType =type
     }
   
 }

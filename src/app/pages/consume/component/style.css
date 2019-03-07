@@ -485,3 +485,7 @@ li.nav-bg a.active{
     border-radius: 2px;
     padding: 0;
 }
+
+.layui-laydate-content td.laydate-selected {
+    background-color: #3A88FF ;
+}
