@@ -184,6 +184,7 @@ export class CmdbTableComponent implements OnInit {
 
     //根据表头查数据 0-查询数据
     getSelData(event: Array<any>) {
+        console.log("kkkk=====")
         //写默认显示的表头 不可以移除名称 一定是第一个是名称
         if (event.indexOf('名称') == -1) {
             //不存在名称了

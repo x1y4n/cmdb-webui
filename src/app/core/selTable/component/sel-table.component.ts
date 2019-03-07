@@ -57,7 +57,8 @@ export class SelTableComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges() {
-        console.log(this.selectData)
+        console.log("lalalalla======++++")
+        
         this.selectData = []
         for (let ins of this.data.instance) {
             if (ins.private_selected) {
@@ -65,6 +66,7 @@ export class SelTableComponent implements OnInit, OnChanges {
 
             }
         }
+        console.log(this.selectData)
         let emitData = {}
         emitData = {
             id: this.data.ralationshipID,
@@ -119,11 +121,7 @@ export class SelTableComponent implements OnInit, OnChanges {
                     break
                 }
             }
-            // for(let j = 0; j < this.data.instance.length; j++) {
-            //     if(this.data.instance[j]["名称"] == data['名称']) {
-            //         this.data.instance.splice(j, 1)
-            //     }
-            // }
+            
         }
         let emitData = {}
         emitData = {

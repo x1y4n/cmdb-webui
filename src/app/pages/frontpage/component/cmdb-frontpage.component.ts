@@ -41,6 +41,11 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
     legend: Array<any> = ["主机", "服务器", "应用系统"]
     series3s: Array<any> = []
 
+    //自动发现
+    series4s:Array<any> = []
+    legends:Array<any> = []
+    
+
     //配置总数
     all: string = ''
 
@@ -111,9 +116,11 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
         this.getMaintainPie()
         this.getLineCharts()
         this.getLineCharts2()
+        this.getFontPieCharts()
         this.getDashChart()
         this.getTables()
         this.getTable()
+   
         
 
 
@@ -212,10 +219,30 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data["code"] == "000000") {
                 this.series3s = data.data
+                
             } else {
+                console.log(this.series3s)
             }
         });
+        
     }
+
+    //获取自动化饼图
+    getFontPieCharts(){
+        let url = 'warehouse/countAutoFind.do'
+        this.CmdbService.postDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.series4s = data.data
+            } else {
+            }
+            console.log("饼图")
+            console.log(this.series4s)
+
+        });
+        
+    }
+
+    
 
     //获取配置总数 今日入库 仪表盘
     getDashChart() {
@@ -298,9 +325,11 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
         this.getMaintainPie()
         this.getLineCharts()
         this.getLineCharts2()
+        this.getFontPieCharts()
         this.getDashChart()
         this.getTables()
         this.getTable()
+       
         
     }
 

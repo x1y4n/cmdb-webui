@@ -113,7 +113,7 @@
                                                             </ng-container>
                                                         </select>
 
-                                                        <select disabled='disabled' *ngSwitchCase="'REFERENCE'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
+                                                        <select  disabled='disabled' *ngSwitchCase="'REFERENCE'" [(ngModel)]='editModuleIns[row.attributesName]' class="form-control input-inline input-ins-right"
                                                             [name]='row.attributesName'>
                                                             <option value=""></option>
                                                             <option *ngFor='let ref of insRefData[row.attributesName]' [selected]='editModuleIns[row.attributesName]==ref.Name' [value]='ref.Name'>{{ref.Name}}</option>
@@ -225,7 +225,7 @@
                                                     <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                                         <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
                                                         {{row.attributesName}} :</span>
-                                                        <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :</span>
+                                                        <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :{{row.attributesType}}</span>
                                                         <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
                                                             maxlength="12" *ngSwitchCase="'STRING'" type='text' [name]="row.attributesName"
                                                         />

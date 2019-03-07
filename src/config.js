@@ -4,6 +4,8 @@ var config = {
     webServer: 'http://192.168.1.158:9999/webserver/',
     // webServer: 'http://10.240.1.155/webserver/',
 
+    // webServer: 'http://192.168.1.247:8080/webserver/',
+
     // webServer: 'http://192.168.1.245:8080/webserver/',
 
     // webServer: 'http://192.168.30.47:8080/',

@@ -150,8 +150,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
 
     //初始化数据
     initData() {
-        
-        
+ 
         this.getAllModuleInfo();
         this.getAllRelaGroup();
         this.getAttrGroup();
@@ -240,6 +239,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             }
         })
     }
+
+    
 
     getAllModuleInfo() {
         let url = ''
@@ -366,6 +367,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
 
     //子发送来的双击row的id
     clickInsInfo(data: any) {
+        
         this.lastInstanceInfo.push({instanceID:this.selectedInstanceID,moduleID:this.tabInfos});
         
         if(data.private_id == this.lastInstanceInfo[0].instanceID && data.private_moduleID == this.lastInstanceInfo[0].moduleID) {
