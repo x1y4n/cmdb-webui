@@ -31,7 +31,7 @@
     <div class="col-md-12"style=" height: 100%;margin: 0;padding: 0">
         <div class=" col-md-2 left-nav consume-left-nav-class " >
            
-            <div class="li-group nav" style="    ">
+            <div class="li-group nav" style="">
                 <ul>
                     <li class="nav-bg" [ngClass]= "{'active':selectedtopoType==0}">
                         <a class="nav-bg col-md-12" [ngClass]= "{'active':selectedtopoType==0}" (click)="showType(0)">拓扑视图</a>
@@ -53,8 +53,8 @@
                 </ul>
             </div>
         </div>
-        <div class="col-md-10 consume-topo-list"   style="height:90%;  padding:0; overflow-y: scroll;background: #ffffff;border-radius: 2px;"> 
-            <div *ngIf="!reportDetail">
+        <div class="col-md-10 consume-topo-list" style="height:90%;  padding:0; background: #ffffff;border-radius: 2px;"> 
+            <div *ngIf="!reportDetail"  style=" overflow-y: scroll;height:100%">
                 <div style="height:100%; width: 100%">
                     <div style="   
                     margin-top: 10px;
@@ -296,7 +296,7 @@
                     </div>
                    </div>
             </div>
-            <div *ngIf="reportDetail">
+            <div *ngIf="reportDetail" style=" overflow: hidden;height:100%">
                 <report-tableView [type]="reportType"></report-tableView>
             </div>
            
