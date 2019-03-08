@@ -91,7 +91,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
             legend: {
                 orient : 'vertical',
                 x : 'left',
-                data:['国泰君安君弘系统','自动发现','蓝鲸发现','用户中心']
+                data:['手机开户系统','国泰君安君弘系统','锐智系统','蓝鲸发现','用户中心']
             },
 
             color: ['#037FD6', '#F38A7C','#E066FF','#C0FF3E','#7EC0EE'],
