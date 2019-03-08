@@ -1,0 +1,153 @@
+
+
+ <div *ngIf="loadingList=='loading'" style="width:100%;height:100%;position:absolute;text-align:center;">
+                <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
+ </div>
+<div *ngIf="loadingList=='loadingSuccess'">
+
+        <div class="col-md-12" style="margin-bottom:20px">
+            <!-- 设备出入库条件查询-->
+            <ng-container *ngIf="type=='Device_in_and_out'">
+                    <div class="col-md-4">
+                            <div style="margin-top: 10px;height: 30px;     display: inline-flex;line-height: 30px;">
+                            <span style="width: 120px;">查询日期</span>
+                            <input style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none;    border-radius: 4px !IMPORTANT;"
+                            id="test2" [(ngModel)]="queryTime" placeholder="请选择日期" />
+                            </div>
+                    </div>   
+            </ng-container>
+        <!--设备到时间查询-->
+            <ng-container  *ngIf="type=='Equipment_expires'" >
+                        <div  class="col-md-3"style="margin-top:10px">
+                                <select [(ngModel)]="queryType" style="padding:2px;height:30px" class="form-control" (change)="getCheckquery()">
+                                    <option value="">请选择查询类型</option>
+                                    <option value="1">软件-linsence</option>
+                                    <option value="ma">服务器-MA到期告警</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3"style="margin-top:10px" *ngIf="queryType=='ma'">
+                                    <div style="height: 30px;display: inline-flex;line-height: 30px;">
+                                            <span style="width: 120px;">查询日期</span> 
+                                            <input style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test2" [(ngModel)]="queryTime" />
+                                    </div>
+                            </div>
+            </ng-container>
+                <!-- 设备健康状态-->
+            <ng-container  *ngIf="type=='Equipment_health_status'">
+                
+                <div class="col-md-3" style="margin-top:10px;height:30px" >
+                        <select [(ngModel)]="equipStatus" style="padding:2px;" class="form-control">
+                            <option value="">请选择查询类型</option>
+                            <option value="jk">全部</option>
+                            <option value="1">故障</option>
+                            <option value="2">维修</option>
+                        
+                        </select>
+                    </div>
+            </ng-container>
+                <!-- 核对查询-->
+            <ng-container  *ngIf="type=='Check_query'">
+                    <div class="col-md-3" style="margin-top:10px;height:30px">
+                            <select [(ngModel)]="queryType" (change)="getCheckquery()" style="padding:2px;"class="form-control" >
+                                <option value="">请选择查询类型</option>
+                                <option value="zc">资产编号</option>
+                                <option value="rk">入库单号</option>
+                                <option value="ck">出库单号</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3"style="margin-top:10px" *ngIf="queryType=='zc'">
+                                <div style="height: 30px;display: inline-flex;line-height: 30px;">
+                                        <span style="width: 120px;">查询日期</span> 
+                                        <input style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test2" [(ngModel)]="queryTime" />
+                                </div>
+                
+                            
+                        </div>
+            </ng-container>
+                <div class="col-md-2" style="float: right" >
+                    <div style="margin-top: 10px;height: 30px; padding-left: 15px;" >
+                            <button class="template-btn" style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;" (click)="getRequest()">查询</button>
+                            <button class="template-btn"  style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;" (click)="exportToexcle()">导出</button>
+                    </div>
+                </div>
+        </div>
+
+
+        <div class="col-md-12 scroll-style" [style.height.px]="pageHeight*0.87+16" style="overflow-y: scroll;" >
+           
+                        <div *ngIf="fixedColumnIndex.length!==0" style="float:left;min-width:100px">
+                                
+                                <table *ngIf="relationshipModuleName.length!=0" class="table table-striped easyui-datagrid" >
+                                        <thead>
+                                            <tr>
+                                                <ng-container *ngFor="let item of relationshipModuleName, let i= index">
+                                                    <th *ngIf="fixedColumnIndex.includes(item.ralaModuleName)" style="white-space:nowrap;background:#ccc" (dblclick)="fixedColumn(item.ralaModuleName)">
+                                                        <ng-container>{{item.ralaModuleName}}</ng-container>
+                                                    </th>
+                                                </ng-container>
+                                            </tr>
+                                        </thead>
+            
+                                    
+                                        <tbody>
+                                            <tr *ngFor="let item of detailRelationListArray, let ins=index" >
+                                                
+                                                    <ng-container *ngFor="let info of relationshipModuleName, let i = index">
+                                                            <td  *ngIf="fixedColumnIndex.includes(info.ralaModuleName)" style="white-space:nowrap;height:29px">
+                                                                <a href="javascript:;"  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a>
+                                                            
+                                                            </td>
+                                                        </ng-container>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                        </div>
+                        <div  style="overflow-x:auto;min-height:100%" >
+                                    <table class="table drag-title table-striped easyui-datagrid" >
+                                            <thead>
+                                                <tr>
+                                                    <!-- ng-containe -->
+                                                    <ng-container *ngFor="let item of relationshipModuleName, let i= index">
+                                                        <th *ngIf="!fixedColumnIndex.includes(item.ralaModuleName)"  style="white-space:nowrap"  (dblclick)="fixedColumn(item.ralaModuleName)">
+                                                            <ng-container>{{item.ralaModuleName}}</ng-container>
+                                                            <ng-container  *ngIf="sortShow==item.ralaModuleName">
+                                                                <i  class="" (click)="sort(item.ralaModuleName, 1)" [class]="sortCol?'fa fa-sort-amount-desc':'fa fa-sort-amount-asc'" aria-hidden="true"></i>
+                                                            </ng-container>
+                                                        </th>
+                                                    </ng-container>
+                                                    <ng-container *ngFor="let info of InstanceAttribute, let i = index" >
+                                                        <th draggable="true" (mouseenter)="enter(info.attributesName)" (mouseleave)="sortShow=''" (drag)='dragRela(i)' (drop)='dropRela(i)' (dragover)='dragoverRow(i)'  style="white-space:nowrap">
+                                                            {{info.attributesName}}
+                                                            <ng-container *ngIf="sortShow==info.attributesName">
+                                                                <i (click)="sort(info.attributesName)" [class]="sortCol?'fa fa-sort-amount-desc':'fa fa-sort-amount-asc'" aria-hidden="true"></i>
+                                                            </ng-container>
+                                                        </th>
+                                                    </ng-container>
+                                        
+                                                </tr>
+                                            </thead>
+                                            <tbody >
+                                                <tr *ngFor="let item of detailRelationListArray, let ins=index">
+                                                        <ng-container  *ngFor="let info of relationshipModuleName, let i = index">
+                                                                <td  *ngIf="!fixedColumnIndex.includes(info.ralaModuleName)" style="white-space:nowrap;height:29px">
+                                                                    <a href="javascript:;"  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a>
+                                                                
+                                                                </td>
+                                                            </ng-container>
+                                                    
+                                                        <ng-container *ngFor="let info of InstanceAttribute, let i = index">
+                                                            <td  style="white-space:nowrap;height:29px">
+                                                                <a href="javascript:;"  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.attributesName]}}</a>
+                                                            </td>
+                                                        </ng-container>
+                                                
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                            </div>
+                
+   
+   
+    </div>
+</div>
+  
