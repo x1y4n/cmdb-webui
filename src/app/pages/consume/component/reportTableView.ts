@@ -72,54 +72,70 @@ export class reportTableView implements OnInit, OnChanges {
        
     }
     ngAfterViewInit(){
+          console.log($("#test2"))
        if(this.type =='Device_in_and_out'){
         laydate.render({
             elem: '#test2'
             ,range: '~',
-            theme: '#3A88FF'
+            theme: '#3A88FF',
+            value:'',
+            change: function(value, date, endDate){
+                // console.log(value); //得到日期生成的值，如：2017-08-18
+                // console.log(date); //得到日期时间对象：{year: 2017, month: 8, date: 18, hours: 0, minutes: 0, seconds: 0}
+                // console.log(endDate); //得结束的日期时间对象，开启范围选择（range: true）才会返回。对象成员同上。
+              }
           }); 
-       }else{
-        laydate.render({
-            elem: '#test2',
-            theme: '#3A88FF'
-          });
-
-        //   console.log("渲染日期")
        }
     }
     getRequest(){
-        this.loadingList ="loading"
         let self =this
+        self.detailRelationListArray =[]
+        self.InstanceAttribute=[]
+        self.relationshipModuleName=[]
+        self.fixedColumnIndex =[]
         let subData ={
             queryType:'',
             startTime:'',
             endTime:''
 
         }
-        if(this.type =="Device_in_and_out"){
-            let time = this.queryTime.split('~')
-            subData.startTime =time[0]
-            subData.endTime =time[1]
-        }else if(this.queryType=="ma" || this.queryType=="zc"){
-            subData.startTime =this.queryTime
-        }
-        if(this.type=="Check_query" || this.type=="Equipment_expires"){
-            //核对查询和设备到期查询
-            subData.queryType =this.queryType
-        }else if(this.type=="Equipment_health_status"){
-            subData.queryType ="jk"
-           
-        }else if(this.type=="Device_in_and_out"){
-            subData.queryType =""
-         
-        }
+                if(this.type =="Device_in_and_out"){
+                    let time = $("#test2").val().split('~')
+                    subData.startTime =time[0]
+                    subData.endTime =time[1]
+                }else  if(this.queryType=="ma" || this.queryType=="zc"){
+                    // subData.startTime =this.queryTime
+                    subData.startTime=$("#test2").val() 
+                    subData.endTime=$("#test3").val()
+                    if(!!subData.startTime && !!subData.endTime){
+                            let time1  =new Date(subData.startTime).getTime(),
+                            time2  =new Date(subData.endTime).getTime()
+                                if(time1-time2>0){
+                                    toastr["warning"]("开始日期不得大于结束日期");
+                                    return false
+                                }
+                    }
+
+                }
+            if(this.type=="Check_query" || this.type=="Equipment_expires"){
+                        //核对查询和设备到期查询
+                        subData.queryType =this.queryType
+            }else if(this.type=="Equipment_health_status"){
+                        subData.queryType ="jk"
+                    
+            }else if(this.type=="Device_in_and_out"){
+                        subData.queryType ="" 
+                    }
+
+        this.loadingList ="loading"
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
             url: config.webServer+'consumeGraph/reportQuery.do',
             data: subData,
             success: function (data:any) {
-                if(data.data.code="000000"){
+               
+                if(data.code=="000000"){
                     // this.delayShow = true;
                     if(data.data.resultSet.length >0){
                         Object.keys(data.data.resultSet[0]).map((item,index)=>{
@@ -141,7 +157,7 @@ export class reportTableView implements OnInit, OnChanges {
                
                 }else{
                     self.loadingList="loadingSuccess"
-                    toastr["warning"]();
+                    toastr["warning"](data.message);
                 }
                 
             },
@@ -252,12 +268,34 @@ export class reportTableView implements OnInit, OnChanges {
     //selcet change函数
     getCheckquery(){
        if(this.queryType =="ma" || this.queryType=="zc"){
-       setTimeout(()=>{
-        laydate.render({
-            elem: '#test2',
-            theme: '#3A88FF'
-          });
-       },0)
+            setTimeout(()=>{
+                console.log($("#test2"))
+                laydate.render({
+                    elem: '#test2'
+                    theme: '#3A88FF',
+                    value:'',
+                    change: function(value, date, endDate){
+                        // console.log(value); //得到日期生成的值，如：2017-08-18
+                        // console.log(date); //得到日期时间对象：{year: 2017, month: 8, date: 18, hours: 0, minutes: 0, seconds: 0}
+                        // console.log(endDate); //得结束的日期时间对象，开启范围选择（range: true）才会返回。对象成员同上。
+                      },
+                      done(){
+
+                      }
+                  });
+                  laydate.render({
+                    elem: '#test3',
+                    theme: '#3A88FF',
+                    value:'',
+                    change: function(value, date, endDate){
+                        // console.log(value); //得到日期生成的值，如：2017-08-18
+                        // console.log(date); //得到日期时间对象：{year: 2017, month: 8, date: 18, hours: 0, minutes: 0, seconds: 0}
+                        // console.log(endDate); //得结束的日期时间对象，开启范围选择（range: true）才会返回。对象成员同上。
+                      }
+                  }); 
+            },100) 
+       
+       
        }
     }
     //导出excle
