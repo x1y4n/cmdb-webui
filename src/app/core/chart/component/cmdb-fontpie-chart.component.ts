@@ -35,6 +35,10 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
 
     @Input()
     pData: Array<any> = []
+    @Input()
+    aData: Array<any> = []
+
+   
 
     jduge: boolean = false
 
@@ -91,7 +95,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
             legend: {
                 orient : 'vertical',
                 x : 'left',
-                data:['手机开户系统','国泰君安君弘系统','锐智系统','蓝鲸发现','用户中心']
+                data:this.aData
             },
 
             color: ['#037FD6', '#F38A7C','#E066FF','#C0FF3E','#7EC0EE'],
@@ -120,12 +124,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
                     radius: '55%',
                     center: ['50%', '50%'],
                     data: this.pData,
-                    // data:[
-                    //       {value:414,name:"国泰君安君弘系统"},
-                    //       {value:3,name:"自动发现"},
-                    //       {value:14,name:"蓝鲸发现"},
-                    //       {value:118,name:"用户中心"},
-                    //     ],
+                    
 
                         label: {
                             textStyle: {

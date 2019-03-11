@@ -605,18 +605,24 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 var curThis = this
                 curThis.timelineData = []
                 this.timelineDatas.forEach((item: any)=>{
-                 const T = {'user':item.content.substring(0,item.content.indexOf(" ")),'type':item.description.substring(item.description.indexOf("[")+1,item.description.indexOf("]由")),'oldData':item.description.substring(item.description.indexOf("由[")+2,item.description.indexOf("]改")),'newData':item.description.substring(item.description.indexOf("为[")+2,item.description.indexOf("]，")),'time':item.time}
-                 curThis.timelineData.push(T)
+
+                    var fit=item.content.substring(item.content.indexOf(" "),item.content.indexOf("关")).trim()
+                    console.log(fit)
+                    
+                    if(fit=='删除'||fit=='新增'||fit=='新增-待审批'){
+                        const L = {'user':item.content.substring(0,item.content.indexOf(" ")),'type':' ','oldData':item.description.substring(item.description.indexOf(" "),item.description.indexOf("与")),'newData':item.description.substring(item.description.indexOf("与")+1,item.description.indexOf("的")),'time':item.time}
+                        curThis.timelineData.push(L)
+                    }else{
+                        const T = {'user':item.content.substring(0,item.content.indexOf(" ")),'type':item.description.substring(item.description.indexOf("[")+1,item.description.indexOf("]由")),'oldData':item.description.substring(item.description.indexOf("由[")+2,item.description.indexOf("]改")),'newData':item.description.substring(item.description.indexOf("为[")+2,item.description.indexOf("]，")),'time':item.time}
+                        curThis.timelineData.push(T)
+                    }
+
+                 
                 })
 
                 console.log(curThis.timelineData);
 
-                if(curThis.timelineData.length==0){
-                    this.isShow = false
-                    console.log("klkkklll")
-                }else{
-                    this.isShow = true
-                }
+                
                 arr[ind]['timelineDatas'] = this.timelineDatas
                 arr[ind]['timelineData'] = curThis.timelineData
                 this.saveAllResult = arr

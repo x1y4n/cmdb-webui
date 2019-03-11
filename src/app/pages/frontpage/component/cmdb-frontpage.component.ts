@@ -43,7 +43,8 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
 
     //自动发现
     series4s:Array<any> = []
-    legends:Array<any> = []
+    series5s:Array<any> = []
+    
     
 
     //配置总数
@@ -63,7 +64,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
     today: string = ''
     
     //空白率
-    accuracyRate: string = ''
+    blankRate: string = ''
 
     //自动发现率
     automationRate: string = ''
@@ -233,8 +234,15 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
         this.CmdbService.postDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.series4s = data.data
+
+                this.series4s.forEach((item: any) =>{
+                    const pie = item.name
+                    this.series5s.push(pie)
+                })
+                console.log(this.series5s)
+
             } else {
-            }
+        }
             console.log("饼图")
             console.log(this.series4s)
 
@@ -251,7 +259,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
             if (data["code"] == "000000") {
                 this.all = data.data.all
                 this.today = data.data.today
-                this.accuracyRate = data.data.accuracyRate
+                this.blankRate = data.data.blankRate
                 this.automationRate = data.data.automationRate
             } else {
             }
