@@ -57,7 +57,7 @@ export class SelTableComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges() {
-        console.log("lalalalla======++++")
+
         
         this.selectData = []
         for (let ins of this.data.instance) {
@@ -66,7 +66,7 @@ export class SelTableComponent implements OnInit, OnChanges {
 
             }
         }
-        console.log(this.selectData)
+
         let emitData = {}
         emitData = {
             id: this.data.ralationshipID,
@@ -129,7 +129,7 @@ export class SelTableComponent implements OnInit, OnChanges {
             data: this.selectData
         }
         this.dataSubmit.emit(emitData)
-        console.log(emitData)
+
     }
     //移除选中项
     remove(i: any, data: any) {
@@ -150,7 +150,7 @@ export class SelTableComponent implements OnInit, OnChanges {
     keyword: string = "";
     //获取焦点展示列表
     show() {
-        console.log(this.selectedInstanceID)
+       
         this.listShow = true
         let url = 'instance/getSingleRelationshipedInstance.do?'
         let param;

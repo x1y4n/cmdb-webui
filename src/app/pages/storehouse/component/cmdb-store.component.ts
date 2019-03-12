@@ -25,6 +25,7 @@ declare var swal: any
 declare var $: any;
 declare var toastr: any
 declare var config: any
+declare var layer: any;
 @Component({
     selector: 'cmdb-store',
     templateUrl: './../view/cmdb-store.component.html',
@@ -456,11 +457,55 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     }
 
+    modalList: any[] = [];
+    showLayer(name:any,id:any) {
+       
+
+        this.modalList.push({
+            modalId: id,
+            // allRelaGroup: groupTest,
+
+            // data: dataTest,
+            // allInfo: moudleTest,
+            // editModuleIns: editModuleInsTest,
+            // selOptions: selOptionsTest,
+            // selRef: selRefTest,
+            // curIndex: 1
+        })
+        setTimeout(() => {
+            var that = this;
+            layer.open({
+                type: 1,
+                title: name,
+                area: ['958px', '566px'],
+                shade: 0,
+                maxmin: true,
+                moveOut: true,
+                offset: 'auto',
+                content: $(`#${id}`),
+
+                // btn: ['继续弹出', '全部关闭'], 
+                yes: function () {
+                    $(that).click();
+                },
+                btn2: function () {
+                    // layer.closeAll();
+                },
+
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                }
+            });
+        })
+    }
+
 
 
     //点进去
     //第一次双击row子发送的id ModuleInstanceID ModuleName
     showDetail(row: any) {
+        console.log(row)
         this.ind = 0
         this.newModInsFlag = 1
         this.selRow = row
@@ -490,8 +535,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineDatas'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveName.push(this.selRowName);
-                // $('#rowDetail').modal('show');
-                this.showDetailInSourceManager.dialog("option", "title", row.ModuleName).dialog("open")
+               
+                // this.showDetailInSourceManager.dialog("option", "title", row.ModuleName).dialog("open")
+                this.showLayer(row.ModuleName,row.ModuleInstanceID)
             }
         });
     }
