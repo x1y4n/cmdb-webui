@@ -11,6 +11,7 @@ declare var toastr: any;
 declare var config: any;
 declare var $: any;
 declare var swal: any;
+declare var layer: any;
 
 
 @Component({
@@ -105,6 +106,48 @@ export class PublicComponent implements OnInit, OnChanges {
         }, 100);
 
         
+    }
+
+
+    showLayer() {
+        // this.modalList.push({
+        //     modalId: id,
+            // allRelaGroup: groupTest,
+
+            // data: dataTest,
+            // allInfo: moudleTest,
+            // editModuleIns: editModuleInsTest,
+            // selOptions: selOptionsTest,
+            // selRef: selRefTest,
+            // curIndex: 1
+        // })
+
+        // setTimeout(() => {
+            var that = this;
+            layer.open({
+                type: 1,
+                title:' ',
+                area: ['958px', '566px'],
+                shade: 0,
+                maxmin: true,
+                moveOut: true,
+                offset: 'auto',
+                content: $(`#insDetail`),
+
+                // btn: ['继续弹出', '全部关闭'], 
+                yes: function () {
+                    $(that).click();
+                },
+                btn2: function () {
+                    // layer.closeAll();
+                },
+
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                }
+            });
+        // })
     }
 
     moduleName: string = ""
@@ -240,8 +283,9 @@ export class PublicComponent implements OnInit, OnChanges {
                     this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(row.moduleID, row.ID);
                     this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(row.moduleID, row.ID);
                     this.saveName.push(this.selRowName);
-                    // $('#rowDetail').modal('show');
-                    this.insDetail.dialog("open")
+                    
+                    // this.insDetail.dialog("open")
+                    this.showLayer()
                 } else {
                     toastr["error"]("当前实例不存在", '提示：');
                 }

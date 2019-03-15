@@ -931,16 +931,20 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     }
 
+    
+
     //新增、编辑、查看实例
     editInstance(index: number) {
         console.log("Isadmin: "+this.isAdmin, this.isGroupMember);
         if (index != -1) {
             this.selectedInstanceID = this.data[index].ModuleInstanceID;
             //编辑
+
             this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
         } else {
             this.selectedInstanceID = -1;
             //新增
+
             this.NewOrEditModalInstance.dialog("option", "title", '新增').dialog("open");
         }
         this.isEdit = true;

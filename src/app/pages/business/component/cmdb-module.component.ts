@@ -121,7 +121,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     @Input()
     isRefresh: boolean
 
-    isCurrentInstance: boolean = false
+    
 
     //属性列表为空时将编辑显示新建
     onlyNew: number = 1
@@ -2817,7 +2817,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             insAttrData: data
         }
 
-        this.isCurrentInstance = true
+        
         this.getInsInfo(param)
         this.insOrder.push(param)
         this.ind += 1
@@ -3084,7 +3084,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //返回记住顺序
-    backIns() {
+    backIns(id?: number) {
 
         if (this.ind < 0) {
             return
@@ -3096,8 +3096,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getRelaGroupSel(this.tabInfos)
 
             //回到最初的CI
-            // $(`#secondModal`).parent().parent().remove();
-            this.isCurrentInstance = false
+            $(`#${id}`).parent().parent().remove();
+            
             this.newModInsFlag = 1
             this.ind = 0
             this.insOrder = []
