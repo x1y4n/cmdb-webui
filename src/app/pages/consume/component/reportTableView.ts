@@ -78,27 +78,22 @@ export class reportTableView implements OnInit, OnChanges {
             elem: '#test2'
             ,range: '~',
             theme: '#3A88FF',
-            value:'',
-            change: function(value, date, endDate){
-                // console.log(value); //得到日期生成的值，如：2017-08-18
-                // console.log(date); //得到日期时间对象：{year: 2017, month: 8, date: 18, hours: 0, minutes: 0, seconds: 0}
-                // console.log(endDate); //得结束的日期时间对象，开启范围选择（range: true）才会返回。对象成员同上。
-              }
+            value:''
           }); 
        }
     }
     getRequest(){
-        let self =this
-        self.detailRelationListArray =[]
-        self.InstanceAttribute=[]
-        self.relationshipModuleName=[]
-        self.fixedColumnIndex =[]
-        let subData ={
-            queryType:'',
-            startTime:'',
-            endTime:''
+                let self =this
+                self.detailRelationListArray =[]
+                self.InstanceAttribute=[]
+                self.relationshipModuleName=[]
+                self.fixedColumnIndex =[]
+                let subData ={
+                    queryType:'',
+                    startTime:'',
+                    endTime:''
 
-        }
+                }
                 if(this.type =="Device_in_and_out"){
                     let time = $("#test2").val().split('~')
                     subData.startTime =time[0]
@@ -117,6 +112,7 @@ export class reportTableView implements OnInit, OnChanges {
                     }
 
                 }
+
             if(this.type=="Check_query" || this.type=="Equipment_expires"){
                         //核对查询和设备到期查询
                         subData.queryType =this.queryType
@@ -126,8 +122,74 @@ export class reportTableView implements OnInit, OnChanges {
             }else if(this.type=="Device_in_and_out"){
                         subData.queryType ="" 
                     }
+                    //进行非空过滤
+                    // let subData2={}
+                    for(let key in subData){
+                        if(subData.hasOwnProperty(key) ){
+                            if(!subData[key]){
+                            delete subData[key] 
+                        }
+                    }
+                    }
+                this.loadingList ="loading"
+                //如果不为出入库视图
+                if(this.type!=='Device_in_and_out'){
+                    this.getNoreportsView(subData)
+                }else{
+                    //进入报表视图查询
+                    this.getreportTableView(subData)
+                }
+       
+    }
 
-        this.loadingList ="loading"
+    //获取出入库视图
+        getreportTableView(subData:object){
+            let self =this
+            $.ajax({
+                type: 'POST',
+                xhrFields:{withCredentials:true},
+                url: config.webServer+'consumeGraph/entryExitStatistics.do',
+                data: subData,
+                success: function (data:any) {
+                    if(data.code=="000000"){
+                        //如果返回的结果集不为空则执行以下操作
+                            if(!!data.data){
+                                //InstanceAttribute为table的表头
+
+                                self.InstanceAttribute .push({attributesName:"设备类型"})
+                                //先获取到结果的keys的集合
+                                let firstHeader = Object.keys(data.data)
+                                //对得到的对象第一个子对象进行表头的合并
+                                Object.keys(data.data[firstHeader[0]]).map(item=>{
+                                    self.InstanceAttribute .push({attributesName:item})
+                                 })
+                                 //对tbody的元素进行合并
+                                 firstHeader.map(item=>{
+                                    let newItem ={
+                                        "设备类型":""
+                                    }
+                                    newItem["设备类型"]=item
+                                    
+                                    Object.assign(newItem,data.data[item])
+                                    self.detailRelationListArray.push(newItem)
+                                })                        
+                            self.loadingList="loadingSuccess"
+                            }else{
+                                toastr["warning"]("搜索结果为空");
+                            }
+                   
+                    }else{
+                        self.loadingList="loadingSuccess"
+                        toastr["warning"](data.message);
+                    }
+                    
+                },
+                dataType: 'json'
+            });
+        }
+    //获取非出入库报表视图
+    getNoreportsView(subData:object){
+        let self =this
         $.ajax({
             type: 'POST',
             xhrFields:{withCredentials:true},
@@ -137,7 +199,7 @@ export class reportTableView implements OnInit, OnChanges {
                
                 if(data.code=="000000"){
                     // this.delayShow = true;
-                    if(data.data.resultSet.length >0){
+                    if(!!data.data.resultSet&& data.data.resultSet.length >0){
                         Object.keys(data.data.resultSet[0]).map((item,index)=>{
                             if(index>2){
                                 self.InstanceAttribute .push({attributesName:item})
@@ -145,8 +207,6 @@ export class reportTableView implements OnInit, OnChanges {
                                 self.relationshipModuleName.push({ralaModuleName:item})
                                
                             }
-                           
-                            
                         })
                         self.detailRelationListArray = data.data.resultSet
                         
@@ -214,8 +274,6 @@ export class reportTableView implements OnInit, OnChanges {
         }
         console.log(this.fixedColumnIndex)
     }
-
-
     sortCol: boolean = false
     sort(name: string, f?: number) {
         this.sortCol = !this.sortCol
@@ -271,31 +329,17 @@ export class reportTableView implements OnInit, OnChanges {
             setTimeout(()=>{
                 console.log($("#test2"))
                 laydate.render({
-                    elem: '#test2'
+                    elem: '#test2',
                     theme: '#3A88FF',
                     value:'',
-                    change: function(value, date, endDate){
-                        // console.log(value); //得到日期生成的值，如：2017-08-18
-                        // console.log(date); //得到日期时间对象：{year: 2017, month: 8, date: 18, hours: 0, minutes: 0, seconds: 0}
-                        // console.log(endDate); //得结束的日期时间对象，开启范围选择（range: true）才会返回。对象成员同上。
-                      },
-                      done(){
-
-                      }
                   });
                   laydate.render({
                     elem: '#test3',
                     theme: '#3A88FF',
                     value:'',
-                    change: function(value, date, endDate){
-                        // console.log(value); //得到日期生成的值，如：2017-08-18
-                        // console.log(date); //得到日期时间对象：{year: 2017, month: 8, date: 18, hours: 0, minutes: 0, seconds: 0}
-                        // console.log(endDate); //得结束的日期时间对象，开启范围选择（range: true）才会返回。对象成员同上。
-                      }
+                    
                   }); 
             },100) 
-       
-       
        }
     }
     //导出excle
