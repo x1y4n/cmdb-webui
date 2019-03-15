@@ -81,7 +81,7 @@ export class AppComponent implements OnInit {
     }
     setlogin() {
         let url = "user/login.do";
-        url += "?username=" + this.userName  + 'flag=' + this.flag
+        url += "?username=" + this.userName  + '&flag=' + this.flag
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
                 let d = data["data"];
