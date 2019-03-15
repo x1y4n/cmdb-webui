@@ -662,7 +662,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                         // console.log(fit)
 
                         if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
-                            const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.description.substring(item.description.indexOf(" "), item.description.indexOf("与")), 'newData': item.description.substring(item.description.indexOf("与") + 1, item.description.indexOf("的")), 'time': item.time }
+                            const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系")+1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系")+1), 'time': item.time }
                             curThis.timelineData.push(L)
                         } else {
                             const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': item.description.substring(item.description.indexOf("[") + 1, item.description.indexOf("]由")), 'oldData': item.description.substring(item.description.indexOf("由[") + 2, item.description.indexOf("]改")), 'newData': item.description.substring(item.description.indexOf("为[") + 2, item.description.indexOf("]，")), 'time': item.time }
@@ -685,10 +685,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 }
             })
 
-            var b = 'excel批量修改 修改实例'
-            var c = 'huwei 修改实例'
-            const sub = b.substring(0, b.indexOf(" "))
-            const sc = c.substring(0, c.indexOf(" "))
+            var b = 'admin 删除关系'
+            var c = 'admin 删除与D1的存放在关系'
+            const sub = b.substring(b.indexOf(" "), b.indexOf("系")+1).trim()
+            const sc = c.substring(c.indexOf("与") , c.indexOf("系")+1)
 
 
             console.log("截取")
