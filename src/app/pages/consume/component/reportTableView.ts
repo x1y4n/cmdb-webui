@@ -48,12 +48,20 @@ export class reportTableView implements OnInit, OnChanges {
    InstanceAttribute: Array<any> = []
    relationshipModuleName:Array<any> =[]
    detailRelationListArray:Array<any> =[]
+   detailRelationListArrayShow:Array<any>=[]
    @Input()type:string=""
    queryType:string=""
    equipStatus:string=""
    queryTime:string=''
    loadingList:string=""
    pageHeight:number=0
+   totalPage:number=0
+   totalNumber:number=0
+   selectPage:number=1
+   pageSize:number=20
+   @Output()
+    back = new EventEmitter<string>();
+
 
     constructor() {
 
@@ -68,7 +76,8 @@ export class reportTableView implements OnInit, OnChanges {
         this.detailRelationListArray = []
         this.loadingList ="loadingSuccess"
         this.pageHeight = document.documentElement.clientHeight - 80;
-        console.log(this.type)
+        this.detailRelationListArrayShow=[]
+       
        
     }
     ngAfterViewInit(){
@@ -155,7 +164,6 @@ export class reportTableView implements OnInit, OnChanges {
                         //如果返回的结果集不为空则执行以下操作
                             if(!!data.data){
                                 //InstanceAttribute为table的表头
-
                                 self.InstanceAttribute .push({attributesName:"设备类型"})
                                 //先获取到结果的keys的集合
                                 let firstHeader = Object.keys(data.data)
@@ -172,7 +180,11 @@ export class reportTableView implements OnInit, OnChanges {
                                     
                                     Object.assign(newItem,data.data[item])
                                     self.detailRelationListArray.push(newItem)
-                                })                        
+                                   
+                                }) 
+                            self.detailRelationListArrayShow = self.detailRelationListArray.slice(0,10)     
+                            self.totalNumber =self.detailRelationListArray.length 
+                            self.totalPage = Math.ceil(self.totalNumber/self.pageSize)
                             self.loadingList="loadingSuccess"
                             }else{
                                 toastr["warning"]("搜索结果为空");
@@ -180,6 +192,8 @@ export class reportTableView implements OnInit, OnChanges {
                    
                     }else{
                         self.loadingList="loadingSuccess"
+                        self.totalNumber=0
+                        self.totalPage =0
                         toastr["warning"](data.message);
                     }
                     
@@ -209,6 +223,9 @@ export class reportTableView implements OnInit, OnChanges {
                             }
                         })
                         self.detailRelationListArray = data.data.resultSet
+                        self.detailRelationListArrayShow = self.detailRelationListArray.slice(0,self.pageSize)
+                        self.totalNumber =self.detailRelationListArray.length 
+                        self.totalPage = Math.ceil(self.totalNumber/self.pageSize)
                         
                     }else{
                         toastr["warning"]("搜索结果不存在");
@@ -217,6 +234,8 @@ export class reportTableView implements OnInit, OnChanges {
                
                 }else{
                     self.loadingList="loadingSuccess"
+                    self.totalNumber=0
+                    self.totalPage =0
                     toastr["warning"](data.message);
                 }
                 
@@ -276,26 +295,26 @@ export class reportTableView implements OnInit, OnChanges {
     }
     sortCol: boolean = false
     sort(name: string, f?: number) {
-        this.sortCol = !this.sortCol
-        if (!f) {
-            this.detailRelationListArray.sort((a, b): any => {
-                if (this.sortCol) {
-                    return a[name].localeCompare(b[name])
-                } else {
-                    return b[name].localeCompare(a[name])
-                }
+        // this.sortCol = !this.sortCol
+        // if (!f) {
+        //     this.detailRelationListArray.sort((a, b): any => {
+        //         if (this.sortCol) {
+        //             return a[name].localeCompare(b[name])
+        //         } else {
+        //             return b[name].localeCompare(a[name])
+        //         }
 
-            })
-        } else {
-            this.detailRelationListArray.sort((a, b): any => {
-                if (this.sortCol) {
-                    return a[name]['InstanceName'].localeCompare(b[name]['InstanceName'])
-                } else {
-                    return b[name]['InstanceName'].localeCompare(a[name]['InstanceName'])
-                }
+        //     })
+        // } else {
+        //     this.detailRelationListArray.sort((a, b): any => {
+        //         if (this.sortCol) {
+        //             return a[name]['InstanceName'].localeCompare(b[name]['InstanceName'])
+        //         } else {
+        //             return b[name]['InstanceName'].localeCompare(a[name]['InstanceName'])
+        //         }
 
-            })
-        }
+        //     })
+        // }
     }
 
     add: boolean = false  //treu为展开， false为折叠
@@ -385,6 +404,22 @@ export class reportTableView implements OnInit, OnChanges {
         XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
         //save file
         XLSX.writeFile(workbook, filename);
+    }
+
+    pageChange(val:number){
+        this.selectPage = val
+        if(val == 1){
+            this.detailRelationListArrayShow = this.detailRelationListArray.slice(0,this.pageSize)
+           
+        }else{
+            let prev =(this.pageSize)*(val-1),
+            next =((this.pageSize)*val)
+            this.detailRelationListArrayShow =[]
+            this.detailRelationListArrayShow = this.detailRelationListArray.slice(prev,next)
+        }
+    }
+    goBack() {
+        this.back.emit("");
     }
 
    
