@@ -1341,7 +1341,7 @@
                                                         type='text' [name]="row.attributesName" />  -->
 
 
-                                                    <select disabled='disabled' *ngSwitchCase="'REFERENCE'" [(ngModel)]='second.editModuleInsRole[row.attributesName]'
+                                                    <select [disabled]="row.ralationshipID !==null" *ngSwitchCase="'REFERENCE'" [(ngModel)]='second.editModuleInsRole[row.attributesName]'
                                                         class="form-control input-inline input-ins-right" [name]='row.attributesName'>
                                                         <option value=""></option>
                                                         <option *ngFor='let ref of insRefData[row.attributesName]'
