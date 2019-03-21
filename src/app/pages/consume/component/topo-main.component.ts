@@ -155,6 +155,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             newItem.id = j
             this.cabinetDetailList.unshift(newItem)
         }
+
+       
           //
         // 
         
@@ -278,12 +280,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             let ngthis = this;
             let pageNum = 10000;
             ngthis.loadingList = 0
-
+            ngthis.topoGraphs =[]
             //当前选中为机柜视图时
             if(type==4 && this.showContent=="machine"){
                 console.log("切换为机房视图")
                 ngthis.delayShow = true;
-                ngthis.topoGraphs =null;
+                // ngthis.topoGraphs =null;
                 setTimeout(()=>{
                     ngthis.getMachineRoom()
                 },200)
@@ -331,15 +333,18 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     createNewgraph(consumeGraphType: number) {
-        console.log("crete");
+       
         let self = this;
         self.consumeGraphType = consumeGraphType || 0
+        this.getCoustomLableList()
+        
         // this.consumeGraphID = obj.consumeGraphID
         // var _this = this
         if(consumeGraphType == 0){
             self.topoGraphSelected = {"consumeGraphID":-1,"consumeGraphLink":"","consumeGraphName":"","consumeGraphType":0,"createTime":null,"createUser":"admin","deleted":false,"description":"","groupID":"","instanceObjectJson":"","issued":false,"label":"","modifyTime":null,"modifyUser":"","thumbnailPath":"","topologyJson":""};
         }
         else if(consumeGraphType == 1) {
+            console.log("crete");
             let url = config.webServer+'consumeGraph/addConsumeGraph.do';
             let data = { "consumeGraphType": consumeGraphType};  
             $.ajax({
@@ -777,6 +782,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     
     //   根据选择场景切换tab
     showType(type: number) {
+        let self =this
        this.delayShow = false;
        this.loadingFun();
        this.reportDetail =""
@@ -802,7 +808,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 console.log("未选择类型");
                 this.showContent=""
        }
-       this.getConsumeGraphListByType(this.selected, this.selectedtopoType);
+       if(type ==2 && this.selectedtopoType==2) return false
+      setTimeout(()=>{
+        self.getConsumeGraphListByType(self.selected, self.selectedtopoType);
+      },100)
    }
 
     //点击编辑按钮
@@ -848,23 +857,26 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         var regex = /^[a-z0-9A-Z_\u4e00-\u9fa5]+$/;
         var isright= regex.test(this.topoName);
         console.log(isright);
-        if(isright == false){
-            $.ajax({
-                type: 'POST',
-                xhrFields:{withCredentials:true},
-                // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
-                url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
-                data:{"consumeGraphID":this.consumeGraphID},
-                dataType:'json',
-                success:function(data:any){
-                    if(data.code=='000000'){
-                       // ngthis.getConsumeGraphList();
-                        //swal("删除成功", "请继续操作！", "success")
+        if(e =='delete'){
+            if(isright == false){
+                $.ajax({
+                    type: 'POST',
+                    xhrFields:{withCredentials:true},
+                    // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+                    url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
+                    data:{"consumeGraphID":this.consumeGraphID},
+                    dataType:'json',
+                    success:function(data:any){
+                        if(data.code=='000000'){
+                           // ngthis.getConsumeGraphList();
+                            //swal("删除成功", "请继续操作！", "success")
+                        }
+                        //else swal("删除失败", "请继续操作！", "error");
                     }
-                    //else swal("删除失败", "请继续操作！", "error");
-                }
-            })
+                })
+            }
         }
+       
         this.type = 'small';
         this.currentPage = 1;
         this.topoGraphSelected = null;
@@ -912,6 +924,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             
         }
         if(this.selected == 3) {
+            // debugger
             this.getCoustomLableList()
         }
     }
@@ -1164,6 +1177,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     addCoustomLable() {
+    
         this.isAddLabel = true;
         for(let i in this.subCustomLabelList){
             if(this.newLabelName == this.subCustomLabelList[i]){

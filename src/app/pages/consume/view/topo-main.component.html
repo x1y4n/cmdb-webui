@@ -11,7 +11,7 @@
                 <li class="nav" [ngClass]= "{'active':selected==2}" style="    margin-right: 10px;
                 width: 82px;">
                     <a class="nav col-md-12" [ngClass]= "{'active':selected==2}" (click)="showOrNot(2)">
-                        <span style="padding-bottom: 5px;">小&emsp;&emsp;组</span>
+                        <span style="padding-bottom: 5px;">小组</span>
                     </a>
                     
                 </li>
@@ -77,8 +77,8 @@
                             <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
                         </div>
                         
-                        <ng-container *ngIf="loadingList">
-                            <div style="height:100%;width:98%;background-color:#fff;margin-left:1%" *ngIf="(maintainGroupList.resultSet==null || maintainGroupList.resultSet.length==0) && selected==2">
+                        <ng-container *ngIf="loadingList ">
+                            <div style="height:100%;width:98%;background-color:#fff;margin-left:1%" *ngIf="(maintainGroupList.resultSet==null || maintainGroupList.resultSet.length==0) && selected==2 && selectedtopoType !=2">
                                 <img src="../../../../assets/img/timg.jpg" style="display:block;margin:0 auto" alt="">
                             </div>
                         <ng-container  *ngIf="selectedtopoType !=2">
@@ -118,8 +118,6 @@
                         </ng-container>
         
                         <ng-container *ngIf="selectedtopoType ==2" >
-                        
-        
                             <div class="col-md-3 " *ngFor="let key of ReportViewData;let i = index;"(click)="getReportDetail(key.type)">                
                                 <div class="TopologyBox">
                                  <div style=" height:75%;  "  >
@@ -133,14 +131,14 @@
                                              </div>
                                          </div>
                                          <div  style="text-align:center;padding-bottom: 8px;border-bottom: 1px solid #eeeeee;" class="topoLableDiv">
-                                             <ng-container class="topoLableDiv"  >
-                                                 <span   class="labelText">机柜</span>
+                                             <ng-container class="topoLableDiv">
+                                                 <!-- <span  *ngIf="!!label" class="labelText">{{label}}</span>
+                                                 <span  *ngIf="!label" class="labelText" style="    visibility: hidden;" > {{label}}</span> -->
+                                                 <span class="labelText">机柜</span>
                                                  <span class="labelText">行情发布</span>
                                                  <span  class="labelText">服务器</span>
                                              </ng-container>
                                          </div>
-                                         
-                                         
                                     </div>
                                  </div>
                                  <div style="height:28%;background-color:#fff;overflow:hidden;">
@@ -205,10 +203,11 @@
                                                  </ng-container>
                                              </div> -->
                                              <div  style="text-align:center;padding-bottom: 8px;border-bottom: 1px solid #eeeeee;" class="topoLableDiv">
-                                                 <ng-container class="topoLableDiv"  >
-                                                     <span   class="labelText">机柜</span>
-                                                     <span class="labelText">行情发布</span>
-                                                     <span  class="labelText">服务器</span>
+                                                 <ng-container class="topoLableDiv"  *ngFor="let label of topoGraph.label.split(',')" >
+                                                     <span  *ngIf="!!label" class="labelText">{{label}}</span>
+                                                     <span  *ngIf="!label" class="labelText" style="    visibility: hidden;" > {{label}}</span>
+                                                     <!-- <span class="labelText">行情发布</span>
+                                                     <span  class="labelText">服务器</span> -->
                                                  </ng-container>
                                              </div>
                                              
@@ -243,8 +242,10 @@
                                                  </div>
                                              </div>
                                              <div  style="text-align:center;padding-bottom: 8px;border-bottom: 1px solid #eeeeee;" class="topoLableDiv">
-                                                 <ng-container class="topoLableDiv"  >
-                                                     <span   class="labelText">机柜</span>
+                                                 <ng-container class="topoLableDiv">
+                                                     <!-- <span *ngIf="!!label"  class="labelText">{{label}}</span>
+                                                     <span  *ngIf="!label" class="labelText" style="    visibility: hidden;" > {{label}}</span> -->
+                                                     <span class="labelText">机柜</span>
                                                      <span class="labelText">行情发布</span>
                                                      <span  class="labelText">服务器</span>
                                                  </ng-container>
@@ -390,14 +391,14 @@
                         </ng-container>
                       
                         <ng-container *ngIf="machineInfoList.length>0">
-                                <div class="col-md-4" *ngFor="let machineInfo of machineInfoList, let i=index" (click)="(getCabinetInfo(machineInfo.moduleID,machineInfo.ID,machineInfo.name2))" style=" padding: 10px;cursor: pointer;">
+                                <div class="col-md-4" *ngFor="let machineInfo of machineInfoList, let i=index" (click)="(getCabinetInfo(machineInfo.moduleID,machineInfo.ID,machineInfo['名称']))" style=" padding: 10px;cursor: pointer;">
                                         <div  class="machine-content">
                                                 <div style="width:80px;height:80px;margin-left: 20px;">
                                                         <img src="../../../../assets/img/Group_12.png" alt="">
                                                 </div>
                                                 <div class="machineBox" >
                                                     <p class="maintain-group-info2">
-                                                        <span class="machineName">{{machineInfo.name2}} </span>
+                                                        <span class="machineName">{{machineInfo["名称"]}} </span>
                                                     </p>
                                                 
                                                     <p class="maintain-group-info2">
@@ -460,12 +461,12 @@
             {{type=='view'?'显示视图':'编辑视图'}}:{{topoName}}   
             <div *ngIf="type=='view'" style="float:right;">
                 <button type="button" (click)="editTopology()" *ngIf="selected==3&&consumeGraphType!==1" class="edit-btn">编 辑</button>
-                <button type="button" (click)="cancelSaveTopology()" class="template-btn">返 回</button>
+                <button type="button" (click)="cancelSaveTopology('back')" class="template-btn">返 回</button>
             </div>
             <div *ngIf="type=='edit'||type=='new'" style="float:right;">
                 <button type="button" id="saveTopology" (click)="saveTopology()"  class="new-btn">保 存</button>
                 <!-- <button type="button" id="saveTopology" (click)="saveTopology()"  class="new-btn">保 存</button> -->
-                <button type="button" (click)="cancelSaveTopology()"  class="cancel-btn">取 消</button>
+                <button type="button" (click)="cancelSaveTopology('delete')"  class="cancel-btn">取 消</button>
             </div>
         </div>
     </div> 
