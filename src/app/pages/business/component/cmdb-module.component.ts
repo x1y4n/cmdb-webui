@@ -15,6 +15,8 @@ declare var toastr: any;
 declare var layer: any;
 // require('jquery-ui')
 import 'jquery-ui'
+import { formArrayNameProvider } from '@angular/forms/src/directives/reactive_directives/form_group_name';
+import { X_OK } from 'constants';
 
 // import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component';
 // import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
@@ -43,8 +45,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         isHTML5: false,
         autoUpload: false
     });
+    wait: any
     fileList: FileList
-
     //初始化页面
     isOninit: number = 1;
     //切换tab页面
@@ -121,7 +123,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     @Input()
     isRefresh: boolean
 
-    
+    isCurrentInstance: boolean = false
 
     //属性列表为空时将编辑显示新建
     onlyNew: number = 1
@@ -245,7 +247,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     selRelaRole: any = {}
 
     secondList:any[] = [];
-
+    //导出时是否选择关系
+    haveRela: boolean = false;
 
     //显示浮动框
     showFloatTip: number
@@ -447,53 +450,53 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     showLayer(name:any,id: any, groupTest: any, dataTest: any, editModuleInsTest: any, moudleTest: any, selOptionsTest: any, selRefTest: any) {
-        // if (this.ids.indexOf(id) != -1) {
-        //     return;
-        // }
-        // this.ids.push(id);
-
-        this.modalList.push({
+        var that = this;
+        var mlength = that.modalList.length;
+        that.ids.push(id);
+        that.modalList.push({
             modalId: id,
             allRelaGroup: groupTest,
-
             data: dataTest,
             allInfo: moudleTest,
             editModuleIns: editModuleInsTest,
             selOptions: selOptionsTest,
             selRef: selRefTest,
-            curIndex: 1
-        })
+            curIndex: 1,
+        });
         setTimeout(() => {
-            var that = this;
-            layer.open({
+            var layerindex = layer.open({
                 type: 1,
                 title: name,
+                content:$(`#${id}`),
                 area: ['958px', '566px'],
                 shade: 0,
                 maxmin: true,
                 moveOut: true,
                 offset: 'auto',
-                content: $(`#${id}`),
-
-                // btn: ['继续弹出', '全部关闭'], 
-                yes: function () {
-                    $(that).click();
-                },
-                btn2: function () {
-                    // layer.closeAll();
-                },
-
                 zIndex: layer.zIndex,
                 success: function (layero: any) {
                     layer.setTop(layero);
-                }
+                    layer.close(that.wait);
+                },
+                end: function(){ 
+                    console.log('end layer');
+                    //右上角关闭回调
+                    that.modalList.splice(mlength,1);
+                    that.ids.splice(that.ids.indexOf(id),1);
+                    // layero.css({display:'none'})
+                    // layer.close(index); 
+                    //return false 开启该代码可禁止点击该按钮关闭
+                },   
             });
-        })
+        }, 500);
+  
     }
 
     showLayer1(id:any,groupRole:any,dataRole:any,InsRelaRole:any,editModuleInsRoleTest:any,selTableInfoRole:any) {
-
-        this.secondList.push({
+        var that = this;
+        var slength = that.secondList.length;
+        that.ids.push(id);
+        that.secondList.push({
             secondId:id,
             allRelaGroup: groupRole,
             nextAttrData:dataRole,
@@ -501,34 +504,35 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             editModuleInsRole:editModuleInsRoleTest,
             selTableInfo:selTableInfoRole,
             currIndex:1,
-        })
-
-    setTimeout(() => {    
-        var that = this;
+            allth: that.allTh,
+        });
+        setTimeout(() => {
         layer.open({
             type: 1,
             title: ' ',
+            content: $(`#${id}`),
             area: ['958px', '566px'],
             shade: 0,
             maxmin: true,
             moveOut: true,
             offset: 'auto',
-            content: $(`#${id}`),
-
-
-            yes: function () {
-                $(that).click();
-            },
-            btn2: function () {
-                layer.closeAll();
-            },
-
             zIndex: layer.zIndex,
             success: function (layero: any) {
                 layer.setTop(layero);
+                layer.close(that.wait);
+            },
+            end: function(){ 
+                //右上角关闭回调
+                that.secondList.splice(slength,1);;
+                that.ids.splice(that.ids.indexOf(id),1);
+                // layero.css({display:'none'}) 
+                // layer.close(index); 
+                //return false 开启该代码可禁止点击该按钮关闭
             }
+
         });
-      },1000)
+        }, 500);
+ 
     }
 
     //nav改变传递moduleID显示相应模型数据
@@ -691,6 +695,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //显示模型属性数据 包括不可用
     showDatas() {
+        console.log('showdatas');
         this.insRefData = {}
         this.loadingList = 0;
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos + '&includeDisabed=true'
@@ -2421,31 +2426,31 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     exportModule(ind: number) {
         this.getModuleName(this.tabInfos)
         var _this = this
-        swal({
-            title: "确认导出实例",
-            text: "选择导出当前页还是全部实例",
-            type: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#DD6B55",
-            confirmButtonText: "导出全部",
-            cancelButtonText: "导出当前页",
-            closeOnConfirm: true,
-            closeOnCancel: true
-        },
-            function (isConfirm: any) {
+        layer.open({
+            type: 1,
+            title: '确认导出实例',
+            area: ['290px', '180px'],
+            shade: 0,
+            offset: 'auto',
+            content: $(`#checkcheck`),
+            btn: ['导出全部', '导出当前页'],
+            btnAlign: 'c',
+            yes: function(){
+                layer.closeAll();
                 _this.exportLoading = 1
-                if (isConfirm) {
-                    // swal("正在导出全部实例", "请稍等......", "success") 
-                    // alert("是" + isConfirm)
-                    _this.resposeExportInstance("all", ind)
-                } else {
-                    // swal("正在导出当页实例", "请稍等......", "success") 
-                    // alert("否" + isConfirm)
-                    _this.resposeExportInstance("sec", ind)
-                }
-
-
-            });
+                _this.resposeExportInstance("all", ind)
+            },
+            btn2: function(){
+                layer.closeAll();
+                _this.exportLoading = 1
+                _this.resposeExportInstance("sec", ind)
+            },
+            zIndex: layer.zIndex,
+            success: function(layero:any){
+              layer.setTop(layero);
+              
+            }
+          });
     }
     tableN: string;
     resposeExportInstance(allOrCurrent: string, ind: number) {
@@ -2465,6 +2470,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             data = "&moduleID=" + this.tabInfos + "&keyword=" + this.insKeyword
         } else {
             data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize=16" + "&keyword=" + this.insKeyword;
+        }
+        if (_this.haveRela) {
+            data = data + "&needRelationship=" + _this.haveRela
+        } else {
+            data = data + "&needRelationship=";
         }
 
         var xhr = new XMLHttpRequest();
@@ -2540,7 +2550,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let url = ''
             if (insId != undefined) {
                 //编辑
-                url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleId + '&instanceID=' + insId
+                url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleId + '&instanceID=' + insId + '&from=' + '1' + '&to=' + '999999'
             } else {
                 //新建
                 url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos
@@ -2593,7 +2603,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.NewOrEditModalInstance.dialog('close')
         }else{
         // document.getElementById(String(ind)).parentElement.parentElement.style.display = 'none';
-        $(`#${ind}`).parent().parent().remove();
+         // $(`#${ind}`).parent().parent().remove();
+        var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
+        layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11,length));
+        $(`#${ind}`).css({display:'none'});
+
     }
   }
 
@@ -2652,8 +2666,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 if (data['code'] == '000000') {
                     swal("保存成功", "", "success");
                     document.getElementById(String(ind)).parentElement.parentElement.style.display = 'none';
-                    $(`#${ind}`).parent().parent().remove();
-
+                    // $(`#${ind}`).parent().parent().remove();
+                            // $(`#${ind}`).parent().parent().remove();
+                    var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
+                    layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11,length));
+                    $(`#${ind}`).css({display:'none'});
                     this.showDatas()
                     this.curPage = curP
                     this.getmoduleInstance()
@@ -2676,9 +2693,71 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     insModule: string=''
     insID: string=''
+    // 查看更多关系（20条以后）
+    async showMoreRela( instanceID:any, moduleID:any, isModal:boolean ){
+        $(`#showmore${moduleID}`).css({display:'none'});
+        let curThis = this
+        var InsRelaRole:any =[]
+        InsRelaRole= await curThis.getMoreRela(instanceID, moduleID);
+            for(let tempSecond of curThis.secondList){
+                if(tempSecond['secondId'] == instanceID){
+                    for(let tempInsRelaRole of InsRelaRole){
+                        for(let tempInsRela of tempSecond['InsRela']){
+                            if(tempInsRela['selectedModuleLevel'] == tempInsRelaRole['selectedModuleLevel'] && tempInsRelaRole['instance'].length > 0){
+                                for (let tempins of tempInsRelaRole['instance']) {
+                                    tempInsRela['instance'].push(tempins)
+                                }
+                            }
+                        }
+                    }
+                }
+            }  
+    }
+    getMoreRela( instanceID:any, moduleID:any ){
+        return new Promise((resolve) => {
+            let curThis = this
+    
+            let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + instanceID + '&from=' + '11' + '&to=' + '999999'
+            curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data['code'] == '000000') {
+                    resolve(data['data'])
+                    curThis.InsRela = data['data']
+                    for (let arr of curThis.InsRela) {
+                        if (arr['instance'].length > 0) {
+                            let newArr = []
+                            for (let insArr of arr['instance']) {
+                                if (insArr['private_selected']) {
+                                    newArr.push(insArr)
+                                }
+                            }
+                            this.selTableInfo[arr['ralationshipID']] = newArr
+                            if (newArr.length > 0) {
+                                let param2 = curThis.getAttrData(arr['ralationshipModuleID'], arr.ralationshipID)
+                            }
+                        }
+                    }
+    
+                } else {
+                    // toastr["error"](data['message'], '提示：');
+    
+                }
+            })
+         })
+
+    }
+
     //编辑CI
     async editInstance(ins: any, i: number) {
-        console.log(ins)
+        if (this.ids.indexOf(ins.ID) != -1) {
+            return;
+        } 
+       this.wait =  layer.open({
+            type: 3,
+            zIndex: layer.zIndex,
+            success: function (layero: any) {
+                layer.setTop(layero);
+            },
+        });
         this.clickedNum = i;
         let groupTest: any
         let dataTest: any
@@ -2754,8 +2833,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             curThis.instanceChange.emit(Math.random())
 
                             document.getElementById(String(ind)).parentElement.parentElement.style.display = 'none';
-                            $(`#${ind}`).parent().parent().remove();
-
+                                    // $(`#${ind}`).parent().parent().remove();
+                            var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
+                            layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11,length));
+                            $(`#${ind}`).css({display:'none'});
                             if (curP == 1) {
                                 curThis.curPage = 1
                                 curThis.pageChange(1)
@@ -2817,7 +2898,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             insAttrData: data
         }
 
-        
+        this.isCurrentInstance = true
         this.getInsInfo(param)
         this.insOrder.push(param)
         this.ind += 1
@@ -2847,58 +2928,54 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     
 
     //子发送来的双击row的id
-
     async clickInsInfo(data: any) {
-
-        console.log(data)
+        var that = this;
+        if (that.ids.indexOf(data.private_id) != -1) {
+            return;
+        }
+        this.wait =  layer.open({
+            type: 3,
+            zIndex: layer.zIndex,
+            success: function (layero: any) {
+                layer.setTop(layero);
+            },
+        });
         let groupRole: any
         let dataRole:any
         let InsRelaRole:any
         let editModuleInsRoleTest:any
         let selTableInfoRole:any
-
-        this.ind = 0
-        this.newModInsFlag = 1
+        that.allTh = {}
+        that.ind = 0
+        that.newModInsFlag = 1
         let param = {
             ID: data.private_id,
             Name: data['名称'],
             moduleID: data.private_ralationshipModuleID,
             insAttrData: data
         }
+        that.clickInsInfoID = data.private_ralationshipModuleID
+        that.dataID = data.ID
+        that.selectedInstanceID = data.private_id;
+        that.insAttrData = data
+        that.getInsInfo(param)
+        // this.getRelaGroupSel(data.private_ralationshipModuleID)
+        that.insOrder.push(param)
+        that.getAllModuleInfo(data.private_ralationshipModuleID, data.private_id);
 
-        this.clickInsInfoID = data.private_ralationshipModuleID
+        dataRole = await that.getNextAttrData(data.private_ralationshipModuleID)
+        groupRole=await that.getAllRelaGroup(data.private_ralationshipModuleID);
+        InsRelaRole= await that.getInsRela(that.selModuleID, data.private_id)
+        editModuleInsRoleTest= await that.getmoduleInstances();
+        selTableInfoRole=await that.getselTable()
 
+        that.editModuleInsRole = editModuleInsRoleTest
 
-
-        this.dataID = data.ID
-
-        this.selectedInstanceID = data.private_id;
-
-        this.insAttrData = data
-
+        that.getAttrGroup();
         
 
-        
-
-        this.getInsInfo(param)
-        this.getRelaGroupSel(data.private_ralationshipModuleID)
-        this.insOrder.push(param)
-
-        this.getAllModuleInfo(data.private_ralationshipModuleID, data.ID);
-
-        dataRole = await this.getNextAttrData(data.private_ralationshipModuleID)
-        groupRole=await this.getAllRelaGroup(data.private_ralationshipModuleID);
-        InsRelaRole= await this.getInsRela(this.selModuleID, data.ID)
-        editModuleInsRoleTest= await this.getmoduleInstances();
-        selTableInfoRole=await this.getselTable()
-
-        this.editModuleInsRole = editModuleInsRoleTest
-
-        this.getAttrGroup();
-        
-
-        this.showLayer1(data.ID,groupRole,dataRole,InsRelaRole,editModuleInsRoleTest,selTableInfoRole)    //弹框
-        this.ind += 1
+        that.showLayer1(data.private_id,groupRole,dataRole,InsRelaRole,editModuleInsRoleTest,selTableInfoRole)    //弹框
+        that.ind += 1
 
     }
 
@@ -2945,8 +3022,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             if (data['code'] == '000000') {
                 swal("保存成功", "", "success");
 
-                $(`#${ind}`).parent().parent().remove();
-
+                // $(`#${ind}`).parent().parent().remove();
+                       // $(`#${ind}`).parent().parent().remove();
+                var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
+                layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11,length));
+                $(`#${ind}`).css({display:'none'});
                 this.showDatas()
 
                 this.getAllModuleInfo(this.insModule,this.insID);
@@ -2960,7 +3040,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     cancelInstanceRole(ind?: number) {
-        $(`#${ind}`).parent().parent().remove();
+        // $(`#${ind}`).parent().parent().remove();
+        var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
+        layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11,length));
+        $(`#${ind}`).css({display:'none'});
     }
 
     //得到点进去的CI信息
@@ -2978,7 +3061,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         return new Promise((resolve) => {
         let curThis = this
 
-        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&from=' + '1' + '&to=' + '20'
         curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 resolve(data['data'])
@@ -3022,9 +3105,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.selTableInfo[arr['ralationshipID']] = newArr
                 resolve(this.selTableInfo[arr['ralationshipID']])
                 
-                if (newArr.length > 0) {
-                    let param2 = curThis.getAttrData(arr['ralationshipModuleID'], arr.ralationshipID)
-                }
+                // if (newArr.length > 0) {
+                //     let param2 = curThis.getAttrData(arr['ralationshipModuleID'], arr.ralationshipID)
+                // }
             }
         }
       })
@@ -3083,38 +3166,38 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
 
-    //返回记住顺序
-    backIns(id?: number) {
+    // //返回记住顺序
+    // backIns() {
 
-        if (this.ind < 0) {
-            return
-        }
-        //判断顺序变量长度 为0说明要展示当前模型下CI 不为0继续查非当前下模型CI
+    //     if (this.ind < 0) {
+    //         return
+    //     }
+    //     //判断顺序变量长度 为0说明要展示当前模型下CI 不为0继续查非当前下模型CI
 
-        if (this.ind == 1) {
+    //     if (this.ind == 1) {
 
-            this.getRelaGroupSel(this.tabInfos)
+    //         this.getRelaGroupSel(this.tabInfos)
 
-            //回到最初的CI
-            $(`#${id}`).parent().parent().remove();
-            
-            this.newModInsFlag = 1
-            this.ind = 0
-            this.insOrder = []
+    //         //回到最初的CI
+    //         // $(`#secondModal`).parent().parent().remove();
+    //         this.isCurrentInstance = false
+    //         this.newModInsFlag = 1
+    //         this.ind = 0
+    //         this.insOrder = []
 
-        } else {
+    //     } else {
 
-            this.ind = this.ind - 1
-            this.getInsInfo(this.insOrder[this.ind - 1])
-            this.selRowName = this.insOrder[this.ind - 1]['名称']
-            this.getNextAttrData(this.insOrder[this.ind - 1].moduleID)
-            this.insAttrData = this.insOrder[this.ind - 1].insAttrData
-            this.getInsRela(this.insOrder[this.ind - 1].moduleID, this.insOrder[this.ind - 1].ID)
-            this.getRelaGroupSel(this.insOrder[this.ind - 1]['moduleID'])
-            this.insOrder.splice(this.ind, 1)
-        }
+    //         this.ind = this.ind - 1
+    //         this.getInsInfo(this.insOrder[this.ind - 1])
+    //         this.selRowName = this.insOrder[this.ind - 1]['名称']
+    //         this.getNextAttrData(this.insOrder[this.ind - 1].moduleID)
+    //         this.insAttrData = this.insOrder[this.ind - 1].insAttrData
+    //         this.getInsRela(this.insOrder[this.ind - 1].moduleID, this.insOrder[this.ind - 1].ID)
+    //         this.getRelaGroupSel(this.insOrder[this.ind - 1]['moduleID'])
+    //         this.insOrder.splice(this.ind, 1)
+    //     }
 
-    }
+    // }
 
     // 不点返回，直接点右上角x，也需要清除记录
     removeInsOrder() {

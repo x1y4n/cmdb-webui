@@ -307,11 +307,11 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                     url += "?username=" + this.newOrEditData.loginname + "&password=" + this.newOrEditData.password
                     this.CmdbService.getloginInfo(url).subscribe(data => {
                         if (data["code"] == "000000") {
-                            new cookie().setCookie("userID", data.data["id"], 30, "/");
-                            new cookie().setCookie("userName", data.data["loginname"], 30, "/");
-                            new cookie().setCookie("password", data.data["password"], 30, "/");
-                            new cookie().setCookie("img", data.data["imagePath"], 30, "/");
-                            new cookie().setCookie("trueName", data.data["username"], 30, "/");
+                            new cookie().setCookie("userID", data.data["id"], 24*60, "/");
+                            new cookie().setCookie("userName", data.data["loginname"], 24*60, "/");
+                            new cookie().setCookie("password", data.data["password"], 24*60, "/");
+                            new cookie().setCookie("img", data.data["imagePath"], 24*60, "/");
+                            new cookie().setCookie("trueName", data.data["username"], 24*60, "/");
                             console.log('ddddddddddddddddd' + this.newOrEditData.loginname)
                             this.CmdbService.setUser(Math.random().toString())
                         }

@@ -1,5 +1,5 @@
 <div [style.width]="width">
-    <div class='mr' (mouseleave)="fade()" (mouseover)='showX=true' style="margin-bottom: 5px; width: 230px;">
+    <div class='mr' (mouseleave)="fade()" (mouseover)='showX=true' style="margin-bottom: 5px; width: 220px;">
         <div (click)="show()" class="contain" #c>
             <div class="tit" [ngStyle]="{'text-indent':textPosition}">{{title}}</div>
             <span *ngIf='showX' (click)='empty()' class='empty-x'>×</span>

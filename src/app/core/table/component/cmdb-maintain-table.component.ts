@@ -15,6 +15,7 @@ declare var ComponentsSelect2: any;
 declare var TopologyEditor: any;
 declare var twaver: any;
 declare var swal: any;
+declare var layer: any;
 
 
 @Component({
@@ -34,6 +35,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         autoUpload: false
     });
     fileList: FileList
+    haveRela:boolean = false
     upFile: boolean = false
     //显示文件上传框
     uploadDiv: boolean = false
@@ -931,20 +933,16 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     }
 
-    
-
     //新增、编辑、查看实例
     editInstance(index: number) {
         console.log("Isadmin: "+this.isAdmin, this.isGroupMember);
         if (index != -1) {
             this.selectedInstanceID = this.data[index].ModuleInstanceID;
             //编辑
-
             this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
         } else {
             this.selectedInstanceID = -1;
             //新增
-
             this.NewOrEditModalInstance.dialog("option", "title", '新增').dialog("open");
         }
         this.isEdit = true;
@@ -1002,31 +1000,55 @@ export class CmdbMaintainTableComponent implements OnInit {
     exportInstance() {
         if (this.exlName !== "") {
             var _this = this
-            swal({
-                title: "确认导出实例",
-                text: "选择导出当前页还是全部实例",
-                type: "warning",
-                showCancelButton: true,
-                confirmButtonColor: "#DD6B55",
-                confirmButtonText: "导出全部",
-                cancelButtonText: "导出当前页",
-                closeOnConfirm: true,
-                closeOnCancel: true
-            },
-                function (isConfirm: any) {
+            // swal({
+            //     title: "确认导出实例",
+            //     text: "选择导出当前页还是全部实例",
+            //     type: "warning",
+            //     showCancelButton: true,
+            //     confirmButtonColor: "#DD6B55",
+            //     confirmButtonText: "导出全部",
+            //     cancelButtonText: "导出当前页",
+            //     closeOnConfirm: true,
+            //     closeOnCancel: true
+            // },
+            //     function (isConfirm: any) {
+            //         _this.exportLoading = 1
+            //         if (isConfirm) {
+            //             // swal("正在导出全部实例", "请稍等......", "success") 
+            //             // alert("是" + isConfirm)
+            //             _this.resposeExportInstance("all")
+            //         } else {
+            //             // swal("正在导出当页实例", "请稍等......", "success") 
+            //             // alert("否" + isConfirm)
+            //             _this.resposeExportInstance("sec")
+            //         }
+
+
+            //     });
+            layer.open({
+                type: 1,
+                title: '确认导出实例',
+                area: ['290px', '180px'],
+                shade: 0,
+                offset: 'auto',
+                content: $(`#checkcheck`),
+                btn: ['导出全部', '导出当前页'],
+                btnAlign: 'c',
+                yes: function(){
+                    layer.closeAll();
                     _this.exportLoading = 1
-                    if (isConfirm) {
-                        // swal("正在导出全部实例", "请稍等......", "success") 
-                        // alert("是" + isConfirm)
-                        _this.resposeExportInstance("all")
-                    } else {
-                        // swal("正在导出当页实例", "请稍等......", "success") 
-                        // alert("否" + isConfirm)
-                        _this.resposeExportInstance("sec")
-                    }
-
-
-                });
+                    _this.resposeExportInstance("all")
+                },
+                btn2: function(){
+                    layer.closeAll();
+                    _this.exportLoading = 1
+                    _this.resposeExportInstance("sec")
+                },
+                zIndex: layer.zIndex,
+                success: function(layero:any){
+                  layer.setTop(layero);
+                }
+              });
         } else {
             toastr["warning"]("当前模型无实例");
         }
@@ -1041,7 +1063,11 @@ export class CmdbMaintainTableComponent implements OnInit {
         } else {
             data += "&pageNum=1&pageSize=999999";
         }
-
+        if (_this.haveRela) {
+            data = data + "&needRelationship=" + _this.haveRela
+        } else {
+            data = data + "&needRelationship=";
+        }
         var xhr = new XMLHttpRequest();
         xhr.open('post', url, true);
 

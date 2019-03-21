@@ -46,6 +46,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     tabs: Array<any>
     //导航keyword
     keyword: string = ''
+    //到处是否选择关系
+    haveRela: boolean = false
 
     //选中第一层分组id
     selectParID: string = ''
@@ -181,8 +183,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 // 这里处理页面变化时的操作
                 this.width = (document.documentElement.clientWidth - 225) * 0.15
             });
-
-        setTimeout(function () {
+        
+        setTimeout(function() {
             that.showDetailInSourceManager = that.CmdbService.initDialog($("#showDetailInSourceManager"), that)
         }, 300)
     }
@@ -303,7 +305,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     attributesName: '标签'
                 }
                 this.allRow.splice(1, 0, obj)
-
+                
             } else {
 
             }
@@ -501,7 +503,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //点进去
     //第一次双击row子发送的id ModuleInstanceID ModuleName
-  
+
     showDetail(row: any) {
         this.ind = 0
         this.newModInsFlag = 1
@@ -531,8 +533,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineDatas'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
-                this.saveName.push(this.selRowName);
-                // $('#rowDetail').modal('show');
+                this.saveName.push(this.selRowName); 
+ // $('#rowDetail').modal('show');
                 this.showDetailInSourceManager.dialog("option", "title", row.ModuleName).dialog("open")
             }
         });
@@ -566,21 +568,18 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //获取模型下数据
     getAttrData(moduleID: any) {
-        
-            let arr = this.saveAllResult
-            let ind = this.ind
-            let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data["code"] == "000000") {
-                    this.attrData = data.data
-                   
-                    arr[ind]['attrData'] = this.attrData
-                    this.saveAllResult = arr
-                    // return data.data
-                }
+        let arr = this.saveAllResult
+        let ind = this.ind
+        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                this.attrData = data.data
+                arr[ind]['attrData'] = this.attrData
+                this.saveAllResult = arr
+                // return data.data
+            }
 
-            });
-       
+        });
         // this.data = data['data'];
     }
 
@@ -598,104 +597,93 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //获取当前模型全部CI关系
     getInsRela(moduleID: string, insID: string) {
-       
-            let arr = this.saveAllResult
-            let ind = this.ind
-            let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data.code == '000000') {
-                    let insRela = data.data
-                    
-
-                    for (let inss of data.data) {
-                        if (inss.instance.length > 0) {
-                            let arr = []
-                            for (let i = 0; i < inss.instance.length; i++) {
-                                if (inss.instance[i].private_selected) {
-                                    arr.push(inss.instance[i])
-                                }
+        let arr = this.saveAllResult
+        let ind = this.ind
+        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                let insRela = data.data
+                for (let inss of data.data) {
+                    if (inss.instance.length > 0) {
+                        let arr = []
+                        for (let i = 0; i < inss.instance.length; i++) {
+                            if (inss.instance[i].private_selected) {
+                                arr.push(inss.instance[i])
                             }
-                            inss.instance = arr
                         }
+                        inss.instance = arr
                     }
-
-                    for (let ins of insRela) {
-                        //获取该CI的所有模型属性名
-                        let url2 = 'moduleAttributes/getAttributesList.do?moduleID=' + ins.ralationshipModuleID
-                        this.CmdbService.getDataByFullUrl(url2).subscribe(datas => {
-                            if (datas.code == '000000') {
-                                ins.thData = []
-                                for (let attrName of datas.data) {
-                                    ins.thData.push({
-                                        name: attrName.attributesName,
-                                        value: attrName.attributesName
-                                    })
-                                }
-                                this.InsRela = insRela
-                                arr[ind]['InsRela'] = this.InsRela
-                                this.saveAllResult = arr
-                                // return this.InsRela
-                            }
-                        })
-                    }
-
                 }
-            })
-        
+                for (let ins of insRela) {
+                    //获取该CI的所有模型属性名
+                    let url2 = 'moduleAttributes/getAttributesList.do?moduleID=' + ins.ralationshipModuleID
+                    this.CmdbService.getDataByFullUrl(url2).subscribe(datas => {
+                        if (datas.code == '000000') {
+                            ins.thData = []
+                            for (let attrName of datas.data) {
+                                ins.thData.push({
+                                    name: attrName.attributesName,
+                                    value: attrName.attributesName
+                                })
+                            }
+                            this.InsRela = insRela
+                            arr[ind]['InsRela'] = this.InsRela
+                            this.saveAllResult = arr
+                            // return this.InsRela
+                        }
+                    })
+                }
+            }
+        })
     }
 
 
     //获取时间轴数据
     getTimeLineData(moduleID: string, instanceID: string) {
         
-            let ind = this.ind
-            let arr = this.saveAllResult
-            let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    this.timelineDatas = data.data
-                    var curThis = this
-                    curThis.timelineData = []
-                    this.timelineDatas.forEach((item: any) => {
+        let ind = this.ind
+        let arr = this.saveAllResult
+        let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.timelineDatas = data.data
+                var curThis = this
+                curThis.timelineData = []
+                this.timelineDatas.forEach((item: any) => {
 
-                        var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
-                        // console.log(fit)
+                    var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
+                    // console.log(fit)
 
-                        if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
-                            const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系")+1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系")+1), 'time': item.time }
-                            curThis.timelineData.push(L)
-                        } else {
-                            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': item.description.substring(item.description.indexOf("[") + 1, item.description.indexOf("]由")), 'oldData': item.description.substring(item.description.indexOf("由[") + 2, item.description.indexOf("]改")), 'newData': item.description.substring(item.description.indexOf("为[") + 2, item.description.indexOf("]，")), 'time': item.time }
-                            curThis.timelineData.push(T)
-                        }
-
-
-                    })
-
-                    
-
-                    console.log(curThis.timelineData);
+                    if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
+                        const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系")+1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系")+1), 'time': item.time }
+                        curThis.timelineData.push(L)
+                    } else {
+                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': item.description.substring(item.description.indexOf("[") + 1, item.description.indexOf("]由")), 'oldData': item.description.substring(item.description.indexOf("由[") + 2, item.description.indexOf("]改")), 'newData': item.description.substring(item.description.indexOf("为[") + 2, item.description.indexOf("]，")), 'time': item.time }
+                        curThis.timelineData.push(T)
+                    }
 
 
-                    arr[ind]['timelineDatas'] = this.timelineDatas
-                    arr[ind]['timelineData'] = curThis.timelineData
-                    this.saveAllResult = arr
-                    // return data.data
+                })
 
-                }
-            })
+                console.log(curThis.timelineData);
 
-            var b = 'admin 删除关系'
-            var c = 'admin 删除与D1的存放在关系'
-            const sub = b.substring(b.indexOf(" "), b.indexOf("系")+1).trim()
-            const sc = c.substring(c.indexOf("与") , c.indexOf("系")+1)
+                
+                arr[ind]['timelineDatas'] = this.timelineDatas
+                arr[ind]['timelineData'] = curThis.timelineData
+                this.saveAllResult = arr
+                // return data.data
+
+            }
+        })
+        var b = 'admin 删除关系'
+        var c = 'admin 删除与D1的存放在关系'
+        const sub = b.substring(b.indexOf(" "), b.indexOf("系")+1).trim()
+        const sc = c.substring(c.indexOf("与") , c.indexOf("系")+1)
 
 
-            console.log("截取")
-            console.log(sub)
-            console.log(sc)
-
-        
+        console.log("截取")
+        console.log(sub)
+        console.log(sc)
     }
 
 
@@ -703,26 +691,23 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //获取所有关系分组 带moduleid则只返回关系组下有CI的组
     getAllRelaGroup(moduleID?: string) {
-        
-            let ind = this.ind
-            let arr = this.saveAllResult
-            let url = ''
-            if (moduleID && moduleID != undefined) {
-                url = 'ralationshipGroup/getRalationshipGroupList.do?moduleID=' + moduleID
-            } else {
-                url = 'ralationshipGroup/getRalationshipGroupList.do'
-            }
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data['code'] == '000000') {
-                    
-                    this.allRelaGroup = data.data
-                    arr[ind]['allRelaGroup'] = this.allRelaGroup
-                    this.saveAllResult = arr
-                    // return data['data']
+        let ind = this.ind
+        let arr = this.saveAllResult
+        let url = ''
+        if (moduleID && moduleID != undefined) {
+            url = 'ralationshipGroup/getRalationshipGroupList.do?moduleID=' + moduleID
+        } else {
+            url = 'ralationshipGroup/getRalationshipGroupList.do'
+        }
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.allRelaGroup = data.data
+                arr[ind]['allRelaGroup'] = this.allRelaGroup
+                this.saveAllResult = arr
+                // return data['data']
 
-                }
-            })
-        
+            }
+        })
     }
 
 
@@ -780,7 +765,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     chooseGroup(id: string, appId: number, len: number) {
         this.selMainID = id;
         this.appSystemID = appId;
-        if (len == 0 || len == -1) {
+        if(len == 0 || len == -1) {
             let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id + "&appSystemID=" + this.appSystemID
             let params = 'instanceID=' + this.selRow.InstanceID
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -802,67 +787,75 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     ngOnChanges() {
         this.getTree()
         this.getData()
-
+        
     }
-
 
     isFade: boolean = true
     fadeShow() {
         this.isFade = !this.isFade;
     }
 
-    
-    // isFade: Array<any> = []
-    // fadeShow(id: any) {
-    //     if (this.isFade.indexOf(id) == -1) {
-    //         this.isFade.push(id)
-    //     } else {
-    //         this.isFade.forEach((val, index) => {
-    //             if (val == id) {
-    //                 this.isFade.splice(index, 1)
-    //             }
-    //         })
-    //     }
-    // }
-
-    
-
     relationID(e: any) {
-
+        
         this.ralationshipID = Number(e)
-    }
+     }
 
     //  exportList(event: any) {
     //     console.log("hehehehehehe")
     //  }
-    exportList() {
+     exportList() {
         if (this.curModuleName !== "") {
             var _this = this
-            swal({
-                title: "确认导出实例",
-                text: "选择导出当前页还是全部实例",
-                type: "warning",
-                showCancelButton: true,
-                confirmButtonColor: "#DD6B55",
-                confirmButtonText: "导出全部",
-                cancelButtonText: "导出当前页",
-                closeOnConfirm: true,
-                closeOnCancel: true
-            },
-                function (isConfirm: any) {
+            // swal({
+            //     title: "确认导出实例",
+            //     text: "选择导出当前页还是全部实例",
+            //     type: "warning",
+            //     showCancelButton: true,
+            //     confirmButtonColor: "#DD6B55",
+            //     confirmButtonText: "导出全部",
+            //     cancelButtonText: "导出当前页",
+            //     closeOnConfirm: true,
+            //     closeOnCancel: true
+            // },
+            //     function (isConfirm: any) {
+            //         _this.exportLoading = 1
+            //         if (isConfirm) {
+            //             // swal("正在导出全部实例", "请稍等......", "success") 
+            //             // alert("是" + isConfirm)
+            //             _this.resposeExportInstance("all")
+            //         } else {
+            //             // swal("正在导出当页实例", "请稍等......", "success") 
+            //             // alert("否" + isConfirm)
+            //             _this.resposeExportInstance("sec")
+            //         }
+
+
+            //     });
+            layer.open({
+                type: 1,
+                title: '确认导出实例',
+                area: ['290px', '180px'],
+                shade: 0,
+                offset: 'auto',
+                content: $(`#checkcheck`),
+                btn: ['导出全部', '导出当前页'],
+                btnAlign: 'c',
+                yes: function(){
+                    layer.closeAll();
                     _this.exportLoading = 1
-                    if (isConfirm) {
-                        // swal("正在导出全部实例", "请稍等......", "success") 
-                        // alert("是" + isConfirm)
-                        _this.resposeExportInstance("all")
-                    } else {
-                        // swal("正在导出当页实例", "请稍等......", "success") 
-                        // alert("否" + isConfirm)
-                        _this.resposeExportInstance("sec")
-                    }
-
-
-                });
+                    _this.resposeExportInstance("all")
+                },
+                btn2: function(){
+                    layer.closeAll();
+                    _this.exportLoading = 1
+                    _this.resposeExportInstance("sec")
+                },
+                zIndex: layer.zIndex,
+                success: function(layero:any){
+                  layer.setTop(layero);
+                }
+              });
+            
         } else {
             toastr["warning"]("当前模型无实例");
         }
@@ -872,12 +865,17 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         var _this = this
         var url = config.webServer + "instance/exportInstance.do";
         let order = this.filterCol && this.filterCol['filter'] || ''
-        let orderBy = this.filterCol && this.filterCol['name'] || ''
+        let orderBy = this.filterCol && this.filterCol['name'] || ''        
         var data = "keyword=" + this.keywords + "&moduleID=" + this.tabInfos + "&orderBy=" + orderBy + "&order=" + order + "&advancedSearch=" + this.advancedSearch + "&maintain=" + this.maintian + "&ralationshipID=" + this.ralationshipID;
         if (allOrCurrent !== "all") {
             data += "&pageNum=" + this.selectPage + "&pageSize=18";
         } else {
             data += "&pageNum=1&pageSize=999999";
+        }
+        if (_this.haveRela) {
+            data = data + "&needRelationship=" + _this.haveRela
+        } else {
+            data = data + "&needRelationship=";
         }
 
         var xhr = new XMLHttpRequest();
