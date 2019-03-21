@@ -29,7 +29,7 @@
                         <a *ngIf='onlyNew==2' class="new-btn btn" (click)="showOrNot(4)">
                             新建
                         </a>
-                        <a class="export-btn btn" (click)="exportModule(2)">
+                        <a class="export-btn btn" (click)="exportModule(1)">
                             导出
                         </a>
                         <a class="template-btn btn" (click)="downLoadSimple(1)">
@@ -209,7 +209,7 @@
                                 <option [value]="item.ralationshipID" *ngFor="let item of relationshipModuleList">{{item.ralationshipModule}}</option>
                             </select>
                         </div>
-                        <div class="input-group input-group-sm" style="border:none;width: 50%;">
+                        <div class="input-group input-group-sm" style="width: 50%;border-right: 1px solid #ccc;padding-right: 10px;">
                             <input name="relaKeyword" maxlength="20" [(ngModel)]='relaKeyword' (keyup)='sechIn($event)'
                                 type="text" class="form-control input-circle-left" (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2"
                                 [placeholder]="'请输入'+curModuleName+'关系实例关键字'">
@@ -1428,7 +1428,7 @@
                                                         [title]='row.attributesName'>
                                                         {{row.attributesName}} :</span>
                                                     <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span"
-                                                        [title]='row.attributesName'> {{row.attributesName}} :{{row.attributesType}}</span>
+                                                        [title]='row.attributesName'> {{row.attributesName}} :</span>
                                                     <input class="form-control input-inline input-ins-right"
                                                         [(ngModel)]='second.editModuleInsRole[row.attributesName]' maxlength="12"
                                                         *ngSwitchCase="'STRING'" type='text' [name]="row.attributesName" />

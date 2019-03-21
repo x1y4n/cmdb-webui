@@ -695,7 +695,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //显示模型属性数据 包括不可用
     showDatas() {
-        console.log('showdatas');
         this.insRefData = {}
         this.loadingList = 0;
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos + '&includeDisabed=true'
@@ -2424,8 +2423,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     exportModule(ind: number) {
-        this.getModuleName(this.tabInfos)
         var _this = this
+        if(ind == 1){
+            _this.exportLoading = 1
+            _this.resposeExportInstance("all", ind)
+            return;
+        }
+        this.getModuleName(this.tabInfos)
+        
         layer.open({
             type: 1,
             title: '确认导出实例',
