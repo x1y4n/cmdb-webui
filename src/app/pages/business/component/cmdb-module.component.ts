@@ -2450,6 +2450,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 _this.exportLoading = 1
                 _this.resposeExportInstance("sec", ind)
             },
+            end: function(){
+                $('#checkcheck').css({display:'none'})
+            },
             zIndex: layer.zIndex,
             success: function(layero:any){
               layer.setTop(layero);

@@ -4,8 +4,8 @@ import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
-// require('../../../../../resource/global/plugins/bootstrap-multiselect/js/bootstrap-multiselect.js')
-// import '../../../../../resource/global/plugins/bootstrap/js/bootstrap.min.js'
+ require('../../../../../resource/global/plugins/bootstrap-multiselect/js/bootstrap-multiselect.js')
+ import '../../../../../resource/global/plugins/bootstrap/js/bootstrap.min.js'
 
 declare var $: any;
 @Component({

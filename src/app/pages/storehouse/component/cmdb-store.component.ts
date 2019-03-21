@@ -850,6 +850,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     _this.exportLoading = 1
                     _this.resposeExportInstance("sec")
                 },
+                end: function(){
+                    $('#checkcheck').css({display:'none'})
+                },
                 zIndex: layer.zIndex,
                 success: function(layero:any){
                   layer.setTop(layero);
