@@ -144,6 +144,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     newOrEditRole(data: any, ind?: number) {
         this.fileList = null
         let curThis = this
+        $('#newOrEditUser').modal('show')
         if (ind && ind == 1) {
             this.state = '新建'
             this.newOrEditData = {
@@ -173,7 +174,6 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         } else {
             this.editImg = true
             let curThis = this
-            $('#newOrEditUser').modal('show')
             this.state = '编辑'
             document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + data.imagePath + '" />'
             let file = document.getElementById("fileInput");

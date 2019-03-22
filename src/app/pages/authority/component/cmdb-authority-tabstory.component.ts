@@ -86,6 +86,7 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
 
     //新建编辑 标签
     newOrEditLabels(datas: any, ind?: number) {
+        $('#newOrEditLabel').modal('show')
         if (ind == 1) {
             //新建
             this.state = '新建'
@@ -96,7 +97,6 @@ export class CmdbAuthorityTabstoryComponent implements OnChanges {
                 "rule": ""
             }
         } else {
-            $('#newOrEditLabel').modal('show')
             this.state = '编辑'
             this.newOrEditLabel = JSON.parse(JSON.stringify(datas))
         }

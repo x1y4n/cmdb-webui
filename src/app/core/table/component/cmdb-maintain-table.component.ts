@@ -166,6 +166,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     relaDetail: any;
 
     loadDetail: boolean = true;
+    // 移交是否显示弹窗
+    isShowModal: boolean = false;
 
     @ViewChild('pages') pageComponent: any
     modalWidth: number;
@@ -201,7 +203,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.mainMDiv = false
             this.selectAll = false;
             this.getAllRow();
-            $(".resertMaintainGroup").attr("data-target", "");
+            this.isShowModal = false;
         }
         this.selectPage = 1;
         this.getInstanceListByGroupID();
@@ -800,10 +802,19 @@ export class CmdbMaintainTableComponent implements OnInit {
     //点击之前要设置弹框是否弹出
     setModalTarget() {
         if (!this.selmtID || this.selmtID.length == 0) {
-            $(".resertMaintainGroup").attr("data-target", "");
+            this.isShowModal = false;
         } else {
-            $(".resertMaintainGroup").attr("data-target", "#resertMaintainGroup");
+            this.isShowModal = true;
         }
+    }
+    // 弹窗
+    showMaintainGroup(){
+        if(this.isShowModal){
+            $("#resertMaintainGroup").modal('show');
+        }
+    }
+    showApplyJoinGroupModal(){
+        $("#applyJoinGroupModal").modal('show');
     }
     //获取其他维护组列表
     getOtherMaintainGroup() {
@@ -888,6 +899,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     isTopoViewInstance: boolean = false;
     //展示实例拓扑关系
     showInstanceTopo(index: number) {
+        $('#moduleInstanceTopology').modal('show');
         this.isTopoViewInstance = true;
         this.selectedInstanceName = this.data[index].名称;
         this.loadingList = 0;
@@ -955,7 +967,11 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     //显示
-    showDetails(index: number) {
+    showDetails(index: number,type:number) {
+        if(type == 1){
+            $('#NewOrEditModalInstance').modal('show');
+        }
+
         this.editInstance(index);
         this.isEdit = false;
     }

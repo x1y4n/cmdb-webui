@@ -274,10 +274,11 @@ export class AutoFrontDetailComponent implements OnInit {
     // 脚本预览
     preview(shell: any) {
         this.shellPreview = shell;
-
+        $('#preview').modal('show')
     }
     // 获取 搜索脚本列表
     searchShell() {
+        $('#chooseShell').modal('show')
         // console.log(this.shellKey)
     }
 

@@ -14,8 +14,8 @@
                 </div>
             </form>
             <div style="float:right">
-                <button *ngIf='tabInfo!=0' data-toggle="modal" data-target="#newIconUpload" type="button" style="margin-left:10px;margin-top:10px"
-                    class="import-btn"> 上传图标 </button>
+                <button *ngIf='tabInfo!=0'  type="button" style="margin-left:10px;margin-top:10px"
+                    class="import-btn" (click)="showNewIconUpload()"> 上传图标 </button>
             </div>
         </div>
         <div class="tab-content" style="text-align:center;">

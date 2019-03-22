@@ -38,6 +38,8 @@ export class TopoEditComponent implements OnInit {
         this.show = state
         console.log(this.show)
     }
-
+    showNewRelaModal(){
+        $("#newRelaModal").modal('show');
+    }
     
 }

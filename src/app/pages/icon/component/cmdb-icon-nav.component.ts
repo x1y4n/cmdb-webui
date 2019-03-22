@@ -200,5 +200,6 @@ export class CmdbIconNavComponent implements OnInit {
     editIconName(id: string, name: string) {
         this.editID = id
         this.name = name
+        $('#editIconGounp').modal('show');
     }
 }

@@ -25,7 +25,6 @@ declare var toastr: any;
 declare var config: any;
 declare var swal: any
 @Component({
-
     selector: 'cmdb-module',
     templateUrl: '../view/cmdb-module.component.html',
     styleUrls: ['./style.css']
@@ -345,7 +344,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     allInsCheck: boolean = false
 
     //查询CI关键字
-    insKeyword: string = ''
+    // insKeyword: string = ''
 
     //新增属性锚点id
     indID: string = ''
@@ -810,7 +809,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.upFile4 = false
         this.selectPage = 1
         this.relaTabFlag = 1
-        this.insKeyword = ""
+        this.relaKeyword = ""
     }
 
 
@@ -899,6 +898,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.selRelaRole = {}
         this.newRelaGroup = false
         this.editRelaG = false
+        $('#editRelaGroup').modal('show')
         this.getAllRelaGroup()
     }
 
@@ -1105,6 +1105,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.selRole = {}
         this.newAttrGroup = false
         this.editAttrG = false
+        $('#editAttrGroup').modal('show')
         this.getAttrGroup()
     }
 
@@ -1934,6 +1935,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //新建模型建关系
     newRela() {
         this.isReferenceAttr = false;
+        $('#newRelaModal').modal('show');
         if (this.allRelaData.length > 0 && this.allModule.length > 0 && this.tabInfos != undefined) {
             this.newRelaData = {
                 "ralationshipTypeID": this.allRelaData[0]['ralationshipTypeID'],
@@ -2101,7 +2103,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     relationshipModuleList: any = [];
-    relationshipModule: string = "000000"
+    relationshipModule: string = "999999"
     getModuleRalationshipList() {
         if (this.tabInfos) {
             let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + this.tabInfos
@@ -2121,14 +2123,23 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
 
-
+    // //回车或点搜索图标时获取模型CI数据表
+    // getmoduleInstanceKeyEnter() {
+    //     if (this.insKeyword != '') {
+    //         this.selectPage = 1
+    //     }
+    //     this.getmoduleInstance()
+    // }
     //关键字搜索
     sinSelect() {
         if (this.relaKeyword != '') {
             this.selectPage = 1
         }
-        this.sinSelectInstance()
-
+        if(this.relationshipModule == "999999"){
+            this.getmoduleInstance()
+        }else{
+            this.sinSelectInstance()
+        }
     }
 
     sinSelectInstance() {
@@ -2159,18 +2170,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    //回车或点搜索图标时获取模型CI数据表
-    getmoduleInstanceKeyEnter() {
-        if (this.insKeyword != '') {
-            this.selectPage = 1
-        }
-        this.getmoduleInstance()
-    }
 
     //获取模型CI数据表
     getmoduleInstance() {
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
-        let param = 'keyword=' + this.insKeyword
+        let param = 'keyword=' + this.relaKeyword
         this.loadingList = 0
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
@@ -2190,7 +2194,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //查询CIinput为空
     sechIns(event: any) {
-        if (event.keyCode == '8' && this.insKeyword == '') {
+        if (event.keyCode == '8' && this.relaKeyword == '') {
             this.getmoduleInstance()
         }
     }
@@ -2475,9 +2479,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
 
         if (allOrCurrent === "all") {
-            data = "&moduleID=" + this.tabInfos + "&keyword=" + this.insKeyword
+            data = "&moduleID=" + this.tabInfos + "&keyword=" + this.relaKeyword
         } else {
-            data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize=16" + "&keyword=" + this.insKeyword;
+            data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize=16" + "&keyword=" + this.relaKeyword;
         }
         if (_this.haveRela) {
             data = data + "&needRelationship=" + _this.haveRela

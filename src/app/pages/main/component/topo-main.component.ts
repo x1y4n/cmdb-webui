@@ -118,6 +118,7 @@ export class TopoMainComponent implements OnInit {
         this.isSubmit = 0;
         this.topoName = null;
         this.topoDiscription = null;
+        $('#addTopoModal').modal('show');
     }
 
     pageChange(event:any){

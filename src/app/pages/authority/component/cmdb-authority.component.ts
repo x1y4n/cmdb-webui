@@ -352,11 +352,11 @@ export class CmdbAuthorityComponent implements OnChanges {
             }
             this.newOrEditRoleState = '编辑'
             console.log(this.selectRole)
-            $('#newOrEditRole').modal('show')
             this.saveNewOrEditRole['roleID'] = this.selectRole.roleID
             this.saveNewOrEditRole['comment'] = this.selectRole.comment
             this.saveNewOrEditRole['roleName'] = this.selectRole.roleName
         }
+        $('#newOrEditRole').modal('show');
     }
 
     deleteRole() {
@@ -554,6 +554,7 @@ export class CmdbAuthorityComponent implements OnChanges {
             this.saveNewOrEditTab['description'] = this.selectTab.description
             this.saveNewOrEditTab['labelGroupName'] = this.selectTab.labelGroupName
         }
+        $('#newOrEditTab').modal('show');
     }
     //保存新建编辑标签组
     saveTab() {

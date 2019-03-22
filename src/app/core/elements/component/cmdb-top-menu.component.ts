@@ -527,6 +527,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this.oldpassword = ''
         this.newpassword = ''
         this.new2password = ''
+        $("#responsive1").modal("show")
     }
     closeAlert() {
         var alertInfo = document.getElementsByClassName("alert alert-danger");

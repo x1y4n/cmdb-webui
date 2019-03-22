@@ -13,8 +13,8 @@
       <!-- </div> -->
       <div class="pull-right" style="margin-top:20px;margin-right:2%;">
         <button *ngIf="isRevokeList" class="pass-btn" (click)="ifAgree(1,paramId)">同意</button>
-        <button *ngIf="isRevokeList" class="delete-btn" (click)="ifAgree(0,paramId)" type="button" data-target="#myModal" >拒绝</button>
-        <button *ngIf="!isRevokeList" class="delete-btn" (click)="mulRevokeInstance(paramId)" type="button" data-toggle="modal" data-target="#myModal" >撤回</button>
+        <button *ngIf="isRevokeList" class="delete-btn" (click)="ifAgree(0,paramId)" type="button">拒绝</button>
+        <button *ngIf="!isRevokeList" class="delete-btn" (click)="mulRevokeInstance(paramId)" type="button" >撤回</button>
         <div *ngIf="selected==2 && isRevokeList" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
           <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -82,7 +82,7 @@
               <a href="javascript:;" (click)="ifAgree(1,item.configReviewedID)">同意</a>
               <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-sm">Small modal</button> -->
               <span style="padding: 0 3px">|</span>
-              <span  type="button" data-toggle="modal" style="color:#337ab7;cursor:pointer;" (click)="ifAgree(0,item.configReviewedID,i)">拒绝</span>
+              <span  type="button"  style="color:#337ab7;cursor:pointer;" (click)="ifAgree(0,item.configReviewedID,i)">拒绝</span>
               <!-- Modal -->
               <div *ngIf="reject==i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                 <div class="modal-dialog" role="document">
@@ -246,7 +246,7 @@
                 <div *ngIf="item.state=='待审批'">
                     <a href="javascript:;" (click)="memberAgree(1, item.memberRecordID)" >同意</a>
                     <span style="padding: 0 3px">|</span>
-                    <a href="javascript:;" type="button"  data-target="#myModal" (click)="memReject(i)">拒绝</a>
+                    <a href="javascript:;" type="button"  (click)="memReject(i)">拒绝</a>
                     <div *ngIf="selected==3 && n===i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                       <div class="modal-dialog" role="document">
                         <div class="modal-content">

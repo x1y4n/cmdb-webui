@@ -19,7 +19,7 @@
                         </div>
                     </form>
                     <!-- END RESPONSIVE QUICK SEARCH FORM -->
-                    <button type="button" (click)='newOrEditModal(1)' data-target="#newOrEditModal" data-toggle="modal" class="new-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
+                    <button type="button" (click)='newOrEditModal(1)' class="new-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
                         新建模型 </button>
                     <div class="cleanfix"></div>
                 </li>
@@ -56,8 +56,7 @@
                                         <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
                                         <span class="title">{{tab3.moduleName}}</span>
                                     </a>
-                                    <img *ngIf="hoverModel==tab3.moduleID" style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab3)' data-toggle="modal"
-                                        data-target="#newOrEditModal" src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                                    <img *ngIf="hoverModel==tab3.moduleID" style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab3)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
                                     <!-- <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab3.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"
                                         *ngIf="hoverModel==tab3.moduleID" class="mt-sweetalert" data-title="Do you agree to the Terms and Conditions?"
                                         data-type="warning" data-allow-outside-click="true" data-show-confirm-button="true" data-show-cancel-button="true"
