@@ -18,6 +18,7 @@ Tree = twaver.controls.Tree;
 var registeredImages = new Array();
 demo = {};
 var multiSelectImgContex = document.createElement('div');
+var topoGraphSelected=""
 
 //根据模型ID获取实例列表
 function getInstanceListByModule(obj,moduleID, keyword, bool) {   
@@ -1533,7 +1534,7 @@ demo.Util = {
                             url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
                             type: "post",
                             xhrFields:{withCredentials:true},
-                            data: {"isIssued": 1, "consumeGraphID": params.divId},
+                            data: {"isIssued": 1, "consumeGraphID": topoGraphSelected.consumeGraphID},
                             success: function (e) {
                                 if (e.code == '000000') {
                                     setTimeout(function() {
@@ -2481,6 +2482,7 @@ twaver.Util.ext('TopologyEditor', Object, {
     //         });
     //     }
     // },
+
     //保存拓扑图
     saveTopology: function (imgUrl){
         imgUrl = imgUrl || ""
@@ -2488,20 +2490,15 @@ twaver.Util.ext('TopologyEditor', Object, {
         // var json = this.moveElementsToCenter();
         // that.refreshTopology();
         var json = new twaver.JsonSerializer(that.box).serialize();
-        var topoGraphSelected;
+        // var topoGraphSelected;
         if(that.params.divId ==-1){
             //调用新建模态窗口
             $('#addTopoModal').modal('show');
-            // that.refreshTopology();
-            // document.getElementById('top_save').addEventListener('click',top_save(json,topoGraphSelected), false);
-            // document.getElementById('top_save').addEventListener('click',function(){
-            document.getElementById('top_save').onclick = function(){
+            var saveFunc=()=>{
                 var newtopoName = $('#topoName').val();
                 var lab = $('#labelStri').text();
                 var labelstr = that.params.labstr;
-                // var subCustomLabelListDiv = document.getElementById("subCustomLabelListDiv").value;
                 var topoDiscription = $('#topoDiscription').val();
-                // var topoDiscription = document.getElementById("topoDiscription").value;
                 if(!newtopoName || newtopoName.trim()==""){
                     $("#isSubmit").show();
                 }
@@ -2517,6 +2514,8 @@ twaver.Util.ext('TopologyEditor', Object, {
                                 newtopoName = '';
                                 subCustomLabelListDiv ='';
                                 topoDiscription = '';
+                                //保存成功之后将其自身id绑定的事件给解除，避免与编辑保存的事件重复
+                                document.getElementById('top_save').onclick =null
                                 $.ajax({
                                     type: 'POST',
                                     xhrFields:{withCredentials:true},
@@ -2527,6 +2526,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                                         if (e.code == '000000') {
                                             swal('保存成功！', '请继续操作！', 'success');
                                             // topoGraphSelected = null;
+                                           
                                         }
                                         else swal('保存失败！', '请继续操作！', 'error');
                                     },
@@ -2540,10 +2540,8 @@ twaver.Util.ext('TopologyEditor', Object, {
                         dataType: 'json'
                     });
                 }
-            }
-            //document.getElementById('top_save').removeEventListener('click',top_save(json,topoGraphSelected), false);
-            //url = config.webServer+'consumeGraph/addConsumeGraph.do';
-             //data = {"consumeGraphName":this.topoName, "consumeGraphType":consumeGraphType[0].code, "description":this.topoDiscription,"label": labelString};
+            } 
+              document.getElementById('top_save').onclick =saveFunc
         } 
         else{
 			//保存拓扑图
