@@ -319,7 +319,7 @@ export class reportTableView implements OnInit, OnChanges {
                     if(index>4){
                        self.InstanceAttribute.push({attributesName:item.attributesName})
                     }else{
-                        根据不同的类型进行筛选
+                       // 根据不同的类型进行筛选
                         if(this.queryType=='ma'){
                             //服务器-MA到期告警
 
