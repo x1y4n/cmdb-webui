@@ -49,6 +49,7 @@ export class reportTableView implements OnInit, OnChanges {
    relationshipModuleName:Array<any> =[]
    detailRelationListArray:Array<any> =[]
    detailRelationListArrayShow:Array<any>=[]
+   modueleListArray:Array<any>=[]
    @Input()type:string=""
    queryType:string=""
    equipStatus:string=""
@@ -58,10 +59,18 @@ export class reportTableView implements OnInit, OnChanges {
    totalPage:number=0
    totalNumber:number=0
    selectPage:number=1
-   pageSize:number=20
+   pageSize:number=14
    @Output()
     back = new EventEmitter<string>();
-
+    comprehensiveArray:Array<any>=[
+        {name:'设备到期时查询',type:'Equipment_expires'},
+        {name:'设备健康状态',type:'Equipment_health_status'},
+        {name:'核对查询',type:'Check_query'}
+    ]
+    selectType:string=''
+    equipStatusArray:Array<any>=[]
+    rkValue:string=''
+    condition:string=""
 
     constructor() {
 
@@ -77,11 +86,15 @@ export class reportTableView implements OnInit, OnChanges {
         this.loadingList ="loadingSuccess"
         this.pageHeight = document.documentElement.clientHeight - 80;
         this.detailRelationListArrayShow=[]
+        //综合查询默认
+        // if(this.type=='comprehensiveSerach'){
+        //     this.selectType=='Equipment_expires'
+        // }
+
        
        
     }
     ngAfterViewInit(){
-          console.log($("#test2"))
        if(this.type =='Device_in_and_out'){
         laydate.render({
             elem: '#test2'
@@ -90,24 +103,35 @@ export class reportTableView implements OnInit, OnChanges {
             value:''
           }); 
        }
+        //综合查询默认
+        // if(this.type=='comprehensiveSerach'){
+        //     this.selectType=='Equipment_expires'
+        // }
     }
     getRequest(){
+        //初始化数据
                 let self =this
                 self.detailRelationListArray =[]
                 self.InstanceAttribute=[]
                 self.relationshipModuleName=[]
                 self.fixedColumnIndex =[]
+                self.modueleListArray=[]
+                this.selectPage =1
+                this.totalNumber =0
+                this.totalNumber=0
+
                 let subData ={
                     queryType:'',
                     startTime:'',
                     endTime:''
 
                 }
+                //进行时间分割
                 if(this.type =="Device_in_and_out"){
                     let time = $("#test2").val().split('~')
                     subData.startTime =time[0]
                     subData.endTime =time[1]
-                }else  if(this.queryType=="ma" || this.queryType=="zc"){
+                }else  if(this.queryType=="ma" || this.queryType=="zc" ||this.queryType=="ck"){
                     // subData.startTime =this.queryTime
                     subData.startTime=$("#test2").val() 
                     subData.endTime=$("#test3").val()
@@ -121,26 +145,45 @@ export class reportTableView implements OnInit, OnChanges {
                     }
 
                 }
+                
+                delete subData["condition"] 
+                delete subData["value"]
+                delete subData["status"]
 
-            if(this.type=="Check_query" || this.type=="Equipment_expires"){
+            //对queryType进行分类
+                if(this.selectType=="Check_query" || this.selectType=="Equipment_expires"){
                         //核对查询和设备到期查询
                         subData.queryType =this.queryType
-            }else if(this.type=="Equipment_health_status"){
+                        if(this.queryType=="rk"){
+                            delete subData["startTime"] 
+                            delete subData["endTime"]
+                            subData.condition=this.condition
+                            subData.value=this.rkValue
+                        }
+
+                 }else if(this.selectType=="Equipment_health_status"){
+                        //健康查询
                         subData.queryType ="jk"
+                        delete subData["startTime"] 
+                        delete subData["endTime"]
+                        subData.status = this.equipStatus
                     
-            }else if(this.type=="Device_in_and_out"){
+                }else if(this.type=="Device_in_and_out"){
+                     //设备出入库
                         subData.queryType ="" 
+                       
                     }
                     //进行非空过滤
                     // let subData2={}
-                    for(let key in subData){
-                        if(subData.hasOwnProperty(key) ){
-                            if(!subData[key]){
-                            delete subData[key] 
-                        }
-                    }
-                    }
+                    // for(let key in subData){
+                    //     if(subData.hasOwnProperty(key) ){
+                    //             if(!subData[key]){
+                    //             delete subData[key] 
+                    //             }
+                    //     }
+                    // }
                 this.loadingList ="loading"
+                //进行分类查询
                 //如果不为出入库视图
                 if(this.type!=='Device_in_and_out'){
                     this.getNoreportsView(subData)
@@ -213,15 +256,28 @@ export class reportTableView implements OnInit, OnChanges {
                
                 if(data.code=="000000"){
                     // this.delayShow = true;
+                  
                     if(!!data.data.resultSet&& data.data.resultSet.length >0){
-                        Object.keys(data.data.resultSet[0]).map((item,index)=>{
-                            if(index>2){
-                                self.InstanceAttribute .push({attributesName:item})
-                            }else{
-                                self.relationshipModuleName.push({ralaModuleName:item})
+                        self.getOwnColunm(data.data.resultSet[0].moduleID,()=>{
+                            //获取到模型管理的自定义的表头
+                            //如果取到的结果集长度大于0
+                            //取第一个元素的所有键值作为table的表头
+                            Object.keys(data.data.resultSet[0]).map((item,index)=>{
+                                //模型管理的表头是否包含
+                                
+                               let flag= self.modueleListArray.filter(subItem=>{
+                                   return subItem.ralaModuleName == item
+                               })
+
+                               if(flag.length ==0){
+                                self.InstanceAttribute.push({attributesName:item})
                                
-                            }
-                        })
+                               }
+                               
+                            })
+                         
+                        },'other')
+                        
                         self.detailRelationListArray = data.data.resultSet
                         self.detailRelationListArrayShow = self.detailRelationListArray.slice(0,self.pageSize)
                         self.totalNumber =self.detailRelationListArray.length 
@@ -237,6 +293,66 @@ export class reportTableView implements OnInit, OnChanges {
                     self.totalNumber=0
                     self.totalPage =0
                     toastr["warning"](data.message);
+                }
+                
+            },
+            dataType: 'json'
+        });
+    }
+    //获取模型自定义属性排列列
+    getOwnColunm(moduleID:number,fn:Function,type:string){
+        let self =this
+        let subData={
+            moduleID:moduleID,
+            includeDisabed:true
+        }
+        $.ajax({
+            type: 'POST',
+            xhrFields:{withCredentials:true},
+            url: config.webServer+'moduleAttributes/getAttributesList.do',
+            data: subData,
+            success: function (data:any) {
+                let subData={
+                    attributesID:''
+                  } 
+                  
+                if(data.code=="000000"){
+  
+                  if(type=='other'){
+
+                  
+                    //除序号默认第一列固定
+                    self.fixedColumnIndex.push(data.data[0].attributesName)
+                     data.data.map((item,index)=>{
+                    self.modueleListArray.push({ralaModuleName:item.attributesName})
+                  
+                    if(index>4){
+                       self.InstanceAttribute.push({attributesName:item.attributesName})
+                    }else{
+                        //根据不同的类型进行筛选
+                        // if(this.queryType=='ma'){
+                        //     //服务器-MA到期告警
+                        // }else if(this.queryType=='')
+                      
+                        self.relationshipModuleName.push({ralaModuleName:item.attributesName})
+                    }
+                    
+                  
+                    }) 
+                    fn() 
+
+                  } else if(type=='health'){
+                    for(let i of data.data){
+                        if(i.attributesName=='健康状态'){
+                            subData.attributesID = i.attributesID
+                            break;
+                        }
+                    }
+                    self.getAttributeList(subData)
+                  }
+                  
+                  
+                 
                 }
                 
             },
@@ -342,9 +458,9 @@ export class reportTableView implements OnInit, OnChanges {
         }
 
     }
-    //selcet change函数
+    // 设备到期change函数
     getCheckquery(){
-       if(this.queryType =="ma" || this.queryType=="zc"){
+       if(this.queryType =="ma" || this.queryType=="zc" || this.queryType=="ck"){
             setTimeout(()=>{
                 console.log($("#test2"))
                 laydate.render({
@@ -360,6 +476,44 @@ export class reportTableView implements OnInit, OnChanges {
                   }); 
             },100) 
        }
+    }
+
+    //报表类型变化参数
+    getCompreheniveType(){
+        if(this.selectType=='Equipment_health_status'){
+            this.getOwnColunm(82,()=>{
+
+            },'health')
+        }
+    }
+    //获取健康状态
+    getAttributeList(subData:object){
+        let self =this
+        this.equipStatusArray=[]
+        $.ajax({
+            type: 'POST',
+            xhrFields:{withCredentials:true},
+            url: config.webServer+'moduleAttributes/getAttributesOption.do',
+            data: subData,
+            success: function (data:any) {
+               
+                if(data.code=="000000"){
+                    self.equipStatusArray=[]
+                    let listArray = data.data[0].Value.split(',')
+                    
+                    listArray.map(item=>{
+                        let subItem={
+                            label:'',value:''
+                        }
+                       subItem.label =item;
+                       subItem.value =item
+                    self.equipStatusArray.push(subItem)
+                    })       
+                }
+                
+            },
+            dataType: 'json'
+        });
     }
     //导出excle
     exportToexcle(){
@@ -420,6 +574,10 @@ export class reportTableView implements OnInit, OnChanges {
     }
     goBack() {
         this.back.emit("");
+    }
+    //判断是否为英文
+    isEn(str:string){
+       return  new RegExp("^[a-zA-Z]+$").test(str)
     }
 
    
