@@ -2088,7 +2088,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     if (isConfirm) {
                         if (selectPage != undefined && Number(selectPage) != curThis.selectPage) {
                             curThis.selectPage = Number(selectPage);
-                            curThis.getmoduleInstance()
+                            if (curThis.relationshipModule == "999999") {
+                                curThis.getmoduleInstance()
+                            } else {
+                                curThis.sinSelectInstance()
+                            }
                         }
                     } else {
                         curThis.curPage = curP
@@ -2099,7 +2103,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             if (selectPage != undefined && Number(selectPage) != curThis.selectPage) {
                 curThis.selectPage = Number(selectPage);
-                curThis.getmoduleInstance()
+                if (curThis.relationshipModule == "999999") {
+                    curThis.getmoduleInstance()
+                } else {
+                    curThis.sinSelectInstance()
+                }
             }
         }
     }
