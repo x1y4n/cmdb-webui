@@ -897,7 +897,7 @@
                                     <div *ngFor='let info of allInfo;let i=index '>
                                         <div style="width:100%;overflow: visible;margin-left: 3px; font-size: 12px;" *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
                                             <sel-table [data]='info' [selectedInstanceID]="editModuleIns['instanceID']" [isRelationShipEditable]=true (insChange)='clickInsInfo($event)'
-                                                (dataSubmit)='getRelaData($event) '></sel-table>
+                                                (dataSubmit)='getRelaData($event,0) '></sel-table>
                                         </div>
                                     </div>
                                 </ng-container>
@@ -983,7 +983,7 @@
                                     <div *ngFor='let info of allInfo;let i=index '>
                                         <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
                                             <sel-table [data]='info' [selectedInstanceID]="editModuleIns['instanceID']" [isRelationShipEditable]=true (insChange)='clickInsInfo($event)'
-                                                (dataSubmit)='getRelaData($event) '></sel-table>
+                                                (dataSubmit)='getRelaData($event,0) '></sel-table>
                                         </div>
                                     </div>
                                 </ng-container>
@@ -1212,7 +1212,7 @@
                                                 *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
                                                 <sel-table [data]='info' [selectedInstanceID]="modal.editModuleIns['instanceID']"
                                                     [isRelationShipEditable]=true (insChange)='clickInsInfo($event)'
-                                                    (dataSubmit)='getRelaData($event) '></sel-table>
+                                                    (dataSubmit)='getRelaData($event,modal.modalId) '></sel-table>
                                                     
                                             </div>
                                              <!-- <div [id]="'showmore'+info.selectedModuleID" *ngIf='info.count > 10' style="width: 100%;
@@ -1237,7 +1237,7 @@
                                             <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
                                                 <sel-table [data]='info' [selectedInstanceID]="modal.editModuleIns['instanceID']"
                                                     [isRelationShipEditable]=true (insChange)="clickInsInfo($event)"
-                                                    (dataSubmit)='getRelaData($event)'></sel-table>
+                                                    (dataSubmit)='getRelaData($event,modal.modalId)'></sel-table>
                                             </div>
                                         </div>
                                     </ng-container>
@@ -1249,11 +1249,11 @@
             </div>
 
             <div style="text-align:right;padding-right:20px;padding-top:10px;">
-                <button type="submit" value="Submit" class="new-btn" (click)='saveInstance(modal.editModuleIns,modal.modalId) '
+                <button type="submit" value="Submit" class="new-btn" (click)='saveInstance(modal,modal.modalId) '
                     style="width:4%;"> 保存 </button>
                 <button type="button" class="cancel-btn " (click)='cancelInstance(modal.modalId) ' style="width:4%;">
                     取消 </button>
-                <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance(modal.modalId)'
+                <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance(modal)'
                     style="width:4%;background-color:red;">
                     删除 </button>
             </div>
@@ -1490,7 +1490,7 @@
                                     <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID '>
                                         <sel-table [data]='info' [selectedInstanceID]="second.editModuleInsRole['instanceID']"
                                             [isRelationShipEditable]=true (insChange)="clickInsInfo($event)"
-                                            (dataSubmit)='getRelaData($event)'></sel-table>
+                                            (dataSubmit)='getRelaData($event,second.secondId)'></sel-table>
                                     </div>
                                 </div>
                             </ng-container>
@@ -1501,7 +1501,7 @@
             </form>
         </div>
         <div style="text-align:right;padding-right:20px;padding-top:10px;">           
-                <button type="submit" style="width:4%;" value="Submit" class="new-btn" (click)='saveInstanceRole(second.secondId) '> 保存 </button>
+                <button type="submit" style="width:4%;" value="Submit" class="new-btn" (click)='saveInstanceRole(second,second.secondId) '> 保存 </button>
                 <button type="button" style="width:4%;" class="cancel-btn " (click)='cancelInstanceRole(second.secondId) '> 取消 </button>           
         </div>
       </div>
