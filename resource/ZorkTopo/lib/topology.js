@@ -18,7 +18,7 @@ Tree = twaver.controls.Tree;
 var registeredImages = new Array();
 demo = {};
 var multiSelectImgContex = document.createElement('div');
-var topoGraphSelected=""
+var topoGraphSelected={}
 
 //根据模型ID获取实例列表
 function getInstanceListByModule(obj,moduleID, keyword, bool) {   
@@ -1530,6 +1530,15 @@ demo.Util = {
             },
                 function (isConfirm) {
                     if(isConfirm) {
+                        console.log(params)
+                         if (params.viewType == 'edit'){
+                         //获取到的id
+                         if(params.divId !==-1){
+                                topoGraphSelected.consumeGraphID =params.divId
+                         }
+                         
+                     }
+
                         $.ajax({
                             url: config.webServer + "consumeGraph/modifyConsumeGraph.do?",
                             type: "post",
@@ -1542,7 +1551,7 @@ demo.Util = {
                                     }, 0)
                                     
                                 } else {
-                                    swal("发布失败", "请继续操作！", "success")
+                                    swal("发布失败", "请继续操作！", "error")
                                 }
                             },
                             dataType: "json"
