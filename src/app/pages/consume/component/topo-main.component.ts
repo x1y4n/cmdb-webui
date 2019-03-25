@@ -119,9 +119,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     ]
     ReportViewData: Array<any> =[
         {name:'设备出入库',type:'Device_in_and_out'},
-        {name:'设备到期时查询',type:'Equipment_expires'},
-        {name:'设备健康状态',type:'Equipment_health_status'},
-        {name:'核对查询',type:'Check_query'}
+        {name:'综合查询',type:'comprehensiveSerach'},
+        // {name:'设备到期时查询',type:'Equipment_expires'},
+        // {name:'设备健康状态',type:'Equipment_health_status'},
+        // {name:'核对查询',type:'Check_query'}
     ]
 
 
@@ -178,28 +179,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     loadingFun() {
     }
-    // 直接展示编辑页面
-    // shownewTopo(obj:any){
-    //     // console.log(obj);
-    //     this.consumeGraphType = obj.consumeGraphType || 0
-    //     this.consumeGraphID = obj.consumeGraphID
-    //     var _this = this
-    //     this.topoGraphSelected = obj;
-    //     this.topoName = this.topoGraphSelected.consumeGraphName;
-    //     this.type = 'edit';
-    //     var url = config.webServer + "/consumeGraph/getConsumeGraphInfo.do?consumeGraphID=" + obj.consumeGraphID + "&consumeGraphType=" + this.consumeGraphType
-    //     $.ajax({
-    //         type: 'get',
-    //         xhrFields:{withCredentials:true},
-    //         url: url,
-    //         success: function(info: any) {
-    //             if(info['code'] === "000000") {
-    //                 _this.topoGraphSelected = info.data.consumeGraph
-    //             }
-    //         },
-    //         dataType: "json"
-    //     })
-    // }
+  
 
 
     //点击小拓扑图展示拓扑图明细
@@ -231,12 +211,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             // this.topoGraphs = null;
             let ngthis = this;
             let pageNum =10000;
-          
-            // if(this.selected == 1) {
-            //     pageNum = 8;
-            // }else {
-            //     pageNum = 7;
-            // }
             this.loadingList = 0
             $.ajax({
                 type: 'POST',
@@ -486,10 +460,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                    
             },
             complete: function() {
-                // self.loadingList = 1;
-                // if($(".topo-pic-box").length > 0) {
-                //     this.width = $(".topo-pic-box").height();
-                // }
             },
             dataType: 'json'
         });
@@ -550,9 +520,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             },
             complete: function() {
                 self.loadingList = 1;
-                // if($(".topo-pic-box").length > 0) {
-                //     this.width = $(".topo-pic-box").height();
-                // }
             },
             dataType: 'json'
         });
@@ -587,95 +554,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             return "Boxred"
         }
     }
-    // 新增拓扑图信息,先获取id，后展开初始页面，
-    // openNewgraph(consumeGraphType: number) {
-    //     let self = this;
-    //     let url:string, data: any;
-    //     url = config.webServer+'consumeGraph/addConsumeGraph.do';
-    //     data = { "consumeGraphType": consumeGraphType};
-    //     $.ajax({
-    //         // async: false,
-    //         type: 'POST',
-    //         xhrFields:{withCredentials:true},
-    //         url: url,
-    //         data: data,
-    //         success: function (data:any) {
-    //             console.log(data);
-    //             if(data.code=='000000'){
-    //                 if(this.consumeGraphID){
-    //                     // self.type = 'new';
-    //                     self.topoGraphSelected = data.data;
-    //                 }
-    //                 // console.log("创建新视图");
-    //                 //传回id,展开视图
-    //                 console.log(data.data);
-    //                 // console.log(self.topoGraphSelected);
-    //                 //self.showTopoDetail(data.data);
-    //                 //  self.type = 'edit';
-    //                 self.shownewTopo(data.data);
-    //                 //self.shownewTopo();
-                    
-                                       
-    //             }else{
-    //                 console.log("创建失败");
-    //                 console.log(data.message);
-    //             }
-    //         },
-    //         dataType: 'json'
-    //     });
-    //     // this.showTopoDetail(this.topoGraphSelected);
-    // }
 
-    // 修改topoGraph message
-    // saveNewTopology() {
-    //     this.topoDiscription = this.topoDiscription || "";
-    //     if(!this.topoName || this.topoName.trim() == "") {
-    //         this.isSubmit = 1;
-    //     }
-    //     else {
-    //         this.isSubmit = 0;
-    //     }
-    //     let consumeGraphType = this.consumeGraphType;
-    //     if(this.isSubmit == 0) {
-    //         document.getElementById("top_close").click();
-    //         let url:string, data:any;
-    //         let labelString: string = "";
-    //         for(let i = 0; i < this.currentLable.length; i++) {
-    //             if(i == 0) {
-    //                 labelString += this.currentLable[0].labelName;
-    //             }else {
-    //                 labelString += "," + this.currentLable[i].labelName
-    //             }
-               
-    //         }
-    //         url = config.webServer+'consumeGraph/modifyConsumeGraph.do';
-    //         data = {"consumeGraphID":this.consumeGraphID,"consumeGraphName":this.topoName,"description":this.topoDiscription,"label":labelString};
-    //         console.log(this.consumeGraphID);
-    //         this.consumeGraphID = null;
-    //         $.ajax({
-    //             type: 'POST',
-    //             xhrFields:{withCredentials:true},
-    //             url: url,
-    //             data: data,
-    //             success: function (data:any) {
-    //                 if(data.code=='000000'){
-    //                     if(this.consumeGraphID){
-    //                         this.type = 'new';
-    //                         this.topoGraphSelected = data.data;
-    //                     }
-    //                     // this.getConsumeGraphList();
-    //                     // alert("保存成功！")  
-    //                     console.log("bbab");  
-    //                     swal("保存成功", "请继续操作！", "success")                    
-    //                 }else{
-    //                     swal("保存失败", data.message, "error")
-    //                 }
-    //                 this.currentLable = []
-    //             },
-    //             dataType: 'json'
-    //         });
-    //     }
-    // }
 
     //新增一条拓扑图信息
     addConsumeGraph(){
