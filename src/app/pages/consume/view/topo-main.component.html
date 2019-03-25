@@ -402,16 +402,18 @@
                         </ng-container>
                     </div>
                     <div  *ngIf="showContent =='cabinet' ">
-                           <ng-container *ngIf="loadingList">
-                            <div class="col-md-12" *ngFor="let canbinet of cabinetList,let i=index " >
-                                <div style="padding-left: 10px;font-family: MicrosoftYaHei-Bold;font-size: 14px;color: #3A88FF;margin-top: 10px;border-left: 4px solid;margin-left: 6px;">
+                        <ng-container *ngIf="loadingList">
+                        <div class="col-md-12" *ngFor="let canbinet of cabinetList,let i=index " >
+                                <div style="padding-left: 10px;font-family: MicrosoftYaHei-Bold;font-size: 14px;color: #3A88FF;margin-top: 10px;border-left: 4px solid;margin-left: 6px;" (click)="toggleShow()">
                                     第{{canbinet.id}}排机柜  &nbsp;&nbsp;
                                 </div>
+
                                 <div class="col-md-12" *ngIf=" canbinet.children.length==0  " >
                                     <div class="cabinetListBox">
                                         <span>当前机柜数暂时为空！！！</span>
                                     </div>
                                 </div>
+
                                 <div class="col-md-1" style="padding: 0;" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
                                         <!--  -->
                                     <div  class="cabinetListBox" style="font-size: 12px !important;"
@@ -426,8 +428,27 @@
                                     </div>
                                     
                                 </div>
-                
-                        </div>
+                                 <!-- <div  class="col-md-12 cabinetContent" style="display: flex; overflow-x: scroll;padding: 0">
+                                         <div  style="display: flex;flex-flow: column;width:210px;"  >
+                                                <div class="col-md-6 cabinetListBoxContent"  *ngFor="let cabinetDetail of cabinetDetailList,let i =index">
+                                                    <div> </div>
+                                                     <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 25px;cursor: none;">
+                                    
+                                                            <div [class]='cabinetDetail.status?"label-full":"label-empty"' style="justify-content: flex-start; display: flex;align-items: center;">
+                                                                <span>
+                                                                    {{cabinetDetail.id}}
+                                                                </span>
+                                                                <p style="padding-left: 5px;margin:0;white-space: nowrap;" >{{cabinetDetail.name}}</p>
+                                                            </div>
+                                    
+                                                    </div>
+                                               </div>     
+                                        </div>
+                                </div> -->
+                           
+                      
+                          </div>
+                      
                            </ng-container>
                            
                         </div>
@@ -553,15 +574,15 @@
                             </div>     
             </div>
         <div style="display: flex;flex-flow: column;width:210px" >
-        <div class="col-md-6 cabinetListBoxContent"  *ngFor="let cabinetDetail of cabinetDetailList.slice(21),let i =index">
-        <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 20px;cursor: none;">
+            <div class="col-md-6 cabinetListBoxContent"  *ngFor="let cabinetDetail of cabinetDetailList.slice(21),let i =index">
+                 <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 20px;cursor: none;">
            
-            <div [class]='cabinetDetail.status?"label-full":"label-empty"' style="justify-content: flex-start; display: flex;align-items: center;">
-                    <span>{{cabinetDetail.id}}</span>
-                    <p style="padding-left: 5px;margin:0;white-space: nowrap;" >{{cabinetDetail.name}}</p>
-            </div>
+                    <div [class]='cabinetDetail.status?"label-full":"label-empty"' style="justify-content: flex-start; display: flex;align-items: center;">
+                            <span>{{cabinetDetail.id}}</span>
+                            <p style="padding-left: 5px;margin:0;white-space: nowrap;" >{{cabinetDetail.name}}</p>
+                    </div>
         
-        </div>
+                </div>
         </div>   
     <div>
            

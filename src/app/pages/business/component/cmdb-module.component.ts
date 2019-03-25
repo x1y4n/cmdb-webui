@@ -448,7 +448,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    showLayer(name: any, id: any, groupTest: any, dataTest: any, editModuleInsTest: any, moudleTest: any, selOptionsTest: any, selRefTest: any) {
+    showLayer(name: any, id: any, groupTest: any, dataTest: any, editModuleInsTest: any, moudleTest: any, selOptionsTest: any, selRefTest: any,CICode:any) {
         var that = this;
         var mlength = that.modalList.length;
         that.ids.push(id);
@@ -461,12 +461,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             selOptions: selOptionsTest,
             selRef: selRefTest,
             curIndex: 1,
+            CICode:CICode,
         });
         console.log(that.modalList);
         setTimeout(() => {
             layer.open({
                 type: 1,
-                title: name,
+                title: name + ' —— ' + editModuleInsTest.Name,
                 content: $(`#${id}`),
                 area: ['958px', '566px'],
                 shade: 0,
@@ -479,7 +480,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     layer.close(that.wait);
                 },
                 end: function () {
-                    console.log('end layer');
                     //右上角关闭回调
                     that.modalList.splice(mlength, 1);
                     that.ids.splice(that.ids.indexOf(id), 1);
@@ -510,7 +510,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         setTimeout(() => {
             layer.open({
                 type: 1,
-                title: ' ',
+                title: editModuleInsRoleTest.moduleName + ' —— ' + editModuleInsRoleTest['名称'],
                 content: $(`#${id}`),
                 area: ['958px', '566px'],
                 shade: 0,
@@ -2088,7 +2088,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     if (isConfirm) {
                         if (selectPage != undefined && Number(selectPage) != curThis.selectPage) {
                             curThis.selectPage = Number(selectPage);
-                            curThis.getmoduleInstance()
+                            if (curThis.relationshipModule == "999999") {
+                                curThis.getmoduleInstance()
+                            } else {
+                                curThis.sinSelectInstance()
+                            }
                         }
                     } else {
                         curThis.curPage = curP
@@ -2099,7 +2103,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             if (selectPage != undefined && Number(selectPage) != curThis.selectPage) {
                 curThis.selectPage = Number(selectPage);
-                curThis.getmoduleInstance()
+                if (curThis.relationshipModule == "999999") {
+                    curThis.getmoduleInstance()
+                } else {
+                    curThis.sinSelectInstance()
+                }
             }
         }
     }
@@ -2765,7 +2773,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //编辑CI
     async editInstance(ins: any, i: number) {
-        if (this.ids.indexOf(ins.ID) != -1) {
+        if (this.ids.indexOf(ins.ID) != -1) { 
             return;
         }
         this.wait = layer.open({
@@ -2823,7 +2831,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.editModuleIns = editModuleInsTest
         this.selOptions = selOptionsTest
         this.selRef = selRefTest
-        this.showLayer(ins.moduleName, ins.ID, groupTest, dataTest, editModuleInsTest, moudleTest, selOptionsTest, selRefTest)
+        this.showLayer(ins.moduleName, ins.ID, groupTest, dataTest, editModuleInsTest, moudleTest, selOptionsTest, selRefTest,ins.CICode)
     }
 
 

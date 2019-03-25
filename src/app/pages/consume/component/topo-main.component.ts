@@ -423,7 +423,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 };
                 //对机柜名称进行修改，只取最后标识符“-”后边
                 let nameArray =i["名称"].split("-")
+                
                 i.cabinetName = nameArray[nameArray.length-1]
+                i.cabinetName=i.cabinetName.substring(i.cabinetName.length-2)
                 //如果当前所筛选数组长度为0直接将机柜信息push到当前数组中
                 if(self.cabinetList.length ==0){
                     newItem.id = i["机柜编号"].substring(startLength,endLength)

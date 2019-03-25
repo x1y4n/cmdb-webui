@@ -75,9 +75,7 @@ export class reportTableView implements OnInit, OnChanges {
     constructor() {
 
     }
-    // ngOnChanges(changes: SimpleChanges){
-    //    console.log(this.queryType)
-    // }
+  
 
     ngOnInit() {
         this.relationshipModuleName= []
@@ -85,14 +83,7 @@ export class reportTableView implements OnInit, OnChanges {
         this.detailRelationListArray = []
         this.loadingList ="loadingSuccess"
         this.pageHeight = document.documentElement.clientHeight - 80;
-        this.detailRelationListArrayShow=[]
-        //综合查询默认
-        // if(this.type=='comprehensiveSerach'){
-        //     this.selectType=='Equipment_expires'
-        // }
-
-       
-       
+        this.detailRelationListArrayShow=[] 
     }
     ngAfterViewInit(){
        if(this.type =='Device_in_and_out'){
@@ -132,9 +123,10 @@ export class reportTableView implements OnInit, OnChanges {
                     subData.startTime =time[0]
                     subData.endTime =time[1]
                 }else  if(this.queryType=="ma" || this.queryType=="zc" ||this.queryType=="ck"){
-                    // subData.startTime =this.queryTime
+                    //如果查询类型为ma值到期，资产，出库，则起始日期显示
                     subData.startTime=$("#test2").val() 
                     subData.endTime=$("#test3").val()
+
                     if(!!subData.startTime && !!subData.endTime){
                             let time1  =new Date(subData.startTime).getTime(),
                             time2  =new Date(subData.endTime).getTime()
@@ -145,7 +137,7 @@ export class reportTableView implements OnInit, OnChanges {
                     }
 
                 }
-                
+                 //将多余的键给删除
                 delete subData["condition"] 
                 delete subData["value"]
                 delete subData["status"]
@@ -155,8 +147,10 @@ export class reportTableView implements OnInit, OnChanges {
                         //核对查询和设备到期查询
                         subData.queryType =this.queryType
                         if(this.queryType=="rk"){
+                            //将多余的键给删除
                             delete subData["startTime"] 
                             delete subData["endTime"]
+                            //增加新的参数并赋值
                             subData.condition=this.condition
                             subData.value=this.rkValue
                         }
@@ -173,15 +167,7 @@ export class reportTableView implements OnInit, OnChanges {
                         subData.queryType ="" 
                        
                     }
-                    //进行非空过滤
-                    // let subData2={}
-                    // for(let key in subData){
-                    //     if(subData.hasOwnProperty(key) ){
-                    //             if(!subData[key]){
-                    //             delete subData[key] 
-                    //             }
-                    //     }
-                    // }
+                   
                 this.loadingList ="loading"
                 //进行分类查询
                 //如果不为出入库视图
@@ -225,6 +211,7 @@ export class reportTableView implements OnInit, OnChanges {
                                     self.detailRelationListArray.push(newItem)
                                    
                                 }) 
+
                             self.detailRelationListArrayShow = self.detailRelationListArray.slice(0,10)     
                             self.totalNumber =self.detailRelationListArray.length 
                             self.totalPage = Math.ceil(self.totalNumber/self.pageSize)
@@ -268,7 +255,7 @@ export class reportTableView implements OnInit, OnChanges {
                                let flag= self.modueleListArray.filter(subItem=>{
                                    return subItem.ralaModuleName == item
                                })
-
+                               //如果不包含，则将其push到可拖拽table内
                                if(flag.length ==0){
                                 self.InstanceAttribute.push({attributesName:item})
                                
@@ -277,10 +264,13 @@ export class reportTableView implements OnInit, OnChanges {
                             })
                          
                         },'other')
-                        
+                        //保存原始取得数据源
                         self.detailRelationListArray = data.data.resultSet
+                        //进行首次分页切割
                         self.detailRelationListArrayShow = self.detailRelationListArray.slice(0,self.pageSize)
+                        //获取总条数
                         self.totalNumber =self.detailRelationListArray.length 
+                        //获取总页数，向上进1，采用math.ceil
                         self.totalPage = Math.ceil(self.totalNumber/self.pageSize)
                         
                     }else{
@@ -329,10 +319,17 @@ export class reportTableView implements OnInit, OnChanges {
                     if(index>4){
                        self.InstanceAttribute.push({attributesName:item.attributesName})
                     }else{
-                        //根据不同的类型进行筛选
-                        // if(this.queryType=='ma'){
-                        //     //服务器-MA到期告警
-                        // }else if(this.queryType=='')
+                        根据不同的类型进行筛选
+                        if(this.queryType=='ma'){
+                            //服务器-MA到期告警
+
+                        }else if(this.queryType=='rk'){
+                            //入库查询
+
+                        }else if(this.queryType=='jk'){
+                            //健康状态
+
+                        }
                       
                         self.relationshipModuleName.push({ralaModuleName:item.attributesName})
                     }
@@ -563,9 +560,11 @@ export class reportTableView implements OnInit, OnChanges {
     pageChange(val:number){
         this.selectPage = val
         if(val == 1){
+            //分页查询
             this.detailRelationListArrayShow = this.detailRelationListArray.slice(0,this.pageSize)
            
         }else{
+            //进行分页切割
             let prev =(this.pageSize)*(val-1),
             next =((this.pageSize)*val)
             this.detailRelationListArrayShow =[]

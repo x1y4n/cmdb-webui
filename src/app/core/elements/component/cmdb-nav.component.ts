@@ -118,7 +118,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 show: this.isAdmin == '30' ? true : false
             },
             {
-                name: '帮助',
+                name: '帮助（V2.1）',
                 // icon:'fa fa-tv',
                 // link: 'help-main'
                 show: true
