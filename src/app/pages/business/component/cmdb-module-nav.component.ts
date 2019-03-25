@@ -371,6 +371,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
         
         this.flag1 = false
         this.flag2 = false
+        $('#newOrEditModal').modal('show');
         if (ind == 1) {
             //新建
             this.isUseable = ''
@@ -393,7 +394,6 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 "categoryID": '',
                 "parentID": 0,
             }
-
         } else if (ind == 2) {
             //编辑
             this.modelTitle = '编辑'
@@ -557,7 +557,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         swal("保存失败", data['message'], "error")
                     }
                 });
-                window.location.reload();
+                // window.location.reload();
             }
         }
     }

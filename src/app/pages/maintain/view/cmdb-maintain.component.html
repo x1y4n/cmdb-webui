@@ -9,7 +9,7 @@
         </span>
       </div>
       <div *ngIf="isAdmin && selected == 0" style="float: left; height: 30px;  margin-left: 20px; padding-top: 0;">
-        <button type="button" class="new-btn" (click)="resertAdding(1)" data-toggle="modal" data-target="#addMaintainGroupModal">
+        <button type="button" class="new-btn" (click)="resertAdding(1)" >
           新建维护组
         </button>
       </div>
@@ -60,8 +60,7 @@
             {{ navTab }}
           </a>
         </li>
-        <div *ngIf="(isAdmin || isMaintainGroupManager) && (isDetail && selected == 0)" (click)="resertAdding(2)" data-toggle="modal"
-          data-target="#MaintainGroupModal" style="margin-left:85%; color:#2D7AFF; width: 100px; cursor:pointer;">
+        <div *ngIf="(isAdmin || isMaintainGroupManager) && (isDetail && selected == 0)" (click)="resertAdding(2)"  style="margin-left:85%; color:#2D7AFF; width: 100px; cursor:pointer;">
           <img style="padding-right:10px;zoom:30%; " src="../../../../../src/assets/img/lm/weihuzuguanli.png"> 维护组管理
         </div>
       </ul>

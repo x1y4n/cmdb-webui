@@ -181,7 +181,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
   
 
-
+    showCabinetDeitalInfo(){
+        $('#cabinetDeitalInfo').modal('show');
+    }
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
         // console.log(obj);
@@ -801,6 +803,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     this.currentLable.push(obj)
                 }
             }
+            $('#addTopoModal').modal('show');
             
         }
         if(this.selected == 3) {

@@ -566,6 +566,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     }
     n: number;
     memReject(i: number) {
+        $('#myModal').modal('show');
         this.n = i;
     }
 
@@ -626,5 +627,6 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
 
     mulRevokeInstance(mulID: string) {
         this.revokeInstance(mulID)
+        $('#myModal').modal('show');
     }
 }

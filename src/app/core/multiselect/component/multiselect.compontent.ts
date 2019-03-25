@@ -6,7 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { Observable } from 'rxjs/Observable';
 
- //require('../../../../../resource/global/plugins/bootstrap/js/bootstrap.min.js')
+ require('../../../../../resource/global/plugins/bootstrap/js/bootstrap.min.js')
 
 declare var $: any;
 @Component({

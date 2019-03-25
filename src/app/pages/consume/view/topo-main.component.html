@@ -193,7 +193,7 @@
                                              
                                              <div class="deleteTopoDiv" style="text-align:center; display:none;">
                                                  <span><img width="8%" src="../../../../../src/assets/img/ic_create_48px.png" 
-                                                         data-toggle="modal" data-target="#addTopoModal" (click)="resertAdding('2',topoGraph)"/></span>
+                                                          (click)="resertAdding('2',topoGraph)"/></span>
                                                  <span><img width="8%" src="../../../../../src/assets/img/ic_delete_48px.png" (click)="deleteConsumeGraph(topoGraph.consumeGraphID)"/></span>
                                              </div>
                                           
@@ -415,7 +415,7 @@
                                 <div class="col-md-1" style="padding: 0;" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
                                         <!--  -->
                                     <div  class="cabinetListBox" style="font-size: 12px !important;"
-                                    data-toggle="modal" data-target="#cabinetDeitalInfo">
+                                     (click)="showCabinetDeitalInfo()">
 
                                         <div  [class]="computedClass(canbinetInstance['PC所占总U位']) ">
                                                 <!-- <span class="cabinetListLabel">{{i+1}}</span> -->

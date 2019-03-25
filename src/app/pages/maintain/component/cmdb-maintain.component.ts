@@ -470,6 +470,12 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         }
     }
     resertAdding(index: number) {
+        if(index == 1){
+            $('#addMaintainGroupModal').modal('show');
+        }else if(index == 2){
+            $('#MaintainGroupModal').modal('show');
+        }
+        
         this.downOptions = []
         this.isEditGroup = '维护组管理';
         this.selectManagerList = [];

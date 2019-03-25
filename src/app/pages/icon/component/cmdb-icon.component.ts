@@ -108,7 +108,9 @@ export class CmdbIconComponent implements OnInit {
         }
     }
 
-
+    showNewIconUpload(){
+        $('#newIconUpload').modal('show');
+    }
     //获取所有图标组及图标 
     getAllIcon(keyword?: string) {
         if (keyword && keyword != undefined) {
