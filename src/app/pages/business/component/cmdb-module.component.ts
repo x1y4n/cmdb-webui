@@ -448,11 +448,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    showLayer(name: any, id: any, groupTest: any, dataTest: any, editModuleInsTest: any, moudleTest: any, selOptionsTest: any, selRefTest: any,CICode:any) {
+    showLayer(name: any, id: any, groupTest: any, dataTest: any, editModuleInsTest: any, moudleTest: any, selOptionsTest: any, selRefTest: any, CICode: any) {
         var that = this;
         var mlength = that.modalList.length;
         that.ids.push(id);
-        that.modalList.push({
+        var tempmodal ={
             modalId: id,
             allRelaGroup: groupTest,
             data: dataTest,
@@ -461,8 +461,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             selOptions: selOptionsTest,
             selRef: selRefTest,
             curIndex: 1,
-            CICode:CICode,
-        });
+            CICode: CICode,
+        };
+        that.modalList.push(tempmodal);
         console.log(that.modalList);
         setTimeout(() => {
             layer.open({
@@ -478,6 +479,21 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 success: function (layero: any) {
                     layer.setTop(layero);
                     layer.close(that.wait);
+                },
+                cancel:function(index:any){
+                    layer.confirm('是否要保存', {
+                        btn: ['保存', '退出'], //按钮
+                        zIndex: layer.zIndex,
+                        success: function (layero: any) {
+                            layer.setTop(layero);
+                        },
+                    }, function (index:any) {
+                        that.saveInstance(tempmodal, id);
+                        layer.close(index);
+                    }, function () {
+                        layer.close(index);
+                    });
+                    return false; 
                 },
                 end: function () {
                     //右上角关闭回调
@@ -496,7 +512,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         var that = this;
         var slength = that.secondList.length;
         that.ids.push(id);
-        that.secondList.push({
+        let tempmodal = {
             secondId: id,
             allRelaGroup: groupRole,
             nextAttrData: dataRole,
@@ -505,7 +521,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             selTableInfo: selTableInfoRole,
             currIndex: 1,
             allth: that.allTh,
-        });
+        };
+        that.secondList.push(tempmodal);
         console.log(that.secondList);
         setTimeout(() => {
             layer.open({
@@ -521,6 +538,21 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 success: function (layero: any) {
                     layer.setTop(layero);
                     layer.close(that.wait);
+                },
+                cancel:function(index:any){
+                    layer.confirm('是否要保存', {
+                        btn: ['保存', '退出'], //按钮
+                        zIndex: layer.zIndex,
+                        success: function (layero: any) {
+                            layer.setTop(layero);
+                        },
+                    }, function (index:any) {
+                        that.saveInstanceRole(tempmodal, id);
+                        layer.close(index);
+                    }, function () {
+                        layer.close(index);
+                    });
+                    return false; 
                 },
                 end: function () {
                     //右上角关闭回调
@@ -2059,9 +2091,36 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.getModuleRale();
         ind == 1 ? this.relaTabFlag = 1 : this.relaTabFlag = 2, this.editRelaFlag = false, this.editRelaFlag = false, this.relaSelRow = ''
     }
+    // 机柜坐标与u数自动
+    onZBcChange(data: any, ID: any, type: any) {
+        let unum = 0;
+        let v = data.target.value
+        if (v.indexOf('L') != -1 || v.indexOf('R') != -1) {
+            v = v.substring(0, v.length - 1)
+        }
+        if (v.indexOf('-') != -1) {
+            unum = Number(v.split('-')[1]) - Number(v.split('-')[0]) + 1
+        } else {
+            unum = 1;
+        }
+        if (type == 1) {
+            for (let temp of this.modalList) {
+                if (temp.modalId == ID) {
+                    temp.editModuleIns['USHU_197'] = unum;
+                    temp.editModuleIns['SUOZAIJIJUNEIBUZUOBIAO_193'] = 'U' + data.target.value;
+                }
+            }
+        } else if (type == 2) {
+            for (let temp of this.secondList) {
+                if (temp.secondId == ID) {
+                    temp.editModuleInsRole['U数'] = unum;
+                    temp.editModuleInsRole['所在机柜内部坐标'] = 'U' + data.target.value;
+                }
+            }
+        }
 
 
-
+    }
     //模型CI页分页
     pageChange(selectPage: any) {
         let curThis = this
@@ -2620,16 +2679,27 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     // 取消
-    cancelInstance(ind?: number) {
+    cancelInstance(modal?: any, ind?: number) {
+        let that = this;
         if (this.title == '新建') {
             this.NewOrEditModalInstance.dialog('close')
         } else {
             // document.getElementById(String(ind)).parentElement.parentElement.style.display = 'none';
             // $(`#${ind}`).parent().parent().remove();
-            var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
-            layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
-            $(`#${ind}`).css({ display: 'none' });
-
+            layer.confirm('是否要保存', {
+                btn: ['保存', '退出'], //按钮
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                },
+            }, function (index:any) {
+                that.saveInstance(modal, ind);
+                layer.close(index);
+            }, function () {
+                var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
+                layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
+                $(`#${ind}`).css({ display: 'none' });
+            });
         }
     }
 
@@ -2773,7 +2843,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //编辑CI
     async editInstance(ins: any, i: number) {
-        if (this.ids.indexOf(ins.ID) != -1) { 
+        if (this.ids.indexOf(ins.ID) != -1) {
             return;
         }
         this.wait = layer.open({
@@ -2831,7 +2901,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.editModuleIns = editModuleInsTest
         this.selOptions = selOptionsTest
         this.selRef = selRefTest
-        this.showLayer(ins.moduleName, ins.ID, groupTest, dataTest, editModuleInsTest, moudleTest, selOptionsTest, selRefTest,ins.CICode)
+        this.showLayer(ins.moduleName, ins.ID, groupTest, dataTest, editModuleInsTest, moudleTest, selOptionsTest, selRefTest, ins.CICode)
     }
 
 
@@ -3021,7 +3091,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     dataID: string = ''
-    saveInstanceRole(second:any,ind?: number) {
+    saveInstanceRole(second: any, ind?: number) {
         let instanceAttributes: any = {};
         console.log(this.insRefData);
         //首先将实例属性名称转换成实例字段名
@@ -3066,11 +3136,22 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
     }
 
-    cancelInstanceRole(ind?: number) {
-        // $(`#${ind}`).parent().parent().remove();
-        var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
-        layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
-        $(`#${ind}`).css({ display: 'none' });
+    cancelInstanceRole(modal?:any,ind?: number) {
+        let that =this;
+        layer.confirm('是否要保存', {
+            btn: ['保存', '退出'], //按钮
+            zIndex: layer.zIndex,
+            success: function (layero: any) {
+                layer.setTop(layero);
+            },
+        }, function (index:any) {
+            that.saveInstanceRole(modal, ind);
+            layer.close(index);
+        }, function () {
+            var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
+            layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
+            $(`#${ind}`).css({ display: 'none' });
+        });
     }
 
     //得到点进去的CI信息
