@@ -296,7 +296,7 @@ li.nav-bg a.active{
 
 .cabinetListBoxContent{
     padding-left: 5px;
-    width: 200px;
+    width: 100px;
     background: #F2F9FE;
     border: 1px solid #3AA1FF;
     margin-left: 5px;
@@ -315,7 +315,7 @@ li.nav-bg a.active{
     justify-content: flex-start;
     align-items: center;
     margin: 5px;
-    cursor:pointer;
+    /* cursor:pointer; */
     /* padding-left:10px;  */
     font-family: PingFangSC-Semibold;
     font-size: 12px;

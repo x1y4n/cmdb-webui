@@ -403,8 +403,8 @@
                     </div>
                     <div  *ngIf="showContent =='cabinet' ">
                         <ng-container *ngIf="loadingList">
-                        <div class="col-md-12" *ngFor="let canbinet of cabinetList,let i=index " >
-                                <div style="padding-left: 10px;font-family: MicrosoftYaHei-Bold;font-size: 14px;color: #3A88FF;margin-top: 10px;border-left: 4px solid;margin-left: 6px;" (click)="toggleShow()">
+                        <div class="col-md-12" *ngFor="let canbinet of cabinetList,let j=index " >
+                                <div style="padding-left: 10px;font-family: MicrosoftYaHei-Bold;font-size: 14px;color: #3A88FF;margin-top: 10px;border-left: 4px solid;margin-left: 6px;    cursor: pointer;" (click)="toggleShow(j,canbinet)">
                                     第{{canbinet.id}}排机柜  &nbsp;&nbsp;
                                 </div>
 
@@ -414,25 +414,27 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-1" style="padding: 0;" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
-                                        <!--  -->
-                                    <div  class="cabinetListBox" style="font-size: 12px !important;"
-                                     (click)="showCabinetDeitalInfo()">
+                                <!-- <div class="col-md-1" style="padding: 0;" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
+                                      
+                                    <div  class="cabinetListBox" style="font-size: 12px !important;">
 
                                         <div  [class]="computedClass(canbinetInstance['PC所占总U位']) ">
-                                                <!-- <span class="cabinetListLabel">{{i+1}}</span> -->
+                                           
                                                 {{canbinetInstance.cabinetName}}
                                                
                                         </div>
                                        
                                     </div>
                                     
-                                </div>
-                                 <!-- <div  class="col-md-12 cabinetContent" style="display: flex; overflow-x: scroll;padding: 0">
-                                         <div  style="display: flex;flex-flow: column;width:210px;"  >
-                                                <div class="col-md-6 cabinetListBoxContent"  *ngFor="let cabinetDetail of cabinetDetailList,let i =index">
+                                </div> -->
+                                <div  class="col-md-12 cabinetContent" style="display: flex; overflow-x: scroll;padding: 0"  *ngIf="!!cabinetDetailListTwoArray[j+1]">
+                                         <div  style="display: flex;flex-flow: column;width:210px;" *ngFor="let cabinetDetail of cabinetDetailListTwoArray[j+1][0].cabinetList,let i =index"> 
+                                            <span style="    width: 20px;height: 20px;margin-left: 10px;line-height: 20px;text-align: center;">
+                                                {{cabinetDetail.name}}
+                                            </span>
+                                                <div class="col-md-6 cabinetListBoxContent"  *ngFor="let cabinetDetail of cabinetDetail.cabinetDetailList,let i =index">
                                                     <div> </div>
-                                                     <div class="cabinetListBox" style="height:25px;margin: 0;color: rgba(0,0,0,1);line-height: 25px;cursor: none;">
+                                                     <div class="cabinetListBox" style="height:20px;margin: 0;color: rgba(0,0,0,1);line-height: 20px;cursor: none;">
                                     
                                                             <div [class]='cabinetDetail.status?"label-full":"label-empty"' style="justify-content: flex-start; display: flex;align-items: center;">
                                                                 <span>
@@ -444,11 +446,12 @@
                                                     </div>
                                                </div>     
                                         </div>
-                                </div> -->
-                           
-                      
+                                </div>                      
                           </div>
-                      
+                           
+                             
+                         
+                        
                            </ng-container>
                            
                         </div>
@@ -470,7 +473,7 @@
             <div *ngIf="type=='edit'||type=='new'" style="float:right;">
                 <button type="button" id="saveTopology" (click)="saveTopology()"  class="new-btn">保 存</button>
                 <!-- <button type="button" id="saveTopology" (click)="saveTopology()"  class="new-btn">保 存</button> -->
-                <button type="button" (click)="cancelSaveTopology('delete')"  class="cancel-btn">取 消</button>
+                <button type="button" (click)="cancelSaveTopology('delete',consumeGraphType,consumeGraphID)"  class="cancel-btn">取 消</button>
             </div>
         </div>
     </div> 
@@ -483,7 +486,7 @@
         </div>
     </div>
     <ng-container *ngIf="consumeGraphType==1">
-        <refer-relationship [topoName]="topoName" (gobackConumeList)="cancelSaveTopology($event)" [topoGraphSelected]='topoGraphSelected' [selectedOption]="selected" [pageHeight]="pageHeight" [consumeGraphID]="consumeGraphID" [consumeGraphType]="consumeGraphType" >我在组建里面添加了文本内容会出现什么结果</refer-relationship>
+        <refer-relationship [topoName]="topoName" (gobackConumeList)="cancelSaveTopology('delete',consumeGraphType,consumeGraphID)" [topoGraphSelected]='topoGraphSelected' [selectedOption]="selected" [pageHeight]="pageHeight" [consumeGraphID]="consumeGraphID" [consumeGraphType]="consumeGraphType" >我在组建里面添加了文本内容会出现什么结果</refer-relationship>
     </ng-container>  
 </div>
 
@@ -557,7 +560,7 @@
 	</div>
 </div>
 
-<div class="modal fade" id="cabinetDeitalInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+<!-- <div class="modal fade" id="cabinetDeitalInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
    <div class="cabinetDetailInfo" >
                     <div  style="display: flex;flex-flow: column;width:210px;" >
                             <div class="col-md-6 cabinetListBoxContent"  *ngFor="let cabinetDetail of cabinetDetailList.slice(0,21),let i =index">
@@ -587,4 +590,4 @@
     <div>
            
 </div>
-</div>
+</div> -->

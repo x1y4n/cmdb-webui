@@ -110,7 +110,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     currentMachine:string ="";
     reportDetail:string="";
     reportType:string=""
-
+    chosseIndex:number=0
     opt: Array<any> = [
 
         {name: "拓扑", select: true, code: 0},
@@ -124,6 +124,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         // {name:'设备健康状态',type:'Equipment_health_status'},
         // {name:'核对查询',type:'Check_query'}
     ]
+
+    cabinetDetailListTwoArray:Array<any>=[]
 
 
     bgColor: Array<string> = ["#F78459", "#F7BD59", " #59F7C3", " #59E5F7", " #59A8F7", " #5978F7", " #9559F7", "#5959F7"]
@@ -322,6 +324,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             self.topoGraphSelected = {"consumeGraphID":-1,"consumeGraphLink":"","consumeGraphName":"","consumeGraphType":0,"createTime":null,"createUser":"admin","deleted":false,"description":"","groupID":"","instanceObjectJson":"","issued":false,"label":"","modifyTime":null,"modifyUser":"","thumbnailPath":"","topologyJson":""};
         }
         else if(consumeGraphType == 1) {
+
+            //  this.consumeGraphID =-1;
+            // self.topoGraphSelected = {"consumeGraphID":-1,"consumeGraphLink":"","consumeGraphName":"","consumeGraphType":0,"createTime":null,"createUser":"admin","deleted":false,"description":"","groupID":"","instanceObjectJson":"","issued":false,"label":"","modifyTime":null,"modifyUser":"","thumbnailPath":"","topologyJson":""};
             //创建自定义视图
             console.log("crete");
             let url = config.webServer+'consumeGraph/addConsumeGraph.do';
@@ -360,7 +365,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     //获取机房信息
     getMachineRoom(){
+         this.cabinetDetailListTwoArray=[]
         let ngthis = this
+       
         $.ajax({
             type: 'POST',
             async:false,
@@ -471,6 +478,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     //获取机柜详细信息
     getCabinetDetailInfo(moduleID:number,instanceID:number){
+
+
         let subData ={moduleID:moduleID,instanceID:instanceID}
         let self =this
         // self.cabinetDetailList =[]
@@ -484,42 +493,47 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
            i.status = false
            i.name ="空"
         }
-        $.ajax({
+         return new Promise((resolve, reject) => {
+                       
+
+           $.ajax({
             type: 'POST',
             async:false,
             xhrFields:{withCredentials:true},
             url: config.webServer+'instance/getRelationshipedInstance.do',
             data:subData,
             success: function (data:any) {
-              
-
-           
-            let filterList : Array<any> = [] ;
-              for(let i of data.data){
-                  if(i.ralationshipModule =='PC服务器'){
-                    filterList =[...filterList,...i.instance]
-                  }
-              }
-              filterList.map(item=>{
-                  
-                  if( !!item['所在机柜内部坐标'] &&(item['所在机柜内部坐标'].indexOf("-") )!=-1){
-                        let arr =[]
-                        arr = item['所在机柜内部坐标'].substring(1).split("-")
+                 let filterList : Array<any> = [] ;
+                    for(let i of data.data){
+                        if(i.ralationshipModule =='PC服务器'){
+                            filterList =[...filterList,...i.instance]
+                         }
+                         }
+                    filterList.map(item=>{
                         
-                        let startIndex = arr[0]
-                        let endIndex = arr[arr.length-1]
-                       for(let i =startIndex; i<=endIndex;i++){
-                           
-                        self.cabinetDetailList[i].name = !!item['名称'] ? item['名称'] :"名称暂时缺失！"
-                        self.cabinetDetailList[i].status = true
-                       }
-                  }else if(!!item['所在机柜内部坐标']){
-                      
-                      let index =item['所在机柜内部坐标'].substring(1)
-                       self.cabinetDetailList[index].name =!!item['名称'] ? item['名称'] :"名称暂时缺失！"
-                       self.cabinetDetailList[index].status = true
-                  }
-              })
+                        if( !!item['所在机柜内部坐标'] &&(item['所在机柜内部坐标'].indexOf("-") )!=-1){
+                                let arr =[]
+                                arr = item['所在机柜内部坐标'].substring(1).split("-")
+                                
+                                let startIndex = arr[0]
+                                let endIndex = arr[arr.length-1]
+                            for(let i =startIndex; i<=endIndex;i++){
+                                
+                                self.cabinetDetailList[i-1].name = !!item['名称'] ? item['名称'] :"名称暂时缺失！"
+                                self.cabinetDetailList[i-1].status = true
+                            }
+                        }else if(!!item['所在机柜内部坐标']){
+                            
+                            let index =item['所在机柜内部坐标'].substring(1)
+                            self.cabinetDetailList[index-1].name =!!item['名称'] ? item['名称'] :"名称暂时缺失！"
+                            self.cabinetDetailList[index-1].status = true
+                        }
+                    })
+                    // console.log('\n\n------ begin:  ------')
+                    // console.log(self.cabinetDetailList)
+                    // console.log('------ end:  ------\n\n')
+                   
+                  resolve( JSON.stringify(self.cabinetDetailList))
               
             },
             complete: function() {
@@ -527,12 +541,15 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             },
             dataType: 'json'
         });
+
+                    })
+        
+     
     }
 
     //
     gobackMachine(){
         console.log("返回机房列表")
-        
         if(this.showContent =="machine"){
         this.selected = 1;
         this.selectedtopoType = 0;
@@ -734,14 +751,14 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     //取消保存
-    cancelSaveTopology(e?: any){
+    cancelSaveTopology(e?: any,consumeGraphType:number,consumeGraphID:number,){
         // console.log(this.consumeGraphID);
         // console.log(this.topoName);
         var regex = /^[a-z0-9A-Z_\u4e00-\u9fa5]+$/;
         var isright= regex.test(this.topoName);
         // console.log(isright);
         
-        if(e =='delete' && this.consumeGraphID!=-1){
+        if(e =='delete' && this.consumeGraphID!=-1 && consumeGraphType==0){
             if(isright == false){
                 $.ajax({
                     type: 'POST',
@@ -759,6 +776,21 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     }
                 })
             }
+        }else if(consumeGraphType==1 &&consumeGraphID!=-1){
+            //自定义消费
+            //执行删除
+            let flag =false
+            for(let i in this.topoGraphSelected){
+
+            }
+             
+
+
+
+
+            console.log('\n\n------ begin:  ------')
+            console.log('自定义删除')
+            console.log('------ end:  ------\n\n')
         }
        
         this.type = 'small';
@@ -776,6 +808,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             // this.getConsumeGraphList();
             this.getConsumeGraphListByType(this.selected,this.selectedtopoType);
         }
+
         
     }
 
@@ -1153,6 +1186,46 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     getBack(type:string){
         this.reportDetail=type
+    }
+
+   
+    //机柜详情展示
+    async toggleShow(index:number,cabinet:object){
+        this.chosseIndex =index+1
+        if(!!this.cabinetDetailListTwoArray[index+1]){
+            //当前机柜内存在则不做请求
+        }else{
+            //进行请求
+            this.cabinetDetailListTwoArray[index+1]=[
+                 {
+                    cabinetIndex:index+1,
+                    //机柜数组
+                    cabinetList:[]
+                 }  
+            ]
+                 
+
+            for(let canbinetInstance of cabinet.children){
+               
+                
+                let detaiInfoItem={
+                    name:'',
+                    cabinetDetailList:[]
+                }
+           let list =  await this.getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)
+                //    console.log(JSON.parse(list))
+                    //机柜名称
+                    detaiInfoItem.name =canbinetInstance.cabinetName
+                    detaiInfoItem.cabinetDetailList = JSON.parse(list)
+                    this.cabinetDetailListTwoArray[index+1][0].cabinetList.push(detaiInfoItem)
+                    // console.log('执行')
+                      
+            }
+
+            console.log( this.cabinetDetailListTwoArray)
+
+
+        }
     }
   
 }
