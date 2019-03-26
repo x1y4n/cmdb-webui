@@ -1113,7 +1113,30 @@
                       <span *ngSwitchCase="'基础属性'"
                         [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '722px ' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                         style="float:left">
-                        <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
+                        <span *ngIf="row.attributesName == '所在机柜内部坐标'" style="width: 365px;float:left;margin:6px">
+                          <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'>
+                            <span *ngIf='row.isRequired ' style="width:15px;color:red">*</span>
+                            <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span>
+                            {{row.attributesName}}:
+                          </span>
+                          <input class="form-control input-inline input-ins-right"
+                            [value]="modal.editModuleIns[row.instanceColumnName].substring(1,modal.editModuleIns[row.instanceColumnName].length)"
+                            maxlength="12" type='text' [name]="row.attributesName" style="padding-left: 25px;"
+                            (change)="onZBcChange($event,modal.modalId,1)" />
+                          <span style="margin-left: -210px">U</span>
+                        </span>
+                        <span *ngIf="row.attributesName == 'U数'" style="width: 365px;float:left;margin:6px">
+                          <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'>
+                            <span *ngIf='row.isRequired ' style="width:15px;color:red">*</span>
+                            <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span>
+                            {{row.attributesName}}:
+                          </span>
+                          <input #text disabled class="form-control input-inline input-ins-right"
+                            [(ngModel)]='modal.editModuleIns[row.instanceColumnName]' maxlength="12" type='text'
+                            [name]="row.attributesName" />
+                        </span>
+                        <span *ngIf="row.attributesName != '所在机柜内部坐标' && row.attributesName != 'U数'" class="input-group" style="margin:6px"
+                          [ngSwitch]="row.attributesType">
                           <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'>
                             <span *ngIf='row.isRequired ' style="width:15px;color:red">*</span>
                             <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span>
@@ -1352,7 +1375,7 @@
       <div style="text-align:right;padding-right:20px;padding-top:10px;">
         <button type="submit" value="Submit" class="new-btn" (click)='saveInstance(modal,modal.modalId) '
           style="width:4%;"> 保存 </button>
-        <button type="button" class="cancel-btn " (click)='cancelInstance(modal.modalId) ' style="width:4%;">
+        <button type="button" class="cancel-btn " (click)='cancelInstance(modal,modal.modalId) ' style="width:4%;">
           取消 </button>
         <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance(modal)'
           style="width:4%;background-color:red;">
@@ -1396,7 +1419,21 @@
                       <ng-container [ngSwitch]="row.attributesGroupName">
                         <div class="attr-div" *ngSwitchCase="'基础属性'"
                           [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
-                          <span
+                          <span *ngIf="row.attributesName == '所在机柜内部坐标'" style="width: 365px;float:left;margin:6px">
+                            <span *ngIf='row.isRequired'
+                              class="input-group-addon input-inline input-left-span ant-form-item-required"
+                              [title]='row.attributesName'>
+                              {{row.attributesName}} :</span>
+                            <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span"
+                              [title]='row.attributesName'> {{row.attributesName}}:</span>
+
+                            <input class="form-control input-inline input-ins-right"
+                              [value]="second.editModuleInsRole[row.attributesName].substring(1,second.editModuleInsRole[row.attributesName].length)"
+                              maxlength="12" type='text' [name]="row.attributesName" style="padding-left: 25px;"
+                              (change)="onZBcChange($event,second.secondId,2)" />
+                            <span style="margin-left: -210px">U</span>
+                          </span>
+                          <span *ngIf="row.attributesName != '所在机柜内部坐标'"
                             [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                             style="float:left">
                             <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
@@ -1418,7 +1455,7 @@
                                                           
                                                     </ng-container> -->
                               <input class="form-control input-inline input-ins-right"
-                              [disabled]="row.instanceColumnName=='CICode'"  
+                                [disabled]="row.instanceColumnName=='CICode'"
                                 [(ngModel)]='second.editModuleInsRole[row.attributesName]' maxlength="12"
                                 *ngSwitchCase="'STRING'" type='text' [name]="row.attributesName" />
                               <input #text class="form-control input-inline input-ins-right"
@@ -1439,6 +1476,7 @@
                                 type='text' [name]="row.attributesName" />
 
                               <input #text class="form-control input-inline input-ins-right"
+                                [disabled]="row.attributesName=='U数'"
                                 [(ngModel)]='second.editModuleInsRole[row.attributesName]' maxlength="12"
                                 *ngSwitchCase="'OPTION'" (focus)="validInsFlag=''" (blur)="validateIns(row,text.value)"
                                 type='text' [name]="row.attributesName" />
@@ -1643,7 +1681,7 @@
       <div style="text-align:right;padding-right:20px;padding-top:10px;">
         <button type="submit" style="width:4%;" value="Submit" class="new-btn"
           (click)='saveInstanceRole(second,second.secondId) '> 保存 </button>
-        <button type="button" style="width:4%;" class="cancel-btn " (click)='cancelInstanceRole(second.secondId) '> 取消
+        <button type="button" style="width:4%;" class="cancel-btn " (click)='cancelInstanceRole(second,second.secondId) '> 取消
         </button>
       </div>
     </div>

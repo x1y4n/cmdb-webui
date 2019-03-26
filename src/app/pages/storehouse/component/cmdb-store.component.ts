@@ -13,6 +13,7 @@ import { MultiselectComponent } from '../../../core/multiselect/component/multis
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
 import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
 import { CmdbAuthorityTableComponent } from '../../../core/table/component/cmdb-authority-table.component'
+import { async } from 'q';
 // import {
 //     trigger,
 //     state,
@@ -65,6 +66,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     categoryName: string;
     categoryID: string;
 
+
+    // 弹窗列表
+    modalList: any[] = [];
     //获取第一个moduleID
     firstMID: string = ''
 
@@ -183,8 +187,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 // 这里处理页面变化时的操作
                 this.width = (document.documentElement.clientWidth - 225) * 0.15
             });
-        
-        setTimeout(function() {
+
+        setTimeout(function () {
             that.showDetailInSourceManager = that.CmdbService.initDialog($("#showDetailInSourceManager"), that)
         }, 300)
     }
@@ -305,7 +309,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     attributesName: '标签'
                 }
                 this.allRow.splice(1, 0, obj)
-                
+
             } else {
 
             }
@@ -458,57 +462,26 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.getData()
 
     }
-
-    modalList: any[] = [];
-    showLayer(name: any, id: any, groupTest: any, insAttrTest: any, attrTest: any, InsRelaTest: any, timelineTest: any) {
-
-        this.modalList.push({
-            modalId: id,
-            allRelaGroup: groupTest,
-            insAttrData: insAttrTest,
-            attrData: attrTest,
-            InsRela: InsRelaTest,
-            timelineData: timelineTest,
-            curIndex: 1
-        })
-        setTimeout(() => {
-            var that = this;
-            layer.open({
-                type: 1,
-                title: name,
-                area: ['958px', '566px'],
-                shade: 0,
-                maxmin: true,
-                moveOut: true,
-                offset: 'auto',
-                content: $(`#${id}`),
-
-                // btn: ['继续弹出', '全部关闭'], 
-                yes: function () {
-                    $(that).click();
-                },
-                btn2: function () {
-                    // layer.closeAll();
-                },
-
-                zIndex: layer.zIndex,
-                success: function (layero: any) {
-                    layer.setTop(layero);
-                }
-            });
-        })
-    }
-
-
-
     //点进去
     //第一次双击row子发送的id ModuleInstanceID ModuleName
-
+    wait: any;
+    ids: any[] = [];
+    // isMaintain: any;
     showDetail(row: any) {
+        if (this.ids.indexOf(row.ModuleInstanceID) != -1) {
+            return;
+        }
+        this.wait = layer.open({
+            type: 3,
+            zIndex: layer.zIndex,
+            success: function (layero: any) {
+                layer.setTop(layero);
+            },
+        });
         this.ind = 0
         this.newModInsFlag = 1
         this.selRow = row
-        this.isMaintain = row.isUsable
+        // this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
         this.insUseable = row['MaintainGroupID'] == null ? false : true;
         this.title = row.ModuleName;
@@ -517,7 +490,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             attrData: '',
             InsRela: '',
             timelineData: '',
-            timelineDatas:'',
+            timelineDatas: '',
             allRelaGroup: '',
         };
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=99999&pageNum=1&instanceID=' + row.ModuleInstanceID;
@@ -533,21 +506,75 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineDatas'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
-                this.saveName.push(this.selRowName); 
- // $('#rowDetail').modal('show');
-                this.showDetailInSourceManager.dialog("option", "title", row.ModuleName).dialog("open")
+                this.saveName.push(this.selRowName);
+                // $('#rowDetail').modal('show');
+                // this.showDetailInSourceManager.dialog("option", "title", row.ModuleName).dialog("open")
             }
         });
+        setTimeout(() => {
+            this.showLayer(row);
+        }, 1500);
+
     }
 
-    isMaintain: any;
+    // 弹窗
+    showLayer(row: any) {
+        let that = this;
+        var mlength = that.modalList.length;
+        that.ids.push(row.ModuleInstanceID);
+        that.modalList.push({
+            modalId: row.ModuleInstanceID,
+            allRelaGroup: that.allRelaGroup,
+            title: row.ModuleName,
+            isUseable: that.isUseable,
+            insUseable: row['MaintainGroupID'] == null ? false : true,
+            attrGroup: that.attrGroup,
+            insAttrData: that.insAttrData,
+            attrData: that.attrData,
+            InsRela: that.InsRela,
+            newModInsFlag: 1,
+            isFade: true,
+            selRow: row,
+            mainMDiv: false,
+            mainMGroup: [],
+            selMainID: '',
+            timelineData: that.timelineData,
+            ind: 0,
+        });
+        console.log(that.modalList);
+        setTimeout(() => {
+            layer.open({
+                type: 1,
+                title: row.ModuleName,
+                content: $(`#${row.ModuleInstanceID}`),
+                area: ['1250px', '750px'],
+                shade: 0,
+                maxmin: true,
+                moveOut: true,
+                offset: 'auto',
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                    layer.close(that.wait);
+                },
+                end: function () {
+                    //右上角关闭回调
+                    that.modalList.splice(mlength, 1);
+                    that.ids.splice(that.ids.indexOf(row.ModuleInstanceID), 1);
+                    // layero.css({display:'none'})
+                    // layer.close(index); 
+                    //return false 开启该代码可禁止点击该按钮关闭
+                },
+            });
+        }, 500);
 
+    }
     //从第二次开始 row private_ralationshipModuleID 名称
     showDetails(row: any) {
         this.newModInsFlag = 1
         this.ind += 1
         this.insAttrData = row
-        this.isMaintain = row.isUsable
+        // this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
         this.saveAllResult[this.ind] = {
             insAttrData: '',
@@ -564,8 +591,62 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.getAllRelaGroup(row.private_ralationshipModuleID)
         this.getInsRela(row.private_ralationshipModuleID, row.private_id)
         this.getTimeLineData(row.private_ralationshipModuleID, row.private_id)
+        setTimeout(() => {
+            this.showLayer1(row);
+        }, 1500);
     }
+    // 弹窗
+    showLayer1(row: any) {
+        let that = this;
+        var mlength = that.modalList.length;
+        that.ids.push(row.private_id);
+        that.modalList.push({
+            modalId: row.private_id,
+            allRelaGroup: that.allRelaGroup,
+            title: row['名称'],
+            isUseable: that.isUseable,
+            insUseable: false ,
+            attrGroup: that.attrGroup,
+            insAttrData: that.insAttrData,
+            attrData: that.attrData,
+            InsRela: that.InsRela,
+            newModInsFlag: 1,
+            isFade: true,
+            selRow: row,
+            mainMDiv: false,
+            mainMGroup: [],
+            selMainID: '',
+            timelineData: that.timelineData,
+            ind: 1,
+        });
+        console.log(that.modalList);
+        setTimeout(() => {
+            layer.open({
+                type: 1,
+                title: row['名称'],
+                content: $(`#${row.private_id}`),
+                area: ['1250px', '750px'],
+                shade: 0,
+                maxmin: true,
+                moveOut: true,
+                offset: 'auto',
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                    layer.close(that.wait);
+                },
+                end: function () {
+                    //右上角关闭回调
+                    that.modalList.splice(mlength, 1);
+                    that.ids.splice(that.ids.indexOf(row.private_id), 1);
+                    // layero.css({display:'none'})
+                    // layer.close(index); 
+                    //return false 开启该代码可禁止点击该按钮关闭
+                },
+            });
+        }, 500);
 
+    }
     //获取模型下数据
     getAttrData(moduleID: any) {
         let arr = this.saveAllResult
@@ -640,7 +721,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //获取时间轴数据
     getTimeLineData(moduleID: string, instanceID: string) {
-        
+
         let ind = this.ind
         let arr = this.saveAllResult
         let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
@@ -655,7 +736,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     // console.log(fit)
 
                     if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
-                        const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系")+1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系")+1), 'time': item.time }
+                        const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time }
                         curThis.timelineData.push(L)
                     } else {
                         const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': item.description.substring(item.description.indexOf("[") + 1, item.description.indexOf("]由")), 'oldData': item.description.substring(item.description.indexOf("由[") + 2, item.description.indexOf("]改")), 'newData': item.description.substring(item.description.indexOf("为[") + 2, item.description.indexOf("]，")), 'time': item.time }
@@ -665,9 +746,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
                 })
 
-                console.log(curThis.timelineData);
 
-                
+
                 arr[ind]['timelineDatas'] = this.timelineDatas
                 arr[ind]['timelineData'] = curThis.timelineData
                 this.saveAllResult = arr
@@ -677,13 +757,11 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         })
         var b = 'admin 删除关系'
         var c = 'admin 删除与D1的存放在关系'
-        const sub = b.substring(b.indexOf(" "), b.indexOf("系")+1).trim()
-        const sc = c.substring(c.indexOf("与") , c.indexOf("系")+1)
+        const sub = b.substring(b.indexOf(" "), b.indexOf("系") + 1).trim()
+        const sc = c.substring(c.indexOf("与"), c.indexOf("系") + 1)
 
 
-        console.log("截取")
-        console.log(sub)
-        console.log(sc)
+
     }
 
 
@@ -735,23 +813,22 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
     //点进详情页时候认领
-    maintain() {
+    maintain(modal: any) {
         let url = 'warehouse/setMaintainGroup.do?'
-        let params = 'instanceID=' + this.selRow.InstanceID
+        let params = 'instanceID=' + modal.selRow.InstanceID
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             if (data['code'] == '000000') {
                 swal("认领成功", "", "success");
                 this.getData()
-                this.selRow.InstanceID = ''
-                $('#rowDetail').modal('hide')
+                // $('#rowDetail').modal('hide')
             } else if (data['code'] == '000002') {
                 //如果该人属于多个维护组 发请求得到该人所属组信息供选择
                 //先显示隐藏的div
-                this.mainMDiv = true
+                modal.mainMDiv = true
                 let url2 = 'maintainGroupMember/getMaintainGroup.do'
                 this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
                     if (data['code'] == '000000') {
-                        this.mainMGroup = data['data']
+                        modal.mainMGroup = data['data']
                     }
                 })
             } else {
@@ -762,21 +839,21 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     appSystemID: number;
     //选择所属的维护圈子
-    chooseGroup(id: string, appId: number, len: number) {
-        this.selMainID = id;
+    chooseGroup(modal: any, id: string, appId: number, len: number) {
+        modal.selMainID = id;
         this.appSystemID = appId;
-        if(len == 0 || len == -1) {
+        if (len == 0 || len == -1) {
             let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id + "&appSystemID=" + this.appSystemID
-            let params = 'instanceID=' + this.selRow.InstanceID
+            let params = 'instanceID=' + modal.selRow.InstanceID
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     swal("认领成功", "", "success");
                     //提醒父组件重新发请求获取数据
-                    this.mainMDiv = false
-                    this.selRow.InstanceID = ''
-                    this.selMainID = ''
+                    modal.mainMDiv = false
+                    // this.selRow.InstanceID = ''
+                    // this.selMainID = ''
                     this.getData()
-                    $('#rowDetail').modal('hide')
+                    // $('#rowDetail').modal('hide')
                 } else {
                     swal("认领失败", data.message, "error");
                 }
@@ -787,23 +864,23 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     ngOnChanges() {
         this.getTree()
         this.getData()
-        
+
     }
 
     isFade: boolean = true
-    fadeShow() {
-        this.isFade = !this.isFade;
+    fadeShow(modal: any) {
+        modal.isFade = !modal.isFade;
     }
 
     relationID(e: any) {
-        
+
         this.ralationshipID = Number(e)
-     }
+    }
 
     //  exportList(event: any) {
     //     console.log("hehehehehehe")
     //  }
-     exportList() {
+    exportList() {
         if (this.curModuleName !== "") {
             var _this = this
             // swal({
@@ -840,25 +917,25 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 content: $(`#checkcheck`),
                 btn: ['导出全部', '导出当前页'],
                 btnAlign: 'c',
-                yes: function(){
+                yes: function () {
                     layer.closeAll();
                     _this.exportLoading = 1
                     _this.resposeExportInstance("all")
                 },
-                btn2: function(){
+                btn2: function () {
                     layer.closeAll();
                     _this.exportLoading = 1
                     _this.resposeExportInstance("sec")
                 },
-                end: function(){
-                    $('#checkcheck').css({display:'none'})
+                end: function () {
+                    $('#checkcheck').css({ display: 'none' })
                 },
                 zIndex: layer.zIndex,
-                success: function(layero:any){
-                  layer.setTop(layero);
+                success: function (layero: any) {
+                    layer.setTop(layero);
                 }
-              });
-            
+            });
+
         } else {
             toastr["warning"]("当前模型无实例");
         }
@@ -868,7 +945,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         var _this = this
         var url = config.webServer + "instance/exportInstance.do";
         let order = this.filterCol && this.filterCol['filter'] || ''
-        let orderBy = this.filterCol && this.filterCol['name'] || ''        
+        let orderBy = this.filterCol && this.filterCol['name'] || ''
         var data = "keyword=" + this.keywords + "&moduleID=" + this.tabInfos + "&orderBy=" + orderBy + "&order=" + order + "&advancedSearch=" + this.advancedSearch + "&maintain=" + this.maintian + "&ralationshipID=" + this.ralationshipID;
         if (allOrCurrent !== "all") {
             data += "&pageNum=" + this.selectPage + "&pageSize=18";

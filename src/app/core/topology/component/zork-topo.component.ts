@@ -58,13 +58,12 @@ export class ZorkTopoComponent implements OnInit {
     ngOnChanges(changes: SimpleChanges) {
         this.addParamsObj();
         console.log("onchange")
+        $('.symmetryautoLayout').click();
     }
 
     ngAfterViewInit() {
         this.addParamsObj()
         console.log("afterViewInit");
-        
-            
     }
 
     // clearParasObj() {
@@ -88,6 +87,7 @@ export class ZorkTopoComponent implements OnInit {
 
     addParamsObj() {
         if (document.getElementById(this.id) != null) {
+            
             let element = document.getElementById(this.id)
             let childNodes = element.childNodes
             if (childNodes != null && childNodes.length > 0) {

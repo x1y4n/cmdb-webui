@@ -40,7 +40,7 @@ export class AppComponent implements OnInit {
 
     ngOnInit() {
         // let user = new cookie().getCookieValue("userName");
-         // if (user != '') {
+        // if (user != '') {
         //     this.display = '';
         //     this.showLogin = false;
         // } else {
@@ -48,8 +48,10 @@ export class AppComponent implements OnInit {
         //     this.showLogin = true;
 
         console.log(window.location.href)
-        
-        if( window.location.href.indexOf('?')>0){
+        console.log(new cookie().getCookieValue("userName"));
+        console.log(new cookie().getCookieValue("loginpass"));
+        console.log(new cookie().getCookieValue("remember"));
+        if (window.location.href.indexOf('?') > 0) {
             let location: any = window.location.href.split('?')[1].split('&');
             this.userName = location[0].split("=")[1];
             this.flag = location[1].split("=")[1];
@@ -57,32 +59,30 @@ export class AppComponent implements OnInit {
             console.log(this.userName)
             console.log(this.flag)
 
-            if(!this.flag){
-                this.router.navigate(['/login']) 
-            }else{
-                this.setlogin();
+            if (!this.flag) {
+                this.router.navigate(['/login'])
+            } else {
+                let url = "user/login.do";
+                url += "?username=" + this.userName + '&flag=' + this.flag
+                this.setlogin(url, 2);
             }
-        }else{
-            console.log("登录")
-            this.router.navigate(['/login'])
-        }
-       
+        } else {
+            let rem = new cookie().getCookieValue("remember");
+            if (rem == true || rem == "true") {
+                let user = new cookie().getCookieValue("userName");
+                let pass = new cookie().getCookieValue("loginpass");
+                if (user != '' && pass != '') {
+                    let url = "user/login.do";
+                    url += "?username=" + user + "&password=" + new md5().hex_md5(new Base64().decode(pass)) + '&pwd=' + pass
+                    this.setlogin(url, 1);
+                }
+            } else {
+                this.router.navigate(['/login'])
+            }
 
-        // if (location) {  
-            // this.userName = location[0].split("=")[1];
-            // this.flag = location[1].split("=")[1];
-            // if (!this.flag) {
-            //     this.router.navigate(['/login']) 
-            // } else {
-            //     this.setlogin();
-            // }
-        // }
-        // }
+        }
     }
-    setlogin() {
-        let url = "user/login.do";
-        url += "?username=" + this.userName  + '&flag=' + this.flag
-        
+    setlogin(url: any, type: any) {
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
                 let d = data["data"];
@@ -92,20 +92,25 @@ export class AppComponent implements OnInit {
                 new cookie().setCookie("img", d["imagePath"], 30, "/");
                 new cookie().setCookie("trueName", d["username"], 30, "/");
                 //获取是否为管理员身份 存进cookies                
-                let url = 'maintainGroup/checkAdmin.do'
-                this.service.getDataByFullUrl(url).subscribe(data => {
+                let url2 = 'maintainGroup/checkAdmin.do'
+                this.service.getDataByFullUrl(url2).subscribe(data => {
                     if (data.code == '000000') {
                         if (data.data["isAdmin"] == 30) {
                             data.data["isAdmin"] = 30
                         }
                         new cookie().setCookie("isAdmin", data.data["isAdmin"], 30, "/");
                         //跳转 超级管理员到首页 其他人到维护 30 系统管理20 普通10
-                        if (data.data["isAdmin"] == '30') {
-                            let link = ['/main/front-page'];
-                            this.router.navigate(link);
+                        if (type == 1) {
+                                let link = window.location.href.split('#')[1];
+                                this.router.navigate([link]);
                         } else {
-                            let link = ['/main/maintain'];
-                            this.router.navigate(link);
+                            if (data.data["isAdmin"] == '30') {
+                                let link = ['/main/front-page'];
+                                this.router.navigate(link);
+                            } else {
+                                let link = ['/main/maintain'];
+                                this.router.navigate(link);
+                            }
                         }
                     }
                 })
