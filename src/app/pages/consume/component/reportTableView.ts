@@ -107,9 +107,9 @@ export class reportTableView implements OnInit, OnChanges {
                 self.relationshipModuleName=[]
                 self.fixedColumnIndex =[]
                 self.modueleListArray=[]
-                this.selectPage =1
-                this.totalNumber =0
-                this.totalNumber=0
+                self.selectPage =1
+                self.totalNumber =0
+                self.totalPage=0
 
                 let subData ={
                     queryType:'',
@@ -222,8 +222,9 @@ export class reportTableView implements OnInit, OnChanges {
                    
                     }else{
                         self.loadingList="loadingSuccess"
-                        self.totalNumber=0
-                        self.totalPage =0
+                        // self.selectPage =1
+                        self.totalNumber =0
+                        self.totalPage=0
                         toastr["warning"](data.message);
                     }
                     
