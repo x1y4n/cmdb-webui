@@ -184,7 +184,11 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
   
 
     showCabinetDeitalInfo(){
-        $('#cabinetDeitalInfo').modal('show');
+        
+        //    setTimeout(()=>{
+        //         $('#cabinetDeitalInfo').modal('show');
+        //    },200)
+       
     }
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
@@ -481,7 +485,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     //获取机柜详细信息
     getCabinetDetailInfo(moduleID:number,instanceID:number){
 
-
+      
         let subData ={moduleID:moduleID,instanceID:instanceID}
         let self =this
         // self.cabinetDetailList =[]
@@ -573,13 +577,18 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
 
     computedClass(data:number){
-        let num= (data/42).toFixed(2) * 100;
-        if( num>=0 && num <50){
-            return "Boxgreen"
-        }else if(num >=50 && num<=80){
-            return "Boxyellow"
-        }else{
+        // let num= (data/42).toFixed(2) * 100;
+        // if( num>=0 && num <50){
+        //     return "Boxgreen"
+        // }else if(num >=50 && num<=80){
+        //     return "Boxyellow"
+        // }else{
+        //     return "Boxred"
+        // }
+        if(data>23){
             return "Boxred"
+        }else{
+           return "Boxgreen" 
         }
     }
 
@@ -1240,9 +1249,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     cabinetList:[]
                  }  
             ]
-                 
 
-            for(let canbinetInstance of cabinet.children){
+        //  await this.showCabinetDeitalInfo()
+        for(let canbinetInstance of cabinet.children){
                
                 
                 let detaiInfoItem={
@@ -1259,6 +1268,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                       
             }
 
+
+        //  $('#cabinetDeitalInfo').modal('hide');
             console.log( this.cabinetDetailListTwoArray)
 
 
