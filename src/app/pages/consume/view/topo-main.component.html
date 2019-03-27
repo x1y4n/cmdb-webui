@@ -414,7 +414,8 @@
                                     </div>
                                 </div>
 
-                                <!-- <div class="col-md-1" style="padding: 0;" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
+                        <ng-container *ngIf="!cabinetDetailListTwoArray[j+1]">
+                                    <div class="col-md-1" style="padding: 0;" *ngFor="let canbinetInstance of canbinet.children,let i=index "    (click)="getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)" >
                                       
                                     <div  class="cabinetListBox" style="font-size: 12px !important;">
 
@@ -426,17 +427,19 @@
                                        
                                     </div>
                                     
-                                </div> -->
+                                </div>
+                        </ng-container>
+                        
                                 <div  class="col-md-12 cabinetContent" style="display: flex; overflow-x: scroll;padding: 0"  *ngIf="!!cabinetDetailListTwoArray[j+1]">
                                          <div  style="display: flex;flex-flow: column;width:210px;" *ngFor="let cabinetDetail of cabinetDetailListTwoArray[j+1][0].cabinetList,let i =index"> 
-                                            <span style="    width: 20px;height: 20px;margin-left: 10px;line-height: 20px;text-align: center;">
+                                            <span class="Boxyellow" style="width: 100px;height: 20px;margin-left: 5px;margin-top: 5px;" >
                                                 {{cabinetDetail.name}}
                                             </span>
                                                 <div class="col-md-6 cabinetListBoxContent"  *ngFor="let cabinetDetail of cabinetDetail.cabinetDetailList,let i =index">
                                                     <div> </div>
-                                                     <div class="cabinetListBox" style="height:20px;margin: 0;color: rgba(0,0,0,1);line-height: 20px;cursor: none;">
+                                                     <div class="cabinetListBox" style="height:20px;margin: 0;line-height: 20px;cursor: none;">
                                     
-                                                            <div [class]='cabinetDetail.status?"label-full":"label-empty"' style="justify-content: flex-start; display: flex;align-items: center;">
+                                                            <div [class]="cabinetDetail.className "style="justify-content: flex-start; display: flex;align-items: center;">
                                                                 <span>
                                                                     {{cabinetDetail.id}}
                                                                 </span>

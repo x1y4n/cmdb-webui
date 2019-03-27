@@ -154,7 +154,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.pageHeight = document.documentElement.clientHeight - 80;
         console.log("oninit");
         for(let j=1;j<=42;j++){
-            let newItem ={"statsu":false,name:'空',id:''}
+            let newItem ={"statsu":false,name:'空',id:'',className:"label-empty"}
             newItem.id = j
             this.cabinetDetailList.unshift(newItem)
         }
@@ -347,6 +347,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                         //传回id,展开视图
                         console.log(data.data);
                         self.showTopoDetail(data.data);
+                        //重新查询
+                        self.getConsumeGraphListByType(self.selected,self.selectedtopoType);
                       ;
                         
                                             
@@ -432,7 +434,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 let nameArray =i["名称"].split("-")
                 
                 i.cabinetName = nameArray[nameArray.length-1]
-                i.cabinetName=i.cabinetName.substring(i.cabinetName.length-2)
+                // i.cabinetName=i.cabinetName.substring(i.cabinetName.length-2)
                 //如果当前所筛选数组长度为0直接将机柜信息push到当前数组中
                 if(self.cabinetList.length ==0){
                     newItem.id = i["机柜编号"].substring(startLength,endLength)
@@ -491,7 +493,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         // }
         for(let i of  self.cabinetDetailList){
            i.status = false
-           i.name ="空"
+           i.name ="空",
+           i.className="label-empty"
         }
          return new Promise((resolve, reject) => {
                        
@@ -518,20 +521,24 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                                 let startIndex = arr[0]
                                 let endIndex = arr[arr.length-1]
                             for(let i =startIndex; i<=endIndex;i++){
-                                
-                                self.cabinetDetailList[i-1].name = !!item['名称'] ? item['名称'] :"名称暂时缺失！"
-                                self.cabinetDetailList[i-1].status = true
+                               
+                                self.cabinetDetailList[41-(i-1)].name = !!item['名称'] ? item['名称'] :"名称暂时缺失！"
+                                self.cabinetDetailList[41-(i-1)].status = true
+                                 if(endIndex-startIndex>2){
+                                   self.cabinetDetailList[41-(i-1)].className = "label-continuity4"
+                                }else{
+                                     self.cabinetDetailList[41-(i-1)].className = "label-continuity2"
+                                }
+                               
                             }
                         }else if(!!item['所在机柜内部坐标']){
                             
                             let index =item['所在机柜内部坐标'].substring(1)
-                            self.cabinetDetailList[index-1].name =!!item['名称'] ? item['名称'] :"名称暂时缺失！"
-                            self.cabinetDetailList[index-1].status = true
+                            self.cabinetDetailList[41-(index-1)].name =!!item['名称'] ? item['名称'] :"名称暂时缺失！"
+                            self.cabinetDetailList[41-(index-1)].status = true
+                             self.cabinetDetailList[41-(index-1)].className = "label-full"
                         }
                     })
-                    // console.log('\n\n------ begin:  ------')
-                    // console.log(self.cabinetDetailList)
-                    // console.log('------ end:  ------\n\n')
                    
                   resolve( JSON.stringify(self.cabinetDetailList))
               
@@ -778,19 +785,49 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             }
         }else if(consumeGraphType==1 &&consumeGraphID!=-1){
             //自定义消费
-            //执行删除
-            let flag =false
-            for(let i in this.topoGraphSelected){
-
+            //进行查询
+         let newSelected =this.topoGraphs.filter(item=>{
+                return item.consumeGraphID == consumeGraphID
+            })
+            delete newSelected[0]["consumeGraphID"]
+            delete newSelected[0]["consumeGraphType"]
+            delete newSelected[0]["createUser"]
+            delete newSelected[0]["deleted"]
+            delete newSelected[0]["issued"]
+            delete newSelected[0]["createTime"]
+            delete newSelected[0]["modifyTime"]
+            delete newSelected[0]["modifyUser"]                
+                         //删除已有元素
+                               
+             let flag = false
+             //数据没有更改，表示与新建的时候没有区别执行删除操作
+            for(let i in newSelected[0]){
+                    if(!!newSelected[0][i]){
+                        flag = true
+                            break;
+                                }
             }
-             
+                if(!flag){ 
+                //执行删除
+                    $.ajax({
+                        type: 'POST',
+                        xhrFields:{withCredentials:true},
+                        // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+                        url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
+                        data:{"consumeGraphID":consumeGraphID},
+                        dataType:'json',
+                        success:function(data:any){
+                            if(data.code=='000000'){
+                                // ngthis.getConsumeGraphList();
+                                // ngthis.getConsumeGraphListByType(ngthis.selected,ngthis.selectedtopoType)
+                                console.log("删除成功", "请继续操作！", "success")
+                            }else{
+                        console.log("删除失败", "请继续操作！", "error");
+                            }
 
-
-
-
-            console.log('\n\n------ begin:  ------')
-            console.log('自定义删除')
-            console.log('------ end:  ------\n\n')
+                        }
+                    })
+                }
         }
        
         this.type = 'small';
