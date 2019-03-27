@@ -108,6 +108,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         "moduleID": ''
     };
 
+
     //接父组件传来的tabid
     @Input()
     tabInfos: any;
@@ -317,12 +318,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     insData: Array<any>[]
     InsRela: Array<any> = []
     insAttrData: Array<any> = []
-    insOrder: Array<any> = []//记顺序
     ind: number = 0
     selTableInfo: any = {}
     allTh: any = {}
-    //编辑或新建CIflag 新建0 编辑1
-    insFlag: string = ''
+
     title: string = ''
 
     //是否可以拖动
@@ -448,11 +447,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    showLayer(name: any, id: any, groupTest: any, dataTest: any, editModuleInsTest: any, moudleTest: any, selOptionsTest: any, selRefTest: any, CICode: any) {
+    showLayer(name: any, id: any, groupTest: any, dataTest: any, editModuleInsTest: any, moudleTest: any, selOptionsTest: any, selRefTest: any, CICode: any, type: any) {
         var that = this;
         var mlength = that.modalList.length;
         that.ids.push(id);
-        var tempmodal ={
+        var tempmodal = {
             modalId: id,
             allRelaGroup: groupTest,
             data: dataTest,
@@ -462,6 +461,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             selRef: selRefTest,
             curIndex: 1,
             CICode: CICode,
+            isLoadingFinish: false,
+            type: type,
         };
         that.modalList.push(tempmodal);
         console.log(that.modalList);
@@ -480,20 +481,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     layer.setTop(layero);
                     layer.close(that.wait);
                 },
-                cancel:function(index:any){
+                cancel: function (index: any) {
                     layer.confirm('是否要保存', {
                         btn: ['保存', '退出'], //按钮
                         zIndex: layer.zIndex,
                         success: function (layero: any) {
                             layer.setTop(layero);
                         },
-                    }, function (index:any) {
+                    }, function (index: any) {
                         that.saveInstance(tempmodal, id);
                         layer.close(index);
                     }, function () {
                         layer.close(index);
                     });
-                    return false; 
+                    return false;
                 },
                 end: function () {
                     //右上角关闭回调
@@ -507,7 +508,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }, 500);
 
     }
-
+    // that.showLayer1(ins.private_id, groupRole, dataRole, InsRelaRole, editModuleInsRoleTest, selTableInfoRole)
     showLayer1(id: any, groupRole: any, dataRole: any, InsRelaRole: any, editModuleInsRoleTest: any, selTableInfoRole: any) {
         var that = this;
         var slength = that.secondList.length;
@@ -539,20 +540,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     layer.setTop(layero);
                     layer.close(that.wait);
                 },
-                cancel:function(index:any){
+                cancel: function (index: any) {
                     layer.confirm('是否要保存', {
                         btn: ['保存', '退出'], //按钮
                         zIndex: layer.zIndex,
                         success: function (layero: any) {
                             layer.setTop(layero);
                         },
-                    }, function (index:any) {
+                    }, function (index: any) {
                         that.saveInstanceRole(tempmodal, id);
                         layer.close(index);
                     }, function () {
                         layer.close(index);
                     });
-                    return false; 
+                    return false;
                 },
                 end: function () {
                     //右上角关闭回调
@@ -640,34 +641,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }, 300)
 
     }
-
-    // ngAfterViewChecked(): void {
-    //     //Called after every check of the component's view. Applies to components only.
-    //     //Add 'implements AfterViewChecked' to the class.
-    //     this.clickedNum = 10000;
-    // }
-
-    // ngAfterContentChecked(): void {
-    //     //Called after every check of the component's or directive's content.
-    //     //Add 'implements AfterContentChecked' to the class.
-    //     this.clickedNum = 1;
-    // }
-
-    //模型CI数据 不包括不可用
-    // showData() {
-    //     this.moduleInstanceName = []
-    //     let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.tabInfos
-    //     this.CmdbService.getDataByFullUrl(url).subscribe(datas => {
-    //         if (datas["code"] == "000000") {
-    //             this.data = datas['data'];
-    //             this.data.splice(1, 0, this.CICodeData)
-    //             //模型CI表头
-    //             for (let i in this.data) {
-    //                 this.moduleInstanceName.push(datas['data'][i].attributesName)
-    //             }
-    //         }
-    //     })
-    // }
 
     getOptionData() {
         for (let par of this.nextAttrData) {
@@ -2631,7 +2604,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let url = ''
             if (insId != undefined) {
                 //编辑
-                url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleId + '&instanceID=' + insId + '&from=' + '1' + '&to=' + '999999'
+                url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleId + '&instanceID=' + insId + '&from=' + '1' + '&to=' + '99999'
             } else {
                 //新建
                 url = 'instance/getRelationshipedInstance.do?moduleID=' + this.tabInfos
@@ -2661,16 +2634,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     newModalInstance() {
         this.getAllModuleInfo("");
         this.title = '新建'
-        this.insFlag = '0'
         this.saveInsArr[0] = {}
         this.editModuleIns = {}
         this.newModInsFlag = 1
         this.validInsFlag = ''
-        this.ind = 0
+
         this.getAllRelaGroup(this.tabInfos)
         this.selTableInfo = {}
         this.allTh = {}
-        this.insOrder = []
         this.selOptions = {}
         this.selRef = {}
         this.doFlag = Math.random()
@@ -2692,7 +2663,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 success: function (layero: any) {
                     layer.setTop(layero);
                 },
-            }, function (index:any) {
+            }, function (index: any) {
                 that.saveInstance(modal, ind);
                 layer.close(index);
             }, function () {
@@ -2753,28 +2724,37 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             })
         } else {
-            //编辑CI           
-            Object.assign(info.editModuleIns, info.selRef, info.selOptions)
-            let url = 'instance/modifyInstance.do?moduleID=' + this.tabInfos
-            let params = 'instance=' + JSON.stringify(info.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr[ind])
-            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-                if (data['code'] == '000000') {
-                    swal("保存成功", "", "success");
-                    // document.getElementById(String(ind)).parentElement.parentElement.style.display = 'none';
-                    // $(`#${ind}`).parent().parent().remove();
-                    // $(`#${ind}`).parent().parent().remove();
-                    var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
-                    layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
-                    $(`#${ind}`).css({ display: 'none' });
-                    this.showDatas()
-                    this.curPage = curP
-                    this.getmoduleInstance()
-                    this.pageChange(curP)
-                    this.editModuleIns = {}
-                } else {
-                    swal("保存失败", data.message, "error")
-                }
-            })
+            let tempID :any;
+            if(info.type == 1){
+                tempID = this.tabInfos;
+            }else{
+                tempID = this.clickInsInfoID[ind];
+            }
+            
+
+                Object.assign(info.editModuleIns, info.selRef, info.selOptions)
+                let url = 'instance/modifyInstance.do?moduleID=' + tempID
+                let params = 'instance=' + JSON.stringify(info.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr[ind])
+                this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                    if (data['code'] == '000000') {
+                        swal("保存成功", "", "success");
+                        // document.getElementById(String(ind)).parentElement.parentElement.style.display = 'none';
+                        // $(`#${ind}`).parent().parent().remove();
+                        // $(`#${ind}`).parent().parent().remove();
+                        var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
+                        layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
+                        $(`#${ind}`).css({ display: 'none' });
+                        this.showDatas()
+                        this.curPage = curP
+                        this.getmoduleInstance()
+                        this.pageChange(curP)
+                        this.editModuleIns = {}
+                    } else {
+                        swal("保存失败", data.message, "error")
+                    }
+                })
+            
+
         }
     }
 
@@ -2789,15 +2769,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     insModule: string = ''
     insID: string = ''
     // 查看更多关系（20条以后）
-    async showMoreRela(instanceID: any, moduleID: any, isModal: boolean) {
+    async showMoreRela(instanceID: any, moduleID: any) {
         $(`#showmore${moduleID}`).css({ display: 'none' });
         let curThis = this
         var InsRelaRole: any = []
         InsRelaRole = await curThis.getMoreRela(instanceID, moduleID);
-        for (let tempSecond of curThis.secondList) {
-            if (tempSecond['secondId'] == instanceID) {
+        for (let tempSecond of curThis.modalList) {
+            if (tempSecond['modalId'] == instanceID) {
                 for (let tempInsRelaRole of InsRelaRole) {
-                    for (let tempInsRela of tempSecond['InsRela']) {
+                    for (let tempInsRela of tempSecond['allInfo']) {
                         if (tempInsRela['selectedModuleLevel'] == tempInsRelaRole['selectedModuleLevel'] && tempInsRelaRole['instance'].length > 0) {
                             for (let tempins of tempInsRelaRole['instance']) {
                                 tempInsRela['instance'].push(tempins)
@@ -2812,7 +2792,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         return new Promise((resolve) => {
             let curThis = this
 
-            let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + instanceID + '&from=' + '11' + '&to=' + '999999'
+            let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + instanceID + '&from=' + '21' + '&to=' + '999999'
             curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     resolve(data['data'])
@@ -2842,7 +2822,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //编辑CI
-    async editInstance(ins: any, i: number) {
+    async editInstance(ins: any, i: number, type: 1) {
+        let that = this;
+
         if (this.ids.indexOf(ins.ID) != -1) {
             return;
         }
@@ -2853,55 +2835,93 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 layer.setTop(layero);
             },
         });
-        this.clickedNum = i;
-        let groupTest: any
-        let dataTest: any
-        let editModuleInsTest: object = {}
-        let moudleTest: any
-        let selOptionsTest: object = {}
-        let selRefTest: object = {}
+        let namet: any;
+        let midt: any;
+        let allRelaGroupt: any;
+        let datat: any;
+        let editModuleInst: any;
+        let allInfot: any;
+        let selOptionst: any;
+        let selReft: any;
+        let CICodet: any;
+        let mid: any;
 
+        that.insID = ins.ID
+        that.selectedInstanceID = ins.ID
+        that.title = '编辑'
+        that.saveInsArr[ins.ID] = {}
+        that.editModuleIns = {}
+        that.validInsFlag = ''
+        that.selTableInfo = {};
+        that.allTh = {}
+        that.selOptions = {}
+        that.selRef = {}
+        that.doFlag = Math.random()
 
+        midt = ins.ID;
+        editModuleInst = {};
+        selOptionst = {};
+        selReft = {};
+        if (type == 1) {
+            that.clickedNum = i;
+            that.insModule = ins.moduleID
+            namet = ins.moduleName;
+            allRelaGroupt = await this.getAllRelaGroup(this.tabInfos);;
+            datat = await this.showDateTest();
+            mid = ins.moduleID;
+            CICodet = ins.CICode;
+        } else {
+            namet = '';
+            that.clickInsInfoID[ins.private_id] = ins.private_ralationshipModuleID
+            allRelaGroupt = await that.getAllRelaGroup(ins.private_ralationshipModuleID);
+            datat = await that.getNextAttrData(ins.private_ralationshipModuleID);
+            mid = ins.private_ralationshipModuleID;
+            CICodet = 0;
+            editModuleInst = await that.getmoduleInstances();
+            console.log('editModuleInst')
+            console.log(editModuleInst)
 
-        this.insFlag = '1'
-        this.title = '编辑'
-        this.saveInsArr[ins.ID] = {}
-        this.editModuleIns = {}
-        editModuleInsTest = {}
-        this.newModInsFlag = 1
-        this.validInsFlag = ''
-        this.ind = 0;
-        this.insModule = ins.moduleID
-        this.insID = ins.ID
-        this.selectedInstanceID = ins.ID
-        groupTest = await this.getRelaGroupSel(this.tabInfos);
-        dataTest = await this.showDateTest()
-        moudleTest = await this.getAllModuleInfo(ins.moduleID, ins.ID)
+        }
+        let editModuleInstemp = {};
+        editModuleInstemp['instanceID'] = ins.ID
+        editModuleInstemp['CICode'] = editModuleInst['CICode']
+        console.log(ins)
+        console.log('data')
+        console.log(datat)
 
-        this.selTableInfo = {};
-        this.allTh = {}
-
-        this.insOrder = []
-        this.selOptions = {}
-        this.selRef = {}
-        this.doFlag = Math.random()
-        editModuleInsTest['instanceID'] = ins.ID
-        for (let i in dataTest) {
-            editModuleInsTest[dataTest[i]['instanceColumnName']] = ins[dataTest[i]['attributesName']]
-            if (dataTest[i]['attributesType'] == 'OPTION') {
-                selOptionsTest[dataTest[i]['instanceColumnName']] = ins[dataTest[i]['attributesName']]
-            } else if (dataTest[i]['attributesType'] == 'REFERENCE' && this.insRefData[dataTest[i]['instanceColumnName']]) {
-                for (let obj of this.insRefData[dataTest[i]['instanceColumnName']]) {
-                    if (ins[dataTest[i]['attributesName']] == obj.Name) {
-                        selRefTest[dataTest[i]['instanceColumnName']] = obj.ID
+        for (let i in datat) {
+            if (datat[i]['attributesName'] != 'CICode') {
+                editModuleInstemp[datat[i]['instanceColumnName']] = ins[datat[i]['attributesName']]
+                if (datat[i]['attributesType'] == 'OPTION') {
+                    selOptionst[datat[i]['instanceColumnName']] = ins[datat[i]['attributesName']]
+                } else if (datat[i]['attributesType'] == 'REFERENCE' && this.insRefData[datat[i]['instanceColumnName']]) {
+                    for (let obj of this.insRefData[datat[i]['instanceColumnName']]) {
+                        if (ins[datat[i]['attributesName']] == obj.Name) {
+                            selReft[datat[i]['instanceColumnName']] = obj.ID
+                        }
                     }
                 }
             }
+
         }
-        this.editModuleIns = editModuleInsTest
-        this.selOptions = selOptionsTest
-        this.selRef = selRefTest
-        this.showLayer(ins.moduleName, ins.ID, groupTest, dataTest, editModuleInsTest, moudleTest, selOptionsTest, selRefTest, ins.CICode)
+        editModuleInst = editModuleInstemp
+        that.editModuleIns = editModuleInstemp
+        that.selOptions = selOptionst
+        that.selRef = selReft
+        console.log('after')
+        console.log(editModuleInst)
+
+        that.showLayer(namet, midt, allRelaGroupt, datat, editModuleInst, allInfot, selOptionst, selReft, CICodet, type)
+        allInfot = await that.getAllModuleInfo(mid, ins.ID)
+        setTimeout(() => {
+            for (let temp of that.modalList) {
+                if (temp.modalId == ins.ID) {
+                    temp['allInfo'] = allInfot;
+                    temp['isLoadingFinish'] = true;
+                }
+            }
+        }, 1000);
+
     }
 
 
@@ -2997,8 +3017,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         this.isCurrentInstance = true
         this.getInsInfo(param)
-        this.insOrder.push(param)
-        this.ind += 1
+
     }
 
 
@@ -3045,7 +3064,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let editModuleInsRoleTest: any
         let selTableInfoRole: any
         that.allTh = {}
-        that.ind = 0
+
         that.newModInsFlag = 1
         let param = {
             ID: data.private_id,
@@ -3059,7 +3078,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         that.insAttrData = data
         that.getInsInfo(param)
         // this.getRelaGroupSel(data.private_ralationshipModuleID)
-        that.insOrder.push(param)
         that.getAllModuleInfo(data.private_ralationshipModuleID, data.private_id);
 
         dataRole = await that.getNextAttrData(data.private_ralationshipModuleID)
@@ -3073,7 +3091,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         that.getAttrGroup();
 
         that.showLayer1(data.private_id, groupRole, dataRole, InsRelaRole, editModuleInsRoleTest, selTableInfoRole)    //弹框
-        that.ind += 1
+
 
     }
 
@@ -3136,15 +3154,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
     }
 
-    cancelInstanceRole(modal?:any,ind?: number) {
-        let that =this;
+    cancelInstanceRole(modal?: any, ind?: number) {
+        let that = this;
         layer.confirm('是否要保存', {
             btn: ['保存', '退出'], //按钮
             zIndex: layer.zIndex,
             success: function (layero: any) {
                 layer.setTop(layero);
             },
-        }, function (index:any) {
+        }, function (index: any) {
             that.saveInstanceRole(modal, ind);
             layer.close(index);
         }, function () {
@@ -3273,45 +3291,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         // this.data = data['data'];
     }
 
-
-    // //返回记住顺序
-    // backIns() {
-
-    //     if (this.ind < 0) {
-    //         return
-    //     }
-    //     //判断顺序变量长度 为0说明要展示当前模型下CI 不为0继续查非当前下模型CI
-
-    //     if (this.ind == 1) {
-
-    //         this.getRelaGroupSel(this.tabInfos)
-
-    //         //回到最初的CI
-    //         // $(`#secondModal`).parent().parent().remove();
-    //         this.isCurrentInstance = false
-    //         this.newModInsFlag = 1
-    //         this.ind = 0
-    //         this.insOrder = []
-
-    //     } else {
-
-    //         this.ind = this.ind - 1
-    //         this.getInsInfo(this.insOrder[this.ind - 1])
-    //         this.selRowName = this.insOrder[this.ind - 1]['名称']
-    //         this.getNextAttrData(this.insOrder[this.ind - 1].moduleID)
-    //         this.insAttrData = this.insOrder[this.ind - 1].insAttrData
-    //         this.getInsRela(this.insOrder[this.ind - 1].moduleID, this.insOrder[this.ind - 1].ID)
-    //         this.getRelaGroupSel(this.insOrder[this.ind - 1]['moduleID'])
-    //         this.insOrder.splice(this.ind, 1)
-    //     }
-
-    // }
-
-    // 不点返回，直接点右上角x，也需要清除记录
-    removeInsOrder() {
-        this.ind = 0
-        this.insOrder = []
-    }
 
     //获取selTable选中数据
     getRelaData(data: any, ind: any) {
