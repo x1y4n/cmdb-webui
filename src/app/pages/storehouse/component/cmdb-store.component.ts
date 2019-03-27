@@ -571,6 +571,16 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
     //从第二次开始 row private_ralationshipModuleID 名称
     showDetails(row: any) {
+        if (this.ids.indexOf(row.private_id) != -1) {
+            return;
+        }
+        this.wait = layer.open({
+            type: 3,
+            zIndex: layer.zIndex,
+            success: function (layero: any) {
+                layer.setTop(layero);
+            },
+        });
         this.newModInsFlag = 1
         this.ind += 1
         this.insAttrData = row
