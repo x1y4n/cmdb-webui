@@ -2877,14 +2877,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             datat = await that.getNextAttrData(ins.private_ralationshipModuleID);
             mid = ins.private_ralationshipModuleID;
             CICodet = 0;
-            editModuleInst = await that.getmoduleInstances();
-            console.log('editModuleInst')
-            console.log(editModuleInst)
+            ins = await that.getmoduleInstances();
 
         }
         let editModuleInstemp = {};
         editModuleInstemp['instanceID'] = ins.ID
-        editModuleInstemp['CICode'] = editModuleInst['CICode']
+        editModuleInstemp['CICode'] = datat['CICode']
         console.log(ins)
         console.log('data')
         console.log(datat)
