@@ -1120,7 +1120,7 @@
                             {{row.attributesName}}:
                           </span>
                           <input class="form-control input-inline input-ins-right"
-                            [value]="modal.editModuleIns[row.instanceColumnName].substring(1,modal.editModuleIns[row.instanceColumnName].length)"
+                            [value]="modal.editModuleIns[row.instanceColumnName] ? modal.editModuleIns[row.instanceColumnName].substring(1,modal.editModuleIns[row.instanceColumnName].length) : ''"
                             maxlength="12" type='text' [name]="row.attributesName" style="padding-left: 25px;"
                             (change)="onZBcChange($event,modal.modalId,1)" />
                           <span style="margin-left: -210px">U</span>

@@ -18,9 +18,9 @@
                             [ngClass]="{'selRelaIns ':newModInsFlag==relaTab.ralationshipGroupID}" [title]='relaTab.ralationshipGroupName '>
                             {{relaTab.ralationshipGroupName}}</span>
                     </ng-container>
-                    <span style="display:block; float:right; margin-top: 10px;">
+                    <!-- <span style="display:block; float:right; margin-top: 10px;">
                         <button *ngIf="!isCurrentInstance" type="button" class="blue-btn" (click)='showLastInstanceInfo()'> 返回 </button>
-                    </span>
+                    </span> -->
                 </div>
                 <div style="clear: both; "></div>
                 <div style="overflow-y:auto;height:93%">
@@ -35,7 +35,29 @@
                                            <div class="attr-div" *ngSwitchCase="'基础属性'" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
                                                 <span  [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                                                 style="float:left">
-                                                    <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
+                                                <span *ngIf="row.attributesName == '所在机柜内部坐标'" style="width: 365px;float:left;margin:6px">
+                                                    <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'>
+                                                      <span *ngIf='row.isRequired ' style="width:15px;color:red">*</span>
+                                                      <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span>
+                                                      {{row.attributesName}}:
+                                                    </span>
+                                                    <input class="form-control input-inline input-ins-right"
+                                                      [value]="editModuleIns[row.attributesName] ? editModuleIns[row.attributesName].substring(1,editModuleIns[row.attributesName].length) : ''"
+                                                      maxlength="12" type='text' [name]="row.attributesName" style="padding-left: 25px;"
+                                                      (change)="onZBcChange($event)" />
+                                                    <span style="margin-left: -210px">U</span>
+                                                  </span>
+                                                  <span *ngIf="row.attributesName == 'U数'" style="width: 365px;float:left;margin:6px">
+                                                    <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'>
+                                                      <span *ngIf='row.isRequired ' style="width:15px;color:red">*</span>
+                                                      <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span>
+                                                      {{row.attributesName}}:
+                                                    </span>
+                                                    <input #text disabled class="form-control input-inline input-ins-right"
+                                                      [(ngModel)]='editModuleIns[row.attributesName]' maxlength="12" type='text'
+                                                      [name]="row.attributesName" />
+                                                  </span>
+                                                    <span *ngIf="row.attributesName != '所在机柜内部坐标' && row.attributesName != 'U数'"  class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                                         <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
                                                         {{row.attributesName}} :</span>
                                                         <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :</span>
@@ -225,7 +247,7 @@
                                                     <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                                                         <span *ngIf='row.isRequired' class="input-group-addon input-inline input-left-span ant-form-item-required" [title]='row.attributesName'>
                                                         {{row.attributesName}} :</span>
-                                                        <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}} :{{row.attributesType}}</span>
+                                                        <span *ngIf='!row.isRequired' class="input-group-addon input-inline input-left-span" [title]='row.attributesName'> {{row.attributesName}}</span>
                                                         <input disabled='disabled' class="form-control input-inline input-ins-right" [(ngModel)]='editModuleIns[row.attributesName]'
                                                             maxlength="12" *ngSwitchCase="'STRING'" type='text' [name]="row.attributesName"
                                                         />
@@ -296,8 +318,8 @@
         </div>
         <div class="modal-footer"  style="background-color:#fff">
 
-            <button *ngIf='isCurrentInstance && isEdit' type="submit" value="Submit" data-dismiss="modal" class="new-btn" (click)='saveInstance()'> 保存 </button>
-            <button *ngIf='isCurrentInstance && isEdit' type="button" class="cancel-btn" data-dismiss="modal" (click)='removeInsOrder()'>
+            <button *ngIf='isCurrentInstance && isEdit' type="submit" value="Submit" data-dismiss="modal" class="new-btn save-button" (click)='saveInstance()'> 保存 </button>
+            <button *ngIf='isCurrentInstance && isEdit' type="button" class="cancel-btn" data-dismiss="modal" (click)='removeInsOrder(1)'>
             取消 </button>
         </div>
     </div>

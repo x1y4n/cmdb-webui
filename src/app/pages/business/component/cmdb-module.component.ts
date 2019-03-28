@@ -591,9 +591,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 that.CmdbService.getDataByFullUrl(url).subscribe(data => {
                     if (data["code"] == "000000") {
                         let str = data['data'][0]['Value'];
-                        let arr1 = str.split(','); 
+                        let arr1 = str.split(',');
                         that.allOptionData[par.attributesName] = arr1
-                    } 
+                    }
                 })
             } else if (par.attributesType == 'REFERENCE') {
                 //实例取引用attrid发请求获取属性下引用模型中的实例                            
@@ -1974,32 +1974,24 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     // 机柜坐标与u数自动
     onZBcChange(data: any, ID: any, type: any) {
-        let unum = 0;
+        let unum: any;
         let v = data.target.value
         if (v.indexOf('L') != -1 || v.indexOf('R') != -1) {
             v = v.substring(0, v.length - 1)
         }
         if (v.indexOf('-') != -1) {
             unum = Number(v.split('-')[1]) - Number(v.split('-')[0]) + 1
-        } else {
+        } else if (v.trim().length > 0) {
             unum = 1;
+        } else {
+            unum = ''
         }
-        if (type == 1) {
-            for (let temp of this.modalList) {
-                if (temp.modalId == ID) {
-                    temp.editModuleIns['USHU_197'] = unum;
-                    temp.editModuleIns['SUOZAIJIJUNEIBUZUOBIAO_193'] = 'U' + data.target.value;
-                }
-            }
-        } else if (type == 2) {
-            for (let temp of this.secondList) {
-                if (temp.secondId == ID) {
-                    temp.editModuleInsRole['U数'] = unum;
-                    temp.editModuleInsRole['所在机柜内部坐标'] = 'U' + data.target.value;
-                }
+        for (let temp of this.modalList) {
+            if (temp.modalId == ID) {
+                temp.editModuleIns['USHU_197'] = unum;
+                temp.editModuleIns['SUOZAIJIJUNEIBUZUOBIAO_193'] = 'U' + data.target.value;
             }
         }
-
 
     }
     //模型CI页分页
