@@ -532,6 +532,9 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 that.closeModal.emit();
             });
         }
+        if(clicktype == 2){
+            that.closeModal.emit();
+        }
     }
     sildeDown() {
 

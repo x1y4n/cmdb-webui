@@ -1077,7 +1077,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         if ($(".node-detail-info").length !== 0) {
             $(".node-detail-info").remove()
         }
-        if (modal.type == 1) {
+        if (!modal) {
             this.NewOrEditModalInstance.dialog("close");
         } else {
             var length = $(`#${modal.modalId}`).parent().parent().attr('id').toString().length;
