@@ -131,7 +131,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
                                 color: 'rgba(255, 255, 255, 0.3)'
                             },
                             normal: {
-                                show: true
+                                show: false
     
                             }
                         },
@@ -140,7 +140,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
                                 color: 'rgba(255, 255, 255, 0.3)'
                             },
                             normal: {
-                                show: true
+                                show: false
                             }
                         },
     

@@ -8,10 +8,10 @@
 
       <group-select [groupList]="groupList" [chooseTitle]="chooseTitle" (selectedMaintainGroup)="selectedMaintainGroup($event)"></group-select>
       <!-- <div style="height: 28px;border:1px solid #ccc;width:60px;"> -->
-        <div  [class]="isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'" style="margin-left: 40px;margin-top:10px;" (click)="revokeInstanceList(true)">审批</div>
-        <div [class]="!isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'" style="margin-top:10px;" (click)="revokeInstanceList(false)">撤回</div>
+        <div  [class]="isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'" style="margin-left: 40px" (click)="revokeInstanceList(true)">审批</div>
+        <div [class]="!isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'"  (click)="revokeInstanceList(false)">撤回</div>
       <!-- </div> -->
-      <div class="pull-right" style="margin-top:20px;margin-right:2%;">
+      <div class="pull-right" style="margin-top:10px;margin-right:2%;">
         <button *ngIf="isRevokeList" class="pass-btn" (click)="ifAgree(1,paramId)">同意</button>
         <button *ngIf="isRevokeList" class="delete-btn" (click)="ifAgree(0,paramId)" type="button">拒绝</button>
         <button *ngIf="!isRevokeList" class="delete-btn" (click)="mulRevokeInstance(paramId)" type="button" >撤回</button>
