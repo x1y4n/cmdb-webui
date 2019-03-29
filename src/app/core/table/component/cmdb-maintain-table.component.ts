@@ -50,7 +50,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     @Input()
     selected: number;
     //高级搜索input
-    showSel: boolean = true
+    showSel: boolean = false
     //高级搜索数据
     selData: object = {}
     //关键字搜索
@@ -200,7 +200,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.keywords = ''
             this.selmtID = []
             this.selectedInstanceList = [];
-            this.showSel = true
+            this.showSel = false
             this.selData = {}
             this.mainMDiv = false
             this.selectAll = false;

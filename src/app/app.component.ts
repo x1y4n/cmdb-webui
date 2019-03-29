@@ -51,7 +51,7 @@ export class AppComponent implements OnInit {
         console.log(new cookie().getCookieValue("userName"));
         console.log(new cookie().getCookieValue("loginpass"));
         console.log(new cookie().getCookieValue("remember"));
-        if (window.location.href.indexOf('?') > 0) {
+        if (window.location.href.indexOf('?') > 0 && window.location.href.indexOf('&') > 0) {
             let location: any = window.location.href.split('?')[1].split('&');
             this.userName = location[0].split("=")[1];
             this.flag = location[1].split("=")[1];

@@ -49,7 +49,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     groupDescription: string;
     //维护组ID
     maintainGroupID: any = 0;
-   
+
     //组织树的ID
     organizationID: any = 0;
     //是否维护组成员
@@ -59,7 +59,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
 
     //组织管理数据
     selectOrgID: string = ''
-    
+
     //选中树节点信息
     treeSelNode: any = {}
     //提醒树刷新
@@ -85,9 +85,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     labelList: any = [];
     //已选标签
     selectLabelList: any = [];
-    
+
     //组织树列表
-     treeList: any = []
+    treeList: any = []
     //已选组织树
     selectTreeList: any = [];
     //是否通知
@@ -105,10 +105,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     isMaintainGroupManager: boolean;
     //是否具有超级管理员角色
     isAdmin: boolean;
-  
-    treeData: any= []
-    
-  
+
+    treeData: any = []
+
+
     //导航内容
     tabs: Array<any>
     //导航keyword
@@ -152,15 +152,14 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             "hideMethod": "fadeOut"
 
         }
-       
-        
+
+
         this.selected = 0;
         this.isDetail = false;
         this.getMaintainGroupList("private_init");
         this.showTree()
         this.getUserList();
         this.getLabelList();
-        this.getTreeListData();
         this.checkAdmin();
         // this.CmdbService.treeFresh.subscribe((value: any) => {
         //     if(value) {
@@ -168,11 +167,11 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         //         this.getTree("", "fresh")
         //     }
         // })
-        
+
     }
 
     ngAfterViewInit() {
-        
+
     }
     ngOnChanges() {
         this.delayShow = false;
@@ -181,38 +180,25 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
 
     getUserInOrg(id: string) {
         this.organizationID = id
-        if(this.organizationID==252){
+        if (this.organizationID == 252) {
             let url = 'maintainGroup/getMaintainGroupList.do?';
-            let param ="pageSize=" + 9999;
+            let param = "pageSize=" + 9999;
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data.code == '000000') {
                     this.maintainGroups = data['data'].resultSet
                 }
             })
             // this.getMaintainGroupList("private_init")
-        }else{
+        } else {
             let url = 'maintainGroup/getMaintainGroupList.do?organizationID=' + id
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data.code == '000000') {
-                this.maintainGroups = data['data'].resultSet
-            }
-        })
-     }
-  }
-
-  showTree() {
-    var curThis = this
-   
-
-    let url = 'authorityOrg/getDCAndITOrganizationTree.do'
-    this.CmdbService.getDataByFullUrl(url).subscribe(response => {
-        if (response["code"] == '000000') {
-            curThis.treeData = response['data']
-            console.log("ooo====ooo")
-            console.log(curThis.treeData)
+                if (data.code == '000000') {
+                    this.maintainGroups = data['data'].resultSet
+                }
+            })
         }
-    })
-}
+    }
+
 
 
     //获取树选中节点
@@ -237,7 +223,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.selected = index;
         if (this.selected == 1) {
             this.getTree();
-            this.maintainGroupID = this.maintainGroups.length>0?this.maintainGroups[0].maintainGroupID : -999;
+            this.maintainGroupID = this.maintainGroups.length > 0 ? this.maintainGroups[0].maintainGroupID : -999;
             this.isMaintainGroupManager = false;
             this.checkAdmin();
             this.isDetail = true;
@@ -258,13 +244,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     getMaintainGroupList(keyword?: string) {
         let ngthis = this;
         let maintainList = keyword ? "private_init" : this.keyword
-        if(keyword) {
-            if(this.keyword == "") {
+        if (keyword) {
+            if (this.keyword == "") {
                 maintainList = "private_init";
-            }else {
+            } else {
                 maintainList = this.keyword
             }
-        }else {
+        } else {
             maintainList = this.keyword;
         }
         this.loadingList = 0
@@ -289,8 +275,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     reviewMemberCount: Array<number> = [];
     getReviewMemberCount() {
         let url = "maintainGroup/getMemberReviewList.do";
-        for(let item of this.maintainGroups) {
-            if(item.inThisGroup) {
+        for (let item of this.maintainGroups) {
+            if (item.inThisGroup) {
                 let param = "maintainGroupID=" + item.maintainGroupID;
                 this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
@@ -298,9 +284,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                             return v.state == "待审批"
                         })
                         item['reviewMember'] = num.length;
-                    } 
+                    }
                 })
-            }else {
+            } else {
                 item['reviewMember'] = 0;
             }
         }
@@ -350,13 +336,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             if (obj.id != null) {
                 this.userListWithoutMember.push({ id: obj.id, name: obj.username });
             }
-            
+
         }
-            
-            console.log(this.userListWithoutMember)
+
+        console.log(this.userListWithoutMember)
     }
 
-   
+
 
     getGroupMemberList() {
         this.allGroupMemberList = [];
@@ -416,32 +402,29 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         for (let j in this.TreeListData) {
             this.treeList.push({ id: this.TreeListData[j].organizationID, name: this.TreeListData[j].text });
         }
-    
-    }
 
-    getTreeListData(){
+    }
+    showTree() {
         var curThis = this
         curThis.TreeListData = []
-    
+
         let url = 'authorityOrg/getDCAndITOrganizationTree.do'
         this.CmdbService.getDataByFullUrl(url).subscribe(response => {
             if (response["code"] == '000000') {
-                // let sysTreeData = response['data']
-                // curThis.treeSelNodeID.emit(sysTreeData[0]['OrganizationID'])
-                // curThis.traverse(sysTreeData)
-                curThis.traverse(curThis.treeData)
-                console.log("kkkkk？？？？？===")
-                console.log(this.TreeListData)
+                curThis.treeData = response['data']
+                curThis.traverse(response['data'])
+                curThis.organizationID = curThis.TreeListData[0].organizationID
+                console.log('swr');
+                console.log(curThis.organizationID);
             }
         })
-
     }
     traverse(data: any) {
         let curThis = this
         data.forEach((value: any) => {
             let node = {};
-            node["organizationID"] = value["OrganizationID"];    
-            node["text"] = value["OrganizationName"]; 
+            node["organizationID"] = value["OrganizationID"];
+            node["text"] = value["OrganizationName"];
             node["parent"] = value["ParentID"];
             node['organizationKind'] = value["OrganizationKind"]
             node['organizationCode'] = value['OrganizationCode']
@@ -456,7 +439,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.traverse(value["Children"]);
             }
         })
-        
+
     }
 
     refreshUserList(index: number) {
@@ -466,16 +449,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.getTreeList();
         if (index != 0) {
             this.getLabelList()
-            
+
         }
     }
     resertAdding(index: number) {
-        if(index == 1){
-            $('#addMaintainGroupModal').modal('show');
-        }else if(index == 2){
-            $('#MaintainGroupModal').modal('show');
-        }
-        
         this.downOptions = []
         this.isEditGroup = '维护组管理';
         this.selectManagerList = [];
@@ -483,14 +460,16 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.selectLabelList = [];
         this.selectTreeList = [];
         this.selectReviewerList = [];
+        console.log('begin');
+        console.log(this.maintainGroups);
+        console.log(this.maintainGroupID);
         for (let i in this.maintainGroups) {
-            console.log("jofjofro+++++++======")
-            console.log(this.maintainGroups)
             if (this.maintainGroups[i].maintainGroupID == this.maintainGroupID) {
+                console.log(this.maintainGroups[i]);
                 this.isSubmit = 0;
                 //恢复初始值
                 this.selectManagerList = [{ id: this.maintainGroups[i].groupManagerID, name: this.maintainGroups[i].groupManagerTrueName }];
-               
+
                 for (let obj of this.maintainGroups[i].userList) {
                     this.selectUserList.push({ id: obj.id, name: obj.username });
                 }
@@ -510,7 +489,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                     this.selectLabelList.splice(tempNum, 1, tempLableList[0]);
                     this.selectLabelList.splice(0, 1, tempLableList[tempNum]);
                 }
-                
+
                 for (let obj of this.maintainGroups[i].reviewerList) {
                     this.selectReviewerList.push({ id: obj.id, name: obj.username });
                 }
@@ -521,15 +500,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.cIChangeNotice = this.maintainGroups[i].cIChangeNotice;
                 this.newCIReviewed = this.maintainGroups[i].newCIReviewed;
                 this.cIChangeReviewed = this.maintainGroups[i].cIChangeReviewed;
-
-                console.log("lll=======llll++++")
-                console.log(this.groupName)
             }
-       }
-        this.selectTreeList = [{id:this.treeSelNode.id,name:this.treeSelNode.text }]
-        this.organizationID = this.treeSelNode.id;
-        console.log("llhhhgggg")
-        
+        }
+        if (this.treeSelNode.id) {
+            console.log('yeyeyeyyeyeye');
+            this.selectTreeList = [{ id: this.treeSelNode.id, name: this.treeSelNode.text }]
+            this.organizationID = this.treeSelNode.id;
+        }
         if (index == 1) {
             this.selectManagerList = [];
             this.selectUserList = [];
@@ -544,11 +521,16 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             this.cIChangeNotice = false;
             this.newCIReviewed = false;
             this.cIChangeReviewed = false;
-            
+
         }
         this.getSystemList();
         this.refreshUserList(-1);
         this.refreshMultiSelect(0);
+        if (index == 1) {
+            $('#addMaintainGroupModal').modal('show');
+        } else if (index == 2) {
+            $('#MaintainGroupModal').modal('show');
+        }
 
     }
 
@@ -625,18 +607,18 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 let param = "maintainGroupInfo=" + JSON.stringify(this.maintainGroupInfo);
                 this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
-                        console.log("new maintaingroup:"+data['data']['maintainGroupID'])
+                        console.log("new maintaingroup:" + data['data']['maintainGroupID'])
                         // this.getMaintainGroupList("private_init");
                         let url = 'authorityOrg/associateMaintainGroup.do?';
-                        let param = 'maintainGroupID='+data['data']['maintainGroupID']+'&organizationID='+this.organizationID
+                        let param = 'maintainGroupID=' + data['data']['maintainGroupID'] + '&organizationID=' + this.organizationID
                         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                            if(data['code'] == '000000'){
+                            if (data['code'] == '000000') {
                                 let url = 'maintainGroup/getMaintainGroupList.do?organizationID=' + this.organizationID
                                 this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                                     if (data.code == '000000') {
-                                       this.maintainGroups = data['data'].resultSet
-                                       }
-                                 })
+                                        this.maintainGroups = data['data'].resultSet
+                                    }
+                                })
                             }
                         })
                         swal("保存成功", "", "success");
@@ -652,14 +634,14 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                     if (data['code'] == '000000') {
                         let url = 'authorityOrg/associateMaintainGroup.do?';
-                        let param = 'maintainGroupID='+this.maintainGroupID+'&organizationID='+this.organizationID
+                        let param = 'maintainGroupID=' + this.maintainGroupID + '&organizationID=' + this.organizationID
                         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                             if(data['code'] == '000000'){
-                       
-                      }
-                })
+                            if (data['code'] == '000000') {
+
+                            }
+                        })
                         // this.getMaintainGroupList("private_init");
-                        
+
                         swal("保存成功", "", "success");
                         this.goBack(false)
                     } else {
@@ -697,13 +679,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     }
     //进入维护组实例动态详情页面
     showConfigRecordList(groupID: number, isGroupManager: boolean) {
-        
+
         // this.selected = 3;
         this.showOrNot(3)
         this.isDetail = false;
         this.maintainGroupID = groupID;
         // this.isMaintainGroupManager = isGroupManager;
-        
+
     }
     //判断当前用户是否超级管理员
     checkAdmin() {
@@ -740,7 +722,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     //获取模型组列表/根据关键字搜索    
     getTree(tabKeyword?: string, value?: string) {
         (tabKeyword == '' || tabKeyword == undefined) ? this.tabKeyword = '' : this.tabKeyword = tabKeyword;
-        
+
         let maintainGrouoID = '';
         if (this.selected == 0) {
             maintainGrouoID = this.maintainGroupID + '';
@@ -752,7 +734,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
-                if(value !== "fresh") this.openTree(this.tabs);
+                if (value !== "fresh") this.openTree(this.tabs);
             }
         });
     }
@@ -837,7 +819,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
 
     //第三层tab收缩手撸方法 id发送给父 改变选中样式
     tabClick(tabInfos: any, id2: any, useable: any) {
-    
+
         this.isUseable = useable;
         this.tabInfos = tabInfos
         this.selectCateID = id2
@@ -859,36 +841,42 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     goBack(isDetail: boolean) {
         this.isDetail = isDetail;
         this.isGroupMember = false;
-        if(this.organizationID==252){
+        let maintainList: any;
+        if (this.keyword == "") {
+            maintainList = "private_init";
+        } else {
+            maintainList = this.keyword
+        }
+        if (this.organizationID == 252) {
             let url = 'authorityOrg/associateMaintainGroup.do?';
-            let param = 'maintainGroupID='+this.maintainGroupID+'&organizationID='+this.organizationID
+            let param = 'maintainGroupID=' + this.maintainGroupID + '&organizationID=' + this.organizationID
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                if(data['code'] == '000000'){
+                if (data['code'] == '000000') {
                     let url = 'maintainGroup/getMaintainGroupList.do?';
-                    let param ="pageSize=" + 9999;
+                    let param = "keyword=" + maintainList + "&pageSize=" + 9999;
                     this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                       if (data.code == '000000') {
-                           this.maintainGroups = data['data'].resultSet
-                }
-            })
+                        if (data.code == '000000') {
+                            this.maintainGroups = data['data'].resultSet
                         }
                     })
-         }else{
+                }
+            })
+        } else {
             let url = 'authorityOrg/associateMaintainGroup.do?';
-            let param = 'maintainGroupID='+this.maintainGroupID+'&organizationID='+this.organizationID
+            let param = 'maintainGroupID=' + this.maintainGroupID + '&organizationID=' + this.organizationID
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
-                if(data['code'] == '000000'){
+                if (data['code'] == '000000') {
                     let url = 'maintainGroup/getMaintainGroupList.do?organizationID=' + this.organizationID
                     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                       if (data.code == '000000') {
-                           this.maintainGroups = data['data'].resultSet
-                             }
-                         })
-                    }
-                })
+                        if (data.code == '000000') {
+                            this.maintainGroups = data['data'].resultSet
+                        }
+                    })
+                }
+            })
         }
-        
-                console.log("goback")
+
+        console.log("goback")
         // this.getMaintainGroupList("private_init");
     }
     getSelectManagerList(currentList: any) {
@@ -902,7 +890,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     getSelectLabelList(currentList: any) {
         this.selectLabelList = currentList;
     }
-    getSelectTreeList(currentList: any){
+    getSelectTreeList(currentList: any) {
         this.selectTreeList = currentList;
         // this.refreshUserList(0);
     }
@@ -956,7 +944,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         $('#windowMask').on('click', function () {
             ngthis.cancelCloseGroup();
         })
-        
+
     }
 
     //添加新建维护组的维护组名称下拉了选项
@@ -965,23 +953,23 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     downOptions: Array<string> = []
     showDownList(bool: boolean) {
         this.isShowDownList = !this.isShowDownList;
-        if(bool) {
+        if (bool) {
             this.downOption = this.downOptions.filter((v: any) => {
                 return v.name.indexOf(this.groupName) > -1;
             })
-        }else {
+        } else {
             this.isShowDownList = bool;
         }
     }
 
     //获取应用系统的实例数据，这里将所有的实例名称放到数组里面了
-    
+
     getSystemList() {
         //http://192.168.30.13:8080/instance/getInstanceByModuleName.do?moduleName=应用系统
         let url = "instance/getInstanceByModuleName.do?moduleName=应用子系统";
         // let params = "moduleName=应用系统";
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if(data.code == "000000") {
+            if (data.code == "000000") {
                 // for(let item of data.data) {
                 //     this.downOptions.push(item)
                 // }
@@ -990,23 +978,23 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         })
     }
     selectedItem(item: any) {
-        
+
         let systemName = []
         let url = "instance/getRelationshipedInstance.do?moduleID=" + item.moduleID + "&instanceID=" + item.moduleInstanceID;
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if(data['code'] == "000000") {
-                systemName = data.data.filter((v:any) => {
+            if (data['code'] == "000000") {
+                systemName = data.data.filter((v: any) => {
                     return v.ralationshipModule == "应用系统"
                 })
-                if(systemName.length > 0 && systemName[0].instance.length > 0) {
+                if (systemName.length > 0 && systemName[0].instance.length > 0) {
                     this.groupName = systemName[0].instance[0]["名称"] + "_" + item.name;
-                    this.selectLabelList[0] = {name: systemName[0].instance[0]["名称"]}
-                    this.selectLabelList[1] = {name: item.name};
+                    this.selectLabelList[0] = { name: systemName[0].instance[0]["名称"] }
+                    this.selectLabelList[1] = { name: item.name };
                 } else {
                     this.groupName = item.name;
-                    this.selectLabelList[0] = {name: item.name}
+                    this.selectLabelList[0] = { name: item.name }
                 }
-                
+
             }
         })
         this.isShowDownList = false;
@@ -1017,8 +1005,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.downOption = this.downOptions.filter((v: any) => {
             return v.name.indexOf(this.groupName) > -1;
         })
-        this.selectLabelList[0] = {name: this.groupName};
-        
+        this.selectLabelList[0] = { name: this.groupName };
+
     }
 }
 

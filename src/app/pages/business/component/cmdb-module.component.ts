@@ -2646,7 +2646,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     $(`#${ind}`).css({ display: 'none' });
                     this.showDatas()
                     this.curPage = curP
-                    this.getmoduleInstance()
+                    if (this.relationshipModule == "999999") {
+                        this.getmoduleInstance()
+                    } else {
+                        this.sinSelectInstance()
+                    }
                     this.pageChange(curP)
                     this.editModuleIns = {}
                 } else {

@@ -54,9 +54,11 @@ export class PublicComponent implements OnInit, OnChanges {
     moduleNumber: any = []
 
     globalSearch: any;
+    mylayer: any;
 
     //定义一个加载变量
     loading: number = 0;
+    isShowLayer = false;
 
     constructor(
         private CmdbService: CmdbService,
@@ -105,49 +107,41 @@ export class PublicComponent implements OnInit, OnChanges {
             curThis.insDetail = curThis.CmdbService.initDialog($("#insDetail"), curThis)
         }, 100);
 
-        
+
     }
 
 
     showLayer() {
         // this.modalList.push({
         //     modalId: id,
-            // allRelaGroup: groupTest,
+        // allRelaGroup: groupTest,
 
-            // data: dataTest,
-            // allInfo: moudleTest,
-            // editModuleIns: editModuleInsTest,
-            // selOptions: selOptionsTest,
-            // selRef: selRefTest,
-            // curIndex: 1
+        // data: dataTest,
+        // allInfo: moudleTest,
+        // editModuleIns: editModuleInsTest,
+        // selOptions: selOptionsTest,
+        // selRef: selRefTest,
+        // curIndex: 1
         // })
-
-        // setTimeout(() => {
-            var that = this;
-            layer.open({
+        var that = this;
+        that.isShowLayer = true;
+        setTimeout(() => {
+            that.mylayer = layer.open({
                 type: 1,
-                title:' ',
+                title: that.selRowName,
                 area: ['958px', '566px'],
                 shade: 0,
                 maxmin: true,
                 moveOut: true,
                 offset: 'auto',
-                content: $(`#insDetail`),
-
-                // btn: ['继续弹出', '全部关闭'], 
-                yes: function () {
-                    $(that).click();
-                },
-                btn2: function () {
-                    // layer.closeAll();
-                },
-
+                content: $('#insDetail'),
                 zIndex: layer.zIndex,
                 success: function (layero: any) {
                     layer.setTop(layero);
                 }
             });
-        // })
+        }, 1000);
+
     }
 
     moduleName: string = ""
@@ -168,9 +162,9 @@ export class PublicComponent implements OnInit, OnChanges {
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             this.loading = 1;
             if (data.code == '000000') {
-                if(!muduleName) {
+                if (!muduleName) {
                     this.moduleNumber = this.transformData(data.data.moduleCount);
-                } 
+                }
                 this.result = this.transformhighLight(data.data.resultSet)
                 this.curPage = data.data.pageNum
                 this.totalPage = data.data.pageCount
@@ -183,11 +177,11 @@ export class PublicComponent implements OnInit, OnChanges {
 
     //统计全部的实例数
     transformData(obj: any) {
-        if(obj !== null && Object.prototype.toString.call(obj) == "[object Object]") {
+        if (obj !== null && Object.prototype.toString.call(obj) == "[object Object]") {
             let transfoemedData = []
             let all = 0
-            for( let key in obj) {
-                if(obj.hasOwnProperty(key)) {
+            for (let key in obj) {
+                if (obj.hasOwnProperty(key)) {
                     all += Number(obj[key])
                     transfoemedData.push({
                         moduleName: key,
@@ -201,9 +195,9 @@ export class PublicComponent implements OnInit, OnChanges {
     }
 
     //将返回的实例数据进行过滤，去掉不需要的信息
-   filterData() {
+    filterData() {
         let reg = /^[a-zA-Z]+$/
-   }
+    }
 
     // 分页
     pageChange(selectPage: any) {
@@ -216,18 +210,18 @@ export class PublicComponent implements OnInit, OnChanges {
     // 跳转详情
     // showDetail(res: any) {
     //     console.log(res)
-        // 查出是实例停在原处弹框 mouduleInstance
-        // if (res._TYPE_ == 'mouduleInstance') {
-        // this.curIns = res.moduleName
-        // this.insDetail.dialog('open')
-        // } else if (res._TYPE_ == 'maintainGroup') {
-        // // 维护组跳到维护
-        // this.router.navigate(['maintain'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
-        // this.CmdbService.setResult(res)
-        // } else if (res._TYPE_ == 'consumeGroup') {
-        //     this.router.navigate(['consume'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
-        //     this.CmdbService.setResult(res)
-        // }
+    // 查出是实例停在原处弹框 mouduleInstance
+    // if (res._TYPE_ == 'mouduleInstance') {
+    // this.curIns = res.moduleName
+    // this.insDetail.dialog('open')
+    // } else if (res._TYPE_ == 'maintainGroup') {
+    // // 维护组跳到维护
+    // this.router.navigate(['maintain'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
+    // this.CmdbService.setResult(res)
+    // } else if (res._TYPE_ == 'consumeGroup') {
+    //     this.router.navigate(['consume'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
+    //     this.CmdbService.setResult(res)
+    // }
 
     // }
 
@@ -240,7 +234,7 @@ export class PublicComponent implements OnInit, OnChanges {
 
     }
 
-    
+
     //点进去
     //第一次双击row子发送的id ModuleInstanceID ModuleName
     ind: number = 0;
@@ -257,12 +251,13 @@ export class PublicComponent implements OnInit, OnChanges {
     selRow: any = {}
     saveName: Array<any> = []
     showDetail(row: any) {
-        this.ind = 0
-        this.newModInsFlag = 1
-        this.selRow = row
-        this.isMaintain = row.isUsable
-        this.saveAllResult[this.ind] = {}
-        this.saveAllResult[this.ind] = {
+        let that = this;
+        that.ind = 0
+        that.newModInsFlag = 1
+        that.selRow = row
+        that.isMaintain = row.isUsable
+        that.saveAllResult[that.ind] = {}
+        that.saveAllResult[that.ind] = {
             insAttrData: '',
             attrData: '',
             InsRela: '',
@@ -270,31 +265,31 @@ export class PublicComponent implements OnInit, OnChanges {
             allRelaGroup: '',
         };
         let url = 'instance/queryInstance.do?moduleID=' + row.moduleID + '&pageSize=99999&pageNum=1&instanceID=' + row.ID;
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        that.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
-                if(data.data.resultSet.length !== 0) {
-                    this.selRowName = data.data.resultSet[0]['名称'];
-                    this.insAttrData = data.data.resultSet[0];
-                    this.getAttrGroup();
+                if (data.data.resultSet.length !== 0) {
+                    that.selRowName = data.data.resultSet[0]['名称'];
+                    layer.title(data.data.resultSet[0]['名称'], this.mylayer);
+                    that.insAttrData = data.data.resultSet[0];
+                    that.getAttrGroup();
                     //把结果保存
-                    this.saveAllResult[this.ind]['insAttrData'] = this.insAttrData;
-                    this.saveAllResult[this.ind]['attrData'] = this.getAttrData(row.moduleID);
-                    this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(row.moduleID);
-                    this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(row.moduleID, row.ID);
-                    this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(row.moduleID, row.ID);
-                    this.saveName.push(this.selRowName);
-                    
+                    that.saveAllResult[that.ind]['insAttrData'] = that.insAttrData;
+                    that.saveAllResult[that.ind]['attrData'] = that.getAttrData(row.moduleID);
+                    that.saveAllResult[that.ind]['allRelaGroup'] = that.getAllRelaGroup(row.moduleID);
+                    that.saveAllResult[that.ind]['timelineData'] = that.getTimeLineData(row.moduleID, row.ID);
+                    that.saveAllResult[that.ind]['InsRela'] = that.getInsRela(row.moduleID, row.ID);
+                    that.saveName.push(that.selRowName);
                     // this.insDetail.dialog("open")
-                    this.showLayer()
+                    that.showLayer();
                 } else {
                     toastr["error"]("当前实例不存在", '提示：');
                 }
-                
+
             }
         });
     }
 
-    
+
 
     //从第二次开始 row private_ralationshipModuleID 名称
     showDetails(row: any) {
@@ -311,6 +306,7 @@ export class PublicComponent implements OnInit, OnChanges {
             allRelaGroup: '',
         }
         this.selRowName = row['名称'];
+        layer.title(row['名称'], this.mylayer);
         this.saveName.push(this.selRowName);
         this.saveAllResult[this.ind]['insAttrData'] = row;
         this.getAttrData(row.private_ralationshipModuleID);
@@ -320,7 +316,7 @@ export class PublicComponent implements OnInit, OnChanges {
 
     }
 
-    
+
     //获取模型下数据
     getAttrData(moduleID: any) {
         let arr = this.saveAllResult
@@ -339,7 +335,7 @@ export class PublicComponent implements OnInit, OnChanges {
         // this.data = data['data'];
     }
 
-    
+
     //获取模型属性分组
     getAttrGroup() {
         let url = 'attributesGroup/getAttributesGroup.do'
@@ -354,8 +350,8 @@ export class PublicComponent implements OnInit, OnChanges {
 
 
 
-     //获取所有关系分组 带moduleid则只返回关系组下有CI的组
-     getAllRelaGroup(moduleID?: string) {
+    //获取所有关系分组 带moduleid则只返回关系组下有CI的组
+    getAllRelaGroup(moduleID?: string) {
         let ind = this.ind
         let arr = this.saveAllResult
         let url = ''
@@ -375,11 +371,11 @@ export class PublicComponent implements OnInit, OnChanges {
         })
     }
 
-    
- 
+
+
 
     //获取当前模型全部CI关系
-    
+
     getInsRela(moduleID: string, insID: string) {
         let arr = this.saveAllResult
         let ind = this.ind
@@ -404,7 +400,7 @@ export class PublicComponent implements OnInit, OnChanges {
                     this.CmdbService.getDataByFullUrl(url2).subscribe(datas => {
                         if (datas.code == '000000') {
                             ins.thData = [];
-                            
+
                             for (let attrName of datas.data) {
                                 ins.thData.push({
                                     name: attrName.attributesName,
@@ -457,8 +453,8 @@ export class PublicComponent implements OnInit, OnChanges {
     }
 
 
-     //所选择的维护圈
-     selMainID: string = ''
+    //所选择的维护圈
+    selMainID: string = ''
 
     //选择所属的维护圈子
     chooseGroup(id: string) {
@@ -479,15 +475,49 @@ export class PublicComponent implements OnInit, OnChanges {
         })
     }
 
-     //获取时间轴数据
-     getTimeLineData(moduleID: string, instanceID: string) {
-        let ind = this.ind
-        let arr = this.saveAllResult
+    //获取时间轴数据
+    getTimeLineData(moduleID: string, instanceID: string) {
+        var curThis = this
+        let ind = curThis.ind
+        let arr = curThis.saveAllResult
         let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.timelineData = data.data
-                arr[ind]['timelineData'] = this.timelineData
+                // curThis.timelineData = data.data
+                // arr[ind]['timelineData'] = this.timelineData
+                // this.saveAllResult = arr
+
+                let timelineDatas = data.data
+                curThis.timelineData = []
+                timelineDatas.forEach((item: any) => {
+
+                    var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
+                    // console.log(fit)
+                    if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
+                        const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time }
+                        curThis.timelineData.push(L)
+                    } else {
+                        if (item.description.indexOf('[') != -1) {
+
+                            for (let temp of item.description.split('，')) {
+                                if (temp.length > 0) {
+                                    temp = temp + '，'
+                                    const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time }
+                                    curThis.timelineData.push(T)
+                                }
+
+                            }
+                        }else{
+                            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time }
+                            curThis.timelineData.push(T)
+                        }
+
+                    }
+
+
+                })
+
+                arr[ind]['timelineData'] = curThis.timelineData
                 this.saveAllResult = arr
                 // return data.data
 
@@ -499,11 +529,11 @@ export class PublicComponent implements OnInit, OnChanges {
         let tag = '<span style="color: red">' + this.keyword + '</span>';
         let re = new RegExp(this.keyword, 'g');
         let blank;
-        if(Array.isArray(res)) {
-            for(let item of res) {
-                for(let key of Object.keys(item)) {
+        if (Array.isArray(res)) {
+            for (let item of res) {
+                for (let key of Object.keys(item)) {
                     blank = item[key].toString()
-                    if(blank.indexOf(this.keyword) > -1) {
+                    if (blank.indexOf(this.keyword) > -1) {
                         item[key] = blank.replace(re, tag)
                     }
                 }
