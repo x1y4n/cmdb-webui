@@ -279,7 +279,6 @@ export class PublicComponent implements OnInit, OnChanges {
                     that.saveAllResult[that.ind]['timelineData'] = that.getTimeLineData(row.moduleID, row.ID);
                     that.saveAllResult[that.ind]['InsRela'] = that.getInsRela(row.moduleID, row.ID);
                     that.saveName.push(that.selRowName);
-
                     // this.insDetail.dialog("open")
                     that.showLayer();
                 } else {
@@ -478,13 +477,47 @@ export class PublicComponent implements OnInit, OnChanges {
 
     //获取时间轴数据
     getTimeLineData(moduleID: string, instanceID: string) {
-        let ind = this.ind
-        let arr = this.saveAllResult
+        var curThis = this
+        let ind = curThis.ind
+        let arr = curThis.saveAllResult
         let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.timelineData = data.data
-                arr[ind]['timelineData'] = this.timelineData
+                // curThis.timelineData = data.data
+                // arr[ind]['timelineData'] = this.timelineData
+                // this.saveAllResult = arr
+
+                let timelineDatas = data.data
+                curThis.timelineData = []
+                timelineDatas.forEach((item: any) => {
+
+                    var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
+                    // console.log(fit)
+                    if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
+                        const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time }
+                        curThis.timelineData.push(L)
+                    } else {
+                        if (item.description.indexOf('[') != -1) {
+
+                            for (let temp of item.description.split('，')) {
+                                if (temp.length > 0) {
+                                    temp = temp + '，'
+                                    const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time }
+                                    curThis.timelineData.push(T)
+                                }
+
+                            }
+                        }else{
+                            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time }
+                            curThis.timelineData.push(T)
+                        }
+
+                    }
+
+
+                })
+
+                arr[ind]['timelineData'] = curThis.timelineData
                 this.saveAllResult = arr
                 // return data.data
 

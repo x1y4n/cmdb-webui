@@ -21,6 +21,8 @@ export class TimelineComponent implements OnInit {
 
     }
     ngOnInit() {
+        console.log('this.timelineData');
+        console.log(this.timelineData);
         
     }
 

@@ -841,13 +841,19 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     goBack(isDetail: boolean) {
         this.isDetail = isDetail;
         this.isGroupMember = false;
+        let maintainList: any;
+        if (this.keyword == "") {
+            maintainList = "private_init";
+        } else {
+            maintainList = this.keyword
+        }
         if (this.organizationID == 252) {
             let url = 'authorityOrg/associateMaintainGroup.do?';
             let param = 'maintainGroupID=' + this.maintainGroupID + '&organizationID=' + this.organizationID
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data['code'] == '000000') {
                     let url = 'maintainGroup/getMaintainGroupList.do?';
-                    let param = "pageSize=" + 9999;
+                    let param = "keyword=" + maintainList + "&pageSize=" + 9999;
                     this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                         if (data.code == '000000') {
                             this.maintainGroups = data['data'].resultSet

@@ -615,7 +615,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             allRelaGroup: that.allRelaGroup,
             title: row['名称'],
             isUseable: that.isUseable,
-            insUseable: false ,
+            insUseable: false,
             attrGroup: that.attrGroup,
             insAttrData: that.insAttrData,
             attrData: that.attrData,
@@ -744,13 +744,25 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
                     var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
                     // console.log(fit)
-
                     if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
                         const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time }
                         curThis.timelineData.push(L)
                     } else {
-                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': item.description.substring(item.description.indexOf("[") + 1, item.description.indexOf("]由")), 'oldData': item.description.substring(item.description.indexOf("由[") + 2, item.description.indexOf("]改")), 'newData': item.description.substring(item.description.indexOf("为[") + 2, item.description.indexOf("]，")), 'time': item.time }
-                        curThis.timelineData.push(T)
+                        if (item.description.indexOf('[') != -1) {
+
+                            for (let temp of item.description.split('，')) {
+                                if (temp.length > 0) {
+                                    temp = temp + '，'
+                                    const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time }
+                                    curThis.timelineData.push(T)
+                                }
+
+                            }
+                        }else{
+                            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time }
+                            curThis.timelineData.push(T)
+                        }
+
                     }
 
 
