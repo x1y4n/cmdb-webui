@@ -430,17 +430,17 @@ li.nav-bg a.active{
    -ms-border-radius:4px !important ;
    -o-border-radius:4px !important ;
 }
-.label-full{
+.label-full a {
     color:#FF5500
 }
-.label-empty{
+.label-empty a {
     color: #008000eb
        
 }
-.label-continuity2{
+.label-continuity2 a {
     color:black
 }
-.label-continuity4{
+.label-continuity4 a {
     color:mediumblue
 }
 
@@ -496,3 +496,4 @@ li.nav-bg a.active{
 .layui-laydate-content td.laydate-selected {
     background-color: #3A88FF ;
 }
+

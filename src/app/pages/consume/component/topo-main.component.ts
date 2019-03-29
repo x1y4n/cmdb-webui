@@ -6,10 +6,12 @@ import { setTimeout } from 'timers';
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { isType } from '@angular/core/src/type';
 import { forEach } from '@angular/router/src/utils/collection';
+
 declare var $: any;
 declare var config: any;
 declare var toastr:any;
 declare var swal: any;
+declare var layer: any;
 @Component({
     
     selector: 'topo-main',
@@ -268,6 +270,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 console.log("切换为机房视图")
                 ngthis.delayShow = true;
                 // ngthis.topoGraphs =null;
+                this.openLayerLoad()
                 setTimeout(()=>{
                     ngthis.getMachineRoom()
                 },200)
@@ -389,10 +392,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     if(ngthis.machineInfoList.length == 0) {
                         toastr["warning"]("搜索结果不存在","消费管理-机柜视图");
                     }
+                   
+                    layer.close(ngthis.layerindex)
 
             },
             complete: function() {
-                ngthis.loadingList = 1
+                // ngthis.loadingList = 1
             },
             dataType: 'json'
         });
@@ -403,9 +408,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.showContent ="cabinet";
         let subData = {"moduleID":moduleID,instanceID:instanceID};
         this.currentMachine = currentMachine
-        this.loadingList = "";
+        // this.loadingList = "";
         this.cabinetList = [];;
         let self =this
+        this.openLayerLoad()
         setTimeout(()=>{
             self.getCabinelist(subData)
         },100)
@@ -472,7 +478,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
                 
             }
-            self.loadingList = 1
+            // self.loadingList = 1
+            layer.close(self.layerindex)
             
                    
             },
@@ -507,7 +514,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             type: 'POST',
             async:false,
             xhrFields:{withCredentials:true},
-            url: config.webServer+'instance/getRelationshipedInstance.do',
+            url: config.webServer+'instance/getCarbinetRelationshipedPC.do',
             data:subData,
             success: function (data:any) {
                  let filterList : Array<any> = [] ;
@@ -1233,47 +1240,65 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     getBack(type:string){
         this.reportDetail=type
     }
-
-   
+        openLayerLoad(){
+            this.layerindex = layer.load(0, {shade: [0.5,'#ccc']});
+        }
+    layerindex:number
     //机柜详情展示
     async toggleShow(index:number,cabinet:object){
-        this.chosseIndex =index+1
-        if(!!this.cabinetDetailListTwoArray[index+1]){
-            //当前机柜内存在则不做请求
-        }else{
-            //进行请求
-            this.cabinetDetailListTwoArray[index+1]=[
-                 {
-                    cabinetIndex:index+1,
-                    //机柜数组
-                    cabinetList:[]
-                 }  
-            ]
 
-        //  await this.showCabinetDeitalInfo()
-        for(let canbinetInstance of cabinet.children){
-               
-                
-                let detaiInfoItem={
-                    name:'',
-                    cabinetDetailList:[]
+            this.openLayerLoad()
+           setTimeout(()=>{
+            this.toggleShow2(index,cabinet)
+           },100)
+
+       
+       
+    }
+
+    async toggleShow2(index:number,cabinet:object){
+        let self =this
+            self.chosseIndex =index+1
+           
+                if(!!self.cabinetDetailListTwoArray[index+1]){
+                    //当前机柜内存在则不做请求
+                }else{
+                    //进行请求
+                    self.cabinetDetailListTwoArray[index+1]=[
+                         {
+                            cabinetIndex:index+1,
+                            //机柜数组
+                            cabinetList:[]
+                         }  
+                    ]
+                   
+                    // $('#cabinetDeitalInfo').show();
+                    // return 
+                //  await this.showCabinetDeitalInfo()
+                for(let canbinetInstance of cabinet.children){
+                        let detaiInfoItem={
+                            name:'',
+                            cabinetDetailList:[]
+                        }
+                   let list =  await self.getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)
+                        //    console.log(JSON.parse(list))
+                            //机柜名称
+                            detaiInfoItem.name =canbinetInstance.cabinetName
+                            detaiInfoItem.cabinetDetailList = JSON.parse(list)
+                            self.cabinetDetailListTwoArray[index+1][0].cabinetList.push(detaiInfoItem)
+                            // console.log('执行')
+                              
+                    }
+                    layer.close(self.layerindex )
+        
+                    // $('#cabinetDeitalInfo').hide();
+                    console.log( self.cabinetDetailListTwoArray)
+        
+        
                 }
-           let list =  await this.getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)
-                //    console.log(JSON.parse(list))
-                    //机柜名称
-                    detaiInfoItem.name =canbinetInstance.cabinetName
-                    detaiInfoItem.cabinetDetailList = JSON.parse(list)
-                    this.cabinetDetailListTwoArray[index+1][0].cabinetList.push(detaiInfoItem)
-                    // console.log('执行')
-                      
-            }
-
-
-        //  $('#cabinetDeitalInfo').modal('hide');
-            console.log( this.cabinetDetailListTwoArray)
-
-
-        }
+           
+       
+       
     }
   
 }
