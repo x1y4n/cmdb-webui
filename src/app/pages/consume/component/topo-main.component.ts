@@ -731,7 +731,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 console.log("未选择类型");
                 this.showContent=""
        }
-       if(type ==2 && this.selectedtopoType==2) return false
+       if(type ==2 && this.selectedtopoType==2) {
+           this.loadingList=1
+        return false
+       } 
       setTimeout(()=>{
         self.getConsumeGraphListByType(self.selected, self.selectedtopoType);
       },100)
