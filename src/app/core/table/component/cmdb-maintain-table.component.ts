@@ -951,16 +951,19 @@ export class CmdbMaintainTableComponent implements OnInit {
     editInstance(type: any, index: any) {
         let that = this;
         if (type == 1 || type == 2) {
-            if ( type == 2 && that.ids.indexOf(that.data[index].ModuleInstanceID) != -1) {
+            if (type == 2 && that.ids.indexOf(that.data[index].ModuleInstanceID) != -1) {
                 return;
             }
-            that.wait = layer.open({
-                type: 3,
-                zIndex: layer.zIndex,
-                success: function (layero: any) {
-                    layer.setTop(layero);
-                },
-            });
+            if (type == 2) {
+                that.wait = layer.open({
+                    type: 3,
+                    zIndex: layer.zIndex,
+                    success: function (layero: any) {
+                        layer.setTop(layero);
+                    },
+                });
+            }
+
             console.log("Isadmin: " + that.isAdmin, that.isGroupMember);
             if (index != -1) {
                 that.selectedInstanceID = that.data[index].ModuleInstanceID;
@@ -1039,21 +1042,21 @@ export class CmdbMaintainTableComponent implements OnInit {
                     layer.close(that.wait);
                 },
                 cancel: function (index: any) {
-                    if(modal.type == 3){
+                    if (modal.type == 3) {
                         layer.close(index);
-                    }else{
-                    layer.confirm('是否要保存', {
-                        btn: ['保存', '退出'], //按钮
-                        zIndex: layer.zIndex,
-                        success: function (layero: any) {
-                            layer.setTop(layero);
-                        },
-                    }, function (index: any) {
-                        $(`#${modal.modalId} .save-button`).click();
-                        layer.close(index);
-                    }, function () {
-                        layer.close(index);
-                    });
+                    } else {
+                        layer.confirm('是否要保存', {
+                            btn: ['保存', '退出'], //按钮
+                            zIndex: layer.zIndex,
+                            success: function (layero: any) {
+                                layer.setTop(layero);
+                            },
+                        }, function (index: any) {
+                            $(`#${modal.modalId} .save-button`).click();
+                            layer.close(index);
+                        }, function () {
+                            layer.close(index);
+                        });
                     }
 
                     return false;

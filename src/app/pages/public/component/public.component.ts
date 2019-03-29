@@ -136,6 +136,9 @@ export class PublicComponent implements OnInit, OnChanges {
                 offset: 'auto',
                 content: $('#insDetail'),
                 zIndex: layer.zIndex,
+                cancel:function(){
+                    that.isShowLayer = false
+                },
                 success: function (layero: any) {
                     layer.setTop(layero);
                 }
