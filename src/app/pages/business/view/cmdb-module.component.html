@@ -1120,7 +1120,7 @@
                             {{row.attributesName}}:
                           </span>
                           <input class="form-control input-inline input-ins-right"
-                            [value]="modal.editModuleIns[row.instanceColumnName].substring(1,modal.editModuleIns[row.instanceColumnName].length)"
+                            [value]="modal.editModuleIns[row.instanceColumnName] ? modal.editModuleIns[row.instanceColumnName].substring(1,modal.editModuleIns[row.instanceColumnName].length) : ''"
                             maxlength="12" type='text' [name]="row.attributesName" style="padding-left: 25px;"
                             (change)="onZBcChange($event,modal.modalId,1)" />
                           <span style="margin-left: -210px">U</span>
@@ -1276,7 +1276,7 @@
                             <!--下拉菜单-->
                             <ng-container *ngSwitchCase="'OPTION'">
                               <single-search [textPosition]="'-100px'" [width]="'220px'"
-                                [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''"
+                                [data]='modal.allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''"
                                 [doFlag]='doFlag' [selectedDate]='modal.selOptions[row.instanceColumnName]'
                                 [param1]="''" (dataSubmit)='modal.selOptions[row.instanceColumnName]=$event'>
                               </single-search>
@@ -1284,7 +1284,7 @@
                             <!--引用-->
                             <ng-container *ngSwitchCase="'REFERENCE'">
                               <single-search [textPosition]="'-100px'" [width]="'220px'"
-                                [data]='insRefData[row.instanceColumnName]' [tit]="'请选择CI'" [param2]="'ID'"
+                                [data]='modal.insRefData[row.instanceColumnName]' [tit]="'请选择CI'" [param2]="'ID'"
                                 [doFlag]='doFlag' [selectedDate]='modal.selRef[row.instanceColumnName]'
                                 [param1]="'Name'" (dataSubmit)='modal.selRef[row.instanceColumnName]=$event'>
                               </single-search>

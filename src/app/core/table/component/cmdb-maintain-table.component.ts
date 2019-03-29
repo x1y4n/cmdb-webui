@@ -35,7 +35,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         autoUpload: false
     });
     fileList: FileList
-    haveRela:boolean = false
+    haveRela: boolean = false
     upFile: boolean = false
     //显示文件上传框
     uploadDiv: boolean = false
@@ -172,17 +172,19 @@ export class CmdbMaintainTableComponent implements OnInit {
     @ViewChild('pages') pageComponent: any
     modalWidth: number;
     topologyEditor = new TopologyEditor();
+
+    modalList: any = [];
+    ids: any = [];
+    wait: any;
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
 
     ngOnInit() {
-
         $('#select2-single').select2({
             width: '100%'
         })
         this.NewOrEditModalInstance = this.CmdbService.initDialog($("#NewOrEditMaintainInstance"), this)
-        
     }
 
 
@@ -248,10 +250,10 @@ export class CmdbMaintainTableComponent implements OnInit {
                 this.isGroupMember = true;
                 url = 'maintainGroup/getInstanceListByGroupMember.do?moduleID=' + this.tabInfo + '&pageNum=' + Number(this.selectPage) + '&orderBy=' + this.cursel + '&order=' + this.order;
             }
-            console.log("url:::: "+url)
+            console.log("url:::: " + url)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
-                    console.log("-----"+ data)
+                    console.log("-----" + data)
                     if (this.NewOrEditModalInstance) {
                         this.NewOrEditModalInstance.dialog("close");
 
@@ -620,7 +622,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     //取得所有表头给子组件
     getAllRow() {
         this.allRow = []
-        if(this.tabInfo) {
+        if (this.tabInfo) {
             let url = 'warehouse/getWarehouseInstanceAttributes.do?moduleID=' + this.tabInfo
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
@@ -636,7 +638,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 }
             });
         }
-        
+
     }
 
     upload() {
@@ -740,7 +742,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     back() {
         this.data = [];
         this.goBack.emit(false)
-         
+
     }
 
     uploadFlag(flag: any) {
@@ -808,12 +810,12 @@ export class CmdbMaintainTableComponent implements OnInit {
         }
     }
     // 弹窗
-    showMaintainGroup(){
-        if(this.isShowModal){
+    showMaintainGroup() {
+        if (this.isShowModal) {
             $("#resertMaintainGroup").modal('show');
         }
     }
-    showApplyJoinGroupModal(){
+    showApplyJoinGroupModal() {
         $("#applyJoinGroupModal").modal('show');
     }
     //获取其他维护组列表
@@ -822,13 +824,13 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.otherMaintainGroupList = [];
         // this.otherMaintainGroupList.push(tempGroupItem);
         // for (let i in this.maintainGroupList) {
-            // if (this.maintainGroupID != this.maintainGroupList[i].maintainGroupID) {
-            //     tempGroupItem = { groupID: this.maintainGroupList[i].maintainGroupID, groupName: this.maintainGroupList[i].groupName }
-            //     this.otherMaintainGroupList.push(tempGroupItem);
-            // }
+        // if (this.maintainGroupID != this.maintainGroupList[i].maintainGroupID) {
+        //     tempGroupItem = { groupID: this.maintainGroupList[i].maintainGroupID, groupName: this.maintainGroupList[i].groupName }
+        //     this.otherMaintainGroupList.push(tempGroupItem);
+        // }
         // }
         this.CmdbService.getDataByFullUrl("maintainGroupMember/getMaintainGroup.do").subscribe(data => {
-            for(let i in data.data) {
+            for (let i in data.data) {
                 if (this.maintainGroupID != data.data[i].maintainGroupID) {
                     // tempGroupItem = { groupID: data.data[i].maintainGroupID, groupName: data.data[i].groupName, systemList: data.data[i].systemList}
                     this.otherMaintainGroupList.push(data.data[i]);
@@ -946,42 +948,138 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     //新增、编辑、查看实例
-    editInstance(index: number) {
-        console.log("Isadmin: "+this.isAdmin, this.isGroupMember);
-        if (index != -1) {
-            this.selectedInstanceID = this.data[index].ModuleInstanceID;
-            //编辑
-            this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
+    editInstance(type: any, index: any) {
+        let that = this;
+        if (type == 1 || type == 2) {
+            if ( type == 2 && that.ids.indexOf(that.data[index].ModuleInstanceID) != -1) {
+                return;
+            }
+            that.wait = layer.open({
+                type: 3,
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                },
+            });
+            console.log("Isadmin: " + that.isAdmin, that.isGroupMember);
+            if (index != -1) {
+                that.selectedInstanceID = that.data[index].ModuleInstanceID;
+                //编辑
+                // this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
+                let temp = {
+                    modalId: that.data[index].ModuleInstanceID,
+                    name: that.data[index].ModuleName,
+                    isTopoViewInstance: false,
+                    isEdit: true,
+                    maintainGroupID: that.maintainGroupID,
+                    tabInfo: that.tabInfo,
+                    type: type,
+                }
+                that.showLayer(temp);
+            } else {
+                that.selectedInstanceID = -1;
+                //新增
+                that.NewOrEditModalInstance.dialog("option", "title", '新增').dialog("open");
+            }
+            that.isEdit = true;
         } else {
-            this.selectedInstanceID = -1;
-            //新增
-            this.NewOrEditModalInstance.dialog("option", "title", '新增').dialog("open");
+            if (that.ids.indexOf(index.ID) != -1) {
+                return;
+            }
+            that.wait = layer.open({
+                type: 3,
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                },
+            });
+            let temp = {
+                modalId: index.ID,
+                name: index['名称'],
+                isTopoViewInstance: false,
+                isEdit: false,
+                maintainGroupID: that.maintainGroupID,
+                tabInfo: index.private_ralationshipModuleID,
+                type: type,
+            }
+            that.showLayer(temp);
         }
-        this.isEdit = true;
-        // setTimeout(function() {
-        //     $("#NewOrEditModalInstance").modal("show")
-        // }, 100)
-        //this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
-        //this.NewOrEditModalInstance.dialog("option", "title", '新增').dialog("open");
-        // this.modalWidth = $("#NewOrEditModalInstance").width();
+
     }
 
     //显示
-    showDetails(index: number,type:number) {
-        if(type == 1){
+    showDetails(index: number, type: number) {
+        if (type == 1) {
             $('#NewOrEditModalInstance').modal('show');
         }
 
-        this.editInstance(index);
+        this.editInstance(1, index);
         this.isEdit = false;
     }
+    showLayer(modal: any) {
+        var that = this;
+        var mlength = that.modalList.length;
+        that.ids.push(modal.modalId);
+        var tempmodal = modal;
+        that.modalList.push(tempmodal);
+        console.log(that.modalList);
+        setTimeout(() => {
+            layer.open({
+                type: 1,
+                title: modal.name,
+                content: $(`#${modal.modalId}`),
+                area: ['958px', '566px'],
+                shade: 0,
+                maxmin: true,
+                moveOut: true,
+                offset: 'auto',
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                    layer.close(that.wait);
+                },
+                cancel: function (index: any) {
+                    if(modal.type == 3){
+                        layer.close(index);
+                    }else{
+                    layer.confirm('是否要保存', {
+                        btn: ['保存', '退出'], //按钮
+                        zIndex: layer.zIndex,
+                        success: function (layero: any) {
+                            layer.setTop(layero);
+                        },
+                    }, function (index: any) {
+                        $(`#${modal.modalId} .save-button`).click();
+                        layer.close(index);
+                    }, function () {
+                        layer.close(index);
+                    });
+                    }
 
-    closeEditModal(event: any) {
+                    return false;
+                },
+                end: function () {
+                    //右上角关闭回调
+                    that.modalList.splice(mlength, 1);
+                    that.ids.splice(that.ids.indexOf(modal.modalId), 1);
+                },
+            });
+        }, 500);
+
+    }
+    closeEditModal(event: any, modal?: any) {
         // this.topoShow = false;
         this.isTopoViewInstance = false;
         this.selectedInstanceID = -10000;
         if ($(".node-detail-info").length !== 0) {
             $(".node-detail-info").remove()
+        }
+        if (modal.type == 1) {
+            this.NewOrEditModalInstance.dialog("close");
+        } else {
+            var length = $(`#${modal.modalId}`).parent().parent().attr('id').toString().length;
+            layer.close($(`#${modal.modalId}`).parent().parent().attr('id').toString().substring(11, length));
+            $(`#${modal.modalId}`).css({ display: 'none' });
         }
         this.getInstanceListByGroupID();
     }
@@ -1050,24 +1148,24 @@ export class CmdbMaintainTableComponent implements OnInit {
                 content: $(`#checkcheck`),
                 btn: ['导出全部', '导出当前页'],
                 btnAlign: 'c',
-                yes: function(){
+                yes: function () {
                     layer.closeAll();
                     _this.exportLoading = 1
                     _this.resposeExportInstance("all")
                 },
-                btn2: function(){
+                btn2: function () {
                     layer.closeAll();
                     _this.exportLoading = 1
                     _this.resposeExportInstance("sec")
                 },
-                end: function(){
-                    $('#checkcheck').css({display:'none'})
+                end: function () {
+                    $('#checkcheck').css({ display: 'none' })
                 },
                 zIndex: layer.zIndex,
-                success: function(layero:any){
-                  layer.setTop(layero);
+                success: function (layero: any) {
+                    layer.setTop(layero);
                 }
-              });
+            });
         } else {
             toastr["warning"]("当前模型无实例");
         }
@@ -1122,7 +1220,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     selMainID: string = ''
     isOpenAppSys: boolean = false
     appSystemID: number
-      //选择所属的维护圈子
+    //选择所属的维护圈子
     chooseGroupItem(id: string) {
         this.selMainID = id;
         this.isOpenAppSys = !this.isOpenAppSys;
@@ -1134,9 +1232,17 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.selMainID = maintainID
     }
     //返回拓扑图时拓扑图的内容不变
-    backTopo(event: any) {
+    backTopo(event: any, modal?: any) {
         // $("#NewOrEditModalInstance").modal("hide");
-        this.NewOrEditModalInstance.dialog("close");
+        if (modal.type == 1) {
+            this.NewOrEditModalInstance.dialog("close");
+        } else {
+            var length = $(`#${modal.modalId}`).parent().parent().attr('id').toString().length;
+            layer.close($(`#${modal.modalId}`).parent().parent().attr('id').toString().substring(11, length));
+            $(`#${modal.modalId}`).css({ display: 'none' });
+        }
+
+
         // setTimeout(function () { $("#moduleInstanceTopology").modal("show"); }, 10)
 
     }

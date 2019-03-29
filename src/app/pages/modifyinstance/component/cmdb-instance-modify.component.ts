@@ -1,13 +1,14 @@
-import {Component, OnInit, OnChanges, Input, EventEmitter, Output, SimpleChanges} from '@angular/core';
-import {CmdbService} from '../../../core/service/cmdb-service.service';
-import {Router, ActivatedRoute} from '@angular/router';
-import {NgSwitch} from '@angular/common';
-import {Observable} from 'rxjs/Observable';
+import { Component, OnInit, OnChanges, Input, EventEmitter, Output, SimpleChanges } from '@angular/core';
+import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { Router, ActivatedRoute } from '@angular/router';
+import { NgSwitch } from '@angular/common';
+import { Observable } from 'rxjs/Observable';
 import { SelTableComponent } from '../../../core/selTable/component/sel-table.component'
 // import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
 
 declare var toastr: any;
 declare var $: any;
+declare var layer: any;
 
 @Component({
     selector: 'cmdb-instance-modify',
@@ -15,8 +16,8 @@ declare var $: any;
     styleUrls: ['./style.css']
 })
 
-export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
-    constructor(private CmdbService: CmdbService, private router: Router){ }
+export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
+    constructor(private CmdbService: CmdbService, private router: Router) { }
 
     //是否进入实例拓扑
     @Input()
@@ -78,19 +79,21 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
     //编辑或新增实例flag 新增0 编辑1
     title: string = '';
     //保存新增编辑实例
-    saveInsArr: object = {};    
+    saveInsArr: object = {};
     //关闭弹框刷新实例列表，同时重置实例ID和模型ID
     @Output()
     closeModal = new EventEmitter()
 
     @Output()
     backToTopoView = new EventEmitter()
+    @Output()
+    clickIns = new EventEmitter()
     @Input()
     maintainGroupID: number;
-    
+
     saveArg: any;
 
-    marginBottom:number;
+    marginBottom: number;
 
     CICodeData: any = {
         "attributesGroupID": 0,
@@ -113,15 +116,15 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         // console.log("初始化",this.editModuleIns)
         this.changeNewModInsFlag(1)
 
-        
+
     }
 
     ngOnChanges(changes: SimpleChanges) {
         // console.log("初始化", this.editModuleIns)
         // if(this.)
         this.editModuleIns = this.editModuleIns || {}
-        if(this.isEdit){
-            if(this.selectedInstanceID != -1){
+        if (this.isEdit) {
+            if (this.selectedInstanceID != -1) {
                 this.title = '编辑';
             } else {
                 this.title = '新增';
@@ -132,12 +135,12 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             // console.log(this.isCurrentInstance)
             this.isCurrentInstance = true;
             // console.log('this.lastInstanceInfo', this.lastInstanceInfo)
-            if(changes['tabInfos'] !== undefined) {
-                if(changes['tabInfos'].currentValue != changes['tabInfos'].previousValue) {
+            if (changes['tabInfos'] !== undefined) {
+                if (changes['tabInfos'].currentValue != changes['tabInfos'].previousValue) {
                     this.lastInstanceInfo = []
                 }
             }
-            if(this.lastInstanceInfo.length !== 0) {
+            if (this.lastInstanceInfo.length !== 0) {
                 this.tabInfos = this.lastInstanceInfo[0].moduleID
             }
         } else {
@@ -150,13 +153,13 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
 
     //初始化数据
     initData() {
- 
+
         this.getAllModuleInfo();
         this.getAllRelaGroup();
         this.getAttrGroup();
         // if(this.isCurrentInstance) {
         this.getmoduleInstance();
-        
+
         this.getAttributesList();
         this.newModInsFlag = 1;
     }
@@ -181,7 +184,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.allRelaGroup = data['data']
-                
+
             }
         })
     }
@@ -194,7 +197,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             if (data['code'] == '000000') {
                 this.attrGroup = data['data']
                 this.isRelationShipEditable = this.attrGroup[0].editable;
-                if(!this.isCurrentInstance || !this.isEdit) {
+                if (!this.isCurrentInstance || !this.isEdit) {
                     this.isRelationShipEditable = false;
                 }
             }
@@ -210,9 +213,9 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         //     this.isRelationShipEditable = false;
         // } else {
         //    for( let group of this.allRelaGroup){
-               
+
         //         this.isRelationShipEditable = group.editable;
-               
+
         //    }
         // }
     }
@@ -224,12 +227,12 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             if (data['code'] == '000000') {
                 this.data = data['data'];
                 this.data.splice(1, 0, this.CICodeData)
-                console.log("this.data:" , this.data)                
+                console.log("this.data:", this.data)
                 this.getOptionData();
             }
         })
     }
-    
+
     //获取模型实例数据表
     getmoduleInstance() {
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&instanceID=' + this.selectedInstanceID
@@ -240,7 +243,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         })
     }
 
-    
+
 
     getAllModuleInfo() {
         let url = ''
@@ -254,7 +257,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 this.allInfo = data.data;
-                for(let relaData of data.data){
+                for (let relaData of data.data) {
                     let selectData = []
                     for (let ins of relaData.instance) {
                         if (ins.private_selected) {
@@ -274,34 +277,34 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
 
     //返回上一层实例
     showLastInstanceInfo() {
-        if(this.lastInstanceInfo.length>0) {
-            if(this.lastInstanceInfo.length == 1) {
+        if (this.lastInstanceInfo.length > 0) {
+            if (this.lastInstanceInfo.length == 1) {
                 this.isCurrentInstance = true;
             } else {
                 this.isCurrentInstance = false;
             }
-            this.selectedInstanceID = this.lastInstanceInfo[this.lastInstanceInfo.length-1].instanceID;
-            this.tabInfos = this.lastInstanceInfo[this.lastInstanceInfo.length-1].moduleID;
-            this.lastInstanceInfo.splice(this.lastInstanceInfo.length-1,1)
-            if(this.selectedInstanceID == -1) {
+            this.selectedInstanceID = this.lastInstanceInfo[this.lastInstanceInfo.length - 1].instanceID;
+            this.tabInfos = this.lastInstanceInfo[this.lastInstanceInfo.length - 1].moduleID;
+            this.lastInstanceInfo.splice(this.lastInstanceInfo.length - 1, 1)
+            if (this.selectedInstanceID == -1) {
                 this.editModuleIns = this.saveArg;
                 this.initEmptyData()
-            }else {
+            } else {
                 this.initData();
             }
-            
-        } 
+
+        }
     }
 
     selectTitle: any;
     dataSubmitI(event: any, a: any, type: string) {
         // this.selectTitle = event;
-        if(type == 'OPTION') {
+        if (type == 'OPTION') {
             this.editModuleIns[a] = event
-        }else {
+        } else {
             this.editModuleIns[a] = event;
         }
-        
+
     }
 
     getOptionData() {
@@ -346,7 +349,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 var arr = []
-                for(var i = 0; i < data.data.length; i++) {
+                for (var i = 0; i < data.data.length; i++) {
                     arr.push(data.data[i].Name)
                 }
                 this.attrNames = arr;
@@ -367,21 +370,47 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
 
     //子发送来的双击row的id
     clickInsInfo(data: any) {
-        
-        this.lastInstanceInfo.push({instanceID:this.selectedInstanceID,moduleID:this.tabInfos});
-        
-        if(data.private_id == this.lastInstanceInfo[0].instanceID && data.private_moduleID == this.lastInstanceInfo[0].moduleID) {
-            this.isCurrentInstance = true;
-        } else {
-            this.isCurrentInstance = false;
+        console.log('22121');
+        console.log(data);
+        this.clickIns.emit(data)
+        // this.lastInstanceInfo.push({instanceID:this.selectedInstanceID,moduleID:this.tabInfos});
+
+        // if(data.private_id == this.lastInstanceInfo[0].instanceID && data.private_moduleID == this.lastInstanceInfo[0].moduleID) {
+        //     this.isCurrentInstance = true;
+        // } else {
+        //     this.isCurrentInstance = false;
+        // }
+        // this.selectedInstanceID = data.private_id;
+        // this.tabInfos = data.private_ralationshipModuleID;
+        // this.isCurrentInstance = false;
+        // if(this.selectedInstanceID == -1) {
+        //     this.saveArg = this.editModuleIns;
+        // }
+        // this.initData();
+
+    }
+    // 机柜坐标与u数自动
+    onZBcChange(data: any) {
+        let unum :any;
+        let v = data.target.value
+        if (v.indexOf('L') != -1 || v.indexOf('R') != -1) {
+            v = v.substring(0, v.length - 1)
         }
-        this.selectedInstanceID = data.private_id;
-        this.tabInfos = data.private_ralationshipModuleID;
-        this.isCurrentInstance = false;
-        if(this.selectedInstanceID == -1) {
-            this.saveArg = this.editModuleIns;
+        if (v.indexOf('-') != -1) {
+            unum = Number(v.split('-')[1]) - Number(v.split('-')[0]) + 1
+        } else if(v.trim().length > 0){
+            unum = 1;
+        }else{
+            unum = ''
         }
-        this.initData();
+
+
+        this.editModuleIns['U数'] = unum;
+        this.editModuleIns['所在机柜内部坐标'] = 'U' + data.target.value;
+
+
+
+
     }
 
     //获取selTable选中数据
@@ -404,22 +433,22 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             this.saveInsArr[data.id] = []
         }
     }
-   
+
     //保存新增模型实例
     saveInstance() {
         let instanceAttributes: any = {};
         //首先将实例属性名称转换成实例字段名
-        for(let attribute of this.data) {
-            if(attribute.attributesType == 'REFERENCE'){
-                if(this.insRefData[attribute.attributesName].length>0){
-                    for(let ref of this.insRefData[attribute.attributesName]) {
-                        if(ref.Name == this.editModuleIns[attribute.attributesName]){
+        for (let attribute of this.data) {
+            if (attribute.attributesType == 'REFERENCE') {
+                if (this.insRefData[attribute.attributesName].length > 0) {
+                    for (let ref of this.insRefData[attribute.attributesName]) {
+                        if (ref.Name == this.editModuleIns[attribute.attributesName]) {
                             instanceAttributes[attribute.instanceColumnName] = ref.ID
                         }
                     }
                 } else {
                     instanceAttributes[attribute.instanceColumnName] = ''
-                }  
+                }
             } else {
                 instanceAttributes[attribute.instanceColumnName] = this.editModuleIns[attribute.attributesName]
             }
@@ -427,14 +456,14 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         instanceAttributes['instanceID'] = this.editModuleIns['ID']
         for (let rela of this.relaData) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
-            if(this.tabInfos == rela.selectedModuleID) {
+            if (this.tabInfos == rela.selectedModuleID) {
                 if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
                     if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
                         toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
                         return false
                     }
                 }
-            } else if(this.tabInfos == rela.ralationshipModuleID) {
+            } else if (this.tabInfos == rela.ralationshipModuleID) {
                 if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
                     if (this.saveInsArr[rela['ralationshipID']] != undefined && this.saveInsArr[rela['ralationshipID']].length > 1) {
                         toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
@@ -451,7 +480,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"](data['message'], "模型CI");
-                    this.removeInsOrder();
+                    this.removeInsOrder(2);
                     this.CmdbService.treeFresh.emit(true)
                 } else {
                     toastr["error"](data['message'], "模型CI");
@@ -465,8 +494,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"](data['message'], "模型CI");
-                    $('#NewOrEditModalInstance').modal('hide')
-                    this.removeInsOrder();
+                    this.closeModal.emit();
+                    this.removeInsOrder(2);
                     this.initData();
                 } else {
                     toastr["error"](data['message'], "模型CI");
@@ -475,20 +504,36 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges{
         }
     }
 
-    
+
 
     // 不点返回，直接点右上角x，也需要清除记录
-    removeInsOrder() {
-        if(this.isTopoViewInstance) {
+    removeInsOrder(clicktype: any) {
+        let that = this;
+        if (that.isTopoViewInstance) {
             //说明进入了实例拓扑的详情页
-            this.backToTopoView.emit()
+            that.backToTopoView.emit()
         }
         //清除记录
-        this.closeModal.emit();
-        this.isCurrentInstance = true;
-        this.lastInstanceInfo = [];
-    }    
+
+        that.isCurrentInstance = true;
+        that.lastInstanceInfo = [];
+        if (that.isEdit && clicktype == 1) {
+            layer.confirm('是否要保存', {
+                btn: ['保存', '退出'], //按钮
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                },
+            }, function (index: any) {
+                that.saveInstance();
+                layer.close(index);
+                that.closeModal.emit();
+            }, function () {
+                that.closeModal.emit();
+            });
+        }
+    }
     sildeDown() {
-        
+
     }
 }
