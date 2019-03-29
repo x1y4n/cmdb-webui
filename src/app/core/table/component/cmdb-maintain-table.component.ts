@@ -152,7 +152,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     ruleIcon: any = {}
     cursel: string
     curover: string
-    order: string = 'asc'
+    order: string = 'desc'
 
     @Input() isUseable: boolean
     exlName: string;
