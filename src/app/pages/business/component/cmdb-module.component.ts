@@ -370,6 +370,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     isReferenceAttr: any = false;
     modalList: any[] = [];
+    oldModalList: any[] = [];
     ids: any[] = [];
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
@@ -466,7 +467,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             allOptionData: allOptionData,
             insRefData: insRefData,
         };
+        var tempmodal2 = JSON.parse(JSON.stringify(tempmodal));
         that.modalList.push(tempmodal);
+        that.oldModalList.push(tempmodal2);
         console.log(that.modalList);
         setTimeout(() => {
             layer.open({
@@ -484,23 +487,40 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     layer.close(that.wait);
                 },
                 cancel: function (index: any) {
-                    layer.confirm('是否要保存', {
-                        btn: ['保存', '退出'], //按钮
-                        zIndex: layer.zIndex,
-                        success: function (layero: any) {
-                            layer.setTop(layero);
-                        },
-                    }, function (index: any) {
-                        that.saveInstance(tempmodal, id);
+                    let nowModal;
+                    let oldModal;
+                    for (let temp of that.modalList) {
+                        if (temp.modalId == id) {
+                            nowModal = temp;
+                        }
+                    }
+                    for (let temp of that.oldModalList) {
+                        if (temp.modalId == id) {
+                            oldModal = temp;
+                        }
+                    }
+                    if (JSON.stringify(oldModal.allInfo) == JSON.stringify(nowModal.allInfo) && JSON.stringify(oldModal.editModuleIns) == JSON.stringify(nowModal.editModuleIns) && JSON.stringify(oldModal.selOptions) == JSON.stringify(nowModal.selOptions) && JSON.stringify(oldModal.selRef) == JSON.stringify(nowModal.selRef)) {
                         layer.close(index);
-                    }, function () {
-                        layer.close(index);
-                    });
+                    } else {
+                        layer.confirm('是否要保存', {
+                            btn: ['保存', '退出'], //按钮
+                            zIndex: layer.zIndex,
+                            success: function (layero: any) {
+                                layer.setTop(layero);
+                            },
+                        }, function (index: any) {
+                            that.saveInstance(tempmodal, id);
+                            layer.close(index);
+                        }, function () {
+                            layer.close(index);
+                        });
+                    }
                     return false;
                 },
                 end: function () {
                     //右上角关闭回调
                     that.modalList.splice(mlength, 1);
+                    that.oldModalList.splice(mlength, 1);
                     that.ids.splice(that.ids.indexOf(id), 1);
                     // layero.css({display:'none'})
                     // layer.close(index); 
@@ -2557,20 +2577,39 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             // document.getElementById(String(ind)).parentElement.parentElement.style.display = 'none';
             // $(`#${ind}`).parent().parent().remove();
-            layer.confirm('是否要保存', {
-                btn: ['保存', '退出'], //按钮
-                zIndex: layer.zIndex,
-                success: function (layero: any) {
-                    layer.setTop(layero);
-                },
-            }, function (index: any) {
-                that.saveInstance(modal, ind);
-                layer.close(index);
-            }, function () {
+            let nowModal;
+            let oldModal;
+            for (let temp of that.modalList) {
+                if (temp.modalId == ind) {
+                    nowModal = temp;
+                }
+            }
+            for (let temp of that.oldModalList) {
+                if (temp.modalId == ind) {
+                    oldModal = temp;
+                }
+            }
+            if (JSON.stringify(oldModal.allInfo) == JSON.stringify(nowModal.allInfo) && JSON.stringify(oldModal.editModuleIns) == JSON.stringify(nowModal.editModuleIns) && JSON.stringify(oldModal.selOptions) == JSON.stringify(nowModal.selOptions) && JSON.stringify(oldModal.selRef) == JSON.stringify(nowModal.selRef)) {
                 var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
                 layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
                 $(`#${ind}`).css({ display: 'none' });
-            });
+            } else {
+                layer.confirm('是否要保存', {
+                    btn: ['保存', '退出'], //按钮
+                    zIndex: layer.zIndex,
+                    success: function (layero: any) {
+                        layer.setTop(layero);
+                    },
+                }, function (index: any) {
+                    that.saveInstance(modal, ind);
+                    layer.close(index);
+                }, function () {
+                    var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
+                    layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
+                    $(`#${ind}`).css({ display: 'none' });
+                });
+            }
+
         }
     }
 
@@ -2817,6 +2856,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     temp['isLoadingFinish'] = true;
                 }
             }
+            for (let temp of that.oldModalList) {
+                if (temp.modalId == ins.ID) {
+                    temp['allInfo'] = allInfot;
+                    temp['isLoadingFinish'] = true;
+                }
+            }
         }, 1000);
 
     }
@@ -2953,69 +2998,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     dataID: string = ''
-    saveInstanceRole(second: any, ind?: number) {
-        let instanceAttributes: any = {};
-        console.log(this.insRefData);
-        //首先将实例属性名称转换成实例字段名
-        for (let attribute of second.nextAttrData) {
-            if (attribute.attributesType == 'REFERENCE') {
-                if (this.insRefData[attribute.attributesName].length > 0) {
-                    for (let ref of this.insRefData[attribute.attributesName]) {
-                        if (ref.Name == second.editModuleInsRole[attribute.attributesName]) {
-                            instanceAttributes[attribute.instanceColumnName] = ref.ID
-                        }
-                    }
-                } else {
-                    instanceAttributes[attribute.instanceColumnName] = ''
-                }
-            } else {
-                instanceAttributes[attribute.instanceColumnName] = second.editModuleInsRole[attribute.attributesName]
-            }
-        }
-        instanceAttributes['instanceID'] = second.editModuleInsRole['ID']
-
-        Object.assign(second.editModuleInsRole)
-        let url = 'instance/modifyInstance.do?moduleID=' + this.clickInsInfoID[ind]
-        let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr[ind])
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                swal("保存成功", "", "success");
-
-                // $(`#${ind}`).parent().parent().remove();
-                // $(`#${ind}`).parent().parent().remove();
-                var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
-                layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
-                $(`#${ind}`).css({ display: 'none' });
-                this.showDatas();
-
-                this.getAllModuleInfo(this.insModule, this.insID);
-
-
-
-            } else {
-                swal("保存失败", data.message, "error")
-            }
-        })
-    }
-
-    cancelInstanceRole(modal?: any, ind?: number) {
-        let that = this;
-        layer.confirm('是否要保存', {
-            btn: ['保存', '退出'], //按钮
-            zIndex: layer.zIndex,
-            success: function (layero: any) {
-                layer.setTop(layero);
-            },
-        }, function (index: any) {
-            that.saveInstanceRole(modal, ind);
-            layer.close(index);
-        }, function () {
-            var length = $(`#${ind}`).parent().parent().attr('id').toString().length;
-            layer.close($(`#${ind}`).parent().parent().attr('id').toString().substring(11, length));
-            $(`#${ind}`).css({ display: 'none' });
-        });
-    }
-
     //得到点进去的CI信息
     getInsInfo(data: any) {
         this.selRowID = data.ID

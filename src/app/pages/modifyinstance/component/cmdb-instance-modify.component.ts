@@ -45,6 +45,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     attrGroup: Array<any> = [];
     //实例所有属性、关系信息
     allInfo: Array<any> = [];
+    oldallInfo: Array<any> = [];
     //模型数据
     data: Array<any> = [{
         "attributesGroupID": 0,
@@ -65,8 +66,10 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     }];
     //实例编辑模型
     editModuleIns: any = {};
+    oldeditModuleIns: any = {};
     //实例引用数据
     insRefData: any = {};
+    oldinsRefData: any = {};
     //验证实例输入
     validInsFlag: string = '';
     //新增模型实例tab页
@@ -120,8 +123,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        // console.log("初始化", this.editModuleIns)
-        // if(this.)
+        console.log("初始化", changes)
         this.editModuleIns = this.editModuleIns || {}
         if (this.isEdit) {
             if (this.selectedInstanceID != -1) {
@@ -239,6 +241,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.editModuleIns = data['data']['resultSet'][0];
+                this.oldeditModuleIns = JSON.parse(JSON.stringify(data['data']['resultSet'][0]))
             }
         })
     }
@@ -257,6 +260,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 this.allInfo = data.data;
+                this.oldallInfo = JSON.parse(JSON.stringify(data.data));
                 for (let relaData of data.data) {
                     let selectData = []
                     for (let ins of relaData.instance) {
@@ -276,25 +280,25 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     }
 
     //返回上一层实例
-    showLastInstanceInfo() {
-        if (this.lastInstanceInfo.length > 0) {
-            if (this.lastInstanceInfo.length == 1) {
-                this.isCurrentInstance = true;
-            } else {
-                this.isCurrentInstance = false;
-            }
-            this.selectedInstanceID = this.lastInstanceInfo[this.lastInstanceInfo.length - 1].instanceID;
-            this.tabInfos = this.lastInstanceInfo[this.lastInstanceInfo.length - 1].moduleID;
-            this.lastInstanceInfo.splice(this.lastInstanceInfo.length - 1, 1)
-            if (this.selectedInstanceID == -1) {
-                this.editModuleIns = this.saveArg;
-                this.initEmptyData()
-            } else {
-                this.initData();
-            }
+    // showLastInstanceInfo() {
+    //     if (this.lastInstanceInfo.length > 0) {
+    //         if (this.lastInstanceInfo.length == 1) {
+    //             this.isCurrentInstance = true;
+    //         } else {
+    //             this.isCurrentInstance = false;
+    //         }
+    //         this.selectedInstanceID = this.lastInstanceInfo[this.lastInstanceInfo.length - 1].instanceID;
+    //         this.tabInfos = this.lastInstanceInfo[this.lastInstanceInfo.length - 1].moduleID;
+    //         this.lastInstanceInfo.splice(this.lastInstanceInfo.length - 1, 1)
+    //         if (this.selectedInstanceID == -1) {
+    //             this.editModuleIns = this.saveArg;
+    //             this.initEmptyData()
+    //         } else {
+    //             this.initData();
+    //         }
 
-        }
-    }
+    //     }
+    // }
 
     selectTitle: any;
     dataSubmitI(event: any, a: any, type: string) {
@@ -354,6 +358,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 }
                 this.attrNames = arr;
                 this.insRefData[attr.attributesName] = data.data;
+                this.oldinsRefData[attr.attributesName] = JSON.parse(JSON.stringify(data.data))
             }
         })
     }
@@ -391,22 +396,27 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     }
     // 机柜坐标与u数自动
     onZBcChange(data: any) {
-        let unum :any;
+        let unum: any;
         let v = data.target.value
         if (v.indexOf('L') != -1 || v.indexOf('R') != -1) {
             v = v.substring(0, v.length - 1)
         }
         if (v.indexOf('-') != -1) {
             unum = Number(v.split('-')[1]) - Number(v.split('-')[0]) + 1
-        } else if(v.trim().length > 0){
+        } else if (v.trim().length > 0) {
             unum = 1;
-        }else{
+        } else {
             unum = ''
         }
 
 
         this.editModuleIns['U数'] = unum;
-        this.editModuleIns['所在机柜内部坐标'] = 'U' + data.target.value;
+        if (data.target.value.trim().length > 0) {
+            this.editModuleIns['所在机柜内部坐标'] = 'U' + data.target.value;
+        } else {
+            this.editModuleIns['所在机柜内部坐标'] = "";
+        }
+
 
 
 
@@ -430,6 +440,11 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 this.allInfo[k]['instance'].push(obj)
             }
         } else {
+            for (let i in this.allInfo) {
+                if (this.allInfo[i]['ralationshipID'] == data.id) {
+                    this.allInfo[i]['instance'] = []
+                }
+            }
             this.saveInsArr[data.id] = []
         }
     }
@@ -518,21 +533,26 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         that.isCurrentInstance = true;
         that.lastInstanceInfo = [];
         if (that.isEdit && clicktype == 1) {
-            layer.confirm('是否要保存', {
-                btn: ['保存', '退出'], //按钮
-                zIndex: layer.zIndex,
-                success: function (layero: any) {
-                    layer.setTop(layero);
-                },
-            }, function (index: any) {
-                that.saveInstance();
-                layer.close(index);
+            if (JSON.stringify(that.editModuleIns) == JSON.stringify(that.oldeditModuleIns) && JSON.stringify(that.insRefData) == JSON.stringify(that.oldinsRefData) && JSON.stringify(that.allInfo) == JSON.stringify(that.oldallInfo)) {
                 that.closeModal.emit();
-            }, function () {
-                that.closeModal.emit();
-            });
+            } else {
+                layer.confirm('是否要保存', {
+                    btn: ['保存', '退出'], //按钮
+                    zIndex: layer.zIndex,
+                    success: function (layero: any) {
+                        layer.setTop(layero);
+                    },
+                }, function (index: any) {
+                    that.saveInstance();
+                    layer.close(index);
+                    that.closeModal.emit();
+                }, function () {
+                    that.closeModal.emit();
+                });
+            }
+
         }
-        if(clicktype == 2){
+        if (clicktype == 2) {
             that.closeModal.emit();
         }
     }

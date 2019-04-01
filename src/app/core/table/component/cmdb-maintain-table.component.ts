@@ -1045,18 +1045,19 @@ export class CmdbMaintainTableComponent implements OnInit {
                     if (modal.type == 3) {
                         layer.close(index);
                     } else {
-                        layer.confirm('是否要保存', {
-                            btn: ['保存', '退出'], //按钮
-                            zIndex: layer.zIndex,
-                            success: function (layero: any) {
-                                layer.setTop(layero);
-                            },
-                        }, function (index: any) {
-                            $(`#${modal.modalId} .save-button`).click();
-                            layer.close(index);
-                        }, function () {
-                            layer.close(index);
-                        });
+                        $(`#${modal.modalId} .cancel-btn`).click();
+                        // layer.confirm('是否要保存', {
+                        //     btn: ['保存', '退出'], //按钮
+                        //     zIndex: layer.zIndex,
+                        //     success: function (layero: any) {
+                        //         layer.setTop(layero);
+                        //     },
+                        // }, function (index: any) {
+                        //     $(`#${modal.modalId} .save-button`).click();
+                        //     layer.close(index);
+                        // }, function () {
+                        //     layer.close(index);
+                        // });
                     }
 
                     return false;
