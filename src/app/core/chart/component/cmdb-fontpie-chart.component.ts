@@ -93,8 +93,8 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
             },
 
             legend: {
-                orient : 'vertical',
-                x : 'left',
+                orient : 'horizontal',
+                y : 'bottom',
                 data:this.aData
             },
 

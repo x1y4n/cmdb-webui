@@ -1416,7 +1416,7 @@
             </div>
           </div>
           <!-- 留痕 -->
-          <div [ngClass]="modal.isFade?'active-change-fade':'active-change'" style="transition:all 0.5s">
+          <div *ngIf="modal.showTime" [ngClass]="modal.isFade?'active-change-fade':'active-change'" style="transition:all 0.5s">
             <div (click)="fadeShow(modal)"
               style="width:16px;text-align:center;height:10%;position:absolute;top:50%;transform:translateY(-50%);left:-16px;background-color:#ccc;cursor:pointer">
               <span

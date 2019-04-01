@@ -458,30 +458,32 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 that.timelineDatas = data.data
                 that.timelineData = []
                 that.timelineDatas.forEach((item: any) => {
-
-                    var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
-                    if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
-                        const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time }
-                        that.timelineData.push(L)
+                    if (item.description == null) {
+                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "),item.content.length), 'time': item.time }
+                        that.timelineData.push(T)
                     } else {
-                        if (item.description.indexOf('[') != -1) {
-
-                            for (let temp of item.description.split('，')) {
-                                if (temp.length > 0) {
-                                    temp = temp + '，'
-                                    const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time }
-                                    that.timelineData.push(T)
-                                }
-
-                            }
+                        var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
+                        if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
+                            const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time }
+                            that.timelineData.push(L)
                         } else {
-                            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time }
-                            that.timelineData.push(T)
+                            if (item.description.indexOf('[') != -1) {
+
+                                for (let temp of item.description.split('，')) {
+                                    if (temp.length > 0) {
+                                        temp = temp + '，'
+                                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time }
+                                        that.timelineData.push(T)
+                                    }
+
+                                }
+                            } else {
+                                const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time }
+                                that.timelineData.push(T)
+                            }
+
                         }
-
                     }
-
-
                 })
             }
         })
@@ -507,6 +509,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             insRefData: insRefData,
             isFade: true,
             timelineData: that.timelineData,
+            showTime: false,
         };
         var tempmodal2 = JSON.parse(JSON.stringify(tempmodal));
         that.modalList.push(tempmodal);
@@ -2856,7 +2859,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             datat = await this.showDateTest();
             mid = ins.moduleID;
             CICodet = ins.CICode;
-            that.getTimeLineData(ins.moduleID,ins.ID);
         } else {
             namet = '';
             that.clickInsInfoID[ins.private_id] = ins.private_ralationshipModuleID
@@ -2865,8 +2867,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             mid = ins.private_ralationshipModuleID;
             CICodet = 0;
             ins = await that.getmoduleInstances();
-            that.getTimeLineData(ins.private_ralationshipModuleID,ins.ID);
-
         }
         let editModuleInstemp = {};
         editModuleInstemp['instanceID'] = ins.ID
@@ -2894,17 +2894,19 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         that.selRef = selReft
         that.showLayer(namet, midt, allRelaGroupt, datat, editModuleInst, allInfot, selOptionst, selReft, CICodet, type, this.allOptionData, this.insRefData)
         allInfot = await that.getAllModuleInfo(mid, ins.ID)
+        await that.getTimeLineData(mid, ins.ID);
         setTimeout(() => {
             for (let temp of that.modalList) {
                 if (temp.modalId == ins.ID) {
                     temp['allInfo'] = allInfot;
+                    temp['timelineData'] = that.timelineData;
                     temp['isLoadingFinish'] = true;
+                    temp['showTime'] = true;
                 }
             }
             for (let temp of that.oldModalList) {
                 if (temp.modalId == ins.ID) {
                     temp['allInfo'] = allInfot;
-                    temp['isLoadingFinish'] = true;
                 }
             }
         }, 1000);
