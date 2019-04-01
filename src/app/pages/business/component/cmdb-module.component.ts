@@ -197,7 +197,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     pageHeight: string
     tabHeight: number
 
-
+    //时间轴数据
+    timelineData: Array<any> = []
+    timelineDatas: Array<any> = []
     //关联模型CI
     relaIns: any[] = []
     //保存新建编辑CI
@@ -447,6 +449,43 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         }
     }
+    //获取时间轴数据
+    getTimeLineData(moduleID: string, instanceID: string) {
+        let that = this;
+        let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
+        that.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                that.timelineDatas = data.data
+                that.timelineData = []
+                that.timelineDatas.forEach((item: any) => {
+
+                    var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
+                    if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
+                        const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time }
+                        that.timelineData.push(L)
+                    } else {
+                        if (item.description.indexOf('[') != -1) {
+
+                            for (let temp of item.description.split('，')) {
+                                if (temp.length > 0) {
+                                    temp = temp + '，'
+                                    const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time }
+                                    that.timelineData.push(T)
+                                }
+
+                            }
+                        } else {
+                            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time }
+                            that.timelineData.push(T)
+                        }
+
+                    }
+
+
+                })
+            }
+        })
+    }
 
     showLayer(name: any, id: any, groupTest: any, dataTest: any, editModuleInsTest: any, moudleTest: any, selOptionsTest: any, selRefTest: any, CICode: any, type: any, allOptionData: any, insRefData: any) {
         var that = this;
@@ -466,6 +505,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             type: type,
             allOptionData: allOptionData,
             insRefData: insRefData,
+            isFade: true,
+            timelineData: that.timelineData,
         };
         var tempmodal2 = JSON.parse(JSON.stringify(tempmodal));
         that.modalList.push(tempmodal);
@@ -2568,7 +2609,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         this.NewOrEditModalInstance.dialog('open')
     }
-
+    fadeShow(modal: any) {
+        modal.isFade = !modal.isFade;
+    }
     // 取消
     cancelInstance(modal?: any, ind?: number) {
         let that = this;
@@ -2813,6 +2856,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             datat = await this.showDateTest();
             mid = ins.moduleID;
             CICodet = ins.CICode;
+            that.getTimeLineData(ins.moduleID,ins.ID);
         } else {
             namet = '';
             that.clickInsInfoID[ins.private_id] = ins.private_ralationshipModuleID
@@ -2821,6 +2865,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             mid = ins.private_ralationshipModuleID;
             CICodet = 0;
             ins = await that.getmoduleInstances();
+            that.getTimeLineData(ins.private_ralationshipModuleID,ins.ID);
 
         }
         let editModuleInstemp = {};

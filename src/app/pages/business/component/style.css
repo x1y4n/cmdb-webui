@@ -271,6 +271,28 @@ summary {
     line-height: 36px;
     font-size: larger;
 }
+.show-this-active{
+    display: block;
+}
+.active-change{
+    position:absolute;
+    right:0;
+    width: 580px;
+    /* overflow-y: hidden; */
+    height: 100%;
+    z-index: 100;
+
+}
+
+.active-change-fade{
+    position:absolute;
+    right:0;
+    width: 0;
+    /* overflow-y: hidden; */
+    height: 100%;
+    /* transform: translateX(100%); */
+    /* display: none; */
+}
 
 .modal-title-span {
     display: inline-block;
