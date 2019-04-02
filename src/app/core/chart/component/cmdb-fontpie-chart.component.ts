@@ -3,7 +3,30 @@ import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../service/cmdb-service.service';
 declare var echarts: any;
 declare var $: any;
-
+// const pData =[
+//     {name: "手机开户系统", value: 1},
+//     {name: "国泰君安君弘系统", value: 514},
+//     {name: "锐智系统", value: 14},
+//     {name: "蓝鲸发现", value: 21},
+//     {name: "用户中心", value: 121},
+//     {name: "手机开户系统2", value: 1},
+//     {name: "国泰君安君弘系统2", value: 514},
+//     {name: "锐智系统2", value: 14},
+//     {name: "蓝鲸发现2", value: 21},
+//     {name: "用户中心2", value: 121},
+//     {name: "手机开户系统3", value: 1},
+//     {name: "国泰君安君弘系统3", value: 514},
+//     {name: "锐智系统3", value: 14},
+//     {name: "蓝鲸发现3", value: 21},
+//     {name: "用户中心3", value: 121},
+//     {name: "手机开户系统4", value: 1},
+//     {name: "国泰君安君弘系统4", value: 514},
+// ]
+// const aData =["手机开户系统", "国泰君安君弘系统", "锐智系统", "蓝鲸发现", "用户中心",
+// "手机开户系统2", "国泰君安君弘系统2", "锐智系统2", "蓝鲸发现2", "用户中心2",
+// "手机开户系统3",
+//  "国泰君安君弘系统3", "锐智系统3", "蓝鲸发现3", "用户中心3","手机开户系统4", "国泰君安君弘系统4",
+// ]
 @Component({
 
     selector: 'Cmdb-fontpie-chart',
@@ -38,7 +61,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
     @Input()
     aData: Array<any> = []
 
-   
+
 
     jduge: boolean = false
 
@@ -93,15 +116,13 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
             },
 
             legend: {
-                orient : 'horizontal',
-                y : 'bottom',
-                data:this.aData
+                orient: 'virtical',
+                x: 'left',
+                y: 'bottom',
+                data: this.aData,
             },
+            color: ['#037FD6', '#F38A7C', '#E066FF', '#C0FF3E', '#7EC0EE'],
 
-            color: ['#037FD6', '#F38A7C','#E066FF','#C0FF3E','#7EC0EE'],
-
-            
-           
             toolbox: {
                 showTitle: 0,
                 show: !0,
@@ -122,29 +143,29 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
                     name: '自动发现统计',
                     type: 'pie',
                     radius: '55%',
-                    center: ['50%', '50%'],
+                    center: this.pData.length > 10 ? (this.pData.length > 14 ? ['80%', '50%']: ['60%', '50%']): ['50%', '50%'],
                     data: this.pData,
-                    
 
-                        label: {
-                            textStyle: {
-                                color: 'rgba(255, 255, 255, 0.3)'
-                            },
-                            normal: {
-                                show: false
-    
-                            }
+
+                    label: {
+                        textStyle: {
+                            color: 'rgba(255, 255, 255, 0.3)'
                         },
-                        labelLine: {
-                            lineStyle: {
-                                color: 'rgba(255, 255, 255, 0.3)'
-                            },
-                            normal: {
-                                show: false
-                            }
+                        normal: {
+                            show: false
+
+                        }
+                    },
+                    labelLine: {
+                        lineStyle: {
+                            color: 'rgba(255, 255, 255, 0.3)'
                         },
-    
-    
+                        normal: {
+                            show: false
+                        }
+                    },
+
+
                     itemStyle: {
                         emphasis: {
                             shadowBlur: 10,
@@ -160,7 +181,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
         // $('canvas:parent').attr('margin', '0 auto')
     }
 
-    
+
 
     // judge(data: any) {
     //     if (data && data.length > 0) {
@@ -175,7 +196,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
         // if (changes['data'].currentValue != changes['data'].previousValue) {
         // this.judge(changes['data'].currentValue)
         this.setOption();
-        
+
         // }
     }
 }

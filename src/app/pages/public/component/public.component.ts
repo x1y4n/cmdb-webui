@@ -30,7 +30,6 @@ export class PublicComponent implements OnInit, OnChanges {
 
     // 结果
     result: Array<any> = []
-
     htmlTxt: string = '<span style="color:red">hahah</span>'
 
     // 分页
@@ -40,7 +39,6 @@ export class PublicComponent implements OnInit, OnChanges {
     selectPage: number = 1
     totalNumber: number = 1
 
-    insDetail: any = {}
 
     //时间轴数据
     timelineData: Array<any> = []
@@ -50,7 +48,9 @@ export class PublicComponent implements OnInit, OnChanges {
 
 
     index: number = -1;
-
+    modalList: any[] = [];
+    ids: any[] = [];
+    wait: any;
     moduleNumber: any = []
 
     globalSearch: any;
@@ -58,7 +58,6 @@ export class PublicComponent implements OnInit, OnChanges {
 
     //定义一个加载变量
     loading: number = 0;
-    isShowLayer = false;
 
     constructor(
         private CmdbService: CmdbService,
@@ -102,48 +101,51 @@ export class PublicComponent implements OnInit, OnChanges {
             this.queryES()
         })
 
-        let curThis = this
-        setTimeout(() => {
-            curThis.insDetail = curThis.CmdbService.initDialog($("#insDetail"), curThis)
-        }, 100);
 
 
     }
 
 
-    showLayer() {
-        // this.modalList.push({
-        //     modalId: id,
-        // allRelaGroup: groupTest,
-
-        // data: dataTest,
-        // allInfo: moudleTest,
-        // editModuleIns: editModuleInsTest,
-        // selOptions: selOptionsTest,
-        // selRef: selRefTest,
-        // curIndex: 1
-        // })
+    showLayer(row: any) {
         var that = this;
-        that.isShowLayer = true;
+        let temp = {
+            title: that.insAttrData['名称'],
+            Id: row.ID,
+            newModInsFlag: 1,
+            allRelaGroup: that.allRelaGroup,
+            attrGroup: that.attrGroup,
+            nextAttrData: that.nextAttrData,
+            insAttrData: that.insAttrData,
+            InsRela: that.InsRela,
+            timelineData: that.timelineData,
+            isFade: true,
+        }
+        var mlength = that.modalList.length;
+        that.ids.push(row.ID);
+        that.modalList.push(temp);
+        console.log(that.modalList);
         setTimeout(() => {
-            that.mylayer = layer.open({
+            layer.open({
                 type: 1,
-                title: that.selRowName,
-                area: ['958px', '566px'],
+                title: temp.title,
+                area: ['1280px', '650px'],
                 shade: 0,
                 maxmin: true,
                 moveOut: true,
                 offset: 'auto',
-                content: $('#insDetail'),
+                content: $(`#${row.ID}`),
                 zIndex: layer.zIndex,
-                cancel: function () {
-                    that.isShowLayer = false
-                },
                 success: function (layero: any) {
                     layer.setTop(layero);
-                }
+                    layer.close(that.wait);
+                },
+                end: function () {
+                    //右上角关闭回调
+                    that.modalList.splice(mlength, 1);
+                    that.ids.splice(that.ids.indexOf(row.ID), 1);
+                },
             });
-        }, 1000);
+        }, 1);
 
     }
 
@@ -249,11 +251,21 @@ export class PublicComponent implements OnInit, OnChanges {
     allRelaGroup: any;
     saveAllResult: Array<any> = [];
     InsRela: Array<any> = [];
-    allTh: any = {}
     selRowName: string = "";
     selRow: any = {}
     saveName: Array<any> = []
     showDetail(row: any) {
+        if (this.ids.indexOf(row.ID) != -1) {
+            return;
+        }
+        this.wait = layer.open({
+            type: 3,
+            time: 5000,
+            zIndex: layer.zIndex,
+            success: function (layero: any) {
+                layer.setTop(layero);
+            },
+        });
         let that = this;
         that.ind = 0
         that.newModInsFlag = 1
@@ -283,42 +295,95 @@ export class PublicComponent implements OnInit, OnChanges {
                     that.saveAllResult[that.ind]['InsRela'] = that.getInsRela(row.moduleID, row.ID);
                     that.saveName.push(that.selRowName);
                     // this.insDetail.dialog("open")
-                    that.showLayer();
+                    setTimeout(() => {
+                        that.showLayer(row);
+                    }, 1000);
+
                 } else {
                     toastr["error"]("当前实例不存在", '提示：');
+                    layer.close(that.wait);
                 }
 
             }
         });
     }
 
-
-
-    //从第二次开始 row private_ralationshipModuleID 名称
     showDetails(row: any) {
+        if (this.ids.indexOf(row.private_id) != -1) {
+            return;
+        }
+        this.wait = layer.open({
+            type: 3,
+            time: 5000,
+            zIndex: layer.zIndex,
+            success: function (layero: any) {
+                layer.setTop(layero);
+            },
+        });
         this.newModInsFlag = 1
         this.ind += 1
         this.insAttrData = row
-        this.isMaintain = row.isUsable
         this.saveAllResult[this.ind] = {}
         this.saveAllResult[this.ind] = {
             insAttrData: '',
-            nextAttrData: '',
+            attrData: '',
             InsRela: '',
             timelineData: '',
+            timelineDatas: '',
             allRelaGroup: '',
         }
         this.selRowName = row['名称'];
-        layer.title(row['名称'], this.mylayer);
         this.saveName.push(this.selRowName);
         this.saveAllResult[this.ind]['insAttrData'] = row;
         this.getAttrData(row.private_ralationshipModuleID);
         this.getAllRelaGroup(row.private_ralationshipModuleID)
         this.getInsRela(row.private_ralationshipModuleID, row.private_id)
         this.getTimeLineData(row.private_ralationshipModuleID, row.private_id)
+        setTimeout(() => {
+            this.showLayer1(row);
+        }, 1500);
+    }
+    // 弹窗
+    showLayer1(row: any) {
+        let that = this;
+        var mlength = that.modalList.length;
+        that.ids.push(row.private_id);
+        that.modalList.push({
+            Id: row.private_id,
+            allRelaGroup: that.allRelaGroup,
+            title: row['名称'],
+            attrGroup: that.attrGroup,
+            insAttrData: that.insAttrData,
+            nextAttrData: that.nextAttrData,
+            InsRela: that.InsRela,
+            newModInsFlag: 1,
+            isFade: true,
+            timelineData: that.timelineData,
+        });
+        console.log(that.modalList);
+        setTimeout(() => {
+            layer.open({
+                type: 1,
+                title: row['名称'],
+                content: $(`#${row.private_id}`),
+                area: ['1280px', '650px'],
+                shade: 0,
+                maxmin: true,
+                moveOut: true,
+                offset: 'auto',
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                    layer.close(that.wait);
+                },
+                end: function () {
+                    that.modalList.splice(mlength, 1);
+                    that.ids.splice(that.ids.indexOf(row.private_id), 1);
+                },
+            });
+        }, 500);
 
     }
-
 
     //获取模型下数据
     getAttrData(moduleID: any) {
@@ -410,8 +475,6 @@ export class PublicComponent implements OnInit, OnChanges {
                                     value: attrName.attributesName
                                 })
                             }
-                            // this.allTh[ins.ralationshipModuleID] = ins.thData
-                            // console.log(this.allTh)
                             this.InsRela = insRela
                             arr[ind]['InsRela'] = this.InsRela
                             this.saveAllResult = arr
@@ -450,9 +513,8 @@ export class PublicComponent implements OnInit, OnChanges {
     }
 
     //动态时间轴
-    isFade: boolean = true
-    fadeShow() {
-        this.isFade = !this.isFade;
+    fadeShow(modal:any) {
+        modal.isFade = !modal.isFade;
     }
 
 

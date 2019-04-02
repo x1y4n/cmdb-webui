@@ -473,6 +473,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         }
         this.wait = layer.open({
             type: 3,
+            time: 5000,
             zIndex: layer.zIndex,
             success: function (layero: any) {
                 layer.setTop(layero);
@@ -576,6 +577,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         }
         this.wait = layer.open({
             type: 3,
+            time: 5000,
             zIndex: layer.zIndex,
             success: function (layero: any) {
                 layer.setTop(layero);

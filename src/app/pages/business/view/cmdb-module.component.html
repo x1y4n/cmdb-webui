@@ -834,7 +834,7 @@
 
 
   <!--新建模型CI-->
-  <div [title]="title+'模型CI'" class="easyui-dialog" id="NewOrEditModalInstance" style="overflow:visible;height:500px">
+  <div id="NewOrEditModalInstance" style="overflow:visible;height:500px;display: none">
 
     <div style="height:93%;width:100%;overflow: hidden;background-color: #F6F6F6;">
       <form style="height:100%;">
@@ -1432,7 +1432,7 @@
                 动态</span>
             </div>
             <div [class]="modal.isFade?'show-this-active':''"
-              style="transition:display 0.5s 0.5s;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 90%;background-color:#eee;width:100%;overflow-y:auto;padding-top:10px; ">
+              style="transition:display 0.5s 0.5s;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);height: 87%;background-color:#eee;width:100%;overflow-y:auto;padding-top:10px; ">
               <time-line [timelineData]='modal.timelineData'></time-line>
             </div>
           </div>

@@ -9,9 +9,10 @@ import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { MultiselectModule } from '../../core/multiselect/multiselect.module';
 import { SelTableModule } from '../../core/selTable/sel-table.module';
 import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module'
+import { TimelineModule } from '../../core/timeline/timeline.module'
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, MultiselectModule, SelTableModule, CmdbDropDownModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, MultiselectModule, SelTableModule, CmdbDropDownModule,TimelineModule],
     exports: [CmdbInstanceModifyComponent],
     declarations: [CmdbInstanceModifyComponent],
     providers: [CmdbService],

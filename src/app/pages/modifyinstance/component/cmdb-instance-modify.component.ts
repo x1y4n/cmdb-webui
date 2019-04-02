@@ -64,6 +64,10 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         "level": '',
         "moduleID": ''
     }];
+    //时间轴数据
+    timelineData: Array<any> = []
+    timelineDatas: Array<any> = []
+    isFade = true
     //实例编辑模型
     editModuleIns: any = {};
     oldeditModuleIns: any = {};
@@ -123,7 +127,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        console.log("初始化", changes)
         this.editModuleIns = this.editModuleIns || {}
         if (this.isEdit) {
             if (this.selectedInstanceID != -1) {
@@ -161,6 +164,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.getAttrGroup();
         // if(this.isCurrentInstance) {
         this.getmoduleInstance();
+        this.getTimeLineData();
 
         this.getAttributesList();
         this.newModInsFlag = 1;
@@ -175,6 +179,9 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.newModInsFlag = 1;
     }
 
+    fadeShow() {
+        this.isFade = !this.isFade;
+    }
     //获取所有关系分组
     getAllRelaGroup() {
         let url = ''
@@ -245,7 +252,45 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
             }
         })
     }
+    //获取时间轴数据
+    getTimeLineData() {
+        let that = this;
+        let url = 'warehouse/getRecord.do?moduleID=' + this.tabInfos + '&instanceID=' + this.selectedInstanceID
+        that.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                that.timelineDatas = data.data
+                that.timelineData = []
+                that.timelineDatas.forEach((item: any) => {
+                    if (item.description == null) {
+                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "), item.content.length), 'time': item.time }
+                        that.timelineData.push(T)
+                    } else {
+                        var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
+                        if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
+                            const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time }
+                            that.timelineData.push(L)
+                        } else {
+                            if (item.description.indexOf('[') != -1) {
 
+                                for (let temp of item.description.split('，')) {
+                                    if (temp.length > 0) {
+                                        temp = temp + '，'
+                                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time }
+                                        that.timelineData.push(T)
+                                    }
+
+                                }
+                            } else {
+                                const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time }
+                                that.timelineData.push(T)
+                            }
+
+                        }
+                    }
+                })
+            }
+        })
+    }
 
 
     getAllModuleInfo() {
@@ -545,7 +590,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 }, function (index: any) {
                     that.saveInstance();
                     layer.close(index);
-                    that.closeModal.emit();
                 }, function () {
                     that.closeModal.emit();
                 });

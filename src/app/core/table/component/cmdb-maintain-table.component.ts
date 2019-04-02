@@ -161,8 +161,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     exportLoading: number = 0;
 
-    // dialog
-    NewOrEditModalInstance: any = []
+
     relaDetail: any;
 
     loadDetail: boolean = true;
@@ -184,7 +183,6 @@ export class CmdbMaintainTableComponent implements OnInit {
         $('#select2-single').select2({
             width: '100%'
         })
-        this.NewOrEditModalInstance = this.CmdbService.initDialog($("#NewOrEditMaintainInstance"), this)
     }
 
 
@@ -253,11 +251,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             console.log("url:::: " + url)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
-                    console.log("-----" + data)
-                    if (this.NewOrEditModalInstance) {
-                        this.NewOrEditModalInstance.dialog("close");
-
-                    }
+                    // layer.closeAll();
                     this.selectedData = []
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
@@ -949,6 +943,11 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //新增、编辑、查看实例
     editInstance(type: any, index: any) {
+        if ($('#NewOrEditMaintainInstance').parent().parent().attr('id')) {
+            var length = $('#NewOrEditMaintainInstance').parent().parent().attr('id').toString().length;
+            layer.close($('#NewOrEditMaintainInstance').parent().parent().attr('id').toString().substring(11, length));
+            $('#NewOrEditMaintainInstance').css({ display: 'none' });
+        }
         let that = this;
         if (type == 1 || type == 2) {
             if (type == 2 && that.ids.indexOf(that.data[index].ModuleInstanceID) != -1) {
@@ -957,6 +956,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             if (type == 2) {
                 that.wait = layer.open({
                     type: 3,
+                    time: 5000,
                     zIndex: layer.zIndex,
                     success: function (layero: any) {
                         layer.setTop(layero);
@@ -967,8 +967,6 @@ export class CmdbMaintainTableComponent implements OnInit {
             console.log("Isadmin: " + that.isAdmin, that.isGroupMember);
             if (index != -1) {
                 that.selectedInstanceID = that.data[index].ModuleInstanceID;
-                //编辑
-                // this.NewOrEditModalInstance.dialog("option", "title", this.data[index].ModuleName).dialog("open");
                 let temp = {
                     modalId: that.data[index].ModuleInstanceID,
                     name: that.data[index].ModuleName,
@@ -981,8 +979,23 @@ export class CmdbMaintainTableComponent implements OnInit {
                 that.showLayer(temp);
             } else {
                 that.selectedInstanceID = -1;
+                layer.closeAll();
                 //新增
-                that.NewOrEditModalInstance.dialog("option", "title", '新增').dialog("open");
+                // that.NewOrEditModalInstance.dialog("option", "title", '新增').dialog("open");
+                layer.open({
+                    type: 1,
+                    title: '新增',
+                    content: $('#NewOrEditMaintainInstance'),
+                    area: ['958px', '566px'],
+                    shade: 0,
+                    maxmin: true,
+                    moveOut: true,
+                    offset: 'auto',
+                    cancel: function (index: any) {
+                        $('#NewOrEditMaintainInstance .cancel-btn').click();
+                        return false;
+                    }
+                });
             }
             that.isEdit = true;
         } else {
@@ -991,6 +1004,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             }
             that.wait = layer.open({
                 type: 3,
+                time: 5000,
                 zIndex: layer.zIndex,
                 success: function (layero: any) {
                     layer.setTop(layero);
@@ -1012,10 +1026,6 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     //显示
     showDetails(index: number, type: number) {
-        if (type == 1) {
-            $('#NewOrEditModalInstance').modal('show');
-        }
-
         this.editInstance(1, index);
         this.isEdit = false;
     }
@@ -1046,18 +1056,6 @@ export class CmdbMaintainTableComponent implements OnInit {
                         layer.close(index);
                     } else {
                         $(`#${modal.modalId} .cancel-btn`).click();
-                        // layer.confirm('是否要保存', {
-                        //     btn: ['保存', '退出'], //按钮
-                        //     zIndex: layer.zIndex,
-                        //     success: function (layero: any) {
-                        //         layer.setTop(layero);
-                        //     },
-                        // }, function (index: any) {
-                        //     $(`#${modal.modalId} .save-button`).click();
-                        //     layer.close(index);
-                        // }, function () {
-                        //     layer.close(index);
-                        // });
                     }
 
                     return false;
@@ -1079,7 +1077,9 @@ export class CmdbMaintainTableComponent implements OnInit {
             $(".node-detail-info").remove()
         }
         if (!modal) {
-            this.NewOrEditModalInstance.dialog("close");
+            var length = $('#NewOrEditMaintainInstance').parent().parent().attr('id').toString().length;
+            layer.close($('#NewOrEditMaintainInstance').parent().parent().attr('id').toString().substring(11, length));
+            $('#NewOrEditMaintainInstance').css({ display: 'none' });
         } else {
             var length = $(`#${modal.modalId}`).parent().parent().attr('id').toString().length;
             layer.close($(`#${modal.modalId}`).parent().parent().attr('id').toString().substring(11, length));
@@ -1106,7 +1106,20 @@ export class CmdbMaintainTableComponent implements OnInit {
         this.selectedInstanceID = +this.getSelectedInstanceID.split("_")[1];
         this.isEdit = false;
         // setTimeout(function () { $("#NewOrEditModalInstance").modal("show"); }, 0);
-        this.NewOrEditModalInstance.dialog("open");
+        // this.NewOrEditModalInstance.dialog("open");
+        layer.open({
+            type: 1,
+            title: '',
+            content: $('#NewOrEditMaintainInstance'),
+            area: ['958px', '566px'],
+            shade: 0,
+            maxmin: true,
+            moveOut: true,
+            offset: 'auto',
+            cancel: function (index: any) {
+                $('#NewOrEditMaintainInstance').css({ display: 'none' });
+            }
+        });
     }
 
     tableTitle() {
@@ -1118,31 +1131,6 @@ export class CmdbMaintainTableComponent implements OnInit {
     exportInstance() {
         if (this.exlName !== "") {
             var _this = this
-            // swal({
-            //     title: "确认导出实例",
-            //     text: "选择导出当前页还是全部实例",
-            //     type: "warning",
-            //     showCancelButton: true,
-            //     confirmButtonColor: "#DD6B55",
-            //     confirmButtonText: "导出全部",
-            //     cancelButtonText: "导出当前页",
-            //     closeOnConfirm: true,
-            //     closeOnCancel: true
-            // },
-            //     function (isConfirm: any) {
-            //         _this.exportLoading = 1
-            //         if (isConfirm) {
-            //             // swal("正在导出全部实例", "请稍等......", "success") 
-            //             // alert("是" + isConfirm)
-            //             _this.resposeExportInstance("all")
-            //         } else {
-            //             // swal("正在导出当页实例", "请稍等......", "success") 
-            //             // alert("否" + isConfirm)
-            //             _this.resposeExportInstance("sec")
-            //         }
-
-
-            //     });
             layer.open({
                 type: 1,
                 title: '确认导出实例',
@@ -1237,9 +1225,12 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //返回拓扑图时拓扑图的内容不变
     backTopo(event: any, modal?: any) {
+        console.log('back',modal);
         // $("#NewOrEditModalInstance").modal("hide");
         if (modal.type == 1) {
-            this.NewOrEditModalInstance.dialog("close");
+            var length = $('#NewOrEditMaintainInstance').parent().parent().attr('id').toString().length;
+            layer.close($('#NewOrEditMaintainInstance').parent().parent().attr('id').toString().substring(11, length));
+            $('#NewOrEditMaintainInstance').css({ display: 'none' });
         } else {
             var length = $(`#${modal.modalId}`).parent().parent().attr('id').toString().length;
             layer.close($(`#${modal.modalId}`).parent().parent().attr('id').toString().substring(11, length));

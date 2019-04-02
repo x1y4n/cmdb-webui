@@ -358,9 +358,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     @ViewChild('pages') pageComponent: any
 
-    // dialog
-    NewOrEditModalInstance: any
-    relaDetail: any;
 
     exportLoading: number = 0;
     // loading flag
@@ -383,11 +380,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.isSuperAdmin = this.CmdbService.getIsAdmin()
         this.pageHeight = (document.documentElement.clientHeight - 100) + 'px'
         this.tabHeight = document.documentElement.clientHeight - 125
-        // this.ready()
-        // this.drog()
-        // this.NewOrEditModalInstance = $('#NewOrEditModalInstance').dialog({
-        //     autoOpen: false
-        // })
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -459,7 +451,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 that.timelineData = []
                 that.timelineDatas.forEach((item: any) => {
                     if (item.description == null) {
-                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "),item.content.length), 'time': item.time }
+                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "), item.content.length), 'time': item.time }
                         that.timelineData.push(T)
                     } else {
                         var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
@@ -634,16 +626,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else if (this.tabInfos == '' || this.tabInfos == undefined || !this.tabInfos) {
             this.isOninit = 1
         }
-
-        // 初始化dialog
-
-        let curThis = this
-        setTimeout(function () {
-            if (!($('#NewOrEditModalInstance').parent().length !== 0 && $('#NewOrEditModalInstance').parent().attr("aria-describedby") == "NewOrEditModalInstance")) {
-                curThis.NewOrEditModalInstance = curThis.CmdbService.initDialog($('#NewOrEditModalInstance'), curThis);
-                curThis.relaDetail = curThis.CmdbService.initDialog($('#relaDetail'), curThis);
-            }
-        }, 300)
 
     }
 
@@ -2596,6 +2578,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //新建模型CI
     newModalInstance() {
+        layer.closeAll();
         this.getAllModuleInfo("");
         this.title = '新建'
         this.saveInsArr[0] = {}
@@ -2610,7 +2593,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.selRef = {}
         this.doFlag = Math.random()
 
-        this.NewOrEditModalInstance.dialog('open')
+        layer.open({
+            type: 1,
+            title: '新增',
+            content: $('#NewOrEditModalInstance'),
+            area: ['958px', '566px'],
+            shade: 0,
+            maxmin: true,
+            moveOut: true,
+            offset: 'auto',
+            cancel: function (index: any) {
+                $('#NewOrEditModalInstance .cancel-btn').click();
+                return false;
+            }
+        });
     }
     fadeShow(modal: any) {
         modal.isFade = !modal.isFade;
@@ -2619,10 +2615,22 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     cancelInstance(modal?: any, ind?: number) {
         let that = this;
         if (this.title == '新建') {
-            this.NewOrEditModalInstance.dialog('close')
+            layer.confirm('是否要保存', {
+                btn: ['保存', '退出'], //按钮
+                zIndex: layer.zIndex,
+                success: function (layero: any) {
+                    layer.setTop(layero);
+                },
+            }, function (index: any) {
+                that.saveInstance();
+                layer.close(index);
+            }, function () {
+                var length = $('#NewOrEditModalInstance').parent().parent().attr('id').toString().length;
+                layer.close($('#NewOrEditModalInstance').parent().parent().attr('id').toString().substring(11, length));
+                $('#NewOrEditModalInstance').css({ display: 'none' });
+            });
+
         } else {
-            // document.getElementById(String(ind)).parentElement.parentElement.style.display = 'none';
-            // $(`#${ind}`).parent().parent().remove();
             let nowModal;
             let oldModal;
             for (let temp of that.modalList) {
@@ -2660,7 +2668,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     //保存新建模型CI
-    saveInstance(info: any, ind?: number) {
+    saveInstance(info?: any, ind?: number) {
         let curP = this.selectPage
         if (this.title == '新建') {
             ind = 0
@@ -2695,9 +2703,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.relaIns = []
                     swal("保存成功", "", "success");
                     this.instanceChange.emit(Math.random())
-
-
-                    this.NewOrEditModalInstance.dialog('close')
+                    var length = $('#NewOrEditModalInstance').parent().parent().attr('id').toString().length;
+                    layer.close($('#NewOrEditModalInstance').parent().parent().attr('id').toString().substring(11, length));
+                    $('#NewOrEditModalInstance').css({ display: 'none' });
 
                     this.showDatas()
                     this.selectPage = 1
@@ -2812,6 +2820,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //编辑CI
     async editInstance(ins: any, i: number, type: 1) {
+        if ($('#NewOrEditModalInstance').parent().parent().attr('id')) {
+            var length = $('#NewOrEditModalInstance').parent().parent().attr('id').toString().length;
+            layer.close($('#NewOrEditModalInstance').parent().parent().attr('id').toString().substring(11, length));
+            $('#NewOrEditModalInstance').css({ display: 'none' });
+        }
         let that = this;
 
         if (this.ids.indexOf(ins.ID) != -1) {
@@ -2819,6 +2832,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
         this.wait = layer.open({
             type: 3,
+            time: 5000,
             zIndex: layer.zIndex,
             success: function (layero: any) {
                 layer.setTop(layero);
