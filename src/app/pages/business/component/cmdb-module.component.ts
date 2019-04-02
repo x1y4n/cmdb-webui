@@ -569,6 +569,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
         if (this.tabInfos && this.tabInfos != undefined && this.tabInfos != '' || this.isRefresh) {
+            this.selectPage = 1
             this.data = [{
                 "attributesGroupID": 0,
                 "attributesGroupName": '',
@@ -620,7 +621,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.upFile2 = false
             this.upFile3 = false
             this.upFile4 = false
-            this.selectPage = 1
             this.editRelaFlag = false
             this.isRefresh = false;
         } else if (this.tabInfos == '' || this.tabInfos == undefined || !this.tabInfos) {

@@ -1180,21 +1180,18 @@
                                   style="width: 589px;position: relative;top: -2px;float: left;left: 8px;" type='text '
                                   [name]="row.instanceColumnName" />
 
-                                <!-- <input [disabled]="row.ralationshipID !==null" #text
-                                  class="form-control input-inline input-ins-right"
-                                  [(ngModel)]='modal.editModuleIns[row.instanceColumnName] ' maxlength="20"
-                                  *ngSwitchCase="'REFERENCE'" (focus)="validInsFlag=' '"
-                                  (blur)="validateIns(row,text.value)" type='text' [name]="row.instanceColumnName" /> -->
-
-
-
-                                  <ng-container *ngSwitchCase="'REFERENCE'">
-                                    <single-search [textPosition]="'-100px'" [width]="'220px'"
-                                      [data]='modal.insRefData[row.instanceColumnName]' [tit]="'请选择下拉菜单'" [param2]="'ID'"
-                                      [doFlag]='doFlag' [selectedDate]='modal.selRef[row.instanceColumnName]'
-                                      [param1]="'Name'" (dataSubmit)='modal.selRef[row.instanceColumnName]=$event'>
-                                    </single-search>
-                                  </ng-container>
+                                <ng-container *ngSwitchCase="'REFERENCE'">
+                                  <single-search *ngIf="row.ralationshipID ==null" [textPosition]="'-100px'"
+                                    [width]="'220px'" [data]='modal.insRefData[row.instanceColumnName]'
+                                    [tit]="'请选择下拉菜单'" [param2]="'ID'" [doFlag]='doFlag'
+                                    [selectedDate]='modal.selRef[row.instanceColumnName]' [param1]="'Name'"
+                                    (dataSubmit)='modal.selRef[row.instanceColumnName]=$event'>
+                                  </single-search>
+                                  <input *ngIf="row.ralationshipID !==null" disabled
+                                    class="form-control input-inline input-ins-right"
+                                    [(ngModel)]='modal.editModuleIns[row.instanceColumnName] ' maxlength="20"
+                                    type='text' [name]="row.instanceColumnName" />
+                                </ng-container>
                                 <!--下拉菜单-->
                                 <ng-container *ngSwitchCase="'OPTION'">
                                   <single-search [width]="'220px'" [textPosition]="'-100px'"
@@ -1308,9 +1305,10 @@
                                   <!--引用-->
                                   <ng-container *ngSwitchCase="'REFERENCE'">
                                     <single-search [textPosition]="'-100px'" [width]="'220px'"
-                                      [data]='modal.insRefData[row.instanceColumnName]' [tit]="'请选择下拉菜单'" [param2]="'ID'"
-                                      [doFlag]='doFlag' [selectedDate]='modal.selRef[row.instanceColumnName]'
-                                      [param1]="'Name'" (dataSubmit)='modal.selRef[row.instanceColumnName]=$event'>
+                                      [data]='modal.insRefData[row.instanceColumnName]' [tit]="'请选择下拉菜单'"
+                                      [param2]="'ID'" [doFlag]='doFlag'
+                                      [selectedDate]='modal.selRef[row.instanceColumnName]' [param1]="'Name'"
+                                      (dataSubmit)='modal.selRef[row.instanceColumnName]=$event'>
                                     </single-search>
                                   </ng-container>
                                   <!-- 文章 -->
@@ -1416,7 +1414,8 @@
             </div>
           </div>
           <!-- 留痕 -->
-          <div *ngIf="modal.showTime" [ngClass]="modal.isFade?'active-change-fade':'active-change'" style="transition:all 0.5s">
+          <div *ngIf="modal.showTime" [ngClass]="modal.isFade?'active-change-fade':'active-change'"
+            style="transition:all 0.5s">
             <div (click)="fadeShow(modal)"
               style="width:16px;text-align:center;height:10%;position:absolute;top:50%;transform:translateY(-50%);left:-16px;background-color:#ccc;cursor:pointer">
               <span
