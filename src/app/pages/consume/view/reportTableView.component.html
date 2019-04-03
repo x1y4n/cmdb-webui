@@ -61,11 +61,11 @@
                                     <div style="height: 30px;display: inline-flex;line-height: 30px;">
                                             <div style="display: inline-flex;" >
                                                     <span style="width: 100px;">开始日期</span> 
-                                                    <input style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test2"  />
+                                                    <input autocomplete="off" style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test2"  />
                                             </div>
                                             <div style="display: inline-flex; padding-left: 10px;">
                                                     <span style="width: 100px;">结束日期</span> 
-                                                    <input style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test3"  />
+                                                    <input autocomplete="off" style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test3"  />
                                             </div>
                                     </div>
                             </div>
@@ -95,19 +95,19 @@
                             <select [(ngModel)]="queryType" (change)="getCheckquery()" style="padding:2px;"class="form-control" >
                               
                                 <option value="zc">资产编号</option>
-                                <option value="rk">入库单号</option>
-                                <option value="ck">出库单号</option>
+                                <option value="rk">入库变更单号</option>
+                                <option value="ck">出库变更单号</option>
                             </select>
                         </div>
                         <div class="col-md-7"style="margin-top:10px" *ngIf="queryType=='zc' ||queryType=='ck' ">
                                 <div style="height: 30px;display: inline-flex;line-height: 30px;">
                                         <div style="display: inline-flex;">
-                                                <span style="width: 100px;">开始日期</span> 
-                                                <input style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test2"  />
+                                                <span style="width: 150px;">{{queryType == "rk" ? '入库' : '出库'}}开始日期</span> 
+                                                <input autocomplete="off" style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test2"  />
                                         </div>
                                         <div style="display: inline-flex; padding-left: 10px;" > 
-                                                <span style="width: 100px;">结束日期</span> 
-                                                <input style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test3"  />
+                                                <span style="width: 150px;">{{queryType == "rk" ? '入库' : '出库'}}结束日期</span> 
+                                                <input autocomplete="off" style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;" id="test3"  />
                                         </div>
                                 </div>
                 
@@ -125,7 +125,7 @@
                                                 <option value="eq">等于</option>
                                                 <option value="neq">不等于</option>
                                                 <option value="contain">包含</option>
-                                                <option value="not">不包含</option>
+                                                <option value="notContain">不包含</option>
                                               
                                         </select>
                                    </div>
@@ -197,17 +197,11 @@
                                                     <ng-container *ngFor="let item of relationshipModuleName, let i= index">
                                                         <th *ngIf="!fixedColumnIndex.includes(item.ralaModuleName)"  style="white-space:nowrap"  (dblclick)="fixedColumn(item.ralaModuleName)">
                                                             <ng-container>{{item.ralaModuleName}}</ng-container>
-                                                            <ng-container  *ngIf="sortShow==item.ralaModuleName">
-                                                                <i  class="" (click)="sort(item.ralaModuleName, 1)" [class]="sortCol?'fa fa-sort-amount-desc':'fa fa-sort-amount-asc'" aria-hidden="true"></i>
-                                                            </ng-container>
                                                         </th>
                                                     </ng-container>
                                                     <ng-container *ngFor="let info of InstanceAttribute, let i = index"  >
-                                                        <th draggable="true" (mouseenter)="enter(info.attributesName)" *ngIf="!isEn(info.attributesName)" (mouseleave)="sortShow=''" (drag)='dragRela(i)' (drop)='dropRela(i)' (dragover)='dragoverRow(i)'  style="white-space:nowrap">
+                                                        <th draggable="true"  *ngIf="!isEn(info.attributesName)"  (drag)='dragRela(i)' (drop)='dropRela(i)' (dragover)='dragoverRow(i)'  style="white-space:nowrap">
                                                             {{info.attributesName}}
-                                                            <ng-container *ngIf="sortShow==info.attributesName">
-                                                                <i (click)="sort(info.attributesName)" [class]="sortCol?'fa fa-sort-amount-desc':'fa fa-sort-amount-asc'" aria-hidden="true"></i>
-                                                            </ng-container>
                                                         </th>
                                                     </ng-container>
                                         

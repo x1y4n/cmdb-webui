@@ -40,10 +40,9 @@ declare var laydate: any;
 
 })
 
-export class reportTableView implements OnInit, OnChanges {
-   fixedColumnIndex:Array<number> = [];
-   fixedColumnCount: number = 4;
-   sortShow:string = ''
+export class reportTableView implements OnInit {
+   fixedColumnIndex:Array<string> = [];
+   fixedColumnCount: number = 5;
    curRowID: number;
    InstanceAttribute: Array<any> = []
    relationshipModuleName:Array<any> =[]
@@ -120,11 +119,11 @@ export class reportTableView implements OnInit, OnChanges {
                 //进行时间分割
                 if(this.type =="Device_in_and_out"){
                     let time = $("#test2").val().split('~')
-                    subData.startTime =time[0]
-                    subData.endTime =time[1]
+                    subData.startTime =time[0].trim()
+                    subData.endTime =time[1].trim()
                 }else  if(this.queryType=="ma" || this.queryType=="zc" ||this.queryType=="ck"){
                     //如果查询类型为ma值到期，资产，出库，则起始日期显示
-                    subData.startTime=$("#test2").val() 
+                    subData.startTime=$("#test2").val()
                     subData.endTime=$("#test3").val()
 
                     if(!!subData.startTime && !!subData.endTime){
@@ -314,44 +313,37 @@ export class reportTableView implements OnInit, OnChanges {
                   
                     //除序号默认第一列固定
                     self.fixedColumnIndex.push(data.data[0].attributesName)
+                    if(self.selectType=='Equipment_health_status'){
+                        //健康状态 
+                        self.fixedColumnIndex.push('健康状态')
+                    }else {
+                    if(self.queryType=='ma'){
+                        //服务器-MA到期告警
+                            self.fixedColumnIndex.push('MA到期时间')
+                    }else if(self.queryType=='rk'){
+                        //入库查询
+                        self.fixedColumnIndex.push('入库变更单号')
+                    }else if(self.queryType=='zc'){
+                        //资产编号 
+                        self.fixedColumnIndex.push('资产编号')
+                        self.fixedColumnIndex.push('入库日期')
+                    }else if(self.queryType=='ck'){
+                        //出库单号 
+                        self.fixedColumnIndex.push('出库变更单号')
+                        self.fixedColumnIndex.push('出库日期')
+                    }
+                    }
+
                      data.data.map((item,index)=>{
-
-                     
-
                     self.modueleListArray.push({ralaModuleName:item.attributesName})
                   
-                    if(index>4){
-                       self.InstanceAttribute.push({attributesName:item.attributesName})
-                    }else{
+                    // if(index>fixedColumnCount){
+                    //    self.InstanceAttribute.push({attributesName:item.attributesName})
+                    // }else{
 
-                        //  // 根据不同的类型进行筛选
-                        // if(self.queryType=='ma'){
-                        //     //服务器-MA到期告警
-                        //     if(item.attributesName.incudes("MA")){
-                        //         self.relationshipModuleName.splice(1,0,{ralaModuleName:item.attributesName})
-                        //     }
-                            
-
-                        // }else if(self.queryType=='rk'){
-                        //     //入库查询
-                        //     if(item.attributesName.incudes("入库")){
-                        //         self.relationshipModuleName.splice(1,0,{ralaModuleName:item.attributesName})
-                        //     }
-
-                        // }else if(self.selectType=='Equipment_health_status'){
-                        //     //健康状态
-                        //     console.log('\n\n------ begin:  ------')
-                        //     console.log(item.attributesName,item.attributesName.incudes("健康"))
-                        //     console.log('------ end:  ------\n\n')
-                        //     if(item.attributesName.incudes("健康")){
-                        //         self.relationshipModuleName.splice(1,0,{ralaModuleName:item.attributesName})
-                        //     }
-                        // }
-                        console.log('\n\n------ begin:  ------')
-                        console.log(typeof(item.attributesName))
-                        console.log('------ end:  ------\n\n')
-                        self.relationshipModuleName.push({ralaModuleName:item.attributesName})
-                    }
+                    
+                     self.relationshipModuleName.push({ralaModuleName:item.attributesName})
+                    // }
                     
                   
                     }) 
