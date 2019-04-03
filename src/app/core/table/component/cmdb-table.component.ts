@@ -178,7 +178,7 @@ export class CmdbTableComponent implements OnInit {
             "hideMethod": "fadeOut"
         }
         $('#detailTable').find($('input[type=checkbox]')).prop('checked', false)
-       
+       this.allCheck = false;
 
     }
 
@@ -312,9 +312,10 @@ export class CmdbTableComponent implements OnInit {
     }
     //认领过滤 切换认领状态时清空认领id数组的数据
     maintainChange() {
-        let ids = ''
-        this.selmtID = []
-        this.maintChange.emit(this.maintain)
+        this.allCheck = false;
+        this.selmtID = [];
+        this.anySelect.emit(false)
+        this.maintChange.emit(this.maintain);
     }
 
     //全选
