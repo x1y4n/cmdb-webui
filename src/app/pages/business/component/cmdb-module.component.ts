@@ -2034,8 +2034,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
         for (let temp of this.modalList) {
             if (temp.modalId == ID) {
+                if (data.target.value.trim().length > 0) {
+                    temp.editModuleIns['SUOZAIJIJUNEIBUZUOBIAO_193'] = 'U' + data.target.value;
+                } else {
+                    temp.editModuleIns['SUOZAIJIJUNEIBUZUOBIAO_193'] = "";
+                }
                 temp.editModuleIns['USHU_197'] = unum;
-                temp.editModuleIns['SUOZAIJIJUNEIBUZUOBIAO_193'] = 'U' + data.target.value;
+                temp.selOptions['USHU_197'] = unum;
+
             }
         }
 
