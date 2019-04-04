@@ -213,9 +213,9 @@ export class SelTableComponent implements OnInit, OnChanges {
     // @Input() editModuleIns: any;
     //双击展示改row详细信息 传ins信息给父 private_id  名称
     showDetail(data: any) {
-        data.ID = data.private_id
-        data.moduleID = data.private_moduleID;
-        data.relationshipModuleID = data.private_ralationshipModuleID;
+        // data.ID = data.private_id
+        // data.moduleID = data.private_moduleID;
+        // data.relationshipModuleID = data.private_ralationshipModuleID;
         // let param = {
         //     ID: data.private_id,
         //     名称: data['名称'],

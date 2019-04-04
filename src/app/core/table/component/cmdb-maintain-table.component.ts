@@ -134,6 +134,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     //高级搜索
     advancedSearch: string = '';
 
+    ralationshipID: string = ''
     //选中待编辑实例
     selectedInstanceID: number = -10000;
     //选中实例名称
@@ -207,6 +208,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         }
         this.selectPage = 1;
         this.getInstanceListByGroupID();
+        this.getModuleRalationshipList()
         toastr.options = {
             "closeButton": true,
             "debug": true,
@@ -241,7 +243,12 @@ export class CmdbMaintainTableComponent implements OnInit {
     getInstanceListByGroupID() {
         if (this.tabInfo && this.tabInfo != '') {
             let url = '';
-            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch;
+            let params = '';
+            if (this.relationshipModule == "999999") {
+                params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch;
+            } else {
+                params = 'relaKeyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&ralationshipID=' + this.ralationshipID;
+            }
             if (this.selected == 0) {
                 url = 'maintainGroup/getInstanceListByGroupID.do?moduleID=' + this.tabInfo + '&maintainGroupID=' + this.maintainGroupID + '&pageNum=' + Number(this.selectPage) + '&orderBy=' + this.cursel + '&order=' + this.order;
             } else if (this.selected == 1) {
@@ -999,7 +1006,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             }
             that.isEdit = true;
         } else {
-            if (that.ids.indexOf(index.ID) != -1) {
+            if (that.ids.indexOf(index.private_id) != -1) {
                 return;
             }
             that.wait = layer.open({
@@ -1011,7 +1018,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 },
             });
             let temp = {
-                modalId: index.ID,
+                modalId: index.private_id,
                 name: index['名称'],
                 isTopoViewInstance: false,
                 isEdit: false,
@@ -1225,7 +1232,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
     //返回拓扑图时拓扑图的内容不变
     backTopo(event: any, modal?: any) {
-        console.log('back',modal);
+        console.log('back', modal);
         // $("#NewOrEditModalInstance").modal("hide");
         if (modal.type == 1) {
             var length = $('#NewOrEditMaintainInstance').parent().parent().attr('id').toString().length;
@@ -1270,5 +1277,33 @@ export class CmdbMaintainTableComponent implements OnInit {
         }
     }
 
+    relationshipModuleList: any = [];
+    relationshipModule: string = "999999"
+    getModuleRalationshipList() {
+        if (this.tabInfo) {
+            let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + this.tabInfo
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data["code"] == "000000") {
+                    this.relationshipModuleList = data.data
+
+                }
+            })
+        }
+    }
+    relationshipName() {
+        this.ralationshipID = this.relationshipModule
+    }
+    sechIn(event: any) {
+        if (event.keyCode == '8' && this.keywords == '') {
+            this.getInstanceListByGroupID()
+        }
+    }
+    sinSelect() {
+        if (this.keywords != '') {
+            this.selectPage = 1
+        }
+        this.getInstanceListByGroupID()
+
+    }
 
 }

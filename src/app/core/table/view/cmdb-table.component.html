@@ -6,9 +6,9 @@
           <select style="width:100%;height: 32px;border-radius: 15px 0 0 15px!important;"
             class="form-control input-inline" name="relationshipModule" [(ngModel)]="relationshipModule"
             (change)="relationshipName()">
-            <option value="000000">选择关系</option>
+            <option value="999999">属性</option>
             <option [value]="item.ralationshipID" *ngFor="let item of relationshipModuleList">
-              {{item.ralationshipModule}}</option>
+              关系-{{item.ralationshipModule}}</option>
           </select>
         </div>
         <div class="input-group input-group-sm" style="border:none;width: 72%;float:left;">

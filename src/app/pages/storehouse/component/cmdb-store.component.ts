@@ -147,7 +147,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     // 是否有选中
     anySelect: boolean = false;
 
-    ralationshipID: number = 0
+    ralationshipID: number = 999999
 
     showDetailInSourceManager: any;
 
@@ -257,9 +257,13 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         if (this.tabInfos && this.tabInfos != '') {
             let orderBy = this.filterCol && this.filterCol['name'] || ''
             let order = this.filterCol && this.filterCol['filter'] || ''
-            let loadingList = 0;
             let url = 'warehouse/getWarehouseInstance.do?moduleID=' + this.tabInfos + '&maintain=' + this.maintian + '&pageNum=' + Number(this.selectPage) + '&pageSize=18'
-            let params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&orderBy=' + orderBy + '&order=' + order + "&ralationshipID=" + this.ralationshipID
+            let params = ""
+            if (this.ralationshipID == 999999) {
+                params = 'keyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&orderBy=' + orderBy + '&order=' + order
+            } else {
+                params = 'relaKeyword=' + this.keywords + '&advancedSearch=' + this.advancedSearch + '&orderBy=' + orderBy + '&order=' + order + "&ralationshipID=" + this.ralationshipID
+            }
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     // this.keywords = ''
@@ -284,12 +288,10 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                         datas.select = false
                     }
                     this.data = data['data']['resultSet']
-                } else {
-                    let desc = data['message'] ? data['message'] : '请选择关系'
-                    toastr["error"](desc, '提示：');
-                    this.loadingList = 1
                 }
             });
+
+
         }
     }
 
@@ -512,7 +514,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 }, 1000);
             }
         });
-        let tempins= await this.getInsRela(this.tabInfos, row.ModuleInstanceID);
+        let tempins = await this.getInsRela(this.tabInfos, row.ModuleInstanceID);
         this.saveAllResult[this.ind]['InsRela'] = tempins;
         setTimeout(() => {
             for (let temp of this.modalList) {
@@ -548,7 +550,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             selMainID: '',
             timelineData: that.timelineData,
             ind: 0,
-            isLoadingFinish:false,
+            isLoadingFinish: false,
         });
         console.log(that.modalList);
         setTimeout(() => {
@@ -613,7 +615,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         setTimeout(() => {
             this.showLayer1(row);
         }, 1000);
-        let tempins= await this.getInsRela(row.private_ralationshipModuleID, row.private_id);
+        let tempins = await this.getInsRela(row.private_ralationshipModuleID, row.private_id);
         setTimeout(() => {
             for (let temp of this.modalList) {
                 if (temp.modalId == row.private_id) {
