@@ -196,7 +196,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
         // console.log(obj);
-        // this.editType="2"
+        this.editType="2"
         this.consumeGraphType = obj.consumeGraphType || 0
         this.consumeGraphID = obj.consumeGraphID
         var _this = this
@@ -365,7 +365,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     createNewgraph(consumeGraphType: number) {
-        // this.editType="1"
+        this.editType="1"
         let self = this;
         self.consumeGraphType = consumeGraphType || 0
         //获取标签
@@ -405,6 +405,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                         //重新查询
                         self.getConsumeGraphListByType(self.selected,self.selectedtopoType);
                       ;
+                      self.editType="1"
                         
                                             
                     }else{
@@ -856,45 +857,48 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
          let newSelected =this.topoGraphs.filter(item=>{
                 return item.consumeGraphID == consumeGraphID
             })
-            delete newSelected[0]["consumeGraphID"]
-            delete newSelected[0]["consumeGraphType"]
-            delete newSelected[0]["createUser"]
-            delete newSelected[0]["deleted"]
-            delete newSelected[0]["issued"]
-            delete newSelected[0]["createTime"]
-            delete newSelected[0]["modifyTime"]
-            delete newSelected[0]["modifyUser"]                
-                         //删除已有元素
-                               
-             let flag = false
-             //数据没有更改，表示与新建的时候没有区别执行删除操作
-            for(let i in newSelected[0]){
-                    if(!!newSelected[0][i]){
-                        flag = true
-                            break;
-                                }
-            }
-                if(!flag){ 
-                //执行删除
-                    $.ajax({
-                        type: 'POST',
-                        xhrFields:{withCredentials:true},
-                        // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
-                        url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
-                        data:{"consumeGraphID":consumeGraphID},
-                        dataType:'json',
-                        success:function(data:any){
-                            if(data.code=='000000'){
-                                // ngthis.getConsumeGraphList();
-                                // ngthis.getConsumeGraphListByType(ngthis.selected,ngthis.selectedtopoType)
-                                console.log("删除成功", "请继续操作！", "success")
-                            }else{
-                        console.log("删除失败", "请继续操作！", "error");
-                            }
-
-                        }
-                    })
+            if(newSelected.length!==0){
+                delete newSelected[0]["consumeGraphID"]
+                delete newSelected[0]["consumeGraphType"]
+                delete newSelected[0]["createUser"]
+                delete newSelected[0]["deleted"]
+                delete newSelected[0]["issued"]
+                delete newSelected[0]["createTime"]
+                delete newSelected[0]["modifyTime"]
+                delete newSelected[0]["modifyUser"]                
+                             //删除已有元素
+                                   
+                 let flag = false
+                 //数据没有更改，表示与新建的时候没有区别执行删除操作
+                for(let i in newSelected[0]){
+                        if(!!newSelected[0][i]){
+                            flag = true
+                                break;
+                                    }
                 }
+                    if(!flag){ 
+                    //执行删除
+                        $.ajax({
+                            type: 'POST',
+                            xhrFields:{withCredentials:true},
+                            // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+                            url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
+                            data:{"consumeGraphID":consumeGraphID},
+                            dataType:'json',
+                            success:function(data:any){
+                                if(data.code=='000000'){
+                                    // ngthis.getConsumeGraphList();
+                                    // ngthis.getConsumeGraphListByType(ngthis.selected,ngthis.selectedtopoType)
+                                    console.log("删除成功", "请继续操作！", "success")
+                                }else{
+                            console.log("删除失败", "请继续操作！", "error");
+                                }
+    
+                            }
+                        })
+                    }
+            }
+          
         }
        
         this.type = 'small';
