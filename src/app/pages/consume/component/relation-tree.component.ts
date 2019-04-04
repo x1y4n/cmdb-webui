@@ -121,8 +121,13 @@ export class relationTree implements OnInit, OnChanges {
     }
 
     ngOnInit() {
-        // this.recordHistory = this.history.splice(this.history.length - 1)
-    
+      //如果有选中的，则首次触发事件通知父组件，刷新表格，根据selected选中的条件，可能日后需要修改
+        if(this.selected!==-99){
+            this.moduleNodeInfo.emit(this.relationTreeModule[this.selected])
+        }else if(this.selectTwo!==-1){
+            this.moduleNodeInfo.emit(this.relationTreeModule[this.selectTwo])
+        }
+       
     }
 
     ngOnChanges() {

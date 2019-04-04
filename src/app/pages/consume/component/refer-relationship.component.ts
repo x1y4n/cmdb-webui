@@ -165,8 +165,8 @@ export class referRelationshipComponent implements OnInit, OnChanges {
             }
         })
         console.log('relationShipModule', this.relationshipModuleName);
-        // let relationshipModuleName = [];
     }
+   
 
 
     ngOnChanges() {
