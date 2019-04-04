@@ -2707,7 +2707,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     this.relaIns = []
-                    swal("保存成功", "", "success");
+                    toastr["success"]('保存成功', "模型CI");
                     this.instanceChange.emit(Math.random())
                     var length = $('#NewOrEditModalInstance').parent().parent().attr('id').toString().length;
                     layer.close($('#NewOrEditModalInstance').parent().parent().attr('id').toString().substring(11, length));
@@ -2718,7 +2718,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.getmoduleInstance()
                     this.moduleInstance = []
                 } else {
-                    swal("保存失败", data.message, "error")
+                    toastr["error"](data['message'], "模型CI");
                     return false
                 }
             })
@@ -2736,7 +2736,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             let params = 'instance=' + JSON.stringify(info.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr[ind])
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
-                    swal("保存成功", "", "success");
+                    toastr["success"]('保存成功', "模型CI");
                     // document.getElementById(String(ind)).parentElement.parentElement.style.display = 'none';
                     // $(`#${ind}`).parent().parent().remove();
                     // $(`#${ind}`).parent().parent().remove();
@@ -2753,7 +2753,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.pageChange(curP)
                     this.editModuleIns = {}
                 } else {
-                    swal("保存失败", data.message, "error")
+                    toastr["error"](data['message'], "模型CI");
                 }
             })
 
