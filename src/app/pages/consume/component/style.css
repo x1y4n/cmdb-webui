@@ -276,7 +276,7 @@ li.nav {
 
 .nav-bg {
    
-    font-size: 14px;
+    font-size: 13px;
     margin-top: 2px;
 }
 li.nav-bg a
@@ -431,18 +431,75 @@ li.nav-bg a.active{
    -o-border-radius:4px !important ;
 }
 .label-full a {
-    color:#FF5500
+    color:#FF5500;
+}
+.label-full  {
+    border: 2px solid #3AA1FF;
 }
 .label-empty a {
     color: #008000eb
        
 }
-.label-continuity2 a {
+.label-continuity2-2 a {
     color:black
 }
-.label-continuity4 a {
+.label-continuity2-1 a {
+    color:black
+}
+.label-continuity2-1 .cname {
+    display: none;
+}
+.label-continuity4-1 .cname{
+   display: none;
+}
+.label-continuity4-2 .cname{
+    display: none;
+}
+
+.label-continuity4-3 .cname {
+    display: none;
+}
+.label-continuity4-1 a{
+    color:mediumblue;
+}
+.label-continuity4-2 a {
     color:mediumblue
 }
+
+.label-continuity4-3 a {
+    color:mediumblue
+}
+
+.label-continuity4-4 a {
+    color:mediumblue
+}
+.label-continuity2-1 {
+    border: 2px solid #3AA1FF;
+    border-top: none;   
+}
+.label-continuity2-2 {
+    border: 2px solid #3AA1FF;
+    border-bottom: none;
+}
+.label-continuity4-1 {
+    border: 2px solid #3AA1FF;
+    border-top: none;   
+}
+.label-continuity4-2 {
+    border: 2px solid #3AA1FF;
+    border-top: none;  
+    border-bottom: none;
+}
+.label-continuity4-3 {
+    border: 2px solid #3AA1FF;
+    border-top: none;  
+    border-bottom: none;
+}
+.label-continuity4-4 { 
+    border: 2px solid #3AA1FF;
+    border-bottom: none;
+}
+
 
 
 .TopologyBox{
