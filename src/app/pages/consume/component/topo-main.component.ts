@@ -556,11 +556,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
            i.className="label-empty"
         }
          return new Promise((resolve, reject) => {
-                       
-
            $.ajax({
             type: 'POST',
-            async:false,
+            async:true,
             xhrFields:{withCredentials:true},
             url: config.webServer+'instance/getCarbinetRelationshipedPC.do',
             data:subData,
@@ -584,9 +582,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                                 self.cabinetDetailList[41-(i-1)].name = !!item['名称'] ? item['名称'] :"名称暂时缺失！"
                                 self.cabinetDetailList[41-(i-1)].status = true
                                  if(endIndex-startIndex>2){
-                                   self.cabinetDetailList[41-(i-1)].className = "label-continuity4"
+                                   self.cabinetDetailList[41-(i-1)].className = "label-continuity4-" + (i-startIndex+1)
                                 }else{
-                                     self.cabinetDetailList[41-(i-1)].className = "label-continuity2"
+                                     self.cabinetDetailList[41-(i-1)].className = "label-continuity2-" + (i-startIndex+1)
                                 }
                                
                             }
@@ -1315,6 +1313,11 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
            
                 if(!!self.cabinetDetailListTwoArray[index+1]){
                     //当前机柜内存在则不做请求
+                    setTimeout(() => {
+                        self.cabinetDetailListTwoArray[index+1] = null
+                        layer.close(self.layerindex )
+                    }, 1000);
+                    
                 }else{
                     //进行请求
                     self.cabinetDetailListTwoArray[index+1]=[
@@ -1334,17 +1337,15 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             cabinetDetailList:[]
                         }
                    let list =  await self.getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID,canbinetInstance.private_id)
-                        //    console.log(JSON.parse(list))
-                            //机柜名称
                             detaiInfoItem.name =canbinetInstance.cabinetName
                             detaiInfoItem.cabinetDetailList = JSON.parse(list)
-                            self.cabinetDetailListTwoArray[index+1][0].cabinetList.push(detaiInfoItem)
-                            // console.log('执行')
-                              
+                            //机柜名称
+                            setTimeout(() => {
+                                layer.close(self.layerindex)
+                                self.cabinetDetailListTwoArray[index+1][0].cabinetList.push(detaiInfoItem) 
+                            }, 1000);
+                         
                     }
-                    layer.close(self.layerindex )
-        
-                    // $('#cabinetDeitalInfo').hide();
                     console.log( self.cabinetDetailListTwoArray)
         
         

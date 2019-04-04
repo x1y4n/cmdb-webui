@@ -118,9 +118,12 @@ export class reportTableView implements OnInit {
                 }
                 //进行时间分割
                 if(this.type =="Device_in_and_out"){
-                    let time = $("#test2").val().split('~')
-                    subData.startTime =time[0].trim()
-                    subData.endTime =time[1].trim()
+                    if($("#test2").val().trim().length > 0 && $("#test2").val().indexOf('~') != -1){
+                        let time = $("#test2").val().split('~')
+                        subData.startTime =time[0].trim()
+                        subData.endTime =time[1].trim()
+                    }
+                    
                 }else  if(this.queryType=="ma" || this.queryType=="zc" ||this.queryType=="ck"){
                     //如果查询类型为ma值到期，资产，出库，则起始日期显示
                     subData.startTime=$("#test2").val()
