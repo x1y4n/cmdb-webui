@@ -258,7 +258,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     //根据类型显示列表
-    getConsumeGraphListByType(level: number,type: number){
+     getConsumeGraphListByType(level: number,type: number){
         if(this.selected !== 2) {
             // this.topoGraphs = null;
             let ngthis = this;
@@ -290,6 +290,22 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                             ngthis.totalNumber = data.data.resultCount;
                             ngthis.topoGraphs = data.data.resultSet;
+                            // if(type==1){
+                            //     let newArray=[].concat(ngthis.topoGraphs)
+                            //     //自定义查询
+                            //     for(let i of newArray){
+                            //         delete i["consumeGraphID"]
+                            //         delete i["consumeGraphType"]
+                            //         delete i["createUser"]
+                            //         delete i["deleted"]
+                            //         delete i["issued"]
+                            //         delete i["createTime"]
+                            //         delete i["modifyTime"]
+                            //         delete i["modifyUser"]       
+                            //     }
+                              
+
+                            // }
                             if(ngthis.topoGraphs.length == 0) {
                                 toastr["warning"]("搜索结果不存在","消费管理-我的视图");
                             }
@@ -650,10 +666,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             }
                             // ngthis.getConsumeGraphList();
                             ngthis.getConsumeGraphListByType(ngthis.selected,ngthis.selectedtopoType);
+                          
                             //ngthis.getConsumeGraphListByType(3,ngthis.selectedtopoType);
                             // alert("保存成功！")    
                             console.log("bab");
-                            swal("保存成功", "请继续操作！", "success")                    
+                            swal("保存成功", "请继续操作！", "success")    
+                            ngthis.cancelSaveTopology("",1,ngthis.consumeGraphID)                
                         }else{
                             console.log(data.message);
                             swal("保存失败", data.message, "error")
