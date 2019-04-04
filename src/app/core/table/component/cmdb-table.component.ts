@@ -553,7 +553,7 @@ export class CmdbTableComponent implements OnInit {
     }
 
     relationshipModuleList: any = [];
-    relationshipModule: string = "000000"
+    relationshipModule: string = "999999"
     getModuleRalationshipList() {
         if(this.tabInfo) {
             let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" +  this.tabInfo

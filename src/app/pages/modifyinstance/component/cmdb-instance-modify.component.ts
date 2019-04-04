@@ -120,7 +120,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         "moduleID": ''
     };
     ngOnInit() {
-        // console.log("初始化",this.editModuleIns)
         this.changeNewModInsFlag(1)
 
 
@@ -133,13 +132,10 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 this.title = '编辑';
             } else {
                 this.title = '新增';
-                // this.saveArg = [...this.editModuleIns]
                 this.editModuleIns = {}
                 this.initEmptyData();
             }
-            // console.log(this.isCurrentInstance)
             this.isCurrentInstance = true;
-            // console.log('this.lastInstanceInfo', this.lastInstanceInfo)
             if (changes['tabInfos'] !== undefined) {
                 if (changes['tabInfos'].currentValue != changes['tabInfos'].previousValue) {
                     this.lastInstanceInfo = []
@@ -420,8 +416,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
 
     //子发送来的双击row的id
     clickInsInfo(data: any) {
-        console.log('22121');
-        console.log(data);
         this.clickIns.emit(data)
         // this.lastInstanceInfo.push({instanceID:this.selectedInstanceID,moduleID:this.tabInfos});
 

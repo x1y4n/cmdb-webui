@@ -1,6 +1,6 @@
 <div class="portlet light portlet-fit portlet-datatable" style="height:87%; margin-bottom: 10px;">
   <div class="portlet-title" style="margin-bottom:0px;border:none;padding-top:0px;padding-bottom:0px">
-    <div style="width:30%;margin-bottom:10px;float: left;margin-top: 11px;">
+    <!-- <div style="width:30%;margin-bottom:10px;float: left;margin-top: 11px;">
       <form>
         <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
           <input name="keywords" [(ngModel)]='keywords' type="text" class="form-control input-circle-left"
@@ -8,6 +8,30 @@
             placeholder="请输入关键字">
           <span class="input-group-addon input-circle-right" (click)='getInstanceListByGroupID()'>
             <i class="icon-magnifier" style="color:#a2a2a2"></i>
+          </span>
+        </div>
+      </form>
+    </div> -->
+    <div style="width:40%;margin-bottom:10px;float: left; margin-top: 15px;">
+      <form>
+        <div class="input-group input-group-sm" style="width: 90%;margin-left: 15px;">
+          <select style="width:30%;height:32px;border-radius: 15px 0 0 15px!important;"
+            class="form-control input-inline" name="relationshipModule" [(ngModel)]="relationshipModule"
+            (change)="relationshipName()">
+            <option value="999999">属性</option>
+            <option [value]="item.ralationshipID" *ngFor="let item of relationshipModuleList">
+              关系-{{item.ralationshipModule}}</option>
+          </select>
+          <input name="keywords" [(ngModel)]='keywords' (keyup)='sechIn($event)' type="text"
+            class="form-control input-circle-left" (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2;    
+                            width: 50%;
+                            border-radius: 0!important;
+                            height: 32px;" [placeholder]="'请输入关键字'">
+          <span class="input-group-addon input-circle-right" style="height: 32px;
+                        float: left;
+                        width: 8%;
+                        line-height: inherit;">
+            <i class="icon-magnifier" (click)='sinSelect()' style="color:#a2a2a2"></i>
           </span>
         </div>
       </form>
