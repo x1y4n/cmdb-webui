@@ -6,6 +6,7 @@ import { setTimeout } from 'timers';
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { isType } from '@angular/core/src/type';
 import { forEach } from '@angular/router/src/utils/collection';
+import { resolve } from 'q';
 
 declare var $: any;
 declare var config: any;
@@ -258,7 +259,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     //根据类型显示列表
-     getConsumeGraphListByType(level: number,type: number){
+    getConsumeGraphListByType(level: number,type: number){
         if(this.selected !== 2) {
             // this.topoGraphs = null;
             let ngthis = this;
@@ -279,6 +280,32 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 }
 
             }else{
+
+            //    var deleteRepeat  = function(consumeGraphIDNum){
+            //        return new Promise((resolve,reject)=>{
+            //         $.ajax({
+            //             type: 'POST',
+            //             xhrFields:{withCredentials:true},
+            //             // url:config.webServer+'consumeGraph/deleteConsumeGraph.do',
+            //             url:config.webServer+'consumeGraph/IsDeleteGraph.do?IsDeleted=true',
+            //             data:{"consumeGraphID":consumeGraphIDNum},
+            //             dataType:'json',
+            //             success:function(data:any){
+            //                 if(data.code=='000000'){
+            //                         resolve("success")
+            //                     // ngthis.getConsumeGraphList();
+            //                     // ngthis.getConsumeGraphListByType(ngthis.selected,ngthis.selectedtopoType)
+            //                     console.log("删除成功", "请继续操作！", "success")
+            //                 }else{
+            //                     reject()
+            //             console.log("删除失败", "请继续操作！", "error");
+            //                 }
+    
+            //             }
+            //         })
+            //        })
+                
+            //     }
                 $.ajax({
                     type: 'POST',
                     async:false,
@@ -290,22 +317,25 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
                             ngthis.totalNumber = data.data.resultCount;
                             ngthis.topoGraphs = data.data.resultSet;
-                            // if(type==1){
-                            //     let newArray=[].concat(ngthis.topoGraphs)
-                            //     //自定义查询
-                            //     for(let i of newArray){
-                            //         delete i["consumeGraphID"]
-                            //         delete i["consumeGraphType"]
-                            //         delete i["createUser"]
-                            //         delete i["deleted"]
-                            //         delete i["issued"]
-                            //         delete i["createTime"]
-                            //         delete i["modifyTime"]
-                            //         delete i["modifyUser"]       
-                            //     }
+                            if(type==1){
+                            
+                                // let newArray=ngthis.topoGraphs.filter(item=>{
+                                //     return item.consumeGraphName=="" 
+                                // })
+                                ngthis.topoGraphs=ngthis.topoGraphs.filter(item=>{
+                                    return item.consumeGraphName !=="" 
+                                })
+                                console.log(newArray)
+                                // for(let i of newArray){
+                                
+                                  
+                                   
+                                // }
+                                
+                              
                               
 
-                            // }
+                            }
                             if(ngthis.topoGraphs.length == 0) {
                                 toastr["warning"]("搜索结果不存在","消费管理-我的视图");
                             }
