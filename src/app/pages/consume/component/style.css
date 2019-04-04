@@ -276,16 +276,15 @@ li.nav {
 
 .nav-bg {
    
-    font-size: 13px;
+    font-size: 12px;
     margin-top: 2px;
 }
 li.nav-bg a
 {
    
-    height: 32px;
     line-height: 32px;
     
-    padding-left: 20%;
+    padding-left: 10%;
 }
 li.nav-bg a.active{
     background: #ECEFFF;
