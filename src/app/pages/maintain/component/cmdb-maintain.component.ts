@@ -545,6 +545,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         }
     }
     addMaintainGroup() {
+        if (this.isEditGroup == '新建维护组'){
+            this.organizationID = 0;
+        }
         if (this.selectManagerList.length > 0) {
             this.groupManagerID = this.selectManagerList[0].id;
         }

@@ -118,7 +118,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 show: this.isAdmin == '30' ? true : false
             },
             {
-                name: '帮助（版本V2.2）',
+                name: '帮助（版本V2.2.1）',
                 // icon:'fa fa-tv',
                 link: 'help-main',
                 show: true
@@ -176,7 +176,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
 
     //帮助
     openPage(param: string) {
-        if (param == '帮助（版本V2.2）') {
+        if (param == '帮助（版本V2.2.1）') {
             window.open('resource/helper/ICMDB-guidebook.pdf')
         }
     }
