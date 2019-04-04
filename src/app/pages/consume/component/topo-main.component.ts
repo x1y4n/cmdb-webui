@@ -196,6 +196,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     //点击小拓扑图展示拓扑图明细
     showTopoDetail(obj:any){
         // console.log(obj);
+        // this.editType="2"
         this.consumeGraphType = obj.consumeGraphType || 0
         this.consumeGraphID = obj.consumeGraphID
         var _this = this
@@ -325,7 +326,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                                 ngthis.topoGraphs=ngthis.topoGraphs.filter(item=>{
                                     return item.consumeGraphName !=="" 
                                 })
-                                console.log(newArray)
+                                // console.log(newArray)
                                 // for(let i of newArray){
                                 
                                   
@@ -364,6 +365,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     createNewgraph(consumeGraphType: number) {
+        // this.editType="1"
         let self = this;
         self.consumeGraphType = consumeGraphType || 0
         //获取标签
