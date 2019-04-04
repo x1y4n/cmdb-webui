@@ -467,7 +467,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     wait: any;
     ids: any[] = [];
     // isMaintain: any;
-    showDetail(row: any) {
+    async showDetail(row: any) {
         if (this.ids.indexOf(row.ModuleInstanceID) != -1) {
             return;
         }
@@ -504,17 +504,24 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.saveAllResult[this.ind]['insAttrData'] = this.insAttrData;
                 this.saveAllResult[this.ind]['attrData'] = this.getAttrData(this.tabInfos);
                 this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos);
-                this.saveAllResult[this.ind]['InsRela'] = this.getInsRela(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveAllResult[this.ind]['timelineDatas'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveName.push(this.selRowName);
-                // $('#rowDetail').modal('show');
-                // this.showDetailInSourceManager.dialog("option", "title", row.ModuleName).dialog("open")
+                setTimeout(() => {
+                    this.showLayer(row);
+                }, 1000);
             }
         });
+        let tempins= await this.getInsRela(this.tabInfos, row.ModuleInstanceID);
+        this.saveAllResult[this.ind]['InsRela'] = tempins;
         setTimeout(() => {
-            this.showLayer(row);
-        }, 1500);
+            for (let temp of this.modalList) {
+                if (temp.modalId == row.ModuleInstanceID) {
+                    temp['InsRela'] = tempins;
+                    temp['isLoadingFinish'] = true;
+                }
+            }
+        }, 1000);
 
     }
 
@@ -541,6 +548,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             selMainID: '',
             timelineData: that.timelineData,
             ind: 0,
+            isLoadingFinish:false,
         });
         console.log(that.modalList);
         setTimeout(() => {
@@ -571,7 +579,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     }
     //从第二次开始 row private_ralationshipModuleID 名称
-    showDetails(row: any) {
+    async showDetails(row: any) {
         if (this.ids.indexOf(row.private_id) != -1) {
             return;
         }
@@ -601,11 +609,20 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.saveAllResult[this.ind]['insAttrData'] = row;
         this.getAttrData(row.private_ralationshipModuleID);
         this.getAllRelaGroup(row.private_ralationshipModuleID)
-        this.getInsRela(row.private_ralationshipModuleID, row.private_id)
         this.getTimeLineData(row.private_ralationshipModuleID, row.private_id)
         setTimeout(() => {
             this.showLayer1(row);
-        }, 1500);
+        }, 1000);
+        let tempins= await this.getInsRela(row.private_ralationshipModuleID, row.private_id);
+        setTimeout(() => {
+            for (let temp of this.modalList) {
+                if (temp.modalId == row.private_id) {
+                    temp['InsRela'] = tempins;
+                    temp['isLoadingFinish'] = true;
+                }
+            }
+        }, 1000);
+
     }
     // 弹窗
     showLayer1(row: any) {
@@ -630,6 +647,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             selMainID: '',
             timelineData: that.timelineData,
             ind: 1,
+            isLoadingFinish: false,
         });
         console.log(that.modalList);
         setTimeout(() => {
@@ -690,44 +708,48 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //获取当前模型全部CI关系
     getInsRela(moduleID: string, insID: string) {
-        let arr = this.saveAllResult
-        let ind = this.ind
-        let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data.code == '000000') {
-                let insRela = data.data
-                for (let inss of data.data) {
-                    if (inss.instance.length > 0) {
-                        let arr = []
-                        for (let i = 0; i < inss.instance.length; i++) {
-                            if (inss.instance[i].private_selected) {
-                                arr.push(inss.instance[i])
+        return new Promise((resolve) => {
+            let arr = this.saveAllResult
+            let ind = this.ind
+            let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data.code == '000000') {
+                    let insRela = data.data
+                    for (let inss of data.data) {
+                        if (inss.instance.length > 0) {
+                            let arr = []
+                            for (let i = 0; i < inss.instance.length; i++) {
+                                if (inss.instance[i].private_selected) {
+                                    arr.push(inss.instance[i])
+                                }
                             }
+                            inss.instance = arr
                         }
-                        inss.instance = arr
+                    }
+                    for (let ins of insRela) {
+                        //获取该CI的所有模型属性名
+                        let url2 = 'moduleAttributes/getAttributesList.do?moduleID=' + ins.ralationshipModuleID
+                        this.CmdbService.getDataByFullUrl(url2).subscribe(datas => {
+                            if (datas.code == '000000') {
+                                ins.thData = []
+                                for (let attrName of datas.data) {
+                                    ins.thData.push({
+                                        name: attrName.attributesName,
+                                        value: attrName.attributesName
+                                    })
+                                }
+                                this.InsRela = insRela
+                                arr[ind]['InsRela'] = this.InsRela
+                                resolve(this.InsRela);
+                                this.saveAllResult = arr
+                                // return this.InsRela
+                            }
+                        })
                     }
                 }
-                for (let ins of insRela) {
-                    //获取该CI的所有模型属性名
-                    let url2 = 'moduleAttributes/getAttributesList.do?moduleID=' + ins.ralationshipModuleID
-                    this.CmdbService.getDataByFullUrl(url2).subscribe(datas => {
-                        if (datas.code == '000000') {
-                            ins.thData = []
-                            for (let attrName of datas.data) {
-                                ins.thData.push({
-                                    name: attrName.attributesName,
-                                    value: attrName.attributesName
-                                })
-                            }
-                            this.InsRela = insRela
-                            arr[ind]['InsRela'] = this.InsRela
-                            this.saveAllResult = arr
-                            // return this.InsRela
-                        }
-                    })
-                }
-            }
+            })
         })
+
     }
 
 
