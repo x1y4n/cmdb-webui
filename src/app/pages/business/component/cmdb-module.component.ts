@@ -2832,7 +2832,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             $('#NewOrEditModalInstance').css({ display: 'none' });
         }
         let that = this;
-
+        if(!ins.ID){
+            ins.ID = ins.private_id
+        }
         if (this.ids.indexOf(ins.ID) != -1) {
             return;
         }
@@ -3035,6 +3037,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     editModuleInsEn: object = {}
 
     getmoduleInstances() {
+        console.log(this.clickInsInfoID[this.selectedInstanceID]);
         return new Promise((resolve) => {
             let url = 'instance/queryInstance.do?moduleID=' + this.clickInsInfoID[this.selectedInstanceID] + '&instanceID=' + this.selectedInstanceID
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -3080,7 +3083,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         return new Promise((resolve) => {
             let curThis = this
 
-            let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&from=' + '1' + '&to=' + '20'
+            let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&from=' + '1' + '&to=' + '999999'
             curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
                     resolve(data['data'])
