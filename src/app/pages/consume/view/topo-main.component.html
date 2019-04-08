@@ -458,8 +458,8 @@
 
                 <div *ngFor="let cabinetDetail of cabinetDetails.cabinetDetailList,let i =index"
                   class="{{'col-md-6 '+'cabinetListBoxContent ' + cabinetDetail.className}}">
-                  <div class="cabinetListBox" style="height:20px;margin: 0;line-height: 20px;cursor: none;"
-                    (click)="showPreModal(cabinetDetail,cabinetDetails.moduleID,cabinetDetails.instanceID)">
+                  <div class="cabinetListBox" style="height:20px;margin: 0;line-height: 20px;cursor: none;">
+                    <!-- (click)="showPreModal(cabinetDetail,cabinetDetails.moduleID,cabinetDetails.instanceID)" -->
                     <div style="justify-content: flex-start; display: flex;align-items: center;">
                       <span>
                         <a>

@@ -2480,7 +2480,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         if (this.relationshipModule == "999999") {
             data = data + "&keyword=" + this.relaKeyword
         } else {
-            data = data + "&relaKeyword=" + this.relaKeyword
+            data = data + "&relaKeyword=" + this.relaKeyword + '&ralationshipID=' + this.ralationshipID
         }
         if (_this.haveRela) {
             data = data + "&needRelationship=" + _this.haveRela

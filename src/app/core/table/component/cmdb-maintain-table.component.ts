@@ -1182,7 +1182,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         if (this.relationshipModule == "999999") {
             data += "&keyword=" + this.keywords;
         } else {
-            data += "&relaKeyword=" + this.keywords;
+            data += "&relaKeyword=" + this.keywords + '&ralationshipID=' + this.ralationshipID;
         }
         if (_this.haveRela) {
             data = data + "&needRelationship=" + _this.haveRela
