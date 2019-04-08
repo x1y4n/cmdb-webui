@@ -2473,9 +2473,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
 
         if (allOrCurrent === "all") {
-            data = "&moduleID=" + this.tabInfos + "&keyword=" + this.relaKeyword
+            data = "&moduleID=" + this.tabInfos
         } else {
-            data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize=16" + "&keyword=" + this.relaKeyword;
+            data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize=16";
+        }
+        if (this.relationshipModule == "999999") {
+            data = data + "&keyword=" + this.relaKeyword
+        } else {
+            data = data + "&relaKeyword=" + this.relaKeyword
         }
         if (_this.haveRela) {
             data = data + "&needRelationship=" + _this.haveRela
@@ -2495,21 +2500,37 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         xhr.onreadystatechange = function () {
             if (xhr.readyState == 4 && xhr.status == 200) {
                 var blob = xhr.response;
-                var reader = new FileReader();
-                reader.readAsDataURL(blob);
-                reader.onload = function (e) {
+                var fileName = _this.exlName + _this.tableN + '.xls';
+                if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
+                    navigator.msSaveBlob(blob, fileName);
+                } else {
+                    var link = document.createElement("a");
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = fileName;
+                    link.click();
+                    window.URL.revokeObjectURL(link.href);
+                }
+
+                // var blob = xhr.response;
+                // var reader = new FileReader();
+                // console.log(xhr.response);
+                // // reader.readAsDataURL(blob);
+                // reader.onload = function (e) {
                     _this.exportLoading = 0;
                     if (allOrCurrent == "all") {
                         swal("正在导出全部实例", "请稍等......", "success")
                     } else {
                         swal("正在导出当页实例", "请稍等......", "success")
                     }
-                    var a = document.createElement('a');
-                    a.download = _this.exlName + _this.tableN + '.xls';
-                    a.href = e.target['result'];
-                    document.getElementsByTagName("body")[0].appendChild(a);
-                    a.click();
-                }
+                //     var a = document.createElement('a');
+                //     a.download = _this.exlName + _this.tableN + '.xls';
+                //     console.log(URL.createObjectURL(blob));
+                //     a.href = URL.createObjectURL(blob);;
+                //     document.getElementsByTagName("body")[0].appendChild(a);
+                //     a.click();
+
+
+                // }
             }
         };
 
@@ -2832,7 +2853,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             $('#NewOrEditModalInstance').css({ display: 'none' });
         }
         let that = this;
-        if(!ins.ID){
+        if (!ins.ID) {
             ins.ID = ins.private_id
         }
         if (this.ids.indexOf(ins.ID) != -1) {

@@ -1173,11 +1173,16 @@ export class CmdbMaintainTableComponent implements OnInit {
     resposeExportInstance(allOrCurrent: string) {
         var _this = this
         var url = config.webServer + "instance/exportInstance.do";
-        var data = "keyword=" + this.keywords + "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo + "&orderBy=" + this.cursel + "&order=" + this.order + "&advancedSearch=" + this.advancedSearch;
+        var data = "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo + "&orderBy=" + this.cursel + "&order=" + this.order + "&advancedSearch=" + this.advancedSearch;
         if (allOrCurrent !== "all") {
             data += "&pageNum=" + this.selectPage + "&pageSize=" + this.pageLength;
         } else {
             data += "&pageNum=1&pageSize=999999";
+        }
+        if (this.relationshipModule == "999999") {
+            data += "&keyword=" + this.keywords;
+        } else {
+            data += "&relaKeyword=" + this.keywords;
         }
         if (_this.haveRela) {
             data = data + "&needRelationship=" + _this.haveRela
@@ -1195,21 +1200,32 @@ export class CmdbMaintainTableComponent implements OnInit {
 
         xhr.onreadystatechange = function () {
             if (xhr.readyState == 4 && xhr.status == 200) {
-                var blob = xhr.response;
-                var reader = new FileReader();
-                reader.readAsDataURL(blob);
-                reader.onload = function (e) {
+                // var blob = xhr.response;
+                // var reader = new FileReader();
+                // reader.readAsDataURL(blob);
+                // reader.onload = function (e) {
                     _this.exportLoading = 0;
                     if (allOrCurrent == "all") {
                         swal("成功导出全部实例", "请继续操作", "success")
                     } else {
                         swal("成功导出当页实例", "请继续操作", "success")
                     }
-                    var a = document.createElement('a');
-                    a.download = _this.exlName + '实例.xls';
-                    a.href = e.target['result'];
-                    document.getElementsByTagName("body")[0].appendChild(a);
-                    a.click();
+                //     var a = document.createElement('a');
+                //     a.download = _this.exlName + '实例.xls';
+                //     a.href = e.target['result'];
+                //     document.getElementsByTagName("body")[0].appendChild(a);
+                //     a.click();
+                // }
+                var blob = xhr.response;
+                var fileName = _this.exlName + '实例.xls';
+                if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
+                    navigator.msSaveBlob(blob, fileName);
+                } else {
+                    var link = document.createElement("a");
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = fileName;
+                    link.click();
+                    window.URL.revokeObjectURL(link.href);
                 }
             }
         };
