@@ -457,9 +457,9 @@
                 </span>
 
                 <div *ngFor="let cabinetDetail of cabinetDetails.cabinetDetailList,let i =index"
-                  class="{{'col-md-6 '+'cabinetListBoxContent ' + cabinetDetail.className}}">
-                  <div class="cabinetListBox" style="height:20px;margin: 0;line-height: 20px;cursor: none;">
-                    <!-- (click)="showPreModal(cabinetDetail,cabinetDetails.moduleID,cabinetDetails.instanceID)" -->
+                  class="{{'col-md-6 '+'cabinetListBoxContent ' + cabinetDetail.className}}"  [style.backgroundColor]="cabinetDetail.isPre && cabinetDetail.name != '空' ? '#fef2f5' : '#F2F9FE'">
+                  <div class="cabinetListBox" style="height:20px;margin: 0;line-height: 20px;cursor: none;"
+                    (click)="showPreModal(cabinetDetail,cabinetDetails.moduleID,cabinetDetails.instanceID,cabinetDetails.name,j+1)">
                     <div style="justify-content: flex-start; display: flex;align-items: center;">
                       <span>
                         <a>
@@ -612,18 +612,41 @@
 
 <!-- 预分配弹窗 -->
 <div id="preModal" style="display:none">
-  <div style="margin: 30px 50px;">
+  <div style="margin: 25px 50px;">
     <form>
-      <span class="input-inline input-left-span" name="名称" style="margin-right: 40px;">
-        名称:
-      </span>
-      <!-- 短文本 -->
-      <input class="form-control input-inline input-ins-right" name="preName" [(ngModel)]='preName' maxlength="50"
-        type='text' style="width:220px;" />
+      <div>
+        <span class="input-inline input-left-span" name="名称" style="width: 90px">
+          名称：
+        </span>
+        <input class="form-control input-inline input-ins-right" name="preName" [(ngModel)]='preName' maxlength="50"
+          type='text' style="width:220px;" />
+      </div>
+      <div style="margin-top: 20px;">
+        <span class="input-inline input-left-span" name="名称" style="width: 90px">
+          U数：
+        </span>
+        <div style="display:inline-block">
+          <select name="U数" lay-verify="required" [(ngModel)]='preUshu' style="width: 220px;height: 34px;">
+            <option value="1">1</option>
+            <option value="2" [disabled]="firstU > 41">2</option>
+            <option value="4" [disabled]="firstU > 39">4</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top: 20px">
+        <span class="input-inline input-left-span" name="机柜坐标" style="width: 90px">
+          机柜坐标: 
+        </span>
+        <span>U{{firstU}} {{preUshu == "1" ? '' : getFinalU() }}</span>
+      </div>
     </form>
   </div>
-  <div style="padding: 10px;display: flex;justify-content: space-evenly;">
-    <button style="width: 90px;height: 30px;border: none;background-color: #1E9FFF;color: white;" (click)="addPreModal()">确定</button>
-    <button style="width: 90px;height: 30px;border: 1px solid #C9C9C9;background-color: #fff;color: #555;" (click)="closePreModal()">取消</button>
+  <div style="margin-top:20px;padding: 10px;display: flex;justify-content: space-evenly;">
+    <button style="width: 90px;height: 30px;border: none;background-color: #1E9FFF;color: white;"
+      (click)="addPreModal()">保存</button>
+    <button style="width: 90px;height: 30px;border: 1px solid #C9C9C9;background-color: #fff;color: #555;"
+      (click)="closePreModal()">退出</button>
+    <button style="width: 90px;height: 30px;border: none;background-color: #FF5722;color: white;"
+      (click)="deletePreModal()">删除</button>
   </div>
 </div>

@@ -1027,9 +1027,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 // reader.onload = function (e) {
                     _this.exportLoading = 0;
                     if (allOrCurrent == "all") {
-                        swal("成功导出全部实例", "请继续操作", "success")
-                    } else {
-                        swal("成功导出当页实例", "请继续操作", "success")
+                        toastr["success"]('成功导出全部实例','导出实例');
+                    } else {  
+                        toastr["success"]('成功导出当页实例','导出实例');
                     }
                 //     var a = document.createElement('a');
                 //     a.download = _this.curModuleName + '实例.xls';

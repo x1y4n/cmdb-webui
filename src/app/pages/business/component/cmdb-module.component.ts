@@ -506,13 +506,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         var tempmodal2 = JSON.parse(JSON.stringify(tempmodal));
         that.modalList.push(tempmodal);
         that.oldModalList.push(tempmodal2);
-        console.log(that.modalList);
         setTimeout(() => {
             layer.open({
                 type: 1,
                 title: name + ' -- ' + editModuleInsTest.Name,
                 content: $(`#${id}`),
-                area: ['958px', '566px'],
+                area: ['1250px', '750px'],
                 shade: 0,
                 maxmin: true,
                 moveOut: true,
@@ -539,7 +538,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                         layer.close(index);
                     } else {
                         layer.confirm('是否要保存', {
-                            btn: ['保存', '退出'], //按钮
+                            btn: ['保存', '取消'], //按钮
                             zIndex: layer.zIndex,
                             success: function (layero: any) {
                                 layer.setTop(layero);
@@ -2516,12 +2515,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 // console.log(xhr.response);
                 // // reader.readAsDataURL(blob);
                 // reader.onload = function (e) {
-                    _this.exportLoading = 0;
-                    if (allOrCurrent == "all") {
-                        swal("正在导出全部实例", "请稍等......", "success")
-                    } else {
-                        swal("正在导出当页实例", "请稍等......", "success")
-                    }
+                _this.exportLoading = 0;
+                if (allOrCurrent == "all") {
+                    toastr["success"]('成功导出全部实例', '导出实例');
+                } else {
+                    toastr["success"]('成功导出当页实例', '导出实例');
+                }
                 //     var a = document.createElement('a');
                 //     a.download = _this.exlName + _this.tableN + '.xls';
                 //     console.log(URL.createObjectURL(blob));
@@ -2620,20 +2619,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.selRef = {}
         this.doFlag = Math.random()
 
-        layer.open({
-            type: 1,
-            title: '新增',
-            content: $('#NewOrEditModalInstance'),
-            area: ['958px', '566px'],
-            shade: 0,
-            maxmin: true,
-            moveOut: true,
-            offset: 'auto',
-            cancel: function (index: any) {
-                $('#NewOrEditModalInstance .cancel-btn').click();
-                return false;
-            }
-        });
+            layer.open({
+                type: 1,
+                title: '新增',
+                content: $('#NewOrEditModalInstance'),
+                area: ['1250px', '750px'],
+                shade: 0,
+                maxmin: true,
+                moveOut: true,
+                offset: 'auto',
+                cancel: function (index: any) {
+                    $('#NewOrEditModalInstance .cancel-btn').click();
+                    return false;
+                }
+            });
     }
     fadeShow(modal: any) {
         modal.isFade = !modal.isFade;
@@ -2643,7 +2642,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let that = this;
         if (this.title == '新建') {
             layer.confirm('是否要保存', {
-                btn: ['保存', '退出'], //按钮
+                btn: ['保存', '取消'], //按钮
                 zIndex: layer.zIndex,
                 success: function (layero: any) {
                     layer.setTop(layero);
@@ -2676,7 +2675,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 $(`#${ind}`).css({ display: 'none' });
             } else {
                 layer.confirm('是否要保存', {
-                    btn: ['保存', '退出'], //按钮
+                    btn: ['保存', '取消'], //按钮
                     zIndex: layer.zIndex,
                     success: function (layero: any) {
                         layer.setTop(layero);
@@ -2880,7 +2879,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         that.insID = ins.ID
         that.selectedInstanceID = ins.ID
-        that.title = '编辑'
+        that.title = '编辑'        
         that.saveInsArr[ins.ID] = {}
         that.editModuleIns = {}
         that.validInsFlag = ''
@@ -2949,7 +2948,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
             for (let temp of that.oldModalList) {
                 if (temp.modalId == ins.ID) {
-                    temp['allInfo'] = allInfot;
+                    temp['allInfo'] = JSON.parse(JSON.stringify(allInfot));;
                 }
             }
         }, 1000);
@@ -3058,7 +3057,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     editModuleInsEn: object = {}
 
     getmoduleInstances() {
-        console.log(this.clickInsInfoID[this.selectedInstanceID]);
         return new Promise((resolve) => {
             let url = 'instance/queryInstance.do?moduleID=' + this.clickInsInfoID[this.selectedInstanceID] + '&instanceID=' + this.selectedInstanceID
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -3211,25 +3209,60 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //获取selTable选中数据
     getRelaData(data: any, ind: any) {
-        if (this.ids.indexOf(ind) != -1) {
+        let that = this;
+        if (ind == 'xj') {
             if (data.data.length > 0) {
-                this.saveInsArr[ind][data.id] = []
+                that.saveInsArr[0] = {}
+                that.saveInsArr[0][data.id] = []
                 let k: any
-                for (let i in this.allInfo) {
-                    if (this.allInfo[i]['ralationshipID'] == data.id) {
-                        this.allInfo[i]['instance'] = []
+                for (let i in that.allInfo) {
+                    if (that.allInfo[i]['ralationshipID'] == data.id) {
+                        that.allInfo[i]['instance'] = []
                         k = i
                     }
                 }
                 for (let obj of data.data) {
-                    this.saveInsArr[ind][data.id].push(obj.private_id)
+                    that.saveInsArr[0][data.id].push(obj.private_id)
                     obj.private_selected = true
-                    this.allInfo[k]['instance'].push(obj)
+                    that.allInfo[k]['instance'].push(obj)
                 }
             } else {
-                this.saveInsArr[ind][data.id] = []
+                that.saveInsArr[0][data.id] = []
+            }
+        } else {
+            if (that.ids.indexOf(ind) != -1) {
+                for (let tempModal of that.modalList) {
+                    if (tempModal.modalId == ind) {
+                        if (data.data.length > 0) {
+                            console.log('saveins',that.saveInsArr[ind]);
+                            that.saveInsArr[ind][data.id] = []
+                            let k: any
+                            for (let i in tempModal.allInfo) {
+                                if (tempModal.allInfo[i]['ralationshipID'] == data.id) {
+                                    tempModal.allInfo[i]['instance'] = []
+                                    k = i
+                                }
+                            }
+                            for (let obj of data.data) {
+                                that.saveInsArr[ind][data.id].push(obj.private_id)
+                                obj.private_selected = true
+                                tempModal.allInfo[k]['instance'].push(obj)
+                            }
+                        } else {
+                            that.saveInsArr[ind][data.id] = []
+                            for (let i in tempModal.allInfo) {
+                                if (tempModal.allInfo[i]['ralationshipID'] == data.id) {
+                                    tempModal.allInfo[i]['instance'] = []
+                                }
+                            }
+                        }
+                    }
+
+                }
+
             }
         }
+
     }
 
 

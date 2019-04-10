@@ -576,7 +576,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 that.closeModal.emit();
             } else {
                 layer.confirm('是否要保存', {
-                    btn: ['保存', '退出'], //按钮
+                    btn: ['保存', '取消'], //按钮
                     zIndex: layer.zIndex,
                     success: function (layero: any) {
                         layer.setTop(layero);

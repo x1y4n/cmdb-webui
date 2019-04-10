@@ -993,7 +993,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                     type: 1,
                     title: '新增',
                     content: $('#NewOrEditMaintainInstance'),
-                    area: ['958px', '566px'],
+                    area: ['1250px', '750px'],
                     shade: 0,
                     maxmin: true,
                     moveOut: true,
@@ -1048,7 +1048,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 type: 1,
                 title: modal.name,
                 content: $(`#${modal.modalId}`),
-                area: ['958px', '566px'],
+                area: ['1250px', '750px'],
                 shade: 0,
                 maxmin: true,
                 moveOut: true,
@@ -1118,7 +1118,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             type: 1,
             title: '',
             content: $('#NewOrEditMaintainInstance'),
-            area: ['958px', '566px'],
+            area: ['1250px', '750px'],
             shade: 0,
             maxmin: true,
             moveOut: true,
@@ -1206,9 +1206,9 @@ export class CmdbMaintainTableComponent implements OnInit {
                 // reader.onload = function (e) {
                     _this.exportLoading = 0;
                     if (allOrCurrent == "all") {
-                        swal("成功导出全部实例", "请继续操作", "success")
-                    } else {
-                        swal("成功导出当页实例", "请继续操作", "success")
+                        toastr["success"]('成功导出全部实例','导出实例');
+                    } else {  
+                        toastr["success"]('成功导出当页实例','导出实例');
                     }
                 //     var a = document.createElement('a');
                 //     a.download = _this.exlName + '实例.xls';

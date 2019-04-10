@@ -30,6 +30,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     machineInfoList: Array<any> = [];
     cabinetList: Array<any> = [];
     cabinetDetailList: Array<any> = [];
+    preDetailList: Array<any> = [];
 
 
     @Input()
@@ -135,7 +136,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     // 预分配
     preName: string = ""
-    preU: string = ''
+    preUshu: string = "1"
+    titleName: string = ""
+    preIndex: number
+    delName: string = ""
+    firstU: string = ""
+    finalU: string = ""
     preModalId: string = ''
     preinsId: string = ''
     preLayer: any
@@ -163,9 +169,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.pageHeight = document.documentElement.clientHeight - 80;
         console.log("oninit");
         for (let j = 1; j <= 42; j++) {
-            let newItem = { "statsu": false, name: '空', id: '', className: "label-empty" }
-            newItem.id = j
+            let newItem = { "status": false, name: '空', id: '', className: "label-empty", isPre: false }
+            newItem.id = j.toString();
+            let newItem2 = { "status": false, name: '空', id: '', className: "label-empty", isPre: true }
+            newItem2.id = j.toString();
             this.cabinetDetailList.unshift(newItem)
+            this.preDetailList.unshift(newItem2)
         }
 
 
@@ -545,7 +554,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
 
     //获取机柜详细信息
-    getCabinetDetailInfo(moduleID: number, instanceID: number) {
+    getCabinetDetailInfo(moduleID: any, instanceID: any) {
 
 
         let subData = { moduleID: moduleID, instanceID: instanceID }
@@ -562,6 +571,11 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             i.name = "空",
                 i.className = "label-empty"
         }
+        for (let i of self.preDetailList) {
+            i.status = false
+            i.name = "空",
+                i.className = "label-empty"
+        }
         return new Promise((resolve, reject) => {
             $.ajax({
                 type: 'POST',
@@ -571,9 +585,11 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 data: subData,
                 success: function (data: any) {
                     let filterList: Array<any> = [];
+                    let preList: Array<any> = [];
                     for (let i of data.data) {
                         if (i.ralationshipModule == 'PC服务器') {
                             filterList = [...filterList, ...i.instance]
+                            preList = [...preList, ...i.preAllocation]
                         }
                     }
                     filterList.map(item => {
@@ -603,8 +619,45 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             self.cabinetDetailList[41 - (index - 1)].className = "label-full"
                         }
                     })
+                    preList.map(item => {
+                        if (!!item['preU'] && (item['preU'].indexOf("-")) != -1) {
+                            let arr = []
+                            arr = item['preU'].substring(1).split("-")
 
-                    resolve(JSON.stringify(self.cabinetDetailList))
+                            let startIndex = arr[0]
+                            let endIndex = arr[arr.length - 1]
+                            for (let i = startIndex; i <= endIndex; i++) {
+
+                                self.preDetailList[41 - (i - 1)].name = !!item['pcName'] ? item['pcName'] : "名称暂时缺失！"
+                                self.preDetailList[41 - (i - 1)].status = true
+                                if (endIndex - startIndex > 2) {
+                                    self.preDetailList[41 - (i - 1)].className = "label-continuity4-" + (i - startIndex + 1)
+                                } else {
+                                    self.preDetailList[41 - (i - 1)].className = "label-continuity2-" + (i - startIndex + 1)
+                                }
+
+                            }
+                        } else if (!!item['preU']) {
+
+                            let index = item['preU'].substring(1)
+                            self.preDetailList[41 - (index - 1)].name = !!item['pcName'] ? item['pcName'] : "名称暂时缺失！"
+                            self.preDetailList[41 - (index - 1)].status = true
+                            self.preDetailList[41 - (index - 1)].className = "label-full"
+                        }
+                    })
+                    let totalList: Array<any> = [];
+                    for (let ctemp of self.cabinetDetailList) {
+                        for (let ptemp of self.preDetailList) {
+                            if (ctemp.id == ptemp.id) {
+                                if (ctemp.name == "空") {
+                                    totalList.push(ptemp)
+                                } else {
+                                    totalList.push(ctemp)
+                                }
+                            }
+                        }
+                    }
+                    resolve(JSON.stringify(totalList))
 
                 },
                 complete: function () {
@@ -1322,7 +1375,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     async toggleShow2(index: number, cabinet: object) {
         let self = this
         self.chosseIndex = index + 1
-        console.log('cabinet',cabinet);
+        console.log('cabinet', cabinet);
         if (!!self.cabinetDetailListTwoArray[index + 1]) {
             //当前机柜内存在则不做请求
             setTimeout(() => {
@@ -1346,14 +1399,14 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             for (let canbinetInstance of cabinet.children) {
                 let detaiInfoItem = {
                     name: '',
-                    moduleID:'',
-                    instanceID:'',
+                    moduleID: '',
+                    instanceID: '',
                     cabinetDetailList: [],
                 }
                 let list = await self.getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID, canbinetInstance.private_id)
                 detaiInfoItem.name = canbinetInstance.cabinetName
                 detaiInfoItem.moduleID = canbinetInstance.private_ralationshipModuleID
-                detaiInfoItem.instanceID = canbinetInstance.private_ralationshipID
+                detaiInfoItem.instanceID = canbinetInstance.private_id
                 detaiInfoItem.cabinetDetailList = JSON.parse(list)
                 //机柜名称
                 setTimeout(() => {
@@ -1362,22 +1415,25 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 }, 1000);
 
             }
-            console.log(self.cabinetDetailListTwoArray)
         }
     }
     // 预分配部分
-    showPreModal(cabinetDetail: any,mid:any,insid:any) {
-        this.preU = cabinetDetail.id;
+    showPreModal(cabinetDetail: any, mid: any, insid: any, name: any, index: any) {
         this.preModalId = mid;
         this.preinsId = insid;
-        if (cabinetDetail.name == "空") {
-            // ###展示预分配窗口
+        this.preName = cabinetDetail.name;
+        this.delName = cabinetDetail.name;
+        this.preIndex = index;
+        this.firstU = cabinetDetail.id;
+        this.titleName = name;
+        if (cabinetDetail.isPre) {
+            // 展示预分配窗口
             setTimeout(() => {
                 this.preLayer = layer.open({
                     type: 1,
-                    title: "预分配",
+                    title: "预分配 " + name + " U" + cabinetDetail.id,
                     content: $('#preModal'),
-                    area: ['450px', '200px'],
+                    area: ['450px', '300px'],
                     shade: 0,
                     maxmin: false,
                     moveOut: true,
@@ -1395,20 +1451,70 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     }
     addPreModal() {
+        let self = this;
+        let tempu = "";
+        self.finalU = self.preUshu == "1" ? '' :(Number(self.firstU) + Number(self.preUshu) - 1).toString()
+        if (self.finalU.trim().length > 0) {
+            tempu = "U" + self.firstU + "-" + self.finalU;
+        } else {
+            tempu = "U" + self.firstU;
+        }
         let url = 'consumeGraph/insertOrUpdateCarbinetPreAllocation.do?'
-        let param = 'moduleID=' + this.preModalId + '&instanceID=' + this.preinsId + '&pcName=' + this.preName+ '&preU=U' + this.preU
-        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+        let param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.preName + '&preU=' + tempu
+        self.CmdbService.postDataByFullUrl(url, param).subscribe(async data => {
             if (data['code'] == '000000') {
                 toastr["success"]('预分配成功', "机柜预分配");
-                layer.close(this.preLayer);
+                layer.close(self.preLayer);
+                for (let temp of self.cabinetDetailListTwoArray[self.preIndex][0].cabinetList) {
+                    if (temp.name == self.titleName) {
+                        console.log('bef', temp.cabinetDetailList);
+                    }
+                }
+                let list = await self.getCabinetDetailInfo(self.preModalId, self.preinsId)
+                setTimeout(() => {
+                    for (let temp of self.cabinetDetailListTwoArray[self.preIndex][0].cabinetList) {
+                        if (temp.name == self.titleName) {
+                            temp.cabinetDetailList = JSON.parse(list.toString())
+                            console.log('after', temp.cabinetDetailList);
+                        }
+                    }
+                }, 1000);
+
+
             } else {
                 toastr["error"]('预分配失败', "机柜预分配");
-                layer.close(this.preLayer);
+                layer.close(self.preLayer);
             }
         })
     }
     closePreModal() {
         layer.close(this.preLayer);
 
+    }
+    deletePreModal() {
+        let self = this;
+        let url = 'consumeGraph/deleteCarbinetPreAllocation.do?'
+        let param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.delName
+        self.CmdbService.postDataByFullUrl(url, param).subscribe(async data => {
+            if (data['code'] == '000000') {
+                toastr["success"]('删除成功', "机柜预分配");
+                layer.close(self.preLayer);
+                let list = await self.getCabinetDetailInfo(self.preModalId, self.preinsId)
+                setTimeout(() => {
+                    for (let temp of self.cabinetDetailListTwoArray[self.preIndex][0].cabinetList) {
+                        if (temp.name == self.titleName) {
+                            temp.cabinetDetailList = JSON.parse(list.toString())
+                        }
+                    }
+                }, 1000);
+            } else {
+                toastr["error"]('删除失败', "机柜预分配");
+                layer.close(self.preLayer);
+            }
+        })
+    }
+    getFinalU(){
+        this.finalU = this.preUshu == "1" ? '' :(Number(this.firstU) + Number(this.preUshu) - 1).toString()
+        return ' - '+this.finalU
     }
 }

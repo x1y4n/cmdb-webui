@@ -206,28 +206,6 @@
 
               </details>
             </ng-container>
-            <details open
-              style="margin-bottom: 0px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
-              <summary style="font-size: 12px;outline: none" class="legends">基础关系</summary>
-              <div style="padding-bottom:20px;">
-                <ng-container *ngFor="let relaTab of allRelaGroup">
-                  <ng-container *ngIf='relaTab.ralationshipGroupName=="基础关系"'>
-                    <ng-container *ngIf="newModInsFlag==1">
-                      <div *ngFor='let info of allInfo;let i=index'>
-                        <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
-                          <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID"
-                            [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)'
-                            (dataSubmit)='getRelaData($event)'></sel-table>
-                        </div>
-                      </div>
-                    </ng-container>
-                  </ng-container>
-
-                </ng-container>
-                <div style="clear:both"></div>
-              </div>
-
-            </details>
             <ng-container *ngFor="let gp of attrGroup">
               <details open *ngIf="gp.attributesGroupName!=='基础属性'"
                 style="margin-bottom: 0px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
@@ -385,6 +363,28 @@
 
               </details>
             </ng-container>
+            <details open
+              style="margin-bottom: 0px;position: relative;background: #FFFFFF;box-shadow: 0px 0px 8px 0 rgba(0,0,0,0.10);color: black;margin-top:5px;">
+              <summary style="font-size: 12px;outline: none" class="legends">基础关系</summary>
+              <div style="padding-bottom:20px;">
+                <ng-container *ngFor="let relaTab of allRelaGroup">
+                  <ng-container *ngIf='relaTab.ralationshipGroupName=="基础关系"'>
+                    <ng-container *ngIf="newModInsFlag==1">
+                      <div *ngFor='let info of allInfo;let i=index'>
+                        <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
+                          <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID"
+                            [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)'
+                            (dataSubmit)='getRelaData($event)'></sel-table>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </ng-container>
+
+                </ng-container>
+                <div style="clear:both"></div>
+              </div>
+
+            </details>
           </ng-container>
           <!--模型实例关系定义-->
           <div style="background: #FFFFFF;box-shadow: 2px 2px 8px 0 rgba(0,0,0,0.10);">
@@ -411,7 +411,7 @@
         class="new-btn save-button" (click)='saveInstance()'> 保存 </button>
       <button *ngIf='isCurrentInstance && isEdit' type="button" class="cancel-btn" data-dismiss="modal"
         (click)='removeInsOrder(1)'>
-        取消 </button>
+        退出 </button>
     </div>
   </div>
   <!-- 留痕 -->
