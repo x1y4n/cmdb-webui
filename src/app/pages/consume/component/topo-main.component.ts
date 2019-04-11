@@ -136,6 +136,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     // 预分配
     preName: string = ""
+    isnew:boolean = false
     preUshu: string = "1"
     titleName: string = ""
     preIndex: number
@@ -169,9 +170,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.pageHeight = document.documentElement.clientHeight - 80;
         console.log("oninit");
         for (let j = 1; j <= 42; j++) {
-            let newItem = { "status": false, name: '空', id: '', className: "label-empty", isPre: false }
+            let newItem = { "status": false, name: '空', id: '', className: "label-empty", isPre: false, ushu: "1" }
             newItem.id = j.toString();
-            let newItem2 = { "status": false, name: '空', id: '', className: "label-empty", isPre: true }
+            let newItem2 = { "status": false, name: '空', id: '', className: "label-empty", isPre: true, ushu: "1" }
             newItem2.id = j.toString();
             this.cabinetDetailList.unshift(newItem)
             this.preDetailList.unshift(newItem2)
@@ -569,12 +570,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         for (let i of self.cabinetDetailList) {
             i.status = false
             i.name = "空",
-                i.className = "label-empty"
+            i.className = "label-empty"
         }
         for (let i of self.preDetailList) {
             i.status = false
             i.name = "空",
-                i.className = "label-empty"
+            i.className = "label-empty"
         }
         return new Promise((resolve, reject) => {
             $.ajax({
@@ -606,8 +607,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                                 self.cabinetDetailList[41 - (i - 1)].status = true
                                 if (endIndex - startIndex > 2) {
                                     self.cabinetDetailList[41 - (i - 1)].className = "label-continuity4-" + (i - startIndex + 1)
+                                    self.cabinetDetailList[41 - (i - 1)].ushu = "4"
                                 } else {
                                     self.cabinetDetailList[41 - (i - 1)].className = "label-continuity2-" + (i - startIndex + 1)
+                                    self.cabinetDetailList[41 - (i - 1)].ushu = "2"
                                 }
 
                             }
@@ -617,6 +620,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             self.cabinetDetailList[41 - (index - 1)].name = !!item['名称'] ? item['名称'] : "名称暂时缺失！"
                             self.cabinetDetailList[41 - (index - 1)].status = true
                             self.cabinetDetailList[41 - (index - 1)].className = "label-full"
+                            self.cabinetDetailList[41 - (index - 1)].ushu = "1"
                         }
                     })
                     preList.map(item => {
@@ -632,8 +636,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                                 self.preDetailList[41 - (i - 1)].status = true
                                 if (endIndex - startIndex > 2) {
                                     self.preDetailList[41 - (i - 1)].className = "label-continuity4-" + (i - startIndex + 1)
+                                    self.preDetailList[41 - (i - 1)].ushu = "4"
                                 } else {
                                     self.preDetailList[41 - (i - 1)].className = "label-continuity2-" + (i - startIndex + 1)
+                                    self.preDetailList[41 - (i - 1)].ushu = "2"
                                 }
 
                             }
@@ -643,6 +649,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             self.preDetailList[41 - (index - 1)].name = !!item['pcName'] ? item['pcName'] : "名称暂时缺失！"
                             self.preDetailList[41 - (index - 1)].status = true
                             self.preDetailList[41 - (index - 1)].className = "label-full"
+                            self.preDetailList[41 - (index - 1)].ushu = "1"
                         }
                     })
                     let totalList: Array<any> = [];
@@ -1419,6 +1426,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     // 预分配部分
     showPreModal(cabinetDetail: any, mid: any, insid: any, name: any, index: any) {
+        this.preUshu = cabinetDetail.ushu
         this.preModalId = mid;
         this.preinsId = insid;
         this.preName = cabinetDetail.name;
@@ -1426,6 +1434,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.preIndex = index;
         this.firstU = cabinetDetail.id;
         this.titleName = name;
+        this.isnew = cabinetDetail.name == "空";
         if (cabinetDetail.isPre) {
             // 展示预分配窗口
             setTimeout(() => {
@@ -1467,7 +1476,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 layer.close(self.preLayer);
                 for (let temp of self.cabinetDetailListTwoArray[self.preIndex][0].cabinetList) {
                     if (temp.name == self.titleName) {
-                        console.log('bef', temp.cabinetDetailList);
                     }
                 }
                 let list = await self.getCabinetDetailInfo(self.preModalId, self.preinsId)
@@ -1475,7 +1483,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     for (let temp of self.cabinetDetailListTwoArray[self.preIndex][0].cabinetList) {
                         if (temp.name == self.titleName) {
                             temp.cabinetDetailList = JSON.parse(list.toString())
-                            console.log('after', temp.cabinetDetailList);
                         }
                     }
                 }, 1000);
