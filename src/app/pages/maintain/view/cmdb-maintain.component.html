@@ -1,5 +1,5 @@
 <div class="col-md-12" style="width:100%;height:100%; padding-right:0; padding-left: 0;">
-  <div class="col-md-12" style="margin:20px 0 0 0 ; width:98.4%; height:80px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
+  <div class="col-md-12" style="margin:20px 0 0 0 ; width:98.8%; height:80px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
     <div *ngIf='selected == 0 && !isDetail' class="col-md-12" style="margin:10px 0 0 31.5%;">
       <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; height: 30px; width:35%; padding-left:15px;">
         <input placeholder="请输入关键字,搜索可查询所有维护组" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px"
@@ -206,7 +206,7 @@
       </div>
     </div>
   </div>
-  <div *ngIf="isDetail" style="float:left;width:79%;height:87%;margin-top: 10px; margin-left:-10px; background-color: #ffffff">
+  <div *ngIf="isDetail" style="float:left;width:80%;height:87%;margin-top: 10px; margin-left:-10px; background-color: #ffffff">
     <cmdb-maintain-table (changeMaintainGroupIDed)="changeMaintainGroupIDed($event)" (reMoveInstance)="reMoveInstance($event)"
       [selected]="selected" [maintainGroupID]='maintainGroupID' [isAdmin]="isAdmin" [isGroupMember]='isGroupMember' [tabInfo]='tabInfos'
       [isUseable]='isUseable' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>

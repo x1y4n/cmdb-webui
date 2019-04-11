@@ -232,11 +232,12 @@ export class CmdbMaintainTableComponent implements OnInit {
             return {
                 'max-width': 'fit-content'
             }
-        } else {
-            return {
-                'max-width': '100px'
-            }
-        }
+        } 
+        // else {
+        //     return {
+        //         'max-width': '100px'
+        //     }
+        // }
     }
 
     //查询当前维护组对应模型下的所有实例数据
