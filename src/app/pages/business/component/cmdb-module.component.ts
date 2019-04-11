@@ -3211,8 +3211,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     getRelaData(data: any, ind: any) {
         let that = this;
         if (ind == 'xj') {
+            that.saveInsArr[0] = {}
             if (data.data.length > 0) {
-                that.saveInsArr[0] = {}
                 that.saveInsArr[0][data.id] = []
                 let k: any
                 for (let i in that.allInfo) {
