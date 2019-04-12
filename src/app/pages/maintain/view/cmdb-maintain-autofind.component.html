@@ -40,8 +40,8 @@
                 </td> -->
                 <td style="font-size: 12px;" title="{{item.time}}">{{item.time}}</td>
                 <td>
-                    <button class="edit-btn" (click)="comfirmClo(1, item.id)">确认</button>
-                    <button class="delete-btn" (click)="comfirmClo(0, item.id)">拒绝</button>
+                    <button disabled class="edit-btn" (click)="comfirmClo(1, item.id)">确认</button>
+                    <button disabled class="delete-btn" (click)="comfirmClo(0, item.id)">拒绝</button>
                 </td>
                 <td>
                     <button class="new-btn" (click)="showChange(i, item)">查看</button>

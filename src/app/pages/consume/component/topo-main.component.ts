@@ -147,6 +147,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     preModalId: string = ''
     preinsId: string = ''
     preLayer: any
+    ushu2: boolean = true
+    ushu4: boolean = true
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
 
@@ -1427,6 +1429,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     // 预分配部分
     showPreModal(cabinetDetail: any, list: any, index: any) {
+        this.ushu2 = true;
+        this.ushu4 = true;
         this.preUshu = cabinetDetail.ushu
         this.preModalId = list.moduleID;
         this.preinsId = list.instanceID;
@@ -1437,8 +1441,24 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.titleName = list.name;
         this.isnew = cabinetDetail.name == "空";
         this.curList = list;
+        let tempCDList = list['cabinetDetailList'];
         if (cabinetDetail.isPre) {
             // 展示预分配窗口
+
+            for (let temp of tempCDList) {
+                if ((Number(temp.id) == Number(cabinetDetail.id) + 1) && (temp.name != "空")) {
+                    setTimeout(() => {
+                        this.ushu2 = false;
+                    }, 100);
+
+                }
+                if (((Number(temp.id) == Number(cabinetDetail.id) + 1) && temp.name != "空") || ((Number(temp.id) == Number(cabinetDetail.id) + 2) && temp.name != "空") || ((Number(temp.id) == Number(cabinetDetail.id) + 3) && temp.name != "空")) {
+                    setTimeout(() => {
+                        this.ushu4 = false;
+                    }, 100);
+
+                } 
+            }
             setTimeout(() => {
                 this.preLayer = layer.open({
                     type: 1,
