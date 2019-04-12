@@ -70,15 +70,15 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
         // 默认显示前七个 不到7个显示全部
         $('.mt-multiselect').multiselect('select', '名称', true)
         $('.mt-multiselect').multiselect('select', '标签', true);
-        // if (this.allRow.length > 6) {
-        //     for (let i = 1; i < 7; i++) {
-        //         $('.mt-multiselect').multiselect('select', this.allRow[i]['attributesName'], true);
-        //     }
-        // } else {
+        if (this.allRow.length > 6) {
+            for (let i = 1; i < 7; i++) {
+                $('.mt-multiselect').multiselect('select', this.allRow[i]['attributesName'], true);
+            }
+        } else {
             for (let row of this.allRow) {
                 $('.mt-multiselect').multiselect('select', row['attributesName'], true);
             }
-        // }
+        }
         $('.mt-multiselect').multiselect().on('change', function (option: any) {
             let curSel: Array<any> = []
             this.selOption = $('.mt-multiselect option:selected')
@@ -113,15 +113,15 @@ export class MultiselectComponent implements OnInit, AfterViewInit, OnChanges {
                 this.getData()
             }, 1000);
             let curSel: Array<any> = ['名称', '标签']
-            // if (this.allRow.length > 6) {
-            //     for (let i = 2; i < 7; i++) {
-            //         curSel.push(this.allRow[i]['attributesName'])
-            //     }
-            // } else {
+            if (this.allRow.length > 6) {
+                for (let i = 2; i < 7; i++) {
+                    curSel.push(this.allRow[i]['attributesName'])
+                }
+            } else {
             for (let row of this.allRow) {
                 curSel.push(row['attributesName'])
             }
-            // }
+            }
 
             curThis.selected.emit(curSel)
             console.log(this.allRow)
