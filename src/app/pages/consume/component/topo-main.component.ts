@@ -1429,6 +1429,15 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     // 预分配部分
     showPreModal(cabinetDetail: any, list: any, index: any) {
+        if(cabinetDetail.className =="label-continuity2-2" || cabinetDetail.className =="label-continuity4-2"){
+            this.firstU = (Number(cabinetDetail.id) - 1).toString();
+        }else if(cabinetDetail.className =="label-continuity4-3"){
+            this.firstU = (Number(cabinetDetail.id) - 2).toString();
+        }else if(cabinetDetail.className =="label-continuity4-4"){
+            this.firstU = (Number(cabinetDetail.id) - 3).toString();
+        }else{
+            this.firstU = cabinetDetail.id;
+        }
         this.ushu2 = true;
         this.ushu4 = true;
         this.preUshu = cabinetDetail.ushu
@@ -1437,7 +1446,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.preName = cabinetDetail.name;
         this.delName = cabinetDetail.name;
         this.preIndex = index;
-        this.firstU = cabinetDetail.id;
+        
         this.titleName = list.name;
         this.isnew = cabinetDetail.name == "空";
         this.curList = list;
