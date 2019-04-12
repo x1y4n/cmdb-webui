@@ -37,7 +37,7 @@
       </select>
       <div style="display:inline-block; margin-top:-25px;">
         <div style="position: relative;top: 18px;width:5px">
-          <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
+          <multi-select [allRow]='allRow' [ismaintain]='false' (selected)='getSelData($event)'></multi-select>
         </div>
         <img style="zoom:58%" title="属性筛选" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
         <img class="fileinput-new" (click)='upload()' title="上传" data-provides="fileinput"

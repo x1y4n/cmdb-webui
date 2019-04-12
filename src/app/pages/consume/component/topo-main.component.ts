@@ -136,7 +136,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     // 预分配
     preName: string = ""
-    isnew:boolean = false
+    curList: Array<any> = [];
+    isnew: boolean = false
     preUshu: string = "1"
     titleName: string = ""
     preIndex: number
@@ -570,12 +571,12 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         for (let i of self.cabinetDetailList) {
             i.status = false
             i.name = "空",
-            i.className = "label-empty"
+                i.className = "label-empty"
         }
         for (let i of self.preDetailList) {
             i.status = false
             i.name = "空",
-            i.className = "label-empty"
+                i.className = "label-empty"
         }
         return new Promise((resolve, reject) => {
             $.ajax({
@@ -1425,22 +1426,23 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         }
     }
     // 预分配部分
-    showPreModal(cabinetDetail: any, mid: any, insid: any, name: any, index: any) {
+    showPreModal(cabinetDetail: any, list: any, index: any) {
         this.preUshu = cabinetDetail.ushu
-        this.preModalId = mid;
-        this.preinsId = insid;
+        this.preModalId = list.moduleID;
+        this.preinsId = list.instanceID;
         this.preName = cabinetDetail.name;
         this.delName = cabinetDetail.name;
         this.preIndex = index;
         this.firstU = cabinetDetail.id;
-        this.titleName = name;
+        this.titleName = list.name;
         this.isnew = cabinetDetail.name == "空";
+        this.curList = list;
         if (cabinetDetail.isPre) {
             // 展示预分配窗口
             setTimeout(() => {
                 this.preLayer = layer.open({
                     type: 1,
-                    title: "预分配 " + name + " U" + cabinetDetail.id,
+                    title: "预分配 " + list.name + " U" + cabinetDetail.id,
                     content: $('#preModal'),
                     area: ['450px', '300px'],
                     shade: 0,
@@ -1462,22 +1464,25 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     addPreModal() {
         let self = this;
         let tempu = "";
-        self.finalU = self.preUshu == "1" ? '' :(Number(self.firstU) + Number(self.preUshu) - 1).toString()
+        self.finalU = self.preUshu == "1" ? '' : (Number(self.firstU) + Number(self.preUshu) - 1).toString()
         if (self.finalU.trim().length > 0) {
             tempu = "U" + self.firstU + "-" + self.finalU;
         } else {
             tempu = "U" + self.firstU;
         }
+        console.log(self.curList['cabinetDetailList']);
+        for (let temp of self.curList['cabinetDetailList']) {
+            if (temp.name == self.preName) {
+                toastr["error"]('名称重复', "机柜预分配");
+                return;
+            }
+        }
         let url = 'consumeGraph/insertOrUpdateCarbinetPreAllocation.do?'
         let param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.preName + '&preU=' + tempu
         self.CmdbService.postDataByFullUrl(url, param).subscribe(async data => {
             if (data['code'] == '000000') {
-                toastr["success"]('预分配成功', "机柜预分配");
+                toastr["success"](data['message'], "机柜预分配");
                 layer.close(self.preLayer);
-                for (let temp of self.cabinetDetailListTwoArray[self.preIndex][0].cabinetList) {
-                    if (temp.name == self.titleName) {
-                    }
-                }
                 let list = await self.getCabinetDetailInfo(self.preModalId, self.preinsId)
                 setTimeout(() => {
                     for (let temp of self.cabinetDetailListTwoArray[self.preIndex][0].cabinetList) {
@@ -1504,7 +1509,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         let param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.delName
         self.CmdbService.postDataByFullUrl(url, param).subscribe(async data => {
             if (data['code'] == '000000') {
-                toastr["success"]('删除成功', "机柜预分配");
+                toastr["success"](data['data'], "机柜预分配");
                 layer.close(self.preLayer);
                 let list = await self.getCabinetDetailInfo(self.preModalId, self.preinsId)
                 setTimeout(() => {
@@ -1520,8 +1525,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             }
         })
     }
-    getFinalU(){
-        this.finalU = this.preUshu == "1" ? '' :(Number(this.firstU) + Number(this.preUshu) - 1).toString()
-        return ' - '+this.finalU
+    getFinalU() {
+        this.finalU = this.preUshu == "1" ? '' : (Number(this.firstU) + Number(this.preUshu) - 1).toString()
+        return ' - ' + this.finalU
     }
 }

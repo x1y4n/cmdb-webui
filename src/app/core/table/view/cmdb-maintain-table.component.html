@@ -43,7 +43,7 @@
       <div style="display:inline-block;float:left;">
         <div style="position: relative; margin-left: 5px; top: 25px; width: 25px; height: 25px; ">
           <ng-container *ngIf='allRow.length>0'>
-            <multi-select [allRow]='allRow' (selected)='getSelData($event)'></multi-select>
+            <multi-select [allRow]='allRow' [ismaintain]='true' (selected)='getSelData($event)'></multi-select>
           </ng-container>
 
         </div>
