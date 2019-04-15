@@ -1107,7 +1107,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             url: config.webServer + "maintainGroup/getMaintainGroupList.do",
             xhrFields: { withCredentials: true },
             type: "post",
-            data: { "pageNum": ngthis.currentPage, "keyword": ngthis.keywords, "pageSize": 8, "inThisGroup": true },
+            data: { "pageNum": ngthis.currentPage,"consumeGraphType": ngthis.selectedtopoType, "keyword": ngthis.keywords, "pageSize": 10000, "inThisGroup": true },
             success: function (data: any) {
                 ngthis.endPage = ngthis.pageLength = data.data.pageCount;
                 ngthis.totalNumber = data.data.resultCount;
@@ -1151,7 +1151,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             type: 'POST',
             xhrFields: { withCredentials: true },
             url: config.webServer + 'consumeGraph/getConsumeGraphList.do',
-            data: { "pageNum": ngthis.currentPage, "keyword": ngthis.keywords, "level": 2, "isDeleted": ngthis.deleted, "pageSize": 8, "groupID": id },
+            data: { "pageNum": ngthis.currentPage,"consumeGraphType": ngthis.selectedtopoType, "keyword": ngthis.keywords, "level": 2, "isDeleted": ngthis.deleted, "pageSize": 10000, "groupID": id },
             success: function (data: any) {
                 if (data.data.code = "000000") {
                     // this.delayShow = true;
