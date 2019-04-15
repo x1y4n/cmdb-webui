@@ -426,7 +426,8 @@
             <div
               style="padding-left: 10px;font-family: MicrosoftYaHei-Bold;font-size: 14px;color: #3A88FF;margin-top: 10px;border-left: 4px solid;margin-left: 6px;    cursor: pointer;"
               (click)="toggleShow(j,canbinet)">
-              {{canbinet.id}}排 &nbsp;{{!!cabinetDetailListTwoArray[j+1] ? '∨' :'>'}}
+              {{canbinet.id}}排
+              <button class="layui-btn">{{!!cabinetDetailListTwoArray[j+1] ? '-' :'+'}}</button>
             </div>
 
             <div class="col-md-12" *ngIf=" canbinet.children.length==0  ">

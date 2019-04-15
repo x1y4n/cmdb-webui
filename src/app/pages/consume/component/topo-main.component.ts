@@ -247,7 +247,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 type: 'POST',
                 xhrFields: { withCredentials: true },
                 url: config.webServer + 'consumeGraph/getConsumeGraphList.do',
-                data: { "pageNum": ngthis.currentPage, "keyword": ngthis.keywords, "level": ngthis.level, "isDeleted": ngthis.deleted, "pageSize": pageNum },
+                data: { "pageNum": ngthis.currentPage,"consumeGraphType": ngthis.selectedtopoType, "keyword": ngthis.keywords, "level": ngthis.level, "isDeleted": ngthis.deleted, "pageSize": pageNum },
                 success: function (data: any) {
                     ngthis.delayShow = true;
                     ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
