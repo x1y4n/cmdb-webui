@@ -79,6 +79,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
 
     pcCount: number
     hostCount: number
+    appSubSystemCount: number
     total: number
 
     //pc待认领
@@ -105,7 +106,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
 
      //所选维护组id
      selMainID: string = ''
-
+     autoTime: string = ""
      
 
     //所属维护组为多个时
@@ -119,6 +120,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
         this.getLineCharts2()
         this.getFontPieCharts()
         this.getDashChart()
+        this.getAutoTime()
         this.getTables()
         this.getTable()
    
@@ -261,10 +263,22 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
                 this.today = data.data.today
                 this.blankRate = data.data.blankRate
                 this.automationRate = data.data.automationRate
+                this.hostCount = data.data.hostCount
+                this.pcCount = data.data.pcCount
+                this.appSubSystemCount = data.data.appSubSystemCount
             } else {
             }
         });
     }
+        //获取自动发现时间
+        getAutoTime() {
+            let url = 'warehouse/getAutofindTime.do'
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data["code"] == "000000") {
+                    this.autoTime = data.data.time;
+                }
+            });
+        }
 
     //获取配置动态
     getTables() {

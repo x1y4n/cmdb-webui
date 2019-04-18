@@ -1,84 +1,97 @@
 <div class="page-content-wrapper" style="height:88vh;margin-top:20px">
-    <div class="module-main left-content">
-        <div class="portlet-body" style="height:100%;width:101%;">
-            <!--第一行四个小方格-->
-            <div style="height:20%;width:100%;margin-bottom: 12px;">
-                <div class="row divShadow" style="width:98%;margin-left:0px;height:100%">
-                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" style="padding:12px;height:100%">
-                        <a  routerLink="../store-main"><Cmdb-dashboard [aClass]="'dashboard-stat dashboard-stat-v2'" [aStyle]="'#FFA945'" [iClass]="'icon-settings'" [title]="'配置总数'"
-                            [count]="all"></Cmdb-dashboard></a>
-                    </div>
-                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" style="padding:12px;height:100%">
-                            <a  routerLink="../store-main"><Cmdb-dashboard [aClass]="'dashboard-stat dashboard-stat-v2 green'" [iClass]="'icon-arrow-down'" [title]="'今日入库'" [count]="today"></Cmdb-dashboard></a>
-                    </div>
-                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" style="padding:12px;height:100%">
-                        <Cmdb-dashboard [aClass]="'dashboard-stat dashboard-stat-v2 blue'" [iClass]="'icon-check'" [title]="'空白率'" [count]="blankRate"></Cmdb-dashboard>
-                    </div>
-                    <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" style="padding:12px;height:100%">
-                        <Cmdb-dashboard [aClass]="'dashboard-stat dashboard-stat-v2 purple'" [iClass]="'icon-speedometer'" [title]="'自动发现率'" [count]="automationRate"></Cmdb-dashboard>
-                    </div>
+  <div class="module-main left-content">
+    <div class="portlet-body" style="height:100%;width:101%;">
+      <!--第一行四个小方格-->
+      <div style="height:20%;width:100%;margin-bottom: 12px;">
+        <div class="row divShadow" style="width:98%;margin-left:0px;height:100%">
+          <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" style="padding:12px;height:100%">
+              <div class='dashboard-stat dashboard-stat-v2' style="height:100%;background-color:#FFA945">
+                <div class="visual" style="float:right;padding:0px">
+                  <i class='icon-settings'
+                    style="opacity: 0.1;color: white;position: relative;bottom: 25px;left: 25px;"></i>
                 </div>
-                <div class="clearfix"></div>
-            </div>
-            <!--第二行一个折线图一个柱状图-->
-            <div style="width:100%;height: 32%;float: left;" class="row">
-                <div style="width: 48.8%;height:50%;padding: 0px;margin-bottom:  12px;margin-left:1%;" class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                   <div class="divShadow" style="float:left;width: 100%;height:190%;padding: 0px 12px 12px 12px;">
-                      <Cmdb-guage [title]="'配置统计'" [xData]='xDatas' [series1]='series1s' [series2]='series2s'></Cmdb-guage>
-                   </div>
+                <div class="detail" style="padding: 10px 30px;height: 100%;width:100%;font-size: 17px;color:  white">
+                  <div style="height: 33.3%;display: flex;justify-content: space-around;"><span>主机：</span> <span>{{hostCount}}</span></div>
+                  <div style="height: 33.3%;display: flex;justify-content: space-around;"><span>服务器：</span> <span>{{pcCount}}</span></div>
+                  <div style="height: 33.3%;display: flex;justify-content: space-around;"><span>应用系统：</span> <span>{{appSubSystemCount}}</span></div>
                 </div>
-                <div style="height: 100%;padding: 0px 12px 12px 12px;" class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                    <div class="divShadow" style="padding:0px 10px;height:100%">
-                      <Cmdb-line-chart [legend]='legend' [datas]='series3s' [title]="'配置趋势'"></Cmdb-line-chart>
-                    </div>
-                </div>
-            </div>
-            
-            <!--第三行两个表格-->
-            <div style="width:100%;height: 48%;float: left;" class="row">
-              
-                    <div style="height: 96%;padding: 0px 6px 12px 15px;" class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                        <div class="divShadow" style="padding-left:15px;padding-right:15px;height:  100%;overflow-y: hidden;position:  relative;">
-                        <!-- 饼图 -->
-                            <Cmdb-fontpie-chart  [aData]='series5s' [pData]='series4s' [title]="'自动发现统计'"></Cmdb-fontpie-chart>
-                        </div>
-                    </div>
-
-                <div style="height: 96%;padding: 0px 12px 12px 6px;" class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
-                    <div class="divShadow" style="padding-left:15px;padding-right:15px;height:  100%;overflow-y: hidden;position:  relative;">
-                        <!--配置动态表格-->
-                        <div style="font-weight: 600;font-size: 18px;display:inline-block;padding:8px;margin-right:10px;position: fixed;">配置动态</div>
-                        <div class="portlet-body table-body">
-                            <table class="table table-striped" style="text-align: center;">
-                                <thead>
-                                    <tr style="background-color:#eaeaea">
-                                        <th>类型</th>
-                                        <th>配置项</th>
-                                        <th>操作内容</th>
-                                        <th>时间</th>
-                                        <th>人员</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor='let row of tableDatas;let i=index'>
-                                        <td [title]='row.moduleName'>{{row.moduleName}}</td>
-                                        <td [title]='row.instanceName' class="td-width2">{{row.instanceName}}</td>
-                                        <td [title]='row.description' class="td-width">{{row.description}}</td>
-                                        <td [title]='row.time' class="td-width2">{{row.time}}</td>
-                                        <td>{{row.userName}}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
+              </div>
+          </div>
+          <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" style="padding:12px;height:100%">
+            <a routerLink="../store-main">
+              <Cmdb-dashboard [aClass]="'dashboard-stat dashboard-stat-v2 green'" [iClass]="'icon-arrow-down'"
+                [title]="'今日入库'" [count]="today"></Cmdb-dashboard>
+            </a>
+          </div>
+          <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" style="padding:12px;height:100%">
+            <Cmdb-dashboard [aClass]="'dashboard-stat dashboard-stat-v2 blue'" [iClass]="'icon-check'" [title]="'空白率'"
+              [count]="blankRate"></Cmdb-dashboard>
+          </div>
+          <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12" style="padding:12px;height:100%">
+            <Cmdb-dashboard [aClass]="'dashboard-stat dashboard-stat-v2 purple'" [iClass]="'icon-speedometer'"
+              [title]="'自动发现率'" [count]="automationRate"></Cmdb-dashboard>
+          </div>
         </div>
+        <div class="clearfix"></div>
+      </div>
+      <!--第二行一个折线图一个柱状图-->
+      <div style="width:100%;height: 32%;float: left;" class="row">
+        <div style="width: 48.8%;height:50%;padding: 0px;margin-bottom:  12px;margin-left:1%;"
+          class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+          <div class="divShadow" style="float:left;width: 100%;height:190%;padding: 0px 12px 12px 12px;">
+            <Cmdb-guage [title]="'配置统计'" [xData]='xDatas' [series1]='series1s' [series2]='series2s'></Cmdb-guage>
+          </div>
+        </div>
+        <div style="height: 100%;padding: 0px 12px 12px 12px;" class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+          <div class="divShadow" style="padding:0px 10px;height:100%">
+            <Cmdb-line-chart [legend]='legend' [datas]='series3s' [title]="'配置趋势'"></Cmdb-line-chart>
+          </div>
+        </div>
+      </div>
+
+      <!--第三行两个表格-->
+      <div style="width:100%;height: 48%;float: left;" class="row">
+
+        <div style="height: 96%;padding: 0px 6px 12px 15px;" class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+          <div class="divShadow"
+            style="padding-left:15px;padding-right:15px;height:  100%;overflow-y: hidden;position:  relative;">
+            <!-- 饼图 -->
+            <Cmdb-fontpie-chart [aData]='series5s' [pData]='series4s' [title]="'自动发现统计'"></Cmdb-fontpie-chart>
+            <div style="position: absolute;bottom: 10px;right: 10px;color: #3a88ff;">自动发现时间: {{ autoTime}}</div>
+          </div>
+        </div>
+
+        <div style="height: 96%;padding: 0px 12px 12px 6px;" class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+          <div class="divShadow"
+            style="padding-left:15px;padding-right:15px;height:  100%;overflow-y: hidden;position:  relative;">
+            <!--配置动态表格-->
+            <div
+              style="font-weight: 600;font-size: 18px;display:inline-block;padding:8px;margin-right:10px;position: fixed;">
+              配置动态</div>
+            <div class="portlet-body table-body">
+              <table class="table table-striped" style="text-align: center;">
+                <thead>
+                  <tr style="background-color:#eaeaea">
+                    <th>类型</th>
+                    <th>配置项</th>
+                    <th>操作内容</th>
+                    <th>时间</th>
+                    <th>人员</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor='let row of tableDatas;let i=index'>
+                    <td [title]='row.moduleName'>{{row.moduleName}}</td>
+                    <td [title]='row.instanceName' class="td-width2">{{row.instanceName}}</td>
+                    <td [title]='row.description' class="td-width">{{row.description}}</td>
+                    <td [title]='row.time' class="td-width2">{{row.time}}</td>
+                    <td>{{row.userName}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-
-
-
-
-     
-
-    
+  </div>

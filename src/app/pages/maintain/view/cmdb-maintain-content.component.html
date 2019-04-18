@@ -45,18 +45,18 @@
           <tr style="background-color:#f9f9f9">
             <th style="text-align: center; width:5%">
               <label class="rememberme check mt-checkbox ">
-                <input type="checkbox" value="" name="remember" (change)="selectedCol(allSelect)">
+                <input type="checkbox" value="" name="remember" [checked]="selectAll==1" (change)="selectedCol(allSelect)">
                 <span></span>
               </label>
             </th>
             <th style="text-align: center;width:4%; font-size: 12px;">序号</th>
-            <th style="text-align: center;width:10%; font-size: 12px;">实例名称</th>
+            <th style="text-align: center;width:15%; font-size: 12px;">实例名称</th>
             <th style="text-align: center; width:10%; font-size: 12px;">模型名称</th>
             <th style="text-align: center;width: 15%; font-size: 12px;">所属维护组</th>
             <th style="text-align: center;width:10%; font-size: 12px;">提交人</th>
             <th style="text-align: center;width:15%; font-size: 12px;">提交时间</th>
             <th style="text-align: center;width:10%; font-size: 12px;">操作</th>
-            <th style="text-align: center;width:20%; font-size: 12px;">
+            <th style="text-align: center;width:15%; font-size: 12px;">
               详情操作
             </th>
           </tr>
@@ -69,12 +69,12 @@
                 <span></span>
               </label>
             </td>
-            <td style="text-align: center;">{{(i+1)+(currentPage-1)*10}}</td>
-            <td style="text-align: center;">{{item.configName}}</td>
-            <td style="text-align: center;">{{item.moduleName}}</td>
-            <td style="text-align: center;">{{item.maintainGroupName}}</td>
-            <td style="text-align: center;">{{item.userName}}</td>
-            <td style="text-align: center;">{{item.time}}</td>
+            <td style="text-align: center;" title="{{(i+1)+(currentPage-1)*10}}">{{(i+1)+(currentPage-1)*10}}</td>
+            <td style="text-align: center;" title="{{item.configName}}"><span style="max-width:200px;display:block;overflow: hidden; text-overflow:ellipsis;white-space: nowrap;">{{item.configName}}</span></td>
+            <td style="text-align: center;" title="{{item.moduleName}}">{{item.moduleName}}</td>
+            <td style="text-align: center;" title="{{item.maintainGroupName}}">{{item.maintainGroupName}}</td>
+            <td style="text-align: center;" title="{{item.userName}}">{{item.userName}}</td>
+            <td style="text-align: center;" title="{{item.time}}">{{item.time}}</td>
             <td *ngIf="!isRevokeList" style="text-align: center; color:var(--bule-style)">
               <a href="javascript:;" (click)="revokeInstance(item.configReviewedID)">撤回</a>
             </td>
@@ -104,16 +104,16 @@
               </div>
             </td>
             <td style="text-align: center;">
-             <a href="javascript:;" (click)="showDetail(item.changeStr,i)" style="width:210px;display:block;position:relative;overflow:hidden;text-overflow:ellipsis;white-space: nowrap;">
+             <a href="javascript:;" (click)="showDetail(item.changeStr,i)" style="max-width:210px;display:block;position:relative;overflow:hidden;text-overflow:ellipsis;white-space: nowrap;">
                 {{item.changeStr}}
              </a>
              <div *ngIf="detail==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
-                <div style="width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
-                <div [style.bottom.px]="i==6?-44:-44*(6-i)" (click)="flag=false" style="width:400px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
+                <div style="position: absolute;bottom: -10px;width:0;height:0;border-left:8px solid white;border-right:8px solid transparent;border-top:8px solid transparent;border-bottom:8px solid transparent;"></div>
+                <div [style.bottom.px]="i>=6?-44:-44*(6-i)" (click)="flag=false" style="width:600px;height:375px;border-radius:8px!important;background-color:white;position:absolute;right:0;">
                   <div style="width:100%;height:44px;background-color:#0077D2">
                     <a href="javascript:;" class="pull-left" style="height:100%;display:block;color:white;font-size:12px;line-height:44px;padding-left:24px;">{{item.configName}}</a>
                   </div>
-                  <div style="height:514px;overflow:auto">
+                  <div style="overflow:auto;height: 320px;">
                     <table class="table table-hover table-content" style="margin:0;">
                       <thead>
                         <tr>
@@ -140,7 +140,7 @@
       <div *ngIf="instanceList==null || instanceList.length==0 && loadingList==1" style="height:50px;width:100%;border-bottom: 1px solid #eee;line-height:30px;text-align:center;color:#666">
         暂无数据
       </div>
-      <zork-paging [totalPage]="pageLength" [totalNumber]="totalNumber" [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
+      <zork-paging #pages [totalPage]="pageLength" [totalNumber]="totalNumber" [currPage]="currentPage" [end]="endPage" [length]='pageLength' (change)="pageChange($event)"></zork-paging>
     </div>
   </div>
 
@@ -336,7 +336,7 @@
 <!-- 弹出模态框 -->
 
 <div *ngIf="!isDetail && selected==4">
-  <div [style.height.px]="pageHeight*0.8" style="width:98.4%; margin-top:150px;">
+  <div [style.height.px]="pageHeight" style="width:98.4%; margin-top:150px;">
     <cmdb-maintain-autofind [maintainGroups]="maintainGroups" ></cmdb-maintain-autofind>
     <!-- <group-select ></group-select> -->
   </div>

@@ -506,6 +506,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         var tempmodal2 = JSON.parse(JSON.stringify(tempmodal));
         that.modalList.push(tempmodal);
         that.oldModalList.push(tempmodal2);
+        console.log(that.modalList);
         setTimeout(() => {
             layer.open({
                 type: 1,
@@ -2752,6 +2753,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
             Object.assign(info.editModuleIns, info.selRef, info.selOptions)
+            console.log(info.editModuleIns);
             let url = 'instance/modifyInstance.do?moduleID=' + tempID
             let params = 'instance=' + JSON.stringify(info.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr[ind])
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -3208,11 +3210,19 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     //获取selTable选中数据
-    getRelaData(data: any, ind: any) {
+    getRelaData(data: any, ind: any, attrid:any) {
         let that = this;
         if (ind == 'xj') {
             that.saveInsArr[0] = {}
             if (data.data.length > 0) {
+                if(attrid != null){
+                    for(let i of this.data){
+                        if(i.attributesID == attrid){
+                            this.editModuleIns[i.instanceColumnName] = data.data[0]['名称'];
+                            this.selRef[i.instanceColumnName] = data.data[0]['private_id'];
+                        }
+                    }
+                }
                 that.saveInsArr[0][data.id] = []
                 let k: any
                 for (let i in that.allInfo) {
@@ -3227,6 +3237,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     that.allInfo[k]['instance'].push(obj)
                 }
             } else {
+                if(attrid != null){
+                    for(let i of this.data){
+                        if(i.attributesID == attrid){
+                            this.editModuleIns[i.instanceColumnName] = "";
+                            this.selRef[i.instanceColumnName] = "";
+                        }
+                    }
+                }
                 that.saveInsArr[0][data.id] = []
             }
         } else {
@@ -3234,7 +3252,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 for (let tempModal of that.modalList) {
                     if (tempModal.modalId == ind) {
                         if (data.data.length > 0) {
-                            console.log('saveins',that.saveInsArr[ind]);
+                            if(attrid != null){
+                                for(let i of tempModal.data){
+                                    if(i.attributesID == attrid){
+                                        tempModal.editModuleIns[i.instanceColumnName] = data.data[0]['名称'];
+                                        tempModal.selRef[i.instanceColumnName] = data.data[0]['private_id'];
+                                    }
+                                }
+                            }
                             that.saveInsArr[ind][data.id] = []
                             let k: any
                             for (let i in tempModal.allInfo) {
@@ -3249,6 +3274,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                                 tempModal.allInfo[k]['instance'].push(obj)
                             }
                         } else {
+                            if(attrid != null){
+                                for(let i of tempModal.data){
+                                    if(i.attributesID == attrid){
+                                        tempModal.editModuleIns[i.instanceColumnName] = '';
+                                        tempModal.selRef[i.instanceColumnName] = '';
+                                    }
+                                }
+                            }
                             that.saveInsArr[ind][data.id] = []
                             for (let i in tempModal.allInfo) {
                                 if (tempModal.allInfo[i]['ralationshipID'] == data.id) {

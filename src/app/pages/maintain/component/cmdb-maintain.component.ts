@@ -95,6 +95,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     cIChangeNotice: boolean;
     newCIReviewed: boolean;
     cIChangeReviewed: boolean;
+    AutofindReviewed: boolean;
     //是否点击关闭维护组
     isClickCloseGroup: boolean = false;
     //维护组所有信息对象
@@ -500,6 +501,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.cIChangeNotice = this.maintainGroups[i].cIChangeNotice;
                 this.newCIReviewed = this.maintainGroups[i].newCIReviewed;
                 this.cIChangeReviewed = this.maintainGroups[i].cIChangeReviewed;
+                this.AutofindReviewed = this.maintainGroups[i].AutofindReviewed;
             }
         }
         if (this.treeSelNode.id) {
@@ -521,6 +523,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             this.cIChangeNotice = false;
             this.newCIReviewed = false;
             this.cIChangeReviewed = false;
+            this.AutofindReviewed = false;
 
         }
         this.getSystemList();
@@ -536,7 +539,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
 
     //刷新多选框
     refreshMultiSelect(index: number) {
-        if ((!this.newCIReviewed && this.cIChangeReviewed && index == 2) || (this.newCIReviewed && !this.cIChangeReviewed && index == 1) || (!this.newCIReviewed && !this.cIChangeReviewed && index == 0)) {
+        if ((!this.newCIReviewed && !this.AutofindReviewed && this.cIChangeReviewed && index == 2) || (!this.newCIReviewed && this.AutofindReviewed && !this.cIChangeReviewed && index == 3) || (this.newCIReviewed && !this.AutofindReviewed && !this.cIChangeReviewed && index == 1) || (!this.newCIReviewed && !this.AutofindReviewed && !this.cIChangeReviewed && index == 0)) {
             $("#reviewerDiv").css("display", "none");
             $("#reviewerDiv1").css("display", "none");
         } else {
@@ -586,7 +589,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             }
             label += this.selectLabelList[this.selectLabelList.length - 1].name;
         }
-        if (this.selectReviewerList.length > 0 && (this.newCIReviewed || this.cIChangeReviewed)) {
+        if (this.selectReviewerList.length > 0 && (this.newCIReviewed || this.cIChangeReviewed || this.AutofindReviewed)) {
             for (let i = 0; i < this.selectReviewerList.length - 1; i++) {
                 reviewer += this.selectReviewerList[i].id + ",";
             }
@@ -604,6 +607,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.maintainGroupInfo["cIChangeNotice"] = this.cIChangeNotice ? 1 : 0;
         this.maintainGroupInfo["newCIReviewed"] = this.newCIReviewed ? 1 : 0;
         this.maintainGroupInfo["cIChangeReviewed"] = this.cIChangeReviewed ? 1 : 0;
+        this.maintainGroupInfo["AutofindReviewed"] = this.AutofindReviewed ? 1 : 0;
         if (this.isSubmit == 0) {
             if (this.isEditGroup == '新建维护组') {
                 let url = 'maintainGroup/addMaintainGroup.do?';

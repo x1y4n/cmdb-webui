@@ -90,13 +90,13 @@ export class CmdbLineComponent implements OnInit, AfterViewInit, OnChanges {
                     type: 'slider',
                     show: true,
                     xAxisIndex: [0],
-                    start: 75,
+                    start: 0,
                     end: 100
                 },
                 {
                     type: 'inside',
                     xAxisIndex: [0],
-                    start: 75,
+                    start: 0,
                     end: 100
                 },
             ],

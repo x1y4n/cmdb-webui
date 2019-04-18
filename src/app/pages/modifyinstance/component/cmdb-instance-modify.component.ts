@@ -314,7 +314,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                         id: relaData.ralationshipID,
                         data: selectData
                     }
-                    this.getRelaData(emitData);
+                    this.getRelaData(emitData,relaData.attributesID);
                 }
             }
         })
@@ -463,8 +463,16 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     }
 
     //获取selTable选中数据
-    getRelaData(data: any) {
+    getRelaData(data: any,attrid:any) {
         if (data.data.length > 0) {
+            if(attrid != null){
+                for(let i of this.data){
+                    if(i.attributesID == attrid){
+                        this.editModuleIns[i.attributesName] = data.data[0]['名称'];
+                        this.insRefData[i.attributesName] = data.data[0]['private_id'];
+                    }
+                }
+            }
             this.saveInsArr[data.id] = []
             let k: any
             for (let i in this.allInfo) {
@@ -479,6 +487,14 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 this.allInfo[k]['instance'].push(obj)
             }
         } else {
+            if(attrid != null){
+                for(let i of this.data){
+                    if(i.attributesID == attrid){
+                        this.editModuleIns[i.attributesName] = "";
+                        this.insRefData[i.attributesName] = "";
+                    }
+                }
+            }
             for (let i in this.allInfo) {
                 if (this.allInfo[i]['ralationshipID'] == data.id) {
                     this.allInfo[i]['instance'] = []
