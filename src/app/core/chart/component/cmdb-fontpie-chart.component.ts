@@ -108,7 +108,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
             },
             tooltip: {
                 trigger: 'item',
-                formatter: "{a} <br/>{b} : {c} ({d}%)",
+                formatter: "{b} : {c} ({d}%)",
                 position: function (point: any, params: any, dom: any, rectv: any, size: any) {
                     // 固定在顶部
                     return [point[0], '50%'];
@@ -140,7 +140,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
             calculable: 0,
             series: [
                 {
-                    name: "",
+                    // name: "",
                     type: 'pie',
                     radius: '55%',
                     center: this.pData.length > 10 ? (this.pData.length > 14 ? ['80%', '50%']: ['60%', '50%']): ['50%', '50%'],

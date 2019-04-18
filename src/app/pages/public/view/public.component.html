@@ -24,7 +24,7 @@
       <li class="outer-li" *ngFor='let res of result'>
         <h4>
           <a href="javascript:;" (click)='showDetail(res)'>
-            <span *ngIf='res.name2!==""' [innerHTML]='res.name2 | html'></span>
+            <span *ngIf="res['名称']!==''" [innerHTML]="res['名称']| html"></span>
             ——
             <span [innerHTML]='res.moduleName | html'></span>
           </a>
