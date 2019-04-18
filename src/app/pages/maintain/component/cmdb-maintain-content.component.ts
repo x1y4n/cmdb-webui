@@ -405,6 +405,9 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
       if (data["code"] == "000000") {
         // alert(data.data)
         swal("操作成功", "", "success");
+        this.paramId =[];
+        this.selectAll =0;
+        this.currentPage =1;
         this.getGroupList(this.maintainGroupID);
       } else {
         swal("操作失败", data.message, "error");
