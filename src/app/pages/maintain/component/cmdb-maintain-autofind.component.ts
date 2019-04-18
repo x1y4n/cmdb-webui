@@ -123,7 +123,7 @@ export class CmdbMaintainAutofindComponent implements OnInit, OnChanges {
     delete: "删",
     update: "改"
   };
-  @ViewChild('pages') pageComponent: any
+  @ViewChild("pages") pageComponent: any;
 
   ngOnChanges() {}
 
@@ -209,41 +209,16 @@ export class CmdbMaintainAutofindComponent implements OnInit, OnChanges {
     });
   }
   pageChanged(event: any) {
-    let curthis =this;
+    let curthis = this;
     let curp = curthis.currentPage;
-    if (curthis.paramId.length > 0) {
-      swal(
-        {
-          title: "翻页会清空本页勾选项",
-          text: "是否确定翻页？",
-          type: "warning",
-          showCancelButton: true,
-          confirmButtonClass: "btn-danger",
-          confirmButtonText: "确定",
-          cancelButtonText: "取消",
-          closeOnConfirm: true,
-          closeOnCancel: true
-        },
-        function(isConfirm: any) {
-          if (isConfirm) {
-            if (event == undefined) {
-              curthis.currentPage = 1;
-            } else {
-              curthis.currentPage = Number(event);
-            }
-            curthis.paramId = [];
-            curthis.selectAll = 0;
-            curthis.getData();
-          } else {
-            curthis.currentPage = curp;
-            curthis.pageComponent.currPage = curp;
-          }
-        }
-      );
-    }else{
+    if (event == undefined) {
+      curthis.currentPage = 1;
+    } else {
       curthis.currentPage = Number(event);
-      curthis.getData();
     }
+    curthis.paramId = [];
+    curthis.selectAll = 0;
+    curthis.getData();
 
     // console.log("event:", event)
   }
@@ -333,6 +308,9 @@ export class CmdbMaintainAutofindComponent implements OnInit, OnChanges {
         if (num == 1) {
           swal("确认成功", "请继续操作", "success");
         }
+        this.currentPage = 1;
+        this.paramId = [];
+        this.selectAll = 0;
         this.getFindList();
       } else {
         // toastr["error"](data['message'], "维护组管理")

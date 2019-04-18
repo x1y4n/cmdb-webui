@@ -121,7 +121,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
                 y: 'bottom',
                 data: this.aData,
             },
-            color: ['#037FD6', '#F38A7C', '#E066FF', '#C0FF3E', '#7EC0EE'],
+            color: ['#037FD6', '#F38A7C', '#E066FF', '#C0FF3E', '#7EC0EE','#fd403a', '#fe8204', '#fcf101', '#2cbf33', '#c2bd26'],
 
             toolbox: {
                 showTitle: 0,
@@ -140,7 +140,7 @@ export class CmdbFontPieChartComponent implements OnInit, AfterViewInit, OnChang
             calculable: 0,
             series: [
                 {
-                    name: '自动发现统计',
+                    name: "",
                     type: 'pie',
                     radius: '55%',
                     center: this.pData.length > 10 ? (this.pData.length > 14 ? ['80%', '50%']: ['60%', '50%']): ['50%', '50%'],

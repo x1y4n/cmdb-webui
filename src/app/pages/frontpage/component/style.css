@@ -1,69 +1,83 @@
 .divShadow {
-    box-shadow: 2px 2px 4px 0 rgba(0, 0, 0, 0.10);
-    /*margin-right: 8px;margin-bottom: 24px;*/
-    background-color: #ffffff
+  box-shadow: 2px 2px 4px 0 rgba(0, 0, 0, 0.1);
+  /*margin-right: 8px;margin-bottom: 24px;*/
+  background-color: #ffffff;
 }
 
 .module-main {
-    padding: 0px;
-    margin-right: 0px
+  padding: 0px;
+  margin-right: 0px;
 }
 
 th {
-    text-align: center;
+  text-align: center;
 }
 
 .td-width {
-    max-width: 140px;
-    text-align: center;
-    word-break: keep-all;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  max-width: 140px;
+  text-align: center;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+.detail {
+  padding: 10px 30px;
+  height: 100%;
+  width: 100%;
+  font-size: 17px;
+  color: white;
+}
+.detail span {
+  display: inline-block;
+  width: 40%;
+  height: 100%;
+  vertical-align: middle;
+  padding-top: 5px;
+}
 .td-width2 {
-    max-width: 87px;
-    text-align: center;
-    word-break: keep-all;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  max-width: 87px;
+  text-align: center;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .table-body {
-    position: relative;
-    top: 38px;
-    height: 84%;
-    overflow-y: auto;
+  position: relative;
+  top: 38px;
+  height: 84%;
+  overflow-y: auto;
 }
 
 .left-content {
-    margin-left: 235px;
-    height: 100%;
-    width: 85%;
+  margin-left: 235px;
+  height: 100%;
+  width: 85%;
 }
 
-#mainM li a{
-    cursor: pointer;
-    list-style: none;
-    padding: 8px 6px;
-    border: 1px solid #eee;
-    text-align: left;
-    display: block;
-    color: #666;
-    text-decoration: none
+#mainM li a {
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 6px;
+  border: 1px solid #eee;
+  text-align: left;
+  display: block;
+  color: #666;
+  text-decoration: none;
 }
 
 #mainM li a:hover {
-    background-color: rgba(0, 119, 210, 0.16);
-    font-weight: bold;
-    box-shadow: 0px 0px 1px #0077D2;
-    text-decoration: none
+  background-color: rgba(0, 119, 210, 0.16);
+  font-weight: bold;
+  box-shadow: 0px 0px 1px #0077d2;
+  text-decoration: none;
 }
 
 .selMainLi {
-    background-color: rgba(0, 119, 210, 0.4);
-    font-weight: bold;
-    box-shadow: 0px 0px 1px #0077D2;
+  background-color: rgba(0, 119, 210, 0.4);
+  font-weight: bold;
+  box-shadow: 0px 0px 1px #0077d2;
 }

@@ -197,15 +197,15 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     this.getActiveGroup();
   }
 
-//   ngOnChanges() {
+  //   ngOnChanges() {
 
-//     this.getActiveGroup();
-//   }
+  //     this.getActiveGroup();
+  //   }
 
   selectedMaintainGroup(event: any) {
-      this.currentPage = 1;
-      this.selectAll = 0;
-      this.paramId = [];
+    this.currentPage = 1;
+    this.selectAll = 0;
+    this.paramId = [];
     if (event == -999) {
       // this.chooseTitle = "全部"
       this.groupID = event;
@@ -228,46 +228,17 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     if (this.currentPage != event) {
       let curthis = this;
       let curp = curthis.currentPage;
-      if (curthis.paramId.length > 0) {
-        swal(
-          {
-            title: "翻页会清空本页勾选项",
-            text: "是否确定翻页？",
-            type: "warning",
-            showCancelButton: true,
-            confirmButtonClass: "btn-danger",
-            confirmButtonText: "确定",
-            cancelButtonText: "取消",
-            closeOnConfirm: true,
-            closeOnCancel: true
-          },
-          function(isConfirm: any) {
-            if (isConfirm) {
-              if (event == undefined) {
-                curthis.currentPage = 1;
-              } else {
-                curthis.currentPage = Number(event);
-              }
-              curthis.paramId = [];
-              curthis.selectAll = 0;
-              if (curthis.selected == 2) {
-                curthis.getGroupList(curthis.maintainGroupID);
-              } else {
-                curthis.getActiveList();
-              }
-            } else {
-              curthis.currentPage = curp;
-              curthis.pageComponent.currPage = curp;
-            }
-          }
-        );
+      if (event == undefined) {
+        curthis.currentPage = 1;
       } else {
         curthis.currentPage = Number(event);
-        if (curthis.selected == 2) {
-          curthis.getGroupList(curthis.maintainGroupID);
-        } else {
-          curthis.getActiveList();
-        }
+      }
+      curthis.paramId = [];
+      curthis.selectAll = 0;
+      if (curthis.selected == 2) {
+        curthis.getGroupList(curthis.maintainGroupID);
+      } else {
+        curthis.getActiveList();
       }
     }
   }
@@ -661,7 +632,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
   revokeInstanceList(bool: boolean) {
     this.isRevokeList = bool;
     this.currentPage = 1;
-    this.paramId =[];
+    this.paramId = [];
     this.selectAll = 0;
 
     if (bool) {
