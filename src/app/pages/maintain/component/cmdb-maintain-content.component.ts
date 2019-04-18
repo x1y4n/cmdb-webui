@@ -376,7 +376,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
           swal("操作成功", "", "success");
           this.paramId = [];
           this.selectAll = 0;
-          this.currentPage =1;
+          this.currentPage = 1;
           this.getGroupList(this.maintainGroupID);
         } else {
           swal("操作失败", data.message, "error");
@@ -397,7 +397,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
   }
 
   listID: any;
-  disAgree(str: string, id: any) {
+  disAgree(str: string, id: any, isReset: boolean) {
     let url = "maintainGroup/reviewConfig.do";
     let param =
       "configReviewedID=" + this.listID + "&agree=0&description=" + str;
@@ -405,9 +405,9 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
       if (data["code"] == "000000") {
         // alert(data.data)
         swal("操作成功", "", "success");
-        this.paramId =[];
-        this.selectAll =0;
-        this.currentPage =1;
+        this.currentPage = 1;
+        this.paramId = [];
+        this.selectAll = 0;
         this.getGroupList(this.maintainGroupID);
       } else {
         swal("操作失败", data.message, "error");
@@ -614,9 +614,9 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
       if (data["code"] == "000000") {
         swal("操作成功", "", "success");
-        this.paramId =[];
-        this.selectAll =0;
-        this.currentPage =1;
+        this.paramId = [];
+        this.selectAll = 0;
+        this.currentPage = 1;
         this.chooseActive(3);
       } else {
         swal("操作失败", data.message, "error");
@@ -656,9 +656,9 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
       if (data["code"] == "000000") {
         toastr["success"](data["message"], "维护组管理");
-        this.paramId =[];
-        this.selectAll =0;
-        this.currentPage =1;
+        this.paramId = [];
+        this.selectAll = 0;
+        this.currentPage = 1;
         this.revokeInstanceList(false);
       } else {
         toastr["error"](data["message"], "维护组管理");
