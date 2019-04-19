@@ -272,6 +272,16 @@
             </div>
           </div>
         </div>
+        <div class="row" style="margin-bottom:10px;">
+          <div class="col-md-3 modal-text">自动发现审核：</div>
+          <div class="col-md-9" style="padding:0;">
+            <div class="checkbox-normal">
+              <div>
+                <input type="checkbox" [(ngModel)]="AutofindReviewed" checked="AutofindReviewed" />
+              </div>
+            </div>
+          </div>
+        </div>
         <!-- <div class="row" style="margin-bottom:10px;">
 					<div class="col-md-3 modal-text">通知订阅：</div>
 					<div class="col-md-9"  style="padding:0;"> -->
@@ -295,12 +305,6 @@
                 <input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed" (click)="refreshMultiSelect(2)" />
               </div>
               <div style="font-size: 12px;">实例变更审核</div>
-            </div>
-            <div class="checkbox-normal">
-              <div>
-                <input type="checkbox" [(ngModel)]="AutofindReviewed" checked="AutofindReviewed" (click)="refreshMultiSelect(3)" />
-              </div>
-              <div style="font-size: 12px;">自动发现审核</div>
             </div>
           </div>
         </div>
@@ -384,7 +388,16 @@
             </div>
           </div>
         </div>
-        
+        <div class="row" style="margin-bottom:10px;">
+          <div class="col-md-3 modal-text">自动发现审核</div>
+          <div class="col-md-9" style="padding:0;">
+            <div class="checkbox-normal">
+              <div>
+                <input type="checkbox" [(ngModel)]="AutofindReviewed" checked="AutofindReviewed" />
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="row" style="margin-bottom:10px;" (click)="getGroupMemberList()">
           <div class="col-md-3 modal-text">是否审核：</div>
           <div class="col-md-9" style="padding:0;">
@@ -399,12 +412,6 @@
                 <input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed" (click)="refreshMultiSelect(2)" />
               </div>
               <div style="font-size: 12px;">实例变更审核</div>
-            </div>
-            <div class="checkbox-normal">
-              <div>
-                <input type="checkbox" [(ngModel)]="AutofindReviewed" checked="AutofindReviewed" (click)="refreshMultiSelect(3)" />
-              </div>
-              <div style="font-size: 12px;">自动发现审核</div>
             </div>
           </div>
         </div>

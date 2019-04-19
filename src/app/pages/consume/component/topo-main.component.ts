@@ -978,7 +978,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.currentPage = 1;
         this.topoGraphSelected = null;
         if (this.selected == 2) {
-            this.intoConumeList(this.thisGroupID, 1)
+            this.intoConumeList(this.thisGroupID, 1, 1)
         } else {
             this.currentLable = [];
             console.log("cancelSaveTopo");
@@ -1124,8 +1124,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
 
     thisGroupID: number;
-    intoConumeList(id: number, count: number) {
-
+    intoConumeList(id: number, topocount: number, cuscount: number ) {
+        let count = this.selectedtopoType == 0 ? topocount : cuscount;
         if (count !== 0) {
             this.loadingList = 0;
             this.whichSel = 2;

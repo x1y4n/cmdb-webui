@@ -539,7 +539,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
 
     //刷新多选框
     refreshMultiSelect(index: number) {
-        if ((!this.newCIReviewed && !this.AutofindReviewed && this.cIChangeReviewed && index == 2) || (!this.newCIReviewed && this.AutofindReviewed && !this.cIChangeReviewed && index == 3) || (this.newCIReviewed && !this.AutofindReviewed && !this.cIChangeReviewed && index == 1) || (!this.newCIReviewed && !this.AutofindReviewed && !this.cIChangeReviewed && index == 0)) {
+        if ((!this.newCIReviewed && this.cIChangeReviewed && index == 2) || (this.newCIReviewed && !this.cIChangeReviewed && index == 1) || (!this.newCIReviewed && !this.cIChangeReviewed && index == 0)) {
             $("#reviewerDiv").css("display", "none");
             $("#reviewerDiv1").css("display", "none");
         } else {

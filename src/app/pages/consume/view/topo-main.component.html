@@ -95,7 +95,8 @@
                     </div>
 
                     <!-- <span [style.borderLeftColor]="bgColor[i]" [style.borderTopColor]="bgColor[i]" style="width:0;height:0;position:absolute;border-left:12px solid;border-top:12px solid;border-right:12px solid transparent;border-bottom:12px solid transparent;" ></span> -->
-                    <div style=" height:98px;" (click)="intoConumeList(key.maintainGroupID, key.consumeGraphCount)">
+                    <div style=" height:98px;"
+                      (click)="intoConumeList(key.maintainGroupID, key.topoConsumeGraphCount,key.cusConsumeGraphCount)">
                       <div class="col-md-12 group-pic-box" style="height:100%;">
                         <div class="group-pic-box" style="display: flex;justify-content: center;align-items: center;">
                           <img src="../../../../assets/img/group_8.png">
@@ -457,8 +458,10 @@
                   {{cabinetDetails.name}}
                 </span>
 
-                <div *ngFor="let cabinetDetail of cabinetDetails.cabinetDetailList,let i =index" (click)="showPreModal(cabinetDetail,cabinetDetails,j+1)"
-                  class="{{'col-md-6 '+'cabinetListBoxContent ' + cabinetDetail.className}}"  [style.backgroundColor]="cabinetDetail.isPre && cabinetDetail.name != '空' ? '#fef2f5' : '#F2F9FE'">
+                <div *ngFor="let cabinetDetail of cabinetDetails.cabinetDetailList,let i =index"
+                  (click)="showPreModal(cabinetDetail,cabinetDetails,j+1)"
+                  class="{{'col-md-6 '+'cabinetListBoxContent ' + cabinetDetail.className}}"
+                  [style.backgroundColor]="cabinetDetail.isPre && cabinetDetail.name != '空' ? '#fef2f5' : '#F2F9FE'">
                   <div class="cabinetListBox" style="height:20px;margin: 0;line-height: 20px;">
                     <div style="justify-content: flex-start; display: flex;align-items: center;width: 100%;">
                       <span>
@@ -466,9 +469,8 @@
                           {{cabinetDetail.id}}
                         </a>
                       </span>
-                      <p style="padding-left: 5px;margin:0;white-space: nowrap;width: 100%" >
-                        <a class="cname" href="void:0" 
-                          [title]="cabinetDetail.name" >
+                      <p style="padding-left: 5px;margin:0;white-space: nowrap;width: 100%">
+                        <a class="cname" href="void:0" [title]="cabinetDetail.name">
                           {{cabinetDetail.name}}
                         </a>
                       </p>
@@ -626,7 +628,8 @@
           U数：
         </span>
         <div style="display:inline-block">
-          <select name="U数" lay-verify="required" [(ngModel)]='preUshu' style="width: 220px;height: 34px;" [disabled]="!isnew">
+          <select name="U数" lay-verify="required" [(ngModel)]='preUshu' style="width: 220px;height: 34px;"
+            [disabled]="!isnew">
             <option value="1">1</option>
             <option value="2" [disabled]="firstU > 41 || !ushu2">2</option>
             <option value="4" [disabled]="firstU > 39 || !ushu4">4</option>
@@ -635,7 +638,7 @@
       </div>
       <div style="margin-top: 20px">
         <span class="input-inline input-left-span" name="机柜坐标" style="width: 90px">
-          机柜坐标: 
+          机柜坐标:
         </span>
         <span>U{{firstU}} {{preUshu == "1" ? '' : getFinalU() }}</span>
       </div>

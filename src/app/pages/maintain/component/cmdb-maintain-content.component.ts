@@ -11,7 +11,6 @@ import {
 import { CmdbService } from "../../../core/service/cmdb-service.service";
 // import {trigger, state, style, animate, transition } from '@angular/animations';
 declare let toastr: any;
-declare let swal: any;
 declare let $: any;
 
 @Injectable()
@@ -357,7 +356,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
   }
 
   //单行同意和拒绝按钮
-  ifAgree(agree: number, id: any) {
+  ifAgree(agree: number, id: any, isSingle: boolean) {
     if (this.instanceList.length == 0) {
       toastr["warning"]("当前没有实例", "提示：");
       return;
@@ -373,13 +372,15 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
       param = "configReviewedID=" + id.toString() + "&agree=" + agree;
       this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
         if (data["code"] == "000000") {
-          swal("操作成功", "", "success");
+          toastr["success"]('已同意', '待审批实例');
+          if(!isSingle ||(isSingle && this.instanceList.length == 1)){   
+            this.currentPage = 1;
+          }
           this.paramId = [];
           this.selectAll = 0;
-          this.currentPage = 1;
           this.getGroupList(this.maintainGroupID);
         } else {
-          swal("操作失败", data.message, "error");
+          toastr["error"](data.message, '待审批实例');
         }
       });
     } else {
@@ -397,20 +398,22 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
   }
 
   listID: any;
-  disAgree(str: string, id: any, isReset: boolean) {
+  disAgree(str: string, id: any, isSingle: boolean) {
     let url = "maintainGroup/reviewConfig.do";
     let param =
       "configReviewedID=" + this.listID + "&agree=0&description=" + str;
     this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
       if (data["code"] == "000000") {
         // alert(data.data)
-        swal("操作成功", "", "success");
-        this.currentPage = 1;
+        toastr["success"]('已拒绝', '待审批实例');
+        if(!isSingle ||(isSingle && this.instanceList.length == 1)){   
+          this.currentPage = 1;
+        }
         this.paramId = [];
         this.selectAll = 0;
         this.getGroupList(this.maintainGroupID);
       } else {
-        swal("操作失败", data.message, "error");
+        toastr["error"](data.message, '待审批实例');
       }
     });
   }
@@ -585,10 +588,10 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
 
     this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
       if (data["code"] == "000000") {
-        swal("操作成功", "", "success");
+        toastr["success"]("已同意", "待审批实例");
         this.chooseActive(3);
       } else {
-        swal("操作失败", data.message, "error");
+        toastr["error"](data.message, "待审批实例");
       }
     });
   }
@@ -613,13 +616,13 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
 
     this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
       if (data["code"] == "000000") {
-        swal("操作成功", "", "success");
+        toastr["success"]("已拒绝", "待审批实例");
         this.paramId = [];
         this.selectAll = 0;
         this.currentPage = 1;
         this.chooseActive(3);
       } else {
-        swal("操作失败", data.message, "error");
+        toastr["error"](data.message, "待审批实例");
       }
     });
   }
@@ -650,15 +653,17 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     }
   }
 
-  revokeInstance(revokeID: any) {
+  revokeInstance(revokeID: any,isSingle:boolean) {
     let url = "maintainGroup/revokeConfig.do";
     let param = "configReviewedID=" + revokeID + "&decription='已撤销该实例'";
     this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
       if (data["code"] == "000000") {
-        toastr["success"](data["message"], "维护组管理");
+        toastr["success"]("已撤回", "维护组管理");
+        if(!isSingle ||(isSingle && this.instanceList.length == 1)){   
+          this.currentPage = 1;
+        }
         this.paramId = [];
         this.selectAll = 0;
-        this.currentPage = 1;
         this.revokeInstanceList(false);
       } else {
         toastr["error"](data["message"], "维护组管理");
@@ -667,7 +672,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
   }
 
   mulRevokeInstance(mulID: string) {
-    this.revokeInstance(mulID);
+    this.revokeInstance(mulID,false);
     $("#myModal").modal("show");
   }
 }

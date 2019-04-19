@@ -12,8 +12,8 @@
         <div [class]="!isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'"  (click)="revokeInstanceList(false)">撤回</div>
       <!-- </div> -->
       <div class="pull-right" style="margin-top:10px;margin-right:2%;">
-        <button *ngIf="isRevokeList" class="pass-btn" (click)="ifAgree(1,paramId)">同意</button>
-        <button *ngIf="isRevokeList" class="delete-btn" (click)="ifAgree(0,paramId)" type="button">拒绝</button>
+        <button *ngIf="isRevokeList" class="pass-btn" (click)="ifAgree(1,paramId,false)">同意</button>
+        <button *ngIf="isRevokeList" class="delete-btn" (click)="ifAgree(0,paramId,false)" type="button">拒绝</button>
         <button *ngIf="!isRevokeList" class="delete-btn" (click)="mulRevokeInstance(paramId)" type="button" >撤回</button>
         <div *ngIf="selected==2 && isRevokeList" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
           <div class="modal-dialog" role="document">
@@ -28,7 +28,7 @@
               </div>
               <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
-                <button type="button" class="btn btn-primary"  data-dismiss="modal" (click)="disAgree(reason, paramId)">提交</button>
+                <button type="button" class="btn btn-primary"  data-dismiss="modal" (click)="disAgree(reason, paramId,false)">提交</button>
               </div>
             </div>
           </div>
@@ -76,13 +76,13 @@
             <td style="text-align: center;" title="{{item.userName}}">{{item.userName}}</td>
             <td style="text-align: center;" title="{{item.time}}">{{item.time}}</td>
             <td *ngIf="!isRevokeList" style="text-align: center; color:var(--bule-style)">
-              <a href="javascript:;" (click)="revokeInstance(item.configReviewedID)">撤回</a>
+              <a href="javascript:;" (click)="revokeInstance(item.configReviewedID,true)">撤回</a>
             </td>
             <td *ngIf="isRevokeList" style="text-align: center; color:var(--bule-style)">
-              <a href="javascript:;" (click)="ifAgree(1,item.configReviewedID)">同意</a>
+              <a href="javascript:;" (click)="ifAgree(1,item.configReviewedID,true)">同意</a>
               <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-sm">Small modal</button> -->
               <span style="padding: 0 3px">|</span>
-              <span  type="button"  style="color:#337ab7;cursor:pointer;" (click)="ifAgree(0,item.configReviewedID,i)">拒绝</span>
+              <span  type="button"  style="color:#337ab7;cursor:pointer;" (click)="ifAgree(0,item.configReviewedID,true)">拒绝</span>
               <!-- Modal -->
               <div *ngIf="reject==i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                 <div class="modal-dialog" role="document">
@@ -97,7 +97,7 @@
                     </div>
                     <div class="modal-footer">
                       <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
-                      <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="disAgree(reason, item.configReviewedID)">提交</button>
+                      <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="disAgree(reason, item.configReviewedID,true)">提交</button>
                     </div>
                   </div>
                 </div>
