@@ -230,14 +230,14 @@ export class CmdbMaintainTableComponent implements OnInit {
     getStyle(name: string) {
         if (name === '名称') {
             return {
-                'max-width': 'fit-content'
+                'max-width': '200px'
             }
         } 
-        // else {
-        //     return {
-        //         'max-width': '100px'
-        //     }
-        // }
+        else {
+            return {
+                'max-width': '100px'
+            }
+        }
     }
 
     //查询当前维护组对应模型下的所有实例数据

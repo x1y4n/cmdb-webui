@@ -1,8 +1,8 @@
-<div style="height:100%;background-color:#fff;">
+<div style="height:90%;background-color:#fff;overflow: auto">
   <div style="height: 60px;padding: 15px 24px 0 24px;border-bottom: 1px solid #ccc;">
     <!-- <button class="high-search Word">高级搜索</button> -->
     <div style="width:100%; ">
-      <group-select style="float:left" [groupList]="groupList" [sign]="sign"
+      <group-select style="float:left;width: 10%" [groupList]="groupList" [sign]="sign"
         (selectedMaintainGroup)="selectedMaintainGroup($event)"></group-select>
       <input type="text" class="input-control" [(ngModel)]="keyWord" (keyup.enter)="searchData()"
         placeholder="请输入实例名称关键字" style="font-size:12px;float: left;margin-left: 10px;">
@@ -11,14 +11,14 @@
       </button>
       <div [class]="isAutoList?'b-sel-opt active-sel': 'b-sel-opt'" style="margin-left: 40px"
         (click)="revokeInstanceList(true)">已发现</div>
-      <div [class]="!isAutoList?'b-sel-opt active-sel': 'b-sel-opt'" (click)="revokeInstanceList(false)">需审核</div>
+      <div [class]="!isAutoList?'b-sel-opt active-sel': 'b-sel-opt'" (click)="revokeInstanceList(false)">需确认</div>
       <div *ngIf="!isAutoList" style="float:right;padding-top: 5px;">
         <button class="pass-btn" (click)="comfirmClo(1)">同意</button>
         <button class="delete-btn" (click)="comfirmClo(0)" type="button">拒绝</button>
       </div>
     </div>
   </div>
-  <table class="table table-hover" style="table-layout:fixed;overflow:auto;margin-top: 10px">
+  <table class="table table-hover" style="table-layout:fixed;overflow:auto;margin-top: 10px;    background-color: #fff;">
     <thead>
       <tr style="background-color:#f9f9f9">
         <th *ngIf="!isAutoList" style="text-align: center; width:5%">
@@ -76,7 +76,7 @@
                 <a href="javascript:;" class="pull-left auto-find-instance-name"
                   style="height:100%;display:block;color:white;font-size:12px;line-height:44px;padding-left:24px;">{{item.instanceName}}</a>
               </div>
-              <div style="overflow:auto">
+              <div style="overflow:auto;height: 310px;">
                 <table class="table table-hover table-content" style="margin:0;">
                   <thead>
                     <tr>

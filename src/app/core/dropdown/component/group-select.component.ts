@@ -57,6 +57,6 @@ export class groupSelectComponent implements OnChanges, OnInit {
     }
 
     ngOnInit() {
-        this.chooseTitle = "按照维护组进行筛选";
+        this.chooseTitle = "按维护组筛选";
     }
 }
