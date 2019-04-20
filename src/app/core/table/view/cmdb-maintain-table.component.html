@@ -160,7 +160,7 @@
           <th style="width: 135px;">操作</th>
         </tr>
       </thead>
-      <tbody class="tbody-table">
+      <tbody class="tbody-table" *ngIf="selectedData">
         <tr *ngIf='showSel'>
           <td style="min-width:64px">
             <button type="button" class="new-btn" (click)='select()'> 查询 </button>
