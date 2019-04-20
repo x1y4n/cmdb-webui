@@ -208,7 +208,7 @@
   </div>
   <div *ngIf="isDetail" style="float:left;width:80%;height:87%;margin-top: 10px; margin-left:-10px; background-color: #ffffff">
     <cmdb-maintain-table (changeMaintainGroupIDed)="changeMaintainGroupIDed($event)" (reMoveInstance)="reMoveInstance($event)"
-      [selected]="selected" [maintainGroupID]='maintainGroupID' [isAdmin]="isAdmin" [isGroupMember]='isGroupMember' [tabInfo]='tabInfos'
+      [selected]="selected" [maintainGroupID]='this.selected == 0 ?maintainGroupID:maintainGroupString' [isAdmin]="isAdmin" [isGroupMember]='isGroupMember' [tabInfo]='tabInfos'
       [isUseable]='isUseable' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>
   </div>
 </div>

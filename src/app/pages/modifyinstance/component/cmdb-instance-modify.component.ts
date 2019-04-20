@@ -244,7 +244,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.editModuleIns = data['data']['resultSet'][0];
-                this.oldeditModuleIns = JSON.parse(JSON.stringify(data['data']['resultSet'][0]))
+                this.oldeditModuleIns = JSON.parse(JSON.stringify(data['data']['resultSet'][0]));
+                this.maintainGroupID = data['data']['resultSet'][0].MaintainGroupID;
             }
         })
     }
