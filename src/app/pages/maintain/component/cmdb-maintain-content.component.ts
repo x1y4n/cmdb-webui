@@ -9,6 +9,7 @@ import {
   ViewChild
 } from "@angular/core";
 import { CmdbService } from "../../../core/service/cmdb-service.service";
+import { NumericDictionary } from "lodash";
 // import {trigger, state, style, animate, transition } from '@angular/animations';
 declare let toastr: any;
 declare let $: any;
@@ -385,7 +386,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
       });
     } else {
       if (this.instanceList.length > 0) {
-        $("#myModal").modal("show");
+        $("#myModal1").modal("show");
       }
       if (typeof id !== "number") {
         this.listID = id.toString();
@@ -464,7 +465,6 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
   getChooseList(id?: any, name?: string) {
     this.displayList = false;
     this.currentPage = 1;
-
     if (this.selected == 2) {
       if (id == -999) {
         //todo 存在bug, 待解决
@@ -640,9 +640,9 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     }
   }
 
-  revokeInstanceList(bool: boolean) {
+  revokeInstanceList(bool: boolean,curp:number) {
     this.isRevokeList = bool;
-    this.currentPage = 1;
+    this.currentPage = curp;
     this.paramId = [];
     this.selectAll = 0;
 
@@ -664,7 +664,7 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
         }
         this.paramId = [];
         this.selectAll = 0;
-        this.revokeInstanceList(false);
+        this.revokeInstanceList(false,this.currentPage);
       } else {
         toastr["error"](data["message"], "维护组管理");
       }

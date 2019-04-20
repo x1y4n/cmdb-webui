@@ -8,8 +8,8 @@
 
       <group-select [groupList]="groupList" [chooseTitle]="chooseTitle" (selectedMaintainGroup)="selectedMaintainGroup($event)"></group-select>
       <!-- <div style="height: 28px;border:1px solid #ccc;width:60px;"> -->
-        <div  [class]="isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'" style="margin-left: 40px" (click)="revokeInstanceList(true)">审批</div>
-        <div [class]="!isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'"  (click)="revokeInstanceList(false)">撤回</div>
+        <div  [class]="isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'" style="margin-left: 40px" (click)="revokeInstanceList(true,1)">审批</div>
+        <div [class]="!isRevokeList?'b-sel-opt active-sel': 'b-sel-opt'"  (click)="revokeInstanceList(false,1)">撤回</div>
       <!-- </div> -->
       <div class="pull-right" style="margin-top:10px;margin-right:2%;">
         <button *ngIf="isRevokeList" class="pass-btn" (click)="ifAgree(1,paramId,false)">同意</button>
@@ -84,7 +84,7 @@
               <span style="padding: 0 3px">|</span>
               <span  type="button"  style="color:#337ab7;cursor:pointer;" (click)="ifAgree(0,item.configReviewedID,true)">拒绝</span>
               <!-- Modal -->
-              <div *ngIf="reject==i" class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+              <div *ngIf="reject==i" class="modal fade" id="myModal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                 <div class="modal-dialog" role="document">
                   <div class="modal-content">
                     <div class="modal-header" style="background-color: rgb(58, 110, 255); height: 50px;">
