@@ -68,12 +68,12 @@
   </div>
 
 
-  <div *ngIf="!isDetail && selected == 0" class="left-nav col-md-2" style="height:100%;width:14.5%;background-color:#fff;position:fixed;margin-top:110px;">
+  <div *ngIf="!isDetail && (selected == 0||selected == 1)" class="left-nav col-md-2" style="height:100%;width:14.5%;background-color:#fff;position:fixed;margin-top:110px;">
     <div style="margin-bottom:20px;font-size:14px;color:rgba(0,0,0,0.80);border-left:2px solid #0077D2;text-indent:5px;font-weight:500;padding-left:6px;margin-top:16px;">维护管理</div>
     <jstree (treeSelNodeID)='getUserInOrg($event)' [treeData]="treeData" [treeChange]='treeChange' (treeSelNode)='getTreeSelNode($event)'></jstree>
   </div>
   
-  <div *ngIf="!isDetail && selected == 0" class="col-md-10 maintaingroup-scrollbar" style="width:101%; margin-left:17%; clear:both; overflow-y: auto !important;"
+  <div *ngIf="!isDetail && (selected == 0||selected == 1)" class="col-md-10 maintaingroup-scrollbar" style="width:101%; margin-left:17%; clear:both; overflow-y: auto !important;"
     [style.height.px]="pageHeight-100">
     <div *ngIf="!loadingList" style="width:92%;height:100%;position:absolute;text-align:center;">
       <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
