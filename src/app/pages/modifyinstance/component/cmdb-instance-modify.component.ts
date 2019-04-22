@@ -465,8 +465,10 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
 
     //获取selTable选中数据
     getRelaData(data: any,attrid:any) {
+        
         if (data.data.length > 0) {
-            if(attrid != null){
+            
+            if(attrid != null && this.isEdit){
                 for(let i of this.data){
                     if(i.attributesID == attrid){
                         this.editModuleIns[i.attributesName] = data.data[0]['名称'];
@@ -488,7 +490,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 this.allInfo[k]['instance'].push(obj)
             }
         } else {
-            if(attrid != null){
+            
+            if(attrid != null && this.isEdit){
                 for(let i of this.data){
                     if(i.attributesID == attrid){
                         this.editModuleIns[i.attributesName] = "";
