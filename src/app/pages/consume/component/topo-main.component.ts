@@ -299,6 +299,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 // ngthis.topoGraphs =null;
                 this.openLayerLoad()
                 setTimeout(() => {
+                    layer.close(ngthis.layerindex);
+                }, 5000)
+                setTimeout(() => {
                     ngthis.getMachineRoom()
                 }, 200)
                 if ($(".topo-pic-box").length > 0) {
@@ -486,6 +489,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.cabinetList = [];;
         let self = this
         this.openLayerLoad()
+        setTimeout(() => {
+            layer.close(self.layerindex);
+        }, 5000)
         setTimeout(() => {
             self.getCabinelist(subData)
         }, 100)
@@ -1387,6 +1393,9 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
         this.openLayerLoad()
         setTimeout(() => {
+            layer.close(this.layerindex);
+        }, 5000)
+        setTimeout(() => {
             this.toggleShow2(index, cabinet)
         }, 100)
 
@@ -1549,7 +1558,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
 
             } else {
-                toastr["error"]('预分配失败', "机柜预分配");
+                toastr["error"](data['message'], "机柜预分配");
                 layer.close(self.preLayer);
             }
         })

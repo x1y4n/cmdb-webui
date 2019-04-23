@@ -156,7 +156,7 @@
               </tr>
               <tr [draggable]="draggable" (drag)='dragRela(i)' (drop)='dropRela(i)' (dragover)='dragoverRela(i)'
                 style="cursor:move" *ngFor='let data of relaData;let i = index'>
-                <td> {{data.selectedModuleLevel}} </td>
+                <td> {{i+1}} </td>
                 <td> {{data.selectedModule}} </td>
                 <td> {{data.ralationshipModule}} </td>
                 <td> {{data.ralationshipLevelName}} </td>
