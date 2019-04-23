@@ -155,6 +155,8 @@ export class CmdbTableComponent implements OnInit {
             this.data = []
             this.mainMDiv = false
             this.selmtID = []
+            this.relationshipModule = "999999"
+            this.relationID.emit("999999")
             this.selFilter['name'] = ''
             // this.anySelect.emit(false)
             this.getModuleRalationshipList()

@@ -587,6 +587,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 "level": '',
                 "moduleID": ''
             }]
+            this.relaKeyword =''
+            this.relationshipModule = "999999"
+            this.relationID.emit("999999")
+            this.ralationshipID = "999999"
             this.isOninit = 2
             this.moduleInstance = []
             this.newModInsFlag = 1

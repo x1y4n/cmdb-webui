@@ -185,15 +185,14 @@
           <td *ngFor='let name of selName' [ngStyle]="getStyle(name)" [title]='name=="标签"?this.data[i][name]:row[name]'>
             <ng-container *ngIf='name=="标签"'>
               <div *ngFor='let label of row[name]'
-                style="float: left;height:16px; background: #2D7AFF; margin: 2px; padding: 0 4px 0 4px; border-radius: 8px !important;">
+                style="float: left;height:16px; background: #2D7AFF; margin: 2px; padding: 0 4px 0 4px; border-radius: 8px !important;max-width: 120px;">
                 <span
-                  style="float: left; height:16px; line-height:16px; text-align:center; font-size: 12px; -webkit-transform: scale(0.84,0.84); transform: scale(0.84,0.84); color: #FFFFFF; letter-spacing: 0.17px;">{{label['labelName']}}</span>
+                  style="width: 100%;overflow: hidden;text-overflow: ellipsis;float: left; height:16px; line-height:16px; text-align:center; font-size: 12px; -webkit-transform: scale(0.84,0.84); transform: scale(0.84,0.84); color: #FFFFFF; letter-spacing: 0.17px;">{{label['labelName']}}</span>
               </div>
               <img *ngIf="showLableButtonIndex==i && (isGroupMember || isAdmin)" style="zoom:30%;"
-                  (click)="changeLable(row[name],i)" src="../../../../../src/assets/img/lm/biaoqianbijian.png">
-              <img *ngIf="showLableButtonIndex!=i" style="zoom:30%;"
-                  src="../../../../../src/assets/img/lm/kongbai.png">
-              <div >
+                (click)="changeLable(row[name],i)" src="../../../../../src/assets/img/lm/biaoqianbijian.png">
+              <img *ngIf="showLableButtonIndex!=i" style="zoom:30%;" src="../../../../../src/assets/img/lm/kongbai.png">
+              <div>
                 <div *ngIf='showChangeLabelDiv==i' [style.marginTop.px]='-16-tableScrollTop'
                   style="position: fixed !important; z-index:10001;">
                   <div style="height: 18px; margin-left:-12px; margin-top: -16px;">
@@ -421,13 +420,14 @@
     <div style="width:100%;height:100%;">
       <cmdb-instance-modify [isTopoViewInstance]="modal.isTopoViewInstance" [isEdit]="modal.isEdit"
         [maintainGroupID]="modal.maintainGroupID" [selectedInstanceID]="modal.modalId" [tabInfos]="modal.tabInfo"
-        (closeModal)="closeEditModal($event,modal)" (backToTopoView)="backTopo($event,modal)" (clickIns)="editInstance(3,$event)"></cmdb-instance-modify>
+        (closeModal)="closeEditModal($event,modal)" (backToTopoView)="backTopo($event,modal)"
+        (clickIns)="editInstance(3,$event)"></cmdb-instance-modify>
     </div>
   </div>
 </ng-container>
 <!--模型实例拓扑-->
-<div  class="modal fade" id="moduleInstanceTopology" tabindex="-1" role="dialog"
-  aria-labelledby="myModalLabel" aria-hidden="true">
+<div class="modal fade" id="moduleInstanceTopology" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+  aria-hidden="true">
   <div class="modal-dialog" style="height:80%; width:70%; margin:5% 15% 5% 15%;padding:0;">
     <div class="modal-content" style="height: 100%;">
 

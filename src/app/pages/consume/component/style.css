@@ -430,7 +430,7 @@ li.nav-bg a.active{
    -o-border-radius:4px !important ;
 }
 .label-full a {
-    color:#FF5500;
+    color:#484646;
 }
 .label-full  {
     border: 2px solid #3AA1FF;
@@ -439,63 +439,33 @@ li.nav-bg a.active{
     color: #008000eb
        
 }
-.label-continuity2-2 a {
-    color:black
+.label-continuity2-2 a, .label-continuity2-1 a {
+    color:#FF5500
 }
-.label-continuity2-1 a {
-    color:black
+.label-continuity4-1 a, .label-continuity4-2 a, .label-continuity4-3 a, .label-continuity4-4 a {
+    color:#af685a;
 }
-.label-continuity2-2 .cname {
+.label-continuity6-6 a, .label-continuity6-5 a, .label-continuity6-4 a, .label-continuity6-3 a, .label-continuity6-2 a, .label-continuity6-1 a {
+    color:#fb00ff;
+}
+.label-continuity2-2 .cname, .label-continuity4-4 .cname, .label-continuity4-3 .cname, .label-continuity4-2 .cname{
     display: none;
 }
-.label-continuity4-4 .cname{
-   display: none;
-}
-.label-continuity4-2 .cname{
+.label-continuity6-6 .cname, .label-continuity6-5 .cname, .label-continuity6-4 .cname, .label-continuity6-3 .cname, .label-continuity6-2 .cname{
     display: none;
 }
-
-.label-continuity4-3 .cname {
-    display: none;
-}
-.label-continuity4-1 a{
-    color:mediumblue;
-}
-.label-continuity4-2 a {
-    color:mediumblue
-}
-
-.label-continuity4-3 a {
-    color:mediumblue
-}
-
-.label-continuity4-4 a {
-    color:mediumblue
-}
-.label-continuity2-1 {
+.label-continuity2-1, .label-continuity4-1, .label-continuity6-1 {
     border: 2px solid #3AA1FF;
     border-top: none;   
 }
-.label-continuity2-2 {
+.label-continuity2-2, .label-continuity4-4, .label-continuity6-6 {
     border: 2px solid #3AA1FF;
     border-bottom: none;
 }
-.label-continuity4-1 {
-    border: 2px solid #3AA1FF;
-    border-top: none;   
-}
-.label-continuity4-2 {
+
+.label-continuity4-2, .label-continuity4-3, .label-continuity6-2,.label-continuity6-3,.label-continuity6-4,.label-continuity6-5  {
     border: 2px solid #3AA1FF;
     border-top: none;  
-    border-bottom: none;
-}
-.label-continuity4-3 {
-    border: 2px solid #3AA1FF;
-    border-top: none;  
-    border-bottom: none;
-}
-.label-continuity4-4 { 
-    border: 2px solid #3AA1FF;
     border-bottom: none;
 }
 
@@ -571,5 +541,39 @@ li.nav-bg a.active{
     outline: 0;
     transition: all .3s;
     box-sizing: border-box;
+}
+
+.page-sidebar .page-sidebar-menu>li:hover>a {
+    background-color: rgba(231, 231, 231, 0.75);
+    color: #637185;
+}
+
+.nav-top-font {
+    color: rgba(0, 0, 0, 0.50);
+    letter-spacing: 0.29px;
+    border-left: 2px solid #0077D2;
+    text-indent: 5px;
+    font-weight: 500;
+    font-size: 12px;
+    padding-left: 8px;
+    margin-left: 10px;
+    margin-top: 16px;
+    margin-bottom: 18px;
+}
+
+.input-group-addon{
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    color: #555;
+    text-align: center;
+    background-color: #eee;
+    /* border: 1px solid #ccc; */
+    border-radius: 4px;
+}
+
+.selectLi {
+    background-color: rgba(208, 208, 208, 0.25);
 }
 
