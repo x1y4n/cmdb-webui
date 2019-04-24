@@ -385,8 +385,10 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
         }
       });
     } else {
-      if (this.instanceList.length > 0) {
+      if (isSingle) {
         $("#myModal1").modal("show");
+      }else{
+        $("#myAllRevokeModal").modal("show");
       }
       if (typeof id !== "number") {
         this.listID = id.toString();
@@ -672,7 +674,14 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
   }
 
   mulRevokeInstance(mulID: string) {
+    if (this.instanceList.length == 0) {
+      toastr["warning"]("当前没有实例", "提示：");
+      return;
+    }
+    if (mulID == "") {
+      toastr["warning"]("请选择实例", "提示");
+      return;
+    }
     this.revokeInstance(mulID,false);
-    $("#myModal").modal("show");
   }
 }

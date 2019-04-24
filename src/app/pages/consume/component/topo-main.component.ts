@@ -124,7 +124,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     ReportViewData: Array<any> = [
         { name: '设备出入库', type: 'Device_in_and_out' },
         { name: '综合查询', type: 'comprehensiveSerach' },
-        // { name: '空白率查询', type: 'blankRateSerach' },
+        { name: '空白率查询', type: 'blankRateSerach' },
         // {name:'设备到期时查询',type:'Equipment_expires'},
         // {name:'设备健康状态',type:'Equipment_health_status'},
         // {name:'核对查询',type:'Check_query'}
@@ -1450,81 +1450,94 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     // 预分配部分
     showPreModal(cabinetDetail: any, list: any, index: any) {
-        if(cabinetDetail.className =="label-continuity2-2" || cabinetDetail.className =="label-continuity4-2" || cabinetDetail.className =="label-continuity6-2"){
-            this.firstU = (Number(cabinetDetail.id) - 1).toString();
-        }else if(cabinetDetail.className =="label-continuity4-3" || cabinetDetail.className =="label-continuity6-3"){
-            this.firstU = (Number(cabinetDetail.id) - 2).toString();
-        }else if(cabinetDetail.className =="label-continuity4-4" || cabinetDetail.className =="label-continuity6-4"){
-            this.firstU = (Number(cabinetDetail.id) - 3).toString();
-        }else if(cabinetDetail.className =="label-continuity6-5"){
-            this.firstU = (Number(cabinetDetail.id) - 4).toString();
-        }else if(cabinetDetail.className =="label-continuity6-6"){
-            this.firstU = (Number(cabinetDetail.id) - 5).toString();
-        }else{
-            this.firstU = cabinetDetail.id;
-        }
-        this.ushu2 = true;
-        this.ushu4 = true;
-        this.ushu6 = true;
-        this.preUshu = cabinetDetail.ushu
-        this.preModalId = list.moduleID;
-        this.preinsId = list.instanceID;
-        this.preName = cabinetDetail.name;
-        this.delName = cabinetDetail.name;
-        this.preIndex = index;
-        
-        this.titleName = list.name;
-        this.isnew = cabinetDetail.name == "空";
-        this.curList = list;
-        let tempCDList = list['cabinetDetailList'];
-        if (cabinetDetail.isPre) {
-            // 展示预分配窗口
-
-            for (let temp of tempCDList) {
-                if ((Number(temp.id) == Number(cabinetDetail.id) + 1) && (temp.name != "空")) {
-                    setTimeout(() => {
-                        this.ushu2 = false;
-                    }, 100);
-
-                }
-                for(let i=1; i<4;i++){
-                    if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空") ) {
-                        setTimeout(() => {
-                            this.ushu4 = false;
-                        }, 100);
-    
-                    } 
-                }
-                for(let i=1; i<6;i++){
-                    if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空") ) {
-                        setTimeout(() => {
-                            this.ushu6 = false;
-                        }, 100);
-    
-                    } 
-                }
-            }
-            setTimeout(() => {
-                this.preLayer = layer.open({
-                    type: 1,
-                    title: "预分配 " + list.name + " U" + cabinetDetail.id,
-                    content: $('#preModal'),
-                    area: ['450px', '300px'],
-                    shade: 0,
-                    maxmin: false,
-                    moveOut: true,
-                    offset: 'auto',
-                    zIndex: layer.zIndex,
-                    success: function (layero: any) {
-                        layer.setTop(layero);
-                    },
-                    end: function () {
-                        $('#preModal').css({ display: 'none' })
+        $.ajax({
+            type: 'POST',
+            async: true,
+            xhrFields: { withCredentials: true },
+            url: config.webServer + 'authorityRole/checkUserIsPreUAllocationAdmin.do',
+            data: '',
+            success: function (data: any) {
+                if(data.data){
+                    if(cabinetDetail.className =="label-continuity2-2" || cabinetDetail.className =="label-continuity4-2" || cabinetDetail.className =="label-continuity6-2"){
+                        this.firstU = (Number(cabinetDetail.id) - 1).toString();
+                    }else if(cabinetDetail.className =="label-continuity4-3" || cabinetDetail.className =="label-continuity6-3"){
+                        this.firstU = (Number(cabinetDetail.id) - 2).toString();
+                    }else if(cabinetDetail.className =="label-continuity4-4" || cabinetDetail.className =="label-continuity6-4"){
+                        this.firstU = (Number(cabinetDetail.id) - 3).toString();
+                    }else if(cabinetDetail.className =="label-continuity6-5"){
+                        this.firstU = (Number(cabinetDetail.id) - 4).toString();
+                    }else if(cabinetDetail.className =="label-continuity6-6"){
+                        this.firstU = (Number(cabinetDetail.id) - 5).toString();
+                    }else{
+                        this.firstU = cabinetDetail.id;
                     }
-                });
-            }, 500);
-        }
-
+                    this.ushu2 = true;
+                    this.ushu4 = true;
+                    this.ushu6 = true;
+                    this.preUshu = cabinetDetail.ushu
+                    this.preModalId = list.moduleID;
+                    this.preinsId = list.instanceID;
+                    this.preName = cabinetDetail.name;
+                    this.delName = cabinetDetail.name;
+                    this.preIndex = index;
+                    
+                    this.titleName = list.name;
+                    this.isnew = cabinetDetail.name == "空";
+                    this.curList = list;
+                    let tempCDList = list['cabinetDetailList'];
+                    if (cabinetDetail.isPre) {
+                        // 展示预分配窗口
+            
+                        for (let temp of tempCDList) {
+                            if ((Number(temp.id) == Number(cabinetDetail.id) + 1) && (temp.name != "空")) {
+                                setTimeout(() => {
+                                    this.ushu2 = false;
+                                }, 100);
+            
+                            }
+                            for(let i=1; i<4;i++){
+                                if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空") ) {
+                                    setTimeout(() => {
+                                        this.ushu4 = false;
+                                    }, 100);
+                
+                                } 
+                            }
+                            for(let i=1; i<6;i++){
+                                if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空") ) {
+                                    setTimeout(() => {
+                                        this.ushu6 = false;
+                                    }, 100);
+                
+                                } 
+                            }
+                        }
+                        setTimeout(() => {
+                            this.preLayer = layer.open({
+                                type: 1,
+                                title: "预分配 " + list.name + " U" + cabinetDetail.id,
+                                content: $('#preModal'),
+                                area: ['450px', '300px'],
+                                shade: 0,
+                                maxmin: false,
+                                moveOut: true,
+                                offset: 'auto',
+                                zIndex: layer.zIndex,
+                                success: function (layero: any) {
+                                    layer.setTop(layero);
+                                },
+                                end: function () {
+                                    $('#preModal').css({ display: 'none' })
+                                }
+                            });
+                        }, 500);
+                    }
+                }else{
+                    toastr["error"]('没有权限', "机柜预分配");
+                }
+            },
+            dataType: 'json'
+        });
     }
     addPreModal() {
         let self = this;

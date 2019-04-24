@@ -10,12 +10,13 @@ import { HttpModule } from '@angular/http';
 import { referRelationshipComponent } from './component/refer-relationship.component';
 import { reModuleName } from './rename.pipe'
 import { relationTree } from './component/relation-tree.component'
-import { reportTableView} from './component/reportTableView';
+import { reportTableView} from './component/reportTableView.component';
+import { CmdbChartModule } from '../../core/chart/cmdb-chart.module';
 
 // import { DragDirective } from './drag.directive';
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, ZorkTopoModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, ZorkTopoModule,CmdbChartModule],
     exports: [TopoMainComponent, referRelationshipComponent, relationTree,reportTableView],
     // declarations: [TopoMainComponent, referRelationshipComponent, reModuleName, relationTree, DragDirective],
     declarations: [TopoMainComponent, referRelationshipComponent, reModuleName, relationTree,reportTableView],

@@ -1,4 +1,4 @@
-import { reModuleName } from "./../rename.pipe";
+import { reModuleName } from "../rename.pipe";
 import {
   Component,
   OnInit,
@@ -22,12 +22,14 @@ import { Serializer } from "@angular/compiler";
 import { forEach } from "@angular/router/src/utils/collection";
 import { jsonParse } from "../../maintain/cmdb-JSONparse.pipe";
 import { timeInterval } from "rxjs/operator/timeInterval";
+import { CmdbWaterMarkComponent } from '../../../core/chart/component/cmdb-watermark.component'
 
 declare var $: any;
 declare var config: any;
 declare var toastr: any;
 declare var swal: any;
 declare var laydate: any;
+declare var layer: any;
 
 @Component({
   selector: "report-tableView",
@@ -72,15 +74,14 @@ export class reportTableView implements OnInit {
   totalPage: number = 0;
   totalNumber: number = 0;
   selectPage: number = 1;
-  totalPage2: number = 0;
-  totalNumber2: number = 0;
   selectPage2: number = 1;
   blackrateList: Array<any> = [];
-  instanceName :string ='';
+  instanceName: string = "";
   instanceID: number = -1;
   pageSize: number = 14;
-  keyword: string ='';
+  keyword: string = "";
   blackSubsys: Array<any> = [];
+  wait:any;
   @Output()
   back = new EventEmitter<string>();
   comprehensiveArray: Array<any> = [
@@ -102,6 +103,7 @@ export class reportTableView implements OnInit {
     this.loadingList = "loadingSuccess";
     this.pageHeight = document.documentElement.clientHeight - 280;
     this.detailRelationListArrayShow = [];
+    this.getSubsysBlack();
   }
   ngAfterViewInit() {
     if (this.type == "Device_in_and_out") {
@@ -124,50 +126,78 @@ export class reportTableView implements OnInit {
       type: "POST",
       xhrFields: { withCredentials: true },
       url: config.webServer + "instance/queryInstance.do?moduleID=108",
-      data: {pageSize:'10',pageNum:this.selectPage2,keyword:this.keyword},
+      data: {
+        pageSize: "10",
+        pageNum: this.selectPage2,
+        keyword: this.keyword
+      },
       success: function(data: any) {
         if (data.code == "000000") {
           self.blackSubsys = data.data.resultSet;
-          self.totalNumber2 = data.data.rowCount;
-          self.totalPage2 = data.data.pageCount;
         }
       },
       dataType: "json"
     });
   }
-  searchModel(key:any){
-      this.keyword = key;
-      this.selectPage2 = 1;
-      this.getSubsysBlack();
- }
-  pageChange2(val: number) {
-    this.selectPage2 = val;
+  getMoreSubsysBlack() {
+    // 加载更多
+    let self = this;
+    self.selectPage2 = self.selectPage2 + 1;
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "instance/queryInstance.do?moduleID=108",
+      data: {
+        pageSize: "10",
+        pageNum: self.selectPage2,
+        keyword: self.keyword
+      },
+      success: function(data: any) {
+        if (data.code == "000000") {
+           self.blackSubsys = self.blackSubsys.concat(data.data.resultSet);
+        }
+      },
+      dataType: "json"
+    });
+  }
+  searchModel(key: any) {
+    this.keyword = key;
+    this.selectPage2 = 1;
     this.getSubsysBlack();
   }
-  getBlackRate(id:any) {
+  getBlackRate(id: any) {
     //空白率
     let self = this;
     self.instanceID = id;
+    self.wait = layer.open({
+      type: 3,
+      time: 5000,
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+          layer.setTop(layero);
+      },
+  });
     $.ajax({
       type: "POST",
       xhrFields: { withCredentials: true },
       url: config.webServer + "consumeGraph/queryBlankRateByAppSubSystem.do",
-      data: {instanceID :id},
+      data: { instanceID: id },
       success: function(data: any) {
         if (data.code == "000000") {
+          layer.close(self.wait);
           let tempList = [];
-          for(let i in data.data){
-            this.instanceName = i;
-            for(let j in data.data[i]){
+          for (let i in data.data) {
+            self.instanceName = i;
+            for (let j in data.data[i]) {
               let name = j;
               let blist = [];
-              for(let t in data.data[i][j]){
-                blist.push({'name':t,'blackrate':data.data[i][j][t]});
+              for (let t in data.data[i][j]) {
+                blist.push({ name: t, blackrate: data.data[i][j][t] });
               }
-              
+              tempList.push({ name: name, brlist: blist });
             }
           }
-            this.blackrateList = data.data;
+          self.blackrateList = tempList;
         }
       },
       dataType: "json"

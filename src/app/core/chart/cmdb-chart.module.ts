@@ -7,12 +7,13 @@ import { CmdbFontPieChartComponent } from './component/cmdb-fontpie-chart.compon
 import { CmdbService } from '../service/cmdb-service.service';
 import { CmdbLineComponent } from './component/cmdb-line-chart.component'
 import { CmdbDashboardComponent } from './component/cmdb-dashboard.component'
+import { CmdbWaterMarkComponent} from './component/cmdb-watermark.component'
 
 @NgModule({
     imports: [CommonModule],
-    declarations: [CmdbGuageComponent, CmdbPieChartComponent, CmdbFullPieChartComponent, CmdbFontPieChartComponent,CmdbLineComponent, CmdbDashboardComponent],
+    declarations: [CmdbGuageComponent, CmdbPieChartComponent, CmdbFullPieChartComponent, CmdbFontPieChartComponent,CmdbLineComponent, CmdbDashboardComponent, CmdbWaterMarkComponent],
     providers: [CmdbService],
-    exports: [CmdbGuageComponent, CmdbPieChartComponent, CmdbFullPieChartComponent,CmdbFontPieChartComponent, CmdbLineComponent, CmdbDashboardComponent]
+    exports: [CmdbGuageComponent, CmdbPieChartComponent, CmdbFullPieChartComponent,CmdbFontPieChartComponent, CmdbLineComponent, CmdbDashboardComponent, CmdbWaterMarkComponent]
 })
 export class CmdbChartModule {
 
