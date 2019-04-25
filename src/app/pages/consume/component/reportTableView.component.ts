@@ -185,6 +185,12 @@ export class reportTableView implements OnInit {
       success: function(data: any) {
         if (data.code == "000000") {
           layer.close(self.wait);
+          if(JSON.stringify(data.data) == "{}"){
+            self.instanceName = '';
+            self.blackrateList = [];
+            toastr["warning"]("没有数据");
+            return
+          }
           let tempList = [];
           for (let i in data.data) {
             self.instanceName = i;

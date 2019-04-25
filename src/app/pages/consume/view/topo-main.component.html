@@ -650,7 +650,7 @@
       (click)="addPreModal()">保存</button>
     <button style="width: 90px;height: 30px;border: 1px solid #C9C9C9;background-color: #fff;color: #555;"
       (click)="closePreModal()">退出</button>
-    <button [disabled]="isnew" style="width: 90px;height: 30px;border: none;background-color: #FF5722;color: white;"
+    <button *ngIf="!isnew" style="width: 90px;height: 30px;border: none;background-color: #FF5722;color: white;"
       (click)="deletePreModal()">删除</button>
   </div>
 </div>

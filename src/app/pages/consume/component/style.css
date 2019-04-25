@@ -98,6 +98,11 @@ p{
   color: white!important;
 }
 
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background-color: #F5F5F5;
+}
 .reminder-info{
     display:block;
     width:100%;

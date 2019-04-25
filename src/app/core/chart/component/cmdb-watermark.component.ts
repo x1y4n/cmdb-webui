@@ -31,7 +31,6 @@ export class CmdbWaterMarkComponent implements OnInit, AfterViewInit {
   @Input()
   datas: Array<any> = [];
 
-
   constructor(private CmdbService: CmdbService) {}
 
   ngAfterViewInit() {
@@ -87,11 +86,11 @@ export class CmdbWaterMarkComponent implements OnInit, AfterViewInit {
           splitLine: {
             show: false
           },
-          axisLabel: {  
-            show: true,  
-            interval: 'auto',  
-            formatter: '{value} %'  
-          },  
+          axisLabel: {
+            show: true,
+            interval: "auto",
+            formatter: "{value} %"
+          }
         }
       ],
       yAxis: [
@@ -113,10 +112,17 @@ export class CmdbWaterMarkComponent implements OnInit, AfterViewInit {
           stack: "chart",
           label: {
             normal: {
-              position: 'insideTopRight',
+              position: "insideTopLeft",
               show: true,
-              formatter: '{c}%',
-              color: '#fff',
+              formatter: "{c}%",
+              textStyle: {
+                color: "black"
+              }
+            }
+          },
+          itemStyle: {
+            normal: {
+              color: "#3a88ff"
             }
           },
           data: finaldata
@@ -142,6 +148,16 @@ export class CmdbWaterMarkComponent implements OnInit, AfterViewInit {
     //     }
     // })
     curThis.myChart.setOption(this.option);
+
+    let autoHeight = legend.length * 30 + 50;
+    curThis.myChart.getDom().style.height = autoHeight + "px";
+    curThis.myChart.getDom().childNodes[0].style.height = autoHeight + "px";
+    curThis.myChart
+      .getDom()
+      .childNodes[0].childNodes[0].setAttribute("height", autoHeight);
+    curThis.myChart.getDom().childNodes[0].childNodes[0].style.height =
+      autoHeight + "px";
+    curThis.myChart.resize();
     this.initFinished = true;
   }
 
@@ -156,8 +172,8 @@ export class CmdbWaterMarkComponent implements OnInit, AfterViewInit {
         // 这里处理页面变化时的操作
         curThis.myChart.resize();
       });
-    this.CmdbService.getSize().subscribe(size => {
-      this.myChart.resize();
+    curThis.CmdbService.getSize().subscribe(size => {
+      curThis.myChart.resize();
     });
   }
 

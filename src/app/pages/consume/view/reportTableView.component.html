@@ -32,27 +32,24 @@
   <div class="col-md-12" style="margin-top:20px" *ngIf="type=='blankRateSerach'">
     <div class="col-md-3" style="margin-top: -10px;">
       <div class="page-sidebar-wrapper">
-        <div class="page-sidebar" [style.height.px]="pageHeight"
-          style="width:98%; margin-bottom:20px;margin-right:0;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;background-color:#ffffff;min-height: 500px">
+        <div class="page-sidebar" [style.height.px]="pageHeight + 70"
+          style="width:98%; margin-bottom:20px;margin-right:0;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;background-color:#ffffff;">
           <div class="nav-top-font"> 应用子系统 </div>
-          <ul class="page-sidebar-menu" style="height: 89%;overflow-y:  auto;">
-            <li class="sidebar-search-wrapper" style="position:absolute;">
-              <form>
-                <div class="input-group input-group-sm"
-                  style="border:none;width:90%;margin-left: 10px;">
-                  <input maxlength="10" #text type="text" (keyup)='searchModel(text.value)'
-                    class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
-                    placeholder="请输入应用子系统名称" />
-                  <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
-                    <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
-                  </span>
-                </div>
-              </form>
-            </li>
-
+          <form>
+            <div class="input-group input-group-sm"
+              style="border:none;width:90%;margin-left: 10px;">
+              <input maxlength="10" #text type="text" (keyup.enter)='searchModel(text.value)'
+                class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
+                placeholder="请输入应用子系统名称" />
+              <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
+                <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
+              </span>
+            </div>
+          </form>
+          <ul class="page-sidebar-menu" style="height: 85%;overflow-y:  auto;">
             <li *ngFor="let tab of blackSubsys;" class="nav-item">
-              <a class="nav-link nav-toggle" style="border-top:none" (click)=' getBlackRate(tab.ID)'
-                [ngClass]="{'selectLi':tab.ID == instanceID}">
+              <a class="nav-link nav-toggle" style="border-top:none;overflow: hidden;text-overflow: ellipsis;height: 39px;white-space: nowrap;" (click)=' getBlackRate(tab.ID)'
+                [ngClass]="{'selectLi':tab.ID == instanceID}" [title]="tab['名称']">
                 <span class="title">{{tab['名称']}}</span>
               </a>
             </li>
@@ -70,7 +67,7 @@
     <div class="col-md-9" style="margin-top: 10px;">
       <div style="padding-left: 10px;font-family: PingFang-SC-Medium;font-size: 20px;color: #000000;">当前应用子系统：
         {{instanceName}}</div>
-      <div *ngFor="let br of blackrateList" style="height:600px;overflow-y: auto;width: 50%;float: left;">
+      <div *ngFor="let br of blackrateList" [style.height.px]="pageHeight"  style="overflow-y: auto;width: 50%;float: left;">
         <cmdb-watermark-chart [title]="br.name" [datas]="br.brlist"></cmdb-watermark-chart>
       </div>
 

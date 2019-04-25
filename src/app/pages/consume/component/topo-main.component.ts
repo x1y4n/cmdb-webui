@@ -1450,6 +1450,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     // 预分配部分
     showPreModal(cabinetDetail: any, list: any, index: any) {
+        let self = this;
         $.ajax({
             type: 'POST',
             async: true,
@@ -1459,61 +1460,55 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             success: function (data: any) {
                 if(data.data){
                     if(cabinetDetail.className =="label-continuity2-2" || cabinetDetail.className =="label-continuity4-2" || cabinetDetail.className =="label-continuity6-2"){
-                        this.firstU = (Number(cabinetDetail.id) - 1).toString();
+                        self.firstU = (Number(cabinetDetail.id) - 1).toString();
                     }else if(cabinetDetail.className =="label-continuity4-3" || cabinetDetail.className =="label-continuity6-3"){
-                        this.firstU = (Number(cabinetDetail.id) - 2).toString();
+                        self.firstU = (Number(cabinetDetail.id) - 2).toString();
                     }else if(cabinetDetail.className =="label-continuity4-4" || cabinetDetail.className =="label-continuity6-4"){
-                        this.firstU = (Number(cabinetDetail.id) - 3).toString();
+                        self.firstU = (Number(cabinetDetail.id) - 3).toString();
                     }else if(cabinetDetail.className =="label-continuity6-5"){
-                        this.firstU = (Number(cabinetDetail.id) - 4).toString();
+                        self.firstU = (Number(cabinetDetail.id) - 4).toString();
                     }else if(cabinetDetail.className =="label-continuity6-6"){
-                        this.firstU = (Number(cabinetDetail.id) - 5).toString();
+                        self.firstU = (Number(cabinetDetail.id) - 5).toString();
                     }else{
-                        this.firstU = cabinetDetail.id;
+                        self.firstU = cabinetDetail.id;
                     }
-                    this.ushu2 = true;
-                    this.ushu4 = true;
-                    this.ushu6 = true;
-                    this.preUshu = cabinetDetail.ushu
-                    this.preModalId = list.moduleID;
-                    this.preinsId = list.instanceID;
-                    this.preName = cabinetDetail.name;
-                    this.delName = cabinetDetail.name;
-                    this.preIndex = index;
+                    self.ushu2 = true;
+                    self.ushu4 = true;
+                    self.ushu6 = true;
+                    self.preUshu = cabinetDetail.ushu
+                    self.preModalId = list.moduleID;
+                    self.preinsId = list.instanceID;
+                    self.preName = cabinetDetail.name;
+                    self.delName = cabinetDetail.name;
+                    self.preIndex = index;
                     
-                    this.titleName = list.name;
-                    this.isnew = cabinetDetail.name == "空";
-                    this.curList = list;
+                    self.titleName = list.name;
+                    self.isnew = cabinetDetail.name == "空";
+                    self.curList = list;
                     let tempCDList = list['cabinetDetailList'];
                     if (cabinetDetail.isPre) {
                         // 展示预分配窗口
             
                         for (let temp of tempCDList) {
                             if ((Number(temp.id) == Number(cabinetDetail.id) + 1) && (temp.name != "空")) {
-                                setTimeout(() => {
-                                    this.ushu2 = false;
-                                }, 100);
+                                    self.ushu2 = false;
             
                             }
                             for(let i=1; i<4;i++){
                                 if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空") ) {
-                                    setTimeout(() => {
-                                        this.ushu4 = false;
-                                    }, 100);
+                                        self.ushu4 = false;
                 
                                 } 
                             }
                             for(let i=1; i<6;i++){
                                 if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空") ) {
-                                    setTimeout(() => {
-                                        this.ushu6 = false;
-                                    }, 100);
+                                        self.ushu6 = false;
                 
                                 } 
                             }
                         }
                         setTimeout(() => {
-                            this.preLayer = layer.open({
+                            self.preLayer = layer.open({
                                 type: 1,
                                 title: "预分配 " + list.name + " U" + cabinetDetail.id,
                                 content: $('#preModal'),
