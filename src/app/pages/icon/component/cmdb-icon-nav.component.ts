@@ -194,6 +194,7 @@ export class CmdbIconNavComponent implements OnInit {
     newIconName() {
         this.name = ''
         this.editID = ''
+        $('#newIconGounp').modal('show');
     }
 
     //编辑组名

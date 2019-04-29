@@ -4,7 +4,7 @@
         <div style="height: 95%;overflow-y:  auto;">
             <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="padding-top: 20px;list-style: none">
                 <li class="sidebar-search-wrapper">
-                    <button data-toggle="modal" href="#newIconGounp" (click)="newIconName()" type="button" style="margin:15px" class="new-btn">
+                    <button  (click)="newIconName()" style="margin:15px" class="new-btn">
                         新建组 </button>
                     <div class="cleanfix"></div>
                     <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
@@ -31,7 +31,7 @@
 </div>
 
 <!--新建图标组-->
-<div class="modal fade" tabindex="-1" role="basic" aria-hidden="true" id="newIconGounp">
+<div  class="modal fade" id="newIconGounp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="width:70%;position:  relative;top: 100px;left:  100px;">
             <div class="modal-header" style="color:#ffffff;background-color:#0077D2; height: 50px;">
