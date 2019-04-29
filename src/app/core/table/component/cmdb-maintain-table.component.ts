@@ -265,7 +265,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                     this.selectedData = []
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
-                    this.selectPage = data['data'].pageNum
+                    // this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
                     if (data.data.resultSet.length == 0) {
                         this.exlName = ""

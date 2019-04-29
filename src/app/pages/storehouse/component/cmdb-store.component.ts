@@ -280,7 +280,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     }
                     this.curModuleName = data.data.resultSet[0].ModuleName
                     this.totalPage = data['data'].pageCount
-                    this.curPage = data['data'].pageNum
+                    // this.curPage = data['data'].pageNum
                     this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
                     this.loadingList = 1

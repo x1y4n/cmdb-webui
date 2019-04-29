@@ -2184,7 +2184,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.moduleInstance = data['data']['resultSet']
                 this.totalPage = data['data'].pageCount
                 this.totalNumber = data['data'].rowCount
-                this.curPage = data['data'].currPage
+                // this.curPage = data['data'].currPage
                 this.getInstanceCheckbox(data['data']['resultSet'])
             }
         })
