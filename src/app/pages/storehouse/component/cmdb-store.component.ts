@@ -195,7 +195,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     //分页
     pageChange(selectPage: any) {
-        let curP = this.curPage
+        let curP = this.selectPage
         let curThis = this
         if (curThis.anySelect) {
             swal({
@@ -220,9 +220,12 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                         curThis.anySelect = false
                         curThis.getData()
                     } else {
-                        curThis.curPage = curP
+                        setTimeout(() => {
+                                                    curThis.curPage = curP
                         curThis.selectPage = curP
                         curThis.pageComponent.currPage = curP
+                        }, 1);
+
                     }
                 });
         } else {
@@ -281,7 +284,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     this.curModuleName = data.data.resultSet[0].ModuleName
                     this.totalPage = data['data'].pageCount
                     // this.curPage = data['data'].pageNum
-                    this.selectPage = data['data'].pageNum
+                    // this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
                     this.loadingList = 1
                     for (let datas of data['data']['resultSet']) {
@@ -422,6 +425,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.keywords = keyChange
         this.selectPage = 1
         this.curPage = 1
+        this.pageComponent.currPage = 1
         this.loadingList = 0;
         this.getData()
     }

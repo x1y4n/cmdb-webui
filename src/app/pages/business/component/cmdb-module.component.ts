@@ -2053,7 +2053,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //模型CI页分页
     pageChange(selectPage: any) {
         let curThis = this
-        let curP = curThis.curPage
+        let curP = curThis.selectPage
         let flag = false
         for (let check of curThis.instanceCheckbox) {
             if (check.select) {
@@ -2083,9 +2083,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             }
                         }
                     } else {
-                        curThis.curPage = curP
-                        curThis.selectPage = curP
-                        curThis.pageComponent.currPage = curP
+                        setTimeout(() => {
+                            curThis.curPage = curP
+                            curThis.selectPage = curP
+                            curThis.pageComponent.currPage = curP
+                        }, 100);
+
                     }
                 });
         } else {
@@ -2130,13 +2133,24 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     // }
     //关键字搜索
     sinSelect() {
-        if (this.relaKeyword != '') {
-            this.selectPage = 1
-        }
-        if (this.relationshipModule == "999999") {
-            this.getmoduleInstance()
+        let self = this;
+
+            setTimeout(() => {
+                self.selectPage = 1
+                self.curPage = 1 
+                self.pageComponent.currPage = 1      
+                         if (self.relationshipModule == "999999") {
+            self.getmoduleInstance()
         } else {
-            this.sinSelectInstance()
+            self.sinSelectInstance()
+        }
+            }, 1);
+
+    
+        if (self.relationshipModule == "999999") {
+            self.getmoduleInstance()
+        } else {
+            self.sinSelectInstance()
         }
     }
 
@@ -2154,7 +2168,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.moduleInstance = data['data']['resultSet']
                 this.totalPage = data['data'].pageCount
                 this.totalNumber = data['data'].rowCount
-                this.curPage = data['data'].currPage
                 this.getInstanceCheckbox(data['data']['resultSet'])
 
             }
@@ -2171,24 +2184,26 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //获取模型CI数据表
     getmoduleInstance() {
-        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + this.selectPage
-        let param = 'keyword=' + this.relaKeyword
-        this.loadingList = 0
-        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+        let self = this;
+        console.log('swrsrw',self.selectPage);
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + self.selectPage
+        let param = 'keyword=' + self.relaKeyword
+        self.loadingList = 0
+        self.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 if (data.data.resultSet.length == 0) {
                     toastr["warning"]('无匹配CI信息', "提示：");
                 }
-                this.loadingList = 1
-                this.moduleInst = data['data']
-                this.moduleInstance = data['data']['resultSet']
-                this.totalPage = data['data'].pageCount
-                this.totalNumber = data['data'].rowCount
+                self.loadingList = 1
+                self.moduleInst = data['data']
+                self.moduleInstance = data['data']['resultSet']
+                self.totalPage = data['data'].pageCount
+                self.totalNumber = data['data'].rowCount
                 // this.curPage = data['data'].currPage
-                this.getInstanceCheckbox(data['data']['resultSet'])
+                self.getInstanceCheckbox(data['data']['resultSet'])
             }
         })
-        this.clickedNum = 10000;
+        self.clickedNum = 10000;
     }
     //查询CIinput为空
     sechIns(event: any) {
