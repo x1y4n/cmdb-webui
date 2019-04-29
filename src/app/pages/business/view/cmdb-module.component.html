@@ -217,7 +217,7 @@
                 <option [value]="item.ralationshipID" *ngFor="let item of relationshipModuleList">
                   关系-{{item.ralationshipModule}}</option>
               </select>
-              <input name="relaKeyword" [(ngModel)]='relaKeyword' (keyup)='sechIn($event)' type="text"
+              <input name="relaKeyword" [(ngModel)]='relaKeyword' (keyup.enter)='sechIn($event)' type="text"
                 class="form-control input-circle-left" (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2;    
                                 width: 50%;
                                 border-radius: 0!important;
