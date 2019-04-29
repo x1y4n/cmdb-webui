@@ -85,7 +85,7 @@
         (anySelect)='anySelect=$event' (relationID)="relationID($event)" [allRow]='allRow' [data]='data'
         [tabInfo]='tabInfos' (exportList)="exportList($event)"></cmdb-table>
       <zork-paging #pages [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage'
-        [currPage]='curPage' (change)='pageChange($event)'></zork-paging>
+        [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
     </div>
     <div class="container" *ngIf="exportLoading">
       <div class="mask-screen"></div>

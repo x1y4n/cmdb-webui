@@ -568,8 +568,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     //nav改变传递moduleID显示相应模型数据
     ngOnChanges() {
+        let self = this;
         if (this.tabInfos && this.tabInfos != undefined && this.tabInfos != '' || this.isRefresh) {
-            this.selectPage = 1
+            this.selectPage = 1            
             this.data = [{
                 "attributesGroupID": 0,
                 "attributesGroupName": '',
@@ -613,7 +614,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
             this.getModuleRale()
             this.getmoduleInstance()  // 获取ci实例内容
-            this.sinSelectInstance()
+            // this.sinSelectInstance()
             this.getAllModule()
             this.getAllRela()
             this.getAttrGroup()
@@ -766,7 +767,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //切换tab
     showOrNot(state: number) {
 
-        state == 1 ? this.showDatas() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : state == 3 ? (this.curPage = 1, this.showDatas(), this.showData(), this.getmoduleInstance()) : (this.showFloatTip = null, this.showOption = false, this.showReference = false)
+        state == 1 ? this.showDatas() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : state == 3 ? (this.curPage = 1,this.pageComponent.currPage = 1, this.showDatas(), this.showData(), this.getmoduleInstance()) : (this.showFloatTip = null, this.showOption = false, this.showReference = false)
         this.show = state
         this.upFile1 = false
         this.upFile2 = false
@@ -2175,17 +2176,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.clickedNum = 10000;
     }
 
-    sechIn(event: any) {
-        if (event.keyCode == '8' && this.relaKeyword == '') {
-            this.sinSelectInstance()
-        }
-    }
+    // sechIn(event: any) {
+    //     if (event.keyCode == '8' && this.relaKeyword == '') {
+    //         this.sinSelectInstance()
+    //     }
+    // }
 
 
     //获取模型CI数据表
     getmoduleInstance() {
         let self = this;
-        console.log('swrsrw',self.selectPage);
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=16&pageNum=' + self.selectPage
         let param = 'keyword=' + self.relaKeyword
         self.loadingList = 0
@@ -2204,12 +2204,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         })
         self.clickedNum = 10000;
-    }
-    //查询CIinput为空
-    sechIns(event: any) {
-        if (event.keyCode == '8' && this.relaKeyword == '') {
-            this.getmoduleInstance()
-        }
     }
 
     //模型CI复选框
@@ -2277,6 +2271,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             if (curP == 1) {
                                 //如果当前是第一页 页数仍传第一页
                                 curThis.curPage = 1
+                                curThis.pageComponent.currPage = 1
                                 // curThis.pageChange(1)
                                 curThis.selectPage = 1
                                 curThis.getmoduleInstance()
@@ -2786,6 +2781,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     $(`#${ind}`).css({ display: 'none' });
                     this.showDatas()
                     this.curPage = curP
+                    this.pageComponent.currPage = curP
                     if (this.relationshipModule == "999999") {
                         this.getmoduleInstance()
                     } else {
@@ -3008,11 +3004,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             $(`#${ind}`).css({ display: 'none' });
                             if (curP == 1) {
                                 curThis.curPage = 1
+                                curThis.pageComponent.currPage = 1 
                                 curThis.pageChange(1)
                                 curThis.selectPage = 1
                                 curThis.getmoduleInstance()
                             } else if (curThis.moduleInstance.length == 1) {
                                 curThis.curPage = curP - 1
+                                curThis.pageComponent.currPage = curP - 1
                                 curThis.pageChange(curP - 1)
                                 curThis.selectPage = curP - 1
                                 curThis.getmoduleInstance()

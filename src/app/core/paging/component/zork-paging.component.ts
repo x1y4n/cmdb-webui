@@ -126,6 +126,7 @@ export class ZorkPagingComponent implements OnInit, OnChanges {
         }
 
         let currChange: SimpleChange = changes['currPage'];
+        console.log('currChange',currChange);
         if (currChange != null && currChange.currentValue != undefined && currChange.currentValue != currChange.previousValue) {
             this.pageClick(currChange.currentValue);
             let curVal = currChange.currentValue;

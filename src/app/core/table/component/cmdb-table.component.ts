@@ -523,11 +523,11 @@ export class CmdbTableComponent implements OnInit {
 
     }
 
-    sechIns(event: any) {
-        if (event.keyCode == '8' && this.keywords == '') {
-            this.keyChange.emit(this.keywords)
-        }
-    }
+    // sechIns(event: any) {
+    //     if (event.keyCode == '8' && this.keywords == '') {
+    //         this.keyChange.emit(this.keywords)
+    //     }
+    // }
 
     rowInstanceID: number = -1000;
     showRelationAttr(info: any) {
