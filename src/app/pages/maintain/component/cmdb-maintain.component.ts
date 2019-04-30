@@ -148,7 +148,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
   delayShow: boolean = false;
 
   loadingList: number = 0;
-  userName = this.CmdbService.getUserName();
+  userName = this.CmdbService.getUserTrueName();
   isNewMaintainGroup: boolean = false;
   // currentList: any = [{id:0,name:'零零零'}]
   // currentList2: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'}]
