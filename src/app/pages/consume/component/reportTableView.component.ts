@@ -22,7 +22,7 @@ import { Serializer } from "@angular/compiler";
 import { forEach } from "@angular/router/src/utils/collection";
 import { jsonParse } from "../../maintain/cmdb-JSONparse.pipe";
 import { timeInterval } from "rxjs/operator/timeInterval";
-import { CmdbWaterMarkComponent } from '../../../core/chart/component/cmdb-watermark.component'
+import { CmdbWaterMarkComponent } from "../../../core/chart/component/cmdb-watermark.component";
 
 declare var $: any;
 declare var config: any;
@@ -78,10 +78,15 @@ export class reportTableView implements OnInit {
   blackrateList: Array<any> = [];
   instanceName: string = "";
   instanceID: number = -1;
+  modelID: number = -1;
+  modelName: string = "";
   pageSize: number = 14;
   keyword: string = "";
   blackSubsys: Array<any> = [];
-  wait:any;
+  blackmodel: Array<any> = [];
+  modelblackrateList: Array<any> = [];
+  wait: any;
+  kblselect: number = 1;
   @Output()
   back = new EventEmitter<string>();
   comprehensiveArray: Array<any> = [
@@ -104,6 +109,7 @@ export class reportTableView implements OnInit {
     this.pageHeight = document.documentElement.clientHeight - 280;
     this.detailRelationListArrayShow = [];
     this.getSubsysBlack();
+    this.getAllModel();
   }
   ngAfterViewInit() {
     if (this.type == "Device_in_and_out") {
@@ -118,6 +124,9 @@ export class reportTableView implements OnInit {
     // if(this.type=='comprehensiveSerach'){
     //     this.selectType=='Equipment_expires'
     // }
+  }
+  showOrNot(state: number) {
+    this.kblselect = state;
   }
   getSubsysBlack() {
     //空白率的应用子系统
@@ -139,6 +148,22 @@ export class reportTableView implements OnInit {
       dataType: "json"
     });
   }
+  getAllModel() {
+    //所有模型
+    let self = this;
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "module/getAllModuleList.do",
+      data: "",
+      success: function(data: any) {
+        if (data.code == "000000") {
+          self.blackmodel = data.data;
+        }
+      },
+      dataType: "json"
+    });
+  }
   getMoreSubsysBlack() {
     // 加载更多
     let self = this;
@@ -154,7 +179,7 @@ export class reportTableView implements OnInit {
       },
       success: function(data: any) {
         if (data.code == "000000") {
-           self.blackSubsys = self.blackSubsys.concat(data.data.resultSet);
+          self.blackSubsys = self.blackSubsys.concat(data.data.resultSet);
         }
       },
       dataType: "json"
@@ -165,18 +190,62 @@ export class reportTableView implements OnInit {
     this.selectPage2 = 1;
     this.getSubsysBlack();
   }
+  getBlackRateOfModule(id: any, name: any) {
+    //空白率
+    let self = this;
+    self.modelID = id;
+    self.modelName = name;
+    self.wait = layer.open({
+      type: 3,
+      time: 10000,
+      zIndex: layer.zIndex,
+      success: function(layero: any) {
+        layer.setTop(layero);
+      }
+    });
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "consumeGraph/queryBlankRateOfAllModule.do",
+      data: { moduleID: id },
+      success: function(data: any) {
+        if (data.code == "000000") {
+          layer.close(self.wait);
+          if (
+            JSON.stringify(data.data) == "{}" ||
+            JSON.stringify(data.data[name]) == "{}"
+          ) {
+            self.modelName = "";
+            self.modelblackrateList = [];
+            toastr["warning"]("没有数据");
+            return;
+          }
+
+          let tempList = [];
+          let blist = [];
+          for (let t in data.data[name]) {
+            blist.push({ name: t, blackrate: data.data[name][t] });
+          }
+          tempList.push({ name: name, brlist: blist });
+
+          self.modelblackrateList = tempList;
+        }
+      },
+      dataType: "json"
+    });
+  }
   getBlackRate(id: any) {
     //空白率
     let self = this;
     self.instanceID = id;
     self.wait = layer.open({
       type: 3,
-      time: 5000,
+      time: 10000,
       zIndex: layer.zIndex,
-      success: function (layero: any) {
-          layer.setTop(layero);
-      },
-  });
+      success: function(layero: any) {
+        layer.setTop(layero);
+      }
+    });
     $.ajax({
       type: "POST",
       xhrFields: { withCredentials: true },
@@ -185,11 +254,11 @@ export class reportTableView implements OnInit {
       success: function(data: any) {
         if (data.code == "000000") {
           layer.close(self.wait);
-          if(JSON.stringify(data.data) == "{}"){
-            self.instanceName = '';
+          if (JSON.stringify(data.data) == "{}") {
+            self.instanceName = "";
             self.blackrateList = [];
             toastr["warning"]("没有数据");
-            return
+            return;
           }
           let tempList = [];
           for (let i in data.data) {
