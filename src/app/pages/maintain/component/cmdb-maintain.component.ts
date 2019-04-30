@@ -148,6 +148,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
   delayShow: boolean = false;
 
   loadingList: number = 0;
+  userName = this.CmdbService.getUserName();
+  isNewMaintainGroup: boolean = false;
   // currentList: any = [{id:0,name:'零零零'}]
   // currentList2: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'}]
   // totalList: any = [{id:0,name:'零零零'},{id:1,name:'一一一'},{id:2,name:'二二二'},{id:3,name:'三三三'},{id:4,name:'四四四'},{id:5,name:'五五五'},{id:6,name:'六六六'}]
@@ -358,6 +360,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     }
 
     console.log(this.userListWithoutMember);
+    if (this.isNewMaintainGroup) {
+      for (let i of this.userListWithoutMember) {
+        if (i.name == this.userName && this.selectManagerList.length == 0) {
+          this.selectManagerList.push(i);
+        }
+      }
+    }
   }
 
   getGroupMemberList() {
@@ -478,9 +487,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     this.selectLabelList = [];
     this.selectTreeList = [];
     this.selectReviewerList = [];
-    console.log("begin");
-    console.log(this.maintainGroups);
-    console.log(this.maintainGroupID);
     for (let i in this.maintainGroups) {
       if (this.maintainGroups[i].maintainGroupID == this.maintainGroupID) {
         console.log(this.maintainGroups[i]);
@@ -541,6 +547,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
       this.organizationID = this.treeSelNode.id;
     }
     if (index == 1) {
+      this.isNewMaintainGroup = true;
       this.selectManagerList = [];
       this.selectUserList = [];
       this.selectLabelList = [];
@@ -555,6 +562,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
       this.newCIReviewed = false;
       this.cIChangeReviewed = false;
       this.AutofindReviewed = false;
+    } else {
+      this.isNewMaintainGroup = false;
     }
     this.getSystemList();
     this.refreshUserList(-1);
@@ -749,7 +758,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     let url = "maintainGroup/checkAdmin.do?";
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data["code"] == "000000") {
-        if (data.data["isAdmin"] == 30) {
+        if (data.data["isAdmin"] == 30 || data.data["isAdmin"] == 20) {
           this.isAdmin = true;
         } else {
           this.isAdmin = false;
