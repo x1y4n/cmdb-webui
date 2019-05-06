@@ -585,12 +585,14 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         for (let i of self.cabinetDetailList) {
             i.status = false
             i.name = "空",
-                i.className = "label-empty"
+            i.className = "label-empty"
+            i.ushu = '1'
         }
         for (let i of self.preDetailList) {
             i.status = false
             i.name = "空",
-                i.className = "label-empty"
+            i.className = "label-empty"
+            i.ushu = '1'
         }
         return new Promise((resolve, reject) => {
             $.ajax({
@@ -1545,7 +1547,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         }
         for (let temp of self.curList['cabinetDetailList']) {
             if (temp.name == self.preName) {
-                toastr["error"]('名称重复', "机柜预分配");
+                toastr["error"](self.preName+'已经预分配在本机柜', "机柜预分配");
                 return;
             }
         }

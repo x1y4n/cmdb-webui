@@ -55,10 +55,10 @@
             <th style="text-align: center;width: 15%; font-size: 12px;">所属维护组</th>
             <th style="text-align: center;width:10%; font-size: 12px;">提交人</th>
             <th style="text-align: center;width:15%; font-size: 12px;">提交时间</th>
-            <th style="text-align: center;width:10%; font-size: 12px;">操作</th>
-            <th style="text-align: center;width:15%; font-size: 12px;">
+            <!-- <th style="text-align: center;width:10%; font-size: 12px;">操作</th> -->
+            <!-- <th style="text-align: center;width:25%; font-size: 12px;">
               详情操作
-            </th>
+            </th> -->
           </tr>
         </thead>
         <tbody>
@@ -75,15 +75,13 @@
             <td style="text-align: center;" title="{{item.maintainGroupName}}">{{item.maintainGroupName}}</td>
             <td style="text-align: center;" title="{{item.userName}}">{{item.userName}}</td>
             <td style="text-align: center;" title="{{item.time}}">{{item.time}}</td>
-            <td *ngIf="!isRevokeList" style="text-align: center; color:var(--bule-style)">
+            <!-- <td *ngIf="!isRevokeList" style="text-align: center; color:var(--bule-style)">
               <a href="javascript:;" (click)="revokeInstance(item.configReviewedID,true)">撤回</a>
-            </td>
-            <td *ngIf="isRevokeList" style="text-align: center; color:var(--bule-style)">
+            </td> -->
+            <!-- <td *ngIf="isRevokeList" style="text-align: center; color:var(--bule-style)">
               <a href="javascript:;" (click)="ifAgree(1,item.configReviewedID,true)">同意</a>
-              <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-sm">Small modal</button> -->
               <span style="padding: 0 3px">|</span>
               <span  type="button"  style="color:#337ab7;cursor:pointer;" (click)="ifAgree(0,item.configReviewedID,true)">拒绝</span>
-              <!-- Modal -->
               <div class="modal fade" id="myModal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
                 <div class="modal-dialog" role="document">
                   <div class="modal-content">
@@ -102,9 +100,9 @@
                   </div>
                 </div>
               </div>
-            </td>
+            </td> -->
             <td style="text-align: center;">
-             <a href="javascript:;" (click)="showDetail(item.changeStr,i)" style="max-width:210px;display:block;position:relative;overflow:hidden;text-overflow:ellipsis;white-space: nowrap;">
+             <a href="javascript:;" (click)="showDetail(item.changeStr,i)" style="max-width:310px;display:block;position:relative;overflow:hidden;text-overflow:ellipsis;white-space: nowrap;">
                 {{item.changeStr}}
              </a>
              <div *ngIf="detail==i" [style.top.px]="boxPositionY" style="width:0;height:0;background-color:transparent;z-index:10001;position:fixed;">
