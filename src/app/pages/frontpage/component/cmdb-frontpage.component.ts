@@ -81,6 +81,8 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
     hostCount: number
     appSubSystemCount: number
     total: number
+    agentInstall: number = 0
+    agentOnline: number = 0
 
     //pc待认领
     pcDatas: Array<any> = []
@@ -266,6 +268,8 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
                 this.hostCount = data.data.hostCount
                 this.pcCount = data.data.pcCount
                 this.appSubSystemCount = data.data.appSubSystemCount
+                this.agentInstall = data.data.autoFindAgentCount 
+                this.agentOnline = data.data.autoFindAgentOnlineCount
             } else {
             }
         });
