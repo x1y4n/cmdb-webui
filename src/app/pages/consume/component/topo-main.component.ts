@@ -151,6 +151,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     ushu2: boolean = true
     ushu4: boolean = true
     ushu6: boolean = true
+    pretype: string = "主机"
+    dangbanname: string = "----挡板----"
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
 
@@ -249,7 +251,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 type: 'POST',
                 xhrFields: { withCredentials: true },
                 url: config.webServer + 'consumeGraph/getConsumeGraphList.do',
-                data: { "pageNum": ngthis.currentPage,"consumeGraphType": ngthis.selectedtopoType, "keyword": ngthis.keywords, "level": ngthis.level, "isDeleted": ngthis.deleted, "pageSize": pageNum },
+                data: { "pageNum": ngthis.currentPage, "consumeGraphType": ngthis.selectedtopoType, "keyword": ngthis.keywords, "level": ngthis.level, "isDeleted": ngthis.deleted, "pageSize": pageNum },
                 success: function (data: any) {
                     ngthis.delayShow = true;
                     ngthis.endPage = ngthis.pageLength = data.data.pageCount || 1
@@ -257,20 +259,20 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     ngthis.topoGraphs = data.data.resultSet;
                     if (ngthis.selectedtopoType == 1) {
                         ngthis.topoGraphs = ngthis.topoGraphs.filter(item => {
-                        return item.consumeGraphName !== ""
-                    })
-                    if (ngthis.topoGraphs.length == 0) {
-                        toastr["warning"]("搜索结果不存在", "消费管理-我的视图");
-                    }
-                },
-                complete: function () {
-                    ngthis.loadingList = 1;
-                    if ($(".topo-pic-box").length > 0) {
-                        this.width = $(".topo-pic-box").height();
-                    }
-                },
-                dataType: 'json'
-            });
+                            return item.consumeGraphName !== ""
+                        })
+                        if (ngthis.topoGraphs.length == 0) {
+                            toastr["warning"]("搜索结果不存在", "消费管理-我的视图");
+                        }
+                    },
+                    complete: function () {
+                        ngthis.loadingList = 1;
+                        if ($(".topo-pic-box").length > 0) {
+                            this.width = $(".topo-pic-box").height();
+                        }
+                    },
+                    dataType: 'json'
+                });
         } else {
             if (this.whichSel == 2) {
                 let id = +localStorage.getItem("groupID");
@@ -585,13 +587,13 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         for (let i of self.cabinetDetailList) {
             i.status = false
             i.name = "空",
-            i.className = "label-empty"
+                i.className = "label-empty"
             i.ushu = '1'
         }
         for (let i of self.preDetailList) {
             i.status = false
             i.name = "空",
-            i.className = "label-empty"
+                i.className = "label-empty"
             i.ushu = '1'
         }
         return new Promise((resolve, reject) => {
@@ -686,7 +688,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             }
                         }
                     }
-    
+
                     resolve(JSON.stringify(totalList))
 
                 },
@@ -1123,7 +1125,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             url: config.webServer + "maintainGroup/getMaintainGroupList.do",
             xhrFields: { withCredentials: true },
             type: "post",
-            data: { "pageNum": ngthis.currentPage,"consumeGraphType": ngthis.selectedtopoType, "keyword": ngthis.keywords, "pageSize": 10000, "inThisGroup": true },
+            data: { "pageNum": ngthis.currentPage, "consumeGraphType": ngthis.selectedtopoType, "keyword": ngthis.keywords, "pageSize": 10000, "inThisGroup": true },
             success: function (data: any) {
                 ngthis.endPage = ngthis.pageLength = data.data.pageCount;
                 ngthis.totalNumber = data.data.resultCount;
@@ -1140,7 +1142,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
 
     thisGroupID: number;
-    intoConumeList(id: number, topocount: number, cuscount: number ) {
+    intoConumeList(id: number, topocount: number, cuscount: number) {
         let count = this.selectedtopoType == 0 ? topocount : cuscount;
         if (count !== 0) {
             this.loadingList = 0;
@@ -1167,7 +1169,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             type: 'POST',
             xhrFields: { withCredentials: true },
             url: config.webServer + 'consumeGraph/getConsumeGraphList.do',
-            data: { "pageNum": ngthis.currentPage,"consumeGraphType": ngthis.selectedtopoType, "keyword": ngthis.keywords, "level": 2, "isDeleted": ngthis.deleted, "pageSize": 10000, "groupID": id },
+            data: { "pageNum": ngthis.currentPage, "consumeGraphType": ngthis.selectedtopoType, "keyword": ngthis.keywords, "level": 2, "isDeleted": ngthis.deleted, "pageSize": 10000, "groupID": id },
             success: function (data: any) {
                 if (data.data.code = "000000") {
                     // this.delayShow = true;
@@ -1460,53 +1462,64 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             url: config.webServer + 'authorityRole/checkUserIsPreUAllocationAdmin.do',
             data: '',
             success: function (data: any) {
-                if(data.data){
-                    if(cabinetDetail.className =="label-continuity2-2" || cabinetDetail.className =="label-continuity4-2" || cabinetDetail.className =="label-continuity6-2"){
-                        self.firstU = (Number(cabinetDetail.id) - 1).toString();
-                    }else if(cabinetDetail.className =="label-continuity4-3" || cabinetDetail.className =="label-continuity6-3"){
-                        self.firstU = (Number(cabinetDetail.id) - 2).toString();
-                    }else if(cabinetDetail.className =="label-continuity4-4" || cabinetDetail.className =="label-continuity6-4"){
-                        self.firstU = (Number(cabinetDetail.id) - 3).toString();
-                    }else if(cabinetDetail.className =="label-continuity6-5"){
-                        self.firstU = (Number(cabinetDetail.id) - 4).toString();
-                    }else if(cabinetDetail.className =="label-continuity6-6"){
-                        self.firstU = (Number(cabinetDetail.id) - 5).toString();
-                    }else{
+                if (data.data) {
+                    let tempCDList;
+                    if (cabinetDetail.name == self.dangbanname) {
                         self.firstU = cabinetDetail.id;
+                        setTimeout(() => {
+                            self.pretype = "挡板";
+                        }, 100);
+                    } else {
+                        setTimeout(() => {
+                            self.pretype = "主机";
+                        }, 100);
+                        self.pretype = "主机";
+                        if (cabinetDetail.className == "label-continuity2-2" || cabinetDetail.className == "label-continuity4-2" || cabinetDetail.className == "label-continuity6-2") {
+                            self.firstU = (Number(cabinetDetail.id) - 1).toString();
+                        } else if (cabinetDetail.className == "label-continuity4-3" || cabinetDetail.className == "label-continuity6-3") {
+                            self.firstU = (Number(cabinetDetail.id) - 2).toString();
+                        } else if (cabinetDetail.className == "label-continuity4-4" || cabinetDetail.className == "label-continuity6-4") {
+                            self.firstU = (Number(cabinetDetail.id) - 3).toString();
+                        } else if (cabinetDetail.className == "label-continuity6-5") {
+                            self.firstU = (Number(cabinetDetail.id) - 4).toString();
+                        } else if (cabinetDetail.className == "label-continuity6-6") {
+                            self.firstU = (Number(cabinetDetail.id) - 5).toString();
+                        } else {
+                            self.firstU = cabinetDetail.id;
+                        }
+                        self.ushu2 = true;
+                        self.ushu4 = true;
+                        self.ushu6 = true;
                     }
-                    self.ushu2 = true;
-                    self.ushu4 = true;
-                    self.ushu6 = true;
                     self.preUshu = cabinetDetail.ushu
-                    self.preModalId = list.moduleID;
-                    self.preinsId = list.instanceID;
                     self.preName = cabinetDetail.name;
                     self.delName = cabinetDetail.name;
                     self.preIndex = index;
-                    
-                    self.titleName = list.name;
                     self.isnew = cabinetDetail.name == "空";
                     self.curList = list;
-                    let tempCDList = list['cabinetDetailList'];
+                    self.titleName = list.name;
+                    self.preModalId = list.moduleID;
+                    self.preinsId = list.instanceID;
+                    tempCDList = list['cabinetDetailList'];
                     if (cabinetDetail.isPre) {
                         // 展示预分配窗口
-            
+
                         for (let temp of tempCDList) {
                             if ((Number(temp.id) == Number(cabinetDetail.id) + 1) && (temp.name != "空")) {
-                                    self.ushu2 = false;
-            
+                                self.ushu2 = false;
+
                             }
-                            for(let i=1; i<4;i++){
-                                if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空") ) {
-                                        self.ushu4 = false;
-                
-                                } 
+                            for (let i = 1; i < 4; i++) {
+                                if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空")) {
+                                    self.ushu4 = false;
+
+                                }
                             }
-                            for(let i=1; i<6;i++){
-                                if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空") ) {
-                                        self.ushu6 = false;
-                
-                                } 
+                            for (let i = 1; i < 6; i++) {
+                                if (((Number(temp.id) == Number(cabinetDetail.id) + i) && temp.name != "空")) {
+                                    self.ushu6 = false;
+
+                                }
                             }
                         }
                         setTimeout(() => {
@@ -1514,7 +1527,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                                 type: 1,
                                 title: "预分配 " + list.name + " U" + cabinetDetail.id,
                                 content: $('#preModal'),
-                                area: ['450px', '300px'],
+                                area: ['450px', '350px'],
                                 shade: 0,
                                 maxmin: false,
                                 moveOut: true,
@@ -1529,7 +1542,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             });
                         }, 500);
                     }
-                }else{
+                } else {
                     toastr["error"]('没有权限', "机柜预分配");
                 }
             },
@@ -1538,21 +1551,26 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     addPreModal() {
         let self = this;
-        let tempu = "";
-        self.finalU = self.preUshu == "1" ? '' : (Number(self.firstU) + Number(self.preUshu) - 1).toString()
-        if (self.finalU.trim().length > 0) {
-            tempu = "U" + self.firstU + "-" + self.finalU;
-        } else {
-            tempu = "U" + self.firstU;
-        }
-        for (let temp of self.curList['cabinetDetailList']) {
-            if (temp.name == self.preName) {
-                toastr["error"](self.preName+'已经预分配在本机柜', "机柜预分配");
-                return;
+        let url = 'consumeGraph/insertOrUpdateCarbinetPreAllocation.do?', param;
+        if (self.pretype == "主机") {
+            let tempu = "";
+            self.finalU = self.preUshu == "1" ? '' : (Number(self.firstU) + Number(self.preUshu) - 1).toString()
+            if (self.finalU.trim().length > 0) {
+                tempu = "U" + self.firstU + "-" + self.finalU;
+            } else {
+                tempu = "U" + self.firstU;
             }
+            for (let temp of self.curList['cabinetDetailList']) {
+                if (temp.name == self.preName) {
+                    toastr["error"](self.preName + '已经预分配在本机柜', "机柜预分配");
+                    return;
+                }
+            }
+            param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.preName + '&preU=' + tempu;
+        } else {
+            let tempu = "U" + self.firstU;
+            param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + this.dangbanname +'&preU=' + tempu;
         }
-        let url = 'consumeGraph/insertOrUpdateCarbinetPreAllocation.do?'
-        let param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.preName + '&preU=' + tempu
         self.CmdbService.postDataByFullUrl(url, param).subscribe(async data => {
             if (data['code'] == '000000') {
                 toastr["success"](data['message'], "机柜预分配");
@@ -1579,8 +1597,11 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     deletePreModal() {
         let self = this;
-        let url = 'consumeGraph/deleteCarbinetPreAllocation.do?'
-        let param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.delName
+        let url = 'consumeGraph/deleteCarbinetPreAllocation.do?',param;
+        param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.delName
+        if(self.pretype == "挡板"){
+            param +='&preU=U' + self.firstU;console.log(param);
+        }
         self.CmdbService.postDataByFullUrl(url, param).subscribe(async data => {
             if (data['code'] == '000000') {
                 toastr["success"](data['data'], "机柜预分配");

@@ -617,19 +617,26 @@
   <div style="margin: 25px 50px;">
     <form>
       <div>
+          <span class="input-inline input-left-span" name="名称" style="width: 90px">
+              类型选择：
+          </span>
+          <input type="radio" name="pretype" value="主机" title="主机"  [(ngModel)]="pretype">主机&nbsp;&nbsp;&nbsp;&nbsp;
+          <input type="radio" name="pretype" value="挡板" title="挡板" [(ngModel)]="pretype">挡板
+      </div>
+      <div style="margin-top: 20px;">
         <span class="input-inline input-left-span" name="名称" style="width: 90px">
           名称：
         </span>
-        <input class="form-control input-inline input-ins-right" name="preName" [(ngModel)]='preName' maxlength="50"
-          type='text' style="width:220px;" />
+        <input class="form-control input-inline input-ins-right" name="preName" [(ngModel)]='pretype=="挡板" ? dangbanname : preName' maxlength="50"
+          type='text' style="width:220px;" [disabled]="pretype=='挡板'" />
       </div>
       <div style="margin-top: 20px;">
         <span class="input-inline input-left-span" name="名称" style="width: 90px">
           U数：
         </span>
         <div style="display:inline-block">
-          <select name="U数" lay-verify="required" [(ngModel)]='preUshu' style="width: 220px;height: 34px;"
-            [disabled]="!isnew">
+          <select name="U数" lay-verify="required" [(ngModel)]="pretype=='挡板' ? '1' : preUshu" style="width: 220px;height: 34px;"
+            [disabled]="!isnew || pretype=='挡板'">
             <option value="1">1</option>
             <option value="2" [disabled]="firstU > 41 || !ushu2">2</option>
             <option value="4" [disabled]="firstU > 39 || !ushu4">4</option>
@@ -641,7 +648,7 @@
         <span class="input-inline input-left-span" name="机柜坐标" style="width: 90px">
           机柜坐标:
         </span>
-        <span>U{{firstU}} {{preUshu == "1" ? '' : getFinalU() }}</span>
+        <span>U{{firstU}} {{preUshu == "1" || pretype=='挡板' ? '' : getFinalU() }}</span>
       </div>
     </form>
   </div>

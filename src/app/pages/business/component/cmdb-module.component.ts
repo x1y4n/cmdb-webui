@@ -766,8 +766,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //切换tab
     showOrNot(state: number) {
-
-        state == 1 ? this.showDatas() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : state == 3 ? (this.curPage = 1,this.pageComponent.currPage = 1, this.showDatas(), this.showData(), this.getmoduleInstance()) : (this.showFloatTip = null, this.showOption = false, this.showReference = false)
+        let _this = this;
+        state == 1 ? this.showDatas() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : state == 3 ? (this.curPage = 1,setTimeout(() => {
+            _this.pageComponent.currPage = 1
+        }, 100), this.showDatas(), this.showData(), this.getmoduleInstance()) : (this.showFloatTip = null, this.showOption = false, this.showReference = false)
         this.show = state
         this.upFile1 = false
         this.upFile2 = false
