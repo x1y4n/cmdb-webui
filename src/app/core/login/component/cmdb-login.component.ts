@@ -49,7 +49,7 @@ declare var md5: any;
 export class CmdbLoginComponent implements OnInit {
     username: string = "";
     password: string = "";
-    remember: any = false;
+    remember: any = true;
     ishide: string = "";
     error: string;
     data: any;
@@ -68,7 +68,7 @@ export class CmdbLoginComponent implements OnInit {
 
     ngOnInit() {
         //显示上次的登陆信息
-        this.remember = false//new cookie().getCookieValue("remember") == '' ? false : new cookie().getCookieValue("remember");
+        this.remember = true//new cookie().getCookieValue("remember") == '' ? false : new cookie().getCookieValue("remember");
         this.username = new Base64().decode(new cookie().getCookieValue("loginuser"));
         this.password = new Base64().decode(new cookie().getCookieValue("loginpass"));
         this.curUrl = window.location.href
