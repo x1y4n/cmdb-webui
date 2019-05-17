@@ -147,6 +147,7 @@
                 </th>
                 <th style="text-align:center">引用属性</th>
                 <th style="text-align:center"> 限制条件 </th>
+                <th style="text-align:center"> 是否必填 </th>
                 <th> </th>
               </tr>
             </thead>
@@ -180,6 +181,14 @@
                 <td *ngIf='data.attributesID==null'>否</td>
                 <td *ngIf="data.attributesID!==null">是</td>
                 <td> {{data.limitCoditionName}} </td>
+                <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.required ?'是':'否'}} </td>
+                <td *ngIf='data.ralationshipID==relaSelRow'>                  
+                  <select style="width: 70px;height:25px;margin-top:-4px;text-indent: 10px;" class="input-inline"
+                  [(ngModel)]='isrelaRequire' name="isrelaRequire">
+                  <option *ngFor='let item of relaRequireOption' [value]="item.value">
+                    {{item.label}} </option>
+                </select>
+              </td>
                 <td>
                   <ng-container *ngIf="isSuperAdmin=='true'||!data.isSystemDefined">
                     <img *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 45%"

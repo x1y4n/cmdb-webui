@@ -128,6 +128,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //属性列表为空时将编辑显示新建
     onlyNew: number = 1
 
+    // 是否必填
+    isrelaRequire = true
+    relaRequireOption = [{label:'是',value:true},{label:'否',value:false}]
 
 
     //模型属性分组
@@ -1958,6 +1961,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.relaSelRow = row.ralationshipID
         this.ralationshipTypeID = row.ralationshipTypeID
         this.ralationshipGroupID = row.ralationshipGroupID
+        this.isrelaRequire = row.required;
     }
     //保存模型间关系
     saveMouRela(row: any) {
@@ -1966,7 +1970,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             ralationshipTypeID: this.ralationshipTypeID,
             ralationshipGroupID: this.ralationshipGroupID,
             selectedModuleID: this.tabInfos,
-            ralationshipModuleID: row.ralationshipModuleID
+            ralationshipModuleID: row.ralationshipModuleID,
+            required:this.isrelaRequire,
         }
         let url = 'ralationship/modifyModuleRalaitionship.do'
         let params = 'modifyJson=' + JSON.stringify(obj)
