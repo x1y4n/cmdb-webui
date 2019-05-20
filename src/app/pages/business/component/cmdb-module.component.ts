@@ -17,6 +17,7 @@ declare var layer: any;
 import 'jquery-ui'
 import { formArrayNameProvider } from '@angular/forms/src/directives/reactive_directives/form_group_name';
 import { X_OK } from 'constants';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 
 // import { MultipleSearchComponent } from '../../../core/dropdown/component/multiple-search.component';
 // import { SingleSearchComponent } from '../../../core/dropdown/component/single-search.component'
@@ -622,7 +623,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAllRela()
             this.getAttrGroup()
             this.getAllRelaGroup()
-            this.getModuleRalationshipList()
+            this.getModuleRalationshipList(this.tabInfos)
             // this.drog()
             // this.ready()
             this.upFile1 = false
@@ -2112,13 +2113,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     relationshipModuleList: any = [];
+    relashipModuleList:any = {}
     relationshipModule: string = "999999"
-    getModuleRalationshipList() {
+    getModuleRalationshipList(moduleid:any) {
         if (this.tabInfos) {
-            let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + this.tabInfos
+            let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + moduleid
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
-                    this.relationshipModuleList = data.data
+                    this.relationshipModuleList = data.data;
+                    this.relashipModuleList[moduleid] = data.data;
 
                 }
             })
@@ -2721,16 +2724,16 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         if (this.title == '新建') {
             ind = 0
         }
-        for (let rela of this.relaData) {
+        for (let rela of this.relashipModuleList[info.allInfo[0].selectedModuleID]) {
             // 0 1v1  1 1vN  2 Nv1  3 NvN
-            if (this.tabInfos == rela.selectedModuleID) {
+            if (info.allInfo[0].selectedModuleID == rela.selectedModuleID) {
                 if (rela['limitCodition'] == 0 || rela['limitCodition'] == 2) {
                     if (this.saveInsArr[ind][rela['ralationshipID']] != undefined && this.saveInsArr[ind][rela['ralationshipID']].length > 1) {
                         toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
                         return false
                     }
                 }
-            } else if (this.tabInfos == rela.ralationshipModuleID) {
+            } else if (info.allInfo[0].selectedModuleID == rela.ralationshipModuleID) {
                 if (rela['limitCodition'] == 0 || rela['limitCodition'] == 1) {
                     if (this.saveInsArr[ind][rela['ralationshipID']] != undefined && this.saveInsArr[ind][rela['ralationshipID']].length > 1) {
                         toastr["error"]('该模型只能有一个CI与' + rela['ralationshipModule'] + '存在' + rela['ralationshipTypeName'] + '关系', "模型CI");
@@ -2767,7 +2770,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             let tempID: any;
             if (info.type == 1) {
-                tempID = this.tabInfos;
+                tempID = info.allInfo[0].selectedModuleID;
             } else {
                 tempID = this.clickInsInfoID[ind];
             }
@@ -2900,7 +2903,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let selReft: any;
         let CICodet: any;
         let mid: any;
-
         that.insID = ins.ID
         that.selectedInstanceID = ins.ID
         that.title = '编辑'        
@@ -2921,13 +2923,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             that.clickedNum = i;
             that.insModule = ins.moduleID
             namet = ins.moduleName;
-            allRelaGroupt = await this.getAllRelaGroup(this.tabInfos);;
-            datat = await this.showDateTest();
+            that.getModuleRalationshipList(ins.moduleID);
+            allRelaGroupt = await that.getAllRelaGroup(that.tabInfos);;
+            datat = await that.showDateTest();
             mid = ins.moduleID;
             CICodet = ins.CICode;
         } else {
             namet = '';
             that.clickInsInfoID[ins.private_id] = ins.private_ralationshipModuleID
+            that.getModuleRalationshipList(ins.private_ralationshipModuleID);
             allRelaGroupt = await that.getAllRelaGroup(ins.private_ralationshipModuleID);
             datat = await that.getNextAttrData(ins.private_ralationshipModuleID);
             mid = ins.private_ralationshipModuleID;
