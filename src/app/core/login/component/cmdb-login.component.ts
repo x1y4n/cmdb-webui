@@ -49,7 +49,7 @@ declare var md5: any;
 export class CmdbLoginComponent implements OnInit {
     username: string = "";
     password: string = "";
-    remember: any = true;
+    remember: any = false;
     ishide: string = "";
     error: string;
     data: any;
@@ -68,7 +68,7 @@ export class CmdbLoginComponent implements OnInit {
 
     ngOnInit() {
         //显示上次的登陆信息
-        this.remember = true//new cookie().getCookieValue("remember") == '' ? false : new cookie().getCookieValue("remember");
+        this.remember = false//new cookie().getCookieValue("remember") == '' ? false : new cookie().getCookieValue("remember");
         this.username = new Base64().decode(new cookie().getCookieValue("loginuser"));
         this.password = new Base64().decode(new cookie().getCookieValue("loginpass"));
         this.curUrl = window.location.href
@@ -100,15 +100,15 @@ export class CmdbLoginComponent implements OnInit {
     }
 
     setlogin() {
-        if (this.remember == true || this.remember == "true") {
+        // if (this.remember == true || this.remember == "true") {
             new cookie().setCookie("loginuser", new Base64().encode(this.username), (7 * 24) * 60, "/");
             new cookie().setCookie("loginpass", new Base64().encode(this.password), (7 * 24) * 60, "/");
             new cookie().setCookie("remember", this.remember, (7 * 24) * 60, "/");
-        } else {
-            new cookie().deleteCookie("loginuser", "/");
-            new cookie().deleteCookie("loginpass", "/");
-            new cookie().deleteCookie("remember", "/");
-        }
+        // } else {
+        //     new cookie().deleteCookie("loginuser", "/");
+        //     new cookie().deleteCookie("loginpass", "/");
+        //     new cookie().deleteCookie("remember", "/");
+        // }
         let url = "user/login.do";
         url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&pwd=' + new Base64().encode(this.password)
         this.service.getloginInfo(url).subscribe(data => {

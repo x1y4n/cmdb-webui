@@ -47,10 +47,6 @@ export class AppComponent implements OnInit {
         //     this.display = 'none';
         //     this.showLogin = true;
 
-        console.log(window.location.href)
-        console.log(new cookie().getCookieValue("userName"));
-        console.log(new cookie().getCookieValue("loginpass"));
-        console.log(new cookie().getCookieValue("remember"));
         if (window.location.href.indexOf('?') > 0 && window.location.href.indexOf('&') > 0) {
             let location: any = window.location.href.split('?')[1].split('&');
             this.userName = location[0].split("=")[1];
@@ -68,7 +64,7 @@ export class AppComponent implements OnInit {
             }
         } else {
             let rem = new cookie().getCookieValue("remember");
-            if (rem == true || rem == "true") {
+            // if (rem == true || rem == "true") {
                 let user = new cookie().getCookieValue("userName");
                 let pass = new cookie().getCookieValue("loginpass");
                 if (user != '' && pass != '') {
@@ -76,9 +72,9 @@ export class AppComponent implements OnInit {
                     url += "?username=" + user + "&password=" + new md5().hex_md5(new Base64().decode(pass)) + '&pwd=' + pass
                     this.setlogin(url, 1);
                 }
-            } else {
-                this.router.navigate(['/login'])
-            }
+            // } else {
+            //     this.router.navigate(['/login'])
+            // }
 
         }
     }
