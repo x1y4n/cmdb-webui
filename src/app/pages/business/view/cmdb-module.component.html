@@ -66,6 +66,10 @@
                 <th style="text-align:center"> 属性名称 </th>
                 <th style="text-align:center"> 属性类型 </th>
                 <th style="text-align:center"> 属性分组 </th>
+                
+                <th style="text-align:center"> 来源 </th>
+                <th style="text-align:center"> 维护方式 </th>
+                <th style="text-align:center"> 源字段名 </th>
                 <!--<th style="text-align:center"> 属性排序 </th>-->
                 <th style="text-align:center"> 是否必填 </th>
                 <th style="text-align:center"> 是否标签 </th>
@@ -80,6 +84,10 @@
                   {{row.attributesType=='STRING'?'短文本':row.attributesType=='LONGSTRING'?'长文本':row.attributesType=='INTEGER'?'整数':row.attributesType=='DECIMAL'?'小数':row.attributesType=='TEXT'?'文章':row.attributesType=='BOOLEAN'?'布尔':row.attributesType=='DATE'?'日期':row.attributesType=='OPTION'?'下拉菜单':row.attributesType=='REFERENCE'?'引用':''}}
                 </td>
                 <td> {{row.attributesGroupName}} </td>
+
+                <td> {{row.source}} </td>
+                <td> {{row.maintainWey}} </td>
+                <td> {{row.sourceAttrName}} </td>
                 <!--<td> {{row.level}} </td>-->
                 <td>
                   <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
@@ -404,6 +412,11 @@
                     <i title="编辑属性分组" style="cursor:pointer;color:#0077D2;position:  relative;top: 1px;left:  2px;"
                       (click)='editAttrGroup()' class="icon-settings"></i>
                   </th>
+
+                  <th style="text-align:center"> 来源 </th>
+                  <th style="text-align:center"> 维护方式 </th>
+                  <th style="text-align:center"> 源字段名 </th>
+
                   <th style="text-align:center"> 是否必填 </th>
                   <th style="text-align:center"> 是否标签 </th>
                   <th style="text-align:center"> 是否可用 </th>
@@ -483,6 +496,20 @@
                           {{attr.attributesGroupName}}</option>
                       </select>
                     </td>
+                    
+                    <td>
+                        <input style="width:90px"  type='text' name='source'
+                          maxLength="12" [(ngModel)]='row.source' [title]='row.source' />
+                    </td>
+                    <td>
+                        <input style="width:90px"  type='text' name='maintainWey'
+                          maxLength="12" [(ngModel)]='row.maintainWey' [title]='row.maintainWey' />
+                    </td>
+                    <td>
+                        <input style="width:90px"  type='text' name='sourceAttrName'
+                          maxLength="12" [(ngModel)]='row.sourceAttrName' [title]='row.sourceAttrName' />
+                    </td>
+
                     <td style="text-overflow: unset">
                       <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                         <input [disabled]="row.attributesName=='名称'" type='checkbox' name='isRequired'

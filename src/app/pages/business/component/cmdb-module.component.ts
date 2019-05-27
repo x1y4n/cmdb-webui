@@ -87,7 +87,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         "issable": true,
         "length": '',
         "level": '',
-        "moduleID": ''
+        "moduleID": '',
+        "source":'',
+        "maintainWey":'',
+        "sourceAttrName":'',
     }]
 
     //CICode特殊处理
