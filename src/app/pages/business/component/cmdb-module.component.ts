@@ -513,7 +513,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         var tempmodal2 = JSON.parse(JSON.stringify(tempmodal));
         that.modalList.push(tempmodal);
         that.oldModalList.push(tempmodal2);
-        console.log(that.modalList);
         setTimeout(() => {
             layer.open({
                 type: 1,
@@ -2050,13 +2049,23 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
         for (let temp of this.modalList) {
             if (temp.modalId == ID) {
-                if (data.target.value.trim().length > 0) {
-                    temp.editModuleIns['SUOZAIJIJUNEIBUZUOBIAO_193'] = 'U' + data.target.value;
-                } else {
-                    temp.editModuleIns['SUOZAIJIJUNEIBUZUOBIAO_193'] = "";
+                let zbIndex = '';
+                let usIndex = '';
+                for(let i of temp.data){
+                    if(i.attributesName == "所在机柜内部坐标"){
+                        zbIndex = i.instanceColumnName;
+                    }
+                    if(i.attributesName == "U数"){
+                        usIndex = i.instanceColumnName;
+                    }
                 }
-                temp.editModuleIns['USHU_197'] = unum;
-                temp.selOptions['USHU_197'] = unum;
+                if (data.target.value.trim().length > 0) {
+                    temp.editModuleIns[zbIndex] = 'U' + data.target.value;
+                } else {
+                    temp.editModuleIns[zbIndex] = "";
+                }
+                temp.editModuleIns[usIndex] = unum;
+                temp.selOptions[usIndex] = unum;
 
             }
         }
@@ -2784,7 +2793,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
             Object.assign(info.editModuleIns, info.selRef, info.selOptions)
-            console.log(info.editModuleIns);
+
             let url = 'instance/modifyInstance.do?moduleID=' + tempID
             let params = 'instance=' + JSON.stringify(info.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr[ind])
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
