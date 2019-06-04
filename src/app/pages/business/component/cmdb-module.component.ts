@@ -2737,7 +2737,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         if (this.title == '新建') {
             ind = 0
         }
-        if (info) {
+        if (info&&info.allInfo&&info.allInfo.length > 0) {
             for (let rela of this.relashipModuleList[info.allInfo[0].selectedModuleID]) {
                 // 0 1v1  1 1vN  2 Nv1  3 NvN
                 if (info.allInfo[0].selectedModuleID == rela.selectedModuleID) {
@@ -2786,7 +2786,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             let tempID: any;
             if (info.type == 1) {
-                tempID = info.allInfo[0].selectedModuleID;
+                tempID = info.data[0].moduleID;
             } else {
                 tempID = this.clickInsInfoID[ind];
             }
