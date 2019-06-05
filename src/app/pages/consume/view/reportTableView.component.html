@@ -105,6 +105,48 @@
         </div>
       </div>
       <div *ngIf="kblselect == 2">
+        <!-- 筛选条件 -->
+        <div *ngIf="modelID != -1" style="margin-top: 20px;">
+          <div style="display: flex;margin-bottom: 10px">
+            <div style="display: flex;margin-right: 50px;">
+              <span style="height: 30px;line-height: 30px;">
+                是否必填项：
+              </span>
+              <select [(ngModel)]="modelRequired" style="padding:2px;height:30px;width: 100px" class="form-control">
+                <ng-container *ngFor="let item of modelRequiredList">
+                  <option [value]="item">{{item}}</option>
+                </ng-container>>
+              </select>
+            </div>
+            <div style="display: flex">
+              <span style="height: 30px;line-height: 30px;">
+                指定日期字段：
+              </span>
+              <select [(ngModel)]="dateType" style="padding:2px;height:30px;width: 150px" class="form-control">
+                <ng-container *ngFor="let item of dateTypeList">
+                  <option [value]="item.instanceColumnName">{{item.attributesName}}</option>
+                </ng-container>>
+              </select>
+            </div>
+          </div>
+          <div style="height: 30px;display: inline-flex;line-height: 30px;">
+            <div style="display: inline-flex;">
+              <span style="width: 100px;">开始日期</span>
+              <input autocomplete="off"
+                style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;"
+                id="test2" />
+            </div>
+            <div style="display: inline-flex; padding-left: 10px;">
+              <span style="width: 100px;">结束日期</span>
+              <input autocomplete="off"
+                style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;"
+                id="test3" />
+            </div>
+            <button class="template-btn"
+              style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;width: 80px;line-height: 30px;height: 30px;margin-left: 40px;"
+              (click)="getRequestModel()">查询</button>
+          </div>
+        </div>
         <div *ngFor="let br of modelblackrateList" [style.height.px]="pageHeight"
           style="overflow-y: auto;width: 100%;float: left;">
           <cmdb-watermark-chart [title]="" [datas]="br.brlist"></cmdb-watermark-chart>
