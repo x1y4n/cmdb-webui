@@ -257,7 +257,7 @@ export class reportTableView implements OnInit {
                 value: ""
             });
         }, 100);
-
+        self.dateTypeList = []
         $.ajax({
             type: "POST",
             xhrFields: { withCredentials: true },
