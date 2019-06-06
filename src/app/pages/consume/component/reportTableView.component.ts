@@ -87,6 +87,7 @@ export class reportTableView implements OnInit {
     modelblackrateList: Array<any> = [];
     wait: any;
     kblselect: number = 1;
+    loginInfoList: Array<any> = [];
 
     @Output()
     back = new EventEmitter<string>();
@@ -178,14 +179,10 @@ export class reportTableView implements OnInit {
             type: "POST",
             xhrFields: { withCredentials: true },
             url: config.webServer + "consumeGraph/countUserLoginNumberAndDuration.do",
-            data: {
-                userID: 160,
-                startTime: '',
-                endTime: ''
-            },
+            data: {},
             success: function (data: any) {
                 if (data.code == "000000") {
-                    console.log('login',data.data);
+                    this.loginInfoList = data.data;
                 }
             },
             dataType: "json"

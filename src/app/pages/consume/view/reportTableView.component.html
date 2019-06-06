@@ -294,7 +294,31 @@
 
   </div>
   <div class="col-md-12" style="margin-bottom:20px" *ngIf="type=='loginSearch'">
-    
+    <!-- <table *ngIf="relationshipModuleName.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th>姓名</th>
+          <th>登录时长(秒)</th>
+          <th>登录次数</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of loginInfoList, let ins=index">
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.TrueName}}</a>
+
+          </td>
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.duration}}</a>
+
+          </td>
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.loginTimes}}</a>
+
+          </td>
+        </tr>
+      </tbody>
+    </table> -->
   </div>
 
 
