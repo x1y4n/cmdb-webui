@@ -152,6 +152,8 @@ export class reportTableView implements OnInit {
         this.detailRelationListArrayShow = [];
         this.getSubsysBlack();
         this.getAllModel();
+        // 登录时长
+        this.getLoginInfo();
     }
     ngAfterViewInit() {
         if (this.type == "Device_in_and_out") {
@@ -169,6 +171,25 @@ export class reportTableView implements OnInit {
     }
     showOrNot(state: number) {
         this.kblselect = state;
+    }
+    getLoginInfo(){
+        let self = this;
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "consumeGraph/countUserLoginNumberAndDuration.do",
+            data: {
+                userID: 160,
+                startTime: '',
+                endTime: ''
+            },
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    console.log('login',data.data);
+                }
+            },
+            dataType: "json"
+        });
     }
     getSubsysBlack() {
         //空白率的应用子系统
