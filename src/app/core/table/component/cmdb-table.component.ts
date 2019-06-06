@@ -51,7 +51,7 @@ export class CmdbTableComponent implements OnInit {
     //关键字搜索
     keywords: string = ''
     //认领1 未认领0
-    maintain: string = '-1'
+    maintain: string = "0"
     //认领选中的表格行id
     instanceID: any
 
@@ -144,10 +144,10 @@ export class CmdbTableComponent implements OnInit {
 
     ngOnChanges(changes: SimpleChanges) {
         if (changes['allRow']) {
-            this.maintain = '-1'
+            this.maintain = "0"
         }
         if ((changes['tabInfo'] != null) && (changes['tabInfo'].currentValue != changes['tabInfo'].previousValue)) {
-            this.maintain = '-1'
+            this.maintain = "0"
             this.keywords = ''
             this.showSel = false
             this.selData = {}
