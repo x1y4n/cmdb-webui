@@ -842,19 +842,19 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
 
     //返回记住顺序
-    backIns() {
-        this.newModInsFlag = 1
-        this.ind = this.ind - 1
-        this.selRowName = this.saveName[this.ind]
-        this.saveName.splice(this.ind + 1, 1)
-        this.insAttrData = this.saveAllResult[this.ind]['insAttrData']
-        this.attrData = this.saveAllResult[this.ind]['attrData']
-        this.InsRela = this.saveAllResult[this.ind]['InsRela']
-        this.timelineData = this.saveAllResult[this.ind]['timelineData']
-        this.timelineDatas = this.saveAllResult[this.ind]['timelineDatas']
-        this.allRelaGroup = this.saveAllResult[this.ind]['allRelaGroup']
-        this.saveAllResult.splice(this.ind + 1, 1)
-    }
+    // backIns() {
+    //     this.newModInsFlag = 1
+    //     this.ind = this.ind - 1
+    //     this.selRowName = this.saveName[this.ind]
+    //     this.saveName.splice(this.ind + 1, 1)
+    //     this.insAttrData = this.saveAllResult[this.ind]['insAttrData']
+    //     this.attrData = this.saveAllResult[this.ind]['attrData']
+    //     this.InsRela = this.saveAllResult[this.ind]['InsRela']
+    //     this.timelineData = this.saveAllResult[this.ind]['timelineData']
+    //     this.timelineDatas = this.saveAllResult[this.ind]['timelineDatas']
+    //     this.allRelaGroup = this.saveAllResult[this.ind]['allRelaGroup']
+    //     this.saveAllResult.splice(this.ind + 1, 1)
+    // }
 
     //关闭模态框的时候清空所有数据
     closeModal() {
@@ -1055,6 +1055,12 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             }
         };
 
+    }
+
+    // 左侧为0时隐藏
+    hideZero(name:string){
+        let number = name.substring(name.indexOf('(')+1,name.length - 1); 
+        return number == "0";
     }
 
 

@@ -13,8 +13,8 @@
         </div>
         <div class="input-group input-group-sm" style="border:none;width: 72%;float:left;">
 
-          <input name="keywords"  [(ngModel)]='keywords' type="text"
-            class="form-control input-circle-left" (keyup.enter)='sinSelect()' style="background-color: #ffffff;
+          <input name="keywords" [(ngModel)]='keywords' type="text" class="form-control input-circle-left"
+            (keyup.enter)='sinSelect()' style="background-color: #ffffff;
                         color: #a2a2a2;
                         width: 65%;
                         border-radius: 0!important;
@@ -29,16 +29,24 @@
       </form>
     </div>
     <div style="margin-bottom:10px;float: right">
+      <span>认领状态：</span>
       <select style="display:inline-block" class="form-control input-inline" [(ngModel)]='maintain'
         (change)='maintainChange()' name="maintain">
         <option value="-1">全部</option>
         <option value="0">未认领配置数据</option>
         <option value="1">已认领配置数据</option>
       </select>
+      <button *ngIf="isUseable" [disabled]="maintain!='0'||selmtID==[]" type="button"
+        [style.cursor]="maintain!='0'?'not-allowed': 'default'" [class]="maintain!='0'?'cancel-btn':'new-btn'"
+        (click)="maintain!='0'?'':setMaintainGroup()"> 认领 </button>
+      <button *ngIf="!isUseable" [disabled]="maintain!='0'||selmtID==[]" type="button" class="cancel-btn"
+        style="cursor:not-allowed">
+        认领 </button>
       <div style="display:inline-block; margin-top:-25px;">
         <div style="position: relative;top: 18px;width:5px">
           <multi-select [allRow]='allRow' [ismaintain]='false' (selected)='getSelData($event)'></multi-select>
         </div>
+
         <img style="zoom:58%" title="属性筛选" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
         <img class="fileinput-new" (click)='upload()' title="上传" data-provides="fileinput"
           style="cursor:pointer;zoom:50%;border-left:1px solid #0077D2"
@@ -60,12 +68,6 @@
         <button class="export-btn" type="button" (click)="exportInstance()">导出</button>
         <button type="button" class="push-btn" (click)='multiSelect()'> 高级搜索 </button>
 
-        <button *ngIf="isUseable" [disabled]="maintain!='0'||selmtID==[]" type="button"
-          [style.cursor]="maintain!='0'?'not-allowed': 'default'" [class]="maintain!='0'?'cancel-btn':'new-btn'"
-          (click)="maintain!='0'?'':setMaintainGroup()"> 认领 </button>
-        <button *ngIf="!isUseable" [disabled]="maintain!='0'||selmtID==[]" type="button" class="cancel-btn"
-          style="cursor:not-allowed">
-          认领 </button>
         <button *ngIf="curModuleName=='机柜' || curModuleName=='PC服务器'" type="button" [style.cursor]="'default'"
           [class]="'new-btn'" (click)='printQRCode()'> 打印 </button>
         <button *ngIf="!(curModuleName=='机柜' || curModuleName=='PC服务器')" type="button" class="cancel-btn"
