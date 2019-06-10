@@ -173,7 +173,7 @@ export class reportTableView implements OnInit {
     showOrNot(state: number) {
         this.kblselect = state;
     }
-    getLoginInfo(){
+    getLoginInfo() {
         let self = this;
         $.ajax({
             type: "POST",
@@ -182,7 +182,7 @@ export class reportTableView implements OnInit {
             data: {},
             success: function (data: any) {
                 if (data.code == "000000") {
-                    this.loginInfoList = data.data;
+                    self.loginInfoList = data.data;
                 }
             },
             dataType: "json"
@@ -838,4 +838,12 @@ export class reportTableView implements OnInit {
     isEn(str: string) {
         return new RegExp("^[a-zA-Z]+$").test(str);
     }
+    formatDuring(mss: any) {
+        let hours = Math.floor(mss / (60 * 60));
+        let minutes = Math.floor((mss % (60 * 60)) / (60));
+        let sec = Math.floor((mss % (60 * 60)) % (60));
+        return hours + "小时" + minutes + "分钟" + sec + "秒";
+    }
+
 }
+

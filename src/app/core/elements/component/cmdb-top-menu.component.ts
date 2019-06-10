@@ -284,7 +284,7 @@ export class CmdbTopMenuComponent implements OnInit {
     
 
     ready(){
-        $("#modalDialog").draggable();//为模态对话框添加拖拽
+       // $("#modalDialog").draggable();//为模态对话框添加拖拽
     }
 
     //添加遮罩层
