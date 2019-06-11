@@ -94,7 +94,7 @@
 }
 
 .pagerHtmlWrap{
-	width: 400px;
+	width: 100%;
 	margin: 10px auto;
 }
 .pagerHtmlWrap .cc_cells{
@@ -115,11 +115,4 @@
 	text-align: left; 
 	margin: 0;
 	float: left;
-    height: 28px;
-    border: 1px #cccccc solid;
-    color: #8a8a8a;
-    display: inline-block;
-    line-height: 28px;
-    font-size: 12px;
-    text-decoration: none;
 }

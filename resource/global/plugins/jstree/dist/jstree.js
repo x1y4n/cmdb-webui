@@ -1,5 +1,6 @@
 /*globals jQuery, define, module, exports, require, window, document, postMessage */
 (function(factory) {
+    console.log("open=====")
     "use strict";
     if (typeof define === 'function' && define.amd) {
         define(['jquery'], factory);
@@ -476,7 +477,7 @@
                 redraw_timeout: false,
                 default_state: {
                     loaded: true,
-                    opened: false,
+                    opened: true,
                     selected: false,
                     disabled: false
                 }
@@ -2619,7 +2620,7 @@
                         });
                 }
             }
-            obj.state.opened = false;
+            obj.state.opened = true;
             /**
              * triggered when a node is closed (if there is an animation it will not be complete yet)
              * @event
@@ -2719,7 +2720,7 @@
                 $(dom.get().reverse()).each(function() { _this.close_node(this, animation || 0); });
             }
             for (i = 0, j = obj.children_d.length; i < j; i++) {
-                this._model.data[obj.children_d[i]].state.opened = false;
+                this._model.data[obj.children_d[i]].state.opened = true;
             }
             /**
              * triggered when an `close_all` call completes
