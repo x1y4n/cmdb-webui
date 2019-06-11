@@ -3,7 +3,6 @@ import {
   OnInit,
   Input,
   Injectable,
-  OnChanges,
   EventEmitter,
   Output,
   ViewChild
@@ -106,7 +105,7 @@ declare let $: any;
   //     ])
   // ]
 })
-export class CmdbMaintainContentComponent implements OnInit, OnChanges {
+export class CmdbMaintainContentComponent implements OnInit {
   @Input()
   selected: number;
   @Input()
@@ -197,10 +196,6 @@ export class CmdbMaintainContentComponent implements OnInit, OnChanges {
     this.getActiveGroup();
   }
 
-  //   ngOnChanges() {
-
-  //     this.getActiveGroup();
-  //   }
 
   selectedMaintainGroup(event: any) {
     this.currentPage = 1;

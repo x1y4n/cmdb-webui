@@ -93,9 +93,8 @@ export class PublicComponent implements OnInit, OnChanges {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
-        this.route.queryParams.subscribe(keywords => {
-            console.log(keywords.keywords)
-            this.keyword = keywords.keywords
+        this.route.queryParams.subscribe((item:any) => {
+            this.keyword = item.keywords
             this.index = -1;
             this.queryES()
         })

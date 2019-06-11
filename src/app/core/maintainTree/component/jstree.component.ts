@@ -44,7 +44,7 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
 
     ngOnInit() {
         toastr.options = {
-            "closeButton":true,          //是否显示关闭按钮（提示框右上角关闭按钮）
+            "closeButton": true,          //是否显示关闭按钮（提示框右上角关闭按钮）
             "debug": true,               //是否为调试
             "positionClass": "toast-bottom-right",  //消息框在页面显示的位置
             "onclick": null,              //点击消息框自定义事件
@@ -59,9 +59,9 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
         }
         console.log($("#jsTree"))
         // this.traverse(this.treeData)
-        
+
         this.showTree()
-       
+
 
     }
     ngAfterViewInit() {
@@ -85,40 +85,43 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
                 // let sysTreeData = response['data']
                 // curThis.treeSelNodeID.emit(sysTreeData[0]['OrganizationID'])
                 // curThis.traverse(sysTreeData)
-                 curThis.traverse(curThis.treeData)
+                curThis.traverse(curThis.treeData)
                 $('#jsTree').jstree({
-                    'plugins': ["contextmenu","dnd","massload","sort", "unique",  
-                                "changed","conditionalselect","search", "types", "state","core"],
+                    'plugins': ["contextmenu", "dnd", "massload", "sort", "unique",
+                        "changed", "conditionalselect", "search", "types", "state", "core"],
                     'types': {
                         'default': {
                             // 'icon': false , // 删除默认图标
-                            "icon" : "../../../../../src/assets/img/zhuji2.png"
+                            "icon": "../../../../../src/assets/img/zhuji2.png"
                         },
                     },
                     'core': {
                         'multiple': true,  // 可否多选
                         'data': this.dataSysTree, // 生成节点的数据，nodeData是后台返回的JSON数据
-                        'dblclick_toggle': true ,  //允许tree的双击展开
+                        'dblclick_toggle': true,  //允许tree的双击展开
                         "check_callback": true,
-        
+
                     },
-                    'state':{
-                        "opened":true,
-                        
+                    'state': {
+                        "opened": true,
+
                     },
-                  
-                 
+
+
                 })
                 // $('#jsTree').jstree().open_all(sysTreeData);
                 console.log("kkkkk===")
                 console.log(this.dataSysTree)
-             
-                
+
+
                 $("#jsTree").on("changed.jstree", function (data: any) {
                     // alert(data.instance.get_node(data.selected).text);   //存储当前选中的区域的名称
                     // alert($('#jsTree').jstree(true).get_selected(true)[0]);
-                    curThis.treeSelNodeID.emit($('#jsTree').jstree(true).get_selected(true)[0].id)
-                    curThis.treeSelNode.emit($('#jsTree').jstree(true).get_selected(true)[0])
+                    if ($('#jsTree').jstree(true).get_selected(true)[0]) {
+                        curThis.treeSelNodeID.emit($('#jsTree').jstree(true).get_selected(true)[0].id)
+                        curThis.treeSelNode.emit($('#jsTree').jstree(true).get_selected(true)[0])
+                    }
+
                 }).jstree()
             }
         })
@@ -131,8 +134,8 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
         let curThis = this
         data.forEach((value: any) => {
             let node = {};
-            node["id"] = value["OrganizationID"];    
-            node["text"] = value["OrganizationName"]; 
+            node["id"] = value["OrganizationID"];
+            node["text"] = value["OrganizationName"];
             node["parent"] = value["ParentID"];
             node['organizationKind'] = value["OrganizationKind"]
             node['organizationCode'] = value['OrganizationCode']
@@ -147,7 +150,7 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
                 this.traverse(value["Children"]);
             }
         })
-        
+
     }
 
 

@@ -1248,7 +1248,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
                 let excelTable : Array<any> = [];
 
                 for(let i = 0; i < this.detailRelationTable.length; i++){
-                    let excelRow: object={};
+                    let excelRow: Object={};
                     //module name message
                     for(let k = 0; k < this.relationshipModuleName.length; k++){
                          excelRow[this.relationshipModuleName[k].ralaModuleName] = this.detailRelationTable[i][this.relationshipModuleName[k].ralaModuleName].InstanceName;

@@ -141,7 +141,7 @@ export class CmdbLoginComponent implements OnInit {
                         var username = this.data["id"];
                         console.log('swrid',username);
                         this.webSocket = new WebSocket(this.url+username);
-                        this.webSocket.onopen = function(evn){
+                        this.webSocket.onopen = function(){
                             console.log("与后台系统建立连接---------当前连接数:");
                         }
                 

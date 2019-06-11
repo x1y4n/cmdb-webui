@@ -1,28 +1,12 @@
-import { reModuleName } from "../rename.pipe";
 import {
     Component,
     OnInit,
-    OnChanges,
     Output,
     Input,
     EventEmitter,
-    AfterViewInit,
-    OnDestroy,
-    SimpleChanges,
-    ElementRef,
-    ViewChild,
-    ViewRef,
-    ViewChildren,
-    QueryList
 } from "@angular/core";
 // import "layui"
 import * as XLSX from "xlsx";
-
-import { Serializer } from "@angular/compiler";
-import { forEach } from "@angular/router/src/utils/collection";
-import { jsonParse } from "../../maintain/cmdb-JSONparse.pipe";
-import { timeInterval } from "rxjs/operator/timeInterval";
-import { CmdbWaterMarkComponent } from "../../../core/chart/component/cmdb-watermark.component";
 
 declare var $: any;
 declare var config: any;
@@ -103,7 +87,7 @@ export class reportTableView implements OnInit {
 
     // 空白率
     modelRequired: string = "";
-    dateType: object = {};
+    dateType: Object = {};
     modelRequiredList: Array<any> = ['必填项', '全部'];
     dateTypeList: Array<any> = [];
 
@@ -407,15 +391,15 @@ export class reportTableView implements OnInit {
                 delete subData["startTime"];
                 delete subData["endTime"];
                 //增加新的参数并赋值
-                subData.condition = this.condition;
-                subData.value = this.rkValue;
+                subData['condition'] = this.condition;
+                subData['value'] = this.rkValue;
             }
         } else if (this.selectType == "Equipment_health_status") {
             //健康查询
             subData.queryType = "jk";
             delete subData["startTime"];
             delete subData["endTime"];
-            subData.status = this.equipStatus;
+            subData['status'] = this.equipStatus;
         } else if (this.type == "Device_in_and_out") {
             //设备出入库
             subData.queryType = "";
@@ -433,7 +417,7 @@ export class reportTableView implements OnInit {
     }
 
     //获取出入库视图
-    getreportTableView(subData: object) {
+    getreportTableView(subData: Object) {
         let self = this;
         $.ajax({
             type: "POST",
@@ -485,7 +469,7 @@ export class reportTableView implements OnInit {
         });
     }
     //获取非出入库报表视图
-    getNoreportsView(subData: object) {
+    getNoreportsView(subData: Object) {
         let self = this;
         $.ajax({
             type: "POST",
@@ -584,7 +568,7 @@ export class reportTableView implements OnInit {
                             }
                         }
 
-                        data.data.map((item, index) => {
+                        data.data.map((item: any, index: any) => {
                             self.modueleListArray.push({
                                 ralaModuleName: item.attributesName
                             });
@@ -737,7 +721,7 @@ export class reportTableView implements OnInit {
         }
     }
     //获取健康状态
-    getAttributeList(subData: object) {
+    getAttributeList(subData: Object) {
         let self = this;
         this.equipStatusArray = [];
         $.ajax({
@@ -750,7 +734,7 @@ export class reportTableView implements OnInit {
                     self.equipStatusArray = [];
                     let listArray = data.data[0].Value.split(",");
 
-                    listArray.map(item => {
+                    listArray.map((item: any) => {
                         let subItem = {
                             label: "",
                             value: ""
@@ -783,7 +767,7 @@ export class reportTableView implements OnInit {
                     let excelTable: Array<any> = [];
 
                     for (let i of this.detailRelationListArray) {
-                        let excelRow: object = {};
+                        let excelRow: Object = {};
                         //module name message
                         for (let k of this.relationshipModuleName) {
                             excelRow[k.ralaModuleName] = i[k.ralaModuleName];

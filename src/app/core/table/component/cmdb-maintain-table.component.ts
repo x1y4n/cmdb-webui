@@ -52,7 +52,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     //高级搜索input
     showSel: boolean = false
     //高级搜索数据
-    selData: object = {}
+    selData: Object = {}
     //关键字搜索
     keywords: string = ''
     //移交后的维护组/仓库ID
@@ -976,6 +976,7 @@ export class CmdbMaintainTableComponent implements OnInit {
 
             console.log("Isadmin: " + that.isAdmin, that.isGroupMember);
             if (index != -1) {
+                console.log('swrswrswr',that.data[index]);
                 that.selectedInstanceID = that.data[index].ModuleInstanceID;
                 let temp = {
                     modalId: that.data[index].ModuleInstanceID,
@@ -983,7 +984,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                     isTopoViewInstance: false,
                     isEdit: true,
                     maintainGroupID: that.maintainGroupID,
-                    tabInfo: that.tabInfo,
+                    tabInfo: that.data[index].ModuleID,
                     type: type,
                 }
                 that.showLayer(temp);

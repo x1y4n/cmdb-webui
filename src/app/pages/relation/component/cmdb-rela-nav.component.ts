@@ -19,7 +19,7 @@ export class CmdbRelaNavComponent implements OnInit {
     //all关系数据
     allRela: Array<any> = []
     //新建关系
-    newRela: object = {}
+    newRela: Object = {}
     //选择的关系
     selectRela: any = {}
 

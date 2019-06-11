@@ -33,7 +33,7 @@ export class CmdbIconNavComponent implements OnInit {
 
     //接收父变动icon标志
     @Input()
-    iconInfo: object = {}
+    iconInfo: Object = {}
 
     //自适应页面高度
     pageHeight: number

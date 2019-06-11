@@ -47,7 +47,7 @@ export class CmdbTableComponent implements OnInit {
     showSel: boolean = false
 
     //高级搜索数据
-    selData: object = {}
+    selData: Object = {}
     //关键字搜索
     keywords: string = ''
     //认领1 未认领0

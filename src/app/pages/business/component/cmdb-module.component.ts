@@ -170,7 +170,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     upFile4: boolean = false
 
     //创建模型关系
-    newRelaData: object = {}
+    newRelaData: Object = {}
 
     //模型CI数据
     moduleInst: Array<any> = []
@@ -186,9 +186,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     newModInsFlag: number = 1
 
     //CI编辑模型
-    editModuleIns: object = {}
+    editModuleIns: Object = {}
 
-    editModuleInsRole: object = {}
+    editModuleInsRole: Object = {}
     //验证CI输入
     validInsFlag: string = ''
 
@@ -210,7 +210,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //关联模型CI
     relaIns: any[] = []
     //保存新建编辑CI
-    saveInsArr: object = {}
+    saveInsArr: Object = {}
     //编辑属性CI关系
     editAttrInsRela: Array<any> = []
     //拼接数据传给子
@@ -234,7 +234,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //编辑属性分组showornot
     editAttrG: boolean = false
     //编辑属性组名
-    editAGName: object = {}
+    editAGName: Object = {}
     //选中属性组
     selGp: string = ''
 
@@ -247,7 +247,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //编辑关系分组showornot
     editRelaG: boolean = false
     //编辑关系组名
-    editRGName: object = {}
+    editRGName: Object = {}
     //选中关系组
     selRelaGp: string = ''
     //获取关系role
@@ -266,7 +266,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //选择为下拉菜单时浮动框
     showOption: boolean = false
     //下拉菜单写数据
-    optionData: object = {}
+    optionData: Object = {}
     optionEdit: Array<any> = []
     //所有下拉菜单数据数组 最终数据
     allOptionData: any = {}
@@ -3100,7 +3100,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     Err: Array<any> = []
-    editModuleInsEn: object = {}
+    editModuleInsEn: Object = {}
 
     getmoduleInstances() {
         return new Promise((resolve) => {

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, SimpleChanges } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
@@ -54,7 +54,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
 
     //新建修改模块信息
-    modelInfo: object = {}
+    modelInfo: Object = {}
     modelTitle: string = ''
 
     //模型列表关键字
@@ -83,7 +83,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
 
     //所有图标
-    allIcons: object = {}
+    allIcons: Object = {}
 
     //被选图标id
     iconSelID: string;
@@ -180,7 +180,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
 
     }
 
-    ngOnChanges(change: SimpleChange) {
+    ngOnChanges(change: SimpleChanges) {
         if (change['refreshTree'] && change['refreshTree'].previousValue != change['refreshTree'].currentValue) {
             let selectCateID = this.selectCateID
             let selectParID = this.selectParID

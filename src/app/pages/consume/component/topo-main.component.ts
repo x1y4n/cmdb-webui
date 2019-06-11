@@ -101,7 +101,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     width: any = "41%";
 
-    loadingList: string = "";
+    loadingList: boolean = false;
 
     consumeGraphType: number = 0;
 
@@ -247,7 +247,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             // this.topoGraphs = null;
             let ngthis = this;
             let pageNum = 10000;
-            this.loadingList = 0
+            ngthis.loadingList = false;
             $.ajax({
                 type: 'POST',
                 xhrFields: { withCredentials: true },
@@ -259,21 +259,22 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     ngthis.totalNumber = data.data.resultCount;
                     ngthis.topoGraphs = data.data.resultSet;
                     if (ngthis.selectedtopoType == 1) {
-                        ngthis.topoGraphs = ngthis.topoGraphs.filter(item => {
+                        ngthis.topoGraphs = ngthis.topoGraphs.filter((item: any) => {
                             return item.consumeGraphName !== ""
                         })
                         if (ngthis.topoGraphs.length == 0) {
                             toastr["warning"]("搜索结果不存在", "消费管理-我的视图");
                         }
-                    },
-                    complete: function () {
-                        ngthis.loadingList = 1;
-                        if ($(".topo-pic-box").length > 0) {
-                            this.width = $(".topo-pic-box").height();
-                        }
-                    },
-                    dataType: 'json'
-                });
+                    }
+                },
+                complete: function () {
+                    ngthis.loadingList = true;
+                    if ($(".topo-pic-box").length > 0) {
+                        this.width = $(".topo-pic-box").height();
+                    }
+                },
+                dataType: 'json'
+            })
         } else {
             if (this.whichSel == 2) {
                 let id = +localStorage.getItem("groupID");
@@ -293,7 +294,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             // this.topoGraphs = null;
             let ngthis = this;
             let pageNum = 10000;
-            ngthis.loadingList = 0
+            ngthis.loadingList = false
             ngthis.topoGraphs = []
             //当前选中为机柜视图时
             if (type == 4 && this.showContent == "machine") {
@@ -351,29 +352,16 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                         ngthis.topoGraphs = data.data.resultSet;
                         if (type == 1) {
 
-                            // let newArray=ngthis.topoGraphs.filter(item=>{
-                            //     return item.consumeGraphName=="" 
-                            // })
-                            ngthis.topoGraphs = ngthis.topoGraphs.filter(item => {
+                            ngthis.topoGraphs = ngthis.topoGraphs.filter((item:any) => {
                                 return item.consumeGraphName !== ""
                             })
-                            // console.log(newArray)
-                            // for(let i of newArray){
-
-
-
-                            // }
-
-
-
-
                         }
                         if (ngthis.topoGraphs.length == 0) {
                             toastr["warning"]("搜索结果不存在", "消费管理-我的视图");
                         }
                     },
                     complete: function () {
-                        ngthis.loadingList = 1;
+                        ngthis.loadingList = true;
                         if ($(".topo-pic-box").length > 0) {
                             this.width = $(".topo-pic-box").height();
                         }
@@ -488,7 +476,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.showContent = "cabinet";
         let subData = { "moduleID": moduleID, instanceID: instanceID };
         this.currentMachine = currentMachine
-        // this.loadingList = "";
         this.cabinetList = [];;
         let self = this
         this.openLayerLoad()
@@ -502,7 +489,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     }
     //获取机柜信息请求
-    getCabinelist(subData: object) {
+    getCabinelist(subData: Object) {
         let self = this
         $.ajax({
             type: 'POST',
@@ -511,7 +498,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             url: config.webServer + 'consumeGraph/getCabinetWithState.do',
             data: subData,
             success: function (data: any) {
-                // self.loadingList = 1;
                 let CabFilterList: Array<any> = [];
                 CabFilterList = data.data
                 //根据机柜编号后四位进行筛选出机柜进行排列
@@ -520,7 +506,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     let endLength = i["机柜编号"].length - 2
                     let newItem = {
                         id: '',
-                        children: []
+                        children: <any>[]
 
                     };
                     //对机柜名称进行修改，只取最后标识符“-”后边
@@ -561,7 +547,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
 
                 }
-                // self.loadingList = 1
                 layer.close(self.layerindex)
 
 
@@ -579,7 +564,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         let subData = { moduleID: moduleID, instanceID: instanceID }
         let self = this
         // self.cabinetDetailList =[]
-        self.loadingList = "";
+        self.loadingList = false;
         // for(let j=1;j<=42;j++){
         //     let newItem ={"statsu":false,name:'空',id:''}
         //     newItem.id = j
@@ -694,7 +679,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
                 },
                 complete: function () {
-                    self.loadingList = 1;
+                    self.loadingList = true;
                 },
                 dataType: 'json'
             });
@@ -873,7 +858,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 this.showContent = ""
         }
         if (type == 2 && this.selectedtopoType == 2) {
-            this.loadingList = 1
+            this.loadingList = true
             return false
         }
         setTimeout(() => {
@@ -886,39 +871,8 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.type = 'edit';
     }
 
-    //保存编辑、新增拓扑图
-    saveTopology() {
-        // swal({
-        //     title: '确定要吗？',
-        //     type: "warning",
-        //     showCancelButton: true,
-        //     confirmButtonClass: "btn-info",
-        //     confirmButtonText: "确定",
-        //     cancelButtonText: "取消",
-        //     closeOnConfirm: false,
-        //     closeOnCancel: true
-        // },function(isConfirm: any) {
-        //     if(isConfirm) {
-        //         this.topoGraphSelected = null;
-        //         this.type = 'small';
-        //         //重新获取拓扑图列表
-        //         this.getConsumeGraphList();
-        //         swal("保存成功", "请继续操作！", "success")
-        //     }
-        // })
-
-        // if(this.topoName =='' || this.topoName.trim() == ''){
-        //     this.resertAdding('1', null );
-        //     console.log("新加的")
-        //     $('#addTopoModal').modal('show');
-        // }
-        // else {
-        //     console.log("不弹出了");
-        // }
-    }
-
     //取消保存
-    cancelSaveTopology(e?: any, consumeGraphType: number, consumeGraphID: number, ) {
+    cancelSaveTopology(e: any, consumeGraphType?: number, consumeGraphID?: number, ) {
         // console.log(this.consumeGraphID);
         // console.log(this.topoName);
         var regex = /^[a-z0-9A-Z_\u4e00-\u9fa5]+$/;
@@ -946,7 +900,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         } else if (consumeGraphType == 1 && consumeGraphID != -1) {
             //自定义消费
             //进行查询
-            let newSelected = this.topoGraphs.filter(item => {
+            let newSelected = this.topoGraphs.filter((item:any) => {
                 return item.consumeGraphID == consumeGraphID
             })
             if (newSelected.length !== 0) {
@@ -1121,7 +1075,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     getMaintainGroupList() {
 
         let ngthis = this;
-        this.loadingList = 0
+        this.loadingList = false
         $.ajax({
             url: config.webServer + "maintainGroup/getMaintainGroupList.do",
             xhrFields: { withCredentials: true },
@@ -1133,7 +1087,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                 ngthis.maintainGroupList = data.data;
             },
             complete: function () {
-                ngthis.loadingList = 1;
+                ngthis.loadingList = true;
             },
             dataType: 'json'
         })
@@ -1146,7 +1100,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     intoConumeList(id: number, topocount: number, cuscount: number) {
         let count = this.selectedtopoType == 0 ? topocount : cuscount;
         if (count !== 0) {
-            this.loadingList = 0;
+            this.loadingList = false;
             this.whichSel = 2;
             this.thisGroupID = id;
             localStorage.setItem("groupID", id + '')
@@ -1164,7 +1118,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     correctness: boolean;
     getGroupConsumeList(id: number) {
         let ngthis = this;
-        this.loadingList = 0
+        this.loadingList = false
         // id = +localStorage.getItem("groupID")
         $.ajax({
             type: 'POST',
@@ -1189,7 +1143,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     } else {
                         ngthis.correctness = false;
                     }
-                    ngthis.loadingList = 1
+                    ngthis.loadingList = true
                 }
                 ngthis.keywords = '';
             },
@@ -1394,7 +1348,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     layerindex: number
     //机柜详情展示
-    async toggleShow(index: number, cabinet: object) {
+    async toggleShow(index: number, cabinet: Object) {
 
         this.openLayerLoad()
         setTimeout(() => {
@@ -1408,7 +1362,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
 
     }
 
-    async toggleShow2(index: number, cabinet: object) {
+    async toggleShow2(index: number, cabinet: Object) {
         let self = this
         self.chosseIndex = index + 1
         console.log('cabinet', cabinet);
@@ -1432,18 +1386,18 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             // $('#cabinetDeitalInfo').show();
             // return 
             //  await this.showCabinetDeitalInfo()
-            for (let canbinetInstance of cabinet.children) {
+            for (let canbinetInstance of cabinet['children']) {
                 let detaiInfoItem = {
                     name: '',
                     moduleID: '',
                     instanceID: '',
-                    cabinetDetailList: [],
+                    cabinetDetailList: <any>[],
                 }
                 let list = await self.getCabinetDetailInfo(canbinetInstance.private_ralationshipModuleID, canbinetInstance.private_id)
                 detaiInfoItem.name = canbinetInstance.cabinetName
                 detaiInfoItem.moduleID = canbinetInstance.private_ralationshipModuleID
                 detaiInfoItem.instanceID = canbinetInstance.private_id
-                detaiInfoItem.cabinetDetailList = JSON.parse(list)
+                detaiInfoItem.cabinetDetailList = JSON.parse(list.toString())
                 //机柜名称
                 setTimeout(() => {
                     layer.close(self.layerindex)
@@ -1570,7 +1524,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.preName + '&preU=' + tempu;
         } else {
             let tempu = "U" + self.firstU;
-            param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + this.dangbanname +'&preU=' + tempu;
+            param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + this.dangbanname + '&preU=' + tempu;
         }
         self.CmdbService.postDataByFullUrl(url, param).subscribe(async data => {
             if (data['code'] == '000000') {
@@ -1598,10 +1552,10 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     }
     deletePreModal() {
         let self = this;
-        let url = 'consumeGraph/deleteCarbinetPreAllocation.do?',param;
+        let url = 'consumeGraph/deleteCarbinetPreAllocation.do?', param;
         param = 'moduleID=' + self.preModalId + '&instanceID=' + self.preinsId + '&pcName=' + self.delName
-        if(self.pretype == "挡板"){
-            param +='&preU=U' + self.firstU;console.log(param);
+        if (self.pretype == "挡板") {
+            param += '&preU=U' + self.firstU; console.log(param);
         }
         self.CmdbService.postDataByFullUrl(url, param).subscribe(async data => {
             if (data['code'] == '000000') {

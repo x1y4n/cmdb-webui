@@ -104,7 +104,7 @@ export class CmdbMaintainAutofindComponent implements OnInit, OnChanges {
 
   showSel: boolean = false;
 
-  selData: object = {};
+  selData: Object = {};
 
   keyWord: string = "";
 

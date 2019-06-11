@@ -86,7 +86,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     //编辑或新增实例flag 新增0 编辑1
     title: string = '';
     //保存新增编辑实例
-    saveInsArr: object = {};
+    saveInsArr: Object = {};
     //关闭弹框刷新实例列表，同时重置实例ID和模型ID
     @Output()
     closeModal = new EventEmitter()
@@ -244,8 +244,11 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.editModuleIns = data['data']['resultSet'][0];
-                this.oldeditModuleIns = JSON.parse(JSON.stringify(data['data']['resultSet'][0]));
-                this.maintainGroupID = data['data']['resultSet'][0].MaintainGroupID;
+                if(data['data']['resultSet'][0]){
+                    this.oldeditModuleIns = JSON.parse(JSON.stringify(data['data']['resultSet'][0])); 
+                    this.maintainGroupID = data['data']['resultSet'][0].MaintainGroupID;
+                }
+                
             }
         })
     }
