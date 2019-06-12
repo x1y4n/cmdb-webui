@@ -474,7 +474,9 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
             if(attrid != null && this.isEdit){
                 for(let i of this.data){
                     if(i.attributesID == attrid){
-                        this.editModuleIns[i.attributesName] = data.data[0]['名称'];
+                        if(this.editModuleIns){
+                            this.editModuleIns[i.attributesName] = data.data[0]['名称'];
+                        }
                         this.insRefData[i.attributesName] = data.data[0]['private_id'];
                     }
                 }
