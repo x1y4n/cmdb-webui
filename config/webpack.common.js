@@ -20,8 +20,8 @@ module.exports = {
       'CodeMirror': helpers.root('src', 'assets/global/plugins/codemirror/lib/codemirror.js'),
       'Loading': helpers.root('src', 'assets/loading/loading.js'),
       'swal': helpers.root('src', 'assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js'),
-      'datatables.net': helpers.root('src', 'assets/global/scripts/datatable.js'),
-      'datatables.net-buttons': helpers.root('src', 'assets/global/scripts/datatable.js'),
+      'datatables.net': helpers.root('src', 'assets/global/scripts/datatable.min.js'),
+      'datatables.net-buttons': helpers.root('src', 'assets/global/scripts/datatable.min.js'),
       'ComponentsSelect2': helpers.root('src', 'assets/pages/scripts/components-select2.min.js'),
       'jquery-ui': helpers.root('src', 'assets/jquery-ui/jquery-ui.min.js'),
       'layui': helpers.root('src', 'assets/layui/layui.js')
