@@ -163,11 +163,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     ralationshipGroupID: string = ''
 
 
-    //显示文件选择 1属性 2CI 3入库 4上架
+    //显示文件选择 1属性 2CI 3入库 4上架 5下架
     upFile1: boolean = false
     upFile2: boolean = false
     upFile3: boolean = false
     upFile4: boolean = false
+    upFile5: boolean = false
 
     //创建模型关系
     newRelaData: Object = {}
@@ -632,6 +633,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.upFile2 = false
             this.upFile3 = false
             this.upFile4 = false
+            this.upFile5 = false
             this.editRelaFlag = false
             this.isRefresh = false;
         } else if (this.tabInfos == '' || this.tabInfos == undefined || !this.tabInfos) {
@@ -781,6 +783,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.upFile2 = false
         this.upFile3 = false
         this.upFile4 = false
+        this.upFile5 = false
         this.selectPage = 1
         this.relaTabFlag = 1
         this.relaKeyword = ""
@@ -2322,7 +2325,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
 
-    //导入 1属性 2CI 3入库 4上架
+    //导入 1属性 2CI 3入库 4上架 5下架
     importModule(ind: number, flag: boolean, event: any) {
         if (ind == 1) {
             this.upFile1 = flag
@@ -2340,6 +2343,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             //上架
             this.upFile4 = flag
             this.fileList = event.target.files
+        } else if (ind == 5) {
+            //下架
+            this.upFile5 = flag
+            this.fileList = event.target.files
         }
     }
     //隐藏上传btn
@@ -2352,6 +2359,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.upFile3 = flag
         } else if (ind == 4) {
             this.upFile4 = flag
+        } else if (ind == 5) {
+            this.upFile5 = flag
         }
     }
     // 定义事件，上传文件     
@@ -2451,8 +2460,31 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 this.loading = 0;
             })
 
+        }else if (ind == 5) {
+            //下架
+            this.loading = 1;
+            this.loadingType = "下架";
+            let url = 'instance/offMachine.do?moduleID=' + this.tabInfos
+            this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
+                // this.loading = 1;
+                //$("#loadView").show();
+                if (data['code'] == '000000') {
+                    swal("上传成功", "", "success");
+                    this.selectPage = 1
+                    this.showDatas()
+                    this.upFile5 = false
+                    this.getmoduleInstance()
+                    $("#J_FileUpload5").val("")
+                    $('#closeUpload5').click()
+                } else {
+                    swal("导入失败", data.message, "error");
+                    this.upFile5 = false
+                    $("#J_FileUpload5").val("")
+                    $('#closeUpload5').click()
+                }
+                this.loading = 0;
+            })
         }
-
     }
 
 
