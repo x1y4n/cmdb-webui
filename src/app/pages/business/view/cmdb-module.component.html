@@ -66,12 +66,13 @@
                 <th style="text-align:center"> 属性名称 </th>
                 <th style="text-align:center"> 属性类型 </th>
                 <th style="text-align:center"> 属性分组 </th>
-                
+
                 <th style="text-align:center"> 来源 </th>
                 <th style="text-align:center"> 维护方式 </th>
                 <th style="text-align:center"> 源字段名 </th>
                 <!--<th style="text-align:center"> 属性排序 </th>-->
                 <th style="text-align:center"> 是否必填 </th>
+                <th style="text-align:center"> 必填限定时间 </th>
                 <th style="text-align:center"> 是否标签 </th>
                 <th style="text-align:center"> 是否可用 </th>
               </tr>
@@ -95,6 +96,8 @@
                       checked='row.isRequired==true' [disabled]='show==1' />
                     <span></span>
                   </label>
+                </td>
+                <td>{{row.requireLimitTime}}
                 </td>
                 <td>
                   <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
@@ -156,6 +159,7 @@
                 <th style="text-align:center">引用属性</th>
                 <th style="text-align:center"> 限制条件 </th>
                 <th style="text-align:center"> 是否必填 </th>
+                <th style="text-align:center"> 来源 </th>
                 <th> </th>
               </tr>
             </thead>
@@ -190,13 +194,18 @@
                 <td *ngIf="data.attributesID!==null">是</td>
                 <td> {{data.limitCoditionName}} </td>
                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.required ?'是':'否'}} </td>
-                <td *ngIf='data.ralationshipID==relaSelRow'>                  
+                <td *ngIf='data.ralationshipID==relaSelRow'>
                   <select style="width: 70px;height:25px;margin-top:-4px;text-indent: 10px;" class="input-inline"
-                  [(ngModel)]='isrelaRequire' name="isrelaRequire">
-                  <option *ngFor='let item of relaRequireOption' [value]="item.value">
-                    {{item.label}} </option>
-                </select>
-              </td>
+                    [(ngModel)]='isrelaRequire' name="isrelaRequire">
+                    <option *ngFor='let item of relaRequireOption' [value]="item.value">
+                      {{item.label}} </option>
+                  </select>
+                </td>
+                <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.source}} </td>
+                <td *ngIf='data.ralationshipID==relaSelRow'>
+                    <input style="width:90px" type='text' name='source' maxLength="12" [(ngModel)]='data.source'
+                    [title]='data.source' />
+                </td>
                 <td>
                   <ng-container *ngIf="isSuperAdmin=='true'||!data.isSystemDefined">
                     <img *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 45%"
@@ -209,6 +218,7 @@
                     <i *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class=" glyphicon glyphicon-ok"
                       style="cursor:pointer;color:#0077D2;zoom:110%" (click)="saveMouRela(data)"></i>
                   </ng-container>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -234,8 +244,8 @@
                 <option [value]="item.ralationshipID" *ngFor="let item of relationshipModuleList">
                   关系-{{item.ralationshipModule}}</option>
               </select>
-              <input name="relaKeyword" [(ngModel)]='relaKeyword' type="text"
-                class="form-control input-circle-left" (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2;    
+              <input name="relaKeyword" [(ngModel)]='relaKeyword' type="text" class="form-control input-circle-left"
+                (keyup.enter)='sinSelect()' style="background-color:#ffffff;color:#a2a2a2;    
                                 width: 50%;
                                 border-radius: 0!important;
                                 height: 32px;" [placeholder]="'请输入'+curModuleName+'关键字'">
@@ -418,6 +428,7 @@
                   <th style="text-align:center"> 源字段名 </th>
 
                   <th style="text-align:center"> 是否必填 </th>
+                  <th style="text-align:center"> 必填限定时间 </th>
                   <th style="text-align:center"> 是否标签 </th>
                   <th style="text-align:center"> 是否可用 </th>
                 </tr>
@@ -496,18 +507,18 @@
                           {{attr.attributesGroupName}}</option>
                       </select>
                     </td>
-                    
+
                     <td>
-                        <input style="width:90px"  type='text' name='source'
-                          maxLength="12" [(ngModel)]='row.source' [title]='row.source' />
+                      <input style="width:90px" type='text' name='source' maxLength="12" [(ngModel)]='row.source'
+                        [title]='row.source' />
                     </td>
                     <td>
-                        <input style="width:90px"  type='text' name='maintainWey'
-                          maxLength="12" [(ngModel)]='row.maintainWey' [title]='row.maintainWey' />
+                      <input style="width:90px" type='text' name='maintainWey' maxLength="12"
+                        [(ngModel)]='row.maintainWey' [title]='row.maintainWey' />
                     </td>
                     <td>
-                        <input style="width:90px"  type='text' name='sourceAttrName'
-                          maxLength="12" [(ngModel)]='row.sourceAttrName' [title]='row.sourceAttrName' />
+                      <input style="width:90px" type='text' name='sourceAttrName' maxLength="12"
+                        [(ngModel)]='row.sourceAttrName' [title]='row.sourceAttrName' />
                     </td>
 
                     <td style="text-overflow: unset">
@@ -517,6 +528,12 @@
                         <span></span>
                       </label>
                     </td>
+                    <td>
+                      <input class="form-control input-inline input-ins-right" style="width: 100%"
+                        [(ngModel)]='row.requireLimitTime' type='date' [name]="row.requireLimitTime"
+                        [disabled]="row.attributesName=='名称'" />
+                    </td>
+
                     <td style="text-overflow: unset">
                       <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
                         <input [disabled]="row.attributesName=='名称'" type='checkbox' name='islabel'
@@ -941,16 +958,15 @@
                             (dataSubmit)='selRef[row.instanceColumnName]=$event'></single-search>
                         </ng-container> -->
                         <ng-container *ngSwitchCase="'REFERENCE'">
-                          <single-search *ngIf="row.ralationshipID ==null" [textPosition]="'-100px'"
-                            [width]="'220px'" [data]='insRefData[row.instanceColumnName]'
-                            [tit]="'请选择下拉菜单'" [param2]="'ID'" [doFlag]='doFlag'
-                            [selectedDate]='selRef[row.instanceColumnName]' [param1]="'Name'"
+                          <single-search *ngIf="row.ralationshipID ==null" [textPosition]="'-100px'" [width]="'220px'"
+                            [data]='insRefData[row.instanceColumnName]' [tit]="'请选择下拉菜单'" [param2]="'ID'"
+                            [doFlag]='doFlag' [selectedDate]='selRef[row.instanceColumnName]' [param1]="'Name'"
                             (dataSubmit)='selRef[row.instanceColumnName]=$event'>
                           </single-search>
                           <input *ngIf="row.ralationshipID !==null" disabled
                             class="form-control input-inline input-ins-right"
-                            [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="20"
-                            type='text' [name]="row.instanceColumnName" />
+                            [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="20" type='text'
+                            [name]="row.instanceColumnName" />
                         </ng-container>
                         <!-- 文章 -->
                         <textarea *ngSwitchCase="'TEXT'" class="form-control"
@@ -1033,16 +1049,15 @@
                           </ng-container>
                           <!--引用-->
                           <ng-container *ngSwitchCase="'REFERENCE'">
-                            <single-search *ngIf="row.ralationshipID ==null" [textPosition]="'-100px'"
-                              [width]="'220px'" [data]='insRefData[row.instanceColumnName]'
-                              [tit]="'请选择下拉菜单'" [param2]="'ID'" [doFlag]='doFlag'
-                              [selectedDate]='selRef[row.instanceColumnName]' [param1]="'Name'"
+                            <single-search *ngIf="row.ralationshipID ==null" [textPosition]="'-100px'" [width]="'220px'"
+                              [data]='insRefData[row.instanceColumnName]' [tit]="'请选择下拉菜单'" [param2]="'ID'"
+                              [doFlag]='doFlag' [selectedDate]='selRef[row.instanceColumnName]' [param1]="'Name'"
                               (dataSubmit)='selRef[row.instanceColumnName]=$event'>
                             </single-search>
                             <input *ngIf="row.ralationshipID !==null" disabled
                               class="form-control input-inline input-ins-right"
-                              [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="20"
-                              type='text' [name]="row.instanceColumnName" />
+                              [(ngModel)]='editModuleIns[row.instanceColumnName] ' maxlength="20" type='text'
+                              [name]="row.instanceColumnName" />
                           </ng-container>
                           <!-- 文章 -->
                           <textarea *ngSwitchCase="'TEXT'" class="form-control"

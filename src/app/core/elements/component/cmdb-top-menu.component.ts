@@ -1,6 +1,7 @@
 import { Component, OnInit, OnChanges,Input, EventEmitter, Output, Renderer } from '@angular/core';
 import { Route, ActivatedRoute, Router } from '@angular/router';
 import { CmdbService } from '../../service/cmdb-service.service';
+
 declare var config: any;
 import { Observable } from 'rxjs/Observable';
 
@@ -88,6 +89,7 @@ export class CmdbTopMenuComponent implements OnInit {
     keywords: string = ''
 
     searchBoxWidth: string;
+    url: string = "/loginCount/";
 
     currentSite: string = this.CmdbService.currentSite;
 
@@ -134,6 +136,27 @@ export class CmdbTopMenuComponent implements OnInit {
         })
 
         this.getSearchBoxWidth()
+
+        this.CmdbService.createObservableSocket(config.webSocketServer+this.url+this.userName)
+        .subscribe(
+          data => console.log(data),
+          err => console.log(err),
+          () => console.log("流已经结束")
+        );
+
+        // if(this.webSocket){
+        //     alert("已经建立连接");
+        //     return;
+        // }
+        // this.webSocket = new WebSocket(config.webSocketServer+this.url+this.userName);
+       
+        // this.webSocket.onopen = function(){
+        //     console.log("与后台系统建立连接---------当前连接数:");
+        // }
+
+        // this.webSocket.onclose = function(){
+        //     console.log("连接关闭");
+        //  };
     }
 
 

@@ -59,9 +59,6 @@ export class CmdbLoginComponent implements OnInit {
     //当前url
     curUrl: string = ''
 
-    webSocket:any
-    url: string = "ws://192.168.1.158:9999/webserver/loginCount/";
-
     //是否超级管理员 0不是
     isSuperAdmin: number = 0
 
@@ -134,20 +131,20 @@ export class CmdbLoginComponent implements OnInit {
                         new cookie().setCookie("isAdmin", data.data["isAdmin"], 24*60, "/");
                         //跳转 超级管理员到首页 其他人到维护 30 系统管理20 普通10
                         // 登录信息统计
-                        if(this.webSocket){
-                            alert("已经建立连接");
-                            return;
-                        }
-                        var username = this.data["id"];
-                        console.log('swrid',username);
-                        this.webSocket = new WebSocket(this.url+username);
-                        this.webSocket.onopen = function(){
-                            console.log("与后台系统建立连接---------当前连接数:");
-                        }
+                        // if(this.webSocket){
+                        //     alert("已经建立连接");
+                        //     return;
+                        // }
+                        // var username = this.data["id"];
+                        // console.log('swrid',username);
+                        // this.webSocket = new WebSocket(this.url+username);
+                        // this.webSocket.onopen = function(){
+                        //     console.log("与后台系统建立连接---------当前连接数:");
+                        // }
                 
-                        this.webSocket.onclose = function(){
-                            console.log("关闭");
-                         };
+                        // this.webSocket.onclose = function(){
+                        //     console.log("关闭");
+                        //  };
                         if (data.data["isAdmin"] == '30') {
                             let link = ['/main/front-page'];
                             this.router.navigate(link);

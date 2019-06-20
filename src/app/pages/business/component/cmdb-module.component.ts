@@ -1975,6 +1975,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             selectedModuleID: this.tabInfos,
             ralationshipModuleID: row.ralationshipModuleID,
             required: this.isrelaRequire,
+            source: row.source
         }
         let url = 'ralationship/modifyModuleRalaitionship.do'
         let params = 'modifyJson=' + JSON.stringify(obj)

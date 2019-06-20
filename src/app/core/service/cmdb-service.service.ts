@@ -13,6 +13,7 @@ declare var swal: any
 
 export class CmdbService {
 
+    ws: WebSocket;
     option: any
 
     options: any
@@ -21,7 +22,7 @@ export class CmdbService {
 
     Magnify: any
 
-    TOUCH_START_EVENT:any
+    TOUCH_START_EVENT: any
     session: string;
 
     //修改后的用户名
@@ -274,7 +275,7 @@ export class CmdbService {
         return list
     }
 
-    
+
     /**
      * 
      * @param element
@@ -282,7 +283,7 @@ export class CmdbService {
      * @param self
      */
 
-     initDialog(element: any, self: any) {
+    initDialog(element: any, self: any) {
         if (element.length !== 0) {
             let _this = self
             // setTimeout(() => {
@@ -292,16 +293,16 @@ export class CmdbService {
                 autoOpen: false,
                 height: screenHeight * 0.9 - 90,
                 width: screenWidth * 0.7,
-                
+
                 modal: 0,
                 draggable: !0,
                 resizable: !0,
-                open: function(e: any, ui: any) {
+                open: function (e: any, ui: any) {
 
                     console.log("我是")
                     var $dialog = $(this);
                     var atext = $(".ui-dialog-titlebar-close")
-                               .replaceWith('<p class="ui-xlgwr"> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
+                        .replaceWith('<p class="ui-xlgwr"> <span class="ui-icon ui-icon-extlink">extlink</span><span class="ui-icon ui-icon-closethick">close</span></p>');
                     var flag = true;
                     $(".ui-xlgwr>span").click(function () {
                         console.log("嗨")
@@ -316,7 +317,7 @@ export class CmdbService {
                                 //window.resizeTo(myw, myh);     //把当前窗体的长宽跳转为myw和myh
                                 $dialog.dialog({
                                     position: ['left', 'top'],
-                                    width: myw ,
+                                    width: myw,
                                     height: myh - 90,
                                 }).parent().css({
                                     top: 0,
@@ -331,47 +332,47 @@ export class CmdbService {
                                     height: 600
                                 });
                             }
-                        // } else if (spantext == "minusthick") {
-                        //     $dialog.dialog({
-                        //         position: 'buttom',
-                        //         width: 810,
-                        //         height: 610
-                        //     })
-                        } else if (spantext == "close" ) {
+                            // } else if (spantext == "minusthick") {
+                            //     $dialog.dialog({
+                            //         position: 'buttom',
+                            //         width: 810,
+                            //         height: 610
+                            //     })
+                        } else if (spantext == "close") {
                             $dialog.dialog("close");
                         } else {
                             alert("请选择正确的图标,谢谢.");
                         }
-                    }); 
-                    $(".ui-draggable-handle").dblclick(function() {
+                    });
+                    $(".ui-draggable-handle").dblclick(function () {
                         console.log("hahahahahaha");
                         if (window.screen) {              //判断浏览器是否支持window.screen判断浏览器是否支持screen
                             var myw = screen.availWidth;   //定义一个myw，接受到当前全屏的宽
                             var myh = screen.availHeight;  //定义一个myw，接受到当前全屏的高
                             //window.moveTo(0, 0);           //把window放在左上脚
                             //window.resizeTo(myw, myh);     //把当前窗体的长宽跳转为myw和myh
-                            if(flag) {
+                            if (flag) {
                                 flag = false;
                                 $dialog.dialog({
                                     position: ['left', 'top'],
-                                    width: myw ,
+                                    width: myw,
                                     height: myh - 90,
                                 }).parent().css({
                                     top: 0,
                                     left: 0
                                 });
-                            }else {
+                            } else {
                                 flag = true;
                                 $dialog.dialog({
                                     position: ['left', 'top'],
                                     width: myw * 0.7,
-                                    height: myh *0.9 -90
+                                    height: myh * 0.9 - 90
                                 }).parent().css({
                                     top: 0.05 * myh - 30,
                                     left: 0.15 * myw
                                 });
                             }
-                            
+
                         }
                     })
 
@@ -418,16 +419,27 @@ export class CmdbService {
                     //     $(this).unbind("mousemove");
                     // })
                 },
-                
+
             })
-            
+
         }
-        
+
         // console.log(screen.availWidth)
         // console.log(screen.availHeight)
         // console.log(window.screenLeft)
         // console.log(window.screenTop)
         var aaa = element.parent().attr("aria-describedby")
-        }
     }
+
+    // websocket连接
+    createObservableSocket(url: string): Observable<any> {
+        this.ws = new WebSocket(url);
+        return new Observable(
+            observer => {
+                this.ws.onmessage = (event) => observer.next(event.data);
+                this.ws.onerror = (event) => observer.error(event);
+                this.ws.onclose = (event) => observer.complete();
+            })
+    }
+}
 
