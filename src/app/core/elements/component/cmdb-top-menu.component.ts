@@ -28,6 +28,7 @@ export class CmdbTopMenuComponent implements OnInit {
     userTrueName: string
     userID: string
 
+    webSocket: WebSocket;
     total: number
 
     oldpassword: string = ''
@@ -137,26 +138,25 @@ export class CmdbTopMenuComponent implements OnInit {
 
         this.getSearchBoxWidth()
 
-        this.CmdbService.createObservableSocket(config.webSocketServer+this.url+this.userName)
-        .subscribe(
-          data => console.log(data),
-          err => console.log(err),
-          () => console.log("流已经结束")
-        );
+        // this.CmdbService.createObservableSocket(config.webSocketServer+this.url+this.userName)
+        // .subscribe(
+        //   data => console.log(data),
+        //   err => console.log(err),
+        //   () => console.log("流已经结束")
+        // );
 
-        // if(this.webSocket){
-        //     alert("已经建立连接");
-        //     return;
-        // }
-        // this.webSocket = new WebSocket(config.webSocketServer+this.url+this.userName);
-       
-        // this.webSocket.onopen = function(){
-        //     console.log("与后台系统建立连接---------当前连接数:");
-        // }
-
-        // this.webSocket.onclose = function(){
-        //     console.log("连接关闭");
-        //  };
+        if(this.webSocket){
+            console.log("已经建立连接");
+            return;
+        }else{
+            this.webSocket = new WebSocket(config.webSocketServer+this.url+this.userID);
+        }
+        this.webSocket.onopen = function(){
+            console.log("打开连接");
+        }
+        this.webSocket.onclose = function(){
+            console.log("关闭连接");
+        };
     }
 
 
@@ -446,6 +446,11 @@ export class CmdbTopMenuComponent implements OnInit {
             function (isConfirm: any) {
                 if (isConfirm) {
                     curThis.outlogin()
+                    if(curThis.webSocket){
+                        curThis.webSocket.close();
+                    }else{
+                        console.log("没有连接");
+                    }
                 } else {
                     return
                 }
