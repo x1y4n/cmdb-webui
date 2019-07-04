@@ -95,7 +95,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
 
     //认领flag
-    maintian: string = '-1'
+    maintian: string = '0'
     //table关键字搜索
     keywords: string = ''
     //高级搜索
@@ -400,7 +400,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.loadingList = 0
         this.selectPage = 1
         this.curPage = 1
-        this.maintian = '-1'
+        this.maintian = '0'
         this.keywords = ''
         this.getAllRow()
         this.selectCateID = id2
