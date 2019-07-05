@@ -244,11 +244,11 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.editModuleIns = data['data']['resultSet'][0];
-                if(data['data']['resultSet'][0]){
-                    this.oldeditModuleIns = JSON.parse(JSON.stringify(data['data']['resultSet'][0])); 
+                if (data['data']['resultSet'][0]) {
+                    this.oldeditModuleIns = JSON.parse(JSON.stringify(data['data']['resultSet'][0]));
                     this.maintainGroupID = data['data']['resultSet'][0].MaintainGroupID;
                 }
-                
+
             }
         })
     }
@@ -318,7 +318,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                         id: relaData.ralationshipID,
                         data: selectData
                     }
-                    this.getRelaData(emitData,relaData.attributesID);
+                    this.getRelaData(emitData, relaData.attributesID);
                 }
             }
         })
@@ -467,14 +467,14 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     }
 
     //获取selTable选中数据
-    getRelaData(data: any,attrid:any) {
-        
+    getRelaData(data: any, attrid: any) {
+
         if (data.data.length > 0) {
-            
-            if(attrid != null && this.isEdit){
-                for(let i of this.data){
-                    if(i.attributesID == attrid){
-                        if(this.editModuleIns){
+
+            if (attrid != null && this.isEdit) {
+                for (let i of this.data) {
+                    if (i.attributesID == attrid) {
+                        if (this.editModuleIns) {
                             this.editModuleIns[i.attributesName] = data.data[0]['名称'];
                         }
                         this.insRefData[i.attributesName] = data.data[0]['private_id'];
@@ -495,11 +495,14 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 this.allInfo[k]['instance'].push(obj)
             }
         } else {
-            
-            if(attrid != null && this.isEdit){
-                for(let i of this.data){
-                    if(i.attributesID == attrid){
-                        this.editModuleIns[i.attributesName] = "";
+
+            if (attrid != null && this.isEdit) {
+                for (let i of this.data) {
+                    if (i.attributesID == attrid) {
+                        if (this.editModuleIns) {
+                            this.editModuleIns[i.attributesName] = "";
+                        }
+
                         this.insRefData[i.attributesName] = "";
                     }
                 }

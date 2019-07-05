@@ -29,8 +29,8 @@
                 <!--tree start-->
                 <!--tab1第一层-->
                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
-                  <a *ngIf="!hideZero(tab1.ParentCategoryName)" href="javascript:;"  class="nav-link nav-toggle" style="border-top:none"
-                    [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
+                  <a *ngIf="!hideZero(tab1.ParentCategoryName)" href="javascript:;" class="nav-link nav-toggle"
+                    style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                     (click)='togglePar(tab1.ParentCategoryID)'>
                     <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
                     <span class="title" style="font-size: 12px;">{{tab1.ParentCategoryName}}</span>
@@ -42,7 +42,8 @@
                   <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item"
                     style="list-style: none;;padding-left:20px">
                     <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
-                      <a *ngIf="!hideZero(tab2.CategoryName)" style="text-decoration:none;color:#555;display:inline-block;width:100%"
+                      <a *ngIf="!hideZero(tab2.CategoryName)"
+                        style="text-decoration:none;color:#555;display:inline-block;width:100%"
                         [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                         (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
                         <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
@@ -76,8 +77,7 @@
         </div>
       </div>
     </div>
-    <div class="divShadow"
-      style="float:left;width: 80%;height: 100%;margin-top: 15px;margin-left: -15px;">
+    <div class="divShadow" style="float:left;width: 80%;height: 100%;margin-top: 15px;margin-left: -15px;">
 
       <cmdb-table [curModuleName]='curModuleName' [loadingList]="loadingList" (uploadFlag)='uploadFlag($event)'
         [isUseable]="isUseable" (showDetail)='showDetail($event)' (maintChange)='maintChange($event)'
@@ -220,14 +220,13 @@
                     </div>
                   </ng-container>
                 </div>
-              </details>
-            </ng-container>
-            
-            <div *ngIf='!modal.isLoadingFinish' style="color: darkgray;
+                <div *ngIf='!modal.isLoadingFinish' style="color: darkgray;
                     line-height: 50px;
                     text-align: center;
                     font-size: 20px;
                     margin: 20px 0;">加载中......</div>
+              </details>
+            </ng-container>
           </div>
 
           <!--其他关系-->
