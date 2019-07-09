@@ -1,23 +1,10 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode, ComponentFactoryResolver } from '@angular/core';
-import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
+import { Component, OnInit, OnChanges, EventEmitter, Output } from '@angular/core';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
-import { Router, ActivatedRoute } from '@angular/router';
-import { Subscription } from 'rxjs/Subscription';
-import { NgSwitch } from '@angular/common';
-import { Observable } from 'rxjs/Observable';
-import { CmdbTableComponent } from '../../../core/table/component/cmdb-table.component'
-import { CmdbGuageComponent } from '../../../core/chart/component/cmdb-guage.component'
-import { CmdbPieChartComponent } from '../../../core/chart/component/cmdb-pie-chart.component'
-import { CmdbFullPieChartComponent } from '../../../core/chart/component/cmdb-fullpie-chart.component'
-import { CmdbLineComponent } from '../../../core/chart/component/cmdb-line-chart.component'
-import { CmdbDashboardComponent } from '../../../core/chart/component/cmdb-dashboard.component'
+import { Router } from '@angular/router';
 
-enableProdMode();
 
 declare var $: any;
 declare var toastr: any;
-declare var config: any;
-declare var swal: any;
 
 @Component({
     selector: 'front-page',
