@@ -122,7 +122,7 @@ export class PublicComponent implements OnInit, OnChanges {
         var mlength = that.modalList.length;
         that.ids.push(row.ID);
         that.modalList.push(temp);
-        console.log(that.modalList);
+        console.log("sss",that.modalList);
         setTimeout(() => {
             layer.open({
                 type: 1,
