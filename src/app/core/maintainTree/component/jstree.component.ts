@@ -157,8 +157,12 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
     //组织树over
 
     ngOnChanges() {
-        $('#jsTree').jstree("destroy")
+        // $('#jsTree').jstree("destroy")
         // this.showTree()
+        $("#jsTree").jstree("deselect_all", true);
+        // id是选中的节点id，然后后面的一个参数 true表示的是不触发默认select_node.change的事件 
+        $('#jsTree').jstree('select_node', this.treeChange/* , true */);
+
     }
 
 

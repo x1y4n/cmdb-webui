@@ -665,16 +665,17 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                             this.organizationID;
                         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                             if (data["code"] == "000000") {
-                                let url =
-                                    "maintainGroup/getMaintainGroupList.do?organizationID=" +
-                                    this.organizationID;
-                                this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                                    if (data.code == "000000") {
-                                        if (data["data"]) {
-                                            this.maintainGroups = data["data"].resultSet;
-                                        }
-                                    }
-                                });
+                                this.treeChange = this.organizationID
+                                // let url =
+                                //     "maintainGroup/getMaintainGroupList.do?organizationID=" +
+                                //     this.organizationID;
+                                // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                                //     if (data.code == "000000") {
+                                //         if (data["data"]) {
+                                //             this.maintainGroups = data["data"].resultSet;
+                                //         }
+                                //     }
+                                // });
                             }
                         });
                         swal("保存成功", "", "success");
