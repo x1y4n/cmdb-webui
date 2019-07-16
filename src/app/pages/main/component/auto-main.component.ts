@@ -1,6 +1,4 @@
-import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
-import { CmdbService } from '../../../core/service/cmdb-service.service';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
 

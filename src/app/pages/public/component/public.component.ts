@@ -122,7 +122,7 @@ export class PublicComponent implements OnInit, OnChanges {
         var mlength = that.modalList.length;
         that.ids.push(row.ID);
         that.modalList.push(temp);
-        console.log(that.modalList);
+        console.log("sss",that.modalList);
         setTimeout(() => {
             layer.open({
                 type: 1,
@@ -626,7 +626,7 @@ export class PublicComponent implements OnInit, OnChanges {
             for (let item of res) {
                 for (let key of Object.keys(item)) {
                     blank = item[key].toString()
-                    if (blank.indexOf(this.keyword) > -1) {
+                    if (blank.indexOf(this.keyword) > -1 && key.toString() != 'ID' && key.toString() != 'moduleID') {
                         item[key] = blank.replace(re, tag)
                     }
                 }

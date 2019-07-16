@@ -1,0 +1,12 @@
+.module-main{
+    padding:0px;
+    margin-right:0px
+}
+.p-height{
+    min-height:0px!important
+}
+
+.left-content {
+    margin-left: 235px;
+    height: 100%;
+}

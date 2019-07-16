@@ -1,27 +1,10 @@
-import { Component, ViewChild, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, enableProdMode } from '@angular/core';
+import { Component, ViewChild, OnInit, OnDestroy, OnChanges, Input } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { NgSwitch } from '@angular/common';
 import { Observable } from 'rxjs/Observable';
-import { CmdbTableComponent } from '../../../core/table/component/cmdb-table.component'
-import { CmdbGuageComponent } from '../../../core/chart/component/cmdb-guage.component'
-import { CmdbPieChartComponent } from '../../../core/chart/component/cmdb-pie-chart.component'
-import { CmdbFullPieChartComponent } from '../../../core/chart/component/cmdb-fullpie-chart.component'
-import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent'
-import { TimelineComponent } from '../../../core/timeline/component/timeline.component'
-import { ZorkPagingComponent } from '../../../core/paging/component/zork-paging.component'
-import { CmdbAuthorityTableComponent } from '../../../core/table/component/cmdb-authority-table.component'
-import { async } from 'q';
-// import {
-//     trigger,
-//     state,
-//     style,
-//     animate,
-//     transition
-//   } from '@angular/animations';
-enableProdMode();
 declare var swal: any
 declare var $: any;
 declare var toastr: any

@@ -108,10 +108,10 @@
       <div class="row">
         <div class="tabbable-line col-md-8" style="margin-left: 30px;margin-top:-5px;display:inline-block;">
           <ul class="nav nav-tabs">
-            <li [ngClass]="{'active':show==1}">
+            <!-- <li [ngClass]="{'active':show==1}">
               <a href="#" data-toggle="tab" [ngClass]="{'active':show==1}" (click)=showOrNot(1)
                 style="font-weight:600;font-size:14px;"> pc </a>
-            </li>
+            </li> -->
             <li [ngClass]="{'active':show==2}">
               <a href="#" data-toggle="tab" [ngClass]="{'active':show==2}" (click)=showOrNot(2)
                 style="font-weight:600;font-size:14px;"> 主机 </a>
@@ -199,8 +199,8 @@
               <th>本地磁盘</th>
               <th>审计状态</th>
               <th>状态</th>
-              <th>负责人</th>
-              <th>运维联系人</th>
+              <th>审计负责人</th>
+              <th>运维负责人</th>
               <th>系统管理员</th>
             </tr>
           </thead>
@@ -220,8 +220,8 @@
               <td class="td-width2">{{row['本地磁盘']}}</td>
               <td class="td-width2">{{row['审计状态']}}</td>
               <td class="td-width2">{{row['状态']}}</td>
-              <td class="td-width2">{{row['负责人']}}</td>
-              <td class="td-width2">{{row['运维联系人']}}</td>
+              <td class="td-width2">{{row['审计负责人']}}</td>
+              <td class="td-width2">{{row['运维负责人']}}</td>
               <td class="td-width2">{{row['系统管理员']}}</td>
             </tr>
           </tbody>

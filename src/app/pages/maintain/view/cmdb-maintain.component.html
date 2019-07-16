@@ -273,6 +273,15 @@
           </div>
         </div>
         <div class="row" style="margin-bottom:10px;">
+            <div class="col-md-3 modal-text">所属组织：</div>
+            <div class="col-md-9" style="padding:0;">
+              <div style="width:85%;">
+                <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="treeList" [currentList]="selectTreeList" (getSelectedList)="getSelectTreeList($event)"
+                  (addItem)="addItem($event)"></cmdb-multiselect>
+              </div>
+            </div>
+          </div>
+        <div class="row" style="margin-bottom:10px;">
           <div class="col-md-3 modal-text">自动发现确认：</div>
           <div class="col-md-9" style="padding:0;">
             <div class="checkbox-normal">

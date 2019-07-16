@@ -1,19 +1,13 @@
-import { Component, ViewChild, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, SimpleChanges } from '@angular/core';
-import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
+import { Component, ViewChild, OnInit, Input, EventEmitter, Output, SimpleChanges } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
-import { FileUploader, FileSelectDirective } from 'ng2-file-upload';
-import { Subscription } from 'rxjs/Subscription';
-import { Observable } from 'rxjs/Observable';
-import { MultiselectComponent } from '../../../core/multiselect/component/multiselect.compontent';
-import { CmdbInstanceModifyComponent } from '../../../pages/modifyinstance/component/cmdb-instance-modify.component'
+import { FileUploader } from 'ng2-file-upload';
 
 declare var $: any;
 declare var toastr: any;
 declare var config: any;
-declare var ComponentsSelect2: any;
 declare var TopologyEditor: any;
-declare var twaver: any;
 declare var swal: any;
 declare var layer: any;
 

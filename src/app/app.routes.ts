@@ -1,6 +1,4 @@
 import { Route } from '@angular/router';
-import { AppComponent } from './app.component';
-import { CmdbLoginComponent } from './core/login/component/cmdb-login.component';
 export const routes: Route[] = [
     {
         path: '',
@@ -8,7 +6,11 @@ export const routes: Route[] = [
         pathMatch: 'full'
     },
     {
-    path: 'login',
-    component: CmdbLoginComponent
-},
+        path: 'login',
+        loadChildren: './core/login/cmdb-login.module#CmdbLoginModule'
+    },
+    {
+        path: 'main',
+        loadChildren: './pages/main/page-main.module#PageMainModule'
+    },
 ]

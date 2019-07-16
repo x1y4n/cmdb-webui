@@ -1,29 +1,14 @@
 import {
     Component,
     OnInit,
-    OnDestroy,
     OnChanges,
     AfterViewInit,
     Input,
-    EventEmitter,
-    Output,
-    enableProdMode
 } from "@angular/core";
-import { SafeHtml, DomSanitizer } from "@angular/platform-browser";
 import { CmdbService } from "../../../core/service/cmdb-service.service";
-import { Router, ActivatedRoute } from "@angular/router";
-import { Subscription } from "rxjs/Subscription";
-import { NgSwitch } from "@angular/common";
-import { Observable } from "rxjs/Observable";
-import { CmdbMaintainTableComponent } from "../../../core/table/component/cmdb-maintain-table.component";
-import { MultiselectComponent } from "../../../core/multiselect/component/multiselect.compontent";
-import { CmdbMultiSelectComponent } from "../../../core/cmdbmultiselect/component/cmdb-multiselect.component";
-import { TimelineComponent } from "../../../core/timeline/component/timeline.component";
-import { ZorkPagingComponent } from "../../../core/paging/component/zork-paging.component";
-import { CmdbMaintainContentComponent } from "./cmdb-maintain-content.component";
-import { filter } from "rxjs/operator/filter";
+import { Router } from "@angular/router";
 
-enableProdMode();
+
 declare var swal: any;
 declare var $: any;
 declare var toastr: any;
@@ -680,16 +665,17 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                             this.organizationID;
                         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                             if (data["code"] == "000000") {
-                                let url =
-                                    "maintainGroup/getMaintainGroupList.do?organizationID=" +
-                                    this.organizationID;
-                                this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                                    if (data.code == "000000") {
-                                        if (data["data"]) {
-                                            this.maintainGroups = data["data"].resultSet;
-                                        }
-                                    }
-                                });
+                                this.treeChange = this.organizationID
+                                // let url =
+                                //     "maintainGroup/getMaintainGroupList.do?organizationID=" +
+                                //     this.organizationID;
+                                // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                                //     if (data.code == "000000") {
+                                //         if (data["data"]) {
+                                //             this.maintainGroups = data["data"].resultSet;
+                                //         }
+                                //     }
+                                // });
                             }
                         });
                         swal("保存成功", "", "success");

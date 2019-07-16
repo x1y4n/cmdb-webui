@@ -9,12 +9,12 @@ import { ZorkPagingModule } from '../../core/paging/zork-paging.module';
 import { keysPipe } from './public.pipe'
 import { TimelineModule } from '../../core/timeline/timeline.module';
 import { HtmlPipe } from './htmlPipe.pipe'
+import { PublicRoutingModule } from './public-routing.module';
 
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, TimelineModule],
-    exports: [PublicComponent],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, TimelineModule, PublicRoutingModule],
     declarations: [PublicComponent, keysPipe, HtmlPipe],
     providers: [CmdbService]
 })
