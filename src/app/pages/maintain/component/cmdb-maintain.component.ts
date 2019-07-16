@@ -186,7 +186,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             });
             // this.getMaintainGroupList("private_init")
         } else {
-            let url = "maintainGroup/getMaintainGroupList.do?organizationID=" + id;
+            let url = "maintainGroup/getMaintainGroupList.do?organizationID=" + id + "&pageSize=9999";
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data.code == "000000") {
                     this.maintainGroups = data["data"].resultSet;
@@ -582,9 +582,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         }
     }
     addMaintainGroup() {
-        if (this.isEditGroup == "新建维护组") {
-            this.organizationID = 0;
-        }
+        // if (this.isEditGroup == "新建维护组") {
+        //     this.organizationID = 0;
+        // }
         if (this.selectManagerList.length > 0) {
             this.groupManagerID = this.selectManagerList[0].id;
         }
@@ -666,16 +666,16 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                             if (data["code"] == "000000") {
                                 this.treeChange = this.organizationID
-                                // let url =
-                                //     "maintainGroup/getMaintainGroupList.do?organizationID=" +
-                                //     this.organizationID;
-                                // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                                //     if (data.code == "000000") {
-                                //         if (data["data"]) {
-                                //             this.maintainGroups = data["data"].resultSet;
-                                //         }
-                                //     }
-                                // });
+                                let url =
+                                    "maintainGroup/getMaintainGroupList.do?organizationID=" +
+                                    this.organizationID + "&pageSize=9999";
+                                this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                                    if (data.code == "000000") {
+                                        if (data["data"]) {
+                                            this.maintainGroups = data["data"].resultSet;
+                                        }
+                                    }
+                                });
                             }
                         });
                         swal("保存成功", "", "success");
@@ -922,7 +922,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
 
         let url =
             "maintainGroup/getMaintainGroupList.do?organizationID=" +
-            this.organizationID;
+            this.organizationID + "&pageSize=9999";
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == "000000") {
                 if (data["data"]) {
