@@ -102,9 +102,9 @@ export class CmdbLoginComponent implements OnInit {
 
     setlogin() {
         // if (this.remember == true || this.remember == "true") {
-            new cookie().setCookie("loginuser", new Base64().encode(this.username), (7 * 24) * 60, "/");
-            new cookie().setCookie("loginpass", new Base64().encode(this.password), (7 * 24) * 60, "/");
-            new cookie().setCookie("remember", this.remember, (7 * 24) * 60, "/");
+            new cookie().setCookie("loginuser", new Base64().encode(this.username), 2 * 60, "/");
+            new cookie().setCookie("loginpass", new Base64().encode(this.password), 2 * 60, "/");
+            new cookie().setCookie("remember", this.remember, 2 * 60, "/");
         // } else {
         //     new cookie().deleteCookie("loginuser", "/");
         //     new cookie().deleteCookie("loginpass", "/");
@@ -116,11 +116,11 @@ export class CmdbLoginComponent implements OnInit {
             if (data["code"] == "000000") {
                 this.data = data["data"];
                 // new cookie().setCookie("roles", this.data["roles"], 30, "/");
-                new cookie().setCookie("userID", this.data["id"], 24*60, "/");
-                new cookie().setCookie("userName", this.data["loginname"], 24*60, "/");
-                new cookie().setCookie("password", this.data["password"], 24*60, "/");
-                new cookie().setCookie("img", this.data["imagePath"], 24*60, "/");
-                new cookie().setCookie("trueName", this.data["username"], 24*60, "/");
+                new cookie().setCookie("userID", this.data["id"], 2*60, "/");
+                new cookie().setCookie("userName", this.data["loginname"], 2*60, "/");
+                new cookie().setCookie("password", this.data["password"], 2*60, "/");
+                new cookie().setCookie("img", this.data["imagePath"], 2*60, "/");
+                new cookie().setCookie("trueName", this.data["username"], 2*60, "/");
                 //获取是否为管理员身份 存进cookies                
                 let url = 'maintainGroup/checkAdmin.do'
                 this.service.getDataByFullUrl(url).subscribe(data => {
@@ -128,7 +128,7 @@ export class CmdbLoginComponent implements OnInit {
                         if(data.data["isAdmin"] == 30) {
                             data.data["isAdmin"] = 30
                         }
-                        new cookie().setCookie("isAdmin", data.data["isAdmin"], 24*60, "/");
+                        new cookie().setCookie("isAdmin", data.data["isAdmin"], 2*60, "/");
                         //跳转 超级管理员到首页 其他人到维护 30 系统管理20 普通10
                         // 登录信息统计
                         // if(this.webSocket){
