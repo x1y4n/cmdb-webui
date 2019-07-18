@@ -82,11 +82,11 @@ export class AppComponent implements OnInit {
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
                 let d = data["data"];
-                new cookie().setCookie("userID", d["id"], 30, "/");
-                new cookie().setCookie("userName", d["loginname"], 30, "/");
-                new cookie().setCookie("password", d["password"], 30, "/");
-                new cookie().setCookie("img", d["imagePath"], 30, "/");
-                new cookie().setCookie("trueName", d["username"], 30, "/");
+                new cookie().setCookie("userID", d["id"], 2 * 60, "/");
+                new cookie().setCookie("userName", d["loginname"], 2 * 60, "/");
+                new cookie().setCookie("password", d["password"], 2 * 60, "/");
+                new cookie().setCookie("img", d["imagePath"], 2 * 60, "/");
+                new cookie().setCookie("trueName", d["username"], 2 * 60, "/");
                 //获取是否为管理员身份 存进cookies                
                 let url2 = 'maintainGroup/checkAdmin.do'
                 this.service.getDataByFullUrl(url2).subscribe(data => {
@@ -94,7 +94,7 @@ export class AppComponent implements OnInit {
                         if (data.data["isAdmin"] == 30) {
                             data.data["isAdmin"] = 30
                         }
-                        new cookie().setCookie("isAdmin", data.data["isAdmin"], 30, "/");
+                        new cookie().setCookie("isAdmin", data.data["isAdmin"], 2 * 60, "/");
                         //跳转 超级管理员到首页 其他人到维护 30 系统管理20 普通10 ECC15
                         if (type == 1) {
                                 let link = window.location.href.split('#')[1];
