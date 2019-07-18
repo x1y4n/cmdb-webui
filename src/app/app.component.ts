@@ -95,7 +95,7 @@ export class AppComponent implements OnInit {
                             data.data["isAdmin"] = 30
                         }
                         new cookie().setCookie("isAdmin", data.data["isAdmin"], 30, "/");
-                        //跳转 超级管理员到首页 其他人到维护 30 系统管理20 普通10
+                        //跳转 超级管理员到首页 其他人到维护 30 系统管理20 普通10 ECC15
                         if (type == 1) {
                                 let link = window.location.href.split('#')[1];
                                 this.router.navigate([link]);
