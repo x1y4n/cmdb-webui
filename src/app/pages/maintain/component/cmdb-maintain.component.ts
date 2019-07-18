@@ -484,7 +484,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.selectTreeList = [
                     {
                         id: this.maintainGroups[i].organizationID,
-                        name: this.maintainGroups[i].organizationName
+                        name: this.maintainGroups[i].organizationName || '未分配'
                     }
                 ];
 

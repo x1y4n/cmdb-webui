@@ -87,7 +87,7 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
                 // curThis.traverse(sysTreeData)
                 curThis.traverse(curThis.treeData)
                 $('#jsTree').jstree({
-                    'plugins': ["contextmenu", "dnd", "massload", "sort", "unique",
+                    'plugins': ["contextmenu", "dnd", "massload", "unique",
                         "changed", "conditionalselect", "search", "types", "state", "core"],
                     'types': {
                         'default': {
