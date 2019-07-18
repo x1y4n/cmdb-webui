@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges,Input, EventEmitter, Output, Renderer } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, EventEmitter, Output, Renderer } from '@angular/core';
 import { Route, ActivatedRoute, Router } from '@angular/router';
 import { CmdbService } from '../../service/cmdb-service.service';
 
@@ -78,10 +78,10 @@ export class CmdbTopMenuComponent implements OnInit {
     //选中的认领id
     selmtID: Array<any> = []
 
-     //所选维护组id
-     selMainID: string = ''
+    //所选维护组id
+    selMainID: string = ''
 
-     
+
 
     //所属维护组为多个时
     mainMGroup: Array<any> = []
@@ -145,16 +145,16 @@ export class CmdbTopMenuComponent implements OnInit {
         //   () => console.log("流已经结束")
         // );
 
-        if(this.webSocket){
+        if (this.webSocket) {
             console.log("已经建立连接");
             return;
-        }else{
-            this.webSocket = new WebSocket(config.webSocketServer+this.url+this.userID);
+        } else {
+            this.webSocket = new WebSocket(config.webSocketServer + this.url + this.userID);
         }
-        this.webSocket.onopen = function(){
+        this.webSocket.onopen = function () {
             console.log("打开连接");
         }
-        this.webSocket.onclose = function(){
+        this.webSocket.onclose = function () {
             console.log("关闭连接");
         };
     }
@@ -172,14 +172,14 @@ export class CmdbTopMenuComponent implements OnInit {
     getSearchBoxWidth() {
         let _this = this;
         this.searchBoxWidth = document.body.offsetWidth - 800 + "px";
-        window.addEventListener("resize", function() {
-            if(document.body) {
+        window.addEventListener("resize", function () {
+            if (document.body) {
                 let screenWidth = document.body.offsetWidth;
                 _this.searchBoxWidth = screenWidth - 800 + "px";
                 console.log(screenWidth)
             }
         })
-        
+
     }
 
     // class
@@ -195,20 +195,20 @@ export class CmdbTopMenuComponent implements OnInit {
         let url = 'warehouse/oneShouldClaim.do?'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-              let datas = data['data']
-            
-              this.total = datas.pc.rowCount + datas.host.rowCount
-              console.log("woshizuihaode")
-              console.log(this.total)
+                let datas = data['data']
+
+                this.total = datas.host.rowCount
+                console.log("woshizuihaode")
+                console.log(this.total)
 
             } else {
             }
         });
     }
 
-    
+
     //获取pc待认领
-    getPcTable(){
+    getPcTable() {
         let url = 'warehouse/oneShouldClaim.do'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
@@ -221,7 +221,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }
 
     //获取host待认领
-    getHostTable(){
+    getHostTable() {
         let url = 'warehouse/oneShouldClaim.do'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
@@ -236,7 +236,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }
 
 
-    showOrNot(state: number){
+    showOrNot(state: number) {
         this.show = state
     }
 
@@ -266,7 +266,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }
 
     //host点击认领
-    setMaintainGroupHost(index: number){
+    setMaintainGroupHost(index: number) {
         this.selmtID = []
         let arr: Array<any> = []
         for (let datas of this.hostDatas) {
@@ -281,33 +281,33 @@ export class CmdbTopMenuComponent implements OnInit {
             toastr["warning"]('请勾选需要认领的CI', '提示：');
             return
         }
-        
+
         // this.addWindowMask();
         this.showChangeLabelDiv = index;
 
-        
+
         let url2 = 'maintainGroupMember/getMaintainGroup.do'
         this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
             if (data['code'] == '000000') {
                 this.mainMGroup = data['data']
-            }else {
+            } else {
                 swal("认领失败", data.message, "error")
             }
         })
     }
 
-    
 
-    showModal(){
-        
+
+    showModal() {
+
         $('#shareModal').modal('show')
-        
+
     }
 
-    
 
-    ready(){
-       // $("#modalDialog").draggable();//为模态对话框添加拖拽
+
+    ready() {
+        // $("#modalDialog").draggable();//为模态对话框添加拖拽
     }
 
     //添加遮罩层
@@ -348,7 +348,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }
 
     //pc点击认领
-    setMaintainGroupPc(index: number){
+    setMaintainGroupPc(index: number) {
         this.selmtID = []
         let arr: Array<any> = []
         for (let datas of this.pcDatas) {
@@ -363,7 +363,7 @@ export class CmdbTopMenuComponent implements OnInit {
             toastr["warning"]('请勾选需要认领的CI', '提示：');
             return
         }
-        
+
         // this.addWindowMask();
         this.showChangeLabelDiv = index;
 
@@ -371,7 +371,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
             if (data['code'] == '000000') {
                 this.mainMGroup = data['data']
-            }else {
+            } else {
                 swal("认领失败", data.message, "error")
             }
         })
@@ -390,8 +390,8 @@ export class CmdbTopMenuComponent implements OnInit {
         this.isOpenAppSys = !this.isOpenAppSys;
     }
 
-    cancelGroup(){
-        this.selMainID=''
+    cancelGroup() {
+        this.selMainID = ''
         $('#windowMask').remove();
         this.showChangeLabelDiv = -1;
     }
@@ -422,7 +422,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this.showChangeLabelDiv = -1;
 
     }
-    
+
 
     // 全局搜索查询
     search() {
@@ -446,9 +446,9 @@ export class CmdbTopMenuComponent implements OnInit {
             function (isConfirm: any) {
                 if (isConfirm) {
                     curThis.outlogin()
-                    if(curThis.webSocket){
+                    if (curThis.webSocket) {
                         curThis.webSocket.close();
-                    }else{
+                    } else {
                         console.log("没有连接");
                     }
                 } else {
@@ -464,13 +464,21 @@ export class CmdbTopMenuComponent implements OnInit {
             } else {
             }
         });
-        new cookie().deleteCookie("userID", "/");
-        new cookie().deleteCookie("userName", "/");
-        new cookie().deleteCookie("trueName", "/");
-        new cookie().deleteCookie("sessionID", "/");
-        new cookie().deleteCookie("password", "/");
-        new cookie().deleteCookie("img", "/");
-        new cookie().deleteCookie("isAdmin", "/");
+        let isremeber = new cookie().getCookieValue("remember");
+        if (isremeber == "true" || isremeber == true) {
+
+        } else {
+            new cookie().deleteCookie("userID", "/");
+            new cookie().deleteCookie("userName", "/");
+            new cookie().deleteCookie("trueName", "/");
+            new cookie().deleteCookie("sessionID", "/");
+            new cookie().deleteCookie("password", "/");
+            new cookie().deleteCookie("img", "/");
+            new cookie().deleteCookie("isAdmin", "/");
+            new cookie().deleteCookie("loginpass", "/");
+            new cookie().deleteCookie("loginuser", "/");
+        }
+
         this.router.navigate(["/", "login"]);
     }
 
