@@ -599,7 +599,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
 
         that.isCurrentInstance = true;
         that.lastInstanceInfo = [];
-        if (that.isEdit && clicktype == 1) {
+        if (clicktype == 1) {
             if (JSON.stringify(that.editModuleIns) == JSON.stringify(that.oldeditModuleIns) && JSON.stringify(that.insRefData) == JSON.stringify(that.oldinsRefData) && JSON.stringify(that.allInfo) == JSON.stringify(that.oldallInfo)) {
                 that.closeModal.emit();
             } else {

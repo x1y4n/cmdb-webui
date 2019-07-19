@@ -418,7 +418,7 @@
 <ng-container *ngFor="let modal of modalList">
   <div [id]="modal.modalId" style="display: none;height: 100%;">
     <div style="width:100%;height:100%;">
-      <cmdb-instance-modify [isTopoViewInstance]="modal.isTopoViewInstance" [isEdit]="modal.isEdit"
+      <cmdb-instance-modify [isTopoViewInstance]="modal.isTopoViewInstance" [isEdit]="modal.isEdit && (isAdmin || isGroupMember)"
         [maintainGroupID]="modal.maintainGroupID" [selectedInstanceID]="modal.modalId" [tabInfos]="modal.tabInfo"
         (closeModal)="closeEditModal($event,modal)" (backToTopoView)="backTopo($event,modal)"
         (clickIns)="editInstance(3,$event)"></cmdb-instance-modify>
