@@ -46,7 +46,7 @@
             </div>
             <div
               style="float:left; margin:10px 0 20px 30px; height: 22px; line-height:22px; font-size: 12px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">
-              确定要关闭当前维护组吗？</div>
+              确定要删除当前维护组吗？</div>
             <div style="float:left; height:30px; width:100%;text-align:right;">
               <button type="button" class="new-btn" (click)="confirmCloseGroup()">确定</button>
               <button type="button" class="cancel-btn" (click)="cancelCloseGroup()">取消</button>
@@ -407,7 +407,7 @@
       <div class="modal-body">
         <div class="row" style="margin-bottom:10px;">
           <div class="col-md-3 modal-text ant-form-item-required">维护组名称：</div>
-          <div class="col-md-9" style="padding:0;z-index:999;" (mouseleave)="showDownList(false)">
+          <!-- <div class="col-md-9" style="padding:0;z-index:999;" (mouseleave)="showDownList(false)">
             <input placeholder="请输入维护组名称" autocomplete="off" (keyup)="filterList()" (click)="showDownList(true)"
               [(ngModel)]="groupName" name="keyword"
               style="width: 310px; height: 32px; line-height: 32px; font-size: 12px;" />
@@ -416,7 +416,9 @@
               <li class="list-select" *ngFor="let item of downOption, let i = index" (click)="selectedItem(item)"
                 style="color:#666;padding:4px 5px;">{{item.name}}</li>
             </ul>
-          </div>
+          </div> -->
+          <select [(ngModel)]="groupName" id="id_select" class="selectpicker"  data-live-search="true" data-width="310" title="请选择维护组名称">
+          </select>
         </div>
         <div class="row" style="margin-bottom:10px;">
           <div class="col-md-3 modal-text ant-form-item-required">管理员：</div>

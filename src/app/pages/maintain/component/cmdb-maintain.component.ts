@@ -190,6 +190,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data.code == "000000") {
                     this.maintainGroups = data["data"].resultSet;
+                    this.getReviewMemberCount();
                 }
             });
             // this.getMaintainGroupList("private_init")
@@ -198,6 +199,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data.code == "000000") {
                     this.maintainGroups = data["data"].resultSet;
+                    this.getReviewMemberCount();
                 }
             });
         }
@@ -471,7 +473,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         }
     }
     resertAdding(index: number) {
-        let ngthis = this;
         // this.downOptions = [];
         this.isEditGroup = "维护组管理";
         this.selectManagerList = [];
@@ -568,25 +569,15 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         }
         this.refreshUserList(-1);
         this.refreshMultiSelect(0);
+        $('.selectpicker').selectpicker('val',this.groupName);
         if (index == 1) {
             $("#addMaintainGroupModal").modal("show");
         } else if (index == 2) {
             $("#MaintainGroupModal").modal("show");
         }
-        this.downOption = this.downOptions.filter((v: any) => {
-            return v.name.indexOf(this.groupName) > -1;
-        });
-        for (var i = 0; i < this.downOption.length; i++) {
-            $('.selectpicker').append('<option value="' + this.downOption[i]['name'] + '">' + this.downOption[i]['name'] + '</option>');
-        }
-        $('.selectpicker').selectpicker('refresh');
-
-        $('.selectpicker').on('changed.bs.select', function (e: any, clickedIndex: number, isSelected: any, previousValue: any) {
-            if(ngthis.downOption){
-                ngthis.selectedItem(ngthis.downOption[clickedIndex-1])
-            }
-            
-        });
+        // this.downOption = this.downOptions.filter((v: any) => {
+        //     return v.name.indexOf(this.groupName) > -1;
+        // });
     }
 
     //刷新多选框
@@ -695,6 +686,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                                     if (data.code == "000000") {
                                         if (data["data"]) {
                                             this.maintainGroups = data["data"].resultSet;
+                                            this.getReviewMemberCount();
                                         }
                                     }
                                 });
@@ -947,6 +939,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
                 if (data.code == "000000") {
                     this.maintainGroups = data["data"].resultSet;
+                    this.getReviewMemberCount();
                 }
             });
             // this.getMaintainGroupList("private_init")
@@ -955,6 +948,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data.code == "000000") {
                     this.maintainGroups = data["data"].resultSet;
+                    this.getReviewMemberCount();
                 }
             });
         }
@@ -1049,6 +1043,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     //获取应用系统的实例数据，这里将所有的实例名称放到数组里面了
 
     getSystemList() {
+        let ngthis = this;
         //http://192.168.30.13:8080/instance/getInstanceByModuleName.do?moduleName=应用系统
         let url = "instance/getInstanceByModuleName.do?moduleName=应用子系统";
         // let params = "moduleName=应用系统";
@@ -1058,8 +1053,16 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 //     this.downOptions.push(item)
                 // }
                 this.downOptions = data.data;
-                this.downOption = this.downOptions.filter((v: any) => {
-                    return v.name.indexOf(this.groupName) > -1;
+                for (var i = 0; i < this.downOptions.length; i++) {
+                    $('.selectpicker').append('<option value="' + this.downOptions[i]['name'] + '">' + this.downOptions[i]['name'] + '</option>');
+                }
+                $('.selectpicker').selectpicker('refresh');
+        
+                $('.selectpicker').on('changed.bs.select', function (e: any, clickedIndex: number, isSelected: any, previousValue: any) {
+                    if(ngthis.downOptions){
+                        ngthis.selectedItem(ngthis.downOptions[clickedIndex-1])
+                    }
+                    
                 });
             }
         });
