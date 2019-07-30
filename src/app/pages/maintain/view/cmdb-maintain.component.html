@@ -1,40 +1,52 @@
 <div class="col-md-12" style="width:100%;height:100%; padding-right:0; padding-left: 0;">
-  <div class="col-md-12" style="margin:20px 0 0 0 ; width:98.8%; height:80px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
+  <div class="col-md-12"
+    style="margin:20px 0 0 0 ; width:98.8%; height:80px; background: #FFFFFF; box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10); border-radius: 2px; padding:0;">
     <div *ngIf='selected == 0 && !isDetail' class="col-md-12" style="margin:10px 0 0 31.5%;">
-      <div style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; height: 30px; width:35%; padding-left:15px;">
-        <input placeholder="请输入关键字,搜索可查询所有维护组" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px"
-        />
+      <div
+        style="float: left; margin:0; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; height: 30px; width:35%; padding-left:15px;">
+        <input placeholder="请输入关键字,搜索可查询所有维护组" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()"
+          name="keyword"
+          style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px" />
         <span style="display:inline-block;height:100%; ">
-          <img src="../../../../../src/assets/img/ic_search_black_24px.png" style="width:20px;border: none" (click)="getMaintainGroupList()">
+          <img src="../../../../../src/assets/img/ic_search_black_24px.png" style="width:20px;border: none"
+            (click)="getMaintainGroupList()">
         </span>
       </div>
       <div *ngIf="isAdmin && selected == 0" style="float: left; height: 30px;  margin-left: 20px; padding-top: 0;">
-        <button type="button" class="new-btn" (click)="resertAdding(1)" >
+        <button type="button" class="new-btn" (click)="resertAdding(1)">
           新建维护组
         </button>
       </div>
     </div>
     <div *ngIf='(selected == 0 && isDetail) && isAdmin' class="col-md-12" style="margin:10px 0 0 31%;">
-      <div style="float: left; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; width: 35%; height: 30px; padding-left:15px">
-        <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px"
-        />
+      <div
+        style="float: left; border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; width: 35%; height: 30px; padding-left:15px">
+        <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword"
+          style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px" />
         <span style="display:inline-block;height:100%; ">
-          <img src="../../../../../src/assets/img/ic_search_black_24px.png" style="width: 20px; border: none" (click)="getMaintainGroupList()">
+          <img src="../../../../../src/assets/img/ic_search_black_24px.png" style="width: 20px; border: none"
+            (click)="getMaintainGroupList()">
         </span>
       </div>
       <div style="float: left; height: 30px;  margin-left: 20px; padding-top: 5px;">
-        <button type="button" (click)="closeMaintainGroup()" style="border:none; border-radius:2px !important; height: 25px; line-height:25px; width:81px;  background:#F26363; font-size: 12px; color:#FFFFFF">
+        <button type="button" (click)="closeMaintainGroup()"
+          style="border:none; border-radius:2px !important; height: 25px; line-height:25px; width:81px;  background:#F26363; font-size: 12px; color:#FFFFFF">
           删除维护组
         </button>
         <div *ngIf="isClickCloseGroup" style="position: fixed !important; z-index:10001; margin-left: 35px; ">
           <div style="height: 18px;">
-            <div style="float:left; border-bottom: 9px solid #FFFFFF; border-top: none; border-left:9px solid transparent; border-right:  9px solid transparent; "></div>
+            <div
+              style="float:left; border-bottom: 9px solid #FFFFFF; border-top: none; border-left:9px solid transparent; border-right:  9px solid transparent; ">
+            </div>
           </div>
-          <div style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-150px; margin-top:-10px; padding:20px; height: 200px; width: 300px;">
+          <div
+            style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-150px; margin-top:-10px; padding:20px; height: 200px; width: 300px;">
             <div style="float:left; width: 100%; padding: 10px 40% 10px 40%;">
               <img style="zoom:100%;" src="../../../../../src/assets/img/lm/danger icon.png">
             </div>
-            <div style="float:left; margin:10px 0 20px 30px; height: 22px; line-height:22px; font-size: 12px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">确定要关闭当前维护组吗？</div>
+            <div
+              style="float:left; margin:10px 0 20px 30px; height: 22px; line-height:22px; font-size: 12px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">
+              确定要关闭当前维护组吗？</div>
             <div style="float:left; height:30px; width:100%;text-align:right;">
               <button type="button" class="new-btn" (click)="confirmCloseGroup()">确定</button>
               <button type="button" class="cancel-btn" (click)="cancelCloseGroup()">取消</button>
@@ -43,24 +55,29 @@
         </div>
       </div>
     </div>
-    <div *ngIf='(selected != 0 && !isDetail) || ((selected == 0 && isDetail && !isAdmin) || (selected == 1 && isDetail) )' class="col-md-12"
-      style="margin:20px 0 0 0">
-      <div class="select-div-30" style="position:absolute;left:50%;transform:translateX(-50%); border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; padding-left:15px;">
-        <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword" style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px"
-        />
+    <div
+      *ngIf='(selected != 0 && !isDetail) || ((selected == 0 && isDetail && !isAdmin) || (selected == 1 && isDetail) )'
+      class="col-md-12" style="margin:20px 0 0 0">
+      <div class="select-div-30"
+        style="position:absolute;left:50%;transform:translateX(-50%); border: 1px solid rgba(48,59,66,0.6); border-radius:18px !important; padding-left:15px;">
+        <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword"
+          style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px" />
         <span style="display:inline-block;height:100%; ">
-          <img src="../../../../../src/assets/img/ic_search_black_24px.png" style="width:20px; border: none" (click)="getMaintainGroupList()">
+          <img src="../../../../../src/assets/img/ic_search_black_24px.png" style="width:20px; border: none"
+            (click)="getMaintainGroupList()">
         </span>
       </div>
     </div>
     <div class="tabbable-line" style="margin:39px 0 0 30%;">
       <ul class="nav nav-tabs">
         <li *ngFor="let navTab of navTabs, let i = index" [ngClass]="{'active':selected==i}" style="margin-right:6%;">
-          <a href="#" [ngClass]="{'active':selected==i}" data-toggle="tab" (click)=showOrNot(i) style="text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px; height:28px; margin:0; padding:0;">
+          <a href="#" [ngClass]="{'active':selected==i}" data-toggle="tab" (click)=showOrNot(i)
+            style="text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px; height:28px; margin:0; padding:0;">
             {{ navTab }}
           </a>
         </li>
-        <div *ngIf="(isAdmin || isMaintainGroupManager) && (isDetail && selected == 0)" (click)="resertAdding(2)"  style="margin-left:85%; color:#2D7AFF; width: 100px; cursor:pointer;">
+        <div *ngIf="(isAdmin || isMaintainGroupManager) && (isDetail && selected == 0)" (click)="resertAdding(2)"
+          style="margin-left:85%; color:#2D7AFF; width: 100px; cursor:pointer;">
           <img style="padding-right:10px;zoom:30%; " src="../../../../../src/assets/img/lm/weihuzuguanli.png"> 维护组管理
         </div>
       </ul>
@@ -68,41 +85,61 @@
   </div>
 
 
-  <div *ngIf="!isDetail && (selected == 0||selected == 1)" class="left-nav col-md-2" style="height:100%;width:14.5%;background-color:#fff;position:fixed;margin-top:110px;">
-    <div style="margin-bottom:20px;font-size:14px;color:rgba(0,0,0,0.80);border-left:2px solid #0077D2;text-indent:5px;font-weight:500;padding-left:6px;margin-top:16px;">维护管理</div>
-    <div style="height: 65%;overflow-y: scroll;overflow-x: hidden;"><jstree (treeSelNodeID)='getUserInOrg($event)' [treeData]="treeData" [treeChange]='treeChange' (treeSelNode)='getTreeSelNode($event)'></jstree></div>
+  <div *ngIf="!isDetail && (selected == 0||selected == 1)" class="left-nav col-md-2"
+    style="height:100%;width:14.5%;background-color:#fff;position:fixed;margin-top:110px;">
+    <div
+      style="margin-bottom:20px;font-size:14px;color:rgba(0,0,0,0.80);border-left:2px solid #0077D2;text-indent:5px;font-weight:500;padding-left:6px;margin-top:16px;">
+      维护管理</div>
+    <div style="height: 65%;overflow-y: scroll;overflow-x: hidden;">
+      <jstree (treeSelNodeID)='getUserInOrg($event)' [treeData]="treeData" [treeChange]='treeChange'
+        (treeSelNode)='getTreeSelNode($event)'></jstree>
+    </div>
   </div>
-  
-  <div *ngIf="!isDetail && (selected == 0||selected == 1)" class="col-md-10 maintaingroup-scrollbar" style="width:101%; margin-left:17%; clear:both; overflow-y: auto !important;"
-    [style.height.px]="pageHeight-100">
+
+  <div *ngIf="!isDetail && (selected == 0||selected == 1)" class="col-md-10 maintaingroup-scrollbar"
+    style="width:101%; margin-left:17%; clear:both; overflow-y: auto !important;" [style.height.px]="pageHeight-100">
     <div *ngIf="!loadingList" style="width:92%;height:100%;position:absolute;text-align:center;">
       <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
     </div>
     <ng-container *ngIf="loadingList&&maintainGroups">
-      <div  class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index" [style.height.px]="pageHeight*0.35+20">
-        <div class="maintain-group-info1" [style.height.px]="pageHeight*0.08+20" [style.paddingTop.px]="pageHeight*0.02" [style.paddingBottom.px]="pageHeight*0.02" (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)"><p style="margin: 0">{{maintainGroup.groupName}}</p>
-          <p style="margin:0;height:20px;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;">所属应用系统：{{maintainGroup.label}}</p></div>
+      <div class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index"
+        [style.height.px]="pageHeight*0.35+20">
+        <div class="maintain-group-info1" [style.height.px]="pageHeight*0.08+20" [style.paddingTop.px]="pageHeight*0.02"
+          [style.paddingBottom.px]="pageHeight*0.02" data-toggle="tooltip" data-placement="top" data-html="true"
+          [title]='maintainGroup.label'
+          (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
+          <p style="margin: 0">{{maintainGroup.groupName}}</p>
+          <p style="margin:0;height:20px;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;">
+            所属应用系统：{{maintainGroup.label}}</p>
+        </div>
         <div [style.height.px]="pageHeight*0.06" [style.paddingTop.px]="pageHeight*0.009">
-          <div class="maintain-group-info2" style="background-color: #7FDB5C;" (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
+          <div class="maintain-group-info2" style="background-color: #7FDB5C;"
+            (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
             已有实例数：{{maintainGroup.instanceCount}}
           </div>
         </div>
-        <div *ngIf="maintainGroup.isReviewer" [style.height.px]="pageHeight*0.06" [style.paddingTop.px]="pageHeight*0.009">
-          <div class="maintain-group-info2" style="background-color: #FDD13C;" (click)="showReviewList(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
+        <div *ngIf="maintainGroup.isReviewer" [style.height.px]="pageHeight*0.06"
+          [style.paddingTop.px]="pageHeight*0.009">
+          <div class="maintain-group-info2" style="background-color: #FDD13C;"
+            (click)="showReviewList(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
             待审实例数：{{maintainGroup.reviewPendingCount}}
           </div>
         </div>
-        <div *ngIf="!maintainGroup.isReviewer" [style.height.px]="pageHeight*0.06" [style.paddingTop.px]="pageHeight*0.009">
+        <div *ngIf="!maintainGroup.isReviewer" [style.height.px]="pageHeight*0.06"
+          [style.paddingTop.px]="pageHeight*0.009">
           <div class="maintain-group-info22" style="background-color: #FDD13C;">
             待审实例数：{{maintainGroup.reviewPendingCount}}
           </div>
         </div>
-        <div *ngIf="maintainGroup.inThisGroup" [style.height.px]="pageHeight*0.06" [style.paddingTop.px]="pageHeight*0.009">
-          <div class="maintain-group-info2" style="background-color: #F78459;" (click)="showConfigRecordList(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
+        <div *ngIf="maintainGroup.inThisGroup" [style.height.px]="pageHeight*0.06"
+          [style.paddingTop.px]="pageHeight*0.009">
+          <div class="maintain-group-info2" style="background-color: #F78459;"
+            (click)="showConfigRecordList(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
             实例动态数：{{maintainGroup.configRecordCount}}
           </div>
         </div>
-        <div *ngIf="!maintainGroup.inThisGroup" [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.009">
+        <div *ngIf="!maintainGroup.inThisGroup" [style.height.px]="pageHeight*0.08"
+          [style.paddingTop.px]="pageHeight*0.009">
           <div class="maintain-group-info22" style="background-color: #F78459;">
             实例动态数：{{maintainGroup.configRecordCount}}
           </div>
@@ -111,8 +148,8 @@
           <div class="maintain-group-info3" style="background-color: #F4F5F6;position:relative">
             <span style="width:9px;display:inline-block;position:relative;">
               <!-- // || maintainGroup.reviewMember==undefined) && maintainGroup.inThisGroup -->
-              <span *ngIf="maintainGroup.reviewMember!==0 && maintainGroup.reviewMember" (click)="memberRecordCount(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)"
-                style="bottom:3px;right:3px;cursor:pointer;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;border-radius:8px!important;color: white;
+              <span *ngIf="maintainGroup.reviewMember!==0 && maintainGroup.reviewMember"
+                (click)="memberRecordCount(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)" style="bottom:3px;right:3px;cursor:pointer;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;border-radius:8px!important;color: white;
                 background-color: rgb(255, 0, 0);">{{maintainGroup.reviewMember}}</span>
               <!-- <span *ngIf="(maintainGroup.reviewMember!==0 || maintainGroup.reviewMember==undefined) && !maintainGroup.inThisGroup" style="bottom:3px;right:3px;margin-top:2px;line-height:15px;font-size:12px;position:absolute;width:15px;height:15px;background-color:#666;border-radius:8px!important;color:white;">{{maintainGroup.reviewMember}}</span> -->
             </span>
@@ -121,7 +158,8 @@
         </div>
       </div>
     </ng-container>
-    <div *ngIf="(maintainGroups==null || maintainGroups.length==0) && loadingList" style="height:100%; width:98%;margin-top:10px;text-align:center;background:#fff;padding-top:60px">
+    <div *ngIf="(maintainGroups==null || maintainGroups.length==0) && loadingList"
+      style="height:100%; width:98%;margin-top:10px;text-align:center;background:#fff;padding-top:60px">
       <!-- <img src="../../../../assets/img/timg.jpg" alt=""> -->
       <span style="color:#ccc;font-size:80px;">
         <i class="fa fa-terminal" aria-hidden="true"></i>
@@ -139,24 +177,27 @@
   </div>
 
   <div *ngIf="selected != 0 && selected != 1" style="height: 82%; margin-top: -35px;">
-    <cmdb-maintain-content [sel]="sel" [pageHeight]="pageHeight" [selected]="selected" [isDetail]="isDetail" [maintainGroups]="maintainGroups"
-      [groupID]="maintainGroupID"></cmdb-maintain-content>
+    <cmdb-maintain-content [sel]="sel" [pageHeight]="pageHeight" [selected]="selected" [isDetail]="isDetail"
+      [maintainGroups]="maintainGroups" [groupID]="maintainGroupID"></cmdb-maintain-content>
   </div>
-  <div *ngIf="isDetail  && (selected == 0 || selected == 1)" class="divShadow" style="float:left;width:18%;height: 87%;margin-top: 10px;margin-right: 24px; background-color: #ffffff">
+  <div *ngIf="isDetail  && (selected == 0 || selected == 1)" class="divShadow"
+    style="float:left;width:18%;height: 87%;margin-top: 10px;margin-right: 24px; background-color: #ffffff">
     <div style="overflow-y:auto;height:100%;overflow-x:hidden">
       <div class="page-sidebar-wrapper" style="height:100%">
         <div class="page-sidebar" style="width: 100%;background-color:#ffffff;overflow-y: auto;">
           <div class="nav-top-font" style="font-size: 12px;"> 资源管理</div>
           <div style="height:auto">
-            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200" style="list-style:none;margin-top:-5px;height:100%; font-size: 12px;">
+            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="false" data-slide-speed="200"
+              style="list-style:none;margin-top:-5px;height:100%; font-size: 12px;">
               <li class="sidebar-search-wrapper liPosition" style="margin-bottom: 5px;">
                 <!-- BEGIN RESPONSIVE QUICK SEARCH FORM -->
                 <!-- DOC: Apply "sidebar-search-bordered" class the below search form to have bordered search box -->
                 <!-- DOC: Apply "sidebar-search-bordered sidebar-search-solid" class the below search form to have bordered & solid search box -->
                 <form>
-                  <div class="input-group input-group-sm" style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
-                    <input #text type="text" (keyup.enter)='getTree(text.value)' class="form-control input-circle-left" style="background-color:#ffffff;color:#a2a2a2"
-                      placeholder="请输入模型名称">
+                  <div class="input-group input-group-sm"
+                    style="border:none;width:90%;margin-top: 5px;margin-left: 10px;">
+                    <input #text type="text" (keyup.enter)='getTree(text.value)' class="form-control input-circle-left"
+                      style="background-color:#ffffff;color:#a2a2a2" placeholder="请输入模型名称">
                     <span (click)='getTree(text.value) ' class="input-group-addon input-circle-right">
                       <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
                     </span>
@@ -168,28 +209,34 @@
               <!--tree start-->
               <!--tab1第一层-->
               <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
-                <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
+                <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none"
+                  [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                   (click)='togglePar(tab1.ParentCategoryID)'>
                   <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
                   <span class="title">{{tab1.ParentCategoryName}}</span>
-                  <i [class]="(selectParID == tab1.ParentCategoryID && ulShowF1==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:0;font-size:16px;color:#a6adb6;"
-                    aria-hidden="true"></i>
+                  <i [class]="(selectParID == tab1.ParentCategoryID && ulShowF1==1)?'fa fa-angle-down':'fa fa-angle-right'"
+                    style="float:right;margin-right:0;font-size:16px;color:#a6adb6;" aria-hidden="true"></i>
                 </a>
                 <!--tab2第二层-->
-                <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item" style="list-style: none;;padding-left:20px">
+                <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item"
+                  style="list-style: none;;padding-left:20px">
                   <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
-                    <a style="text-decoration:none;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
+                    <a style="text-decoration:none;display:inline-block;width:100%"
+                      [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                       (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
                       <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
                       <span class="title">{{tab2.CategoryName}}</span>
                       <!-- <span class="arrow"></span> -->
-                      <i [class]="(selectCateID == tab2.CategoryID && ulShowF2==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:15px;font-size:16px;color:#a6adb6;"
-                        aria-hidden="true"></i>
+                      <i [class]="(selectCateID == tab2.CategoryID && ulShowF2==1)?'fa fa-angle-down':'fa fa-angle-right'"
+                        style="float:right;margin-right:15px;font-size:16px;color:#a6adb6;" aria-hidden="true"></i>
                     </a>
                     <!--tab3第三层-->
-                    <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
-                      <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
-                        <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID, tab3.isUsable)'>
+                    <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item"
+                      style="list-style: none;;padding-left:20px">
+                      <li *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item"
+                        [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
+                        <a style="text-decoration:none;display:inline-block"
+                          (click)='tabClick(tab3.moduleID,tab2.CategoryID, tab3.isUsable)'>
                           <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
                           <span class="title">{{tab3.moduleName}}</span>
                         </a>
@@ -200,22 +247,25 @@
                             <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab2.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                         </li>-->
                 </ul>
-                </li>
+              </li>
             </ul>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div *ngIf="isDetail" style="float:left;width:80%;height:87%;margin-top: 10px; margin-left:-10px; background-color: #ffffff">
-    <cmdb-maintain-table (changeMaintainGroupIDed)="changeMaintainGroupIDed($event)" (reMoveInstance)="reMoveInstance($event)"
-      [selected]="selected" [maintainGroupID]='this.selected == 0 ?maintainGroupID:maintainGroupString' [isAdmin]="isAdmin" [isGroupMember]='isGroupMember' [tabInfo]='tabInfos'
-      [isUseable]='isUseable' [maintainGroupList]='maintainGroups' (goBack)='goBack($event)'></cmdb-maintain-table>
+  <div *ngIf="isDetail"
+    style="float:left;width:80%;height:87%;margin-top: 10px; margin-left:-10px; background-color: #ffffff">
+    <cmdb-maintain-table (changeMaintainGroupIDed)="changeMaintainGroupIDed($event)"
+      (reMoveInstance)="reMoveInstance($event)" [selected]="selected"
+      [maintainGroupID]='this.selected == 0 ?maintainGroupID:maintainGroupString' [isAdmin]="isAdmin"
+      [isGroupMember]='isGroupMember' [tabInfo]='tabInfos' [isUseable]='isUseable' [maintainGroupList]='maintainGroups'
+      (goBack)='goBack($event)'></cmdb-maintain-table>
   </div>
 </div>
 
 
- 
+
 
 
 
@@ -232,35 +282,40 @@
       <div class="modal-body">
         <div class="row" style="margin-bottom:10px;">
           <div class="col-md-3 modal-text ant-form-item-required">维护组名称：</div>
-          <div class="col-md-9" style="padding:0;z-index:999;" (mouseleave)="showDownList(false)">
+          <!-- <div class="col-md-9" style="padding:0;z-index:999;" (mouseleave)="showDownList(false)">
             <input placeholder="请输入维护组名称" autocomplete="off" (keyup)="filterList()" (click)="showDownList(true)" [(ngModel)]="groupName"
               name="keyword" style="width: 310px; height: 32px; line-height: 32px; font-size: 12px;" />
             <ul *ngIf="isShowDownList" style="padding:0;background-color:#fff;overflow-y:auto;width:310px;max-height:200px;border:1px solid #c2cad8;list-style:none;position:absolute;">
               <li class="list-select" *ngFor="let item of downOption, let i = index" (click)="selectedItem(item)" style="color:#666;padding:4px 5px;">{{item.name}}</li>
             </ul>
-          </div>
+          </div> -->
+          <select [(ngModel)]="groupName" id="id_select" class="selectpicker"  data-live-search="true" data-width="310" title="请选择维护组名称">
+          </select>
         </div>
         <div class="row" style="margin-bottom:10px;">
           <div class="col-md-3 modal-text ant-form-item-required">管理员：</div>
           <div class="col-md-9" style="padding:0;">
             <div style="width: 310px; float: left;">
-              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userListWithoutMember" [currentList]="selectManagerList"
-                (getSelectedList)="getSelectManagerList($event)" (addItem)="addItem($event)" style="font-size:12px;"></cmdb-multiselect>
+              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userListWithoutMember"
+                [currentList]="selectManagerList" (getSelectedList)="getSelectManagerList($event)"
+                (addItem)="addItem($event)" style="font-size:12px;"></cmdb-multiselect>
             </div>
           </div>
         </div>
         <div class="row" style="margin-bottom: 10px;">
           <div class="col-md-3 modal-text">描述：</div>
           <div class="col-md-9" style="padding: 0;">
-            <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription" name="keyword" style="width: 310px; height: 100px; resize:vertical; font-size: 12px;"></textarea>
+            <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription" name="keyword"
+              style="width: 310px; height: 100px; resize:vertical; font-size: 12px;"></textarea>
           </div>
         </div>
         <div class="row" style="margin-bottom: 10px;">
           <div class="col-md-3 modal-text">成员：</div>
           <div class="col-md-9" style="padding:0;">
             <div style="width:85%;">
-              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userList" [currentList]="selectUserList" (getSelectedList)="getSelectUserList($event)"
-                (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>
+              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userList"
+                [currentList]="selectUserList" (getSelectedList)="getSelectUserList($event)" (addItem)="addItem($event)"
+                [multiple]="true"></cmdb-multiselect>
             </div>
           </div>
         </div>
@@ -268,7 +323,8 @@
           <div class="col-md-3 modal-text">所属应用系统：</div>
           <div class="col-md-9" style="padding:0;">
             <div style="width:85%;">
-              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="labelList" [currentList]="selectLabelList" (getSelectedList)="getSelectLabelList($event)"
+              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="labelList"
+                [currentList]="selectLabelList" (getSelectedList)="getSelectLabelList($event)"
                 (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>
             </div>
           </div>
@@ -306,13 +362,15 @@
           <div class="col-md-9" style="padding:0;">
             <div class="checkbox-normal">
               <div>
-                <input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed" (click)="refreshMultiSelect(1)" />
+                <input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed"
+                  (click)="refreshMultiSelect(1)" />
               </div>
               <div style="font-size: 12px;">新增实例审核</div>
             </div>
             <div class="checkbox-normal">
               <div>
-                <input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed" (click)="refreshMultiSelect(2)" />
+                <input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed"
+                  (click)="refreshMultiSelect(2)" />
               </div>
               <div style="font-size: 12px;">实例变更审核</div>
             </div>
@@ -322,14 +380,16 @@
           <div class="col-md-3 modal-text">审核人员：</div>
           <div class="col-md-9" style="padding:0;">
             <div style="width:85%;">
-              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="allGroupMemberList" [currentList]="selectReviewerList"
-                (getSelectedList)="getSelectReviewerList($event)" (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>
+              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="allGroupMemberList"
+                [currentList]="selectReviewerList" (getSelectedList)="getSelectReviewerList($event)"
+                (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>
             </div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button id="top_save" type="button" class="new-btn" data-dismiss="modal" (click)="addMaintainGroup()">保存</button>
+        <button id="top_save" type="button" class="new-btn" data-dismiss="modal"
+          (click)="addMaintainGroup()">保存</button>
         <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal">取消</button>
       </div>
     </div>
@@ -348,10 +408,13 @@
         <div class="row" style="margin-bottom:10px;">
           <div class="col-md-3 modal-text ant-form-item-required">维护组名称：</div>
           <div class="col-md-9" style="padding:0;z-index:999;" (mouseleave)="showDownList(false)">
-            <input placeholder="请输入维护组名称" autocomplete="off" (keyup)="filterList()" (click)="showDownList(true)" [(ngModel)]="groupName"
-              name="keyword" style="width: 310px; height: 32px; line-height: 32px; font-size: 12px;" />
-            <ul *ngIf="isShowDownList" style="padding:0;background-color:#fff;overflow-y:auto;width:310px;max-height:200px;border:1px solid #c2cad8;list-style:none;position:absolute;">
-              <li class="list-select" *ngFor="let item of downOption, let i = index" (click)="selectedItem(item)" style="color:#666;padding:4px 5px;">{{item.name}}</li>
+            <input placeholder="请输入维护组名称" autocomplete="off" (keyup)="filterList()" (click)="showDownList(true)"
+              [(ngModel)]="groupName" name="keyword"
+              style="width: 310px; height: 32px; line-height: 32px; font-size: 12px;" />
+            <ul *ngIf="isShowDownList"
+              style="padding:0;background-color:#fff;overflow-y:auto;width:310px;max-height:200px;border:1px solid #c2cad8;list-style:none;position:absolute;">
+              <li class="list-select" *ngFor="let item of downOption, let i = index" (click)="selectedItem(item)"
+                style="color:#666;padding:4px 5px;">{{item.name}}</li>
             </ul>
           </div>
         </div>
@@ -359,23 +422,26 @@
           <div class="col-md-3 modal-text ant-form-item-required">管理员：</div>
           <div class="col-md-9" style="padding:0;">
             <div style="width: 310px; float: left;">
-              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userListWithoutMember" [currentList]="selectManagerList"
-                (getSelectedList)="getSelectManagerList($event)" (addItem)="addItem($event)" style="font-size:12px;"></cmdb-multiselect>
+              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userListWithoutMember"
+                [currentList]="selectManagerList" (getSelectedList)="getSelectManagerList($event)"
+                (addItem)="addItem($event)" style="font-size:12px;"></cmdb-multiselect>
             </div>
           </div>
         </div>
         <div class="row" style="margin-bottom: 10px;">
           <div class="col-md-3 modal-text">描述：</div>
           <div class="col-md-9" style="padding: 0;">
-            <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription" name="keyword" style="width: 310px; height: 100px; resize:vertical; font-size: 12px;"></textarea>
+            <textarea placeholder="请输入描述信息" [(ngModel)]="groupDescription" name="keyword"
+              style="width: 310px; height: 100px; resize:vertical; font-size: 12px;"></textarea>
           </div>
         </div>
         <div class="row" style="margin-bottom: 10px;">
           <div class="col-md-3 modal-text">成员：</div>
           <div class="col-md-9" style="padding:0;">
             <div style="width:85%;">
-              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userList" [currentList]="selectUserList" (getSelectedList)="getSelectUserList($event)"
-                (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>
+              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="userList"
+                [currentList]="selectUserList" (getSelectedList)="getSelectUserList($event)" (addItem)="addItem($event)"
+                [multiple]="true"></cmdb-multiselect>
             </div>
           </div>
         </div>
@@ -383,17 +449,19 @@
           <div class="col-md-3 modal-text">所属应用系统：</div>
           <div class="col-md-9" style="padding:0;">
             <div style="width:85%;">
-              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="labelList" [currentList]="selectLabelList" (getSelectedList)="getSelectLabelList($event)"
-                (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>      
+              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="labelList"
+                [currentList]="selectLabelList" (getSelectedList)="getSelectLabelList($event)"
+                (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>
             </div>
           </div>
         </div>
-        
+
         <div class="row" style="margin-bottom:10px;">
           <div class="col-md-3 modal-text">所属组织：</div>
           <div class="col-md-9" style="padding:0;">
             <div style="width:85%;">
-              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="treeList" [currentList]="selectTreeList" (getSelectedList)="getSelectTreeList($event)"
+              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="treeList"
+                [currentList]="selectTreeList" (getSelectedList)="getSelectTreeList($event)"
                 (addItem)="addItem($event)"></cmdb-multiselect>
             </div>
           </div>
@@ -413,13 +481,15 @@
           <div class="col-md-9" style="padding:0;">
             <div class="checkbox-normal">
               <div>
-                <input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed" (click)="refreshMultiSelect(1)" />
+                <input type="checkbox" [(ngModel)]="newCIReviewed" checked="newCIReviewed"
+                  (click)="refreshMultiSelect(1)" />
               </div>
               <div style="font-size: 12px;">新增实例审核</div>
             </div>
             <div class="checkbox-normal">
               <div>
-                <input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed" (click)="refreshMultiSelect(2)" />
+                <input type="checkbox" [(ngModel)]="cIChangeReviewed" checked="cIChangeReviewed"
+                  (click)="refreshMultiSelect(2)" />
               </div>
               <div style="font-size: 12px;">实例变更审核</div>
             </div>
@@ -429,14 +499,16 @@
           <div class="col-md-3 modal-text">审核人员：</div>
           <div class="col-md-9" style="padding:0;">
             <div style="width:85%;">
-              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="allGroupMemberList" [currentList]="selectReviewerList"
-                (getSelectedList)="getSelectReviewerList($event)" (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>
+              <cmdb-multiselect [outerWith]="310" [outerHeight]="32" [totalList]="allGroupMemberList"
+                [currentList]="selectReviewerList" (getSelectedList)="getSelectReviewerList($event)"
+                (addItem)="addItem($event)" [multiple]="true"></cmdb-multiselect>
             </div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button id="top_save" type="button" class="new-btn" data-dismiss="modal" (click)="addMaintainGroup()">保存</button>
+        <button id="top_save" type="button" class="new-btn" data-dismiss="modal"
+          (click)="addMaintainGroup()">保存</button>
         <button id="top_close" type="button" class="cancel-btn" data-dismiss="modal">取消</button>
       </div>
     </div>

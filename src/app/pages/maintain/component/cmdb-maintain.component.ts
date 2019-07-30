@@ -19,6 +19,7 @@ declare var config: any;
     styleUrls: ["./style.css"]
 })
 export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
+    isInit: boolean = false;
     constructor(private CmdbService: CmdbService, private router: Router) { }
 
     //页面高度
@@ -161,6 +162,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         this.getUserList();
         this.getLabelList();
         this.checkAdmin();
+        this.getSystemList();
         // this.CmdbService.treeFresh.subscribe((value: any) => {
         //     if(value) {
         //         // alert("hehe")
@@ -169,7 +171,13 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         // })
     }
 
-    ngAfterViewInit() { }
+    ngAfterViewInit() {
+        if (!this.isInit) {
+            $('.selectpicker').selectpicker();
+            this.isInit = true;
+        }
+
+    }
     ngOnChanges() {
         this.delayShow = false;
     }
@@ -463,7 +471,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         }
     }
     resertAdding(index: number) {
-        this.downOptions = [];
+        let ngthis = this;
+        // this.downOptions = [];
         this.isEditGroup = "维护组管理";
         this.selectManagerList = [];
         this.selectUserList = [];
@@ -557,7 +566,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         } else {
             this.isNewMaintainGroup = false;
         }
-        this.getSystemList();
         this.refreshUserList(-1);
         this.refreshMultiSelect(0);
         if (index == 1) {
@@ -565,6 +573,20 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         } else if (index == 2) {
             $("#MaintainGroupModal").modal("show");
         }
+        this.downOption = this.downOptions.filter((v: any) => {
+            return v.name.indexOf(this.groupName) > -1;
+        });
+        for (var i = 0; i < this.downOption.length; i++) {
+            $('.selectpicker').append('<option value="' + this.downOption[i]['name'] + '">' + this.downOption[i]['name'] + '</option>');
+        }
+        $('.selectpicker').selectpicker('refresh');
+
+        $('.selectpicker').on('changed.bs.select', function (e: any, clickedIndex: number, isSelected: any, previousValue: any) {
+            if(ngthis.downOption){
+                ngthis.selectedItem(ngthis.downOption[clickedIndex-1])
+            }
+            
+        });
     }
 
     //刷新多选框
@@ -919,17 +941,23 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         // } else {
         //     maintainList = this.keyword;
         // }
-
-        let url =
-            "maintainGroup/getMaintainGroupList.do?organizationID=" +
-            this.organizationID + "&pageSize=9999";
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data.code == "000000") {
-                if (data["data"]) {
+        if (this.organizationID == 252) {
+            let url = "maintainGroup/getMaintainGroupList.do?";
+            let param = "pageSize=" + 9999;
+            this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+                if (data.code == "000000") {
                     this.maintainGroups = data["data"].resultSet;
                 }
-            }
-        });
+            });
+            // this.getMaintainGroupList("private_init")
+        } else {
+            let url = "maintainGroup/getMaintainGroupList.do?organizationID=" + this.organizationID + "&pageSize=9999";
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data.code == "000000") {
+                    this.maintainGroups = data["data"].resultSet;
+                }
+            });
+        }
         console.log("goback");
         // this.getMaintainGroupList("private_init");
     }
@@ -1030,6 +1058,9 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 //     this.downOptions.push(item)
                 // }
                 this.downOptions = data.data;
+                this.downOption = this.downOptions.filter((v: any) => {
+                    return v.name.indexOf(this.groupName) > -1;
+                });
             }
         });
     }
