@@ -256,6 +256,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
                     // layer.closeAll();
+                    this.selectAll = false
                     this.selectedData = []
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
@@ -726,6 +727,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             if (data['code'] == '000000') {
                 this.selmtID = [];
                 this.selectedInstanceList = [];
+                this.selectAll = false
                 this.getInstanceListByGroupID();
                 this.cancelRemoveInstances();
                 this.reMoveInstance.emit(false)
@@ -783,6 +785,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 if (this.selmtID[i] == id) {
                     this.selmtID.splice(i, 1)
                     this.selectedInstanceList.splice(i, 1)
+                    this.selectAll = false
                     return
                 } else {
                     continue
@@ -797,6 +800,11 @@ export class CmdbMaintainTableComponent implements OnInit {
             instanceItem.instanceName = this.data[index].名称
             instanceItem.instanceID = this.data[index].InstanceID
             this.selectedInstanceList.push(instanceItem)
+        }
+        if(this.selectedInstanceList.length == 10){
+            this.selectAll = true
+        }else{
+            this.selectAll =false
         }
     }
     //点击之前要设置弹框是否弹出
@@ -860,6 +868,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                     toastr["success"]('移交成功', '提示：');
                     this.selmtID = [];
                     this.selectedInstanceList = [];
+                    this.selectAll = false
                 } else {
                     toastr["error"](data['message'], "提示：");
                 }
