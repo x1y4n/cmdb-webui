@@ -24,7 +24,7 @@
       </div>
       <div style="float: left; height: 30px;  margin-left: 20px; padding-top: 5px;">
         <button type="button" (click)="closeMaintainGroup()" style="border:none; border-radius:2px !important; height: 25px; line-height:25px; width:81px;  background:#F26363; font-size: 12px; color:#FFFFFF">
-          关闭维护组
+          删除维护组
         </button>
         <div *ngIf="isClickCloseGroup" style="position: fixed !important; z-index:10001; margin-left: 35px; ">
           <div style="height: 18px;">
@@ -70,7 +70,7 @@
 
   <div *ngIf="!isDetail && (selected == 0||selected == 1)" class="left-nav col-md-2" style="height:100%;width:14.5%;background-color:#fff;position:fixed;margin-top:110px;">
     <div style="margin-bottom:20px;font-size:14px;color:rgba(0,0,0,0.80);border-left:2px solid #0077D2;text-indent:5px;font-weight:500;padding-left:6px;margin-top:16px;">维护管理</div>
-    <jstree (treeSelNodeID)='getUserInOrg($event)' [treeData]="treeData" [treeChange]='treeChange' (treeSelNode)='getTreeSelNode($event)'></jstree>
+    <div><jstree (treeSelNodeID)='getUserInOrg($event)' [treeData]="treeData" [treeChange]='treeChange' (treeSelNode)='getTreeSelNode($event)'></jstree></div>
   </div>
   
   <div *ngIf="!isDetail && (selected == 0||selected == 1)" class="col-md-10 maintaingroup-scrollbar" style="width:101%; margin-left:17%; clear:both; overflow-y: auto !important;"
@@ -79,8 +79,9 @@
       <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
     </div>
     <ng-container *ngIf="loadingList&&maintainGroups">
-      <div  class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index" [style.height.px]="pageHeight*0.35">
-        <div class="maintain-group-info1" [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.02" [style.paddingBottom.px]="pageHeight*0.02" (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">{{maintainGroup.groupName}}</div>
+      <div  class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index" [style.height.px]="pageHeight*0.35+20">
+        <div class="maintain-group-info1" [style.height.px]="pageHeight*0.08+20" [style.paddingTop.px]="pageHeight*0.02" [style.paddingBottom.px]="pageHeight*0.02" (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)"><p style="margin: 0">{{maintainGroup.groupName}}</p>
+          <p style="margin:0;height:20px">所属应用系统：{{maintainGroup.label}}</p></div>
         <div [style.height.px]="pageHeight*0.06" [style.paddingTop.px]="pageHeight*0.009">
           <div class="maintain-group-info2" style="background-color: #7FDB5C;" (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
             已有实例数：{{maintainGroup.instanceCount}}
@@ -214,7 +215,7 @@
 </div>
 
 
-
+ 
 
 
 
