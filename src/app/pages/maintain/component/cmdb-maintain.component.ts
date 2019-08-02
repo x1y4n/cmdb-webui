@@ -474,6 +474,10 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     }
     resertAdding(index: number) {
         // this.downOptions = [];
+        if(index == 1 && (this.organizationID == 252 || !this.organizationID){
+            toastr["warning"]("请选择左侧行政组", "维护组管理");
+            return
+        }
         this.isEditGroup = "维护组管理";
         this.selectManagerList = [];
         this.selectUserList = [];
