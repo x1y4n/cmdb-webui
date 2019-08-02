@@ -1059,7 +1059,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 $('.selectpicker').selectpicker('refresh');
         
                 $('.selectpicker').on('changed.bs.select', function (e: any, clickedIndex: number, isSelected: any, previousValue: any) {
-                    if(ngthis.downOptions){
+                    if(ngthis.downOptions[clickedIndex-1]){
                         ngthis.selectedItem(ngthis.downOptions[clickedIndex-1])
                     }
                     

@@ -12,6 +12,9 @@
         </div>
       </form>
     </div> -->
+    <div style="margin-top:8px;float: left;position:  relative;top: 9px;margin-right:  6px">
+      <button type="button" class="template-btn" style="background-color: #4D89FF" (click)='back()'>返回</button>
+    </div>
     <div style="width:40%;margin-bottom:10px;float: left; margin-top: 15px;">
       <form>
         <div class="input-group input-group-sm" style="width: 90%;margin-left: 15px;">
@@ -122,9 +125,9 @@
         </div>
       </div>
       <!-- <div style="clear:both"></div> -->
-      <div style="margin-top: 16px;float: right;position:  relative;top: 9px;margin-left:  6px;">
+      <!-- <div style="margin-top: 16px;float: right;position:  relative;top: 9px;margin-left:  6px;">
         <button type="button" class="template-btn" (click)='back()'>返回</button>
-      </div>
+      </div> -->
       <div *ngIf="!isGroupMember && selected == 0 && !isAdmin"
         style="margin-top: 16px;float: right;position:  relative;top: 9px;margin-left:  6px;">
         <button type="button" class="import-btn" (click)="showApplyJoinGroupModal()" style="width:81px;">
