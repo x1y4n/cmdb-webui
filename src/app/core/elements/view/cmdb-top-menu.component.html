@@ -96,7 +96,7 @@
 <div class="modal fade" style="height:auto!important;z-index:9999;" id="shareModal" aria-hidden='true'
   data-backdrop='static' tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
   <div class="modal-dialog" id="modalDialog" role="document"
-    style="height:80%; width:70%; margin:5% 15% 5% 15%;padding:0;">
+    style="height:80%; width:90%; margin:5%;padding:0;">
     <div class="modal-content" style="height: 100%;">
       <div class="modal-header" style="color:#ffffff;background-color:#0077D2; height: 50px;">
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -119,11 +119,11 @@
           </ul>
         </div>
 
-        <div *ngIf='show==1' id="tab_1" class="col-md-1" style="margin-left:170px;margin-top:6px;display:inline-block;">
+        <div *ngIf='show==1' id="tab_1" class="col-md-1" style="margin-left:240px;margin-top:6px;display:inline-block;">
           <button type="button" class="new-btn" (click)='setMaintainGroupPc(1)'>认领</button>
         </div>
 
-        <div *ngIf='show==2' id="tab_2" class="col-md-1" style="margin-left:170px;margin-top:6px;display:inline-block;">
+        <div *ngIf='show==2' id="tab_2" class="col-md-1" style="margin-left:240px;margin-top:6px;display:inline-block;">
           <button type="button" class="new-btn" (click)='setMaintainGroupHost(1)'>认领</button>
         </div>
       </div>
@@ -193,6 +193,7 @@
                 </label>
               </th>
               <th>名称</th>
+              <th>ip</th>
               <th>功能类型</th>
               <th>CPU</th>
               <th>是否为虚拟机</th>
@@ -214,6 +215,7 @@
 
               </td>
               <td class="td-width2">{{row['名称']}}</td>
+              <td class="td-width2">{{row['ip']}}</td>
               <td class="td-width2">{{row['功能类型']}}</td>
               <td class="td-width">{{row['CPU']}}</td>
               <td class="td-width2">{{row['是否为虚拟机']}}</td>

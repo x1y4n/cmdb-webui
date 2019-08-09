@@ -147,9 +147,9 @@
             <thead>
               <tr>
                 <th style="text-align:center"> 关系排序 </th>
-                <th style="text-align:center"> 当前模型名称 </th>
-                <th style="text-align:center"> 关联模型名称 </th>
-                <th style="text-align:center"> 上下层关系 </th>
+                <th style="text-align:center"> 源模型名称 </th>
+                <th style="text-align:center"> 目标模型名称 </th>
+                <!-- <th style="text-align:center"> 上下层关系 </th> -->
                 <th style="text-align:center"> 关系类型 </th>
 
                 <th style="text-align:center"> 关系分组
@@ -170,9 +170,9 @@
               <tr [draggable]="draggable" (drag)='dragRela(i)' (drop)='dropRela(i)' (dragover)='dragoverRela(i)'
                 style="cursor:move" *ngFor='let data of relaData;let i = index'>
                 <td> {{i+1}} </td>
-                <td> {{data.selectedModule}} </td>
-                <td> {{data.ralationshipModule}} </td>
-                <td> {{data.ralationshipLevelName}} </td>
+                <td> {{data.ralationshipLevelName == '下层关系' ? data.selectedModule : data.ralationshipModule}} </td>
+                <td> {{data.ralationshipLevelName == '下层关系' ? data.ralationshipModule : data.selectedModule}} </td>
+                <!-- <td> {{data.ralationshipLevelName}} </td> -->
                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.ralationshipTypeName}} </td>
                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.ralationshipGroupName}} </td>
 
