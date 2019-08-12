@@ -185,7 +185,7 @@
               <span></span>
             </label>
           </td>
-          <td *ngFor='let name of selName' [ngStyle]="getStyle(name)" [title]='name=="标签"?this.data[i][name]:row[name]'>
+          <td *ngFor='let name of selName' [ngStyle]="getStyle(name)" [title]='name=="标签"?this.data[i][name]:!judgeIsarray(row[name]) ? row[name] : getTip(row[name])'>
             <ng-container *ngIf='name=="标签"'>
               <div *ngFor='let label of row[name]'
                 style="float: left;height:16px; background: #2D7AFF; margin: 2px; padding: 0 4px 0 4px; border-radius: 8px !important;max-width: 120px;">
@@ -246,7 +246,10 @@
                 </div>
               </div>
             </ng-container>
-            <ng-container *ngIf='name!="标签"'>{{row[name]}}</ng-container>
+            <ng-container *ngIf='name!="标签"'> <span *ngIf="!judgeIsarray(row[name])">{{row[name]===false?'否':row[name]===true?'是':row[name]}}</span>
+              <span *ngIf="judgeIsarray(row[name])">
+                <span *ngFor='let temp of row[name]'>{{temp['名称']}}&nbsp;</span>
+              </span></ng-container>
           </td>
           <td *ngIf="isGroupMember || isAdmin" style="min-width:135px;">
             <div style="display: inline-block;">

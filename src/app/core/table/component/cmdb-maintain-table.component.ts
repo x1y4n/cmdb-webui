@@ -236,6 +236,17 @@ export class CmdbMaintainTableComponent implements OnInit {
         }
     }
 
+    judgeIsarray(temp:any){
+        return Array.isArray(temp)
+    }
+
+    getTip(temp: any){
+        let r = ''
+        for(let i of temp){
+            r = r + i['名称'] + ','
+        }
+        return r
+    }
     //查询当前维护组对应模型下的所有实例数据
     getInstanceListByGroupID() {
         if (this.tabInfo && this.tabInfo != '') {

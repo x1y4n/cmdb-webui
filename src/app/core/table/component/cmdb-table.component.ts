@@ -142,6 +142,19 @@ export class CmdbTableComponent implements OnInit {
         }
     }
 
+    judgeIsarray(temp:any){
+        return Array.isArray(temp)
+    }
+
+    getTip(temp: any){
+        let r = ''
+        for(let i of temp){
+            r = r + i['名称'] + ','
+        }
+        console.log('r',r)
+        return r
+    }
+
     ngOnChanges(changes: SimpleChanges) {
         if (changes['allRow']) {
             this.maintain = "0"
@@ -221,7 +234,6 @@ export class CmdbTableComponent implements OnInit {
         //     event.splice(2, 0, 'CICode')
         //     this.selName = event
         // }
-        console.log(this.selName)
         //排序图标 asc ||desc
         let ruleName = []
         let iconObj = this.ruleIcon

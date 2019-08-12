@@ -139,8 +139,12 @@
 
             </div>
           </td>
-          <td *ngFor='let name of selName' [ngStyle]='getStyle(name)' [title]='row[name]'>
-            {{row[name]===false?'否':row[name]===true?'是':row[name]}}</td>
+          <td *ngFor='let name of selName' [ngStyle]='getStyle(name)' [title]="!judgeIsarray(row[name]) ? row[name] : getTip(row[name])">
+              <span *ngIf="!judgeIsarray(row[name])">{{row[name]===false?'否':row[name]===true?'是':row[name]}}</span>
+            <span *ngIf="judgeIsarray(row[name])">
+              <span *ngFor='let temp of row[name]'>{{temp['名称']}}&nbsp;</span>
+            </span>
+          </td>
         </tr>
       </tbody>
     </table>

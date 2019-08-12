@@ -134,6 +134,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     // 是否必填
     isrelaRequire = true
+    // 是否展示到表格
+    isShowAsList = false
     relaRequireOption = [{ label: '是', value: true }, { label: '否', value: false }]
 
 
@@ -376,6 +378,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     clickedNum: number;
 
     isReferenceAttr: any = false;
+    showAsList: any = false;
     modalList: any[] = [];
     oldModalList: any[] = [];
     ids: any[] = [];
@@ -610,6 +613,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.editRelaFlag = false
             this.attrModuleSel = {}
             this.isReferenceAttr = false;
+            this.showAsList = false
             this.showData()
             this.showDatas()
             this.cancelEdit()
@@ -1912,6 +1916,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //新建模型建关系
     newRela() {
         this.isReferenceAttr = false;
+        this.showAsList = false
         $('#newRelaModal').modal('show');
         if (this.allRelaData.length > 0 && this.allModule.length > 0 && this.tabInfos != undefined) {
             this.newRelaData = {
@@ -1922,7 +1927,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 "ralationshipGroupID": 0,
                 "limitCodition": 0,
                 "isSystemDefined": 'false',
-                "asReferenceAttribute": this.isReferenceAttr
+                "asReferenceAttribute": this.isReferenceAttr,
+                'showAsList': this.showAsList
             }
         } else {
             return false
@@ -1942,6 +1948,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             }
         }
         this.newRelaData['asReferenceAttribute'] = this.isReferenceAttr;
+        this.newRelaData['showAsList'] = this.showAsList;
         let url = 'ralationship/addModuleRalaitionship.do?';
         let params = 'addJson=' + JSON.stringify(this.newRelaData);
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
@@ -1968,6 +1975,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.ralationshipTypeID = row.ralationshipTypeID
         this.ralationshipGroupID = row.ralationshipGroupID
         this.isrelaRequire = row.required;
+        this.isShowAsList = row.showAsList
     }
     //保存模型间关系
     saveMouRela(row: any) {
@@ -1978,6 +1986,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             selectedModuleID: this.tabInfos,
             ralationshipModuleID: row.ralationshipModuleID,
             required: this.isrelaRequire,
+            showAsList: this.isShowAsList,
             source: row.source
         }
         let url = 'ralationship/modifyModuleRalaitionship.do'
@@ -3382,6 +3391,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     changeSel() {
         this.isReferenceAttr = false;
+        this.showAsList = false
         // alert("hehe")
     }
 }

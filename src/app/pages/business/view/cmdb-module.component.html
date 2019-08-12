@@ -157,6 +157,7 @@
                     (click)='editRelaGroup()' class="icon-settings"></i>
                 </th>
                 <th style="text-align:center">引用属性</th>
+                <th style="text-align:center">表格中展示</th>
                 <th style="text-align:center"> 限制条件 </th>
                 <th style="text-align:center"> 是否必填 </th>
                 <th style="text-align:center"> 来源 </th>
@@ -192,6 +193,14 @@
                 </td>
                 <td *ngIf='data.attributesID==null'>否</td>
                 <td *ngIf="data.attributesID!==null">是</td>
+                <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.showAsList ?'是':'否'}} </td>
+                <td *ngIf='data.ralationshipID==relaSelRow'>
+                  <select style="width: 70px;height:25px;margin-top:-4px;text-indent: 10px;" class="input-inline"
+                    [(ngModel)]='isShowAsList' name="isShowAsList">
+                    <option *ngFor='let item of relaRequireOption' [value]="item.value">
+                      {{item.label}} </option>
+                  </select>
+                </td>
                 <td> {{data.limitCoditionName}} </td>
                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.required ?'是':'否'}} </td>
                 <td *ngIf='data.ralationshipID==relaSelRow'>
@@ -881,6 +890,29 @@
                     </div>
                   </td>
                 </tr>
+                <tr>
+                    <td style="padding-bottom: 0;">
+                      <div class="input-group">
+                        <div class="modal-span-left">
+                          <span style="float: right;padding-right: 10px;">是否展示到列表：</span>
+                        </div>
+                        <!-- <span class="modal-span-left">是否引用属性：</span> -->
+                        <label class="mt-radio mt-radio-outline"
+                          style="font-size: 12px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                          是
+                          <input type="radio" name="showAsList" [(ngModel)]="showAsList" [value]="true" />
+                          <span></span>
+                        </label>
+                        <label class="mt-radio mt-radio-outline"
+                          style="font-size: 12px;width: 80px;margin-left: 20px;margin-bottom:  5px;position:  relative;top: 6px;">
+                          否
+                          <input type="radio" name="showAsList" [(ngModel)]="showAsList" [value]="false"
+                            [checked]="checked" />
+                          <span></span>
+                        </label>
+                      </div>
+                    </td>
+                  </tr>
               </tbody>
             </table>
           </div>
