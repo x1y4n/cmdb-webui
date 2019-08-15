@@ -201,7 +201,7 @@
                       {{item.label}} </option>
                   </select>
                 </td>
-                <td> {{data.limitCoditionName}} </td>
+                <td> {{data.ralationshipLevelName == '下层关系'? data.limitCoditionName :(data.limitCoditionName == '多对一' ? '一对多': (data.limitCoditionName == '一对多' ? '多对一':data.limitCoditionName))}} </td>
                 <td *ngIf='data.ralationshipID!=relaSelRow'> {{data.required ?'是':'否'}} </td>
                 <td *ngIf='data.ralationshipID==relaSelRow'>
                   <select style="width: 70px;height:25px;margin-top:-4px;text-indent: 10px;" class="input-inline"
@@ -747,6 +747,19 @@
           <div class="table-scrollable" style="overflow-x:hidden;border:none">
             <table class="table table-hover" style="border:none">
               <tbody>
+                  <tr>
+                      <td>
+                        <div class="input-group">
+                          <div class="modal-span-left">
+                            <span style="float: right;padding-right: 10px;">源模型名称：</span>
+                          </div>
+                          <!-- <span class="modal-span-left">关系类型：</span> -->
+                          <input style="padding-left: 22px; font-size:12px; width:250px;"
+                            class="form-control input-inline input-right" [(ngModel)]='selectedModuleName'
+                            name="ralationshipType" disabled />
+                        </div>
+                      </td>
+                    </tr>
                 <tr>
                   <td>
                     <div class="input-group" style="width:450px">
@@ -802,7 +815,7 @@
                                         </div>
                                     </td>
                                 </tr> -->
-                <tr>
+                <!-- <tr>
                   <td>
                     <div class="input-group">
                       <div class="modal-span-left">
@@ -817,7 +830,7 @@
                       </select>
                     </div>
                   </td>
-                </tr>
+                </tr> -->
                 <tr>
                   <td>
                     <div class="input-group">
@@ -854,7 +867,7 @@
                   <td>
                     <div class="input-group">
                       <div class="modal-span-left">
-                        <span style="float: right;padding-right: 10px;">关系模型名称：</span>
+                        <span style="float: right;padding-right: 10px;">目标模型名称：</span>
                       </div>
                       <!-- <span class="modal-span-left">关系模型名称：</span> -->
                       <div style="position:fixed;height:42px;z-index:9999">

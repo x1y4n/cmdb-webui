@@ -117,6 +117,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     @Input()
     tabInfos: any;
 
+    selectedModuleName:''
     clickInsInfoID: any = {}
 
 
@@ -1813,6 +1814,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
 
             if (data["code"] == "000000") {
+                this.selectedModuleName = data['data'][0]['selectedModule']
                 this.relaData = data['data'];
                 if (this.relaData.length > 0) {
                     this.topoGraphSelected = {
@@ -1923,7 +1925,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 "ralationshipTypeID": this.allRelaData[0]['ralationshipTypeID'],
                 "selectedModuleID": this.tabInfos,
                 "ralationshipModuleID": '',
-                "ralationshipLevel": 0,
+                "ralationshipLevel": 1,
                 "ralationshipGroupID": 0,
                 "limitCodition": 0,
                 "isSystemDefined": 'false',
