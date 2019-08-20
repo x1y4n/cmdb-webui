@@ -103,48 +103,47 @@
     </div>
     <ng-container *ngIf="loadingList&&maintainGroups">
       <div class="maintain-group-list" *ngFor="let maintainGroup of maintainGroups, let i = index"
-        [style.height.px]="pageHeight*0.35+20">
-        <div class="maintain-group-info1" [style.height.px]="pageHeight*0.08+20" [style.paddingTop.px]="pageHeight*0.02"
-          [style.paddingBottom.px]="pageHeight*0.02" data-toggle="tooltip" data-placement="top" data-html="true"
+        [style.height.px]="220">
+        <div class="maintain-group-info1" [style.height.px]="40" [style.lineHeight.px]="40"  data-toggle="tooltip" data-placement="top" data-html="true"
           [title]='maintainGroup.label'
           (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
           <p style="margin: 0">{{maintainGroup.groupName}}</p>
-          <p style="margin:0;height:20px;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;">
-            所属应用系统：{{maintainGroup.label}}</p>
+          <!-- <p style="margin:0;height:20px;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;">
+            所属应用系统：{{maintainGroup.label}}</p> -->
         </div>
-        <div [style.height.px]="pageHeight*0.06" [style.paddingTop.px]="pageHeight*0.009">
+        <div [style.height.px]="40" [style.paddingTop.px]="5">
           <div class="maintain-group-info2" style="background-color: #7FDB5C;"
             (click)="showGroupDetail(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
             已有实例数：{{maintainGroup.instanceCount}}
           </div>
         </div>
-        <div *ngIf="maintainGroup.isReviewer" [style.height.px]="pageHeight*0.06"
-          [style.paddingTop.px]="pageHeight*0.009">
+        <div *ngIf="maintainGroup.isReviewer" [style.height.px]="40"
+          [style.paddingTop.px]="5">
           <div class="maintain-group-info2" style="background-color: #FDD13C;"
             (click)="showReviewList(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
             待审实例数：{{maintainGroup.reviewPendingCount}}
           </div>
         </div>
-        <div *ngIf="!maintainGroup.isReviewer" [style.height.px]="pageHeight*0.06"
-          [style.paddingTop.px]="pageHeight*0.009">
+        <div *ngIf="!maintainGroup.isReviewer" [style.height.px]="40"
+          [style.paddingTop.px]="5">
           <div class="maintain-group-info22" style="background-color: #FDD13C;">
             待审实例数：{{maintainGroup.reviewPendingCount}}
           </div>
         </div>
-        <div *ngIf="maintainGroup.inThisGroup" [style.height.px]="pageHeight*0.06"
-          [style.paddingTop.px]="pageHeight*0.009">
+        <div *ngIf="maintainGroup.inThisGroup" [style.height.px]="40"
+          [style.paddingTop.px]="5">
           <div class="maintain-group-info2" style="background-color: #F78459;"
             (click)="showConfigRecordList(maintainGroup.maintainGroupID,maintainGroup.isGroupManager)">
             实例动态数：{{maintainGroup.configRecordCount}}
           </div>
         </div>
-        <div *ngIf="!maintainGroup.inThisGroup" [style.height.px]="pageHeight*0.08"
-          [style.paddingTop.px]="pageHeight*0.009">
+        <div *ngIf="!maintainGroup.inThisGroup" [style.height.px]="40"
+          [style.paddingTop.px]="5">
           <div class="maintain-group-info22" style="background-color: #F78459;">
             实例动态数：{{maintainGroup.configRecordCount}}
           </div>
         </div>
-        <div [style.height.px]="pageHeight*0.08" [style.paddingTop.px]="pageHeight*0.009">
+        <div [style.height.px]="40" [style.paddingTop.px]="5">
           <div class="maintain-group-info3" style="background-color: #F4F5F6;position:relative">
             <span style="width:9px;display:inline-block;position:relative;">
               <!-- // || maintainGroup.reviewMember==undefined) && maintainGroup.inThisGroup -->

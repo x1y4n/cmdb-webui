@@ -2149,6 +2149,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 if (data["code"] == "000000") {
                     this.relationshipModuleList = data.data;
                     this.relashipModuleList[moduleid] = data.data;
+                    for(let temp of data.data){
+                        if(temp.ralationshipModule == "IP"){
+                            this.relationshipModule = temp.ralationshipID
+                            this.relationID.emit(temp.ralationshipID)
+                            this.ralationshipID = temp.ralationshipID
+                        }
+                    }
 
                 }
             })

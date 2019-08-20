@@ -8,7 +8,7 @@
             (change)="relationshipName()">
             <option value="999999">属性</option>
             <option [value]="item.ralationshipID" *ngFor="let item of relationshipModuleList">
-              关系-{{item.ralationshipModule}}</option>
+              {{item.ralationshipModule}}</option>
           </select>
         </div>
         <div class="input-group input-group-sm" style="border:none;width: 72%;float:left;">
