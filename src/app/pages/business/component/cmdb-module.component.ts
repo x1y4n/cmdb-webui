@@ -493,6 +493,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         })
     }
 
+    judgeIsarray(temp:any){
+        return Array.isArray(temp)
+    }
+
+    getTip(temp: any){
+        let r = ''
+        for(let i of temp){
+            r = r + i['名称'] + ','
+        }
+        return r
+    }
+
     showLayer(name: any, id: any, groupTest: any, dataTest: any, editModuleInsTest: any, moudleTest: any, selOptionsTest: any, selRefTest: any, CICode: any, type: any, allOptionData: any, insRefData: any) {
         var that = this;
         var mlength = that.modalList.length;

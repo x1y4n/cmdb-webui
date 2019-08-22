@@ -212,7 +212,10 @@ export class CmdbTopMenuComponent implements OnInit {
         let url = 'warehouse/oneShouldClaim.do'
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
-                this.pcDatas = data['data']['pc']['resultSet']
+                if(data['data']['pc']){
+                    this.pcDatas = data['data']['pc']['resultSet']
+                }
+                
                 // this.pcCount = data['data'].pc.rowCount
                 // console.log(this.pcCount)
             } else {
@@ -426,7 +429,9 @@ export class CmdbTopMenuComponent implements OnInit {
 
     // 全局搜索查询
     search() {
-        console.log(this.keywords)
+        
+        let temp = this.keywords.replace(/^\s+|\s+$/gm,'')
+        this.keywords = temp
         this.router.navigate(['/main/global-search'], { queryParams: { keywords: this.keywords } })
     }
     //登出

@@ -319,11 +319,7 @@ export class CmdbFrontPageComponent implements OnInit, OnChanges {
                       })
                    }
                }
-              this.total = datas.pc.rowCount + datas.host.rowCount
-              console.log("woshizuihaode")
-              console.log(this.total)
-               console.log(curThis.typedatas);
-
+            this.total =  datas.host.rowCount
             } else {
             }
         });
