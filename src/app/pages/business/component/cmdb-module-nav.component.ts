@@ -715,7 +715,10 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             let url = 'moduleImage/getModuleImageList.do?imageGroupID=' + this.iconGroupID
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data['code'] == '000000') {
-                    this.iconInGroup = data['data'][0]['Children']
+                    if(data['data'][0]){
+                        this.iconInGroup = data['data'][0]['Children']
+                    }
+                    
                 }
             })
         } else {

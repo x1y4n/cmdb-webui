@@ -1832,7 +1832,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
 
             if (data["code"] == "000000") {
-                this.selectedModuleName = data['data'][0]['selectedModule']
+                if(data['data'].length > 0){
+                    this.selectedModuleName = data['data'][0]['selectedModule']
+                }
                 this.relaData = data['data'];
                 if (this.relaData.length > 0) {
                     this.topoGraphSelected = {
