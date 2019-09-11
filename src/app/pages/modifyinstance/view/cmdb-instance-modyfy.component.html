@@ -1,6 +1,6 @@
-<!--新建编辑模型实例-->
+ <!--新建编辑模型实例-->
 <!-- <div class="modal-dialog" role="document"> -->
-<div *ngIf="editModuleIns!==undefined" style="width: 100%;height:100%;position: relative;left: 0px;overflow-x: hidden">
+<div *ngIf="editModuleIns&&dataLoaded" style="width: 100%;height:100%;position: relative;left: 0px;overflow-x: hidden">
   <!-- <div style="width: 1100px;height:100%;position: relative;left: -190px;"> -->
   <!-- <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
             <button type="button" class="close" (click)="removeInsOrder()" data-dismiss="modal" aria-label="Close">
@@ -37,6 +37,7 @@
                       <div class="attr-div" *ngSwitchCase="'基础属性'"
                         [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }">
                         <span
+                        *ngIf="editModuleIns"
                           [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '730px' :row.attributesType === 'TEXT' ? '740px':'365px' }"
                           style="float:left">
                           <span *ngIf="row.attributesName == '所在机柜内部坐标'" style="width: 365px;float:left;margin:6px">

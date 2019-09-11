@@ -68,14 +68,14 @@
         <button class="export-btn" type="button" (click)="exportInstance()">导出</button>
         <button type="button" class="push-btn" (click)='multiSelect()'> 高级搜索 </button>
 
-        <button *ngIf="curModuleName=='机柜' || curModuleName=='PC服务器'" type="button" [style.cursor]="'default'"
+        <button *ngIf="curModuleName=='机柜' || curModuleName=='服务器'" type="button" [style.cursor]="'default'"
           [class]="'new-btn'" (click)='printQRCode()'> 打印 </button>
-        <button *ngIf="!(curModuleName=='机柜' || curModuleName=='PC服务器')" type="button" class="cancel-btn"
+        <button *ngIf="!(curModuleName=='机柜' || curModuleName=='服务器')" type="button" class="cancel-btn"
           style="cursor:not-allowed">
           打印 </button>
-        <button *ngIf="curModuleName=='机柜' || curModuleName=='PC服务器'" type="button" [style.cursor]="'default'"
+        <button *ngIf="curModuleName=='机柜' || curModuleName=='服务器'" type="button" [style.cursor]="'default'"
           [class]="'new-btn'" (click)='printOverview()'> 打印预览 </button>
-        <button *ngIf="!(curModuleName=='机柜' || curModuleName=='PC服务器')" type="button" class="cancel-btn"
+        <button *ngIf="!(curModuleName=='机柜' || curModuleName=='服务器')" type="button" class="cancel-btn"
           style="cursor:not-allowed">
           打印预览</button>
 

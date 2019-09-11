@@ -70,6 +70,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     isFade = true
     //实例编辑模型
     editModuleIns: any = {};
+    dataLoaded: boolean = false
     oldeditModuleIns: any = {};
     //实例引用数据
     insRefData: any = {};
@@ -244,6 +245,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.editModuleIns = data['data']['resultSet'][0];
+                this.dataLoaded = true
+                console.log('editmodule',this.editModuleIns)
                 if (data['data']['resultSet'][0]) {
                     this.oldeditModuleIns = JSON.parse(JSON.stringify(data['data']['resultSet'][0]));
                     this.maintainGroupID = data['data']['resultSet'][0].MaintainGroupID;
@@ -380,6 +383,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                         } else {
                             this.allOptionData.push(JSON.parse(JSON.stringify(obj)))
                         }
+                        console.log('this.option',this.allOptionData)
                     } else {
 
                     }

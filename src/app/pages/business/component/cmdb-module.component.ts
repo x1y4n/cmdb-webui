@@ -123,7 +123,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     clickInsInfoIDs: any
     //当前模型名称
-    curModuleName: string = ''
+    curModuleName: ''
 
     @Input()
     isRefresh: boolean
@@ -1834,6 +1834,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             if (data["code"] == "000000") {
                 if(data['data'].length > 0){
                     this.selectedModuleName = data['data'][0]['selectedModule']
+                }else{
+                    this.selectedModuleName = this.curModuleName
                 }
                 this.relaData = data['data'];
                 if (this.relaData.length > 0) {

@@ -42,7 +42,7 @@
                   <ul *ngIf='selectParID == tab1.ParentCategoryID && ulShowF1==1' class="nav-item"
                     style="list-style: none;;padding-left:20px">
                     <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
-                      <a *ngIf="!hideZero(tab2.CategoryName)"
+                      <a *ngIf="!hideZero(tab2.CategoryName)&& !(tab2.CategoryID == 50)"
                         style="text-decoration:none;color:#555;display:inline-block;width:100%"
                         [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                         (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
