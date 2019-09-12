@@ -360,22 +360,15 @@
           </div>
         </div>
         <div class="row" style="margin-bottom:10px;">
-          <div class="col-md-11 modal-text" style="font-size:16px; margin-left:3%; ">选择目标维护组/仓库</div>
+          <div class="col-md-11 modal-text" style="font-size:16px; margin-left:3%; "><span style="line-height: 34px;">选择目标维护组/仓库</span>
+
+          <input maxlength="14" [(ngModel)]='keyword' type="text" (keyup.enter)='getOtherMaintainGroup()' name='search' class="form-control input-circle"
+          style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 200px;
+          float: right;" placeholder="请输入关键字搜索，回车查询"></div>
         </div>
         <div class="row" style="margin-bottom:20px;">
           <div class="col-md-11 ant-form-item-required" style="margin-left:3%; ">
             <div style="width:100%; float: left;">
-              <!-- <select id="select2-single" class="form-control select2-multiple">
-                                
-                                <ng-container *ngFor="let maintainGroupItem of otherMaintainGroupList">
-                                    <ng-container *ngIf="selectedmaintainGroupID.indexOf(maintainGroupItem.groupID+'')>-1">
-                                        <option selected value="{{maintainGroupItem.groupID}}">{{maintainGroupItem.groupName}}</option>
-                                    </ng-container>
-                                    <ng-container *ngIf="selectedmaintainGroupID.indexOf(maintainGroupItem.groupID+'')==-1">
-                                        <option value="{{maintainGroupItem.groupID}}">{{maintainGroupItem.groupName}}</option>
-                                    </ng-container>
-                                </ng-container>
-                            </select> -->
               <ul style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:  0 auto;" id="mainM">
                 <li>
                   <a href="javascript:;" [ngClass]="{'selMainLi':selMainID==-1}" (click)='chooseGroupItem(-1)'>

@@ -85,6 +85,7 @@ export class CmdbTableComponent implements OnInit {
 
     @Output()
     exportList: any = new EventEmitter()
+    keyword: string = ''
 
     //选中的认领id
     selmtID: Array<any> = []
@@ -376,7 +377,7 @@ export class CmdbTableComponent implements OnInit {
         }
 
         $('#maintain').modal('show')
-        let url2 = 'maintainGroupMember/getMaintainGroup.do'
+        let url2 = 'maintainGroupMember/getMaintainGroup.do?keyword=' + this.keyword
         this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
             if (data['code'] == '000000') {
                 this.mainMGroup = data['data']

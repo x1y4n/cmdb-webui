@@ -68,6 +68,8 @@ export class CmdbMaintainTableComponent implements OnInit {
     goBack: EventEmitter<any> = new EventEmitter<any>()
     @Output()
     reMoveInstance: EventEmitter<any> = new EventEmitter<any>();
+
+    keyword: string = ''
     //总条数
     totalNumber: number;
     showRemove: boolean
@@ -846,7 +848,7 @@ export class CmdbMaintainTableComponent implements OnInit {
         //     this.otherMaintainGroupList.push(tempGroupItem);
         // }
         // }
-        this.CmdbService.getDataByFullUrl("maintainGroupMember/getMaintainGroup.do").subscribe(data => {
+        this.CmdbService.getDataByFullUrl("maintainGroupMember/getMaintainGroup.do?keyword="+ this.keyword).subscribe(data => {
             for (let i in data.data) {
                 if (this.maintainGroupID != data.data[i].maintainGroupID) {
                     // tempGroupItem = { groupID: data.data[i].maintainGroupID, groupName: data.data[i].groupName, systemList: data.data[i].systemList}
