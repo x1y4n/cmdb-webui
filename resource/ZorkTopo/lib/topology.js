@@ -3334,10 +3334,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
         $(".search-enter").on("keydown", function(e) {
             if(e.keyCode == 13) {
-                var keyword = $(".search-enter").val()
-                var obj = queryOpenInstance($(".navMenu"))
-
-                getInstanceListByModule(obj.element, obj.moduleID, keyword, true)
+                searchInput()
             }
         })
         this.changeTab(tabNumber);
