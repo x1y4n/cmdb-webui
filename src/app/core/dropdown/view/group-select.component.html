@@ -10,10 +10,11 @@
 </div>
 <div style="position:relative;">
     <ul class="" *ngIf="displayList" style="max-height:300px;overflow-y:auto;background-color: #fff;width:235px; position: absolute;top:34px;border: 1px solid rgba(0,0,0,.2);padding-left:0;cursor:pointer;z-index:10001">
+        <li style="padding-left:12px;"><input [(ngModel)]='keyword' (keyup.enter)='search()' /></li>
         <li (click)="getChooseList(-999)" style="list-style: none;font-size:12px;padding-left:12px;">
             <a href="javascript:;" style="color:rgba(0,0,0,0.6);">{{title}}</a>
         </li>
-        <li *ngFor="let item of groupList" (click)="getChooseList(item)" style="list-style: none;font-size:12px;padding-left:12px;">
+        <li *ngFor="let item of groupListOnSearch" (click)="getChooseList(item)" style="list-style: none;font-size:12px;padding-left:12px;">
             <a href="javascript:;" style="color:rgba(0,0,0,0.6);">{{item.groupName}}</a>
         </li>
     </ul>

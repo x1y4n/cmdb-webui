@@ -593,7 +593,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                     let filterList: Array<any> = [];
                     let preList: Array<any> = [];
                     for (let i of data.data) {
-                        if (i.ralationshipModule == 'PC服务器') {
+                        if (i.ralationshipModule == '服务器') {
                             filterList = [...filterList, ...i.instance]
                             preList = [...preList, ...i.preAllocation]
                         }

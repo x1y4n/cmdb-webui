@@ -33,7 +33,15 @@ export class groupSelectComponent implements OnChanges, OnInit {
     displayList: boolean = false;
 
     title: string = "全部";
+    keyword:string = '';
+    groupListOnSearch: Array<any>;
 
+    search(){
+        let result = this.groupList.filter(item => {
+            return item.groupName.indexOf(this.keyword) > -1
+        })
+        this.groupListOnSearch= result
+    }
     openList() {
         this.displayList = !this.displayList;
     }
@@ -58,5 +66,6 @@ export class groupSelectComponent implements OnChanges, OnInit {
 
     ngOnInit() {
         this.chooseTitle = "按维护组筛选";
+        this.groupListOnSearch = this.groupList
     }
 }
