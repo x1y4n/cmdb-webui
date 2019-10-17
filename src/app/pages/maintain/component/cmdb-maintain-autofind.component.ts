@@ -110,7 +110,7 @@ export class CmdbMaintainAutofindComponent implements OnInit, OnChanges {
 
   selName: Array<any> = [];
 
-  pageSize: number = 10;
+  pageSize: number = 20;
 
   endPage: number;
 
@@ -292,7 +292,26 @@ export class CmdbMaintainAutofindComponent implements OnInit, OnChanges {
     }
     this.getData();
   }
-
+  comfirmAll(){
+    let idStr;
+    if (this.maintainGroupID == -999) {
+      idStr = this.getIDString().toString();
+    } else {
+      idStr = this.maintainGroupID;
+    }
+    let url ="autoFindConfirm/confirmAll.do?maintainGroupID=" +idStr;
+  this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+    if (data["code"] == "000000") {
+      swal("确认成功", "请继续操作", "success");
+      this.currentPage = 1;
+      this.paramId = [];
+      this.selectAll = 0;
+      this.getFindList();
+    } else {
+      toastr["error"](data["message"], "维护组管理");
+    }
+  });
+  }
   comfirmClo(num: number) {
     let url =
       "autoFindConfirm/confirm.do?confirm=" +

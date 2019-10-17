@@ -85,10 +85,12 @@ export class CmdbTopMenuComponent implements OnInit {
 
     //所属维护组为多个时
     mainMGroup: Array<any> = []
+    searchMGroup: Array<any> = []
 
     // 全局搜索关键字
     keywords: string = ''
 
+    maintainKey: string = ''
     searchBoxWidth: string;
     url: string = "/loginCount/";
 
@@ -158,7 +160,6 @@ export class CmdbTopMenuComponent implements OnInit {
             console.log("关闭连接");
         };
     }
-
 
     // 全局搜索search-bar
     slideSearch() {
@@ -293,6 +294,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
             if (data['code'] == '000000') {
                 this.mainMGroup = data['data']
+                this.searchMGroup = data['data']
             } else {
                 swal("认领失败", data.message, "error")
             }
@@ -349,7 +351,11 @@ export class CmdbTopMenuComponent implements OnInit {
         }
         this.anyPcSelect.emit(false)
     }
-
+    searchMaintainGroup(){
+        this.searchMGroup = this.mainMGroup.filter(item => {
+            return item.groupName.indexOf(this.maintainKey) > -1
+        })
+    }
     //pc点击认领
     setMaintainGroupPc(index: number) {
         this.selmtID = []
@@ -374,6 +380,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
             if (data['code'] == '000000') {
                 this.mainMGroup = data['data']
+                this.searchMGroup = data['data']
             } else {
                 swal("认领失败", data.message, "error")
             }
