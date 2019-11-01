@@ -22,6 +22,10 @@ export const pageMainRoutes: Route[] = [{
         loadChildren: './storemain/store-main.module#StoreMainModule'
     },
     {
+        path: 'resource-main',
+        loadChildren: './resourcemain/resource-main.module#ResourceMainModule'
+    },
+    {
         path: 'rela-main',
         loadChildren: './relamain/rela-main.module#RelaMainModule'
     },

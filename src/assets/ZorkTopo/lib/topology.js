@@ -225,7 +225,7 @@ function getRelationshipList(curInstanceID,num,derection){
     $.ajax({
         type: 'POST',
         xhrFields:{withCredentials:true},
-        url: 'http://192.168.1.158:9999/mockjsdata/3/CMDB/getRelationshipList',
+        url: 'http://192.168.1.245:8080/mockjsdata/3/CMDB/getRelationshipList',
         data: {"curInstanceID":curInstanceID,"num":num,"derection":derection},
         async:false,
         success: function (data) {
