@@ -21,7 +21,6 @@ declare var layer: any;
 })
 export class ResourceMainComponent implements OnInit {
     validateForm: FormGroup;
-    _value: string = ""
     exportLoading: Boolean = false
     controlArray: any = [
         { name: 'IP', key: 'ipQueryItem' }, { name: '主机名', key: 'zjNameQueryItem' }, { name: '产品序列号', key: 'serialNumberQueryItem' }, { name: '维护组', key: 'mgNameQueryItem' }, { name: '所属应用系统', key: 'sysNameQueryItem' }
@@ -30,28 +29,20 @@ export class ResourceMainComponent implements OnInit {
         this.validateForm.reset();
     }
     _allChecked = false;
-    // _disabledButton = true;
-    // _checkedNumber = 0;
     _displayData: Array<any> = [];
-    _operating = false;
-    _dataSet = [];
+    _dataSet:any = [];
     _indeterminate = false;
 
-    _displayDataChange($event) {
-        this._displayData = $event;
-    };
 
     _refreshStatus() {
         const allChecked = this._displayData.every(value => value.checked === true);
         const allUnChecked = this._displayData.every(value => !value.checked);
         this._allChecked = allChecked;
         this._indeterminate = (!allChecked) && (!allUnChecked);
-        // this._disabledButton = !this._dataSet.some(value => value.checked);
-        // this._checkedNumber = this._dataSet.filter(value => value.checked).length;
     };
     exportFile() {
         // 导出文件
-        let final = []
+        let final:any = []
         this._dataSet.forEach(item => {
             if (item.checked) {
                 final.push(item)
@@ -83,14 +74,6 @@ export class ResourceMainComponent implements OnInit {
         this._refreshStatus();
     };
 
-    _operateData() {
-        this._operating = true;
-        setTimeout(_ => {
-            this._dataSet.forEach(value => value.checked = false);
-            this._refreshStatus();
-            this._operating = false;
-        }, 1000);
-    };
 
     constructor(private fb: FormBuilder, private CmdbService: CmdbService, ) {
     }
@@ -99,7 +82,7 @@ export class ResourceMainComponent implements OnInit {
     pageHeight: number
     tabHeight: number
     isVisible = false;
-    allChecked = false;
+    allrelaChecked = false;
     indeterminate = true;
     loadingData = false
     checkOptionsOne = [
@@ -110,7 +93,7 @@ export class ResourceMainComponent implements OnInit {
 
     updateAllChecked() {
         this.indeterminate = false;
-        if (this.allChecked) {
+        if (this.allrelaChecked) {
             this.checkOptionsOne.forEach(item => item.checked = true);
         } else {
             this.checkOptionsOne.forEach(item => item.checked = false);
@@ -119,10 +102,10 @@ export class ResourceMainComponent implements OnInit {
 
     updateSingleChecked() {
         if (this.checkOptionsOne.every(item => item.checked === false)) {
-            this.allChecked = false;
+            this.allrelaChecked = false;
             this.indeterminate = false;
         } else if (this.checkOptionsOne.every(item => item.checked === true)) {
-            this.allChecked = true;
+            this.allrelaChecked = true;
             this.indeterminate = false;
         } else {
             this.indeterminate = true;
@@ -158,37 +141,35 @@ export class ResourceMainComponent implements OnInit {
             this.validateForm.addControl(i.key, new FormControl());
         }
         this._dataSet = []
-        this.getList()
     }
     getList() {
         const that = this
-        // that.loadingData = true
-        setTimeout(() => {
-            that._dataSet = [{'ip':"111",'产品序列号':'1111111111111111111111111111111','机柜编号':'12111111111111111111111'}]
-        }, 100);
+        that.loadingData = true
+        // setTimeout(() => {
+        //     that._dataSet = [{'ip':"111",'产品序列号':'1111111111111111111111111111111','机柜编号':'12111111111111111111111'}]
+        // }, 100);
         
-        // $.ajax({
-        //     type: "POST",
-        //     xhrFields: { withCredentials: true },
-        //     url: config.webServer + "es/resourceSearch.do",
-        //     data: this.validateForm.value,
-        //     success: function (data: any) {
-        //         if (data.code == "000000") {
-        //             setTimeout(() => {
-        //                 that._dataSet = data.data.resultSet
-        //                 that.loadingData = false
-        //                 that._allChecked = false
-                        
-        //             }, 10);
-        //         } else {
-        //             that.loadingData = false
-        //             that._dataSet = []
-        //             that._allChecked = false
-        //             toastr["warning"](data.message);
-        //         }
-        //     },
-        //     dataType: "json"
-        // });
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "es/resourceSearch.do",
+            data: this.validateForm.value,
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    setTimeout(() => {
+                        that._dataSet = data.data.resultSet
+                        that.loadingData = false
+                        that._allChecked = false
+                    }, 10);
+                } else {
+                    that.loadingData = false
+                    that._dataSet = []
+                    that._allChecked = false
+                    toastr["warning"](data.message);
+                }
+            },
+            dataType: "json"
+        });
     }
 
     search() {

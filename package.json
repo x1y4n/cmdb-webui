@@ -41,7 +41,7 @@
     "file-saver": "^2.0.2",
     "jquery": "^2.1.4",
     "layui-src": "^2.4.5",
-    "ng-zorro-antd": "^0.5.5",
+    "ng-zorro-antd": "^0.7.1",
     "ng2-file-upload": "^1.2.1",
     "rxjs": "^5.5.2",
     "systemjs": "0.19.40",
