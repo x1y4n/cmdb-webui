@@ -4,7 +4,8 @@
     [style.height.px]="pageHeight + 27"
     style=" margin-left: 235px;"
   >
-    <div
+  <button nz-button nzType="primary">Primary</button>
+    <!-- <div
       class="cmdb-resource"
       style="height: 100%;overflow-y: scroll;padding-right: 12px;"
     >
@@ -23,8 +24,8 @@
               <div nz-form-control nz-col [nzSpan]="16">
                 <nz-input
                   [nzSize]="'large'"
-                  [formControlName]="control.name"
-                  [nzId]="control.name"
+                  [formControlName]="control.key"
+                  [nzId]="control.key"
                   style="width: 250px;"
                 ></nz-input>
               </div>
@@ -41,23 +42,17 @@
         </div>
       </form>
       <div
-        style="height:630px;background-color:#ffffff;padding: 24px;margin-top: 12px;border-radius: 6px!important;overflow: hidden;"
+        style="height:630px;background-color:#ffffff;padding:12px 24px;margin-top: 12px;border-radius: 6px!important;overflow: hidden;"
       >
-        <div class="ser">
-          <nz-input
-            [nzType]="'search'"
-            [nzPlaceHolder]="'请输入关键字查询'"
-            [(ngModel)]="_value"
-            style="width: 200px;"
-          ></nz-input>
-          <button nz-button style="float:right;height: 35px;" (click)="showModal()">
+        <div class="ser" style="height: 30px;">
+          <button nz-button style="float:right;height: 35px;" (click)="exportFile()">
             导出
           </button>
         </div>
         <div class="tablepart" style="margin-top: 12px">
           <nz-table
             #nzTable
-            [nzDataSource]="_dataSet2"
+            [nzDataSource]="_dataSet"
             [nzPageSize]="10"
             (nzDataChange)="_displayDataChange($event)"
             (nzPageIndexChange)="_refreshStatus()"
@@ -65,7 +60,8 @@
             [nzShowSizeChanger]="true"
             [nzShowQuickJumper]="true"
             [nzShowTotal]="true"
-            [nzScroll]="{ y: 420 }"
+            [nzLoading]="loadingData"
+            [nzScroll]="{ x:2000,y: 450 }"
           >
             <ng-template #nzFixedHeader>
               <thead nz-thead>
@@ -79,14 +75,23 @@
                     >
                     </label>
                   </th>
-                  <th nz-th [nzWidth]="'150px'"><span>Name</span></th>
-                  <th nz-th [nzWidth]="'150px'"><span>Age</span></th>
-                  <th nz-th><span>Address</span></th>
+                  <th nz-th [nzWidth]="'160px'"><span>IP</span></th>
+                  <th nz-th [nzWidth]="'150px'"><span>主机名</span></th>
+                  <th nz-th [nzWidth]="'100px'"><span>状态</span></th>
+                  <th nz-th [nzWidth]="'150px'"><span>产品序列号</span></th>
+                  <th nz-th [nzWidth]="'150px'"><span>机柜编号</span></th>
+                  <th nz-th [nzWidth]="'150px'"><span>机柜坐标</span></th>
+                  <th nz-th [nzWidth]="'70px'"><span>U数</span></th>
+                  <th nz-th [nzWidth]="'150px'"><span>交换机</span></th>
+                  <th nz-th [nzWidth]="'160px'"><span>带外IP</span></th>
+                  <th nz-th [nzWidth]="'150px'"><span>所属服务器名</span></th>
+                  <th nz-th [nzWidth]="'150px'"><span>所属应用系统</span></th>
+                  <th nz-th [nzWidth]="'120px'"><span>运维负责人</span></th>
                 </tr>
               </thead>
             </ng-template>
             <tbody nz-tbody>
-              <tr nz-tbody-tr *ngFor="let data of nzTable.data">
+              <tr nz-tbody-tr *ngFor="let data of nzTable.data" (dblclick)="showDetail(data)">
                 <td nz-td [nzCheckbox]="true">
                   <label
                     nz-checkbox
@@ -95,9 +100,18 @@
                   >
                   </label>
                 </td>
-                <td nz-td>{{ data.name }}</td>
-                <td nz-td>{{ data.age }}</td>
-                <td nz-td>{{ data.address }}</td>
+                <td nz-td [title]="data.ip">{{ data.ip }}</td>
+                <td nz-td [title]="data['主机名']">{{ data['主机名'] }}</td>
+                <td nz-td [title]="data['状态']">{{ data['状态'] }}</td>
+                <td nz-td [title]="data['产品序列号']">{{ data['产品序列号'] }}</td>
+                <td nz-td [title]="data['机柜编号']">{{ data['机柜编号'] }}</td>
+                <td nz-td [title]="data['内部坐标']">{{ data['内部坐标'] }}</td>
+                <td nz-td [title]="data['U数']">{{ data['U数'] }}</td>
+                <td nz-td [title]="data['交换机']">{{ data['交换机'] }}</td>
+                <td nz-td [title]="data['带外IP']">{{ data['带外IP'] }}</td>
+                <td nz-td [title]="data['所属服务器名']">{{ data['所属服务器名'] }}</td>
+                <td nz-td [title]="data['所属应用系统']">{{ data['所属应用系统'] }}</td>
+                <td nz-td [title]="data['运维负责人']">{{ data['运维负责人'] }}</td>
               </tr>
             </tbody>
           </nz-table>
@@ -105,13 +119,14 @@
             nz-button
             style="margin-top: -45px;float: left;height: 35px;"
             (click)="seleceAllPage()"
+            *ngIf="_dataSet.length > 0"
           >
             全选所有页
           </button>
         </div>
       </div>
-    </div>
-    <nz-modal
+    </div> -->
+    <!-- <nz-modal
       [nzVisible]="isVisible"
       [nzTitle]="'导出设置'"
       [nzOkText]="'导出'"
@@ -139,8 +154,8 @@
           (ngModelChange)="updateSingleChecked()"
         ></nz-checkbox-group>
       </ng-template>
-    </nz-modal>
-    <div class="container" *ngIf="exportLoading">
+    </nz-modal> -->
+    <!-- <div class="container" *ngIf="exportLoading">
       <div class="mask-screen"></div>
       <div class="box">
         <div
@@ -159,6 +174,112 @@
           <li class="circle-loading"></li>
         </ul>
       </div>
+    </div> -->
+    
+<!--弹框展示row细节-->
+<ng-container *ngFor="let modal of modalList">
+  <div *ngIf='modal !== null' [id]="modal.modalId" style="overflow-x: hidden;height:100%">
+    <div style="width: 100%;height:100%;position: relative;">
+      <div style="height: 100%;width:100%;background-color: #F6F6F6;overflow:hidden">
+        <div style="float: left;width:100%;height: 100%;">
+          <div>
+            <span (click)='modal.newModInsFlag=1' [ngClass]="{'selRelaIns':modal.newModInsFlag==1}"
+              style="font-size: 12px;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;height: 35px;">
+              基本信息 </span>
+              <span (click)='modal.newModInsFlag=2' [ngClass]="{'selRelaIns':modal.newModInsFlag==2}"
+              style="font-size: 12px;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;height: 35px;">
+              关系信息 </span>
+          </div>
+          <!--基础属性-->
+          <div *ngIf='modal.newModInsFlag==1' style=" height: 93%;overflow-y: auto;width: 100% ">
+            <ng-container *ngFor='let group of modal.attrGroup'>
+              <details *ngIf='group.attributesGroupName=="基础属性"' class="modal-div " open>
+                <summary style="padding-left:10px;height: 38px;background-color:#fafafa;">
+                  <span style="line-height:34px;font-size: 12px; ">基础属性</span>
+                </summary>
+                <div class="attr-div">
+                  <span class="attr-span-left ">名称 :</span>
+                  <span [title]='modal.insAttrData["CICode"]' class="attr-span-right">{{modal.insAttrData['名称']}}</span>
+                </div>
+                <div class="attr-div">
+                  <span class="attr-span-left ">CICode :</span>
+                  <span [title]='modal.insAttrData["CICode"]'
+                    class="attr-span-right">{{modal.insAttrData['CICode']}}</span>
+                </div>
+                <ng-container *ngFor='let row of modal.attrData'>
+                  <ng-container [ngSwitch]="row.attributesGroupName ">
+                    <ng-container *ngIf="row.attributesName!=='名称'">
+                      <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
+                        <span class="attr-span-left ">{{row.attributesName}} :</span>
+                        <span [title]='modal.insAttrData[row.attributesName]'
+                          [ngClass]="{'attr-span-right-long':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }">{{modal.insAttrData[row.attributesName]}}</span>
+                      </div>
+                    </ng-container>
+                  </ng-container>
+                </ng-container>
+              </details>
+            </ng-container>
+
+            <!--其他属性-->
+            <ng-container *ngFor='let group of modal.attrGroup '>
+              <details *ngIf='group.attributesGroupName=="审计属性"' class="modal-div " open>
+                <summary style="padding-left:10px;height: 38px;background-color:#fafafa;">
+                  <span style="line-height:34px;font-size: 12px; ">{{group.attributesGroupName}}</span>
+                </summary>
+                <ng-container *ngFor='let row of modal.attrData'>
+                  <ng-container [ngSwitch]="row.attributesGroupName ">
+                    <div class="attr-div " *ngSwitchCase="group.attributesGroupName ">
+                      <span class="attr-span-left ">{{row.attributesName}} :</span>
+                      <span [title]='modal.insAttrData[row.attributesName]'
+                        class="attr-span-right">{{modal.insAttrData[row.attributesName]}}</span>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </details>
+            </ng-container>
+          </div>
+
+          <!--其他关系-->
+          <ng-container *ngIf='modal.newModInsFlag==2'>
+            <div style="width:100%;overflow-y:auto;background-color:initial;border:none;height:88% ">
+              <ng-container *ngFor='let relaTab of modal.allRelaGroup '>
+                <ng-container *ngIf='relaTab.ralationshipGroupName=="基础关系"'>
+                  <div class="rela-table">
+                    <ng-container *ngFor='let rela of modal.InsRela'>
+                      <div style="border-bottom: 1px solid #ccc;" *ngIf="rela.instance.length>0&&rela.instance!=underfined">
+                        <span class="rela-spans" style="margin-top:10px;">
+                          {{rela.ralationshipModule}}:</span>
+                        <!--table-->
+                        <div class="scroll-style" style="width:100%;overflow-x:auto;margin-bottom: 24px;">
+                          <table class="table-hover"
+                            style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; ">
+                            <tbody>
+                              <tr>
+                                <th
+                                  style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 12px;height: 26px; "
+                                  *ngFor="let th of rela.thData">{{th.value}}</th>
+                              </tr>
+                              <tr (dblclick)='showDetails(ins)' style="cursor:pointer "
+                                *ngFor="let ins of rela.instance">
+                                <td
+                                  style="font-size: 12px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; "
+                                  *ngFor='let th of rela.thData' [title]='ins[th.value]' [ngStyle]='getStyle(th.value)'>
+                                  {{ins[th.value]}}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </div>
+          </ng-container>
+        </div>
+      </div>
     </div>
+  </div>
+</ng-container>
   </div>
 </div>
