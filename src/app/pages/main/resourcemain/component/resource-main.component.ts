@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import * as FileSaver from 'file-saver';
 import { CmdbService } from '../../../../core/service/cmdb-service.service';
@@ -20,6 +21,9 @@ declare var layer: any;
     styleUrls: ['./style.css']
 })
 export class ResourceMainComponent implements OnInit {
+
+    // 查询关键字
+    keyword: string = ''
     validateForm: FormGroup;
     exportLoading: Boolean = false
     controlArray: any = [
@@ -45,7 +49,7 @@ export class ResourceMainComponent implements OnInit {
         let final: any = []
         this.listOfDisplayData.forEach(item => {
             if (item.checked) {
-                final.push({'IP': item.ip,'主机名':item['主机名'],'状态':item['状态'],'产品序列号':item['产品序列号'],'机柜编号':item['机柜编号'],'机柜坐标':item['内部坐标'],'U数':item['U数'],'交换机':item['交换机'],'带外IP':item['带外IP'],'所属服务器名':item['所属服务器名'],'所属应用系统':item['所属应用系统'],'运维负责人':item['运维负责人']})
+                final.push({ 'IP': item.ip, '主机名': item['主机名'], '状态': item['状态'], '产品序列号': item['产品序列号'], '机柜编号': item['机柜编号'], '机柜坐标': item['内部坐标'], 'U数': item['U数'], '交换机': item['交换机'], '带外IP': item['带外IP'], '所属服务器名': item['所属服务器名'], '所属应用系统': item['所属应用系统'], '运维负责人': item['运维负责人'] })
             }
         })
         if (final.length === 0) {
@@ -75,7 +79,7 @@ export class ResourceMainComponent implements OnInit {
     };
 
 
-    constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
+    constructor(private fb: FormBuilder, private CmdbService: CmdbService, private route: ActivatedRoute) {
     }
 
     //页面的高度自适应
@@ -90,6 +94,7 @@ export class ResourceMainComponent implements OnInit {
         { label: 'Pear', value: 'Pear', checked: false },
         { label: 'Orange', value: 'Orange', checked: false },
     ];
+    total: number = 0
 
     updateAllChecked() {
         this.indeterminate = false;
@@ -162,36 +167,39 @@ export class ResourceMainComponent implements OnInit {
     handleCancel = (e) => {
         this.isVisible = false;
     }
-    getStateColor(state){
+    getStateColor(state) {
         console.log(state)
-        if(state == '运行中'){
+        if (state == '运行中') {
             return 'green'
-        }else if(state == '已关机'){
+        } else if (state == '已关机') {
             return "red"
-        }else{
+        } else {
             return "yellow"
         }
     }
     ngOnInit() {
         setTimeout(() => {
-            toastr.options = {  
-                closeButton: true,  
-                debug: false,  
-                progressBar: true,  
-                positionClass: "toast-top-center",  
-                onclick: null,  
-                showDuration: "300",  
-                hideDuration: "1000",  
-                timeOut: "2000",  
-                extendedTimeOut: "1000",  
-                showEasing: "swing",  
-                hideEasing: "linear",  
-                showMethod: "fadeIn",  
-                hideMethod: "fadeOut"  
-            }; 
+            toastr.options = {
+                closeButton: true,
+                debug: false,
+                progressBar: true,
+                positionClass: "toast-center-center",
+                onclick: null,
+                showDuration: "300",
+                hideDuration: "1000",
+                timeOut: "500000",
+                extendedTimeOut: "1000",
+                showEasing: "swing",
+                hideEasing: "linear",
+                showMethod: "fadeIn",
+                hideMethod: "fadeOut"
+            };
         }, 10);
         this.pageHeight = document.documentElement.clientHeight - 110
-
+        this.route.queryParams.subscribe((item: any) => {
+            this.keyword = item.keywords
+            this.queryES()
+        })
 
         // 页面监听
         Observable.fromEvent(window, 'resize')
@@ -209,6 +217,35 @@ export class ResourceMainComponent implements OnInit {
         this._dataSet = []
         this.listOfDisplayData = []
     }
+    // 全局搜索查询
+    queryES() {
+        const that = this
+        that.loadingData = true
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "es/globalResourcesSearch.do",
+            data: { keyword: this.keyword },
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    setTimeout(() => {
+                        that._dataSet = data.data.resultSet
+                        that.listOfDisplayData = data.data.resultSet
+                        that.loadingData = false
+                        that._allChecked = false
+                        that.total = data.data.resultCount
+                    }, 10);
+                } else {
+                    that.loadingData = false
+                    that._dataSet = []
+                    that.listOfDisplayData = []
+                    that._allChecked = false
+                    that.total = 0
+                }
+            },
+            dataType: "json"
+        });
+    }
     getList() {
         const that = this
         that.loadingData = true
@@ -225,12 +262,14 @@ export class ResourceMainComponent implements OnInit {
                         that.listOfDisplayData = data.data.resultSet
                         that.loadingData = false
                         that._allChecked = false
+                        that.total = data.data.resultCount
                     }, 10);
                 } else {
                     that.loadingData = false
                     that._dataSet = []
                     that.listOfDisplayData = []
                     that._allChecked = false
+                    that.total = 0
                     toastr["warning"](data.message);
                 }
             },
@@ -291,7 +330,7 @@ export class ResourceMainComponent implements OnInit {
                 }, 1000);
             }
         });
-        let tempins = await this.getInsRela('83', row['实例ID'],row['是否为虚拟机']);
+        let tempins = await this.getInsRela('83', row['实例ID'], row['是否为虚拟机']);
         setTimeout(() => {
             for (let temp of this.modalList) {
                 if (temp.modalId == row['实例ID']) {
@@ -356,7 +395,7 @@ export class ResourceMainComponent implements OnInit {
     //获取当前模型全部CI关系
     getInsRela(moduleID: string, insID: string, isVir: string) {
         return new Promise((resolve) => {
-            let url = 'instance/resourceGetRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&isVirtual=' +  isVir
+            let url = 'instance/resourceGetRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID + '&isVirtual=' + isVir
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data.code == '000000') {
                     let insRela = data.data
@@ -417,7 +456,7 @@ export class ResourceMainComponent implements OnInit {
         setTimeout(() => {
             layer.open({
                 type: 1,
-                title: [that.title,'text-align: center;font-size: 18px;font-weight: 600;'],
+                title: [that.title, 'text-align: center;font-size: 18px;font-weight: 600;'],
                 content: $(`#${row['实例ID']}`),
                 area: ['1350px', '650px'],
                 shade: 0,

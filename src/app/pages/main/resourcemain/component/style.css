@@ -2,7 +2,7 @@
   padding: 0px;
   margin-right: 0px
 }
-th {
+th, td {
     padding: 8px !important;
     font-size: 14px;
     text-align: center!important;
@@ -15,6 +15,10 @@ th {
 
 .ant-advanced-search-form .ant-form-item {
     margin-bottom: 12px;
+}
+.ant-table-header {
+    padding-bottom: 5px;
+    overflow: hidden;
 }
 .left-content {
   margin-left: 235px;
@@ -38,9 +42,6 @@ th {
   text-align: center;
   padding-top: 80px;
 }
-.ant-table-thead ::ng-deep th, .ant-table-row ::ng-deep td{
-    text-align: center;
-  }
 .container {
   width: 100%;
   height: 100%;
