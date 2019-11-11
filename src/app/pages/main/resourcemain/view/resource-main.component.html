@@ -30,7 +30,9 @@
         </div>
         <div class="tablepart" style="margin-top: 12px">
           <nz-table #nzTable nzShowSizeChanger  [nzShowTotal]='totalTemplate'  [nzData]="listOfDisplayData" [nzLoading]="loadingData" [nzPageSize]="10"
-            [nzScroll]="{x:'2500px',y:'450px'}">
+            [nzScroll]="{x:'2500px',y:'450px'}" (nzCurrentPageDataChange)="currentPageDataChange($event)"
+            (nzPageIndexChange)="refreshStatus()"
+            (nzPageSizeChange)="refreshStatus()">
             <thead (nzSortChange)="sort($event)" nzSingleSort>
               <tr>
                 <th nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="_allChecked" [nzIndeterminate]="_indeterminate"
@@ -51,7 +53,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let data of nzTable.data" (dblclick)="showDetail(data)">
-                <td nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="_refreshStatus($event)"></td>
+                <td nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)"></td>
                 <td nzLeft="60px">{{ data.ip }}</td>
                 <td nzLeft="210px">{{ data['主机名'] }}</td>
                 <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td>
@@ -144,7 +146,7 @@
                     </div>
                     <ng-container *ngFor='let row of modal.attrData'>
                       <ng-container [ngSwitch]="row.attributesGroupName ">
-                        <ng-container *ngIf="row.attributesName!=='名称'">
+                        <ng-container *ngIf="row.attributesName!=='名称'&&row.issable">
                           <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
                             <span class="attr-span-left ">{{row.attributesName}} :</span>
                             <span [title]='modal.insAttrData[row.attributesName]'
@@ -178,7 +180,7 @@
                       <span style="line-height:34px;font-size: 12px; ">{{group.attributesGroupName}}</span>
                     </summary>
                     <ng-container *ngFor='let row of modal.attrData'>
-                      <ng-container [ngSwitch]="row.attributesGroupName ">
+                      <ng-container *ngIf="row.issable" [ngSwitch]="row.attributesGroupName ">
                         <div class="attr-div " *ngSwitchCase="group.attributesGroupName ">
                           <span class="attr-span-left ">{{row.attributesName}} :</span>
                           <span [title]='modal.insAttrData[row.attributesName]'

@@ -26,6 +26,7 @@ export class ResourceMainComponent implements OnInit {
     keyword: string = ''
     validateForm: FormGroup;
     exportLoading: Boolean = false
+    displayData: Array<any> = [];
     controlArray: any = [
         { name: 'IP', key: 'ipQueryItem' }, { name: '主机名', key: 'zjNameQueryItem' }, { name: '产品序列号', key: 'serialNumberQueryItem' }, { name: '维护组', key: 'mgNameQueryItem' }, { name: '所属应用系统', key: 'sysNameQueryItem' }
     ];
@@ -33,17 +34,31 @@ export class ResourceMainComponent implements OnInit {
         this.validateForm.reset();
     }
     _allChecked = false;
-    _displayData: Array<any> = [];
     _dataSet: any = [];
     _indeterminate = false;
 
 
-    _refreshStatus() {
-        const allChecked = this._displayData.every(value => value.checked === true);
-        const allUnChecked = this._displayData.every(value => !value.checked);
+    currentPageDataChange($event: Array<any>): void {
+        this.displayData = $event;
+    }
+
+    refreshStatus(): void {
+        if(this.listOfDisplayData.length === 0){
+            this._allChecked = false
+            this._indeterminate = false
+            return
+        }
+        const allChecked = this.displayData.every(value => value.checked === true);
+        const allUnChecked = this.displayData.every(value => !value.checked);
         this._allChecked = allChecked;
         this._indeterminate = (!allChecked) && (!allUnChecked);
-    };
+    }
+
+    _checkAll(value: boolean): void {
+        this.displayData.forEach(data => data.checked = value);
+        this.refreshStatus();
+    }
+
     exportFile() {
         // 导出文件
         let final: any = []
@@ -69,14 +84,6 @@ export class ResourceMainComponent implements OnInit {
         FileSaver.saveAs(data, fileName + '_export_' + new Date().getTime() + '.xls');
         // 如果写成.xlsx,可能不能打开下载的文件，这可能与Excel版本有关
     }
-    _checkAll(value) {
-        if (value) {
-            this._displayData.forEach(data => data.checked = true);
-        } else {
-            this._displayData.forEach(data => data.checked = false);
-        }
-        this._refreshStatus();
-    };
 
 
     constructor(private fb: FormBuilder, private CmdbService: CmdbService, private route: ActivatedRoute) {
@@ -144,8 +151,6 @@ export class ResourceMainComponent implements OnInit {
                             : -1
                 );
                 that.listOfDisplayData = tempsortlist
-                console.log('sortend', this.listOfDisplayData[0].ip)
-
                 that.loadingData = false
             }, 10);
         } else {
