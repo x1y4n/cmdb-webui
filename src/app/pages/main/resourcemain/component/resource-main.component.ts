@@ -192,7 +192,7 @@ export class ResourceMainComponent implements OnInit {
                 onclick: null,
                 showDuration: "300",
                 hideDuration: "1000",
-                timeOut: "500000",
+                timeOut: "2000",
                 extendedTimeOut: "1000",
                 showEasing: "swing",
                 hideEasing: "linear",
@@ -285,10 +285,11 @@ export class ResourceMainComponent implements OnInit {
     search() {
         this.getList()
     }
-
+    isAll: boolean = false
     seleceAllPage() {
-        this._allChecked = true
-        this.listOfDisplayData.forEach(data => data.checked = true);
+        this.isAll = !this.isAll
+        this._allChecked = this.isAll
+        this.listOfDisplayData.forEach(data => data.checked = this.isAll);
     }
     wait: any;
     ids: any[] = [];

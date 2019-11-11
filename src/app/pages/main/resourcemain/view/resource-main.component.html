@@ -63,7 +63,7 @@
                 <td>{{ data['U数'] }}</td>
                 <td>{{ data['交换机'] }}</td>
                 <td>{{ data['带外IP'] }}</td>
-                <td>{{ data['所属服务器名'] }}</td>
+                <td>{{ data['所属服务器'] }}</td>
                 <td>{{ data['所属应用系统'] }}</td>
                 <td>{{ data['运维负责人'] }}</td>
               </tr>
@@ -71,7 +71,7 @@
           </nz-table>
           <button nz-button nzType="primary"  style="margin-top: -45px;float: left;height: 35px;" (click)="seleceAllPage()"
             *ngIf="_dataSet.length > 0">
-            全选所有页
+            {{isAll ? '取消全选': '全选所有页'}}
           </button>
         </div>
       </div>
