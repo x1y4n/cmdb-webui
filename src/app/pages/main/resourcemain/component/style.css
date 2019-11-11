@@ -2,22 +2,20 @@
   padding: 0px;
   margin-right: 0px
 }
-
 th {
-  padding: 8px !important;
-  font-size: 14px;
+    padding: 8px !important;
+    font-size: 14px;
+    text-align: center!important;
+    min-width: 150px;
 }
 
 .p-height {
   min-height: 0px !important
 }
 
-.ant-advanced-search-form ::ng-deep .ant-input{
-  width: 250px;
-  height: 35px;
-  border-radius: 4px !important;
+.ant-advanced-search-form .ant-form-item {
+    margin-bottom: 12px;
 }
-
 .left-content {
   margin-left: 235px;
   height: 100%;
@@ -40,18 +38,12 @@ th {
   text-align: center;
   padding-top: 80px;
 }
-
 .ant-table-thead ::ng-deep th, .ant-table-row ::ng-deep td{
-  text-align: center;
-}
-
-
+    text-align: center;
+  }
 .container {
   width: 100%;
   height: 100%;
-  /* background-color: rgba(0, 0, 0, 0.2); */
-  /* background-color: #333;
-    opacity: 0.5; */
   padding: 0;
   position: fixed;
   top: 0;
@@ -344,7 +336,7 @@ summary {
   text-overflow: ellipsis;
   position: relative;
   top: 5px;
-  width: 650px
+  width: 635px
 }
 
 .attr-span-right {
@@ -359,28 +351,18 @@ summary {
   width: 250px
 }
 
-td {
-  min-width: 80px;
-  max-width: 110px;
-  text-align: center;
-  word-break: keep-all;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 /*模态框关系span*/
 
 .rela-spans {
-  color: black;
-  font-size: 12px;
-  width: 7%;
-  height: 34px;
-  line-height: 17px;
-  margin-left: 10px;
-  display: block;
-  float:left;
-  text-align: right;
+    margin-top: 10px;
+    font-size: 18px;
+    width: 150px;
+    text-align: left;
+    color: black;
+    height: 30px;
+    line-height: 30px;
+    margin-left: 25px;
+    float: left;
 }
 
 .rela-table {
@@ -442,97 +424,3 @@ td {
 .show-this-active{
   display: block;
 }
-
-
-.container{
-  width: 100%;
-  height: 100%;
-  /* background-color: rgba(0, 0, 0, 0.2); */
-  /* background-color: #333;
-  opacity: 0.5; */
-  padding: 0;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999
-}
-
-.mask-screen{
-  width: 100%;
-  height: 100%;
-  /* background-color: rgba(0, 0, 0, 0.2); */
-  background-color: #333;
-  opacity: 0.5;
-}
-.box{
-  width: 400px;
-  height: 150px;
-  border: 1px solid #ccc;
-  background-color: #fff;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 10px!important;
-
-}
-
-.box .loading-far{
-  padding: 0;
-  margin: 0 auto;
-  position: absolute;
-  left: 50%;
-  bottom: 34px;
-  transform: translate(-50%, -50%);
-}
-
-.box .loading-far .circle-loading{
-  width: 10px;
-  height: 10px;
-  border-radius: 5px!important;
-  float: left;
-  margin: 0 10px;
-  background-color: #969696;
-  list-style: none;
-}
-
-.export-title{
-  text-align: center;
-  margin-top: 34px;
-  font-size: 22px;
-  color: darkcyan;
-}
-
-.box .loading-far .circle-loading:nth-child(1) {
-  animation: activeLoading 2s infinite
-}
-
-.box .loading-far .circle-loading:nth-child(2) {
-  animation: activeLoading 2s infinite 0.2s
-}
-
-.box .loading-far .circle-loading:nth-child(3) {
-  animation: activeLoading 2s infinite 0.4s
-}
-
-.box .loading-far .circle-loading:nth-child(4) {
-  animation: activeLoading 2s infinite 0.6s
-}
-
-.box .loading-far .circle-loading:nth-child(5) {
-  animation: activeLoading 2s infinite 0.8s
-}
-@keyframes activeLoading {
-  0% {
-      transform: scale(1)
-  }
-
-  50%{
-      transform: scale(2)
-  }
-
-  100%{
-      transform: scale(1)
-  }
-}
-

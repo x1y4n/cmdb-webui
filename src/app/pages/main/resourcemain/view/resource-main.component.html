@@ -16,58 +16,58 @@
         </div>
         <div nz-row style="padding-top: 10px;">
           <div nz-col [nzSpan]="24">
-            <button nz-button [nzType]="'primary'" (click)="search()">查询</button>
-            <button nz-button (click)="resetForm()">重置</button>
+            <button nz-button nzType="primary" (click)="search()">查询</button>
+            <button nz-button nzType="default" (click)="resetForm()">重置</button>
           </div>
         </div>
       </form>
       <div
         style="height:630px;background-color:#ffffff;padding:12px 24px;margin-top: 12px;border-radius: 6px!important;overflow: hidden;">
-        <div class="ser" style="height: 30px;">
-          <button nz-button [nzType]="'primary'" (click)="exportFile()">
+        <div class="ser" style="height: 50px;float:right">
+          <button nz-button nzType="primary" (click)="exportFile()">
             导出
           </button>
         </div>
         <div class="tablepart" style="margin-top: 12px">
-          <nz-table #nzTable nzShowSizeChanger [nzData]="_dataSet" [nzLoading]="loadingData" [nzPageSize]="10"
-            [nzScroll]="{x:'1300px',y:'450px'}">
-            <thead>
+          <nz-table #nzTable nzShowSizeChanger [nzData]="listOfDisplayData" [nzLoading]="loadingData" [nzPageSize]="10"
+            [nzScroll]="{x:'2500px',y:'450px'}">
+            <thead (nzSortChange)="sort($event)" nzSingleSort>
               <tr>
-                <th nzShowCheckbox [(nzChecked)]="_allChecked" [nzIndeterminate]="_indeterminate"
+                <th nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="_allChecked" [nzIndeterminate]="_indeterminate"
                   (nzCheckedChange)="_checkAll($event)"></th>
-                <th nz-th nzWidth="'160px'"><span>IP</span></th>
-                <th nz-th nzWidth="'150px'"><span>主机名</span></th>
-                <th nz-th nzWidth="'100px'"><span>状态</span></th>
-                <th nz-th nzWidth="'150px'"><span>产品序列号</span></th>
-                <th nz-th nzWidth="'150px'"><span>机柜编号</span></th>
-                <th nz-th nzWidth="'150px'"><span>机柜坐标</span></th>
-                <th nz-th nzWidth="'70px'"><span>U数</span></th>
-                <th nz-th nzWidth="'150px'"><span>交换机</span></th>
-                <th nz-th nzWidth="'160px'"><span>带外IP</span></th>
-                <th nz-th nzWidth="'150px'"><span>所属服务器名</span></th>
-                <th nz-th nzWidth="'150px'"><span>所属应用系统</span></th>
-                <th nz-th nzWidth="'120px'"><span>运维负责人</span></th>
+                <th nzWidth="150px" nzLeft="60px" nzShowSort nzSortKey="ip">IP</th>
+                <th nzWidth="250px" nzLeft="210px" nzShowSort nzSortKey="主机名">主机名</th>
+                <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th>
+                <th nzWidth="200px" nzShowSort nzSortKey="产品序列号">产品序列号</th>
+                <th nzWidth="250px" nzShowSort nzSortKey="机柜编号">机柜编号</th>
+                <th nzWidth="150px" nzShowSort nzSortKey="内部坐标">机柜坐标</th>
+                <th nzWidth="150px" nzShowSort nzSortKey="U数">U数</th>
+                <th nzWidth="150px" nzShowSort nzSortKey="交换机">交换机</th>
+                <th nzWidth="150px" nzShowSort nzSortKey="带外IP">带外IP</th>
+                <th nzWidth="150px" nzShowSort nzSortKey="所属服务器名">所属服务器名</th>
+                <th nzWidth="150px" nzShowSort nzSortKey="所属应用系统">所属应用系统</th>
+                <th nzWidth="150px" nzShowSort nzSortKey="运维负责人">运维负责人</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let data of nzTable.data" (dblclick)="showDetail(data)">
-                <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="_refreshStatus($event)"></td>
-                <td [title]="data.ip">{{ data.ip }}</td>
-                <td [title]="data['主机名']">{{ data['主机名'] }}</td>
-                <td [title]="data['状态']">{{ data['状态'] }}</td>
-                <td [title]="data['产品序列号']">{{ data['产品序列号'] }}</td>
-                <td [title]="data['机柜编号']">{{ data['机柜编号'] }}</td>
-                <td [title]="data['内部坐标']">{{ data['内部坐标'] }}</td>
-                <td [title]="data['U数']">{{ data['U数'] }}</td>
-                <td [title]="data['交换机']">{{ data['交换机'] }}</td>
-                <td [title]="data['带外IP']">{{ data['带外IP'] }}</td>
-                <td [title]="data['所属服务器名']">{{ data['所属服务器名'] }}</td>
-                <td [title]="data['所属应用系统']">{{ data['所属应用系统'] }}</td>
-                <td [title]="data['运维负责人']">{{ data['运维负责人'] }}</td>
+                <td nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="_refreshStatus($event)"></td>
+                <td nzLeft="60px">{{ data.ip }}</td>
+                <td nzLeft="210px">{{ data['主机名'] }}</td>
+                <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td>
+                <td>{{ data['产品序列号'] }}</td>
+                <td>{{ data['机柜编号'] }}</td>
+                <td>{{ data['内部坐标'] }}</td>
+                <td>{{ data['U数'] }}</td>
+                <td>{{ data['交换机'] }}</td>
+                <td>{{ data['带外IP'] }}</td>
+                <td>{{ data['所属服务器名'] }}</td>
+                <td>{{ data['所属应用系统'] }}</td>
+                <td>{{ data['运维负责人'] }}</td>
               </tr>
             </tbody>
           </nz-table>
-          <button nz-button style="margin-top: -45px;float: left;height: 35px;" (click)="seleceAllPage()"
+          <button nz-button nzType="primary"  style="margin-top: -45px;float: left;height: 35px;" (click)="seleceAllPage()"
             *ngIf="_dataSet.length > 0">
             全选所有页
           </button>
@@ -150,6 +150,21 @@
                         </ng-container>
                       </ng-container>
                     </ng-container>
+                    <div class="attr-div">
+                        <span class="attr-span-left ">运维负责人 :</span>
+                        <span [title]='modal.insAttrData["运维负责人"]'
+                          class="attr-span-right">{{modal.insAttrData['运维负责人']}}</span>
+                    </div>
+                    <div class="attr-div">
+                        <span class="attr-span-left ">运维负责人联系方式 :</span>
+                        <span [title]='modal.insAttrData["运维负责人联系方式"]'
+                          class="attr-span-right">{{modal.insAttrData['运维负责人联系方式']}}</span>
+                    </div>
+                    <div class="attr-div">
+                        <span class="attr-span-left ">交换机端口 :</span>
+                        <span [title]='modal.insAttrData["交换机端口"]'
+                          class="attr-span-right">{{modal.insAttrData['交换机端口']}}</span>
+                    </div>
                   </details>
                 </ng-container>
 
@@ -180,9 +195,9 @@
                       <div class="rela-table">
                         <ng-container *ngFor='let rela of modal.InsRela'>
                           <div style="border-bottom: 1px solid #ccc;"
-                            *ngIf="rela.instance.length>0&&rela.instance!=underfined">
+                            *ngIf="rela.instance.length>0&&rela.instance!=underfined&&rela.ralationshipModule!='云服务器'">
                             <span class="rela-spans" style="margin-top:10px;">
-                              {{rela.ralationshipModule}}:</span>
+                              {{rela.ralationshipTypeName }} {{ rela.ralationshipModule}}:</span>
                             <!--table-->
                             <div class="scroll-style" style="width:100%;overflow-x:auto;margin-bottom: 24px;">
                               <table class="table-hover"
@@ -190,7 +205,7 @@
                                 <tbody>
                                   <tr>
                                     <th
-                                      style="text-align:center;background-color:#ddd;font-weight: 400;font-size: 12px;height: 26px; "
+                                      style="text-align:center;background-color:#f3f3f3;font-weight: 400;font-size: 12px;height: 26px;border: 1px solid rgb(221, 221, 221); "
                                       *ngFor="let th of rela.thData">{{th.value}}</th>
                                   </tr>
                                   <tr (dblclick)='showDetails(ins)' style="cursor:pointer "
