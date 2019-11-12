@@ -432,7 +432,10 @@ export class CmdbTopMenuComponent implements OnInit {
         this.showChangeLabelDiv = -1;
 
     }
-
+    // 全局搜索重置
+    reset(){
+        this.keywords = ''
+    }
 
     // 全局搜索查询
     search() {

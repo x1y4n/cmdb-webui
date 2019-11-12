@@ -4,15 +4,11 @@ import {
   Input,
   Injectable,
   OnChanges,
-  ViewChild,
-  EventEmitter,
-  Output
+  ViewChild
 } from "@angular/core";
 import { CmdbService } from "../../../core/service/cmdb-service.service";
-import { jsonParse } from "../cmdb-JSONparse.pipe";
 declare let toastr: any;
 declare let swal: any;
-declare let $: any;
 
 @Injectable()
 @Component({

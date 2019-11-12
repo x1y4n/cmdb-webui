@@ -24,5 +24,4 @@ src/app/**/*.shim.ts
 src/app/**/*.metadata.json
 
 /node_modules/*
-resource/global
-resource/layouts
+.gitignore
