@@ -64,7 +64,7 @@ export class ResourceMainComponent implements OnInit {
         let final: any = []
         this.listOfDisplayData.forEach(item => {
             if (item.checked) {
-                final.push({ 'IP': item.ip, '主机名': item['主机名'], '状态': item['状态'], '产品序列号': item['产品序列号'], '机柜编号': item['机柜编号'], '机柜坐标': item['内部坐标'], 'U数': item['U数'], '交换机': item['交换机'], '带外IP': item['带外IP'], '所属服务器名': item['所属服务器名'], '所属应用系统': item['所属应用系统'], '运维负责人': item['运维负责人'] })
+                final.push({ 'IP': item.ip, '主机名': item['主机名'], '状态': item['状态'], '产品序列号': item['产品序列号'], '机柜编号': item['机柜编号'], '机柜坐标': item['内部坐标'], 'U数': item['U数'], '交换机': item['交换机'], '带外IP': item['带外IP'], '所属服务器名': item['所属服务器'], '所属应用系统': item['所属应用系统'], '运维负责人': item['运维负责人'] })
             }
         })
         if (final.length === 0) {
@@ -226,6 +226,10 @@ export class ResourceMainComponent implements OnInit {
     queryES() {
         const that = this
         that.loadingData = true
+        that._dataSet = []
+        that.listOfDisplayData = []
+        that.isAll = false
+        that._allChecked = false
         $.ajax({
             type: "POST",
             xhrFields: { withCredentials: true },
@@ -238,13 +242,11 @@ export class ResourceMainComponent implements OnInit {
                         that.listOfDisplayData = data.data.resultSet
                         that.loadingData = false
                         that._allChecked = false
+                        that.isAll = false
                         that.total = data.data.resultCount
                     }, 10);
                 } else {
                     that.loadingData = false
-                    that._dataSet = []
-                    that.listOfDisplayData = []
-                    that._allChecked = false
                     that.total = 0
                 }
             },
@@ -254,7 +256,11 @@ export class ResourceMainComponent implements OnInit {
     getList() {
         const that = this
         that.loadingData = true
-
+        that._dataSet = []
+        that.listOfDisplayData = []
+        that._allChecked = false
+        that.total = 0
+        that.isAll = false
         $.ajax({
             type: "POST",
             xhrFields: { withCredentials: true },
@@ -267,14 +273,11 @@ export class ResourceMainComponent implements OnInit {
                         that.listOfDisplayData = data.data.resultSet
                         that.loadingData = false
                         that._allChecked = false
+                        that.isAll = false
                         that.total = data.data.resultCount
                     }, 10);
                 } else {
                     that.loadingData = false
-                    that._dataSet = []
-                    that.listOfDisplayData = []
-                    that._allChecked = false
-                    that.total = 0
                     toastr["warning"](data.message);
                 }
             },

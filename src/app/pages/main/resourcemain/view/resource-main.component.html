@@ -29,7 +29,7 @@
           </button>
         </div>
         <div class="tablepart" style="margin-top: 12px">
-          <nz-table #nzTable nzShowSizeChanger  [nzShowTotal]='totalTemplate'  [nzData]="listOfDisplayData" [nzLoading]="loadingData" [nzPageSize]="10"
+          <nz-table #nzTable nzShowSizeChanger  [nzShowTotal]='totalTemplate'    [nzData]="listOfDisplayData" [nzLoading]="loadingData" [nzPageSize]="10"
             [nzScroll]="{x:'2500px',y:'450px'}" (nzCurrentPageDataChange)="currentPageDataChange($event)"
             (nzPageIndexChange)="refreshStatus()"
             (nzPageSizeChange)="refreshStatus()">
@@ -46,7 +46,7 @@
                 <th nzWidth="150px" nzShowSort nzSortKey="U数">U数</th>
                 <th nzWidth="150px" nzShowSort nzSortKey="交换机">交换机</th>
                 <th nzWidth="150px" nzShowSort nzSortKey="带外IP">带外IP</th>
-                <th nzWidth="150px" nzShowSort nzSortKey="所属服务器名">所属服务器名</th>
+                <th nzWidth="150px" nzShowSort nzSortKey="所属服务器">所属服务器名</th>
                 <th nzWidth="150px" nzShowSort nzSortKey="所属应用系统">所属应用系统</th>
                 <th nzWidth="150px" nzShowSort nzSortKey="运维负责人">运维负责人</th>
               </tr>
@@ -146,7 +146,7 @@
                     </div>
                     <ng-container *ngFor='let row of modal.attrData'>
                       <ng-container [ngSwitch]="row.attributesGroupName ">
-                        <ng-container *ngIf="row.attributesName!=='名称'&&row.issable">
+                        <ng-container *ngIf="row.attributesName!=='名称'&&row.issable&&row.attributesName!=='运维负责人'">
                           <div class="attr-div" *ngSwitchCase="group.attributesGroupName">
                             <span class="attr-span-left ">{{row.attributesName}} :</span>
                             <span [title]='modal.insAttrData[row.attributesName]'

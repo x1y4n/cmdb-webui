@@ -34,8 +34,8 @@
   <div [style.width]="searchBoxWidth" style="float:right;height:62px;line-height:62px;padding-left:40px">
     <!-- <div class="slide-nav" style="height:36px;display:inline-block" [style.width]="barWidth"> -->
     <div class="slide-nav" style="height:36px;display:inline-block" [style.width]="barWidth">
-      <input   type="text" readonly onfocus="this.removeAttribute('readonly');" placeholder="请输入IP/主机名/序列号，回车查询" [(ngModel)]='keywords' style="width:100%;height:100%"
-        (keyup.enter)='search()' [ngClass]="chooesClass()" />
+      <input   type="text"  onfocus="this.placeholder=''" onblur="this.placeholder='请输入IP/主机名/序列号，回车查询'" placeholder="请输入IP/主机名/序列号，回车查询" [(ngModel)]='keywords' style="width:100%;height:100%"
+        (keyup.enter)='search()' [ngClass]="chooesClass()" autocomplete="off" />
       <!-- <img *ngIf='barFlag' style="width:15px;height:15px;cursor:pointer" (click)='search()' src="../../../../../src/assets/img/lm/more.png"
             /> -->
     </div>

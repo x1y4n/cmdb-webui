@@ -1,5 +1,5 @@
-import { Component, OnInit, OnChanges, Input, EventEmitter, Output, Renderer } from '@angular/core';
-import { Route, ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, OnChanges, Input, EventEmitter, Output, Renderer, ComponentFactoryResolver } from '@angular/core';
+import { Route, ActivatedRoute, Router, NavigationStart } from '@angular/router';
 import { CmdbService } from '../../service/cmdb-service.service';
 
 declare var config: any;
@@ -103,6 +103,11 @@ export class CmdbTopMenuComponent implements OnInit {
 
 
     ngOnInit() {
+        this.router.events.filter(event => event instanceof NavigationStart).subscribe((res: any) => {
+            if(res.url.indexOf('/main/resource-main?keywords') == -1){
+                this.keywords =''
+            }
+        });
 
         this.getTable()
         this.getPcTable()
