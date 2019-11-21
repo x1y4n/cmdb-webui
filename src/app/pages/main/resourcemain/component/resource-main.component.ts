@@ -377,15 +377,9 @@ export class ResourceMainComponent implements OnInit {
         // this.data = data['data'];
     }
     getStyle(name: string) {
-        if (name === '名称' || name === '机柜编号') {
             return {
                 'max-width': 'fit-content'
             }
-        } else {
-            return {
-                'max-width': '110px'
-            }
-        }
     }
     //获取所有关系分组 带moduleid则只返回关系组下有CI的组
     getAllRelaGroup(moduleID?: string) {
