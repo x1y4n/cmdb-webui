@@ -28,7 +28,8 @@ export class ResourceMainComponent implements OnInit {
     exportLoading: Boolean = false
     displayData: Array<any> = [];
     controlArray: any = [
-        { name: 'IP', key: 'ipQueryItem' }, { name: '主机名', key: 'zjNameQueryItem' }, { name: '产品序列号', key: 'serialNumberQueryItem' }, { name: '维护组', key: 'mgNameQueryItem' }, { name: '所属应用系统', key: 'sysNameQueryItem' }
+        { name: 'IP', key: 'ipQueryItem' }, { name: '主机名', key: 'zjNameQueryItem' }, { name: '产品序列号', key: 'serialNumberQueryItem' }, { name: '维护组', key: 'mgNameQueryItem' }, { name: '所属应用系统', key: 'sysNameQueryItem' },
+        { name: '运维负责人', key: 'opsPersonNameQueryItem' }
     ];
     resetForm() {
         this.validateForm.reset();
