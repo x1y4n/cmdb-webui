@@ -2316,6 +2316,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             count = 0
             //如果不是删除当页所有 则记录为0作为标识符
         }
+        if(result.length == 0){
+            toastr["error"]("请先勾选实例再删除", "提示：");
+            return;
+        }
         swal({
             title: '确定删除选中CI吗？',
             // text: "You will not be able to recover this imaginary file!",

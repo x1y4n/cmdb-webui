@@ -174,6 +174,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.getAttrGroup();
         this.getAttributesList();
         this.newModInsFlag = 1;
+        this.dataLoaded = true
     }
 
     fadeShow() {
