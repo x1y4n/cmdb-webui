@@ -462,7 +462,7 @@ export class ResourceMainComponent implements OnInit {
                 type: 1,
                 title: [that.title, 'text-align: center;font-size: 18px;font-weight: 600;'],
                 content: $(`#${row['实例ID']}`),
-                area: ['1350px', '650px'],
+                area: ['1150px', '650px'],
                 shade: 0,
                 maxmin: false,
                 moveOut: true,

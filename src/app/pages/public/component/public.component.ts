@@ -127,7 +127,7 @@ export class PublicComponent implements OnInit, OnChanges {
             layer.open({
                 type: 1,
                 title: temp.title,
-                area: ['1280px', '650px'],
+                area: ['1150px', '650px'],
                 shade: 0,
                 maxmin: true,
                 moveOut: true,
@@ -382,7 +382,7 @@ export class PublicComponent implements OnInit, OnChanges {
                 type: 1,
                 title: row['名称'],
                 content: $(`#${row.private_id}`),
-                area: ['1280px', '650px'],
+                area: ['1150px', '650px'],
                 shade: 0,
                 maxmin: true,
                 moveOut: true,

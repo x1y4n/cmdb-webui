@@ -576,8 +576,9 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
             })
         } else {
             //编辑实例
+            let tempinstance = JSON.stringify(instanceAttributes).replace(/&/g, "%26");
             let url = 'maintainGroup/modifyInstance.do?moduleID=' + this.tabInfos + '&maintainGroupID=' + this.maintainGroupID
-            let params = 'instance=' + JSON.stringify(instanceAttributes) + '&relationship=' + JSON.stringify(this.saveInsArr)
+            let params = 'instance=' + tempinstance + '&relationship=' + JSON.stringify(this.saveInsArr)
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"](data['message'], "模型CI");

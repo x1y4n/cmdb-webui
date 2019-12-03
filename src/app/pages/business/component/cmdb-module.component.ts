@@ -535,7 +535,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 type: 1,
                 title: name + ' -- ' + editModuleInsTest.Name,
                 content: $(`#${id}`),
-                area: ['1250px', '750px'],
+                area: ['1150px', '650px'],
                 shade: 0,
                 maxmin: true,
                 moveOut: true,
@@ -2737,7 +2737,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             type: 1,
             title: '新增',
             content: $('#NewOrEditModalInstance'),
-            area: ['1250px', '750px'],
+            area: ['1150px', '650px'],
             shade: 0,
             maxmin: true,
             moveOut: true,
@@ -2870,9 +2870,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
             Object.assign(info.editModuleIns, info.selRef, info.selOptions)
-
+            let tempinstance = JSON.stringify(info.editModuleIns).replace(/&/g, "%26");
             let url = 'instance/modifyInstance.do?moduleID=' + tempID
-            let params = 'instance=' + JSON.stringify(info.editModuleIns) + '&relationship=' + JSON.stringify(this.saveInsArr[ind])
+            let params = 'instance=' + tempinstance + '&relationship=' + JSON.stringify(this.saveInsArr[ind])
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {
                     toastr["success"]('保存成功', "模型CI");
