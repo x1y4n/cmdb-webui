@@ -533,6 +533,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                             instanceAttributes[attribute.instanceColumnName] = ref.ID
                         }
                     }
+                    instanceAttributes[attribute.instanceColumnName] =instanceAttributes[attribute.instanceColumnName]?instanceAttributes[attribute.instanceColumnName]:''
                 } else {
                     instanceAttributes[attribute.instanceColumnName] = ''
                 }

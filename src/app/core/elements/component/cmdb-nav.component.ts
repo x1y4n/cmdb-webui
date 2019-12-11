@@ -125,7 +125,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             {
                 name: '帮助（版本V2.3.4）',
                 // icon:'fa fa-tv',
-                // link: 'help-main',
+                // link: '',
                 show: true
             }
             ]
@@ -186,9 +186,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         }
     }
 
-    fadeDialog() {
-        
-    }
 
 
 

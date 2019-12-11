@@ -1,46 +1,89 @@
 <div style="margin-right:50px;height:62px">
   <div style="float:left">
-    <img style="width: 24px;top: 18px;left: 32px;position:  relative;height:  24px;"
-      src="../../../../../src/assets/img/lm/more.png" (click)="redirectAll()" />
+    <img
+      style="width: 24px;top: 18px;left: 32px;position:  relative;height:  24px;"
+      src="../../../../../src/assets/img/lm/more.png"
+      (click)="redirectAll()"
+    />
   </div>
   <div
-    style="float:left;font-family: PingFangSC-Medium;font-size: 16px;color: rgba(0,0,0,0.70);letter-spacing: 0.23px;font-weight: 550;line-height:  62px;margin-left:  50px;">
-    当前位置：{{currentSite}}
+    style="float:left;font-family: PingFangSC-Medium;font-size: 16px;color: rgba(0,0,0,0.70);letter-spacing: 0.23px;font-weight: 550;line-height:  62px;margin-left:  50px;"
+  >
+    当前位置：{{ currentSite }}
   </div>
   <ul
-    style="float:right;font-family: PingFangSC-Regular;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;">
-    <li class="dropdown dropdown-extended dropdown-inbox open" id="header_inbox_bar"
-      style="float:left;list-style: none;text-decoration: none;margin-right: 25px;margin-top: 2px;">
-      <a (click)='showModal()' style="text-decoration: none;">
+    style="float:right;font-family: PingFangSC-Regular;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;"
+  >
+    <li
+      class="dropdown dropdown-extended dropdown-inbox open"
+      id="header_inbox_bar"
+      style="float:left;list-style: none;text-decoration: none;margin-right: 25px;margin-top: 2px;"
+    >
+      <a (click)="showModal()" style="text-decoration: none;">
         <span class="icon-bell" style="font-size:22px;color:#79869a;"></span>
-        <span class="badge badge-default"
-          style="background-color:#3598dc;color:#fff;font-weight:300;position: absolute;top:9px;right:60%;">{{this.total}}</span>
+        <span
+          class="badge badge-default"
+          style="background-color:#3598dc;color:#fff;font-weight:300;position: absolute;top:9px;right:60%;"
+          >{{ this.total }}</span
+        >
       </a>
     </li>
-    <li (click)='changePass()' style="float:left;list-style: none;margin-right: 15px;">
-      <img title='点击修改密码'
+    <li
+      (click)="changePass()"
+      style="float:left;list-style: none;margin-right: 15px;"
+    >
+      <img
+        title="点击修改密码"
         style="cursor:pointer;height:40px;width:40px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;"
-        [src]='userImg' />
+        [src]="userImg"
+      />
     </li>
     <li style="float:left;list-style: none;">
-      <span>{{userName}}</span> |
+      <span>{{ userName }}</span> |
     </li>
-    <li style="float:left;list-style: none; text-decoration: none;color: #717b84;">
+    <li
+      style="float:left;list-style: none; text-decoration: none;color: #717b84;"
+    >
       <a (click)="checkoutlog()">
         退出
       </a>
     </li>
   </ul>
-  <div [style.width]="searchBoxWidth" style="float:right;height:62px;line-height:62px;padding-left:40px">
+  <div
+    [style.width]="searchBoxWidth"
+    style="float:right;height:62px;line-height:62px;padding-left:40px"
+  >
     <!-- <div class="slide-nav" style="height:36px;display:inline-block" [style.width]="barWidth"> -->
-    <div class="slide-nav" style="height:36px;display:inline-block" [style.width]="barWidth">
-      <input   type="text"  onfocus="this.placeholder=''" onblur="this.placeholder='请输入IP/主机名/序列号/运维负责人，回车查询'" placeholder="请输入IP/主机名/序列号/运维负责人，回车查询" [(ngModel)]='keywords' style="width:100%;height:100%"
-        (keyup.enter)='search()' [ngClass]="chooesClass()" autocomplete="off" />
+    <div
+      class="slide-nav"
+      style="height:36px;display:inline-block"
+      [style.width]="barWidth"
+    >
+      <input
+        type="text"
+        onfocus="this.placeholder=''"
+        onblur="this.placeholder='请输入IP/主机名/序列号/运维负责人，回车查询'"
+        placeholder="请输入IP/主机名/序列号/运维负责人，回车查询"
+        [(ngModel)]="keywords"
+        style="width:100%;height:100%"
+        (keyup.enter)="search()"
+        [ngClass]="chooesClass()"
+        autocomplete="off"
+      />
       <!-- <img *ngIf='barFlag' style="width:15px;height:15px;cursor:pointer" (click)='search()' src="../../../../../src/assets/img/lm/more.png"
             /> -->
     </div>
-    <span style="cursor: pointer;margin-left: -30px;font-size: 16px;margin-right: 20px;" (click)="reset()">✖</span>
-    <i style="zoom:132%;cursor:pointer" title="展开全局搜索" (click)='search()' class='fa fa-search'>
+    <span
+      style="cursor: pointer;margin-left: -30px;font-size: 16px;margin-right: 20px;"
+      (click)="reset()"
+      >✖</span
+    >
+    <i
+      style="zoom:132%;cursor:pointer"
+      title="展开全局搜索"
+      (click)="search()"
+      class="fa fa-search"
+    >
     </i>
   </div>
   <!--</li>
@@ -94,60 +137,147 @@
 <!--</div>-->
 
 <!--更多待认领模态框-->
-<div class="modal fade" style="height:auto!important;z-index:9999;" id="shareModal" aria-hidden='true'
-  data-backdrop='static' tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-  <div class="modal-dialog" id="modalDialog" role="document"
-    style="height:80%; width:90%; margin:5%;padding:0;">
+<div
+  class="modal fade"
+  style="height:auto!important;z-index:9999;"
+  id="shareModal"
+  aria-hidden="true"
+  data-backdrop="static"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myModalLabel"
+>
+  <div
+    class="modal-dialog"
+    id="modalDialog"
+    role="document"
+    style="height:80%; width:90%; margin:5%;padding:0;"
+  >
     <div class="modal-content" style="height: 100%;">
-      <div *ngIf='showChangeLabelDiv==1' id="showChangeLabe"
-      style="position:fixed;top:60px;left:550px;width:400px;height:400px;background: #FFFFFF;z-index:10005;box-shadow: 0 5px 15px rgba(0,0,0,.5);">
-      <div class="header" style="color:#ffffff;background-color:#0077D2;height:40px;">
+      <div
+        *ngIf="showChangeLabelDiv == 1"
+        id="showChangeLabe"
+        style="position:fixed;top:60px;left:550px;width:400px;height:400px;background: #FFFFFF;z-index:10005;box-shadow: 0 5px 15px rgba(0,0,0,.5);"
+      >
+        <div
+          class="header"
+          style="color:#ffffff;background-color:#0077D2;height:40px;"
+        ></div>
+        <div style="height: 300px;width:98%;overflow-y: hidden;">
+          <p
+            style="margin-top:10px;margin-bottom:10px;font-size: 16px;text-align:  center;"
+          >
+            请选择维护组：
+          </p>
+          <input
+            maxlength="14"
+            [(ngModel)]="maintainKey"
+            type="text"
+            (keyup.enter)="searchMaintainGroup()"
+            class="form-control input-circle"
+            style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 80%;margin:0 10% 10px;"
+            placeholder="请输入关键字搜索，回车查询"
+          />
+          <ul
+            style="padding:0px;margin-bottom: 0px;overflow-y: scroll;width: 95%;margin:  0 auto;height:250px"
+            id="mainM"
+          >
+            <li *ngFor="let groupInfo of searchMGroup">
+              <a
+                href="javascript:;"
+                [ngClass]="{
+                  selMainLi: selMainID == groupInfo.maintainGroupID
+                }"
+                (click)="chooseGroup(groupInfo.maintainGroupID)"
+              >
+                {{ groupInfo.groupName }}
+                <span
+                  style="float:right"
+                  *ngIf="groupInfo.systemList.length !== 0"
+                  ><i
+                    class="fa fa-angle-right"
+                    [class]="
+                      selMainID == groupInfo.maintainGroupID
+                        ? 'fa fa-angle-down'
+                        : 'fa fa-angle-right'
+                    "
+                    aria-hidden="true"
+                  ></i
+                ></span>
+              </a>
+              <ul
+                *ngIf="
+                  groupInfo.systemList.length !== 0 &&
+                  selMainID == groupInfo.maintainGroupID
+                "
+                style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0"
+              >
+                <li *ngFor="let item of groupInfo.systemList">
+                  <a
+                    href="javascript:;"
+                    [ngClass]="{ selMainLi: appSystemID == item.ID }"
+                    (click)="chooseMaintain(item.ID, groupInfo.maintainGroupID)"
+                    >{{ item.Name }}</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div style="height:36px; width:100%;margin-left:180px;margin-top:15px;">
+          <button
+            type="button"
+            class="cancel-btn"
+            data-dismiss="modal"
+            (click)="cancelGroup()"
+          >
+            取消
+          </button>
+          <button
+            type="submit"
+            value="Submit"
+            class="new-btn "
+            (click)="saveGroup()"
+          >
+            保存
+          </button>
+        </div>
       </div>
-      <div style="height: 300px;width:98%;overflow-y: hidden;">
-        <p style="margin-top:10px;margin-bottom:10px;font-size: 16px;text-align:  center;">请选择维护组：</p>
-        <input maxlength="14" [(ngModel)]='maintainKey' type="text" (keyup.enter)='searchMaintainGroup()'  class="form-control input-circle"
-        style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 80%;margin:0 10% 10px;" placeholder="请输入关键字搜索，回车查询">
-        <ul style="padding:0px;margin-bottom: 0px;overflow-y: scroll;width: 95%;margin:  0 auto;height:250px" id="mainM">
-          <li *ngFor='let groupInfo of searchMGroup'>
-            <a href="javascript:;" [ngClass]="{'selMainLi':selMainID==groupInfo.maintainGroupID}"
-              (click)='chooseGroup(groupInfo.maintainGroupID)'>
-              {{groupInfo.groupName}}
-              <span style="float:right" *ngIf="groupInfo.systemList.length!==0"><i class="fa fa-angle-right"
-                  [class]="selMainID==groupInfo.maintainGroupID?'fa fa-angle-down':'fa fa-angle-right'"
-                  aria-hidden="true"></i></span>
-            </a>
-            <ul *ngIf="groupInfo.systemList.length!==0 && selMainID==groupInfo.maintainGroupID"
-              style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
-              <li *ngFor="let item of groupInfo.systemList">
-                <a href="javascript:;" [ngClass]="{'selMainLi':appSystemID==item.ID}"
-                  (click)='chooseMaintain(item.ID, groupInfo.maintainGroupID)'>{{item.Name}}</a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-      <div style="height:36px; width:100%;margin-left:180px;margin-top:15px;">
-        <button type="button" class="cancel-btn" data-dismiss="modal" (click)="cancelGroup()"> 取消 </button>
-        <button type="submit" value="Submit" class="new-btn " (click)='saveGroup() '> 保存 </button>
-      </div>
-    </div>
-      <div class="modal-header" style="color:#ffffff;background-color:#0077D2; height: 50px;">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+      <div
+        class="modal-header"
+        style="color:#ffffff;background-color:#0077D2; height: 50px;"
+      >
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
           <span aria-hidden="true">&times;</span>
         </button>
         <h4 class="modal-title" id="myModalLabel">待认领机器</h4>
       </div>
 
-      <div class="row">
-        <div class="tabbable-line col-md-8" style="margin-left: 30px;margin-top:-5px;display:inline-block;">
+      <!-- <div class="row">
+        <div
+          class="tabbable-line col-md-8"
+          style="margin-left: 30px;margin-top:-5px;display:inline-block;"
+        >
           <ul class="nav nav-tabs">
-            <!-- <li [ngClass]="{'active':show==1}">
+            <li [ngClass]="{'active':show==1}">
               <a href="#" data-toggle="tab" [ngClass]="{'active':show==1}" (click)=showOrNot(1)
                 style="font-weight:600;font-size:14px;"> pc </a>
-            </li> -->
-            <li [ngClass]="{'active':show==2}">
-              <a href="#" data-toggle="tab" [ngClass]="{'active':show==2}" (click)=showOrNot(2)
-                style="font-weight:600;font-size:14px;"> 主机 </a>
+            </li>
+            <li [ngClass]="{ active: show == 2 }">
+              <a
+                href="#"
+                data-toggle="tab"
+                [ngClass]="{ active: show == 2 }"
+                (click)="showOrNot(2)"
+                style="font-weight:600;font-size:14px;"
+              >
+                主机
+              </a>
             </li>
           </ul>
         </div>
@@ -156,13 +286,23 @@
           <button type="button" class="new-btn" (click)='setMaintainGroupPc(1)'>认领</button>
         </div>
 
-        <div *ngIf='show==2' id="tab_2" class="col-md-1" style="margin-left:240px;margin-top:6px;display:inline-block;">
-          <button type="button" class="new-btn" (click)='setMaintainGroupHost(1)'>认领</button>
+        <div
+          *ngIf="show == 2"
+          id="tab_2"
+          class="col-md-1"
+          style="margin-left:240px;margin-top:6px;display:inline-block;"
+        >
+          <button
+            type="button"
+            class="new-btn"
+            (click)="setMaintainGroupHost(1)"
+          >
+            认领
+          </button>
         </div>
-      </div>
+      </div> -->
 
-
-      <div *ngIf='show==1' id="tab_1" class="portlet-body scroll-style"
+      <!-- <div *ngIf='show==1' id="tab_1" class="portlet-body scroll-style"
         style="padding:0px;overflow-y:auto;overflow-x:auto;height:76%;">
         <table id="detailTable" class="table table-striped table-hover">
           <thead>
@@ -213,15 +353,27 @@
             </tr>
           </tbody>
         </table>
-      </div>
+      </div> -->
 
-      <div *ngIf='show==2' id="tab_2" class="portlet-body scroll-style" style="padding:0px;overflow: auto;height:76%;">
+      <!-- <div
+        *ngIf="show == 2"
+        id="tab_2"
+        class="portlet-body scroll-style"
+        style="padding:0px;overflow: auto;height:76%;"
+      >
         <table id="detailTable" class="table table-striped table-hover">
           <thead>
             <tr style="background-color:#eaeaea">
               <th>
-                <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                  <input type="checkbox" class="checkboxes" (change)='selectHostAll()' [(ngModel)]='allHostCheck' />
+                <label
+                  class="mt-checkbox mt-checkbox-single mt-checkbox-outline"
+                >
+                  <input
+                    type="checkbox"
+                    class="checkboxes"
+                    (change)="selectHostAll()"
+                    [(ngModel)]="allHostCheck"
+                  />
                   <span></span>
                 </label>
               </th>
@@ -235,87 +387,367 @@
               <th>状态</th>
               <th>审计负责人</th>
               <th>运维负责人</th>
-              <th>系统管理员</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="cursor:pointer;position: relative" class="odd gradeX" *ngFor='let row of hostDatas;let i=index'>
+            <tr
+              style="cursor:pointer;position: relative"
+              class="odd gradeX"
+              *ngFor="let row of hostDatas; let i = index"
+            >
               <td style="position:relative;overflow:visible" class="td-width2">
-                <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                  <input type="checkbox" class="checkboxes" (change)='changeSelHost()' [(ngModel)]='row.select' />
+                <label
+                  class="mt-checkbox mt-checkbox-single mt-checkbox-outline"
+                >
+                  <input
+                    type="checkbox"
+                    class="checkboxes"
+                    (change)="changeSelHost()"
+                    [(ngModel)]="row.select"
+                  />
                   <span></span>
                 </label>
-
               </td>
-              <td class="td-width2">{{row['名称']}}</td>
-              <td class="td-width2">{{row['ip']}}</td>
-              <td class="td-width2">{{row['功能类型']}}</td>
-              <td class="td-width">{{row['CPU']}}</td>
-              <td class="td-width2">{{row['是否为虚拟机']}}</td>
-              <td class="td-width2">{{row['本地磁盘']}}</td>
-              <td class="td-width2">{{row['审计状态']}}</td>
-              <td class="td-width2">{{row['状态']}}</td>
-              <td class="td-width2">{{row['审计负责人']}}</td>
-              <td class="td-width2">{{row['运维负责人']}}</td>
-              <td class="td-width2">{{row['系统管理员']}}</td>
+              <td class="td-width2">{{ row["名称"] }}</td>
+              <td class="td-width2">{{ row["ip"] }}</td>
+              <td class="td-width2">{{ row["功能类型"] }}</td>
+              <td class="td-width">{{ row["CPU"] }}</td>
+              <td class="td-width2">{{ row["是否为虚拟机"] }}</td>
+              <td class="td-width2">{{ row["本地磁盘"] }}</td>
+              <td class="td-width2">{{ row["审计状态"] }}</td>
+              <td class="td-width2">{{ row["状态"] }}</td>
+              <td class="td-width2">{{ row["审计负责人"] }}</td>
+              <td class="td-width2">{{ row["运维负责人"] }}</td>
             </tr>
           </tbody>
         </table>
-      </div>
+      </div> -->
 
       <div class="modal-footer" style="margin-top:-15px;">
-        <button type="button" class="cancel-btn" data-dismiss="modal"> 取消 </button>
+        <button type="button" class="cancel-btn" data-dismiss="modal">
+          取消
+        </button>
       </div>
-
     </div>
   </div>
 </div>
+<ng-template #totalTemplate> 共 {{ total }} 条 </ng-template>
+<!--更多待认领模态框-->
+<nz-modal
+  [nzBodyStyle]="{ padding: 0 }"
+  [(nzVisible)]="isTransferVisible"
+  nzWidth="1300"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="modalFooter"
+  (nzOnCancel)="handleTransferCancel()"
+>
+  <ng-template #modalTitle>
+    待认领机器
+  </ng-template>
+  <ng-template #modalFooter>
+    <button nz-button nzType="primary" (click)="setMaintainGroupHost(1)">
+      认领
+    </button>
+    <button nz-button nzType="primary" (click)="setMaintainGroupHost(2)">
+      移交
+    </button>
+    <button nz-button nzType="default" (click)="handleTransferCancel()">
+      取消
+    </button>
+  </ng-template>
+  <ng-template #modalContent>
+    <nz-table
+      #nzTable
+      nzShowSizeChanger
+      [nzShowTotal]="totalTemplate"
+      [nzData]="listOfDisplayData"
+      [nzLoading]="loadingData"
+      [nzPageSize]="10"
+      [nzScroll]="{ x: '2000px', y: '350px' }"
+      (nzCurrentPageDataChange)="currentPageDataChange($event)"
+      (nzPageIndexChange)="refreshStatus()"
+      (nzPageSizeChange)="refreshStatus()"
+    >
+      <thead (nzSortChange)="sort($event)" nzSingleSort>
+        <tr>
+          <th
+            nzWidth="60px"
+            nzLeft="0px"
+            nzShowCheckbox
+            [(nzChecked)]="_allChecked"
+            [nzIndeterminate]="_indeterminate"
+            (nzCheckedChange)="_checkAll($event)"
+          ></th>
+          <th nzWidth="150px" nzLeft="60px" nzShowSort nzSortKey="名称">
+            名称
+          </th>
+          <th nzWidth="250px" nzLeft="210px" nzShowSort nzSortKey="ip">ip</th>
+          <th nzWidth="150px" nzShowSort nzSortKey="功能类型">功能类型</th>
+          <th nzWidth="200px" nzShowSort nzSortKey="CPU">CPU</th>
+          <th nzWidth="250px" nzShowSort nzSortKey="是否为虚拟机">
+            是否为虚拟机
+          </th>
+          <th nzWidth="150px" nzShowSort nzSortKey="本地磁盘">本地磁盘</th>
+          <th nzWidth="150px" nzShowSort nzSortKey="审计状态">审计状态</th>
+          <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th>
+          <th nzWidth="150px" nzShowSort nzSortKey="审计负责人">审计负责人</th>
+          <th nzWidth="150px" nzShowSort nzSortKey="运维负责人">运维负责人</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of nzTable.data">
+          <td
+            nzLeft="0px"
+            nzShowCheckbox
+            [(nzChecked)]="data.checked"
+            (nzCheckedChange)="refreshStatus($event)"
+          ></td>
+          <td nzLeft="60px">{{ data["名称"] }}</td>
+          <td nzLeft="210px">{{ data["ip"] }}</td>
+          <!-- <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td> -->
+          <td>{{ data["功能类型"] }}</td>
+          <td>{{ data["CPU"] }}</td>
+          <td>{{ data["是否为虚拟机"] }}</td>
+          <td>{{ data["本地磁盘"] }}</td>
+          <td>{{ data["审计状态"] }}</td>
+          <td>
+            <i
+              class="anticon anticon-exclamation-circle"
+              [ngStyle]="{
+                color: data['状态'] === '运行中' ? '#87d068' : 'red'
+              }"
+            ></i>
+            {{ data["状态"] }}
+          </td>
+          <td>{{ data["审计负责人"] }}</td>
+          <td>{{ data["运维负责人"] }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </ng-template>
+</nz-modal>
 
+<nz-modal
+  [nzBodyStyle]="{ paddingTop: 0 }"
+  [(nzVisible)]="isResetVisible2"
+  nzWidth="500"
+  [nzTitle]="modalTitle3"
+  [nzContent]="modalContent3"
+  [nzFooter]="modalFooter3"
+  (nzOnCancel)="handleResetCancel()"
+>
+  <ng-template #modalTitle3>
+    移交机器
+  </ng-template>
+  <ng-template #modalFooter3>
+    <button nz-button nzType="primary" (click)="handleResert(2)">确认</button>
+    <button nz-button nzType="default" (click)="handleResetCancel()">
+      取消
+    </button>
+  </ng-template>
+  <ng-template #modalContent3>
+    <p style="margin: 10px;">机器列表:</p>
+    <nz-list
+      style="max-height: 200px;overflow-y: scroll;"
+      [nzDataSource]="selectedList"
+      nzBordered
+      nzSize="small"
+      [nzRenderItem]="item"
+    >
+      <ng-template #item let-item
+        ><nz-list-item [nzContent]="item['名称']"></nz-list-item
+      ></ng-template>
+    </nz-list>
+    <p style="margin: 20px 10px 10px 10px">移交给:</p>
+    <nz-select
+      style="width: 200px;"
+      nzShowSearch
+      nzAllowClear
+      nzPlaceHolder="请选择"
+      [(ngModel)]="selectedPerson"
+    >
+      <nz-option
+        *ngFor="let option of allPersonList"
+        [nzLabel]="option['名称']"
+        [nzValue]="option.ModuleInstanceID"
+      ></nz-option>
+    </nz-select>
+  </ng-template>
+</nz-modal>
 
-
-
+<nz-modal
+  [nzBodyStyle]="{ paddingTop: 0 }"
+  [(nzVisible)]="isResetVisible1"
+  nzWidth="500"
+  [nzTitle]="modalTitle2"
+  [nzContent]="modalContent2"
+  [nzFooter]="modalFooter2"
+  (nzOnCancel)="handleResetCancel()"
+>
+  <ng-template #modalTitle2>
+    认领机器
+  </ng-template>
+  <ng-template #modalFooter2>
+    <button nz-button nzType="primary" (click)="handleResert(1)">确认</button>
+    <button nz-button nzType="default" (click)="handleResetCancel()">
+      取消
+    </button>
+  </ng-template>
+  <ng-template #modalContent2>
+    <p style="margin: 10px;">机器列表:</p>
+    <nz-list
+      style="max-height: 100px;overflow-y: scroll;"
+      [nzDataSource]="selectedList"
+      nzBordered
+      nzSize="small"
+      [nzRenderItem]="item"
+    >
+      <ng-template #item let-item
+        ><nz-list-item [nzContent]="item['名称']"></nz-list-item
+      ></ng-template>
+    </nz-list>
+    <p style="margin: 20px 10px 10px 10px">认领给:</p>
+    <div style="height: 200px;width:98%;overflow-y: hidden;">
+      <input
+        maxlength="14"
+        [(ngModel)]="maintainKey"
+        type="text"
+        (keyup.enter)="searchMaintainGroup()"
+        class="form-control input-circle"
+        style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 80%;margin:0 10% 10px;"
+        placeholder="请输入关键字搜索，回车查询"
+      />
+      <ul
+        style="padding:0px;margin-bottom: 0px;overflow-y: scroll;width: 95%;margin:  0 auto;height:150px"
+        id="mainM"
+      >
+        <li *ngFor="let groupInfo of searchMGroup">
+          <a
+            href="javascript:;"
+            [ngClass]="{
+              selMainLi: selMainID == groupInfo.maintainGroupID
+            }"
+            (click)="chooseGroup(groupInfo.maintainGroupID)"
+          >
+            {{ groupInfo.groupName }}
+            <span style="float:right" *ngIf="groupInfo.systemList.length !== 0"
+              ><i
+                class="fa fa-angle-right"
+                [class]="
+                  selMainID == groupInfo.maintainGroupID
+                    ? 'fa fa-angle-down'
+                    : 'fa fa-angle-right'
+                "
+                aria-hidden="true"
+              ></i
+            ></span>
+          </a>
+          <ul
+            *ngIf="
+              groupInfo.systemList.length !== 0 &&
+              selMainID == groupInfo.maintainGroupID
+            "
+            style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0"
+          >
+            <li *ngFor="let item of groupInfo.systemList">
+              <a
+                href="javascript:;"
+                [ngClass]="{ selMainLi: appSystemID == item.ID }"
+                (click)="chooseMaintain(item.ID, groupInfo.maintainGroupID)"
+                >{{ item.Name }}</a
+              >
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </ng-template>
+</nz-modal>
 
 <!--修改密码模态框-->
-<div class="modal fade" id="responsive1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+<div
+  class="modal fade"
+  id="responsive1"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myModalLabel"
+>
   <div class="modal-dialog" style="width:500px;position:  relative;top: 100px;">
     <div class="modal-content">
       <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-hidden="true"
+        >
+          ×
+        </button>
         <h4 class="modal-title">修改密码</h4>
       </div>
       <div class="modal-body">
         <div class="alert alert-danger" style="display:none;">
-          <button type="button" class="close" data-close="alert" (click)="closeAlert()"></button>
-          <span> {{error}}. </span>
+          <button
+            type="button"
+            class="close"
+            data-close="alert"
+            (click)="closeAlert()"
+          ></button>
+          <span> {{ error }}. </span>
         </div>
         <div class="row">
-          <div class="col-md-1">
-          </div>
+          <div class="col-md-1"></div>
           <div class="col-md-10">
             <p>
-              <span style="width:80px;font-size: 16px;display: inline-block">原密码：</span>
-              <input type="password" class="form-control input-inline" placeholder="请输入原始密码" [(ngModel)]="oldpassword"
-                name="oldpassword">
+              <span style="width:80px;font-size: 16px;display: inline-block"
+                >原密码：</span
+              >
+              <input
+                type="password"
+                class="form-control input-inline"
+                placeholder="请输入原始密码"
+                [(ngModel)]="oldpassword"
+                name="oldpassword"
+              />
             </p>
             <p>
-              <span style="width:80px;font-size: 16px;display: inline-block">新密码：</span>
-              <input type="password" class=" input-inline form-control" placeholder="长度不小于6位" [(ngModel)]="newpassword"
-                name="newpassword">
+              <span style="width:80px;font-size: 16px;display: inline-block"
+                >新密码：</span
+              >
+              <input
+                type="password"
+                class=" input-inline form-control"
+                placeholder="长度不小于6位"
+                [(ngModel)]="newpassword"
+                name="newpassword"
+              />
             </p>
             <p>
-              <span style="width:80px;font-size: 16px;display: inline-block">确认密码：</span>
-              <input type="password" class=" input-inline form-control" placeholder="请再输入一次密码"
-                [(ngModel)]="new2password" name="new2password">
+              <span style="width:80px;font-size: 16px;display: inline-block"
+                >确认密码：</span
+              >
+              <input
+                type="password"
+                class=" input-inline form-control"
+                placeholder="请再输入一次密码"
+                [(ngModel)]="new2password"
+                name="new2password"
+              />
             </p>
           </div>
-          <div class="col-md-1">
-          </div>
+          <div class="col-md-1"></div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="new-btn"
+        <button
+          type="button"
+          class="new-btn"
           style=" padding: 2px 5px;background-color:#0077D2;color:#ffffff;border: 1px solid #0077D2"
-          (click)="modifypassword()">确认修改</button>
+          (click)="modifypassword()"
+        >
+          确认修改
+        </button>
       </div>
     </div>
   </div>

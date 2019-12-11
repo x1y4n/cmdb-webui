@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgZorroAntdModule } from 'ng-zorro-antd';
 import { CmdbFooterComponent } from './component/cmdb-footer.component';
 import { CmdbHeadComponent } from './component/cmdb-head.component';
 import { CmdbLogoComponent } from './component/cmdb-logo.component';
@@ -9,7 +10,7 @@ import { RouterModule } from '@angular/router'
 import { FormsModule } from '@angular/forms'
 import { CmdbService } from '../service/cmdb-service.service'
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule],
+    imports: [CommonModule, RouterModule, FormsModule,NgZorroAntdModule],
     declarations: [CmdbFooterComponent, CmdbHeadComponent, CmdbLogoComponent, CmdbTopMenuComponent, CmdbNavComponent],
     exports: [CmdbFooterComponent, CmdbHeadComponent, CmdbLogoComponent, CmdbTopMenuComponent, CmdbNavComponent],
     providers: [CmdbService]

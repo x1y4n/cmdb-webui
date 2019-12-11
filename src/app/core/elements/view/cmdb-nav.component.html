@@ -23,7 +23,7 @@
         </li>
         <ng-container *ngFor="let tab of tabs">
             <li *ngIf="tab.show" class="nav-item nav-item-gap-smaller" name="Foot" routerLinkActive="active" style=" margin-bottom: -5px;">
-                <a [routerLink]="tab.link" class="nav-toggle" (click)="fadeDialog()" style="border:none">
+                <a [routerLink]="tab.link" class="nav-toggle"  style="border:none">
                     <div class="smalller-font" style="color: white" [ngSwitch]="tab.name">
                         <img class= " icon-18 " *ngSwitchCase="'总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
                         <img class= " icon-18 " *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
@@ -39,18 +39,27 @@
     </ul>
     <ul class="page-sidebar-menu ul-bottom1 slide-nav" id="preUl" data-keep-expanded="false">
         <ng-container *ngFor="let tab of tabss">
-            <li *ngIf='tab.show' class="nav-item nav-item-gap-smaller" name="Foot" (click)='openPage(tab.name)' routerLinkActive="active" style=" margin-bottom: -5px;">
-                <a [routerLink]="tab.link" class="nav-toggle" (click)="fadeDialog()" style="border:none">
+            <li *ngIf='tab.show&&tab.name!="帮助（版本V2.3.4）"' class="nav-item nav-item-gap-smaller" name="Foot"  routerLinkActive="active" style=" margin-bottom: -5px;">
+                <a [routerLink]="tab.link" class="nav-toggle"  style="border:none">
                     <div style="color: white" [ngSwitch]="tab.name">
                         <img class= " icon-18 " *ngSwitchCase="'自动发现'" src="../../../../../src/assets/img/lm/zidongfaxian_icon.png">
                         <img class= " icon-18 " *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
                         <img class= " icon-18 " *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
-                        <img class= " icon-18 " *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
-                        <img class= " icon-18 " *ngSwitchCase="'帮助（版本V2.3.4）'" src="../../../../../src/assets/img/lm/bangzhu icon.png">&nbsp;&nbsp;
+                        <img class= " icon-18 " *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">&nbsp;&nbsp;
                         <span *ngIf='showSpan'>{{tab.name}}</span>
                     </div>
                 </a>
+                
             </li>
+            <li *ngIf='tab.show&&tab.name=="帮助（版本V2.3.4）"' class="nav-item nav-item-gap-smaller" name="Foot" (click)='openPage(tab.name)' style=" margin-bottom: -5px;">
+                    <a  class="nav-toggle"  style="border:none">
+                        <div style="color: white" [ngSwitch]="tab.name">
+                            <img class= " icon-18 " *ngSwitchCase="'帮助（版本V2.3.4）'" src="../../../../../src/assets/img/lm/bangzhu icon.png">&nbsp;&nbsp;
+                            <span *ngIf='showSpan'>{{tab.name}}</span>
+                        </div>
+                    </a>
+                    
+                </li>
         </ng-container>
     </ul>
 </div>
@@ -88,22 +97,23 @@
     </ul>
     <ul class="page-sidebar-menu ul-bottom2" id="togUl" data-keep-expanded="false">
         <ng-container *ngFor="let tab of tabss">
-            <li *ngIf="tab.show" class="nav-item" name="Foot" (click)='openPage(tab.name)' routerLinkActive="active" style=" margin-bottom: -5px;">
+            <li *ngIf='tab.show&&tab.name!="帮助（版本V2.3.4）"' class="nav-item" name="Foot"  routerLinkActive="active" style=" margin-bottom: -5px;">
                 <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
                     <div style="color: white" [ngSwitch]="tab.name">
                         <img class= " icon-18 " *ngSwitchCase="'自动发现'" title='自动发现' src="../../../../../src/assets/img/lm/zidongfaxian_icon.png">
                         <img class= " icon-18 " title='关系类型管理' *ngSwitchCase="'关系类型管理'" src="../../../../../src/assets/img/lm/guanxileixing icon.png">
                         <img class= " icon-18 " title='图标管理' *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
                         <img class= " icon-18 " title='权限管理' *ngSwitchCase="'权限管理'" src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
-                        <img class= " icon-18 " title='帮助' *ngSwitchCase="'帮助'" src="../../../../../src/assets/img/lm/bangzhu icon.png">
                     </div>
                 </a>
             </li>
-        </ng-container>
-        <!--<li>
-            <a class="nav-item" style="border:none" href="#responsive" data-toggle="modal">
-                        <img style="height:20px;width:20px" src="../../../../../src/assets/img/lm/settings.png">
+            <li *ngIf='tab.show&&tab.name=="帮助（版本V2.3.4）"' class="nav-item" name="Foot" (click)='openPage(tab.name)'  style=" margin-bottom: -5px;">
+                    <a  class="nav-toggle" style="border:none">
+                        <div style="color: white" [ngSwitch]="tab.name">
+                            <img class= " icon-18 " title='帮助（版本V2.3.4）' *ngSwitchCase="'帮助（版本V2.3.4）'" src="../../../../../src/assets/img/lm/bangzhu icon.png">
+                        </div>
                     </a>
-        </li>-->
+                </li>
+        </ng-container>
     </ul>
 </div>

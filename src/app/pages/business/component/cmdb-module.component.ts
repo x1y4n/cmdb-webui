@@ -643,7 +643,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.getAllRela()
             this.getAttrGroup()
             this.getAllRelaGroup()
-            this.getModuleRalationshipList(this.tabInfos)
+            this.getModuleRalationshipList(this.tabInfos, true)
             // this.drog()
             // this.ready()
             this.upFile1 = false
@@ -2164,7 +2164,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     relationshipModuleList: any = [];
     relashipModuleList: any = {}
     relationshipModule: string = "999999"
-    getModuleRalationshipList(moduleid: any) {
+    getModuleRalationshipList(moduleid: any, isIP: any) {
         if (this.tabInfos) {
             let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + moduleid
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -2172,7 +2172,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.relationshipModuleList = data.data;
                     this.relashipModuleList[moduleid] = data.data;
                     for(let temp of data.data){
-                        if(temp.ralationshipModule == "IP"){
+                        if(isIP && temp.ralationshipModule == "IP"){
                             this.relationshipModule = temp.ralationshipID
                             this.relationID.emit(temp.ralationshipID)
                             this.ralationshipID = temp.ralationshipID
@@ -3016,7 +3016,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             that.clickedNum = i;
             that.insModule = ins.moduleID
             namet = ins.moduleName;
-            that.getModuleRalationshipList(ins.moduleID);
+            that.getModuleRalationshipList(ins.moduleID, false);
             allRelaGroupt = await that.getAllRelaGroup(that.tabInfos);;
             datat = await that.showDateTest();
             mid = ins.moduleID;
@@ -3024,7 +3024,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             namet = '';
             that.clickInsInfoID[ins.private_id] = ins.private_ralationshipModuleID
-            that.getModuleRalationshipList(ins.private_ralationshipModuleID);
+            that.getModuleRalationshipList(ins.private_ralationshipModuleID, false);
             allRelaGroupt = await that.getAllRelaGroup(ins.private_ralationshipModuleID);
             datat = await that.getNextAttrData(ins.private_ralationshipModuleID);
             mid = ins.private_ralationshipModuleID;
