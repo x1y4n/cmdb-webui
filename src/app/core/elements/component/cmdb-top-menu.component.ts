@@ -508,6 +508,12 @@ export class CmdbTopMenuComponent implements OnInit {
   }
   handleTransferCancel(): void {
     this.isTransferVisible = false;
+    this.selectedList = []
+    this._allChecked = false
+    this._indeterminate = false
+    this.listOfDisplayData.forEach((item: any) => {
+      item.checked = false
+    });
   }
   handleResetCancel(): void {
     this.isResetVisible1 = false;

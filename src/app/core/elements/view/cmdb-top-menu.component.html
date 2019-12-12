@@ -193,7 +193,7 @@
                 {{ groupInfo.groupName }}
                 <span
                   style="float:right"
-                  *ngIf="groupInfo.systemList.length !== 0"
+                  *ngIf="groupInfo.systemList&&groupInfo.systemList.length !== 0"
                   ><i
                     class="fa fa-angle-right"
                     [class]="
@@ -207,6 +207,7 @@
               </a>
               <ul
                 *ngIf="
+                  groupInfo.systemList&&
                   groupInfo.systemList.length !== 0 &&
                   selMainID == groupInfo.maintainGroupID
                 "
@@ -431,7 +432,7 @@
     </div>
   </div>
 </div>
-<ng-template #totalTemplate> 共 {{ total }} 条 </ng-template>
+<ng-template #totalTemplate>共 {{ total }} 条</ng-template>
 <!--更多待认领模态框-->
 <nz-modal
   [nzBodyStyle]="{ padding: 0 }"
@@ -446,7 +447,7 @@
     待认领机器
   </ng-template>
   <ng-template #modalFooter>
-    <button nz-button nzType="primary" (click)="setMaintainGroupHost(1)">
+    <button nz-button nzType="primary" style="float:left" (click)="setMaintainGroupHost(1)">
       认领
     </button>
     <button nz-button nzType="primary" (click)="setMaintainGroupHost(2)">
@@ -484,13 +485,13 @@
           </th>
           <th nzWidth="250px" nzLeft="210px" nzShowSort nzSortKey="ip">ip</th>
           <th nzWidth="150px" nzShowSort nzSortKey="功能类型">功能类型</th>
+          <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th>
           <th nzWidth="200px" nzShowSort nzSortKey="CPU">CPU</th>
           <th nzWidth="250px" nzShowSort nzSortKey="是否为虚拟机">
             是否为虚拟机
           </th>
           <th nzWidth="150px" nzShowSort nzSortKey="本地磁盘">本地磁盘</th>
           <th nzWidth="150px" nzShowSort nzSortKey="审计状态">审计状态</th>
-          <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th>
           <th nzWidth="150px" nzShowSort nzSortKey="审计负责人">审计负责人</th>
           <th nzWidth="150px" nzShowSort nzSortKey="运维负责人">运维负责人</th>
         </tr>
@@ -507,19 +508,13 @@
           <td nzLeft="210px">{{ data["ip"] }}</td>
           <!-- <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td> -->
           <td>{{ data["功能类型"] }}</td>
+          <td>
+            <span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</span>
+          </td>
           <td>{{ data["CPU"] }}</td>
           <td>{{ data["是否为虚拟机"] }}</td>
           <td>{{ data["本地磁盘"] }}</td>
           <td>{{ data["审计状态"] }}</td>
-          <td>
-            <i
-              class="anticon anticon-exclamation-circle"
-              [ngStyle]="{
-                color: data['状态'] === '运行中' ? '#87d068' : 'red'
-              }"
-            ></i>
-            {{ data["状态"] }}
-          </td>
           <td>{{ data["审计负责人"] }}</td>
           <td>{{ data["运维负责人"] }}</td>
         </tr>
@@ -561,7 +556,7 @@
     </nz-list>
     <p style="margin: 20px 10px 10px 10px">移交给:</p>
     <nz-select
-      style="width: 200px;"
+      style="width: 100%;"
       nzShowSearch
       nzAllowClear
       nzPlaceHolder="请选择"
@@ -608,14 +603,14 @@
       ></ng-template>
     </nz-list>
     <p style="margin: 20px 10px 10px 10px">认领给:</p>
-    <div style="height: 200px;width:98%;overflow-y: hidden;">
+    <div style="height: 200px;width:100%;overflow-y: hidden;">
       <input
         maxlength="14"
         [(ngModel)]="maintainKey"
         type="text"
         (keyup.enter)="searchMaintainGroup()"
         class="form-control input-circle"
-        style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 80%;margin:0 10% 10px;"
+        style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 100%;margin-bottom:10px;"
         placeholder="请输入关键字搜索，回车查询"
       />
       <ul
@@ -631,7 +626,7 @@
             (click)="chooseGroup(groupInfo.maintainGroupID)"
           >
             {{ groupInfo.groupName }}
-            <span style="float:right" *ngIf="groupInfo.systemList.length !== 0"
+            <span style="float:right" *ngIf="groupInfo.systemList&&groupInfo.systemList.length !== 0"
               ><i
                 class="fa fa-angle-right"
                 [class]="
@@ -645,6 +640,7 @@
           </a>
           <ul
             *ngIf="
+             groupInfo.systemList&&
               groupInfo.systemList.length !== 0 &&
               selMainID == groupInfo.maintainGroupID
             "

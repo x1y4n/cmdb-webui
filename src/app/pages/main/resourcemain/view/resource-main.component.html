@@ -56,7 +56,7 @@
                 <td nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)"></td>
                 <td nzLeft="60px">{{ data.ip }}</td>
                 <td nzLeft="210px">{{ data['主机名'] }}</td>
-                <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td>
+                <td><span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</span></td>
                 <td>{{ data['产品序列号'] }}</td>
                 <td>{{ data['机柜编号'] }}</td>
                 <td>{{ data['内部坐标'] }}</td>
