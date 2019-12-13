@@ -516,6 +516,8 @@ export class CmdbTopMenuComponent implements OnInit {
     });
   }
   handleResetCancel(): void {
+    this.selMainID = "";
+    this.selectedPerson = "";
     this.isResetVisible1 = false;
     this.isResetVisible2 = false;
   }

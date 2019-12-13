@@ -53,7 +53,6 @@
     [style.width]="searchBoxWidth"
     style="float:right;height:62px;line-height:62px;padding-left:40px"
   >
-    <!-- <div class="slide-nav" style="height:36px;display:inline-block" [style.width]="barWidth"> -->
     <div
       class="slide-nav"
       style="height:36px;display:inline-block"
@@ -70,8 +69,7 @@
         [ngClass]="chooesClass()"
         autocomplete="off"
       />
-      <!-- <img *ngIf='barFlag' style="width:15px;height:15px;cursor:pointer" (click)='search()' src="../../../../../src/assets/img/lm/more.png"
-            /> -->
+
     </div>
     <span
       style="cursor: pointer;margin-left: -30px;font-size: 16px;margin-right: 20px;"
@@ -86,55 +84,7 @@
     >
     </i>
   </div>
-  <!--</li>
-    </ul>-->
 </div>
-<!--<li class="classic-menu-dropdown" routerLinkActive="active">
-            <a data-hover="megamenu-dropdown" data-close-others="true">
-                <i class="glyphicon glyphicon-cog"></i>
-            </a>
-            <ul class="dropdown-menu pull-right">
-                <li>
-                    <a >
-                        <i class="icon-docs"></i>应用程序
-                    </a>
-                </li>
-                <li>
-                    <a>
-                        <i class="icon-docs"></i>用户管理
-                    </a>
-                </li>
-                <li class="dropdown-submenu" routerLinkActive="active">
-                    <a>
-                        <i class="icon-docs"></i>系统
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li>
-                            <a>
-                                <i class="icon-docs"></i>系统信息
-                            </a>
-                        </li>
-                        <li>
-                            <a>
-                                <i class="icon-docs"></i>系统配置
-                            </a>
-                        </li>
-                        <li>
-                            <a>
-                                <i class="icon-docs"></i>检测信息
-                            </a>
-                        </li>
-                        <li>
-                            <a>
-                                <i class="icon-docs"></i>运行日志
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </li>-->
-<!--</ul>-->
-<!--</div>-->
 
 <!--更多待认领模态框-->
 <div
@@ -259,171 +209,6 @@
         <h4 class="modal-title" id="myModalLabel">待认领机器</h4>
       </div>
 
-      <!-- <div class="row">
-        <div
-          class="tabbable-line col-md-8"
-          style="margin-left: 30px;margin-top:-5px;display:inline-block;"
-        >
-          <ul class="nav nav-tabs">
-            <li [ngClass]="{'active':show==1}">
-              <a href="#" data-toggle="tab" [ngClass]="{'active':show==1}" (click)=showOrNot(1)
-                style="font-weight:600;font-size:14px;"> pc </a>
-            </li>
-            <li [ngClass]="{ active: show == 2 }">
-              <a
-                href="#"
-                data-toggle="tab"
-                [ngClass]="{ active: show == 2 }"
-                (click)="showOrNot(2)"
-                style="font-weight:600;font-size:14px;"
-              >
-                主机
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div *ngIf='show==1' id="tab_1" class="col-md-1" style="margin-left:240px;margin-top:6px;display:inline-block;">
-          <button type="button" class="new-btn" (click)='setMaintainGroupPc(1)'>认领</button>
-        </div>
-
-        <div
-          *ngIf="show == 2"
-          id="tab_2"
-          class="col-md-1"
-          style="margin-left:240px;margin-top:6px;display:inline-block;"
-        >
-          <button
-            type="button"
-            class="new-btn"
-            (click)="setMaintainGroupHost(1)"
-          >
-            认领
-          </button>
-        </div>
-      </div> -->
-
-      <!-- <div *ngIf='show==1' id="tab_1" class="portlet-body scroll-style"
-        style="padding:0px;overflow-y:auto;overflow-x:auto;height:76%;">
-        <table id="detailTable" class="table table-striped table-hover">
-          <thead>
-            <tr style="background-color:#eaeaea">
-              <th>
-                <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                  <input type="checkbox" class="checkboxes" (change)='selectPcAll()' [(ngModel)]='allPcCheck' />
-                  <span></span>
-                </label>
-              </th>
-              <th>名称</th>
-              <th>品牌</th>
-              <th>机柜编号</th>
-              <th>产品序列号</th>
-              <th>型号</th>
-              <th>位置状态</th>
-              <th>健康状态</th>
-              <th>资产负责人</th>
-              <th>设备领用人</th>
-              <th>签收人</th>
-
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="cursor:pointer;position: relative" class="odd gradeX" *ngFor='let row of pcDatas;let i=index'>
-              <td style="position:relative;overflow:visible" class="td-width2">
-                <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-                  <input type="checkbox" class="checkboxes" (change)='changeSelPc()' [(ngModel)]='row.select' />
-                  <span></span>
-                </label>
-                <div *ngIf="row.InstanceID==rowInstanceID && (row.ModuleID==82 && row.ModuleID==83)"
-                  style="background-color:#ccc;position:absolute;top:100%;width:500px;height:80px;transform:translateX(100px);border: 1px solid #ccc;z-index:9999">
-                  <div class="direction"></div>
-
-                </div>
-              </td>
-              <td class="td-width2">{{row['名称']}}</td>
-              <td class="td-width2">{{row['品牌']}}</td>
-              <td class="td-width">{{row['机柜编号']}}</td>
-              <td class="td-width2">{{row['产品序列号']}}</td>
-              <td class="td-width2">{{row['型号']}}</td>
-              <td class="td-width2">{{row['位置状态']}}</td>
-              <td class="td-width2">{{row['健康状态']}}</td>
-              <td class="td-width2">{{row['资产负责人']}}</td>
-              <td class="td-width2">{{row['设备领用人']}}</td>
-              <td class="td-width2">{{row['签收人']}}</td>
-
-            </tr>
-          </tbody>
-        </table>
-      </div> -->
-
-      <!-- <div
-        *ngIf="show == 2"
-        id="tab_2"
-        class="portlet-body scroll-style"
-        style="padding:0px;overflow: auto;height:76%;"
-      >
-        <table id="detailTable" class="table table-striped table-hover">
-          <thead>
-            <tr style="background-color:#eaeaea">
-              <th>
-                <label
-                  class="mt-checkbox mt-checkbox-single mt-checkbox-outline"
-                >
-                  <input
-                    type="checkbox"
-                    class="checkboxes"
-                    (change)="selectHostAll()"
-                    [(ngModel)]="allHostCheck"
-                  />
-                  <span></span>
-                </label>
-              </th>
-              <th>名称</th>
-              <th>ip</th>
-              <th>功能类型</th>
-              <th>CPU</th>
-              <th>是否为虚拟机</th>
-              <th>本地磁盘</th>
-              <th>审计状态</th>
-              <th>状态</th>
-              <th>审计负责人</th>
-              <th>运维负责人</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              style="cursor:pointer;position: relative"
-              class="odd gradeX"
-              *ngFor="let row of hostDatas; let i = index"
-            >
-              <td style="position:relative;overflow:visible" class="td-width2">
-                <label
-                  class="mt-checkbox mt-checkbox-single mt-checkbox-outline"
-                >
-                  <input
-                    type="checkbox"
-                    class="checkboxes"
-                    (change)="changeSelHost()"
-                    [(ngModel)]="row.select"
-                  />
-                  <span></span>
-                </label>
-              </td>
-              <td class="td-width2">{{ row["名称"] }}</td>
-              <td class="td-width2">{{ row["ip"] }}</td>
-              <td class="td-width2">{{ row["功能类型"] }}</td>
-              <td class="td-width">{{ row["CPU"] }}</td>
-              <td class="td-width2">{{ row["是否为虚拟机"] }}</td>
-              <td class="td-width2">{{ row["本地磁盘"] }}</td>
-              <td class="td-width2">{{ row["审计状态"] }}</td>
-              <td class="td-width2">{{ row["状态"] }}</td>
-              <td class="td-width2">{{ row["审计负责人"] }}</td>
-              <td class="td-width2">{{ row["运维负责人"] }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div> -->
-
       <div class="modal-footer" style="margin-top:-15px;">
         <button type="button" class="cancel-btn" data-dismiss="modal">
           取消
@@ -465,7 +250,7 @@
       [nzData]="listOfDisplayData"
       [nzLoading]="loadingData"
       [nzPageSize]="10"
-      [nzScroll]="{ x: '2000px', y: '350px' }"
+      [nzScroll]="{ y: '350px' }"
       (nzCurrentPageDataChange)="currentPageDataChange($event)"
       (nzPageIndexChange)="refreshStatus()"
       (nzPageSizeChange)="refreshStatus()"
@@ -474,48 +259,46 @@
         <tr>
           <th
             nzWidth="60px"
-            nzLeft="0px"
             nzShowCheckbox
             [(nzChecked)]="_allChecked"
             [nzIndeterminate]="_indeterminate"
             (nzCheckedChange)="_checkAll($event)"
           ></th>
-          <th nzWidth="150px" nzLeft="60px" nzShowSort nzSortKey="名称">
+          <th nzWidth="150px"  nzShowSort nzSortKey="名称">
             名称
           </th>
-          <th nzWidth="250px" nzLeft="210px" nzShowSort nzSortKey="ip">ip</th>
+          <th nzWidth="250px"  nzShowSort nzSortKey="ip">ip</th>
           <th nzWidth="150px" nzShowSort nzSortKey="功能类型">功能类型</th>
           <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th>
-          <th nzWidth="200px" nzShowSort nzSortKey="CPU">CPU</th>
+          <!-- <th nzWidth="200px" nzShowSort nzSortKey="CPU">CPU</th> -->
           <th nzWidth="250px" nzShowSort nzSortKey="是否为虚拟机">
             是否为虚拟机
           </th>
-          <th nzWidth="150px" nzShowSort nzSortKey="本地磁盘">本地磁盘</th>
+          <!-- <th nzWidth="150px" nzShowSort nzSortKey="本地磁盘">本地磁盘</th>
           <th nzWidth="150px" nzShowSort nzSortKey="审计状态">审计状态</th>
-          <th nzWidth="150px" nzShowSort nzSortKey="审计负责人">审计负责人</th>
+          <th nzWidth="150px" nzShowSort nzSortKey="审计负责人">审计负责人</th> -->
           <th nzWidth="150px" nzShowSort nzSortKey="运维负责人">运维负责人</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let data of nzTable.data">
           <td
-            nzLeft="0px"
             nzShowCheckbox
             [(nzChecked)]="data.checked"
             (nzCheckedChange)="refreshStatus($event)"
           ></td>
-          <td nzLeft="60px">{{ data["名称"] }}</td>
-          <td nzLeft="210px">{{ data["ip"] }}</td>
+          <td>{{ data["名称"] }}</td>
+          <td>{{ data["ip"] }}</td>
           <!-- <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td> -->
           <td>{{ data["功能类型"] }}</td>
           <td>
             <span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</span>
           </td>
-          <td>{{ data["CPU"] }}</td>
+          <!-- <td>{{ data["CPU"] }}</td> -->
           <td>{{ data["是否为虚拟机"] }}</td>
-          <td>{{ data["本地磁盘"] }}</td>
+          <!-- <td>{{ data["本地磁盘"] }}</td>
           <td>{{ data["审计状态"] }}</td>
-          <td>{{ data["审计负责人"] }}</td>
+          <td>{{ data["审计负责人"] }}</td> -->
           <td>{{ data["运维负责人"] }}</td>
         </tr>
       </tbody>
