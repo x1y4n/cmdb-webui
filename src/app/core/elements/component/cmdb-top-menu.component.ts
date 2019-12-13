@@ -460,6 +460,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this.selMainID = "";
         this.appSystemID = "";
         this.isResetVisible1 = false;
+        this.maintainKey = ''
         // $('#shareModal').modal('hide')
         // $('.modal-backdrop').remove()
 
@@ -517,11 +518,12 @@ export class CmdbTopMenuComponent implements OnInit {
     });
   }
   handleResetCancel(): void {
+    this.isResetVisible1 = false;
+    this.isResetVisible2 = false;
     this.selMainID = "";
     this.selectedPerson = "";
     this.appSystemID = "";
-    this.isResetVisible1 = false;
-    this.isResetVisible2 = false;
+    this.maintainKey = ''
   }
   currentPageDataChange($event: Array<any>): void {
     this.displayData = $event;
