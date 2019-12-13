@@ -418,7 +418,7 @@ export class CmdbTopMenuComponent implements OnInit {
     });
   }
 
-  appSystemID: number;
+  appSystemID: any;
   chooseMaintain(id: number, maintainID: string) {
     // alert(id)
     this.appSystemID = id;
@@ -458,6 +458,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this._allChecked = false
         this._indeterminate = false;
         this.selMainID = "";
+        this.appSystemID = "";
         this.isResetVisible1 = false;
         // $('#shareModal').modal('hide')
         // $('.modal-backdrop').remove()
@@ -518,6 +519,7 @@ export class CmdbTopMenuComponent implements OnInit {
   handleResetCancel(): void {
     this.selMainID = "";
     this.selectedPerson = "";
+    this.appSystemID = "";
     this.isResetVisible1 = false;
     this.isResetVisible2 = false;
   }
