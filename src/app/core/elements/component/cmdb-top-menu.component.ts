@@ -436,9 +436,10 @@ export class CmdbTopMenuComponent implements OnInit {
     $("#windowMask").remove();
     this.showChangeLabelDiv = -1;
   }
-
+  isSaving: boolean = false
   //保存所属的维护圈
   saveGroup() {
+    this.isSaving = true
     let ids = [];
     for (let datas of this.selectedList) {
       ids.push(datas.InstanceID);
@@ -461,14 +462,21 @@ export class CmdbTopMenuComponent implements OnInit {
         this.appSystemID = "";
         this.isResetVisible1 = false;
         this.maintainKey = ''
+        
         // $('#shareModal').modal('hide')
         // $('.modal-backdrop').remove()
 
         // this.getHostTable()
         // this.getPcTable()
         this.getTable();
+        setTimeout(() => {
+          this.isSaving = false
+      }, 2000);
       } else {
         swal("认领失败", data.message, "error");
+        setTimeout(() => {
+          this.isSaving = false
+      }, 2000);
       }
     });
     $("#windowMask").remove();

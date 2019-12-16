@@ -186,7 +186,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="cancel-btn" data-dismiss="modal" (click)="selMainID=''"> 取消 </button>
-        <button type="submit" value="Submit" class="new-btn " (click)='saveGroup() '> 保存 </button>
+        <button type="submit" value="Submit" class="new-btn " [disabled]="isSaving" (click)='saveGroup() '> {{isSaving ? '保存中':"保存"}} </button>
       </div>
     </div>
   </div>

@@ -463,22 +463,32 @@ export class CmdbTableComponent implements OnInit {
         this.selMainID = id;
         this.isOpenAppSys = !this.isOpenAppSys;
     }
+
+    isSaving: boolean = false
     //保存所属的维护圈
     saveGroup() {
-        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + this.selMainID + '&appSystemID=' + this.appSystemID
-        let params = 'instanceID=' + this.selmtID
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                swal("认领成功", "", "success");
-                //提醒父组件重新发请求获取数据
-                $('#maintain').modal('hide')
-                this.uploadFlag.emit(Math.random())
-                this.selmtID = []
-                this.selMainID = ''
-            } else {
-                swal("认领失败", data.message, "error");
-            }
-        })
+        this.isSaving = true
+            let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + this.selMainID + '&appSystemID=' + this.appSystemID
+            let params = 'instanceID=' + this.selmtID
+            this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+                if (data['code'] == '000000') {
+                    $('#maintain').modal('hide')
+                    swal("认领成功", "", "success");
+                    //提醒父组件重新发请求获取数据
+                    this.uploadFlag.emit(Math.random())
+                    this.selmtID = []
+                    this.selMainID = ''
+                    setTimeout(() => {
+                        this.isSaving = false
+                    }, 2000);
+                } else {
+                    swal("认领失败", data.message, "error");
+                    setTimeout(() => {
+                        this.isSaving = false
+                    }, 2000);
+                }
+            })
+
     }
 
     upload() {

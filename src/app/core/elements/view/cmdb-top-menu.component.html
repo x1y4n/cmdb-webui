@@ -188,6 +188,7 @@
             type="submit"
             value="Submit"
             class="new-btn "
+            [disabled]="isSaving"
             (click)="saveGroup()"
           >
             保存
@@ -367,7 +368,7 @@
     认领机器
   </ng-template>
   <ng-template #modalFooter2>
-    <button nz-button nzType="primary" (click)="handleResert(1)">确认</button>
+    <button nz-button nzType="primary" [nzLoading]="isSaving" (click)="handleResert(1)">确认</button>
     <button nz-button nzType="default" (click)="handleResetCancel()">
       取消
     </button>
