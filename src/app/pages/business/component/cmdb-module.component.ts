@@ -1319,7 +1319,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         //各种验证 checkFlag
         let optionDatas: Array<any> = []
         for (let i in this.datas) {
-            if (this.datas[i]['attributesName'] == '' || this.datas[i]['attributesName'] == undefined || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.datas[i]['attributesName']))) {
+            if (this.datas[i]['attributesName'] == '' || this.datas[i]['attributesName'] == undefined || !(/^[a-zA-Z0-9_()\u4e00-\u9fa5]+$/.test(this.datas[i]['attributesName']))) {
                 toastr["warning"]("请输入正确的属性名", "提示：");
                 document.getElementsByName("attributesName")[0].focus();
                 return
