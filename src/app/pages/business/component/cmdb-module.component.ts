@@ -2212,13 +2212,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 self.sinSelectInstance()
             }
         }, 1);
-
-
-        if (self.relationshipModule == "999999") {
-            self.getmoduleInstance()
-        } else {
-            self.sinSelectInstance()
-        }
     }
 
     sinSelectInstance() {

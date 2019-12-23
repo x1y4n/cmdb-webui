@@ -1,7 +1,7 @@
 <div class="contain-main" [style.width.px]="outerWith" (mouseleave)="emitSelectedList()">
     <div [style.width.px]="outerWith" (click)="showSubObjList($event)">
         <div class="contain-current" *ngFor="let obj of currentList,let i=index">{{obj.name}}
-            <span *ngIf="obj.isRemovable && multiple" class="removableobj" (click)="remove(i)">×</span>
+            <span *ngIf="obj&&obj.isRemovable && multiple" class="removableobj" (click)="remove(i)">×</span>
         </div>
         <input class="addOrSearchInput" placeholder="  请点击选择" type="text" [style.width.px]="outerWith*0.5" [style.height.px]="outerHeight" [style.lineHeight.px]="outerHeight" [(ngModel)]="newName" (keyup)="getObjListByInput($event)" (blur)="initInput()" (keydown.Backspace)="resertLastValue()" (keyup.Backspace)="removeLastLabel()" (keyup.enter)="addCoustomObj()"/>
     </div>
