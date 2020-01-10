@@ -12415,7 +12415,7 @@ textarea.ant-mention-wrapper .ant-mention-editor {
   font-size: 16px;
   line-height: 22px;
   font-weight: 500;
-  color: rgba(0, 0, 0, 0.85);
+  color: #fff;
 }
 .ant-modal-content {
   position: relative;
@@ -12437,7 +12437,7 @@ textarea.ant-mention-wrapper .ant-mention-editor {
   line-height: 1;
   text-decoration: none;
   transition: color .3s;
-  color: rgba(0, 0, 0, 0.45);
+  color: #fff;
   outline: 0;
   padding: 0;
 }
@@ -12466,8 +12466,8 @@ textarea.ant-mention-wrapper .ant-mention-editor {
 .ant-modal-header {
   padding: 16px 24px;
   border-radius: 4px 4px 0 0;
-  background: #fff;
-  color: rgba(0, 0, 0, 0.65);
+  background: #1890ff;
+  color: #fff;
   border-bottom: 1px solid #e8e8e8;
 }
 .ant-modal-body {

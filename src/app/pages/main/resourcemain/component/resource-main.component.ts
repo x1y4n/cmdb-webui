@@ -31,6 +31,16 @@ export class ResourceMainComponent implements OnInit {
         { name: 'IP', key: 'ipQueryItem' }, { name: '主机名', key: 'zjNameQueryItem' }, { name: '产品序列号', key: 'serialNumberQueryItem' }, { name: '维护组', key: 'mgNameQueryItem' }, { name: '所属应用系统', key: 'sysNameQueryItem' },
         { name: '运维负责人', key: 'opsPersonNameQueryItem' }
     ];
+    stateList = [
+        { text: '运行中', value: '运行中' },
+        { text: '已关机', value: '已关机' },
+        { text: '已下架', value: '已下架' }
+    ];
+    searchState: Array<any> = [];
+    filterState(value: string[]): void {
+        this.searchState = value;
+        this.sortsearch();
+    }
     resetForm() {
         this.validateForm.reset();
     }
@@ -140,9 +150,12 @@ export class ResourceMainComponent implements OnInit {
             this.listOfDisplayData = []
         }, 10);
         const that = this
+        const filterFunc = (item: any) => {
+            return (that.searchState.length ? that.searchState.some(state => item['状态']&&(item['状态'].indexOf(state) !== -1)) : true);};
+        const data = that._dataSet.filter((item: any)=> filterFunc(item));
         if (that.sortName && that.sortValue) {
             setTimeout(() => {
-                let tempsortlist = that._dataSet.sort((a, b) =>
+                let tempsortlist = data.sort((a, b) =>
                     that.sortValue === 'ascend'
                         ? a[that.sortName] > b[that.sortName]
                             ? 1
@@ -156,7 +169,7 @@ export class ResourceMainComponent implements OnInit {
             }, 10);
         } else {
             setTimeout(() => {
-                that.listOfDisplayData = this._dataSet
+                that.listOfDisplayData = data
                 that.loadingData = false
             }, 10);
         }
@@ -262,6 +275,12 @@ export class ResourceMainComponent implements OnInit {
         that._allChecked = false
         that.total = 0
         that.isAll = false
+        that.searchState = []
+        that.stateList = [
+            { text: '运行中', value: '运行中' },
+            { text: '已关机', value: '已关机' },
+            { text: '已下架', value: '已下架' }
+        ];
         $.ajax({
             type: "POST",
             xhrFields: { withCredentials: true },

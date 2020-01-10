@@ -138,7 +138,8 @@ export class CmdbService {
 
     //登陆过期跳转
     loginError(data: any) {
-        if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登陆！"}') {
+        let tempimg = new cookie().getCookieValue("img")
+        if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登陆！"}' || (!tempimg&&window.location.href.indexOf('login')<0)) {
             $('.modal-backdrop').remove();
             if (document.querySelector(".ui-loading")) {
                 $(".ui-loading").remove()

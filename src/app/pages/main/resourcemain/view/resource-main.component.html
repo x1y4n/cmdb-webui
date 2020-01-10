@@ -39,7 +39,7 @@
                   (nzCheckedChange)="_checkAll($event)"></th>
                 <th nzWidth="150px" nzLeft="60px" nzShowSort nzSortKey="ip">IP</th>
                 <th nzWidth="250px" nzLeft="210px" nzShowSort nzSortKey="主机名">主机名</th>
-                <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th>
+                <th nzWidth="150px"  nzShowFilter [nzFilters]="stateList" (nzFilterChange)="filterState($event)">状态</th>
                 <th nzWidth="200px" nzShowSort nzSortKey="产品序列号">产品序列号</th>
                 <th nzWidth="250px" nzShowSort nzSortKey="机柜编号">机柜编号</th>
                 <th nzWidth="150px" nzShowSort nzSortKey="内部坐标">机柜坐标</th>
