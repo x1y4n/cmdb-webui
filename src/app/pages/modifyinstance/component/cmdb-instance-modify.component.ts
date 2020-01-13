@@ -266,12 +266,12 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                 that.timelineData = []
                 that.timelineDatas.forEach((item: any) => {
                     if (item.description == null) {
-                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "), item.content.length), 'time': item.time }
+                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "), item.content.length), 'time': item.time, 'changeFormNumber': item.changeFormNumber  }
                         that.timelineData.push(T)
                     } else {
                         var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
                         if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
-                            const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time }
+                            const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time, 'changeFormNumber': item.changeFormNumber  }
                             that.timelineData.push(L)
                         } else {
                             if (item.description.indexOf('[') != -1) {
@@ -279,13 +279,13 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                                 for (let temp of item.description.split('，')) {
                                     if (temp.length > 0) {
                                         temp = temp + '，'
-                                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time }
+                                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time, 'changeFormNumber': item.changeFormNumber  }
                                         that.timelineData.push(T)
                                     }
 
                                 }
                             } else {
-                                const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time }
+                                const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time, 'changeFormNumber': item.changeFormNumber  }
                                 that.timelineData.push(T)
                             }
 

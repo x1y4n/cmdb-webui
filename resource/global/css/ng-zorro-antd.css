@@ -4962,6 +4962,7 @@ a.ant-btn-sm {
   position: absolute;
   pointer-events: auto;
   z-index: 1000;
+  margin-left: -50px;
 }
 .ant-table-td-right-sticky + .ant-table-td-right-sticky {
   box-shadow: none;
