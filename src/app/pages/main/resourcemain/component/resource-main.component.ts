@@ -28,7 +28,7 @@ export class ResourceMainComponent implements OnInit {
     exportLoading: Boolean = false
     displayData: Array<any> = [];
     controlArray: any = [
-        { name: 'IP', key: 'ipQueryItem' }, { name: '主机名', key: 'zjNameQueryItem' }, { name: '产品序列号', key: 'serialNumberQueryItem' }, { name: '维护组', key: 'mgNameQueryItem' }, { name: '所属应用系统', key: 'sysNameQueryItem' },
+        { name: 'IP地址', key: 'ipQueryItem' }, { name: '主机名', key: 'zjNameQueryItem' }, { name: '产品序列号', key: 'serialNumberQueryItem' }, { name: '维护组', key: 'mgNameQueryItem' }, { name: '所属应用系统', key: 'sysNameQueryItem' },
         { name: '运维负责人', key: 'opsPersonNameQueryItem' }
     ];
     stateList = [
@@ -113,6 +113,7 @@ export class ResourceMainComponent implements OnInit {
         { label: 'Orange', value: 'Orange', checked: false },
     ];
     total: number = 0
+    currentTotal: number = 0
 
     updateAllChecked() {
         this.indeterminate = false;
@@ -148,6 +149,7 @@ export class ResourceMainComponent implements OnInit {
     sortsearch() {
         setTimeout(() => {
             this.listOfDisplayData = []
+            this.currentTotal = 0
         }, 10);
         const that = this
         const filterFunc = (item: any) => {
@@ -165,11 +167,13 @@ export class ResourceMainComponent implements OnInit {
                             : -1
                 );
                 that.listOfDisplayData = tempsortlist
+                that.currentTotal = tempsortlist.length
                 that.loadingData = false
             }, 10);
         } else {
             setTimeout(() => {
                 that.listOfDisplayData = data
+                that.currentTotal = data.length
                 that.loadingData = false
             }, 10);
         }
@@ -235,6 +239,7 @@ export class ResourceMainComponent implements OnInit {
         }
         this._dataSet = []
         this.listOfDisplayData = []
+        this.currentTotal = 0
     }
     // 全局搜索查询
     queryES() {
@@ -242,6 +247,7 @@ export class ResourceMainComponent implements OnInit {
         that.loadingData = true
         that._dataSet = []
         that.listOfDisplayData = []
+        that.currentTotal = 0
         that.isAll = false
         that._allChecked = false
         $.ajax({
@@ -254,6 +260,7 @@ export class ResourceMainComponent implements OnInit {
                     setTimeout(() => {
                         that._dataSet = data.data.resultSet
                         that.listOfDisplayData = data.data.resultSet
+                        this.currentTotal = data.data.resultSet.length
                         that.loadingData = false
                         that._allChecked = false
                         that.isAll = false
@@ -272,6 +279,7 @@ export class ResourceMainComponent implements OnInit {
         that.loadingData = true
         that._dataSet = []
         that.listOfDisplayData = []
+        that.currentTotal = 0
         that._allChecked = false
         that.total = 0
         that.isAll = false
@@ -291,6 +299,7 @@ export class ResourceMainComponent implements OnInit {
                     setTimeout(() => {
                         that._dataSet = data.data.resultSet
                         that.listOfDisplayData = data.data.resultSet
+                        that.currentTotal = data.data.resultSet.length
                         that.loadingData = false
                         that._allChecked = false
                         that.isAll = false
