@@ -4962,7 +4962,6 @@ a.ant-btn-sm {
   position: absolute;
   pointer-events: auto;
   z-index: 1000;
-  margin-left: -50px;
 }
 .ant-table-td-right-sticky + .ant-table-td-right-sticky {
   box-shadow: none;
@@ -15594,7 +15593,7 @@ span.ant-radio + * {
 }
 .ant-table-filter-dropdown {
   min-width: 96px;
-  margin-left: -8px;
+  margin-left: -58px;
   background: #fff;
   border-radius: 4px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
