@@ -270,6 +270,9 @@
 
         <div class="caption" style="font-size:14px;float:right">
           <div class="actions">
+            <!-- <a class="new-btn btn" (click)="changeInsByCheck()" style="margin-right:0px;">
+              批量修改
+            </a> -->
             <a class="new-btn btn" (click)="newModalInstance()" style="margin-right:0px;">
               新增
             </a>
@@ -1197,6 +1200,66 @@
     </div>
   </div>
 
+
+  <!--批量修改模型CI-->
+  <div id="changeModalInstance" style="overflow:visible;height:100%;display: none">
+
+    <div style="height:93%;width:100%;overflow: scroll;background-color: #F6F6F6;">
+      <table style="text-align:center" class="table table-hover">
+        <thead>
+          <tr>
+            <th style="overflow:unset;padding-left: 0px;padding-right:  0px;width:  50px;">
+              <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                <input type="checkbox" class="checkboxes" name="allInsCheck" [(ngModel)]='allInsCheck'
+                  (change)='selectAllIns()' />
+                <span></span>
+              </label>
+            </th>
+            <!-- <th style="text-align:center;width:  50px;"> 序号 </th> -->
+            <th *ngFor='let mIName of data' [title]='mIName.attributesName'
+              [ngStyle]='getStyle(mIName.attributesName)' style="text-align:center">
+              {{mIName.attributesName}} </th>
+          </tr>
+        </thead>
+        <tbody *ngIf="loadingList">
+          <!--<ng-container *ngFor='let name of this.moduleInstanceName'>-->
+          <tr *ngFor='let i = index;let cont of moduleInstance' style="cursor:pointer" data-method="setTop"
+            (dblclick)="editInstance(cont,i,1)" [ngStyle]="{'background-color':i == clickedNum ? '#ddd' : ''}">
+            <!-- <td style="min-width:64px"> -->
+            <!-- <img style="cursor:pointer;zoom: 45%" (click)="editInstance(cont)" data-toggle="modal" data-target="#NewOrEditModalInstance"
+                                    src="../../../../../src/assets/img/lm/ic_create_48px.png"> -->
+            <!-- <img style="cursor:pointer;zoom: 45%" (click)="delInstance(cont['ID'],i)" src="../../../../../src/assets/img/lm/ic_delete_48px.png"> -->
+            <!--<i style="cursor:pointer" (click)="editInstance(cont)" data-toggle="modal" data-target="#editModalInstance" class="glyphicon glyphicon-edit"> </i>-->
+            <!--<i style="cursor:pointer" (click)="delInstance(cont['ID'])" class="glyphicon glyphicon-remove"> </i></td>-->
+            <ng-container *ngFor='let checkbox of instanceCheckbox'>
+              <td style="overflow:unset;padding-left: 0px;padding-right:  0px;width:  50px;"
+                *ngIf='checkbox.ID==cont.ID'>
+                <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                  <input type="checkbox" class="checkboxes" name="checkboxes" [(ngModel)]='checkbox.select' />
+                  <span></span>
+                </label>
+              </td>
+            </ng-container>
+            <!-- <td style="overflow:unset;padding-left: 0px;padding-right:  0px;width:  50px;"> {{(moduleInst['currPage']-1)*16+i+1}} </td> -->
+              <td *ngFor='let name of moduleInstanceName' [ngStyle]="getStyle(name)" [title]='!judgeIsarray(cont[name]) ? cont[name] : getTip(cont[name])'>
+                <span *ngIf="!judgeIsarray(cont[name])">{{cont[name]===false?'否':cont[name]===true?'是':cont[name]}}</span>
+                <span *ngIf="judgeIsarray(cont[name])">
+                  <span *ngFor='let temp of cont[name]'>{{temp['名称']}}&nbsp;</span>
+                </span>
+  
+              </td>
+          </tr>
+          <!--</ng-container>-->
+        </tbody>
+      </table>
+    </div>
+    <div style="text-align:right;padding-right:20px;padding-top:10px;">
+
+      <button type="submit" value="Submit" class="new-btn" (click)='saveInstance() '> 保存 </button>
+      <button type="button" class="cancel-btn " (click)='cancelInstance() '> 退出 </button>
+    </div>
+  </div>
+
   <!--编辑模型CI-->
 
   <ng-container *ngFor="let modal of modalList">
@@ -1574,8 +1637,20 @@
 
   <ng-container>
     <div id="checkcheck"
-      style="font-size: 15px;color: gray;text-align: center; line-height: 30px; margin-top: 20px;display: none;">
-      选择导出当前页还是全部实例<br />
-      <input type="checkbox" name="haveRela" title="选择关系" id="checkcheckbox" [(ngModel)]='haveRela' />选择关系
+    style="font-size: 15px;color: gray; line-height: 30px;display: none;padding:10px">
+    <div style="text-align:center">选择导出当前页还是全部实例</div>
+    <!-- <input type="checkbox" name="haveRela" title="选择关系" id="checkcheckbox" [(ngModel)]='haveRela' />选择关系 -->
+
+    <div>
+      <label nz-checkbox [(ngModel)]="allRelaChecked" (ngModelChange)="updateAllRelaChecked()" [nzIndeterminate]="RelaIndeterminate">
+        选择全部关系
+      </label>
     </div>
+
+    <nz-checkbox-wrapper style="width: 100%;" (nzOnChange)="updateSingleRelaChecked($event)">
+      <div nz-row style="width: 400px;">
+        <div *ngFor='let groupInfo of checkRela' nz-col nzSpan="8"><label nz-checkbox [nzValue]="groupInfo.ralationshipID" [ngModel]="groupInfo.checked">{{groupInfo.ralationshipModule}}</label></div>
+      </div>
+    </nz-checkbox-wrapper>
+  </div>
   </ng-container>

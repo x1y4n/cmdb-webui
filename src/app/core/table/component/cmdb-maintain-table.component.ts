@@ -172,6 +172,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     modalList: any = [];
     ids: any = [];
     wait: any;
+    checkRela:any = [];  // 导出时多选关系
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
@@ -1161,7 +1162,7 @@ export class CmdbMaintainTableComponent implements OnInit {
             layer.open({
                 type: 1,
                 title: '确认导出实例',
-                area: ['290px', '180px'],
+                area: ['420px', '320px'],
                 shade: 0,
                 offset: 'auto',
                 content: $(`#checkcheck`),
@@ -1316,12 +1317,14 @@ export class CmdbMaintainTableComponent implements OnInit {
     relationshipModuleList: any = [];
     relationshipModule: string = "999999"
     getModuleRalationshipList() {
+        this.checkRela = []
         if (this.tabInfo) {
             let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + this.tabInfo
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
                     this.relationshipModuleList = data.data
                     for(let temp of data.data){
+                        this.checkRela.push({ralationshipModule:temp.ralationshipModule, ralationshipID:temp.ralationshipID, checked: false})
                         if(temp.ralationshipModule == "IP"){
                             this.relationshipModule = temp.ralationshipID
                             this.ralationshipID = temp.ralationshipID
@@ -1348,4 +1351,35 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     }
 
+    
+    // 导出时关系多选
+    allRelaChecked = false;
+    RelaIndeterminate = false;
+    updateAllRelaChecked(): void {
+      this.RelaIndeterminate = false;
+      if (this.allRelaChecked) {
+        this.checkRela.forEach(item => item.checked = true);
+      } else {
+        this.checkRela.forEach(item => item.checked = false);
+      }
+    }
+  
+    updateSingleRelaChecked(list: string[]): void {
+        for(let ch of this.checkRela){
+            if(list.indexOf(ch.ralationshipID) > -1){
+                ch.checked = true
+            }else{
+                ch.checked = false
+            }
+        }
+      if (this.checkRela.every(item => item.checked === false)) {
+        this.allRelaChecked = false;
+        this.RelaIndeterminate = false;
+      } else if (this.checkRela.every(item => item.checked === true)) {
+        this.allRelaChecked = true;
+        this.RelaIndeterminate = false;
+      } else {
+        this.RelaIndeterminate = true;
+      }
+    }
 }

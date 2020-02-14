@@ -336,8 +336,20 @@
 </ng-container>
 <ng-container>
   <div id="checkcheck"
-    style="font-size: 15px;color: gray;text-align: center; line-height: 30px; margin-top: 20px;display: none;">
-    选择导出当前页还是全部实例<br />
-    <input type="checkbox" name="haveRela" title="选择关系" id="checkcheckbox" [(ngModel)]='haveRela' />选择关系
+    style="font-size: 15px;color: gray; line-height: 30px;display: none;padding:10px">
+    <div style="text-align:center">选择导出当前页还是全部实例</div>
+    <!-- <input type="checkbox" name="haveRela" title="选择关系" id="checkcheckbox" [(ngModel)]='haveRela' />选择关系 -->
+
+    <div>
+      <label nz-checkbox [(ngModel)]="allRelaChecked" (ngModelChange)="updateAllRelaChecked()" [nzIndeterminate]="RelaIndeterminate">
+        选择全部关系
+      </label>
+    </div>
+
+    <nz-checkbox-wrapper style="width: 100%;" (nzOnChange)="updateSingleRelaChecked($event)">
+      <div nz-row style="width: 400px;">
+        <div *ngFor='let groupInfo of checkRela' nz-col nzSpan="8"><label nz-checkbox [nzValue]="groupInfo.ralationshipID" [ngModel]="groupInfo.checked">{{groupInfo.ralationshipModule}}</label></div>
+      </div>
+    </nz-checkbox-wrapper>
   </div>
 </ng-container>

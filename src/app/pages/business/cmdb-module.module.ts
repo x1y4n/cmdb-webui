@@ -15,7 +15,7 @@ import { CmdbDropDownModule } from '../../core/dropdown/dropdown.module';
 import { CmdbMultiSelectModule } from '../../core/cmdbmultiselect/cmdb-multiselect.module';
 import { Route, ActivatedRoute } from '@angular/router';
 // import { CmdbModuleInsComponent } from './component/cmdb-module-ins.component'
-
+import { NgZorroAntdModule } from 'ng-zorro-antd';
 
 
 @NgModule({
@@ -29,6 +29,7 @@ import { Route, ActivatedRoute } from '@angular/router';
         FileUploadModule,
         ZorkTopoModule,
         SelTableModule,
+        NgZorroAntdModule,
         CmdbMultiSelectModule
     ],
     exports: [CmdbModuleNavComponent, CmdbModuleComponent],

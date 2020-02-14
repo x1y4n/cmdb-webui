@@ -14,7 +14,7 @@ import { CmdbAuthorityTableComponent } from './component/cmdb-authority-table.co
 import { CmdbInstanceModifyModule } from '../../pages/modifyinstance/cmdb-instance-modify.module'
 import { AutoSelectTableComponent } from './component/auto-select-table.component'
 import { AutoDetailTableComponent } from './component/auto-detail-table.component'
-
+import { NgZorroAntdModule } from 'ng-zorro-antd';
 
 
 @NgModule({
@@ -26,6 +26,7 @@ import { AutoDetailTableComponent } from './component/auto-detail-table.componen
         FileUploadModule,
         ZorkTopoModule,
         MultiselectModule,
+        NgZorroAntdModule,
         CmdbInstanceModifyModule],
     exports: [CmdbTableComponent,
         CmdbAuthorityTableComponent,

@@ -178,7 +178,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //模型CI数据
     moduleInst: Array<any> = []
-    moduleInstance: any = { "pageCount": 1, "currPage": 1, "rowCount": 0, "resultSet": [] }
+    moduleInstance: any = []
     //模型CIName
     moduleInstanceName: Array<any> = []
     //这些没用
@@ -383,6 +383,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     modalList: any[] = [];
     oldModalList: any[] = [];
     ids: any[] = [];
+
+    checkRela:any = [];  // 导出时多选关系
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -2165,6 +2167,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     relashipModuleList: any = {}
     relationshipModule: string = "999999"
     getModuleRalationshipList(moduleid: any, isIP: any) {
+        this.checkRela = []
         if (this.tabInfos) {
             let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + moduleid
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -2172,6 +2175,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     this.relationshipModuleList = data.data;
                     this.relashipModuleList[moduleid] = data.data;
                     for(let temp of data.data){
+                        this.checkRela.push({ralationshipModule:temp.ralationshipModule, ralationshipID:temp.ralationshipID, checked: false})
                         if(isIP && temp.ralationshipModule == "IP"){
                             this.relationshipModule = temp.ralationshipID
                             this.relationID.emit(temp.ralationshipID)
@@ -2362,6 +2366,39 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
 
+        //批量修改CI通过复选框
+        // changeInsByCheck() {
+        //     let curP = this.selectPage
+        //     let curThis = this
+        //     let result: Array<any> = []
+        //     for (let checkbox of this.instanceCheckbox) {
+        //         if (checkbox.select) {
+        //             result.push(checkbox.ID)
+        //         }
+        //     }
+
+        //     if(result.length == 0){
+        //         toastr["error"]("请先勾选实例再修改", "提示：");
+        //         return;
+        //     }
+        //     layer.open({
+        //         type: 1,
+        //         title: '批量修改',
+        //         content: $('#changeModalInstance'),
+        //         area: ['1150px', '650px'],
+        //         shade: 0,
+        //         maxmin: true,
+        //         moveOut: true,
+        //         offset: 'auto',
+        //         cancel: function (index: any) {
+        //             $('#changeModalInstance .cancel-btn').click();
+        //             return false;
+        //         }
+        //     });
+
+        // }
+
+
 
     //导入 1属性 2CI 3入库 4上架 5下架
     importModule(ind: number, flag: boolean, event: any) {
@@ -2538,7 +2575,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         layer.open({
             type: 1,
             title: '确认导出实例',
-            area: ['290px', '180px'],
+            area: ['420px', '320px'],
             shade: 0,
             offset: 'auto',
             content: $(`#checkcheck`),
@@ -3421,5 +3458,36 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.isReferenceAttr = false;
         this.showAsList = false
         // alert("hehe")
+    }
+    
+    // 导出时关系多选
+    allRelaChecked = false;
+    RelaIndeterminate = false;
+    updateAllRelaChecked(): void {
+      this.RelaIndeterminate = false;
+      if (this.allRelaChecked) {
+        this.checkRela.forEach(item => item.checked = true);
+      } else {
+        this.checkRela.forEach(item => item.checked = false);
+      }
+    }
+  
+    updateSingleRelaChecked(list: string[]): void {
+        for(let ch of this.checkRela){
+            if(list.indexOf(ch.ralationshipID) > -1){
+                ch.checked = true
+            }else{
+                ch.checked = false
+            }
+        }
+      if (this.checkRela.every(item => item.checked === false)) {
+        this.allRelaChecked = false;
+        this.RelaIndeterminate = false;
+      } else if (this.checkRela.every(item => item.checked === true)) {
+        this.allRelaChecked = true;
+        this.RelaIndeterminate = false;
+      } else {
+        this.RelaIndeterminate = true;
+      }
     }
 }

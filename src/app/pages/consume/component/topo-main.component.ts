@@ -126,6 +126,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         { name: '综合查询', type: 'comprehensiveSerach' },
         { name: '空白率查询', type: 'blankRateSerach' },
         { name: '登录查询', type: 'loginSearch' },
+        { name: '认领率', type: 'claimRate' },
         // {name:'设备到期时查询',type:'Equipment_expires'},
         // {name:'设备健康状态',type:'Equipment_health_status'},
         // {name:'核对查询',type:'Check_query'}

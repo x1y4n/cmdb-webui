@@ -30,7 +30,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     tabs: Array<any>
     //导航keyword
     keyword: string = ''
-    //到处是否选择关系
+    //导出是否选择关系
     haveRela: boolean = false
 
     //选中第一层分组id
@@ -174,8 +174,25 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         setTimeout(function () {
             that.showDetailInSourceManager = that.CmdbService.initDialog($("#showDetailInSourceManager"), that)
         }, 300)
-    }
 
+    }
+    relationshipModuleList: any = []; // 选中模型的所有关系
+    checkRela:any = [];
+    
+    getModuleRalationshipList() {
+        this.checkRela = []
+        if (this.tabInfos) {
+            let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + this.tabInfos
+            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+                if (data["code"] == "000000") {
+                    this.relationshipModuleList = data.data
+                    for(let temp of data.data){
+                        this.checkRela.push({ralationshipModule:temp.ralationshipModule, ralationshipID:temp.ralationshipID, checked: false})
+                    }
+                }
+            })
+        }
+    }
     //分页
     pageChange(selectPage: any) {
         let curP = this.selectPage
@@ -386,6 +403,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.maintian = '0'
         this.keywords = ''
         this.getAllRow()
+        this.getModuleRalationshipList()
         this.selectCateID = id2
         for (let i in this.tabs) {
             if (this.tabs[i].ParentCategoryID == this.selectParID) {
@@ -898,7 +916,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     ngOnChanges() {
         this.getTree()
         this.getData()
-
     }
 
     isFade: boolean = true
@@ -917,35 +934,11 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     exportList() {
         if (this.curModuleName !== "") {
             var _this = this
-            // swal({
-            //     title: "确认导出实例",
-            //     text: "选择导出当前页还是全部实例",
-            //     type: "warning",
-            //     showCancelButton: true,
-            //     confirmButtonColor: "#DD6B55",
-            //     confirmButtonText: "导出全部",
-            //     cancelButtonText: "导出当前页",
-            //     closeOnConfirm: true,
-            //     closeOnCancel: true
-            // },
-            //     function (isConfirm: any) {
-            //         _this.exportLoading = 1
-            //         if (isConfirm) {
-            //             // swal("正在导出全部实例", "请稍等......", "success") 
-            //             // alert("是" + isConfirm)
-            //             _this.resposeExportInstance("all")
-            //         } else {
-            //             // swal("正在导出当页实例", "请稍等......", "success") 
-            //             // alert("否" + isConfirm)
-            //             _this.resposeExportInstance("sec")
-            //         }
-
-
-            //     });
+            _this.getModuleRalationshipList()
             layer.open({
                 type: 1,
                 title: '确认导出实例',
-                area: ['290px', '180px'],
+                area: ['420px', '320px'],
                 shade: 0,
                 offset: 'auto',
                 content: $(`#checkcheck`),
@@ -1046,6 +1039,36 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         return number == "0";
     }
 
+    // 导出时关系多选
 
+    allRelaChecked = false;
+    RelaIndeterminate = false;
+    updateAllRelaChecked(): void {
+      this.RelaIndeterminate = false;
+      if (this.allRelaChecked) {
+        this.checkRela.forEach(item => item.checked = true);
+      } else {
+        this.checkRela.forEach(item => item.checked = false);
+      }
+    }
+  
+    updateSingleRelaChecked(list: string[]): void {
+        for(let ch of this.checkRela){
+            if(list.indexOf(ch.ralationshipID) > -1){
+                ch.checked = true
+            }else{
+                ch.checked = false
+            }
+        }
+      if (this.checkRela.every(item => item.checked === false)) {
+        this.allRelaChecked = false;
+        this.RelaIndeterminate = false;
+      } else if (this.checkRela.every(item => item.checked === true)) {
+        this.allRelaChecked = true;
+        this.RelaIndeterminate = false;
+      } else {
+        this.RelaIndeterminate = true;
+      }
+    }
 }
 

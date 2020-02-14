@@ -11,10 +11,11 @@ import { CmdbChartModule } from '../../core/chart/cmdb-chart.module';
 import { MultiselectModule } from '../../core/multiselect/multiselect.module';
 import { TimelineModule } from '../../core/timeline/timeline.module';
 import { CmdbModuleModule } from '../../pages/business/cmdb-module.module';
+import { NgZorroAntdModule } from 'ng-zorro-antd';
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, CmdbTableModule, CmdbChartModule, MultiselectModule, TimelineModule,CmdbModuleModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, CmdbTableModule, CmdbChartModule, MultiselectModule, TimelineModule,CmdbModuleModule,NgZorroAntdModule],
     exports: [CmdbStoreComponent],
     declarations: [CmdbStoreComponent],
     providers: [CmdbService],

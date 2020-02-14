@@ -72,7 +72,7 @@ export class reportTableView implements OnInit {
     wait: any;
     kblselect: number = 1;
     loginInfoList: Array<any> = [];
-
+    claimRateList: Array<any> = [];
     @Output()
     back = new EventEmitter<string>();
     comprehensiveArray: Array<any> = [
@@ -139,6 +139,7 @@ export class reportTableView implements OnInit {
         this.getAllModel();
         // 登录时长
         this.getLoginInfo();
+        this.getClaimRate();
     }
     ngAfterViewInit() {
         if (this.type == "Device_in_and_out") {
@@ -167,6 +168,21 @@ export class reportTableView implements OnInit {
             success: function (data: any) {
                 if (data.code == "000000") {
                     self.loginInfoList = data.data;
+                }
+            },
+            dataType: "json"
+        });
+    }
+    getClaimRate() {
+        let self = this;
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "consumeGraph/countClaimRateByAppSystem.do",
+            data: {},
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    self.claimRateList = data.data;
                 }
             },
             dataType: "json"

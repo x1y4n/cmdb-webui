@@ -595,10 +595,10 @@ export class CmdbTopMenuComponent implements OnInit {
   search() {
     let temp = this.keywords.replace(/^\s+|\s+$/gm, "");
     this.keywords = temp;
-    // this.router.navigate(['/main/global-search'], { queryParams: { keywords: this.keywords } })
-    this.router.navigate(["/main/resource-main"], {
-      queryParams: { keywords: this.keywords }
-    });
+    this.router.navigate(['/main/global-search'], { queryParams: { keywords: this.keywords } })
+    // this.router.navigate(["/main/resource-main"], {
+    //   queryParams: { keywords: this.keywords }
+    // });
   }
   //登出
   checkoutlog() {
