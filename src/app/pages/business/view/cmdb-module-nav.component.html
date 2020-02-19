@@ -233,6 +233,19 @@
                                             <div class="input-group-addon input-left4" style="text-align: right;
                                             background-color: inherit;">
                                                 <span style="color:red">*</span>
+                                                <span style="background-color:#0000;border: none; text-align: right;">是否可删除:</span>
+                                            </div>
+                                            <input type="checkbox" name='moduleDel' [(ngModel)]='modelInfo.isDeletable' />
+                                            <!--<span class="span-input" style="display:inline-block;" *ngIf='flag1'>请输入8位内中英文数字和下划线</span>-->
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="input-group" style=" height:  34px">
+                                            <div class="input-group-addon input-left4" style="text-align: right;
+                                            background-color: inherit;">
+                                                <span style="color:red">*</span>
                                                 <span style="background-color:#0000;border: none; text-align: right;">模型图标:</span>
                                             </div>
                                             <!-- <span style="width:20px;height:34px;line-height:34px;float:left">

@@ -178,8 +178,13 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
     relationshipModuleList: any = []; // 选中模型的所有关系
     checkRela:any = [];
-    
+    // 导出时关系多选
+
+    allRelaChecked = false;
+    RelaIndeterminate = false;
     getModuleRalationshipList() {
+        this.allRelaChecked = false
+        this.RelaIndeterminate = false
         this.checkRela = []
         if (this.tabInfos) {
             let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + this.tabInfos
@@ -973,7 +978,13 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         var url = config.webServer + "instance/exportInstance.do";
         let order = this.filterCol && this.filterCol['filter'] || ''
         let orderBy = this.filterCol && this.filterCol['name'] || ''
-        var data ="&moduleID=" + this.tabInfos + "&orderBy=" + orderBy + "&order=" + order + "&advancedSearch=" + this.advancedSearch + "&maintain=" + this.maintian + "&ralationshipID=" + this.ralationshipID;
+        var checkedrela = []
+        for(let ch of _this.checkRela){
+            if(ch.checked){
+                checkedrela.push(ch.ralationshipID)
+            }
+        }
+        var data ="&moduleID=" + this.tabInfos + "&orderBy=" + orderBy + "&order=" + order + "&advancedSearch=" + this.advancedSearch + "&maintain=" + this.maintian + "&ralationshipID=" + this.ralationshipID+ "&relationshipIDs=" + checkedrela;
         if (allOrCurrent !== "all") {
             data += "&pageNum=" + this.selectPage + "&pageSize=18";
         } else {
@@ -984,8 +995,8 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         } else {
             data += "&relaKeyword=" + this.keywords + '&ralationshipID=' + this.ralationshipID;
         }
-        if (_this.haveRela) {
-            data = data + "&needRelationship=" + _this.haveRela
+        if (checkedrela.length > 0) {
+            data = data + "&needRelationship=true" 
         } else {
             data = data + "&needRelationship=";
         }
@@ -1041,8 +1052,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
     // 导出时关系多选
 
-    allRelaChecked = false;
-    RelaIndeterminate = false;
     updateAllRelaChecked(): void {
       this.RelaIndeterminate = false;
       if (this.allRelaChecked) {

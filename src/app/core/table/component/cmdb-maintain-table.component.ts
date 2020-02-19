@@ -173,6 +173,9 @@ export class CmdbMaintainTableComponent implements OnInit {
     ids: any = [];
     wait: any;
     checkRela:any = [];  // 导出时多选关系
+    // 导出时关系多选
+    allRelaChecked = false;
+    RelaIndeterminate = false;
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
 
     }
@@ -755,6 +758,7 @@ export class CmdbMaintainTableComponent implements OnInit {
     //返回
     back() {
         this.data = [];
+        this.checkRela = []
         this.goBack.emit(false)
 
     }
@@ -1194,7 +1198,13 @@ export class CmdbMaintainTableComponent implements OnInit {
     resposeExportInstance(allOrCurrent: string) {
         var _this = this
         var url = config.webServer + "instance/exportInstance.do";
-        var data = "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo + "&orderBy=" + this.cursel + "&order=" + this.order + "&advancedSearch=" + this.advancedSearch;
+        var checkedrela = []
+        for(let ch of _this.checkRela){
+            if(ch.checked){
+                checkedrela.push(ch.ralationshipID)
+            }
+        }
+        var data = "&maintainGroupID=" + this.maintainGroupID + "&moduleID=" + this.tabInfo + "&orderBy=" + this.cursel + "&order=" + this.order + "&advancedSearch=" + this.advancedSearch+ "&relationshipIDs=" + checkedrela;
         if (allOrCurrent !== "all") {
             data += "&pageNum=" + this.selectPage + "&pageSize=" + this.pageLength;
         } else {
@@ -1205,8 +1215,8 @@ export class CmdbMaintainTableComponent implements OnInit {
         } else {
             data += "&relaKeyword=" + this.keywords + '&ralationshipID=' + this.ralationshipID;
         }
-        if (_this.haveRela) {
-            data = data + "&needRelationship=" + _this.haveRela
+        if (checkedrela.length > 0) {
+            data = data + "&needRelationship=true"
         } else {
             data = data + "&needRelationship=";
         }
@@ -1317,11 +1327,13 @@ export class CmdbMaintainTableComponent implements OnInit {
     relationshipModuleList: any = [];
     relationshipModule: string = "999999"
     getModuleRalationshipList() {
-        this.checkRela = []
         if (this.tabInfo) {
             let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + this.tabInfo
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
+                    this.checkRela = []
+                    this.allRelaChecked = false
+                    this.RelaIndeterminate = false
                     this.relationshipModuleList = data.data
                     for(let temp of data.data){
                         this.checkRela.push({ralationshipModule:temp.ralationshipModule, ralationshipID:temp.ralationshipID, checked: false})
@@ -1334,6 +1346,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 }
             })
         }
+        console.log(this.checkRela)
     }
     relationshipName() {
         this.ralationshipID = this.relationshipModule
@@ -1353,8 +1366,6 @@ export class CmdbMaintainTableComponent implements OnInit {
 
     
     // 导出时关系多选
-    allRelaChecked = false;
-    RelaIndeterminate = false;
     updateAllRelaChecked(): void {
       this.RelaIndeterminate = false;
       if (this.allRelaChecked) {

@@ -393,6 +393,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 "createUser": "admin",
                 "categoryID": '',
                 "parentID": 0,
+                "isDeletable": false
             }
         } else if (ind == 2) {
             //编辑
@@ -413,7 +414,8 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                 "moduleName": tab.moduleName.slice(0, index),
                 "moduleID": tab.moduleID,
                 "categoryID": tab.categoryID,
-                "parentID": tab.parentID
+                "parentID": tab.parentID,
+                "isDeletable": tab.isDeletable
             }
             for (let category of this.categorys) {
                 for (let cat of category['Children']) {

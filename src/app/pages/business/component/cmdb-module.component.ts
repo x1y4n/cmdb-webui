@@ -385,6 +385,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     ids: any[] = [];
 
     checkRela:any = [];  // 导出时多选关系
+    // 导出时关系多选
+    allRelaChecked = false;
+    RelaIndeterminate = false;
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -2168,6 +2171,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     relationshipModule: string = "999999"
     getModuleRalationshipList(moduleid: any, isIP: any) {
         this.checkRela = []
+        this.allRelaChecked = false
+        this.RelaIndeterminate = false
         if (this.tabInfos) {
             let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + moduleid
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -2330,7 +2335,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         },
             function (isConfirm: any) {
                 if (isConfirm) {
-                    let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + result
+                    let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + result+ '&isDeletable=false'
                     curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                         if (data['code'] == '000000') {
                             swal("删除CI成功", "", "success");
@@ -2614,6 +2619,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             url = config.webServer + 'instance/exportInstance.do'
             this.tableN = "实例"
         }
+        var checkedrela = []
+        for(let ch of _this.checkRela){
+            if(ch.checked){
+                checkedrela.push(ch.ralationshipID)
+            }
+        }
 
         if (allOrCurrent === "all") {
             data = "&moduleID=" + this.tabInfos
@@ -2625,10 +2636,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         } else {
             data = data + "&relaKeyword=" + this.relaKeyword + '&ralationshipID=' + this.ralationshipID
         }
-        if (_this.haveRela) {
-            data = data + "&needRelationship=" + _this.haveRela
+        if (checkedrela.length > 0) {
+            data = data + "&needRelationship=true"+ "&relationshipIDs=" + checkedrela
         } else {
-            data = data + "&needRelationship=";
+            data = data + "&needRelationship="+ "&relationshipIDs=" + checkedrela;
         }
 
         var xhr = new XMLHttpRequest();
@@ -3461,8 +3472,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
     
     // 导出时关系多选
-    allRelaChecked = false;
-    RelaIndeterminate = false;
+
     updateAllRelaChecked(): void {
       this.RelaIndeterminate = false;
       if (this.allRelaChecked) {
