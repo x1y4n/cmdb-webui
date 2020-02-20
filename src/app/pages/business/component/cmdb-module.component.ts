@@ -388,6 +388,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     // 导出时关系多选
     allRelaChecked = false;
     RelaIndeterminate = false;
+    isDeletable: any = false
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -2322,6 +2323,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             toastr["error"]("请先勾选实例再删除", "提示：");
             return;
         }
+        curThis.getModuleName(curThis.tabInfos)
         swal({
             title: '确定删除选中CI吗？',
             // text: "You will not be able to recover this imaginary file!",
@@ -2335,7 +2337,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         },
             function (isConfirm: any) {
                 if (isConfirm) {
-                    let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + result+ '&isDeletable=false'
+                    let url = 'instance/deleteInstance.do?moduleID=' + curThis.tabInfos + '&instanceID=' + result+ '&isDeletable=' + curThis.isDeletable;
                     curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
                         if (data['code'] == '000000') {
                             swal("删除CI成功", "", "success");
@@ -3345,6 +3347,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
             if (data["code"] == "000000") {
                 this.exlName = data.data.moduleName
+                this.isDeletable = data.data.isDeletable
             } else {
                 // toastr["error"](data['message'], '提示：');
             }
