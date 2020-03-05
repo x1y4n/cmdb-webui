@@ -7,7 +7,8 @@
         <div nz-row style="border-bottom: 1px solid #f0f2f5;">
           <div nz-col [nzSpan]="8" *ngFor="let control of controlArray">
             <nz-form-item nzFlex>
-              <nz-form-label [nzFor]="control.name">{{control.name == '主机名' ? '&#12288;&#12288;&#12288;' + control.name:control.name}}</nz-form-label>
+              <nz-form-label [nzFor]="control.name">
+                {{control.name == '主机名' ? '&#12288;&#12288;&#12288;' + control.name:control.name}}</nz-form-label>
               <nz-form-control>
                 <input nz-input [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
               </nz-form-control>
@@ -18,6 +19,30 @@
           <div nz-col [nzSpan]="24">
             <button nz-button nzType="primary" (click)="search()">查询</button>
             <button nz-button nzType="default" (click)="resetForm()">重置</button>
+            <!-- <div id="upload" style="display: flex;">
+                 ip批量查询:
+                 <input type="text" [value]="selectFileName" style="width: 200px;" readonly="true" />
+
+              <input type="file" id="file" accept=".xls,.xlsx" ng2FileSelect [uploader]="uploader"
+                style="filter:alpha(opacity=0);opacity:0;width: 0;height: 0;"
+                (change)="selectedFileOnChanged($event)" />
+              <input class="btn btn-default" type="button" value="浏览..." (click)="selectFile()" />
+              <input class="btn btn-primary" type="button" value="上传" (click)="uploadFile()"
+                [disabled]="btnUploadIsDisabled" />
+
+            </div> -->
+            <div style="float: left; display: flex;margin-right: 24px;width: 250px;justify-content: space-between;">
+              <nz-upload [(nzFileList)]="fileList" [nzBeforeUpload]="beforeUpload">
+                <button nz-button>
+                  <i class="anticon anticon-upload"></i><span>选择ip文件</span>
+                </button>
+              </nz-upload>
+              <button nz-button [nzType]="'primary'" [nzLoading]="uploading" (click)="handleUpload()"
+                [disabled]="fileList.length == 0">
+                {{ uploading ? '上传中' : '上传' }}
+              </button>
+            </div>
+
           </div>
         </div>
       </form>
@@ -29,17 +54,17 @@
           </button>
         </div>
         <div class="tablepart" style="margin-top: 12px">
-          <nz-table #nzTable nzShowSizeChanger  [nzShowTotal]='totalTemplate'    [nzData]="listOfDisplayData" [nzLoading]="loadingData" [nzPageSize]="10"
-            [nzScroll]="{x:'2500px',y:'450px'}" (nzCurrentPageDataChange)="currentPageDataChange($event)"
-            (nzPageIndexChange)="refreshStatus()"
+          <nz-table #nzTable nzShowSizeChanger [nzShowTotal]='totalTemplate' [nzData]="listOfDisplayData"
+            [nzLoading]="loadingData" [nzPageSize]="10" [nzScroll]="{x:'2500px',y:'450px'}"
+            (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="refreshStatus()"
             (nzPageSizeChange)="refreshStatus()">
             <thead (nzSortChange)="sort($event)" nzSingleSort>
               <tr>
-                <th nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="_allChecked" [nzIndeterminate]="_indeterminate"
-                  (nzCheckedChange)="_checkAll($event)"></th>
+                <th nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="_allChecked"
+                  [nzIndeterminate]="_indeterminate" (nzCheckedChange)="_checkAll($event)"></th>
                 <th nzWidth="150px" nzLeft="60px" nzShowSort nzSortKey="ip">IP</th>
                 <th nzWidth="250px" nzLeft="210px" nzShowSort nzSortKey="主机名">主机名</th>
-                <th nzWidth="150px"  nzShowFilter [nzFilters]="stateList" (nzFilterChange)="filterState($event)">状态</th>
+                <th nzWidth="150px" nzShowFilter [nzFilters]="stateList" (nzFilterChange)="filterState($event)">状态</th>
                 <th nzWidth="200px" nzShowSort nzSortKey="产品序列号">产品序列号</th>
                 <th nzWidth="250px" nzShowSort nzSortKey="机柜编号">机柜编号</th>
                 <th nzWidth="150px" nzShowSort nzSortKey="内部坐标">机柜坐标</th>
@@ -53,10 +78,13 @@
             </thead>
             <tbody>
               <tr *ngFor="let data of nzTable.data" (dblclick)="showDetail(data)">
-                <td nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)"></td>
+                <td nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)">
+                </td>
                 <td nzLeft="60px">{{ data.ip }}</td>
                 <td nzLeft="210px">{{ data['主机名'] }}</td>
-                <td><span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</span></td>
+                <td><span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle"
+                      [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i>
+                    {{ data['状态'] }}</span></td>
                 <td>{{ data['产品序列号'] }}</td>
                 <td>{{ data['机柜编号'] }}</td>
                 <td>{{ data['内部坐标'] }}</td>
@@ -69,15 +97,15 @@
               </tr>
             </tbody>
           </nz-table>
-          <button nz-button nzType="primary"  style="margin-top: -45px;float: left;height: 35px;" (click)="seleceAllPage()"
-            *ngIf="_dataSet.length > 0">
+          <button nz-button nzType="primary" style="margin-top: -45px;float: left;height: 35px;"
+            (click)="seleceAllPage()" *ngIf="_dataSet.length > 0">
             {{isAll ? '取消全选': '全选所有页'}}
           </button>
         </div>
       </div>
     </div>
     <ng-template #totalTemplate>
-    {{searchState.length > 0 ?'在'+ total + '条中找到'+currentTotal+'条':'共'+total+'条'}}
+      {{searchState.length > 0 ?'在'+ total + '条中找到'+currentTotal+'条':'共'+total+'条'}}
     </ng-template>
     <nz-modal [(nzVisible)]="isVisible" nzTitle="'导出设置'" nzOkText="'导出'" nzContent="modalContent"
       (nzOnCancel)="handleCancel($event)" (nzOnOk)="handleOk($event)">
@@ -156,19 +184,19 @@
                       </ng-container>
                     </ng-container>
                     <div class="attr-div">
-                        <span class="attr-span-left ">运维负责人 :</span>
-                        <span [title]='modal.insAttrData["运维负责人"]'
-                          class="attr-span-right">{{modal.insAttrData['运维负责人']}}</span>
+                      <span class="attr-span-left ">运维负责人 :</span>
+                      <span [title]='modal.insAttrData["运维负责人"]'
+                        class="attr-span-right">{{modal.insAttrData['运维负责人']}}</span>
                     </div>
                     <div class="attr-div">
-                        <span class="attr-span-left ">运维负责人联系方式 :</span>
-                        <span [title]='modal.insAttrData["运维负责人联系方式"]'
-                          class="attr-span-right">{{modal.insAttrData['运维负责人联系方式']}}</span>
+                      <span class="attr-span-left ">运维负责人联系方式 :</span>
+                      <span [title]='modal.insAttrData["运维负责人联系方式"]'
+                        class="attr-span-right">{{modal.insAttrData['运维负责人联系方式']}}</span>
                     </div>
                     <div class="attr-div">
-                        <span class="attr-span-left ">交换机端口 :</span>
-                        <span [title]='modal.insAttrData["交换机端口"]'
-                          class="attr-span-right">{{modal.insAttrData['交换机端口']}}</span>
+                      <span class="attr-span-left ">交换机端口 :</span>
+                      <span [title]='modal.insAttrData["交换机端口"]'
+                        class="attr-span-right">{{modal.insAttrData['交换机端口']}}</span>
                     </div>
                   </details>
                 </ng-container>
@@ -213,8 +241,7 @@
                                       style="text-align:center;background-color:#f3f3f3;font-weight: 400;font-size: 12px;height: 26px;border: 1px solid rgb(221, 221, 221); "
                                       *ngFor="let th of rela.thData">{{th.value}}</th>
                                   </tr>
-                                  <tr style="cursor:pointer "
-                                    *ngFor="let ins of rela.instance">
+                                  <tr style="cursor:pointer " *ngFor="let ins of rela.instance">
                                     <td
                                       style="font-size: 12px;height: 26px;border: 1px solid #ddd;padding-left: 6px;padding-right: 6px; "
                                       *ngFor='let th of rela.thData' [title]='ins[th.value]'

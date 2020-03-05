@@ -140,6 +140,7 @@ export class reportTableView implements OnInit {
         // 登录时长
         this.getLoginInfo();
         this.getClaimRate();
+        this.getRemovedMachine()
     }
     ngAfterViewInit() {
         if (this.type == "Device_in_and_out") {
@@ -203,6 +204,37 @@ export class reportTableView implements OnInit {
             success: function (data: any) {
                 if (data.code == "000000") {
                     self.blackSubsys = data.data.resultSet;
+                }
+            },
+            dataType: "json"
+        });
+    }
+
+    // 待下架主机
+    removedmachinekey:any = []
+    removedmachinelist:any = []
+    getRemovedMachine() {
+        // 待下架主机清单
+        let self = this;
+
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "moduleAttributes/getAttributesList.do?moduleID=83",
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    self.removedmachinekey = data.data
+                }
+            },
+            dataType: "json"
+        });
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "consumeGraph/queryPowerOff.do",
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    self.removedmachinelist = data.data
                 }
             },
             dataType: "json"

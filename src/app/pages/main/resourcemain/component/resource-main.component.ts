@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { HttpClient, HttpRequest, HttpResponse } from '@angular/common/http';
+import { NzMessageService, UploadFile } from 'ng-zorro-antd';
 import { Observable } from 'rxjs/Observable';
 import * as FileSaver from 'file-saver';
+// import { FileUploader } from 'ng2-file-upload';
 import { CmdbService } from '../../../../core/service/cmdb-service.service';
 import * as XLSX from 'xlsx';
 import {
@@ -21,7 +24,17 @@ declare var layer: any;
     styleUrls: ['./style.css']
 })
 export class ResourceMainComponent implements OnInit {
-
+    // btnUploadIsDisabled: Boolean; //使上传按钮失效
+    // selectFileName: any = "未选择文件";
+    // uploader: FileUploader = new FileUploader({
+    //     url: config.webServer +'instance/ipBulkQuery.do',
+    //     method: 'POST',
+    //     itemAlias: 'file',
+    //     autoUpload: false,
+    //     allowedFileType: ['xlsx', 'xls'],
+    // });
+    uploading = false;
+    fileList: UploadFile[] = [];
     // 查询关键字
     keyword: string = ''
     validateForm: FormGroup;
@@ -37,6 +50,83 @@ export class ResourceMainComponent implements OnInit {
         { text: '已下架', value: '已下架' }
     ];
     searchState: Array<any> = [];
+    beforeUpload = (file: UploadFile): boolean => {
+        this.fileList.push(file);
+        return false;
+    }
+
+    handleUpload(): void {
+        const formData = new FormData();
+        // tslint:disable-next-line:no-any
+        this.fileList.forEach((file: any) => {
+            formData.append('file', file);
+        });
+        this.uploading = true;
+        var xhr = new XMLHttpRequest();
+        xhr.open('post', config.webServer + 'instance/ipBulkQuery.do', true);
+
+        xhr.setRequestHeader("Content-type", "multipart/form-data");
+        xhr.responseType = "blob"; // 返回类型blob
+        xhr.withCredentials = true;
+        xhr.send(formData)
+
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var blob = xhr.response;
+                var fileName = '实例.xlsx';
+                if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
+                    navigator.msSaveBlob(blob, fileName);
+                } else {
+                    var link = document.createElement("a");
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = fileName;
+                    link.click();
+                    window.URL.revokeObjectURL(link.href);
+                }
+            }
+        };
+
+    }
+    // selectedFileOnChanged(event: any) {
+    //     // 打印文件选择名称
+    //     this.btnUploadIsDisabled = false;
+    //     this.selectFileName = event.target.value.substr(event.target.value.lastIndexOf("\\") + 1);
+    //     console.log(this.selectFileName);
+    // }
+
+    // uploadFile() {
+    //     // 上传
+    //     this.btnUploadIsDisabled = true;
+    //     this.uploader.queue[0].onSuccess = (response, status, headers) => {
+    //         // 上传文件成功
+    //         if (status === 200) {
+    //             // 上传文件后获取服务器返回的数据
+    //             this.btnUploadIsDisabled = false;
+    //             var blob = new Blob([response],{type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8'
+    //         });
+    //             console.log('1',headers)
+    //             var fileName = '实例.xls';
+    //             if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
+    //                 navigator.msSaveBlob(blob, fileName);
+    //             } else {
+    //                 var link = document.createElement("a");
+    //                 link.href = window.URL.createObjectURL(blob);
+    //                 link.download = fileName;
+    //                 link.click();
+    //                 window.URL.revokeObjectURL(link.href);
+    //             }
+    //         } else {
+    //             // 上传文件后获取服务器返回的数据错误
+    //             this.btnUploadIsDisabled = false;
+    //         }
+    //     };
+    //     this.uploader.queue[0].upload(); // 开始上传
+    // }
+    // selectFile() {
+    //     document.getElementById("file").click();
+    // }
+
     filterState(value: string[]): void {
         this.searchState = value;
         this.sortsearch();
@@ -54,7 +144,7 @@ export class ResourceMainComponent implements OnInit {
     }
 
     refreshStatus(): void {
-        if(this.listOfDisplayData.length === 0){
+        if (this.listOfDisplayData.length === 0) {
             this._allChecked = false
             this._indeterminate = false
             return
@@ -97,7 +187,7 @@ export class ResourceMainComponent implements OnInit {
     }
 
 
-    constructor(private fb: FormBuilder, private CmdbService: CmdbService, private route: ActivatedRoute) {
+    constructor(private fb: FormBuilder, private CmdbService: CmdbService, private route: ActivatedRoute, private msg: NzMessageService) {
     }
 
     //页面的高度自适应
@@ -153,8 +243,9 @@ export class ResourceMainComponent implements OnInit {
         }, 10);
         const that = this
         const filterFunc = (item: any) => {
-            return (that.searchState.length ? that.searchState.some(state => item['状态']&&(item['状态'].indexOf(state) !== -1)) : true);};
-        const data = that._dataSet.filter((item: any)=> filterFunc(item));
+            return (that.searchState.length ? that.searchState.some(state => item['状态'] && (item['状态'].indexOf(state) !== -1)) : true);
+        };
+        const data = that._dataSet.filter((item: any) => filterFunc(item));
         if (that.sortName && that.sortValue) {
             setTimeout(() => {
                 let tempsortlist = data.sort((a, b) =>
@@ -405,9 +496,9 @@ export class ResourceMainComponent implements OnInit {
         // this.data = data['data'];
     }
     getStyle(name: string) {
-            return {
-                'max-width': 'fit-content'
-            }
+        return {
+            'max-width': 'fit-content'
+        }
     }
     //获取所有关系分组 带moduleid则只返回关系组下有CI的组
     getAllRelaGroup(moduleID?: string) {

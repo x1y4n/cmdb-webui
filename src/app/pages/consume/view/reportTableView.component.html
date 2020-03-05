@@ -352,9 +352,25 @@
       </tbody>
     </table>
   </div>
-
+  <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='removedMachine'">
+    <table *ngIf="removedmachinekey.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th style="min-width: 100px;text-align: center;" *ngFor="let item of removedmachinekey, let ins=index">{{item.attributesName}}</th>
+        </tr>
+      </thead>
+      <tbody style="height: 500px;overflow-y:auto;">
+        <tr *ngFor="let item1 of removedmachinelist, let ins=index">
+          <td  *ngFor="let item2 of removedmachinekey, let ins=index" style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item2.attributesName=='IP'?item1['ip']:item1[item2.attributesName]}}</a>
+          </td>
+         
+        </tr>
+      </tbody>
+    </table>
+  </div>
   <div class="col-md-12 scroll-style" [style.height.px]="pageHeight*0.8-10" style="overflow-y: scroll;"
-    *ngIf="loadingList=='loadingSuccess' && type!='blankRateSerach' && type!='loginSearch'&& type!='claimRate'">
+    *ngIf="loadingList=='loadingSuccess' && type!='blankRateSerach' && type!='loginSearch'&& type!='claimRate'&& type!='removedMachine'">
 
     <div *ngIf="fixedColumnIndex.length!==0" style="float:left;min-width:100px">
 
@@ -438,6 +454,6 @@
 
 
   </div>
-  <zork-paging *ngIf="type!='blankRateSerach' && type !='loginSearch' && type!='claimRate'" #pages [totalPage]="totalPage" [totalNumber]="totalNumber"
+  <zork-paging *ngIf="type!='blankRateSerach' && type !='loginSearch' && type!='claimRate'&& type!='removedMachine'" #pages [totalPage]="totalPage" [totalNumber]="totalNumber"
     [end]='totalPage' [length]='totalPage' [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
 </div>
