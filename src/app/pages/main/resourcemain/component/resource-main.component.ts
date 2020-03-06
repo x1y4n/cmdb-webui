@@ -65,7 +65,6 @@ export class ResourceMainComponent implements OnInit {
         var xhr = new XMLHttpRequest();
         xhr.open('post', config.webServer + 'instance/ipBulkQuery.do', true);
 
-        xhr.setRequestHeader("Content-type", "multipart/form-data");
         xhr.responseType = "blob"; // 返回类型blob
         xhr.withCredentials = true;
         xhr.send(formData)
