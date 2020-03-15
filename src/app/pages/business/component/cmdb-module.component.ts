@@ -389,6 +389,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     allRelaChecked = false;
     RelaIndeterminate = false;
     isDeletable: any = false
+
+    changeObject:any = {}
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -430,9 +432,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
             }
         })
+        
 
-
-
+        
     }
 
     // 表格名称长度
@@ -2372,40 +2374,20 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             });
     }
 
+    isChangeVisible = false
+    // 批量修改CI
+    changeInsByCheck() {
+        this.isChangeVisible = true
+        this.sinSelectByChange()
+    }
 
-        //批量修改CI通过复选框
-        // changeInsByCheck() {
-        //     let curP = this.selectPage
-        //     let curThis = this
-        //     let result: Array<any> = []
-        //     for (let checkbox of this.instanceCheckbox) {
-        //         if (checkbox.select) {
-        //             result.push(checkbox.ID)
-        //         }
-        //     }
+    handleChangeOk = (e) => {
+        this.isChangeVisible = false;
+    }
 
-        //     if(result.length == 0){
-        //         toastr["error"]("请先勾选实例再修改", "提示：");
-        //         return;
-        //     }
-        //     layer.open({
-        //         type: 1,
-        //         title: '批量修改',
-        //         content: $('#changeModalInstance'),
-        //         area: ['1150px', '650px'],
-        //         shade: 0,
-        //         maxmin: true,
-        //         moveOut: true,
-        //         offset: 'auto',
-        //         cancel: function (index: any) {
-        //             $('#changeModalInstance .cancel-btn').click();
-        //             return false;
-        //         }
-        //     });
-
-        // }
-
-
+    handleChangeCancel = (e) => {
+        this.isChangeVisible = false;
+    }
 
     //导入 1属性 2CI 3入库 4上架 5下架
     importModule(ind: number, flag: boolean, event: any) {
@@ -3503,4 +3485,61 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.RelaIndeterminate = true;
       }
     }
+
+    // 批量修改部分
+    allChecked = false;
+    checkedNumber = 0;
+    displayData: Array<{ name: string; age: number; address: string; checked: boolean }> = [];
+    indeterminate = false;
+    loadingAllData = false;
+    changeList = []
+  
+    currentPageDataChange($event: Array<{ name: string; age: number; address: string; checked: boolean }>): void {
+      this.displayData = $event;
+    }
+  
+    refreshStatus(): void {
+      const allChecked = this.displayData.every(value => value.checked === true);
+      const allUnChecked = this.displayData.every(value => !value.checked);
+      this.allChecked = allChecked;
+      this.indeterminate = (!allChecked) && (!allUnChecked);
+      this.checkedNumber = this.dataSet.filter(value => value.checked).length;
+    }
+  
+    checkAll(value: boolean): void {
+      this.displayData.forEach(data => data.checked = value);
+      this.refreshStatus();
+    }
+
+    //关键字搜索
+    sinSelectByChange() {
+        let self = this;
+
+        setTimeout(() => {
+            if (self.relationshipModule == "999999") {
+                self.getAlldata(1)
+            } else {
+                self.getAlldata(2)
+            }
+        }, 1);
+    }
+    
+    getAlldata(type) {
+        this.loadingAllData = true
+        this.changeList = []
+        let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=999999&pageNum=1'
+        let param = type ==2 ? 'relaKeyword=' + this.relaKeyword + '&ralationshipID=' + this.ralationshipID : 'keyword=' + this.relaKeyword
+        this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+            if (data['code'] == '000000') {
+                if (data.data.resultSet.length == 0) {
+                    toastr["warning"]('无匹配CI信息', "提示：");
+                }
+                this.changeList = data.data.resultSet
+                this.loadingAllData= false
+                this.allChecked = false
+            }
+        })
+    }
+  
 }
+
