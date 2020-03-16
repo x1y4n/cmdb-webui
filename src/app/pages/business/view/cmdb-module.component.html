@@ -1644,7 +1644,11 @@
         <tr>
             <th nzWidth="50px"></th>
             <th nzWidth="150px" *ngFor='let mIName of data' [title]='mIName.attributesName' style="text-align:center;font-size: 14px;">
-                <input nz-input [placeholder]="mIName.attributesName" [(ngModel)]="changeObject[mIName.instanceColumnName]">
+                <nz-select style="width: 100%;" *ngIf="mIName.attributesType == 'OPTION'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
+                  <nz-option *ngFor="let option of allOptionData[mIName.attributesName]" [nzLabel]="option" [nzValue]="option"></nz-option>
+                </nz-select>
+                <input *ngIf="mIName.attributesType != 'OPTION'" nz-input [placeholder]="mIName.attributesName" [(ngModel)]="changeObject[mIName.instanceColumnName]">
+
             </th>
         </tr>
         <tr>

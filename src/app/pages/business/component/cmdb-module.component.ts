@@ -2382,7 +2382,32 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     handleChangeOk = (e) => {
+        let curthis = this
         this.isChangeVisible = false;
+        let tempinstance = JSON.stringify(this.changeObject)
+        let tempinstancelist: any = []
+        for(let ins of this.changeList){
+            if(ins.checked){
+                let tins = {instanceID:ins.ID,Name:ins['名称'],CICode:ins['CICode']}
+                tempinstancelist.push(tins)
+            }
+        }
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "instance/batchInstance.do",
+            data: {moduleID:this.tabInfos,instance:tempinstance,instanceIDs:JSON.stringify(tempinstancelist)},
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    toastr["success"]('批量修改成功', "模型CI");
+                    curthis.sinSelect()
+                } else {
+                    toastr["error"](data['message'], "模型CI");
+                }
+            },
+            dataType: "json"
+        });
+
     }
 
     handleChangeCancel = (e) => {
@@ -3492,7 +3517,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     displayData: Array<{ name: string; age: number; address: string; checked: boolean }> = [];
     indeterminate = false;
     loadingAllData = false;
-    changeList = []
+    changeList:any = []
   
     currentPageDataChange($event: Array<{ name: string; age: number; address: string; checked: boolean }>): void {
       this.displayData = $event;
@@ -3503,7 +3528,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
       const allUnChecked = this.displayData.every(value => !value.checked);
       this.allChecked = allChecked;
       this.indeterminate = (!allChecked) && (!allUnChecked);
-      this.checkedNumber = this.dataSet.filter(value => value.checked).length;
+    //   this.checkedNumber = this.dataSet.filter(value => value.checked).length;
     }
   
     checkAll(value: boolean): void {
