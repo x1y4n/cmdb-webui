@@ -2378,6 +2378,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     // 批量修改CI
     changeInsByCheck() {
         this.isChangeVisible = true
+        this.changeObject = {}
         this.sinSelectByChange()
     }
 

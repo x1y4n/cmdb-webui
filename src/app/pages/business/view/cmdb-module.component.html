@@ -1636,7 +1636,7 @@
       #rowSelectionTable
       [nzData]="changeList"
       [nzLoading]="loadingAllData"
-      [nzScroll]="{x:'2500px', y: '350px' }"
+      [nzScroll]="{x:150*data.length +'px', y: '350px' }"
       (nzCurrentPageDataChange)="currentPageDataChange($event)"
       (nzPageIndexChange)="refreshStatus()"
       (nzPageSizeChange)="refreshStatus()">
@@ -1647,7 +1647,7 @@
                 <nz-select style="width: 100%;" *ngIf="mIName.attributesType == 'OPTION'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
                   <nz-option *ngFor="let option of allOptionData[mIName.attributesName]" [nzLabel]="option" [nzValue]="option"></nz-option>
                 </nz-select>
-                <input *ngIf="mIName.attributesType != 'OPTION'" nz-input [placeholder]="mIName.attributesName" [(ngModel)]="changeObject[mIName.instanceColumnName]">
+                <input *ngIf="mIName.attributesType != 'OPTION'&&mIName.attributesName!='名称'" nz-input [placeholder]="mIName.attributesName" [(ngModel)]="changeObject[mIName.instanceColumnName]">
 
             </th>
         </tr>
