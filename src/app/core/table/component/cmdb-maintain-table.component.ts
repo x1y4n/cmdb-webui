@@ -288,7 +288,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                     this.data = data['data']['resultSet']
                     if (this.data.length > 0) {
                         for (let i in this.data) {
-                            let row: any = {};
+                            let row: any = {ModuleInstanceID: this.data[i]['ModuleInstanceID']};
                             for (let j in this.selName) {
                                 if (this.selName[j] == '标签') {
                                     row[this.selName[j]] = this.data[i]['labelList']
@@ -1170,7 +1170,7 @@ export class CmdbMaintainTableComponent implements OnInit {
                 shade: 0,
                 offset: 'auto',
                 content: $(`#checkcheck`),
-                btn: ['导出全部', '导出当前页'],
+                btn: ['导出全部', '导出当前页','导出所选'],
                 btnAlign: 'c',
                 yes: function () {
                     layer.closeAll();
@@ -1181,6 +1181,11 @@ export class CmdbMaintainTableComponent implements OnInit {
                     layer.closeAll();
                     _this.exportLoading = 1
                     _this.resposeExportInstance("sec")
+                },
+                btn3: function () {
+                    layer.closeAll();
+                    _this.exportLoading = 1
+                    _this.resposeExportInstance("select")
                 },
                 end: function () {
                     $('#checkcheck').css({ display: 'none' })
@@ -1196,6 +1201,16 @@ export class CmdbMaintainTableComponent implements OnInit {
     }
 
     resposeExportInstance(allOrCurrent: string) {
+        let selmtID = []
+        if(allOrCurrent == 'select'){
+            let arr: Array<any> = []
+            for (let datas of this.selectedData) {
+                if (datas.checked) {
+                    arr.push(datas.ModuleInstanceID)
+                }
+            }
+            selmtID = arr
+        }
         var _this = this
         var url = config.webServer + "instance/exportInstance.do";
         var checkedrela = []
@@ -1209,6 +1224,9 @@ export class CmdbMaintainTableComponent implements OnInit {
             data += "&pageNum=" + this.selectPage + "&pageSize=" + this.pageLength;
         } else {
             data += "&pageNum=1&pageSize=999999";
+        }
+        if(allOrCurrent == "select"){
+            data += "&instanceIDs="+ JSON.stringify(selmtID);
         }
         if (this.relationshipModule == "999999") {
             data += "&keyword=" + this.keywords;
