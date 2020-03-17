@@ -947,7 +947,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 shade: 0,
                 offset: 'auto',
                 content: $(`#checkcheck`),
-                btn: ['导出全部', '导出当前页'],
+                btn: ['导出全部', '导出当前页', '导出所选'],
                 btnAlign: 'c',
                 yes: function () {
                     layer.closeAll();
@@ -958,6 +958,11 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                     layer.closeAll();
                     _this.exportLoading = 1
                     _this.resposeExportInstance("sec")
+                },
+                btn3: function () {
+                    layer.closeAll();
+                    _this.exportLoading = 1
+                    _this.resposeExportInstance("select")
                 },
                 end: function () {
                     $('#checkcheck').css({ display: 'none' })
@@ -974,6 +979,16 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     }
 
     resposeExportInstance(allOrCurrent: string) {
+        let selmtID = []
+        if(allOrCurrent == 'select'){
+            let arr: Array<any> = []
+            for (let datas of this.data) {
+                if (datas.select) {
+                    arr.push(datas.ModuleInstanceID)
+                }
+            }
+            selmtID = arr
+        }
         var _this = this
         var url = config.webServer + "instance/exportInstance.do";
         let order = this.filterCol && this.filterCol['filter'] || ''
@@ -989,6 +1004,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             data += "&pageNum=" + this.selectPage + "&pageSize=18";
         } else {
             data += "&pageNum=1&pageSize=999999";
+        }
+        if(allOrCurrent == "select"){
+            data += "&instanceIDs="+ JSON.stringify(selmtID);
         }
         if (this.ralationshipID == 999999) {
             data += "&keyword=" + this.keywords;
