@@ -199,7 +199,7 @@
                         style="width:99%;overflow-x:auto;margin-bottom: 10px;float:left;margin-top:20px;margin-left:-8%;">
                         <table class="table-hover"
                           style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; "
-                          *ngIf="rela.instance.length>0&&rela.instance!=underfined">
+                          *ngIf="rela.instance&&rela.instance.length>0">
                           <tbody>
                             <tr>
                               <th
@@ -243,7 +243,7 @@
                         <div class="scroll-style" style="width:100%;overflow-x:auto;margin-bottom: 24px;">
                           <table class="table-hover"
                             style="border: 1px solid #ddd;margin-left: 10px;margin-top: 12px;margin-bottom:12px; "
-                            *ngIf="rela.instance.length>0&&rela.instance!=underfined">
+                            *ngIf="rela.instance&&rela.instance.length>0">
                             <tbody>
                               <tr>
                                 <th
