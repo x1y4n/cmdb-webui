@@ -50,6 +50,40 @@ export class ResourceMainComponent implements OnInit {
         { text: '已下架', value: '已下架' }
     ];
     searchState: Array<any> = [];
+    isFeedBack =false
+    attributeValueIncorrect = false
+    relationshipIncorrect = false
+    feedbackip:any = ''
+    feedbackinsid:any = ''
+    // 错误反馈
+    feedBackCancel(){
+      this.isFeedBack = false
+    }
+
+    feedBackOk(){
+        let that =this
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "dataFeedback/add.do",
+            data: {attributeValueIncorrect:that.attributeValueIncorrect,relationshipIncorrect:that.relationshipIncorrect,hostIP:that.feedbackip,moduleID:'83',moduleInstanceID:that.feedbackinsid},
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    that.isFeedBack = false
+                    toastr["success"]("错误反馈成功", "提示：");
+                } else {
+                    toastr["warning"](data.message);
+                }
+            },
+            dataType: "json"
+        });
+    }
+    errorFeedBack(ip:any,insid:any){
+        this.feedbackip = ip
+        this.feedbackinsid = insid
+        this.isFeedBack = true
+
+    }
     beforeUpload = (file: UploadFile): any => {
         this.fileList.push(file);
         this.handleUpload()

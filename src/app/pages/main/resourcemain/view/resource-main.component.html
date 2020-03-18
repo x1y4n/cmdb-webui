@@ -151,6 +151,15 @@
         </ul>
       </div>
     </div>
+    <nz-modal  [nzTitle]="modalTitle" [nzContent]="modalContent"  [(nzVisible)]="isFeedBack"  (nzOnCancel)="feedBackCancel()" (nzOnOk)="feedBackOk()">
+      <ng-template #modalTitle>
+        错误反馈
+      </ng-template>
+      <ng-template #modalContent>
+        <label nz-checkbox [(ngModel)]="attributeValueIncorrect">属性错误</label>
+        <label nz-checkbox [(ngModel)]="relationshipIncorrect">关系错误</label>
+      </ng-template>
+    </nz-modal>
 
     <!--弹框展示row细节-->
     <ng-container *ngFor="let modal of modalList">
@@ -165,6 +174,8 @@
                 <span (click)='modal.newModInsFlag=2' [ngClass]="{'selRelaIns':modal.newModInsFlag==2}"
                   style="font-size: 12px;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;height: 35px;">
                   关系信息 </span>
+
+                <button nz-button  nzSize="small"   style="float: right;margin-right: 10px;margin-top:5px;" (click)="errorFeedBack(modal.title,modal.modalId)">错误反馈</button>
               </div>
               <!--基础属性-->
               <div *ngIf='modal.newModInsFlag==1' style=" height: 93%;overflow-y: auto;width: 100% ">
@@ -239,7 +250,7 @@
                       <div class="rela-table">
                         <ng-container *ngFor='let rela of modal.InsRela'>
                           <div style="border-bottom: 1px solid #ccc;"
-                            *ngIf="rela.instance.length>0&&rela.instance!=underfined&&rela.ralationshipModule!='云服务器'">
+                            *ngIf="rela.instance&&rela.instance.length>0&&rela.ralationshipModule!='云服务器'">
                             <span class="rela-spans" style="margin-top:10px;">
                               {{rela.ralationshipTypeName }} {{ rela.ralationshipModule}}:</span>
                             <!--table-->

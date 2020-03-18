@@ -4944,7 +4944,7 @@ a.ant-btn-sm {
   height: 100%;
   width: 100%;
   position: fixed;
-  z-index: 1000;
+  z-index: 99999999;
 }
 .cdk-overlay-backdrop {
   top: 0;
@@ -4956,12 +4956,12 @@ a.ant-btn-sm {
   opacity: 0;
   position: absolute;
   pointer-events: auto;
-  z-index: 1000;
+  z-index: 99999999;
 }
 .cdk-overlay-pane {
   position: absolute;
   pointer-events: auto;
-  z-index: 1000;
+  z-index: 99999999;
 }
 .ant-table-td-right-sticky + .ant-table-td-right-sticky {
   box-shadow: none;
@@ -12406,7 +12406,7 @@ textarea.ant-mention-wrapper .ant-mention-editor {
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1000;
+  z-index: 99999999!important;
   -webkit-overflow-scrolling: touch;
   outline: 0;
 }
@@ -12500,7 +12500,7 @@ textarea.ant-mention-wrapper .ant-mention-editor {
   background-color: #373737;
   background-color: rgba(0, 0, 0, 0.65);
   height: 100%;
-  z-index: 1000;
+  z-index: 99999999!important;
   filter: alpha(opacity=50);
 }
 .ant-modal-mask-hidden {
