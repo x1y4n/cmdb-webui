@@ -50,12 +50,13 @@ export class ResourceMainComponent implements OnInit {
         { text: '已下架', value: '已下架' }
     ];
     searchState: Array<any> = [];
-    beforeUpload = (file: UploadFile): boolean => {
+    beforeUpload = (file: UploadFile): any => {
         this.fileList.push(file);
-        return false;
+        this.handleUpload()
     }
 
     handleUpload(): void {
+        let that = this
         const formData = new FormData();
         // tslint:disable-next-line:no-any
         this.fileList.forEach((file: any) => {
@@ -72,6 +73,7 @@ export class ResourceMainComponent implements OnInit {
 
         xhr.onreadystatechange = function () {
             if (xhr.readyState == 4 && xhr.status == 200) {
+                that.uploading = false
                 var blob = xhr.response;
                 var fileName = '实例.xlsx';
                 if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
@@ -204,6 +206,34 @@ export class ResourceMainComponent implements OnInit {
     total: number = 0
     currentTotal: number = 0
 
+    // 批量查询下载模板
+    downloadFile(){
+        var xhr = new XMLHttpRequest();
+        xhr.open('post', config.webServer + 'instance/ipBulkQueryTemplateDownload.do', true);
+
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhr.responseType = "blob"; // 返回类型blob
+        xhr.withCredentials = true;
+        xhr.send('')
+
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var blob = xhr.response;
+                var fileName = 'ip批量查询模板.xls';
+                if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
+                    navigator.msSaveBlob(blob, fileName);
+                } else {
+                    var link = document.createElement("a");
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = fileName;
+                    link.click();
+                    window.URL.revokeObjectURL(link.href);
+                }
+            }
+        };
+
+    }
     updateAllChecked() {
         this.indeterminate = false;
         if (this.allrelaChecked) {

@@ -10,8 +10,19 @@
               <nz-form-label [nzFor]="control.name">
                 {{control.name == '主机名' ? '&#12288;&#12288;&#12288;' + control.name:control.name}}</nz-form-label>
               <nz-form-control>
-                <input nz-input [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
+                <input style="font-size: 12px;" nz-input [placeholder]="control.name=='IP地址'?'批量时下载模板后上传查询':''" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
               </nz-form-control>
+              <div *ngIf="control.name=='IP地址'" style="margin: 5px 0 0 10px;font-size: 18px;">
+                <nz-tooltip [nzTitle]="'下载模板'">
+               <i nz-tooltip class="anticon anticon-download" (click)="downloadFile()"></i>
+
+              </nz-tooltip>
+                <nz-tooltip [nzTitle]="'上传附件'">
+                  <nz-upload  [nzBeforeUpload]="beforeUpload">
+                      <i style="font-size: 18px;" nz-tooltip class="anticon anticon-upload"></i>
+                  </nz-upload>
+              </nz-tooltip>
+              </div>
             </nz-form-item>
           </div>
         </div>
@@ -31,7 +42,7 @@
                 [disabled]="btnUploadIsDisabled" />
 
             </div> -->
-            <div style="float: left; display: flex;margin-right: 24px;width: 250px;justify-content: space-between;">
+            <!-- <div style="float: left; display: flex;margin-right: 24px;width: 250px;justify-content: space-between;">
               <nz-upload [(nzFileList)]="fileList" [nzBeforeUpload]="beforeUpload">
                 <button nz-button>
                   <i class="anticon anticon-upload"></i><span>选择ip文件</span>
@@ -41,7 +52,7 @@
                 [disabled]="fileList.length == 0">
                 {{ uploading ? '上传中' : '上传' }}
               </button>
-            </div>
+            </div> -->
 
           </div>
         </div>
