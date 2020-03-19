@@ -87,6 +87,7 @@ export class ResourceMainComponent implements OnInit {
     beforeUpload = (file: UploadFile): any => {
         this.fileList.push(file);
         this.handleUpload()
+        return false
     }
 
     handleUpload(): void {
@@ -253,7 +254,7 @@ export class ResourceMainComponent implements OnInit {
         xhr.onreadystatechange = function () {
             if (xhr.readyState == 4 && xhr.status == 200) {
                 var blob = xhr.response;
-                var fileName = 'ip批量查询模板.xls';
+                var fileName = 'ip批量查询模板.xlsx';
                 if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
                     navigator.msSaveBlob(blob, fileName);
                 } else {
