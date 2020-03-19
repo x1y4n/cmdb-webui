@@ -12,11 +12,12 @@ import { reModuleName } from './rename.pipe'
 import { relationTree } from './component/relation-tree.component'
 import { reportTableView} from './component/reportTableView.component';
 import { CmdbChartModule } from '../../core/chart/cmdb-chart.module';
+import { NgZorroAntdModule } from 'ng-zorro-antd';
 
 // import { DragDirective } from './drag.directive';
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, ZorkTopoModule,CmdbChartModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, ZorkTopoModule,CmdbChartModule,NgZorroAntdModule],
     exports: [TopoMainComponent, referRelationshipComponent, relationTree,reportTableView],
     // declarations: [TopoMainComponent, referRelationshipComponent, reModuleName, relationTree, DragDirective],
     declarations: [TopoMainComponent, referRelationshipComponent, reModuleName, relationTree,reportTableView],

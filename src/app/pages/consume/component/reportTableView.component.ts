@@ -91,6 +91,14 @@ export class reportTableView implements OnInit {
     modelRequiredList: Array<any> = ['必填项', '全部'];
     dateTypeList: Array<any> = [];
 
+    // 意见反馈列表
+    opinionListkey = [{label:'反馈id',value:'id'},{label:'反馈内容',value:'feedbackContent'},{label:'反馈人',value:'feedbackPerson'},{label:'反馈截图地址',value:'feedbackPicturePath'},{label:'反馈类型',value:'feedbackType'},{label:'反馈时间',value:'feedbackTime'}]
+    opinionList: Array<any> = [];
+
+    // 错误反馈列表
+    errorListkey = [{label:'反馈id',value:'id'},{label:'主机IP',value:'hostIP'},{label:'实例ID',value:'moduleInstanceID'},{label:'属性错误',value:'attributeValueIncorrect'},{label:'关系错误',value:'relationshipIncorrect'},{label:'反馈时间',value:'feedbackTime'},{label:'反馈人',value:'feedbackPerson'},{label:'处理时间',value:'handleTime'}]
+    errorList: Array<any> = [];
+
     getRequestModel() {
         let self = this;
         $.ajax({
@@ -141,6 +149,8 @@ export class reportTableView implements OnInit {
         this.getLoginInfo();
         this.getClaimRate();
         this.getRemovedMachine()
+        this.getOpinionList()
+        this.getErrorList()
     }
     ngAfterViewInit() {
         if (this.type == "Device_in_and_out") {
@@ -235,6 +245,63 @@ export class reportTableView implements OnInit {
             success: function (data: any) {
                 if (data.code == "000000") {
                     self.removedmachinelist = data.data
+                }
+            },
+            dataType: "json"
+        });
+    }
+    // 预览图片
+    previewImage = '';
+    previewVisible = false;
+    getTrueImageURL(url:any){
+        this.previewImage = config.webServer + url
+        this.previewVisible = true
+    }
+    getOpinionList() {
+        // 意见反馈
+        let self = this;
+
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "usageFeedback/list.do?pageNum=1&&pageSize=99999",
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    self.opinionList = data.data
+                }
+            },
+            dataType: "json"
+        });
+    }
+    getErrorList() {
+        // 错误反馈
+        let self = this;
+
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "dataFeedback/list.do?pageNum=1&&pageSize=99999",
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    self.errorList = data.data
+                }
+            },
+            dataType: "json"
+        });
+    }
+    changeValid(index:number){
+        let self = this;
+        $.ajax({
+            type: "POST",
+            xhrFields: { withCredentials: true },
+            url: config.webServer + "dataFeedback/update.do",
+            data:{id:self.errorList[index].id,valid:self.errorList[index].valid,handled:self.errorList[index].handled},
+            success: function (data: any) {
+                if (data.code == "000000") {
+                    toastr["success"]("处理成功");
+                }else{
+                    toastr["error"]("处理失败");
+                    self.getErrorList()
                 }
             },
             dataType: "json"

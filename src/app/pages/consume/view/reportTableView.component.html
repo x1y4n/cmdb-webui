@@ -369,8 +369,51 @@
       </tbody>
     </table>
   </div>
+  <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='opinionList'">
+    <table *ngIf="opinionListkey.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th style="min-width: 100px;text-align: center;" *ngFor="let item of opinionListkey, let ins=index">{{item.label}}</th>
+        </tr>
+      </thead>
+      <tbody style="height: 500px;overflow-y:auto;">
+        <tr *ngFor="let item1 of opinionList, let ins=index">
+          <td  *ngFor="let item2 of opinionListkey, let ins=index" style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
+            <a *ngIf="item2.value!='feedbackPicturePath'"  href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value]}}</a>
+            <a *ngIf="item2.value=='feedbackPicturePath'" (click)="getTrueImageURL(item1[item2.value])"  href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value]&&item1[item2.value].length >0?'点击查看图片':''}}</a>
+          </td>
+         
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <nz-modal [nzVisible]="previewVisible" [nzContent]="modalContent" [nzFooter]="null" (nzOnCancel)="previewVisible=false">
+    <ng-template #modalContent>
+      <img [src]="previewImage" [ngStyle]="{ 'width': '100%' }" />
+    </ng-template>
+  </nz-modal>
+  <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='errorList'">
+    <table *ngIf="errorListkey.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th style="min-width: 100px;text-align: center;" *ngFor="let item of errorListkey, let ins=index">{{item.label}}</th>
+          <th>是否有效</th>
+          <th>是否已处理</th>
+        </tr>
+      </thead>
+      <tbody style="height: 500px;overflow-y:auto;">
+        <tr *ngFor="let item1 of errorList, let ins=index">
+          <td  *ngFor="let item2 of errorListkey" style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value])}}</a>
+          </td>
+          <td><input type="checkbox" [(ngModel)]="item1['valid']" style="margin-left: 18px;" (change)="changeValid(ins)" /></td>
+          <td><input type="checkbox" [(ngModel)]="item1['handled']" style="margin-left: 18px;" (change)="changeValid(ins)" /></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
   <div class="col-md-12 scroll-style" [style.height.px]="pageHeight*0.8-10" style="overflow-y: scroll;"
-    *ngIf="loadingList=='loadingSuccess' && type!='blankRateSerach' && type!='loginSearch'&& type!='claimRate'&& type!='removedMachine'">
+    *ngIf="loadingList=='loadingSuccess' && type=='Device_in_and_out' && type=='comprehensiveSerach'">
 
     <div *ngIf="fixedColumnIndex.length!==0" style="float:left;min-width:100px">
 
@@ -454,6 +497,6 @@
 
 
   </div>
-  <zork-paging *ngIf="type!='blankRateSerach' && type !='loginSearch' && type!='claimRate'&& type!='removedMachine'" #pages [totalPage]="totalPage" [totalNumber]="totalNumber"
+  <zork-paging *ngIf="type=='Device_in_and_out' && type=='comprehensiveSerach'" #pages [totalPage]="totalPage" [totalNumber]="totalNumber"
     [end]='totalPage' [length]='totalPage' [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
 </div>

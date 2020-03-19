@@ -1643,7 +1643,7 @@
       <thead>
         <tr>
             <th nzWidth="50px"></th>
-            <th nzWidth="150px" *ngFor='let mIName of data' [title]='mIName.attributesName' style="text-align:center;font-size: 14px;">
+            <th [nzWidth]="mIName.attributesName=='名称'?'250px':'150px'" *ngFor='let mIName of data' [title]='mIName.attributesName' style="text-align:center;font-size: 14px;">
                 <nz-select style="width: 100%;" *ngIf="mIName.attributesType == 'OPTION'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
                   <nz-option *ngFor="let option of allOptionData[mIName.attributesName]" [nzLabel]="option" [nzValue]="option"></nz-option>
                 </nz-select>
@@ -1653,7 +1653,7 @@
         </tr>
         <tr>
           <th nzWidth="50px" nzShowCheckbox [(nzChecked)]="allChecked" [nzIndeterminate]="indeterminate" (nzCheckedChange)="checkAll($event)"></th>
-          <th nzWidth="150px" *ngFor='let mIName of data' [title]='mIName.attributesName'  style="text-align:center;font-size: 14px;">
+          <th [nzWidth]="mIName.attributesName=='名称'?'250px':'150px'" *ngFor='let mIName of data' [title]='mIName.attributesName'  style="text-align:center;font-size: 14px;">
           {{mIName.attributesName}} </th>
         </tr>
       </thead>
