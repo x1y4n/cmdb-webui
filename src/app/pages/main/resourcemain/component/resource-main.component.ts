@@ -92,7 +92,6 @@ export class ResourceMainComponent implements OnInit {
     handleUpload(): void {
         let that = this
         const formData = new FormData();
-        // tslint:disable-next-line:no-any
         this.fileList.forEach((file: any) => {
             formData.append('file', file);
         });
