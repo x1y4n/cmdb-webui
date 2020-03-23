@@ -9,6 +9,7 @@ import { forEach } from '@angular/router/src/utils/collection';
 import { resolve } from 'q';
 
 declare var $: any;
+declare var cookie: any;
 declare var config: any;
 declare var toastr: any;
 declare var swal: any;
@@ -127,9 +128,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         { name: '空白率查询', type: 'blankRateSerach' },
         { name: '登录查询', type: 'loginSearch' },
         { name: '认领率', type: 'claimRate' },
-        { name: '待下架主机清单', type: 'removedMachine' },
-        { name: '意见反馈列表', type: 'opinionList' },
-        { name: '错误反馈列表', type: 'errorList' },
+        { name: '待下架主机清单', type: 'removedMachine' }
         // {name:'设备到期时查询',type:'Equipment_expires'},
         // {name:'设备健康状态',type:'Equipment_health_status'},
         // {name:'核对查询',type:'Check_query'}
@@ -158,10 +157,16 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
     ushu6: boolean = true
     pretype: string = "主机"
     dangbanname: string = "----挡板----"
+    isadmin = ''
     constructor(private activatedRoute: ActivatedRoute, private CmdbService: CmdbService) { }
 
 
     ngOnInit() {
+        this.isadmin = new cookie().getCookieValue("isAdmin");
+        if(this.isadmin == '30'){
+            this.ReportViewData.push({ name: '意见反馈列表', type: 'opinionList' })
+            this.ReportViewData.push({ name: '错误反馈列表', type: 'errorList' })
+        }
         this.type = 'small';
         this.currentPage = 1;
         this.endPage = 10;
