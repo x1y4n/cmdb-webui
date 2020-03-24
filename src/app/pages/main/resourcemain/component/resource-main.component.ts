@@ -320,7 +320,16 @@ export class ResourceMainComponent implements OnInit {
                             ? 1
                             : -1
                 );
-                that.listOfDisplayData = tempsortlist
+                let tempsortlist1 = [] // 值为空
+                let tempsortlist2 = []
+                for (let tems of tempsortlist){
+                    if(!tems[that.sortName]){
+                        tempsortlist1.push(tems)
+                    }else{
+                        tempsortlist2.push(tems)
+                    }
+                }
+                that.listOfDisplayData = tempsortlist2.concat(tempsortlist1)
                 that.currentTotal = tempsortlist.length
                 that.loadingData = false
             }, 10);
