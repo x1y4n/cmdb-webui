@@ -225,7 +225,10 @@ export class CmdbTopMenuComponent implements OnInit {
       if (data["code"] == "000000") {
         let datas = data["data"];
 
-        this.total = datas.host.rowCount;
+        that.total = datas.host.rowCount;
+        if(that.isTransferVisible&&that.total == 0){
+          that.isTransferVisible = false
+        }
         // if(data['data']['pc']){
         //     this.pcDatas = data['data']['pc']['resultSet']
         // }
