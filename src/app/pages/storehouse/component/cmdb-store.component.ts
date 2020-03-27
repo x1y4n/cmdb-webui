@@ -961,7 +961,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 },
                 btn3: function () {
                     layer.closeAll();
-                    _this.exportLoading = 1
                     _this.resposeExportInstance("select")
                 },
                 end: function () {
@@ -988,8 +987,13 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 }
             }
             selmtID = arr
+            if(selmtID.length == 0){
+                toastr["warning"]('未选择实例','导出实例');
+                return
+             }
         }
         var _this = this
+        _this.exportLoading = 1
         var url = config.webServer + "instance/exportInstance.do";
         let order = this.filterCol && this.filterCol['filter'] || ''
         let orderBy = this.filterCol && this.filterCol['name'] || ''

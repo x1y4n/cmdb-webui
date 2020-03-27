@@ -317,8 +317,8 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                         }
                     });
                 } else if (curUserFlag && passChangeFlag) {
-                    //当前用户修改密码要重新登陆
-                    swal("保存成功", "请重新登陆", "success");
+                    //当前用户修改密码要重新登录
+                    swal("保存成功", "请重新登录", "success");
                     this.router.navigate(["/", "login"]);
                     return
                 }

@@ -1184,7 +1184,6 @@ export class CmdbMaintainTableComponent implements OnInit {
                 },
                 btn3: function () {
                     layer.closeAll();
-                    _this.exportLoading = 1
                     _this.resposeExportInstance("select")
                 },
                 end: function () {
@@ -1210,8 +1209,13 @@ export class CmdbMaintainTableComponent implements OnInit {
                 }
             }
             selmtID = arr
+            if(selmtID.length == 0){
+                toastr["warning"]('未选择实例','导出实例');
+                return
+             }
         }
         var _this = this
+        _this.exportLoading = 1
         var url = config.webServer + "instance/exportInstance.do";
         var checkedrela = []
         for(let ch of _this.checkRela){

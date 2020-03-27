@@ -85,15 +85,20 @@ export class ResourceMainComponent implements OnInit {
 
     }
     beforeUpload = (file: UploadFile): any => {
-        this.fileList.push(file);
-        this.handleUpload()
+        if(file.name.indexOf('.xlsx')>0){
+            this.fileList.push(file);
+            this.handleUpload()
+        }else{
+            toastr["warning"]("文件格式错误", "提示：");
+        }
         return false
     }
-
+    fileName =''
     handleUpload(): void {
         let that = this
         const formData = new FormData();
         this.fileList.forEach((file: any) => {
+            that.fileName =file.name
             formData.append('file', file);
         });
         this.uploading = true;
@@ -109,7 +114,7 @@ export class ResourceMainComponent implements OnInit {
             if (xhr.readyState == 4 && xhr.status == 200) {
                 that.uploading = false
                 var blob = xhr.response;
-                var fileName = '实例.xlsx';
+                var fileName = that.fileName;
                 if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
                     navigator.msSaveBlob(blob, fileName);
                 } else {

@@ -68,7 +68,7 @@ export class CmdbLoginComponent implements OnInit {
     }
 
     ngOnInit() {
-        //显示上次的登陆信息
+        //显示上次的登录信息
         this.remember = false//new cookie().getCookieValue("remember") == '' ? false : new cookie().getCookieValue("remember");
         this.username = new Base64().decode(new cookie().getCookieValue("loginuser"));
         this.password = new Base64().decode(new cookie().getCookieValue("loginpass"));

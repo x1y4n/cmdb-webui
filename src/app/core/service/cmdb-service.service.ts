@@ -136,15 +136,15 @@ export class CmdbService {
     }
 
 
-    //登陆过期跳转
+    //登录过期跳转
     loginError(data: any) {
         let tempimg = new cookie().getCookieValue("img")
-        if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登陆！"}' || (!tempimg&&window.location.href.indexOf('login')<0)) {
+        if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登录！"}' || (!tempimg&&window.location.href.indexOf('login')<0)) {
             $('.modal-backdrop').remove();
             if (document.querySelector(".ui-loading")) {
                 $(".ui-loading").remove()
             }
-            swal("登陆过期", "请重新登录", "error")
+            swal("登录过期", "请重新登录", "error")
             this.router.navigate(["/", "login"]);
             toastr.clear([toastr]);
             $('.modal-backdrop').style.display = 'none';

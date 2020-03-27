@@ -2608,7 +2608,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             },
             btn3: function () {
                 layer.closeAll();
-                _this.exportLoading = 1
                 _this.resposeExportInstance("select", ind)
             },
             end: function () {
@@ -2632,8 +2631,13 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             }
             selmtID = arr
+            if(selmtID.length == 0){
+                toastr["warning"]('未选择实例','导出实例');
+                return
+             }
         }
         let _this = this;
+        _this.exportLoading = 1
         let url, data;
 
         if (ind == 1) {
