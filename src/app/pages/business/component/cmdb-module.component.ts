@@ -805,9 +805,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //切换tab
     showOrNot(state: number) {
-        let _this = this;
+        let that = this;
         state == 1 ? this.showDatas() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : state == 3 ? (this.curPage = 1, setTimeout(() => {
-            _this.pageComponent.currPage = 1
+            that.pageComponent.currPage = 1
         }, 100), this.showDatas(), this.showData(), this.getmoduleInstance()) : (this.showFloatTip = null, this.showOption = false, this.showReference = false)
         this.show = state
         this.upFile1 = false
@@ -2579,10 +2579,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
 
     exportModule(ind: number) {
-        var _this = this
+        var that = this
         if (ind == 1) {
-            _this.exportLoading = 1
-            _this.resposeExportInstance("all", ind)
+            that.exportLoading = 1
+            that.resposeExportInstance("all", ind)
             return;
         }
         this.getModuleName(this.tabInfos)
@@ -2598,17 +2598,17 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             btnAlign: 'c',
             yes: function () {
                 layer.closeAll();
-                _this.exportLoading = 1
-                _this.resposeExportInstance("all", ind)
+                that.exportLoading = 1
+                that.resposeExportInstance("all", ind)
             },
             btn2: function () {
                 layer.closeAll();
-                _this.exportLoading = 1
-                _this.resposeExportInstance("sec", ind)
+                that.exportLoading = 1
+                that.resposeExportInstance("sec", ind)
             },
             btn3: function () {
                 layer.closeAll();
-                _this.resposeExportInstance("select", ind)
+                that.resposeExportInstance("select", ind)
             },
             end: function () {
                 $('#checkcheck').css({ display: 'none' })
@@ -2636,8 +2636,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 return
              }
         }
-        let _this = this;
-        _this.exportLoading = 1
+        let that = this;
+        that.exportLoading = 1
         let url, data;
 
         if (ind == 1) {
@@ -2649,7 +2649,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             this.tableN = "实例"
         }
         var checkedrela = []
-        for(let ch of _this.checkRela){
+        for(let ch of that.checkRela){
             if(ch.checked){
                 checkedrela.push(ch.ralationshipID)
             }
@@ -2686,7 +2686,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         xhr.onreadystatechange = function () {
             if (xhr.readyState == 4 && xhr.status == 200) {
                 var blob = xhr.response;
-                var fileName = _this.exlName + _this.tableN + '.xls';
+                var fileName = that.exlName + that.tableN + '.xls';
                 if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
                     navigator.msSaveBlob(blob, fileName);
                 } else {
@@ -2702,14 +2702,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 // console.log(xhr.response);
                 // // reader.readAsDataURL(blob);
                 // reader.onload = function (e) {
-                _this.exportLoading = 0;
+                that.exportLoading = 0;
                 if (allOrCurrent == "all") {
                     toastr["success"]('成功导出全部实例', '导出实例');
                 } else {
                     toastr["success"]('成功导出当页实例', '导出实例');
                 }
                 //     var a = document.createElement('a');
-                //     a.download = _this.exlName + _this.tableN + '.xls';
+                //     a.download = that.exlName + that.tableN + '.xls';
                 //     console.log(URL.createObjectURL(blob));
                 //     a.href = URL.createObjectURL(blob);;
                 //     document.getElementsByTagName("body")[0].appendChild(a);
