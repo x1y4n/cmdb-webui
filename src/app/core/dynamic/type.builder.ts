@@ -2,7 +2,7 @@ import { Component,Compiler, ComponentFactory, NgModule, Input, Injectable} from
 import { JitCompiler } from '@angular/compiler';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { JitCompilerFactory } from '@angular/compiler';
+import { JitCompilerFactory } from '@angular/platform-browser-dynamic';
 export interface IHaveDynamicData { 
      entity: any;
 }
@@ -13,7 +13,7 @@ export class DynamicTypeBuilder {
     // protected compiler: JitCompiler
   ) {}
     
-  private compiler: Compiler = new JitCompilerFactory([{useDebug: false, useJit: true}]).createCompiler();
+  private compiler: Compiler = new JitCompilerFactory().createCompiler();
   private _cacheOfFactories: {[templateKey: string]: ComponentFactory<IHaveDynamicData>} = {};
   
   public createComponentFactory(template: string)

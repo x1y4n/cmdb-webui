@@ -1391,9 +1391,9 @@ export class CmdbMaintainTableComponent implements OnInit {
     updateAllRelaChecked(): void {
       this.RelaIndeterminate = false;
       if (this.allRelaChecked) {
-        this.checkRela.forEach(item => item.checked = true);
+        this.checkRela.forEach((item:any) => item.checked = true);
       } else {
-        this.checkRela.forEach(item => item.checked = false);
+        this.checkRela.forEach((item:any) => item.checked = false);
       }
     }
   
@@ -1405,10 +1405,10 @@ export class CmdbMaintainTableComponent implements OnInit {
                 ch.checked = false
             }
         }
-      if (this.checkRela.every(item => item.checked === false)) {
+      if (this.checkRela.every((item:any) => item.checked === false)) {
         this.allRelaChecked = false;
         this.RelaIndeterminate = false;
-      } else if (this.checkRela.every(item => item.checked === true)) {
+      } else if (this.checkRela.every((item:any) => item.checked === true)) {
         this.allRelaChecked = true;
         this.RelaIndeterminate = false;
       } else {

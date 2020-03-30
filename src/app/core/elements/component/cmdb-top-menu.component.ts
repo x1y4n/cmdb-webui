@@ -545,8 +545,8 @@ export class CmdbTopMenuComponent implements OnInit {
       this._indeterminate = false;
       return;
     }
-    const allChecked = this.displayData.every(value => value.checked === true);
-    const allUnChecked = this.displayData.every(value => !value.checked);
+    const allChecked = this.displayData.every((value:any) => value.checked === true);
+    const allUnChecked = this.displayData.every((value:any) => !value.checked);
     this._allChecked = allChecked;
     this._indeterminate = !allChecked && !allUnChecked;
   }
@@ -565,7 +565,7 @@ export class CmdbTopMenuComponent implements OnInit {
     const that = this;
     if (that.sortName && that.sortValue) {
       setTimeout(() => {
-        let tempsortlist = that._dataSet.sort((a, b) =>
+        let tempsortlist = that._dataSet.sort((a:any, b:any) =>
           that.sortValue === "ascend"
             ? a[that.sortName] > b[that.sortName]
               ? 1
@@ -585,7 +585,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }
   }
   _checkAll(value: boolean): void {
-    this.displayData.forEach(data => (data.checked = value));
+    this.displayData.forEach((data:any) => (data.checked = value));
     this.refreshStatus();
   }
 

@@ -316,7 +316,7 @@ export class ResourceMainComponent implements OnInit {
         const data = that._dataSet.filter((item: any) => filterFunc(item));
         if (that.sortName && that.sortValue) {
             setTimeout(() => {
-                let tempsortlist = data.sort((a, b) =>
+                let tempsortlist = data.sort((a:any, b:any) =>
                     that.sortValue === 'ascend'
                         ? a[that.sortName] > b[that.sortName]
                             ? 1
@@ -350,15 +350,15 @@ export class ResourceMainComponent implements OnInit {
         this.isVisible = true;
     }
 
-    handleOk = (e) => {
+    handleOk = (e:any) => {
         this.isVisible = false;
         this.exportLoading = true
     }
 
-    handleCancel = (e) => {
+    handleCancel = (e:any) => {
         this.isVisible = false;
     }
-    getStateColor(state) {
+    getStateColor(state:any) {
         console.log(state)
         if (state == '运行中') {
             return 'green'

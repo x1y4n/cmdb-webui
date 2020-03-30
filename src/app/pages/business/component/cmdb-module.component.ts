@@ -2382,7 +2382,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.changeList = []
     }
 
-    handleChangeOk = (e) => {
+    handleChangeOk = (e:any) => {
         let curthis = this
         this.isChangeVisible = false;
         let tempinstance = JSON.stringify(this.changeObject)
@@ -2411,7 +2411,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     }
 
-    handleChangeCancel = (e) => {
+    handleChangeCancel = (e:any) => {
         this.isChangeVisible = false;
     }
 
@@ -3509,9 +3509,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     updateAllRelaChecked(): void {
       this.RelaIndeterminate = false;
       if (this.allRelaChecked) {
-        this.checkRela.forEach(item => item.checked = true);
+        this.checkRela.forEach((item:any) => item.checked = true);
       } else {
-        this.checkRela.forEach(item => item.checked = false);
+        this.checkRela.forEach((item:any) => item.checked = false);
       }
     }
   
@@ -3523,10 +3523,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 ch.checked = false
             }
         }
-      if (this.checkRela.every(item => item.checked === false)) {
+      if (this.checkRela.every((item:any) => item.checked === false)) {
         this.allRelaChecked = false;
         this.RelaIndeterminate = false;
-      } else if (this.checkRela.every(item => item.checked === true)) {
+      } else if (this.checkRela.every((item:any) => item.checked === true)) {
         this.allRelaChecked = true;
         this.RelaIndeterminate = false;
       } else {
@@ -3572,7 +3572,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }, 1);
     }
     
-    getAlldata(type) {
+    getAlldata(type:any) {
         this.loadingAllData = true
         this.changeList = []
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=999999&pageNum=1'
