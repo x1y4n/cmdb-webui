@@ -25,3 +25,4 @@ src/app/**/*.metadata.json
 
 /node_modules/*
 .gitignore
+cmdb-webui
