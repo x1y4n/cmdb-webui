@@ -79,6 +79,8 @@ export class ResourceMainComponent implements OnInit {
         });
     }
     errorFeedBack(ip:any,insid:any){
+        this.attributeValueIncorrect = false
+        this.relationshipIncorrect = false
         this.feedbackip = ip
         this.feedbackinsid = insid
         this.isFeedBack = true

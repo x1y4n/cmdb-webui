@@ -1612,13 +1612,12 @@
         <form>
           <div class="input-group input-group-sm" style="width: 90%;margin-left: 15px;">
             <select style="width:30%;height:32px;border-radius: 15px 0 0 15px!important;"
-              class="form-control input-inline" name="relationshipModule" [(ngModel)]="relationshipModule"
-              (change)="relationshipName()">
+              class="form-control input-inline" name="relationshipModule2" [(ngModel)]="relationshipModule2">
               <option value="999999">属性</option>
               <option [value]="item.ralationshipID" *ngFor="let item of relationshipModuleList">
                 {{item.ralationshipModule}}</option>
             </select>
-            <input name="relaKeyword" [(ngModel)]='relaKeyword' type="text" class="form-control input-circle-left"
+            <input name="relaKeyword2" [(ngModel)]='relaKeyword2' type="text" class="form-control input-circle-left"
               (keyup.enter)='sinSelectByChange()' style="background-color:#ffffff;color:#a2a2a2;    
                               width: 50%;
                               border-radius: 0!important;
@@ -1647,8 +1646,10 @@
                 <nz-select style="width: 100%;" *ngIf="mIName.attributesType == 'OPTION'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
                   <nz-option *ngFor="let option of allOptionData[mIName.attributesName]" [nzLabel]="option" [nzValue]="option"></nz-option>
                 </nz-select>
-                <input *ngIf="mIName.attributesType != 'OPTION'&&mIName.attributesName!='名称'" nz-input [placeholder]="mIName.attributesName" [(ngModel)]="changeObject[mIName.instanceColumnName]">
-
+                <nz-select style="width: 100%;" *ngIf="mIName.attributesType == 'REFERENCE'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
+                  <nz-option *ngFor="let option of insRefData[mIName.instanceColumnName]" [nzLabel]="option.Name" [nzValue]="option.ID"></nz-option>
+                </nz-select>
+                <input *ngIf="mIName.attributesType != 'OPTION'&&mIName.attributesType != 'REFERENCE'&&mIName.attributesName!='名称'" nz-input [placeholder]="mIName.attributesName" [(ngModel)]="changeObject[mIName.instanceColumnName]">
             </th>
         </tr>
         <tr>

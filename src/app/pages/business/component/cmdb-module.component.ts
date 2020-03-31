@@ -297,7 +297,11 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //CI引用数据
     insRefData: any = {}
 
-
+    // CI搜索框
+    relationshipModuleList: any = [];
+    relashipModuleList: any = {}
+    relationshipModule: string = "999999"
+    relationshipModule2: string = "999999"
 
     //CI引用的最终数据
     selRef: any = {}
@@ -310,6 +314,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     keyChange: EventEmitter<any> = new EventEmitter<any>()
     //关键字搜索
     relaKeyword: string = ''
+    relaKeyword2: string = ''
 
     ralationshipID: string = ''
     @Output()
@@ -2169,9 +2174,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }
     }
 
-    relationshipModuleList: any = [];
-    relashipModuleList: any = {}
-    relationshipModule: string = "999999"
     getModuleRalationshipList(moduleid: any, isIP: any) {
         this.checkRela = []
         this.allRelaChecked = false
@@ -2378,13 +2380,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     // 批量修改CI
     changeInsByCheck() {
         this.isChangeVisible = true
+        this.loadingAllData = false
+        this.relationshipModule2 ="999999"
+        this.relaKeyword2 = ""
         this.changeObject = {}
         this.changeList = []
     }
 
     handleChangeOk = (e:any) => {
         let curthis = this
-        this.isChangeVisible = false;
         let tempinstance = JSON.stringify(this.changeObject)
         let tempinstancelist: any = []
         for(let ins of this.changeList){
@@ -2392,6 +2396,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 let tins = {instanceID:ins.ID,Name:ins['名称'],CICode:ins['CICode']}
                 tempinstancelist.push(tins)
             }
+        }
+        if(tempinstancelist.length == 0){
+            toastr["error"]("未选择实例", "模型CI");
+            return
+        }
+        if(tempinstance == "{}"){
+            toastr["error"]("未填写修改内容", "模型CI");
+            return
         }
         $.ajax({
             type: "POST",
@@ -2401,6 +2413,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             success: function (data: any) {
                 if (data.code == "000000") {
                     toastr["success"]('批量修改成功', "模型CI");
+                    curthis.isChangeVisible = false;
                     curthis.sinSelect()
                 } else {
                     toastr["error"](data['message'], "模型CI");
@@ -2586,7 +2599,9 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             return;
         }
         this.getModuleName(this.tabInfos)
-
+        that.checkRela.forEach((item:any) => item.checked = false);
+        that.allRelaChecked = false
+        that.RelaIndeterminate = false
         layer.open({
             type: 1,
             title: '确认导出实例',
@@ -3564,7 +3579,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let self = this;
 
         setTimeout(() => {
-            if (self.relationshipModule == "999999") {
+            if (self.relationshipModule2 == "999999") {
                 self.getAlldata(1)
             } else {
                 self.getAlldata(2)
@@ -3576,7 +3591,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.loadingAllData = true
         this.changeList = []
         let url = 'instance/queryInstance.do?moduleID=' + this.tabInfos + '&pageSize=999999&pageNum=1'
-        let param = type ==2 ? 'relaKeyword=' + this.relaKeyword + '&ralationshipID=' + this.ralationshipID : 'keyword=' + this.relaKeyword
+        let param = type ==2 ? 'relaKeyword=' + this.relaKeyword2 + '&ralationshipID=' + this.relationshipModule2 : 'keyword=' + this.relaKeyword2
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 if (data.data.resultSet.length == 0) {

@@ -301,8 +301,8 @@ export class reportTableView implements OnInit {
                     toastr["success"]("处理成功");
                 }else{
                     toastr["error"]("处理失败");
-                    self.getErrorList()
                 }
+                self.getErrorList()
             },
             dataType: "json"
         });

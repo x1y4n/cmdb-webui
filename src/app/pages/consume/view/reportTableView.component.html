@@ -378,8 +378,8 @@
       </thead>
       <tbody style="height: 500px;overflow-y:auto;">
         <tr *ngFor="let item1 of opinionList, let ins=index">
-          <td  *ngFor="let item2 of opinionListkey, let ins=index" style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
-            <a *ngIf="item2.value!='feedbackPicturePath'"  href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value]}}</a>
+          <td  *ngFor="let item2 of opinionListkey, let ins=index" [title]="item1[item2.value]" style="white-space:nowrap;height:29px;max-width: 150px;min-width: 100px;text-align: center;">
+            <a *ngIf="item2.value!='feedbackPicturePath'"  href="javascript:;" style="display:block;height:17px;line-height:17px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">&nbsp;{{item1[item2.value]}}</a>
             <a *ngIf="item2.value=='feedbackPicturePath'" (click)="getTrueImageURL(item1[item2.value])"  href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value]&&item1[item2.value].length >0?'点击查看图片':''}}</a>
           </td>
          

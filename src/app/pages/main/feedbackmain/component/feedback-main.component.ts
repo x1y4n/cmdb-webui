@@ -79,6 +79,9 @@ export class FeedbackMainComponent implements OnInit {
             if (xhr.readyState == 4 && xhr.status == 200) {
                 that.uploading = false
                 toastr["success"]("提交成功", "提示：");
+                that.tip = ""
+                that.selectedType = "数据类"
+                that.fileList = []
             }
         };
 

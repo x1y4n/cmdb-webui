@@ -1163,6 +1163,9 @@ export class CmdbMaintainTableComponent implements OnInit {
     exportInstance() {
         if (this.exlName !== "") {
             var _this = this
+            _this.checkRela.forEach((item:any) => item.checked = false);
+            _this.allRelaChecked = false
+            _this.RelaIndeterminate = false
             layer.open({
                 type: 1,
                 title: '确认导出实例',

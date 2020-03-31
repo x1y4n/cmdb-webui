@@ -940,6 +940,9 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         if (this.curModuleName !== "") {
             var _this = this
             _this.getModuleRalationshipList()
+            _this.checkRela.forEach((item:any) => item.checked = false);
+            _this.allRelaChecked = false
+            _this.RelaIndeterminate = false
             layer.open({
                 type: 1,
                 title: '确认导出实例',
