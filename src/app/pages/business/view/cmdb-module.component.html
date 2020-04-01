@@ -1643,13 +1643,13 @@
         <tr>
             <th nzWidth="50px"></th>
             <th [nzWidth]="mIName.attributesName=='名称'?'250px':'150px'" *ngFor='let mIName of data' [title]='mIName.attributesName' style="text-align:center;font-size: 14px;">
-                <nz-select style="width: 100%;" *ngIf="mIName.attributesType == 'OPTION'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
-                  <nz-option *ngFor="let option of allOptionData[mIName.attributesName]" [nzLabel]="option" [nzValue]="option"></nz-option>
+                <nz-select style="width: 100%;max-width: 112px;" *ngIf="mIName.attributesType == 'OPTION'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
+                  <nz-option  *ngFor="let option of allOptionData[mIName.attributesName]" [nzLabel]="option" [nzValue]="option"></nz-option>
                 </nz-select>
-                <nz-select style="width: 100%;" *ngIf="mIName.attributesType == 'REFERENCE'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
-                  <nz-option *ngFor="let option of insRefData[mIName.instanceColumnName]" [nzLabel]="option.Name" [nzValue]="option.ID"></nz-option>
+                <nz-select style="width: 100%;max-width: 112px;" *ngIf="mIName.attributesType == 'REFERENCE'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
+                  <nz-option  *ngFor="let option of insRefData[mIName.instanceColumnName]" [nzLabel]="option.Name" [nzValue]="option.ID"></nz-option>
                 </nz-select>
-                <input *ngIf="mIName.attributesType != 'OPTION'&&mIName.attributesType != 'REFERENCE'&&mIName.attributesName!='名称'" nz-input [placeholder]="mIName.attributesName" [(ngModel)]="changeObject[mIName.instanceColumnName]">
+                <input *ngIf="mIName.attributesType != 'OPTION'&&mIName.attributesType != 'REFERENCE'&&mIName.attributesName!='名称'&&mIName.attributesName!='IP'" nz-input [placeholder]="mIName.attributesName" [(ngModel)]="changeObject[mIName.instanceColumnName]">
             </th>
         </tr>
         <tr>
