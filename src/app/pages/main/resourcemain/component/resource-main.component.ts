@@ -87,6 +87,7 @@ export class ResourceMainComponent implements OnInit {
 
     }
     beforeUpload = (file: UploadFile): any => {
+        this.fileList =[]
         if(file.name.indexOf('.xlsx')>0){
             this.fileList.push(file);
             this.handleUpload()
@@ -117,6 +118,7 @@ export class ResourceMainComponent implements OnInit {
                 that.uploading = false
                 var blob = xhr.response;
                 var fileName = that.fileName;
+                that.fileList =[]
                 if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
                     navigator.msSaveBlob(blob, fileName);
                 } else {
