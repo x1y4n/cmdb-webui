@@ -6,13 +6,13 @@ import {
   EventEmitter,
   Output,
   Renderer,
-  ComponentFactoryResolver
+  ComponentFactoryResolver,
 } from "@angular/core";
 import {
   Route,
   ActivatedRoute,
   Router,
-  NavigationStart
+  NavigationStart,
 } from "@angular/router";
 import { CmdbService } from "../../service/cmdb-service.service";
 
@@ -29,7 +29,7 @@ declare let swal: any;
 @Component({
   selector: "cmdb-top-menu",
   templateUrl: "./../view/cmdb-top-menu.component.html",
-  styleUrls: ["./style.css"]
+  styleUrls: ["./style.css"],
 })
 export class CmdbTopMenuComponent implements OnInit {
   userImg: string;
@@ -39,7 +39,6 @@ export class CmdbTopMenuComponent implements OnInit {
   userID: string;
 
   webSocket: WebSocket;
-  total: number;
 
   oldpassword: string = "";
   newpassword: string = "";
@@ -104,15 +103,25 @@ export class CmdbTopMenuComponent implements OnInit {
 
   currentSite: string = this.CmdbService.currentSite;
   // 认领移交部分
+  total: number;
   _allChecked = false;
   _dataSet: any = [];
   _indeterminate = false;
   listOfDisplayData: any = [];
   loadingData = false;
   displayData: any = [];
-  isAll: boolean = false;
   selectedPerson: any = "";
   selectedGroup: any = "";
+
+  // 消息订阅部分
+  newVisible = false;
+  total2: number;
+  listOfDisplayData2: any = [];
+  loadingData2 = false;
+  displayData2: any = [];
+  _allChecked2 = false;
+  _indeterminate2 = false;
+  _dataSet2: any = [];
 
   constructor(
     private router: Router,
@@ -123,7 +132,7 @@ export class CmdbTopMenuComponent implements OnInit {
 
   ngOnInit() {
     this.router.events
-      .filter(event => event instanceof NavigationStart)
+      .filter((event) => event instanceof NavigationStart)
       .subscribe((res: any) => {
         if (res.url.indexOf("/main/resource-main?keywords") == -1) {
           this.keywords = "";
@@ -147,7 +156,7 @@ export class CmdbTopMenuComponent implements OnInit {
       showEasing: "swing",
       hideEasing: "linear",
       showMethod: "fadeIn",
-      hideMethod: "fadeOut"
+      hideMethod: "fadeOut",
     };
 
     this.userName = this.CmdbService.getUserName(); //loginname
@@ -155,11 +164,11 @@ export class CmdbTopMenuComponent implements OnInit {
     this.userImg = config.webServer + this.CmdbService.getUserImg();
     this.userTrueName = this.CmdbService.getUserTrueName(); //username
     this.userID = this.CmdbService.getUserID();
-    this.CmdbService.getSize().subscribe(size => {
+    this.CmdbService.getSize().subscribe((size) => {
       this.flag == 1 ? (this.flag = 2) : (this.flag = 1);
     });
 
-    this.CmdbService.getUser().subscribe(user => {
+    this.CmdbService.getUser().subscribe((user) => {
       this.userName = this.CmdbService.getUserName();
       this.userImg = config.webServer + this.CmdbService.getUserImg();
     });
@@ -181,10 +190,10 @@ export class CmdbTopMenuComponent implements OnInit {
         config.webSocketServer + this.url + this.userID
       );
     }
-    this.webSocket.onopen = function() {
+    this.webSocket.onopen = function () {
       console.log("打开连接");
     };
-    this.webSocket.onclose = function() {
+    this.webSocket.onclose = function () {
       console.log("关闭连接");
     };
   }
@@ -200,7 +209,7 @@ export class CmdbTopMenuComponent implements OnInit {
   getSearchBoxWidth() {
     let _this = this;
     this.searchBoxWidth = document.body.offsetWidth - 850 + "px";
-    window.addEventListener("resize", function() {
+    window.addEventListener("resize", function () {
       if (document.body) {
         let screenWidth = document.body.offsetWidth;
         _this.searchBoxWidth = screenWidth - 850 + "px";
@@ -221,13 +230,13 @@ export class CmdbTopMenuComponent implements OnInit {
   getTable() {
     const that = this;
     let url = "warehouse/oneShouldClaim.do?";
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
         let datas = data["data"];
 
         that.total = datas.host.rowCount;
-        if(that.isTransferVisible&&that.total == 0){
-          that.isTransferVisible = false
+        if (that.isTransferVisible && that.total == 0) {
+          that.isTransferVisible = false;
         }
         // if(data['data']['pc']){
         //     this.pcDatas = data['data']['pc']['resultSet']
@@ -238,7 +247,6 @@ export class CmdbTopMenuComponent implements OnInit {
         that.loadingData = false;
         that._allChecked = false;
         that._indeterminate = false;
-        that.isAll = false;
       } else {
       }
     });
@@ -318,7 +326,7 @@ export class CmdbTopMenuComponent implements OnInit {
       // $('#shareModal').modal('show')
       // this.showChangeLabelDiv = index;
       let url2 = "maintainGroupMember/getMaintainGroup.do";
-      this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
+      this.CmdbService.getDataByFullUrl(url2).subscribe((data) => {
         if (data["code"] == "000000") {
           this.mainMGroup = data["data"];
           this.searchMGroup = data["data"];
@@ -331,7 +339,7 @@ export class CmdbTopMenuComponent implements OnInit {
       // 移交
       let url =
         "warehouse/getWarehouseInstance.do?moduleID=88&maintain=0&pageNum=1&pageSize=999999";
-      this.CmdbService.postDataByFullUrl(url, "").subscribe(data => {
+      this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
         if (data["code"] == "000000") {
           this.allPersonList = data["data"]["resultSet"];
         } else {
@@ -344,6 +352,176 @@ export class CmdbTopMenuComponent implements OnInit {
   showModal() {
     // $('#shareModal').modal('show')
     this.isTransferVisible = true;
+  }
+
+  // 消息订阅
+  ordername = ""
+  sysname =""
+  isNewsedit = false
+  newseidtid = ''
+  newNews() {
+    this.newVisible = true;
+    this.isNewsedit = false
+  }
+  saveNews() {
+    let that =this
+    let tList = []
+    for(let i of that.currentList){
+      let ChangeTypeList = []
+      if(i.isNew){ChangeTypeList.push('新增')}
+      if(i.isChange){ChangeTypeList.push('修改')}
+      if(i.isDel){ChangeTypeList.push('删除')}
+      if(!i.options){
+        toastr["error"]("模型不能为空", "消息订阅：");
+        return
+      }
+      tList.push({'ID':i.id,'ModuleID':i.options[2],'ChangeType': ChangeTypeList.toString()})
+    }
+    // 保存消息订阅
+    let url = "" 
+    if(!that.isNewsedit){
+      url ="subscriptionMessage/insertMessage.do?Name="+that.ordername+'&SystemName='+that.sysname +'&ModuleID_ChangeTypes='+JSON.stringify(tList);
+    }else{
+      url ="subscriptionMessage/updateMessage.do?ID="+that.newseidtid+"&Name="+that.ordername+'&SystemName='+that.sysname +'&ID_ModuleID_ChangeTypes='+JSON.stringify(tList);
+    }
+  this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
+    if (data["code"] == "000000") {
+      that.handleNewCancel()
+      toastr["success"]("保存成功", "消息订阅：");
+      that.getMessageList()
+    } else {
+      swal("获取支持人员失败", data.message, "error");
+    }
+  });
+  }
+  handleNewCancel() {
+    this.newVisible = false;
+    this.ordername = ""
+    this.sysname = ""
+    this.currentList = []
+  }
+
+  treeOptions: any[] | null = null; // 模型树
+  treeOptionsPath: Object = {}; // 模型树
+  currentList: any[] = [];
+  // 添加 消息订阅
+  addModules() {
+    this.currentList.push({
+      id:'',
+      options: null,
+      isNew: false,
+      isChange: false,
+      isDel: false,
+    });
+  }
+  deleteRow(index: any) {
+    this.currentList.splice(index, 1);
+  }
+  deleteNews(id: any) {
+    let that = this;
+    let url = "subscriptionMessage/deleteMessage.do?ID=" + id;
+    this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
+      if (data["code"] == "000000") {
+        toastr["success"]("删除成功", "消息订阅：");
+        that.getMessageList();
+      } else {
+        swal("删除消息订阅失败", data.message, "error");
+      }
+    });
+  }
+  getMessageList() {
+    let that = this;
+
+    let url = "subscriptionMessage/getSubscriptionList.do";
+    this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
+      if (data["code"] == "000000") {
+        that._dataSet2 = data["data"];
+        that.listOfDisplayData2 = data["data"];
+        that.total2 = data["data"].length;
+        that.loadingData2 = false;
+        that._allChecked2 = false;
+        that._indeterminate2 = false;
+      } else {
+        swal("获取消息订阅列表失败", data.message, "error");
+      }
+    });
+  }
+  onOptionsChanges(values: any,index:any): void {
+    for(let tempi in this.currentList){
+      if(JSON.stringify(this.currentList[tempi].options) == JSON.stringify(values)&&tempi!=index){
+        toastr["error"]("模型重复", "消息订阅：");
+        setTimeout(() => {
+          this.currentList[index].options = null
+        }, 10);
+       
+        return
+      }
+    }
+  }
+  
+  // 编辑消息订阅
+  changeNews(temp:any){
+    let that = this;
+    let url = "subscriptionMessage/getSubscriptionMessageList.do?ID="+temp.id;
+    this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
+      if (data["code"] == "000000") {
+        that.isNewsedit = true
+        that.newseidtid = temp.id
+        that.newVisible = true
+        that.ordername = temp.name;
+        that.sysname = temp.systemName
+        for(let temp of data['data']){
+           that.currentList.push({'id':temp.id,'options':that.treeOptionsPath[temp.moduleID],'isNew':temp.changeType.indexOf('新增') > -1,'isChange':temp.changeType.indexOf('修改') > -1,'isDel':temp.changeType.indexOf('删除') > -1})
+        }
+      } else {
+        swal("获取消息订阅信息失败", data.message, "error");
+      }
+    });
+    
+
+  }
+  // 新建消息订阅
+  showNewsModal() {
+    let that = this;
+    let tempOptions = [];
+    that.isNewsVisible = true;
+    that.isNewsedit = false
+    that.loadingData2 = true;
+    that.getMessageList();
+    let url2 = "module/getModuleLsit.do";
+    this.CmdbService.postDataByFullUrl(url2, "").subscribe((data) => {
+      if (data["code"] == "000000") {
+        tempOptions = data["data"];
+        for (let t of tempOptions) {
+          t.label = t.ParentCategoryName.substring(0,t.ParentCategoryName.indexOf("("));
+          t.value = t.ParentCategoryID;
+          if (t.Children && t.Children.length > 0) {
+            for (let c1 of t.Children) {
+              c1.label = c1.CategoryName.substring(0,c1.CategoryName.indexOf("("));
+              c1.value = c1.CategoryID;
+              if (c1.Children && c1.Children.length > 0) {
+                for (let c2 of c1.Children) {
+                  let temppath =[]
+                  temppath.push(t.ParentCategoryID)
+                  temppath.push(c1.CategoryID)
+                  temppath.push(c2.moduleID)
+                  c2.label = c2.moduleName.substring(0,c2.moduleName.indexOf("("));
+                  c2.value = c2.moduleID;
+                  c2.isLeaf = true;
+                  that.treeOptionsPath[c2.moduleID] = temppath
+
+                }
+                c1.children = c1.Children;
+              }
+            }
+            t.children = t.Children;
+          }
+        }
+        that.treeOptions = tempOptions;
+      } else {
+        swal("获取模型列表失败", data.message, "error");
+      }
+    });
   }
 
   ready() {
@@ -386,7 +564,7 @@ export class CmdbTopMenuComponent implements OnInit {
     this.anyPcSelect.emit(false);
   }
   searchMaintainGroup() {
-    this.searchMGroup = this.mainMGroup.filter(item => {
+    this.searchMGroup = this.mainMGroup.filter((item) => {
       return item.groupName.indexOf(this.maintainKey) > -1;
     });
   }
@@ -411,7 +589,7 @@ export class CmdbTopMenuComponent implements OnInit {
     this.showChangeLabelDiv = index;
 
     let url2 = "maintainGroupMember/getMaintainGroup.do";
-    this.CmdbService.getDataByFullUrl(url2).subscribe(data => {
+    this.CmdbService.getDataByFullUrl(url2).subscribe((data) => {
       if (data["code"] == "000000") {
         this.mainMGroup = data["data"];
         this.searchMGroup = data["data"];
@@ -439,10 +617,10 @@ export class CmdbTopMenuComponent implements OnInit {
     $("#windowMask").remove();
     this.showChangeLabelDiv = -1;
   }
-  isSaving: boolean = false
+  isSaving: boolean = false;
   //保存所属的维护圈
   saveGroup() {
-    this.isSaving = true
+    this.isSaving = true;
     let ids = [];
     for (let datas of this.selectedList) {
       ids.push(datas.InstanceID);
@@ -453,19 +631,19 @@ export class CmdbTopMenuComponent implements OnInit {
       "&appSystemID=" +
       this.appSystemID;
     let params = "instanceID=" + ids;
-    this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
+    this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data["code"] == "000000") {
         swal("认领成功", "", "success");
         //提醒父组件重新发请求获取数据
         this.uploadFlag.emit(Math.random());
         this.selectedList = [];
-        this._allChecked = false
+        this._allChecked = false;
         this._indeterminate = false;
         this.selMainID = "";
         this.appSystemID = "";
         this.isResetVisible1 = false;
-        this.maintainKey = ''
-        
+        this.maintainKey = "";
+
         // $('#shareModal').modal('hide')
         // $('.modal-backdrop').remove()
 
@@ -473,21 +651,22 @@ export class CmdbTopMenuComponent implements OnInit {
         // this.getPcTable()
         this.getTable();
         setTimeout(() => {
-          this.isSaving = false
-      }, 2000);
+          this.isSaving = false;
+        }, 2000);
       } else {
         swal("认领失败", data.message, "error");
         setTimeout(() => {
-          this.isSaving = false
-      }, 2000);
+          this.isSaving = false;
+        }, 2000);
       }
     });
     $("#windowMask").remove();
     this.showChangeLabelDiv = -1;
   }
-  isTransferVisible = false;
+  isTransferVisible = false; // 待认领机器
   isResetVisible1 = false; //认领
   isResetVisible2 = false; //移交
+  isNewsVisible = false; // 消息订阅
   //1认领2移交
   handleResert(index: any) {
     let ids = [];
@@ -495,7 +674,7 @@ export class CmdbTopMenuComponent implements OnInit {
       ids.push(datas.moduleInstanceID);
     }
     if (index == 1) {
-      this.saveGroup()
+      this.saveGroup();
     } else {
       // 移交
       let params = "personId=" + this.selectedPerson;
@@ -504,7 +683,7 @@ export class CmdbTopMenuComponent implements OnInit {
         this.selectedPerson +
         "&hostIds=" +
         ids.join(",");
-      this.CmdbService.postDataByFullUrl(url, "").subscribe(data => {
+      this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
         if (data["code"] == "000000") {
           swal("移交成功", "", "success");
           this.isResetVisible2 = false;
@@ -521,21 +700,28 @@ export class CmdbTopMenuComponent implements OnInit {
   }
   handleTransferCancel(): void {
     this.isTransferVisible = false;
-    this.selectedList = []
-    this._allChecked = false
-    this._indeterminate = false
+    this.selectedList = [];
+    this._allChecked = false;
+    this._indeterminate = false;
     this.listOfDisplayData.forEach((item: any) => {
-      item.checked = false
+      item.checked = false;
     });
   }
+
+  handleNewsCancel(): void {
+    this.isNewsVisible = false;
+  }
+
   handleResetCancel(): void {
     this.isResetVisible1 = false;
     this.isResetVisible2 = false;
     this.selMainID = "";
     this.selectedPerson = "";
     this.appSystemID = "";
-    this.maintainKey = ''
+    this.maintainKey = "";
   }
+
+  // 认领移交部分
   currentPageDataChange($event: Array<any>): void {
     this.displayData = $event;
   }
@@ -545,8 +731,10 @@ export class CmdbTopMenuComponent implements OnInit {
       this._indeterminate = false;
       return;
     }
-    const allChecked = this.displayData.every((value:any) => value.checked === true);
-    const allUnChecked = this.displayData.every((value:any) => !value.checked);
+    const allChecked = this.displayData.every(
+      (value: any) => value.checked === true
+    );
+    const allUnChecked = this.displayData.every((value: any) => !value.checked);
     this._allChecked = allChecked;
     this._indeterminate = !allChecked && !allUnChecked;
   }
@@ -563,9 +751,10 @@ export class CmdbTopMenuComponent implements OnInit {
       this.listOfDisplayData = [];
     }, 10);
     const that = this;
+    const tdata = that._dataSet;
     if (that.sortName && that.sortValue) {
       setTimeout(() => {
-        let tempsortlist = that._dataSet.sort((a:any, b:any) =>
+        let tempsortlist = tdata.sort((a: any, b: any) =>
           that.sortValue === "ascend"
             ? a[that.sortName] > b[that.sortName]
               ? 1
@@ -579,16 +768,76 @@ export class CmdbTopMenuComponent implements OnInit {
       }, 10);
     } else {
       setTimeout(() => {
-        that.listOfDisplayData = this._dataSet;
+        that.listOfDisplayData = tdata;
         that.loadingData = false;
       }, 10);
     }
   }
   _checkAll(value: boolean): void {
-    this.displayData.forEach((data:any) => (data.checked = value));
+    this.displayData.forEach((data: any) => (data.checked = value));
     this.refreshStatus();
   }
 
+  // 消息订阅部分
+  currentPageDataChange2($event: Array<any>): void {
+    this.displayData2 = $event;
+  }
+
+  refreshStatus2(): void {
+    if (this.listOfDisplayData2.length === 0) {
+      this._allChecked2 = false;
+      this._indeterminate2 = false;
+      return;
+    }
+    const allChecked = this.displayData2.every(
+      (value: any) => value.checked === true
+    );
+    const allUnChecked = this.displayData2.every(
+      (value: any) => !value.checked
+    );
+    this._allChecked2 = allChecked;
+    this._indeterminate2 = !allChecked && !allUnChecked;
+  }
+
+  sortName2: string | null = null;
+  sortValue2: string | null = null;
+  sort2(sort: { key: string; value: string }): void {
+    this.sortName2 = sort.key;
+    this.sortValue2 = sort.value;
+    this.sortsearch2();
+  }
+
+  sortsearch2() {
+    setTimeout(() => {
+      this.listOfDisplayData2 = [];
+    }, 10);
+    const that = this;
+    if (that.sortName2 && that.sortValue2) {
+      const tdata = JSON.parse(JSON.stringify(that._dataSet2))
+      setTimeout(() => {
+        let tempsortlist = tdata.sort((a: any, b: any) =>
+          that.sortValue2 === "ascend"
+            ? a[that.sortName2] > b[that.sortName2]
+              ? 1
+              : -1
+            : b[that.sortName2] > a[that.sortName2]
+            ? 1
+            : -1
+        );
+        that.listOfDisplayData2 = tempsortlist;
+        that.loadingData2 = false;
+      }, 10);
+    } else {
+      setTimeout(() => {
+        that.listOfDisplayData2 = that._dataSet2;
+        that.loadingData2 = false;
+      }, 10);
+    }
+  }
+  _checkAll2(value: boolean): void {
+    this.displayData2.forEach((data: any) => (data.checked = value));
+    this.refreshStatus2();
+  }
   // 全局搜索重置
   reset() {
     this.keywords = "";
@@ -600,7 +849,7 @@ export class CmdbTopMenuComponent implements OnInit {
     this.keywords = temp;
     // this.router.navigate(['/main/global-search'], { queryParams: { keywords: this.keywords } })
     this.router.navigate(["/main/resource-main"], {
-      queryParams: { keywords: this.keywords }
+      queryParams: { keywords: this.keywords },
     });
   }
   //登出
@@ -616,9 +865,9 @@ export class CmdbTopMenuComponent implements OnInit {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         closeOnConfirm: true,
-        closeOnCancel: true
+        closeOnCancel: true,
       },
-      function(isConfirm: any) {
+      function (isConfirm: any) {
         if (isConfirm) {
           curThis.outlogin();
           if (curThis.webSocket) {
@@ -721,11 +970,11 @@ export class CmdbTopMenuComponent implements OnInit {
         loginname: this.userName,
         username: this.userTrueName,
         password: newpass,
-        id: this.userID
+        id: this.userID,
       };
       let url = "user/modifyUser.do?";
       let param = "userInfo=" + JSON.stringify(userInfo);
-      this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
+      this.CmdbService.postDataByFullUrl(url, param).subscribe((data) => {
         if (data.code == "000000") {
           swal("密码修改成功", "请重新登录", "success");
           $("#responsive1").modal("hide");

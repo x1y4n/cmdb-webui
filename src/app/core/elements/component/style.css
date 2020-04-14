@@ -1,3 +1,8 @@
+.ant-cascader-picker {
+    width: 300px;
+    margin-top: 12px;
+    margin-right: 24px;
+}
 .page-sidebar .page-sidebar-menu>li:hover>a {
     background-color: #3A6EFF;
     color: #ffffff;
