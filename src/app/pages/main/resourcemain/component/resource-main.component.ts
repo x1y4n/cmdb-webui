@@ -468,15 +468,19 @@ export class ResourceMainComponent implements OnInit {
             data: this.validateForm.value,
             success: function (data: any) {
                 if (data.code == "000000") {
-                    setTimeout(() => {
-                        that._dataSet = data.data.resultSet
-                        that.listOfDisplayData = data.data.resultSet
-                        that.currentTotal = data.data.resultSet.length
-                        that.loadingData = false
-                        that._allChecked = false
-                        that.isAll = false
-                        that.total = data.data.resultCount
-                    }, 10);
+                    if(data.data&&JSON.stringify(data.data)!='{}'){
+                        setTimeout(() => {
+                            that._dataSet = data.data.resultSet
+                            that.listOfDisplayData = data.data.resultSet
+                            that.currentTotal = data.data.resultSet.length
+                            that.loadingData = false
+                            that._allChecked = false
+                            that.isAll = false
+                            that.total = data.data.resultCount
+                        }, 10);
+                    }else{
+                           that.loadingData = false
+                    }
                 } else {
                     that.loadingData = false
                     toastr["warning"](data.message);

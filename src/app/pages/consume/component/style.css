@@ -10,7 +10,11 @@ a{
 a:hover, a:focus{
     text-decoration: none;
 }
-
+th, td {
+    padding: 4px !important;
+    font-size: 12px;
+    text-align: center!important;
+}
 .nav nav-tabs>li>a{
     font-family: PingFangSC-Medium;
     font-size: 24px;
