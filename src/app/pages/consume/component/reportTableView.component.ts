@@ -165,6 +165,8 @@ export class reportTableView implements OnInit {
     this.getRemovedMachine();
     this.getOpinionList();
     this.getErrorList();
+    this.getLjnohostList();
+    this.getLjwronghostList();
     this.getMaintainGroupList();
     this.getPersonList();
     this.getSystemList();
@@ -565,6 +567,67 @@ export class reportTableView implements OnInit {
       success: function (data: any) {
         if (data.code == "000000") {
           self.opinionList = data.data;
+        }
+      },
+      dataType: "json",
+    });
+  }
+  LjnohostListKey:any =[{label:"业务负责人",value:'trueName'},{label:"蓝鲸业务名称",value:'bkBizName'},{label:"未入库主机数",value:'hostNum'}]
+  LjnohostList:any =[]
+  getLjnohostList() {
+    // 未入库主机
+    let self = this;
+
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "reportForm/getBkNotInStockCmdbCount.do",
+      success: function (data: any) {
+        if (data.code == "000000") {
+          self.LjnohostList = data.data.info;
+        }else{
+          self.LjnohostList = [];
+        }
+      },
+      dataType: "json",
+    });
+  }
+  LjnohostdetailListKey:any =[{label:"业务负责人",value:'trueName'},{label:"蓝鲸业务名称",value:'bkBizName'},{label:"未入库主机名",value:'hostName'},{label:"主机IP",value:'ip'},{label:"主机所属维护组",value:'group'}]
+  LjnohostdetailList:any =[]
+  ljnohostdetail = false
+  // 未入库主机详情
+  showLJDetail(name:string){
+    // 未入库主机
+    let self = this;
+    self.ljnohostdetail = true
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "reportForm/getBkNotInStockCmdbInfo.do?bkBizName="+name,
+      success: function (data: any) {
+        if (data.code == "000000") {
+          self.LjnohostdetailList = data.data.info;
+        }else{
+          self.LjnohostdetailList = [];
+        }
+      },
+      dataType: "json",
+    });
+  }
+  ljwronghostListKey:any =[{label:"业务负责人",value:'trueName'},{label:"蓝鲸业务名称",value:'bkBizName'},{label:"未入库主机名",value:'hostName'},{label:"主机IP",value:'ip'},{label:"主机所属维护组",value:'groupName'}]
+  ljwronghostList:any =[]
+  getLjwronghostList() {
+    // 入库错误主机
+    let self = this;
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "reportForm/getFalseClaimHost.do",
+      success: function (data: any) {
+        if (data.code == "000000") {
+          self.ljwronghostList = data.data.info;
+        }else{
+          self.ljwronghostList = [];
         }
       },
       dataType: "json",

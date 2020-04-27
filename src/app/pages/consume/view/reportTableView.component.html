@@ -496,6 +496,64 @@
       </tbody>
     </nz-table>
   </div>
+  <!-- 蓝鲸未入库主机 -->
+  <div class="col-md-12" style="margin-bottom:20px;height: 400px; overflow-y: scroll;" *ngIf="type=='ljnohost'&&!ljnohostdetail">
+    <table *ngIf="LjnohostList.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th style="min-width: 100px;text-align: center;" *ngFor="let item of LjnohostListKey, let ins=index">
+            {{item.label}}</th>
+        </tr>
+      </thead>
+      <tbody style="height: 300px;overflow-y:auto;">
+        <tr *ngFor="let item1 of LjnohostList, let ins=index" (click)="showLJDetail(item1.bkBizName)">
+          <td *ngFor="let item2 of LjnohostListKey, let ins=index" [title]="item1[item2.value]"
+            style="white-space:nowrap;height:29px;max-width: 150px;min-width: 100px;text-align: center;">&nbsp;{{item1[item2.value]}}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="type=='ljnohost'&&!ljnohostdetail" style="padding: 0 20px;">共{{LjnohostList.length}}条</div>
+  <div class="col-md-12" style="margin-bottom:20px;height: 400px; overflow-y: scroll;" *ngIf="ljnohostdetail">
+    <button nz-button nzType="primary" nzSize="small" style="margin-right: 24px;"
+    (click)="ljnohostdetail = false">返回</button>
+    <table *ngIf="LjnohostdetailList.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th style="min-width: 100px;text-align: center;" *ngFor="let item of LjnohostdetailListKey, let ins=index">
+            {{item.label}}</th>
+        </tr>
+      </thead>
+      <tbody style="height: 300px;overflow-y:auto;">
+        <tr *ngFor="let item1 of LjnohostdetailList, let ins=index">
+          <td *ngFor="let item2 of LjnohostdetailListKey, let ins=index" [title]="item1[item2.value]"
+            style="white-space:nowrap;height:29px;max-width: 150px;min-width: 100px;text-align: center;">&nbsp;{{item1[item2.value]}}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="ljnohostdetail" style="padding: 0 20px;">共{{LjnohostdetailList.length}}条</div>
+  <!-- 蓝鲸认领错主机 -->
+  <div class="col-md-12" style="margin-bottom:20px;height: 400px; overflow-y: scroll;" *ngIf="type=='ljwronghost'">
+    <table *ngIf="ljwronghostList.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th style="min-width: 100px;text-align: center;" *ngFor="let item of ljwronghostListKey, let ins=index">
+            {{item.label}}</th>
+        </tr>
+      </thead>
+      <tbody style="height: 300px;overflow-y:auto;">
+        <tr *ngFor="let item1 of ljwronghostList, let ins=index">
+          <td *ngFor="let item2 of ljwronghostListKey, let ins=index" [title]="item1[item2.value]"
+            style="white-space:nowrap;height:29px;max-width: 150px;min-width: 100px;text-align: center;">&nbsp;{{item1[item2.value]}}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="type=='ljwronghost'" style="padding: 0 20px;">共{{ljwronghostList.length}}条</div>
   <!-- 意见反馈列表 -->
   <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='opinionList'">
     <table *ngIf="opinionListkey.length!=0" class="table table-striped easyui-datagrid">
