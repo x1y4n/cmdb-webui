@@ -112,7 +112,7 @@ export class SingleSearchComponent implements OnChanges, OnInit {
         let dataChange: SimpleChange = changes['data'];
         let flagChange: SimpleChange = changes['doFlag'];
         let selChange: SimpleChange = changes['selectedDate'];
-        this.dataShown = this.data
+        this.dataShown = this.data?this.data.slice(0,20):[]
         
         if (!dataChange || dataChange.currentValue == undefined || dataChange.currentValue == dataChange.previousValue) {
             if (!flagChange) {
@@ -184,17 +184,17 @@ export class SingleSearchComponent implements OnChanges, OnInit {
             if (str != undefined) {
                 this.dataShown = this.data.filter((val: any) => {
                     return val[this.param1].toUpperCase().indexOf(str.toUpperCase()) != -1;
-                })
+                }).slice(0,20)
             } else {
-                this.dataShown = this.data
+                this.dataShown = this.data?this.data.slice(0,20):[]
             }
         } else {
             if (str != undefined) {
                 this.dataShown = this.data.filter((val: any) => {
                     return val.toUpperCase().indexOf(str.toUpperCase()) != -1;
-                })
+                }).slice(0,20)
             } else {
-                this.dataShown = this.data
+                this.dataShown = this.data?this.data.slice(0,20):[]
             }
         }
     }

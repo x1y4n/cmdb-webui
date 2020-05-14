@@ -187,9 +187,9 @@
                               [(ngModel)]='editModuleIns[row.attributesName]'
                               class="form-control input-inline input-ins-right" [name]='row.attributesName'>
                               <option value=""></option>
-                              <option *ngFor='let ref of insRefData[row.attributesName]'
+                              <!-- <option *ngFor='let ref of insRefData[row.attributesName]'
                                 [selected]='editModuleIns[row.attributesName]==ref.Name' [value]='ref.Name'>{{ref.Name}}
-                              </option>
+                              </option> -->
                             </select>
                             <textarea disabled='disabled' *ngSwitchCase="'TEXT'" class="form-control"
                               style="width: 586px;position: relative;top: -2px;"
@@ -355,9 +355,9 @@
                               [(ngModel)]='editModuleIns[row.attributesName]'
                               class="form-control input-inline input-ins-right" [name]='row.attributesName'>
                               <option value=""></option>
-                              <option *ngFor='let ref of insRefData[row.attributesName]'
+                              <!-- <option *ngFor='let ref of insRefData[row.attributesName]'
                                 [selected]='editModuleIns[row.attributesName]==ref.Name' [value]='ref.Name'>{{ref.Name}}
-                              </option>
+                              </option> -->
                             </select>
                             <textarea disabled='disabled' *ngSwitchCase="'TEXT'" class="form-control"
                               style="width: 586px;position: relative;top: -2px;"

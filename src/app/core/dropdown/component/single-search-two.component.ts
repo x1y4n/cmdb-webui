@@ -110,7 +110,7 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
         let selChange: SimpleChange = changes['selectedDate'];
         // this.data = this.allOptionData
         
-        this.dataShown = this.data
+        this.dataShown = this.data?this.data.slice(0,20):[]
         if (!dataChange || dataChange.currentValue == undefined || dataChange.currentValue == dataChange.previousValue) {
             if (!flagChange) {
                 //保存或者刚进来
@@ -197,9 +197,9 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
             if (str != undefined) {
                 this.dataShown = this.data.filter((val: any) => {
                     return val[this.param1].toUpperCase().indexOf(str.toUpperCase()) != -1;
-                })
+                }).slice(0,20)
             } else {
-                this.dataShown = this.data
+                this.dataShown = this.data?this.data.slice(0,20):[]
             }
         } else {
             if (str != undefined) {
@@ -210,9 +210,9 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
                     if(this.attributesType == "REFERENCE") {
                         return val.Name.toUpperCase().indexOf(str.toUpperCase()) != -1;
                     }
-                })
+                }).slice(0,20)
             } else {
-                this.dataShown = this.data
+                this.dataShown = this.data?this.data.slice(0,20):[]
             }
         }
     }

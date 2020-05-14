@@ -441,7 +441,19 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         
     }
-
+    isSelectOptionLoading:boolean = false
+    selectOptionList:any = {}
+    //引用选项太多时取前100
+    onSearchOption(value: string,aid:number){
+        this.isSelectOptionLoading = true
+        let url = 'moduleAttributes/getAttributesReference2.do?attributesID=' + aid + "&keyword=" + value
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.selectOptionList[aid] = data.data
+                this.isSelectOptionLoading = false
+            }
+        })
+    }
     // 表格名称长度
     getStyle(th: string) {
         if (th === '名称' || th === '机柜编号') {
@@ -798,6 +810,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.insRefData[attr.instanceColumnName] = data.data
+
+                this.selectOptionList[attr.attributesID] = data.data.slice(0,20);
 
                 this.insRefData[attr.attributesName] = data.data
                 //  {

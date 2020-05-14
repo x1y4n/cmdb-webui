@@ -1,5 +1,5 @@
 <div *ngIf="null==topoGraphSelected && selectedtopoType !=4" class="col-md-12" [style.height.px]="pageHeight"
-  style="width:100%; background-color:#F0F2F5; padding-right:0;overflow-y:hidden!important; margin-left: -10px;">
+  style="width:100%; background-color:#F0F2F5; padding-right:0;min-height:600px;overflow-y:hidden!important; margin-left: -10px;">
   <div class="col-md-12" style="margin:10px 0 10px 0 ; height:45px; background-color:white;padding:0;">
     <div class="li-group  nav">
       <ul style="display: flex;flex-flow: row;justify-content: flex-start;">
@@ -32,7 +32,7 @@
   <div class="col-md-12" style=" height: 100%;margin: 0;padding: 0">
     <div class=" col-md-2 left-nav consume-left-nav-class ">
 
-      <div class="li-group nav" style="">
+      <div class="li-group nav">
         <ul>
           <li class="nav-bg" [ngClass]="{'active':selectedtopoType==0}">
             <a class="nav-bg col-md-12" [ngClass]="{'active':selectedtopoType==0}" (click)="showType(0)">拓扑视图</a>
@@ -307,7 +307,7 @@
           </div>
         </div>
       </div>
-      <div *ngIf="reportDetail" style=" overflow: hidden;height:100%">
+      <div *ngIf="reportDetail" style=" overflow: hidden;height:100%;min-height:550px">
         <report-tableView [type]="reportType" (back)="getBack($event)"></report-tableView>
       </div>
 

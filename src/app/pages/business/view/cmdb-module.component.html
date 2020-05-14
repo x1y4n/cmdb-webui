@@ -1635,7 +1635,7 @@
       #rowSelectionTable
       [nzData]="changeList"
       [nzLoading]="loadingAllData"
-      [nzScroll]="{x:150*data.length +'px', y: '350px' }"
+      [nzScroll]="{x:150*data.length+250 +'px', y: '350px' }"
       (nzCurrentPageDataChange)="currentPageDataChange($event)"
       (nzPageIndexChange)="refreshStatus()"
       (nzPageSizeChange)="refreshStatus()">
@@ -1646,8 +1646,16 @@
                 <nz-select style="width: 100%;max-width: 112px;" *ngIf="mIName.attributesType == 'OPTION'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
                   <nz-option  *ngFor="let option of allOptionData[mIName.attributesName]" [nzLabel]="option" [nzValue]="option"></nz-option>
                 </nz-select>
-                <nz-select style="width: 100%;max-width: 112px;" *ngIf="mIName.attributesType == 'REFERENCE'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName">
+                <!-- <nz-select style="width: 100%;max-width: 112px;" *ngIf="mIName.attributesType == 'REFERENCE'" [(ngModel)]="changeObject[mIName.instanceColumnName]" nzAllowClear [nzPlaceHolder]="mIName.attributesName" nzShowSearch [nzServerSearch]="true" (nzOnSearch)="onSearchOption($event)">
                   <nz-option  *ngFor="let option of insRefData[mIName.instanceColumnName]" [nzLabel]="option.Name" [nzValue]="option.ID"></nz-option>
+                </nz-select> -->
+                <nz-select style="width: 100%;max-width: 112px;" *ngIf="mIName.attributesType == 'REFERENCE'" [(ngModel)]="changeObject[mIName.instanceColumnName]" [nzPlaceHolder]="mIName.attributesName" nzAllowClear nzShowSearch [nzServerSearch]="true" (nzOnSearch)="onSearchOption($event,mIName.attributesID)">
+                  <ng-container *ngFor="let o of selectOptionList[mIName.attributesID]">
+                    <nz-option *ngIf="!isSelectOptionLoading" [nzValue]="o.ID" [nzLabel]="o.Name"></nz-option>
+                  </ng-container>
+                  <nz-option *ngIf="isSelectOptionLoading" nzDisabled nzCustomContent>
+                    <i class="anticon anticon-loading anticon-spin loading-icon"></i> Loading Data...
+                  </nz-option>
                 </nz-select>
                 <input *ngIf="mIName.attributesType != 'OPTION'&&mIName.attributesType != 'REFERENCE'&&mIName.attributesName!='名称'&&mIName.attributesName!='IP'" nz-input [placeholder]="mIName.attributesName" [(ngModel)]="changeObject[mIName.instanceColumnName]">
             </th>
