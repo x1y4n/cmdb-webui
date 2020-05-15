@@ -130,8 +130,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         { name: '认领率', type: 'claimRate' },
         { name: '待下架主机清单', type: 'removedMachine' },
         { name: '数据审计', type: 'repeatHost'},
-        { name: '蓝鲸未入库主机', type: 'ljnohost'},
-        { name: '蓝鲸主机认领错误', type: 'ljwronghost'}
         // {name:'设备到期时查询',type:'Equipment_expires'},
         // {name:'设备健康状态',type:'Equipment_health_status'},
         // {name:'核对查询',type:'Check_query'}
@@ -187,7 +185,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
         this.getConsumeGraphListByType(this.selected, this.selectedtopoType);
         // this.getMaintainGroupList()
         // console.log("clientHeight",document.documentElement.clientHeight);
-        this.pageHeight = document.documentElement.clientHeight - 80;
+        this.pageHeight = document.documentElement.clientHeight - 24;
         console.log("oninit");
         for (let j = 1; j <= 42; j++) {
             let newItem = { "status": false, name: '空', id: '', className: "label-empty", isPre: false, ushu: "1" }
@@ -207,7 +205,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             .debounceTime(100) // 以免频繁处理
             .subscribe((event) => {
                 // 这里处理页面变化时的操作
-                this.pageHeight = document.documentElement.clientHeight - 80
+                this.pageHeight = document.documentElement.clientHeight - 24
             });
     }
 

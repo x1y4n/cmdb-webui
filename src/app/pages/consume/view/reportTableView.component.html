@@ -347,7 +347,7 @@
     [totalNumber]="totalNumber" [end]='totalPage' [length]='totalPage' [currPage]='selectPage'
     (change)='pageChange($event)'></zork-paging>
   <!-- 登录查询 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='loginSearch'">
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px;" *ngIf="type=='loginSearch'">
     <table *ngIf="loginInfoList.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
@@ -373,7 +373,7 @@
     </table>
   </div>
   <!-- 认领率 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='claimRate'">
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px;" *ngIf="type=='claimRate'">
     <table *ngIf="claimRateList.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
@@ -402,7 +402,7 @@
     </table>
   </div>
   <!-- 待下架主机清单 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='removedMachine'">
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px;" *ngIf="type=='removedMachine'">
     <table *ngIf="removedmachinekey.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
@@ -421,141 +421,269 @@
       </tbody>
     </table>
   </div>
-  <!-- 重名主机 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='repeatHost'">
-    <span>请选择类型：</span>
-    <nz-select style="width: 500px;margin-bottom:12px;"  nzPlaceHolder="请选择查询类型" [(ngModel)]="repeatType" (ngModelChange)="changerepeatType()">
-      <nz-option *ngFor="let option of listOfRepeatType" [nzLabel]="option.label" [nzValue]="option.value"></nz-option>
-    </nz-select>
-    <div *ngIf="repeatType == '1'||repeatType == '2'||repeatType == '3'||repeatType == '4'">
-      <div style="margin-bottom: 6px;width:50%;float: left;">
-        <span>所属维护组：</span>
-        <nz-select style="min-width: 250px;max-width: 80%;" nzMode="multiple" nzSize="small"
-          [(ngModel)]="selectedMaintain" nzAllowClear nzPlaceHolder="请选择维护组">
-          <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
-            <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.MaintainGroupID"
-              [nzLabel]="item.GroupName"></nz-option>
-          </nz-option-group>
-        </nz-select>
-      </div>
-      <div style="margin-bottom: 6px;width:50%;float: left;">
-        <span>运维负责人：</span>
-        <nz-select style="min-width: 250px;max-width: 80%;" nzMode="multiple" nzSize="small"
-          [(ngModel)]="selectedYunWei" nzAllowClear nzPlaceHolder="请选择运维负责人">
-          <nz-option *ngFor="let item of personTree" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
-        </nz-select>
-      </div>
-      <div style="margin-bottom: 6px;width:50%;float: left;">
-        <span>&nbsp;&nbsp;&nbsp;支持人员：</span>
-        <nz-select style="min-width: 250px;max-width: 80%;" nzMode="multiple" nzSize="small"
-          [(ngModel)]="selectedZhiChi" nzAllowClear nzPlaceHolder="请选择支持人员">
-          <nz-option *ngFor="let item of personTree" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
-        </nz-select>
-      </div>
-      <div style="margin-bottom: 6px;width:50%;float: left;">
-        <span>应用子系统：</span>
-        <nz-select style="min-width: 250px;max-width: 80%;" nzMode="multiple" nzSize="small"
-          [(ngModel)]="selectedSystem" nzAllowClear nzPlaceHolder="请选择应用子系统">
-          <nz-option *ngFor="let item of systemTree" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
-        </nz-select>
-      </div>
-      <div *ngIf="repeatType == '4'" style="margin-bottom: 6px;width:50%;float: left;">
-        <span>&nbsp;&nbsp;&nbsp;机房名称：</span>
-        <nz-select style="min-width: 250px;max-width: 80%;" nzMode="multiple" nzSize="small"
-          [(ngModel)]="selectedMachineRoom" nzAllowClear nzPlaceHolder="请选择机房">
-          <nz-option *ngFor="let item of machineRoomTree" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
-        </nz-select>
-      </div>
-      <div style="margin-bottom: 6px;">
-        <button nz-button nzType="primary" nzSize="small" style="margin-right: 24px;"
-          (click)="searchRepeatHost()">搜索</button>
-      </div>
-    </div>
-    <div *ngIf="repeatType == '7'" style="margin-bottom: 6px">
-      <span>模型：</span>
-      <nz-select style="min-width: 250px;max-width: 80%;" nzMode="multiple" nzSize="small"
-        [(ngModel)]="selectedModelType" nzAllowClear nzPlaceHolder="请选择模型">
-        <nz-option *ngFor="let item of modelTypeList" [nzValue]="item" [nzLabel]="item"></nz-option>
+  <!-- 数据审计 -->
+  <div>
+    <div class="col-md-12" style="margin-bottom:20px;height: 520px;" *ngIf="type=='repeatHost'">
+      <span>请选择类型：</span>
+      <nz-select style="width: 500px;margin-bottom:12px;" nzPlaceHolder="请选择查询类型" [(ngModel)]="repeatType"
+        (ngModelChange)="changerepeatType()">
+        <nz-option *ngFor="let option of listOfRepeatType" [nzLabel]="option.label" [nzValue]="option.value">
+        </nz-option>
       </nz-select>
+      <div *ngIf="repeatType == '1'||repeatType == '2'||repeatType == '3'||repeatType == '4'">
+        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+          <span>所属维护组：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedMaintain"
+            nzAllowClear nzPlaceHolder="请选择维护组">
+            <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
+              <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.MaintainGroupID"
+                [nzLabel]="item.GroupName"></nz-option>
+            </nz-option-group>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+          <span>运维负责人：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedYunWei"
+            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event)" nzAllowClear
+            nzPlaceHolder="请选择运维负责人">
+            <ng-container *ngFor="let item of personTree">
+              <nz-option *ngIf="!isPersonLoading" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
+            </ng-container>
+            <nz-option *ngIf="isPersonLoading" nzDisabled nzCustomContent>
+              <i class="anticon anticon-loading anticon-spin loading-icon"></i> Loading Data...
+            </nz-option>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+          <span>&nbsp;&nbsp;&nbsp;支持人员：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedZhiChi"
+            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event)" nzAllowClear
+            nzPlaceHolder="请选择支持人员">
+            <ng-container *ngFor="let item of personTree">
+              <nz-option *ngIf="!isPersonLoading" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
+            </ng-container>
+            <nz-option *ngIf="isPersonLoading" nzDisabled nzCustomContent>
+              <i class="anticon anticon-loading anticon-spin loading-icon"></i> Loading Data...
+            </nz-option>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+          <span>应用子系统：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedSystem"
+            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getSystemList($event)" nzAllowClear
+            nzPlaceHolder="请选择应用子系统">
+            <ng-container *ngFor="let item of systemTree">
+              <nz-option *ngIf="!isSystemLoading" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
+            </ng-container>
+            <nz-option *ngIf="isSystemLoading" nzDisabled nzCustomContent>
+              <i class="anticon anticon-loading anticon-spin loading-icon"></i> Loading Data...
+            </nz-option>
+          </nz-select>
+        </div>
+        <div *ngIf="repeatType == '4'" style="margin-bottom: 6px;width:33%;display: inline-block;">
+          <span>&nbsp;&nbsp;&nbsp;机房名称：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedMachineRoom"
+            nzAllowClear nzPlaceHolder="请选择机房">
+            <nz-option *ngFor="let item of machineRoomTree" [nzValue]="item.moduleInstanceID" [nzLabel]="item.name">
+            </nz-option>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width: 100px;float: right;">
+          <button nz-button style="float: right;" nzType="primary" (click)="searchRepeatHost(1)">搜索</button>
+        </div>
+      </div>
+      <div *ngIf="repeatType == '7'" style="margin-bottom: 6px">
+        <span>模型：</span>
+        <nz-select style="min-width: 350px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedModelType"
+          nzAllowClear nzPlaceHolder="请选择模型">
+          <nz-option *ngFor="let item of modelTypeList" [nzValue]="item" [nzLabel]="item"></nz-option>
+        </nz-select>
+        <div style="margin-bottom: 6px;float: right;">
+          <button nz-button nzType="primary" (click)="searchRepeatHost(1)">搜索</button>
+        </div>
+      </div>
+      <div *ngIf="repeatType == '12'" style="margin-bottom: 6px">
+        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+          <span>所属维护组：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain12" nzAllowClear
+            nzPlaceHolder="请选择维护组">
+            <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
+              <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.GroupName"
+                [nzLabel]="item.GroupName"></nz-option>
+            </nz-option-group>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+          <span>所属行政组：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedxz12" nzAllowClear
+            nzPlaceHolder="请选择行政组">
+            <nz-option *ngFor="let item of maintainTree" [nzValue]="item.OrganizationName"
+              [nzLabel]="item.OrganizationName"></nz-option>
+
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:100px;float: right;">
+          <button nz-button nzType="primary" style="float: right;" (click)="searchRepeatHost(1)">搜索</button>
+        </div>
+      </div>
+      <div>
+        <nz-table *ngIf="repeatType == '12'|| repeatType == '13'" [nzLoading]="loadingHostList" #basicTable1 [nzShowTotal]='totalTemplate'
+          [nzData]="repeatHostlist" [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize"
+          [nzTotal]="totaldata" [(nzPageIndex)]="currentPageIndex" (nzPageIndexChange)="changePageIndex($event)"
+          (nzPageSizeChange)="changePageIndex($event)" [nzScroll]="{ x:'1200px',y:'350px'}">
+          <thead>
+            <tr>
+              <th style="background:rgba(240,243,245,1);" nzWidth="150px"
+                *ngFor="let item of currentTypeKey, let ins=index">
+                {{item.label}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item1 of basicTable1.data, let ins=index">
+              <td *ngFor="let item2 of currentTypeKey, let ins=index"
+                (click)="showHostDetail(item1[item2.value],item2.value,item1.GroupName)">
+                <span *ngIf="item2.type!='blueclick'">{{item1[item2.value]}}</span>
+                <span *ngIf="item2.type=='blueclick'&&item1[item2.value]"
+                  style="color:#3A88FF;cursor:pointer">{{item1[item2.value]}}</span>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+        <nz-table *ngIf="repeatType != '12'&&repeatType != '13'" [nzLoading]="loadingHostList" #basicTable2 [nzShowTotal]='totalTemplate'
+          [nzData]="repeatHostlist" nzShowSizeChanger [(nzPageSize)]="currentPageSize" [nzTotal]="totaldata"
+          [(nzPageIndex)]="currentPageIndex" [nzScroll]="{ x:repeatType != '7'? '1300px':'700px',y:'350px'}">
+          <thead>
+            <tr>
+              <th style="background:rgba(240,243,245,1);" nzWidth="110px"
+                *ngFor="let item of currentTypeKey, let ins=index">
+                {{item.label}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item1 of basicTable2.data, let ins=index">
+              <td *ngFor="let item2 of currentTypeKey, let ins=index" (click)="showLJDetail(item1[item2.value],item2.value,item1['bkBizName'])">
+                <span *ngIf="item2.type=='blueclick'&&item1[item2.value]"
+                  style="color:#3A88FF;cursor:pointer">{{item1[item2.value]}}</span>
+                <span *ngIf="item2.type=='state'&&item1[item2.value]"><i class="anticon anticon-exclamation-circle"
+                    [ngStyle]="{'color':item1[item2.value] === '运行中' ? '#87d068' :item1[item2.value] === '已关机' ? '#fadb14' : 'red' }"></i>
+                  {{item1[item2.value]}}</span>
+                <span *ngIf="item2.type!='state'&&item2.type!='blueclick'">{{item1[item2.value]}}</span>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+        <ng-template #totalTemplate>
+          {{'共'+totaldata+'条'}}
+        </ng-template>
+      </div>
     </div>
-    <nz-table  [nzLoading]="loadingHostList" #basicTable [nzData]="repeatHostlist"
-      [nzPageSize]="10" [nzScroll]="{ x:repeatType != '7'? '1350px':'700px'}">
+  </div>
+  <!-- 蓝鲸未入库cmdb机器详情  弹窗 -->
+  <nz-modal [(nzVisible)]="ljnohostdetail" [nzTitle]="ljnohostTitle" nzWidth="70%" [nzOkText]="null"
+    (nzOnCancel)="ljnohostdetail = false">
+    <ng-template #ljnohostTitle>
+      未入库机器详情
+    </ng-template>
+    <nz-table [nzLoading]="loadingljnohostList" #ljnohostTable [nzData]="LjnohostdetailList">
       <thead>
         <tr>
-          <th style="text-align: center;" nzWidth="120px" *ngFor="let item of currentTypeKey, let ins=index">
+          <th style="background:rgba(240,243,245,1);" nzWidth="120px"
+            *ngFor="let item of LjnohostdetailListKey, let ins=index">
             {{item.label}}</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let item1 of basicTable.data, let ins=index">
-          <td *ngFor="let item2 of currentTypeKey, let ins=index"
-            style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
+        <tr *ngFor="let item1 of ljnohostTable.data, let ins=index">
+          <td *ngFor="let item2 of LjnohostdetailListKey, let ins=index">
             &nbsp;{{item1[item2.value]}}
           </td>
         </tr>
       </tbody>
     </nz-table>
-  </div>
-  <!-- 蓝鲸未入库主机 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 400px; overflow-y: scroll;" *ngIf="type=='ljnohost'&&!ljnohostdetail">
-    <table *ngIf="LjnohostList.length!=0" class="table table-striped easyui-datagrid">
+  </nz-modal>
+  <!-- 未安装agent主机明细  弹窗 -->
+  <nz-modal [(nzVisible)]="ljnoagentdetail" [nzTitle]="ljnoagentTitle" nzWidth="70%" [nzOkText]="null"
+    (nzOnCancel)="ljnoagentdetail = false">
+    <ng-template #ljnoagentTitle>
+      未安装agent主机明细
+    </ng-template>
+    <div style="margin-bottom: 6px;width:40%;display: inline-block;">
+      <span>所属维护组：</span>
+      <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain2" nzAllowClear (ngModelChange)="showHostDetail(true,'noAgentCount',selectedMaintain2)"
+        nzPlaceHolder="请选择维护组">
+        <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
+          <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.GroupName"
+            [nzLabel]="item.GroupName"></nz-option>
+        </nz-option-group>
+      </nz-select>
+    </div>
+    <nz-table [nzLoading]="loadingljnoagentList" #ljnoagentTable [nzData]="LjnoagentdetailList" [nzShowTotal]='totalTemplate2'
+      [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize2" [nzTotal]="totaldata2"
+      [(nzPageIndex)]="currentPageIndex2" (nzPageIndexChange)="changePageIndex2($event)"
+      (nzPageSizeChange)="changePageIndex2($event)" [nzScroll]="{ x:'1200px',y:'450px'}">
       <thead>
         <tr>
-          <th style="min-width: 100px;text-align: center;" *ngFor="let item of LjnohostListKey, let ins=index">
+          <th style="background:rgba(240,243,245,1);" nzWidth="120px"
+            *ngFor="let item of LjnoAgentListKey, let ins=index">
             {{item.label}}</th>
         </tr>
       </thead>
-      <tbody style="height: 300px;overflow-y:auto;">
-        <tr *ngFor="let item1 of LjnohostList, let ins=index" (click)="showLJDetail(item1.bkBizName)">
-          <td *ngFor="let item2 of LjnohostListKey, let ins=index" [title]="item1[item2.value]"
-            style="white-space:nowrap;height:29px;max-width: 150px;min-width: 100px;text-align: center;">&nbsp;{{item1[item2.value]}}
+      <tbody>
+        <tr *ngFor="let item1 of ljnoagentTable.data, let ins=index">
+          <td *ngFor="let item2 of LjnoAgentListKey, let ins=index">
+            <span *ngIf="item2.type!='state'">{{item1[item2.value]}}</span>
+            <span *ngIf="item2.type=='state'&&item1[item2.value]"><i class="anticon anticon-exclamation-circle"
+                [ngStyle]="{'color':item1[item2.value] === '运行中' ? '#87d068' :item1[item2.value] === '已关机' ? '#fadb14' : 'red' }"></i>
+              {{item1[item2.value]}}</span>
           </td>
         </tr>
       </tbody>
-    </table>
-  </div>
-  <div *ngIf="type=='ljnohost'&&!ljnohostdetail" style="padding: 0 20px;">共{{LjnohostList.length}}条</div>
-  <div class="col-md-12" style="margin-bottom:20px;height: 400px; overflow-y: scroll;" *ngIf="ljnohostdetail">
-    <button nz-button nzType="primary" nzSize="small" style="margin-right: 24px;"
-    (click)="ljnohostdetail = false">返回</button>
-    <table *ngIf="LjnohostdetailList.length!=0" class="table table-striped easyui-datagrid">
+    </nz-table>
+  </nz-modal>
+  <ng-template #totalTemplate2>
+    {{'共'+totaldata2+'条'}}
+  </ng-template>
+  <!-- 未实现自动发现的主机明细  弹窗 -->
+  <nz-modal [(nzVisible)]="ljnoautofinddetail" [nzTitle]="ljnoautofindTitle" nzWidth="70%" [nzOkText]="null"
+    (nzOnCancel)="ljnoautofinddetail = false">
+    <ng-template #ljnoautofindTitle>
+      未实现自动发现主机明细
+    </ng-template>
+    <div style="margin-bottom: 6px;width:40%;display: inline-block;">
+      <span>所属维护组：</span>
+      <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain2" nzAllowClear (ngModelChange)="showHostDetail(true,'noAutoFindCount',selectedMaintain2)"
+        nzPlaceHolder="请选择维护组">
+        <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
+          <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.GroupName"
+            [nzLabel]="item.GroupName"></nz-option>
+        </nz-option-group>
+      </nz-select>
+    </div>
+    <nz-table [nzLoading]="loadingljnoautofindList" #ljnoautofindTable [nzData]="LjnoautofinddetailList" [nzShowTotal]='totalTemplate2'
+      [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize2" [nzTotal]="totaldata2"
+      [(nzPageIndex)]="currentPageIndex2" (nzPageIndexChange)="changePageIndex3($event)"
+      (nzPageSizeChange)="changePageIndex3($event)" [nzScroll]="{ x:'1200px',y:'450px'}">
       <thead>
         <tr>
-          <th style="min-width: 100px;text-align: center;" *ngFor="let item of LjnohostdetailListKey, let ins=index">
+          <th style="background:rgba(240,243,245,1);" nzWidth="120px"
+            *ngFor="let item of LjnoAgentListKey, let ins=index">
             {{item.label}}</th>
         </tr>
       </thead>
-      <tbody style="height: 300px;overflow-y:auto;">
-        <tr *ngFor="let item1 of LjnohostdetailList, let ins=index">
-          <td *ngFor="let item2 of LjnohostdetailListKey, let ins=index" [title]="item1[item2.value]"
-            style="white-space:nowrap;height:29px;max-width: 150px;min-width: 100px;text-align: center;">&nbsp;{{item1[item2.value]}}
+      <tbody>
+        <tr *ngFor="let item1 of ljnoautofindTable.data, let ins=index">
+          <td *ngFor="let item2 of LjnoAgentListKey, let ins=index">
+            <span *ngIf="item2.type!='state'">{{item1[item2.value]}}</span>
+            <span *ngIf="item2.type=='state'&&item1[item2.value]"><i class="anticon anticon-exclamation-circle"
+                [ngStyle]="{'color':item1[item2.value] === '运行中' ? '#87d068' :item1[item2.value] === '已关机' ? '#fadb14' : 'red' }"></i>
+              {{item1[item2.value]}}</span>
           </td>
         </tr>
       </tbody>
-    </table>
-  </div>
-  <div *ngIf="ljnohostdetail" style="padding: 0 20px;">共{{LjnohostdetailList.length}}条</div>
-  <!-- 蓝鲸认领错主机 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 400px; overflow-y: scroll;" *ngIf="type=='ljwronghost'">
-    <table *ngIf="ljwronghostList.length!=0" class="table table-striped easyui-datagrid">
-      <thead>
-        <tr>
-          <th style="min-width: 100px;text-align: center;" *ngFor="let item of ljwronghostListKey, let ins=index">
-            {{item.label}}</th>
-        </tr>
-      </thead>
-      <tbody style="height: 300px;overflow-y:auto;">
-        <tr *ngFor="let item1 of ljwronghostList, let ins=index">
-          <td *ngFor="let item2 of ljwronghostListKey, let ins=index" [title]="item1[item2.value]"
-            style="white-space:nowrap;height:29px;max-width: 150px;min-width: 100px;text-align: center;">&nbsp;{{item1[item2.value]}}
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div *ngIf="type=='ljwronghost'" style="padding: 0 20px;">共{{ljwronghostList.length}}条</div>
+    </nz-table>
+  </nz-modal>
   <!-- 意见反馈列表 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='opinionList'">
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px; overflow-y: scroll;" *ngIf="type=='opinionList'">
     <table *ngIf="opinionListkey.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
@@ -584,7 +712,7 @@
       <img [src]="previewImage" [ngStyle]="{ 'width': '100%' }" />
     </ng-template>
   </nz-modal>
-  <div class="col-md-12" style="margin-bottom:20px;height: 500px; overflow-y: scroll;" *ngIf="type=='errorList'">
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px; overflow-y: scroll;" *ngIf="type=='errorList'">
     <table *ngIf="errorListkey.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
