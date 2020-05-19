@@ -430,8 +430,8 @@
         <nz-option *ngFor="let option of listOfRepeatType" [nzLabel]="option.label" [nzValue]="option.value">
         </nz-option>
       </nz-select>
-      <div *ngIf="repeatType == '1'||repeatType == '2'||repeatType == '3'||repeatType == '4'">
-        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+      <div *ngIf="repeatType == 0||repeatType == 1||repeatType == 2||repeatType == 3||repeatType == 4">
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
           <span>所属维护组：</span>
           <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedMaintain"
             nzAllowClear nzPlaceHolder="请选择维护组">
@@ -441,7 +441,7 @@
             </nz-option-group>
           </nz-select>
         </div>
-        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
           <span>运维负责人：</span>
           <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedYunWei"
             nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event)" nzAllowClear
@@ -454,7 +454,7 @@
             </nz-option>
           </nz-select>
         </div>
-        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
           <span>&nbsp;&nbsp;&nbsp;支持人员：</span>
           <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedZhiChi"
             nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event)" nzAllowClear
@@ -467,7 +467,7 @@
             </nz-option>
           </nz-select>
         </div>
-        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
           <span>应用子系统：</span>
           <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedSystem"
             nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getSystemList($event)" nzAllowClear
@@ -480,7 +480,23 @@
             </nz-option>
           </nz-select>
         </div>
-        <div *ngIf="repeatType == '4'" style="margin-bottom: 6px;width:33%;display: inline-block;">
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
+          <span>所属行政组：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedxz" nzAllowClear
+            nzPlaceHolder="请选择行政组">
+            <nz-option *ngFor="let item of maintainTree" [nzValue]="item.OrganizationID"
+              [nzLabel]="item.OrganizationName"></nz-option>
+          </nz-select>
+        </div>
+        <div *ngIf="repeatType == 2" style="margin-bottom: 6px;width:30%;display: inline-block;">
+          <span>&nbsp;&nbsp;&nbsp;主机状态：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" [(ngModel)]="selectedStatus" nzAllowClear
+            nzPlaceHolder="请选择主机状态">
+            <nz-option *ngFor="let item of statusOptionList" [nzValue]="item" [nzLabel]="item">
+            </nz-option>
+          </nz-select>
+        </div>
+        <div *ngIf="repeatType == 3||repeatType == 4" style="margin-bottom: 6px;width:30%;display: inline-block;">
           <span>&nbsp;&nbsp;&nbsp;机房名称：</span>
           <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedMachineRoom"
             nzAllowClear nzPlaceHolder="请选择机房">
@@ -492,7 +508,7 @@
           <button nz-button style="float: right;" nzType="primary" (click)="searchRepeatHost(1)">搜索</button>
         </div>
       </div>
-      <div *ngIf="repeatType == '7'" style="margin-bottom: 6px">
+      <div *ngIf="repeatType == 6" style="margin-bottom: 6px">
         <span>模型：</span>
         <nz-select style="min-width: 350px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedModelType"
           nzAllowClear nzPlaceHolder="请选择模型">
@@ -502,7 +518,7 @@
           <button nz-button nzType="primary" (click)="searchRepeatHost(1)">搜索</button>
         </div>
       </div>
-      <div *ngIf="repeatType == '12'" style="margin-bottom: 6px">
+      <div *ngIf="repeatType == 11" style="margin-bottom: 6px">
         <div style="margin-bottom: 6px;width:33%;display: inline-block;">
           <span>所属维护组：</span>
           <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain12" nzAllowClear
@@ -527,20 +543,21 @@
         </div>
       </div>
       <div>
-        <nz-table *ngIf="repeatType == '12'|| repeatType == '13'" [nzLoading]="loadingHostList" #basicTable1 [nzShowTotal]='totalTemplate'
-          [nzData]="repeatHostlist" [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize"
-          [nzTotal]="totaldata" [(nzPageIndex)]="currentPageIndex" (nzPageIndexChange)="changePageIndex($event)"
-          (nzPageSizeChange)="changePageIndex($event)" [nzScroll]="{ x:'1200px',y:'350px'}">
+        <nz-table *ngIf="repeatType == 11|| repeatType == 12" [nzLoading]="loadingHostList" #basicTable1
+          [nzShowTotal]='totalTemplate' [nzData]="repeatHostlist" [nzFrontPagination]="false" nzShowSizeChanger
+          [(nzPageSize)]="currentPageSize" [nzTotal]="totaldata" [(nzPageIndex)]="currentPageIndex"
+          (nzPageIndexChange)="changePageIndex($event)" (nzPageSizeChange)="changePageIndex($event)"
+          [nzScroll]="{ x:'1200px',y:'350px'}">
           <thead>
             <tr>
               <th style="background:rgba(240,243,245,1);" nzWidth="150px"
-                *ngFor="let item of currentTypeKey, let ins=index">
+                *ngFor="let item of allkeyList[currentTypeKey], let ins=index">
                 {{item.label}}</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let item1 of basicTable1.data, let ins=index">
-              <td *ngFor="let item2 of currentTypeKey, let ins=index"
+              <td *ngFor="let item2 of allkeyList[currentTypeKey], let ins=index"
                 (click)="showHostDetail(item1[item2.value],item2.value,item1.GroupName)">
                 <span *ngIf="item2.type!='blueclick'">{{item1[item2.value]}}</span>
                 <span *ngIf="item2.type=='blueclick'&&item1[item2.value]"
@@ -549,19 +566,21 @@
             </tr>
           </tbody>
         </nz-table>
-        <nz-table *ngIf="repeatType != '12'&&repeatType != '13'" [nzLoading]="loadingHostList" #basicTable2 [nzShowTotal]='totalTemplate'
-          [nzData]="repeatHostlist" nzShowSizeChanger [(nzPageSize)]="currentPageSize" [nzTotal]="totaldata"
-          [(nzPageIndex)]="currentPageIndex" [nzScroll]="{ x:repeatType != '7'? '1300px':'700px',y:'350px'}">
+        <nz-table *ngIf="repeatType != 11&&repeatType != 12" [nzLoading]="loadingHostList" #basicTable2
+          [nzShowTotal]='totalTemplate' [nzData]="repeatHostlist" nzShowSizeChanger [(nzPageSize)]="currentPageSize"
+          [nzTotal]="totaldata" [(nzPageIndex)]="currentPageIndex"
+          [nzScroll]="{ x:repeatType != 6? '1300px':'700px',y:'350px'}">
           <thead>
             <tr>
               <th style="background:rgba(240,243,245,1);" nzWidth="110px"
-                *ngFor="let item of currentTypeKey, let ins=index">
+                *ngFor="let item of allkeyList[currentTypeKey], let ins=index">
                 {{item.label}}</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let item1 of basicTable2.data, let ins=index">
-              <td *ngFor="let item2 of currentTypeKey, let ins=index" (click)="showLJDetail(item1[item2.value],item2.value,item1['bkBizName'])">
+              <td *ngFor="let item2 of allkeyList[currentTypeKey], let ins=index"
+                (click)="showLJDetail(item1[item2.value],item2.value,item1['bkBizName'])">
                 <span *ngIf="item2.type=='blueclick'&&item1[item2.value]"
                   style="color:#3A88FF;cursor:pointer">{{item1[item2.value]}}</span>
                 <span *ngIf="item2.type=='state'&&item1[item2.value]"><i class="anticon anticon-exclamation-circle"
@@ -609,17 +628,17 @@
     </ng-template>
     <div style="margin-bottom: 6px;width:40%;display: inline-block;">
       <span>所属维护组：</span>
-      <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain2" nzAllowClear (ngModelChange)="showHostDetail(true,'noAgentCount',selectedMaintain2)"
-        nzPlaceHolder="请选择维护组">
+      <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain2" nzAllowClear
+        (ngModelChange)="showHostDetail(true,'noAgentCount',selectedMaintain2)" nzPlaceHolder="请选择维护组">
         <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
           <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.GroupName"
             [nzLabel]="item.GroupName"></nz-option>
         </nz-option-group>
       </nz-select>
     </div>
-    <nz-table [nzLoading]="loadingljnoagentList" #ljnoagentTable [nzData]="LjnoagentdetailList" [nzShowTotal]='totalTemplate2'
-      [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize2" [nzTotal]="totaldata2"
-      [(nzPageIndex)]="currentPageIndex2" (nzPageIndexChange)="changePageIndex2($event)"
+    <nz-table [nzLoading]="loadingljnoagentList" #ljnoagentTable [nzData]="LjnoagentdetailList"
+      [nzShowTotal]='totalTemplate2' [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize2"
+      [nzTotal]="totaldata2" [(nzPageIndex)]="currentPageIndex2" (nzPageIndexChange)="changePageIndex2($event)"
       (nzPageSizeChange)="changePageIndex2($event)" [nzScroll]="{ x:'1200px',y:'450px'}">
       <thead>
         <tr>
@@ -651,17 +670,17 @@
     </ng-template>
     <div style="margin-bottom: 6px;width:40%;display: inline-block;">
       <span>所属维护组：</span>
-      <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain2" nzAllowClear (ngModelChange)="showHostDetail(true,'noAutoFindCount',selectedMaintain2)"
-        nzPlaceHolder="请选择维护组">
+      <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain2" nzAllowClear
+        (ngModelChange)="showHostDetail(true,'noAutoFindCount',selectedMaintain2)" nzPlaceHolder="请选择维护组">
         <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
           <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.GroupName"
             [nzLabel]="item.GroupName"></nz-option>
         </nz-option-group>
       </nz-select>
     </div>
-    <nz-table [nzLoading]="loadingljnoautofindList" #ljnoautofindTable [nzData]="LjnoautofinddetailList" [nzShowTotal]='totalTemplate2'
-      [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize2" [nzTotal]="totaldata2"
-      [(nzPageIndex)]="currentPageIndex2" (nzPageIndexChange)="changePageIndex3($event)"
+    <nz-table [nzLoading]="loadingljnoautofindList" #ljnoautofindTable [nzData]="LjnoautofinddetailList"
+      [nzShowTotal]='totalTemplate2' [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize2"
+      [nzTotal]="totaldata2" [(nzPageIndex)]="currentPageIndex2" (nzPageIndexChange)="changePageIndex3($event)"
       (nzPageSizeChange)="changePageIndex3($event)" [nzScroll]="{ x:'1200px',y:'450px'}">
       <thead>
         <tr>

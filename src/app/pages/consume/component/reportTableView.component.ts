@@ -239,26 +239,178 @@ export class reportTableView implements OnInit {
   }
   // 重名主机 主机名、主机ip、主机状态、支持人员、运维负责人、维护组、所属服务器标签名、所属应用系统、主机创建用户、主机创建时间。
   listOfRepeatType: any = [
-    { value: "1", label: "主机名重复" },
-    { value: "2", label: "主机IP为空" },
-    { value: "3", label: "主机IP重复" },
-    { value: "4", label: "服务器机柜编号(坐标)为空" },
-    { value: "5", label: "服务器机柜编号(坐标)重复" },
-    { value: "6", label: "服务器存在*或下架状态异常" },
-    { value: "7", label: "同一IP关联多个物理设备" },
-    { value: "8", label: "近三个月录入CMDB的未认领主机" },
-    { value: "9", label: "蓝鲸未入库主机" },
-    { value: "10", label: "蓝鲸cmdb中的主机未被国泰cmdb认领的主机列表" },
-    { value: "11", label: "蓝鲸cmdb中的主机被国泰cmdb认领错维护组的主机列表" },
-    { value: "12", label: "主机安装agent统计与主机自动发现统计（维护组）" },
-    { value: "13", label: "主机安装agent统计与主机自动发现统计（行政组）" },
+    {
+      value: 0,
+      label: "主机名重复",
+      url: "/instance/querySameHost",
+      keyList: "repeatHostkey",
+    },
+    {
+      value: 1,
+      label: "主机IP为空",
+      url: "/instance/queryHostNotIP",
+      keyList: "repeatHostkey",
+    },
+    {
+      value: 2,
+      label: "主机IP重复",
+      url: "/instance/queryHostWithSameIP",
+      keyList: "repeatHostkey",
+    },
+    {
+      value: 3,
+      label: "服务器机柜编号(坐标)为空",
+      url: "/instance/queryServerNoRack",
+      keyList: "serverkey",
+    },
+    {
+      value: 4,
+      label: "服务器机柜编号(坐标)重复",
+      url: "/instance/queryServerWithSameRack",
+      keyList: "serverkey",
+    },
+    {
+      value: 5,
+      label: "服务器存在*或下架状态异常",
+      url: "/instance/queryServerWithDirtyData",
+      keyList: "serverkey",
+    },
+    {
+      value: 6,
+      label: "同一IP关联多个物理设备",
+      url: "/instance/queryEquipmentWithSameIP",
+      keyList: "modelkey",
+    },
+    {
+      value: 7,
+      label: "近三个月录入CMDB的未认领主机",
+      url: "/instance/queryUnclaimedHost",
+      keyList: "repeatHostkey",
+    },
+    {
+      value: 8,
+      label: "蓝鲸未入库主机",
+      url: "/reportForm/getBkNotInStockCmdbCount.do",
+      keyList: "LjnohostListKey",
+    },
+    {
+      value: 9,
+      label: "蓝鲸cmdb中的主机未被国泰cmdb认领的主机列表",
+      url: "/reportForm/getUnclaimedHost.do",
+      keyList: "LjnohostListKey2",
+    },
+    {
+      value: 10,
+      label: "蓝鲸cmdb中的主机被国泰cmdb认领错维护组的主机列表",
+      url: "/reportForm/getFalseClaimHost.do",
+      keyList: "ljwronghostListKey",
+    },
+    {
+      value: 11,
+      label: "主机安装agent统计与主机自动发现统计（维护组）",
+      url: "/reportForm/hostStatistics.do",
+      keyList: "ljnoagentListKey",
+    },
+    {
+      value: 12,
+      label: "主机安装agent统计与主机自动发现统计（行政组）",
+      url: "/reportForm/xzzHostStatistics.do",
+      keyList: "ljnoagentListKey2",
+    },
   ];
+  allkeyList: any = {
+    repeatHostkey: [
+      { value: "主机", label: "主机名" },
+      { value: "IP", label: "主机IP" },
+      { value: "状态", label: "主机状态", type: "state" },
+      { value: "支持人员", label: "支持人员" },
+      { value: "运维负责人", label: "运维负责人" },
+      { value: "维护组", label: "维护组" },
+      { value: "行政组", label: "行政组" },
+      { value: "所属服务器标签名", label: "所属服务器标签名" },
+      { value: "所属应用系统", label: "所属应用系统" },
+      { value: "CreateUser", label: "主机创建用户" },
+      { value: "CreateTime", label: "主机创建时间" },
+    ],
+    serverkey: [
+      { value: "服务器", label: "服务器" },
+      { value: "机柜编号", label: "机柜编号" },
+      { value: "标签名", label: "服务器标签名" },
+      { value: "序列号", label: "序列号" },
+      { value: "关联主机名", label: "关联主机名称" },
+      { value: "关联主机ip", label: "关联主机IP" },
+      { value: "关联主机所属维护组", label: "关联主机维护组" },
+      { value: "行政组", label: "行政组" },
+      { value: "关联主机的支持人员", label: "关联主机支持人员" },
+      { value: "运维负责人", label: "运维负责人" },
+      { value: "机柜位置状态", label: "机柜位置" },
+      { value: "所在机柜内部坐标", label: "机柜内部坐标" },
+    ],
+    modelkey: [
+      { value: "模型名称", label: "模型名称" },
+      { value: "实例名称", label: "实例名称" },
+      { value: "IP", label: "IP" },
+      { value: "序列号", label: "产品序列号" },
+      { value: "支持人员", label: "支持人员" },
+    ],
+    LjnohostListKey: [
+      { label: "蓝鲸业务名", value: "bkBizName" },
+      { label: "业务负责人", value: "trueName" },
+      { label: "主机数", value: "hostNum", type: "blueclick" },
+    ],
+    LjnohostListKey2: [
+      { label: "蓝鲸业务名称", value: "bkBizName" },
+      { label: "主机名称", value: "hostName" },
+      { label: "IP", value: "ip" },
+    ],
+    ljwronghostListKey: [
+      { label: "维护组管理员", value: "trueName" },
+      { label: "蓝鲸业务名", value: "bkBizName" },
+      { label: "主机名", value: "hostName" },
+      { label: "IP", value: "ip" },
+      { label: "维护组", value: "groupName" },
+    ],
+    ljnoagentListKey: [
+      { label: "行政组", value: "Name" },
+      { label: "维护组", value: "GroupName" },
+      { label: "维护组管理员", value: "TrueName" },
+      { label: "维护组主机总数", value: "hostTotal" },
+      { label: "未安装agent主机数", value: "noAgentCount", type: "blueclick" },
+      { label: "agent安装率", value: "agentInstallRate" },
+      {
+        label: "未自动发现主机数",
+        value: "noAutoFindCount",
+        type: "blueclick",
+      },
+      { label: "自动发现覆盖率", value: "autoFindInstallRate" },
+    ],
+    ljnoagentListKey2: [
+      { label: "行政组", value: "Name" },
+      { label: "主机总数", value: "hostTotal" },
+      { label: "未安装agent主机数", value: "noAgentCount" },
+      { label: "agent安装率", value: "agentInstallRate" },
+      { label: "未自动发现主机数", value: "noAutoFindCount" },
+      { label: "自动发现覆盖率", value: "autoFindInstallRate" },
+    ],
+  };
+  statusOptionList: any = [
+    "已关机",
+    "运行中",
+    "已删除",
+    "即将到期",
+    "已释放",
+    "正常",
+    "已到期",
+    "已下架",
+  ]; //主机状态选项
   repeatHostlist: any = [];
-  loadingHostList: any = false;
-  selectedMaintain12: any = ""; // 所选择维护组12
-  selectedMaintain2: any = ""; // 所选择维护组12
-  selectedxz12: any = ""; // 所选择xz组
+  loadingHostList: boolean = false;
+  selectedStatus: any = null; // 所选择主机状态
+  selectedMaintain12: any = null; // 所选择维护组12
+  selectedMaintain2: any = null; // 所选择维护组12
+  selectedxz12: any = null; // 所选择xz组类型12
   selectedMaintain: any = []; // 所选择维护组
+  selectedxz: any = []; // 所选择xz组
   selectedYunWei: any = []; //所选择运维负责人
   selectedZhiChi: any = []; //所选择支持人员
   selectedSystem: any = []; //所选择应用子系统
@@ -267,41 +419,7 @@ export class reportTableView implements OnInit {
   personTree: any = []; // 人员树
   systemTree: any = []; // 系统树
   machineRoomTree: any = []; // 机房树
-  repeatType: string;
-  repeatHostkey: any = [
-    { value: "主机", label: "主机名" },
-    { value: "IP", label: "主机IP" },
-    { value: "状态", label: "主机状态", type: "state" },
-    { value: "支持人员", label: "支持人员" },
-    { value: "运维负责人", label: "运维负责人" },
-    { value: "维护组", label: "维护组" },
-    { value: "行政组", label: "行政组" },
-    { value: "所属服务器标签名", label: "所属服务器标签名" },
-    { value: "所属应用系统", label: "所属应用系统" },
-    { value: "CreateUser", label: "主机创建用户" },
-    { value: "CreateTime", label: "主机创建时间" },
-  ];
-  serverkey: any = [
-    { value: "服务器", label: "服务器" },
-    { value: "标签名", label: "服务器标签名" },
-    { value: "序列号", label: "序列号" },
-    { value: "关联主机名", label: "关联主机名称" },
-    { value: "关联主机ip", label: "关联主机IP" },
-    { value: "关联主机所属维护组", label: "关联主机维护组" },
-    { value: "行政组", label: "行政组" },
-    { value: "关联主机的支持人员", label: "关联主机支持人员" },
-    { value: "运维负责人", label: "运维负责人" },
-    { value: "机柜位置状态", label: "机柜位置" },
-    { value: "所在机柜内部坐标", label: "机柜内部坐标" },
-  ];
-  //模型名称、实例名称、IP、产品序列号、支持人员。
-  modelkey: any = [
-    { value: "模型名称", label: "模型名称" },
-    { value: "实例名称", label: "实例名称" },
-    { value: "IP", label: "IP" },
-    { value: "序列号", label: "产品序列号" },
-    { value: "支持人员", label: "支持人员" },
-  ];
+  repeatType: number;
   modelTypeList: any = [
     "服务器",
     "线路",
@@ -314,7 +432,7 @@ export class reportTableView implements OnInit {
     "安全设备",
   ];
   selectedModelType: any = ["服务器"];
-  currentTypeKey: any = [];
+  currentTypeKey: string = "";
   // 数据审计搜索 repeatType1主机名重复 2主机IP为空 3主机IP重复 4服务器机柜编号(坐标)为空 5服务器机柜编号(坐标)重复 6服务器存在*或下架异常
   // 分页部分
   currentPageIndex: number = 1; //当前页
@@ -325,35 +443,23 @@ export class reportTableView implements OnInit {
   currentPageSize2: number = 10; //当前页大小
   totaldata2: number = 0; //总数据
   changerepeatType() {
-    this.currentTypeKey = [];
+    this.currentTypeKey = "";
     this.repeatHostlist = [];
     this.selectedMaintain = [];
     this.selectedYunWei = [];
     this.selectedZhiChi = [];
     this.selectedSystem = [];
+    this.selectedxz = [];
     this.selectedMachineRoom = [];
+    this.selectedModelType = ["服务器"];
+    this.selectedMaintain12 = null;
+    this.selectedxz12 = null;
+    this.selectedStatus = null;
     this.currentPageIndex = 1;
     this.currentPageSize = 10;
     this.totaldata = 0;
     this.searchRepeatHost(1);
   }
-  ljnoagentListKey: any = [
-    { label: "行政组", value: "Name" },
-    { label: "维护组", value: "GroupName" },
-    { label: "维护组主机总数", value: "hostTotal" },
-    { label: "未安装agent主机数", value: "noAgentCount", type: "blueclick" },
-    { label: "agent安装率", value: "agentInstallRate" },
-    { label: "未自动发现主机数", value: "noAutoFindCount", type: "blueclick" },
-    { label: "自动发现覆盖率", value: "autoFindInstallRate" },
-  ];
-  ljnoagentListKey2: any = [
-    { label: "行政组", value: "Name" },
-    { label: "主机总数", value: "hostTotal" },
-    { label: "未安装agent主机数", value: "noAgentCount" },
-    { label: "agent安装率", value: "agentInstallRate" },
-    { label: "未自动发现主机数", value: "noAutoFindCount" },
-    { label: "自动发现覆盖率", value: "autoFindInstallRate" },
-  ];
   changePageIndex(pagenumber: number) {
     this.searchRepeatHost(0);
   }
@@ -372,226 +478,16 @@ export class reportTableView implements OnInit {
     }
     self.repeatHostlist = [];
     self.loadingHostList = true;
-    let url = "";
-    if (self.repeatType == "1") {
-      url = "/instance/querySameHost";
-    } else if (self.repeatType == "2") {
-      url = "/instance/queryHostNotIP";
-    } else if (self.repeatType == "3") {
-      url = "/instance/queryHostWithSameIP";
-    } else if (self.repeatType == "4") {
-      url = "/instance/queryServerNoRack";
-      $.ajax({
-        type: "POST",
-        xhrFields: { withCredentials: true },
-        url: config.webServer + url,
-        data: {
-          MaintainGroupIDs:
-            self.selectedMaintain.length > 0
-              ? JSON.stringify(self.selectedMaintain)
-              : "",
-          YWPeopleIDs:
-            self.selectedYunWei.length > 0
-              ? JSON.stringify(self.selectedYunWei)
-              : "",
-          SystemIDs:
-            self.selectedSystem.length > 0
-              ? JSON.stringify(self.selectedSystem)
-              : "",
-          ZCPeopleIDs:
-            self.selectedZhiChi.length > 0
-              ? JSON.stringify(self.selectedZhiChi)
-              : "",
-          MachineRoomIDs:
-            self.selectedMachineRoom.length > 0
-              ? JSON.stringify(self.selectedMachineRoom)
-              : "",
-        },
-        success: function (data: any) {
-          if (data.code == "000000") {
-            self.currentTypeKey = self.serverkey;
-            self.loadingHostList = false;
-            self.repeatHostlist = data.data;
-            self.totaldata = data.data.length;
-          } else {
-            self.repeatHostlist = [];
-          }
-        },
-        dataType: "json",
-      });
-      return;
-    } else if (self.repeatType == "5") {
-      url = "/instance/queryServerWithSameRack";
-      $.ajax({
-        type: "POST",
-        xhrFields: { withCredentials: true },
-        url: config.webServer + url,
-        success: function (data: any) {
-          if (data.code == "000000") {
-            self.currentTypeKey = self.serverkey;
-            self.loadingHostList = false;
-            self.repeatHostlist = data.data;
-            self.totaldata = data.data.length;
-          } else {
-            self.repeatHostlist = [];
-          }
-        },
-        dataType: "json",
-      });
-      return;
-    } else if (self.repeatType == "6") {
-      url = "/instance/queryServerWithDirtyData";
-      $.ajax({
-        type: "POST",
-        xhrFields: { withCredentials: true },
-        url: config.webServer + url,
-        success: function (data: any) {
-          if (data.code == "000000") {
-            self.currentTypeKey = self.serverkey;
-            self.loadingHostList = false;
-            self.repeatHostlist = data.data;
-            self.totaldata = data.data.length;
-          } else {
-            self.repeatHostlist = [];
-          }
-        },
-        dataType: "json",
-      });
-      return;
-    } else if (self.repeatType == "7") {
-      url = "/instance/queryEquipmentWithSameIP";
-      $.ajax({
-        type: "POST",
-        xhrFields: { withCredentials: true },
-        url: config.webServer + url,
-        data: { ModuleNames: JSON.stringify(self.selectedModelType) },
-        success: function (data: any) {
-          if (data.code == "000000") {
-            self.currentTypeKey = self.modelkey;
-            self.loadingHostList = false;
-            self.repeatHostlist = data.data;
-            self.totaldata = data.data.length;
-          } else {
-            self.repeatHostlist = [];
-          }
-        },
-        dataType: "json",
-      });
-      return;
-    } else if (self.repeatType == "8") {
-      url = "/instance/queryUnclaimedHost";
-      $.ajax({
-        type: "POST",
-        xhrFields: { withCredentials: true },
-        url: config.webServer + url,
-        success: function (data: any) {
-          if (data.code == "000000") {
-            self.currentTypeKey = self.repeatHostkey;
-            self.loadingHostList = false;
-            self.repeatHostlist = data.data;
-            self.totaldata = data.data.length;
-          } else {
-            self.repeatHostlist = [];
-          }
-        },
-        dataType: "json",
-      });
-      return;
-    } else if (self.repeatType == "9") {
-      url = "/reportForm/getBkNotInStockCmdbCount.do";
-      $.ajax({
-        type: "POST",
-        xhrFields: { withCredentials: true },
-        url: config.webServer + url,
-        success: function (data: any) {
-          if (data.code == "000000") {
-            self.currentTypeKey = self.LjnohostListKey;
-            self.loadingHostList = false;
-            self.repeatHostlist = data.data.info;
-            self.totaldata = data.data.info.length;
-          } else {
-            self.repeatHostlist = [];
-          }
-        },
-        dataType: "json",
-      });
-      return;
-    } else if (self.repeatType == "10") {
-      url = "/reportForm/getUnclaimedHost.do";
-      $.ajax({
-        type: "POST",
-        xhrFields: { withCredentials: true },
-        url: config.webServer + url,
-        success: function (data: any) {
-          if (data.code == "000000") {
-            self.currentTypeKey = self.ljnothostListKey;
-            self.loadingHostList = false;
-            self.repeatHostlist = data.data.info;
-            self.totaldata = data.data.info.length;
-          } else {
-            self.repeatHostlist = [];
-          }
-        },
-        dataType: "json",
-      });
-      return;
-    } else if (self.repeatType == "11") {
-      url = "/reportForm/getFalseClaimHost.do";
-      $.ajax({
-        type: "POST",
-        xhrFields: { withCredentials: true },
-        url: config.webServer + url,
-        success: function (data: any) {
-          if (data.code == "000000") {
-            self.currentTypeKey = self.ljwronghostListKey;
-            self.loadingHostList = false;
-            self.repeatHostlist = data.data.info;
-            self.totaldata = data.data.info.length;
-          } else {
-            self.repeatHostlist = [];
-          }
-        },
-        dataType: "json",
-      });
-      return;
-    } else if (self.repeatType == "12" || self.repeatType == "13") {
-      url =
-        self.repeatType == "12"
-          ? "/reportForm/hostStatistics.do"
-          : "/reportForm/xzzHostStatistics.do";
-      $.ajax({
-        type: "POST",
-        xhrFields: { withCredentials: true },
-        url: config.webServer + url,
-        data: {
-          groupName: self.repeatType == "12" ? self.selectedMaintain12 : "",
-          xzzName: self.repeatType == "12" ? self.selectedxz12 : "",
-          pageSize: self.currentPageSize,
-          pageNum: self.currentPageIndex,
-        },
-        success: function (data: any) {
-          if (data.code == "000000") {
-            self.currentTypeKey =
-              self.repeatType == "12"
-                ? self.ljnoagentListKey
-                : self.ljnoagentListKey2;
-            self.loadingHostList = false;
-            self.repeatHostlist = data.data.resultSet;
-            self.totaldata = data.data.rowCount;
-          } else {
-            self.repeatHostlist = [];
-          }
-        },
-        dataType: "json",
-      });
-      return;
-    }
-    // 1,2,3
-    $.ajax({
-      type: "POST",
-      xhrFields: { withCredentials: true },
-      url: config.webServer + url,
-      data: {
+    let url = self.listOfRepeatType[self.repeatType].url;
+    let params = {};
+    if (
+      self.repeatType == 0 ||
+      self.repeatType == 1 ||
+      self.repeatType == 2 ||
+      self.repeatType == 3 ||
+      self.repeatType == 4
+    ) {
+      params = {
         MaintainGroupIDs:
           self.selectedMaintain.length > 0
             ? JSON.stringify(self.selectedMaintain)
@@ -608,13 +504,45 @@ export class reportTableView implements OnInit {
           self.selectedZhiChi.length > 0
             ? JSON.stringify(self.selectedZhiChi)
             : "",
-      },
+        MachineRoomIDs:
+          self.selectedMachineRoom.length > 0
+            ? JSON.stringify(self.selectedMachineRoom)
+            : "",
+        XzzIDs:
+          self.selectedxz.length > 0 ? JSON.stringify(self.selectedxz) : "",
+        Status: self.selectedStatus ? self.selectedStatus : "",
+      };
+    } else if (self.repeatType == 6) {
+      params = { ModuleNames: JSON.stringify(self.selectedModelType) };
+    } else if (self.repeatType == 11 || self.repeatType == 12) {
+      params = {
+        groupName: self.repeatType == 11 ? self.selectedMaintain12 : "",
+        xzzName: self.repeatType == 11 ? self.selectedxz12 : "",
+        pageSize: self.currentPageSize,
+        pageNum: self.currentPageIndex,
+      };
+    }
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + url,
+      data: params,
       success: function (data: any) {
         if (data.code == "000000") {
-          self.currentTypeKey = self.repeatHostkey;
+          self.currentTypeKey = self.listOfRepeatType[self.repeatType].keyList;
           self.loadingHostList = false;
-          self.repeatHostlist = data.data;
-          self.totaldata = data.data.length;
+          if (self.repeatType == 11 || self.repeatType == 12) {
+            self.repeatHostlist = data.data.resultSet;
+            self.totaldata = data.data.rowCount;
+          } else {
+            self.repeatHostlist =
+              self.repeatType == 8 ||
+              self.repeatType == 9 ||
+              self.repeatType == 10
+                ? data.data.info
+                : data.data;
+            self.totaldata = self.repeatHostlist.length;
+          }
         } else {
           self.repeatHostlist = [];
         }
@@ -762,11 +690,6 @@ export class reportTableView implements OnInit {
       dataType: "json",
     });
   }
-  LjnohostListKey: any = [
-    { label: "蓝鲸业务名", value: "bkBizName" },
-    { label: "业务负责人", value: "trueName" },
-    { label: "主机数", value: "hostNum", type: "blueclick" },
-  ];
   LjnohostdetailListKey: any = [
     { label: "业务负责人", value: "trueName" },
     { label: "蓝鲸业务名", value: "bkBizName" },
@@ -798,9 +721,9 @@ export class reportTableView implements OnInit {
     if (!isnull) {
       return;
     }
-    this.currentPageIndex2 = 1
-    this.currentPageSize2 = 10
-    this.totaldata2 =0
+    this.currentPageIndex2 = 1;
+    this.currentPageSize2 = 10;
+    this.totaldata2 = 0;
     if (key == "noAgentCount") {
       // 未agent
       this.shownoagentDetail(gname);
@@ -812,12 +735,12 @@ export class reportTableView implements OnInit {
   // 未agent详情
   shownoagentDetail(gname: string) {
     let self = this;
-    if (self.repeatType != "12") {
+    if (self.repeatType != 11) {
       return;
     }
     self.ljnoagentdetail = true;
     self.loadingljnoagentList = true;
-    self.selectedMaintain2 = gname
+    self.selectedMaintain2 = gname;
     $.ajax({
       type: "POST",
       xhrFields: { withCredentials: true },
@@ -833,7 +756,7 @@ export class reportTableView implements OnInit {
         if (data.code == "000000") {
           self.LjnoagentdetailList = data.data.resultSet;
           self.loadingljnoagentList = false;
-          self.totaldata2 = data.data.rowCount
+          self.totaldata2 = data.data.rowCount;
         } else {
           self.LjnoagentdetailList = [];
           self.loadingljnoagentList = false;
@@ -845,12 +768,12 @@ export class reportTableView implements OnInit {
   // 未自动发现详情
   shownoautofindDetail(gname: string) {
     let self = this;
-    if (self.repeatType != "12") {
+    if (self.repeatType != 11) {
       return;
     }
     self.ljnoautofinddetail = true;
     self.loadingljnoautofindList = true;
-    self.selectedMaintain2 = gname
+    self.selectedMaintain2 = gname;
     $.ajax({
       type: "POST",
       xhrFields: { withCredentials: true },
@@ -866,7 +789,7 @@ export class reportTableView implements OnInit {
         if (data.code == "000000") {
           self.LjnoautofinddetailList = data.data.resultSet;
           self.loadingljnoautofindList = false;
-          self.totaldata2 = data.data.rowCount
+          self.totaldata2 = data.data.rowCount;
         } else {
           self.LjnoautofinddetailList = [];
           self.loadingljnoautofindList = false;
@@ -876,10 +799,10 @@ export class reportTableView implements OnInit {
     });
   }
   // 未入库主机详情
-  showLJDetail(isnull: any, key: string,name: string) {
+  showLJDetail(isnull: any, key: string, name: string) {
     // 未入库主机
     let self = this;
-    if (self.repeatType != "9" || !isnull || key!='hostNum') {
+    if (self.repeatType != 8 || !isnull || key != "hostNum") {
       return;
     }
     self.ljnohostdetail = true;
@@ -903,19 +826,6 @@ export class reportTableView implements OnInit {
       dataType: "json",
     });
   }
-  ljwronghostListKey: any = [
-    { label: "维护组管理员", value: "trueName" },
-    { label: "蓝鲸业务名", value: "bkBizName" },
-    { label: "主机名", value: "hostName" },
-    { label: "IP", value: "ip" },
-    { label: "维护组", value: "groupName" },
-  ];
-
-  ljnothostListKey: any = [
-    { label: "蓝鲸业务名称", value: "bkBizName" },
-    { label: "主机名称", value: "hostName" },
-    { label: "IP", value: "ip" },
-  ];
   getErrorList() {
     // 错误反馈
     let self = this;
