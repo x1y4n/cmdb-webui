@@ -809,15 +809,21 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         let url = 'moduleAttributes/getAttributesReference.do?attributesID=' + attr.attributesID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                this.insRefData[attr.instanceColumnName] = data.data
+                let result = data.data;
+                if(result[0]['工号']){
+                    // 支持人员增加工号和部门
+                    result = data.data.map((itemd:any) => {
+                        return {
+                            ID: itemd.ID,
+                            Name: itemd.Name+ '|'+itemd['工号']+ '|'+itemd['部门']
+                        }
+                    })
+                }
+                this.insRefData[attr.instanceColumnName] = result
 
-                this.selectOptionList[attr.attributesID] = data.data.slice(0,20);
+                this.selectOptionList[attr.attributesID] = result.slice(0,20);
 
-                this.insRefData[attr.attributesName] = data.data
-                //  {
-                // 	"ID": 11,
-                // 	"Name": "121212"
-                // },
+                this.insRefData[attr.attributesName] = result
             }
         })
     }

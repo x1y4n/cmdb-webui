@@ -397,18 +397,22 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
     }
 
     //实例取引用attrid发请求获取属性下引用模型中的实例
-    attrNames: any;
     getInsRef(attr: any) {
         let url = 'moduleAttributes/getAttributesReference.do?attributesID=' + attr.attributesID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
-                var arr = []
-                for (var i = 0; i < data.data.length; i++) {
-                    arr.push(data.data[i].Name)
+                let result = data.data;
+                if(result[0]['工号']){
+                    // 支持人员增加工号和部门
+                    result = data.data.map((itemd:any) => {
+                        return {
+                            ID: itemd.ID,
+                            Name: itemd.Name+ '|'+itemd['工号']+ '|'+itemd['部门']
+                        }
+                    })
                 }
-                this.attrNames = arr;
-                this.insRefData[attr.attributesName] = data.data;
-                this.oldinsRefData[attr.attributesName] = JSON.parse(JSON.stringify(data.data))
+                this.insRefData[attr.attributesName] = result;
+                this.oldinsRefData[attr.attributesName] = JSON.parse(JSON.stringify(result))
             }
         })
     }
