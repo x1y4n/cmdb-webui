@@ -126,67 +126,101 @@
     待认领机器
   </ng-template>
   <ng-template #modalFooter>
-    <button nz-button nzType="primary" style="float:left" (click)="setMaintainGroupHost(1)">
-      认领
-    </button>
-    <button nz-button nzType="primary" (click)="setMaintainGroupHost(2)">
-      移交
-    </button>
-    <button nz-button nzType="default" (click)="handleTransferCancel()">
-      取消
-    </button>
+    <div *ngIf="selectModalType == 0">
+      <button nz-button nzType="primary" style="float:left" (click)="setMaintainGroupHost(1)">
+        认领
+      </button>
+      <button nz-button nzType="primary" (click)="setMaintainGroupHost(2)">
+        移交
+      </button>
+      <button nz-button nzType="default" (click)="handleTransferCancel()">
+        取消
+      </button>
+    </div>
   </ng-template>
   <ng-template #modalContent>
-    <nz-table #nzTable nzShowSizeChanger [nzShowTotal]="totalTemplate" [nzData]="listOfDisplayData"
-      [nzLoading]="loadingData" [nzPageSize]="10" [nzScroll]="{ y: '350px' }"
-      (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="refreshStatus()"
-      (nzPageSizeChange)="refreshStatus()">
-      <thead (nzSortChange)="sort($event)" nzSingleSort>
-        <tr>
-          <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="_allChecked" [nzIndeterminate]="_indeterminate"
-            (nzCheckedChange)="_checkAll($event)"></th>
-          <th nzWidth="150px" nzShowSort nzSortKey="名称">
-            名称
-          </th>
-          <th nzWidth="250px" nzShowSort nzSortKey="ip">ip</th>
-          <th nzWidth="150px" nzShowSort nzSortKey="功能类型">功能类型</th>
-          <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th>
-          <!-- <th nzWidth="200px" nzShowSort nzSortKey="CPU">CPU</th> -->
-          <th nzWidth="250px" nzShowSort nzSortKey="是否为虚拟机">
-            是否为虚拟机
-          </th>
-          <!-- <th nzWidth="150px" nzShowSort nzSortKey="本地磁盘">本地磁盘</th>
-          <th nzWidth="150px" nzShowSort nzSortKey="审计状态">审计状态</th>
-          <th nzWidth="150px" nzShowSort nzSortKey="审计负责人">审计负责人</th> -->
-          <th nzWidth="150px" nzShowSort nzSortKey="运维负责人">运维负责人</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let data of nzTable.data">
-          <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)"></td>
-          <td>{{ data["名称"] }}</td>
-          <td>{{ data["ip"] }}</td>
-          <!-- <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td> -->
-          <td>{{ data["功能类型"] }}</td>
-          <td>
-            <span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle"
-                [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i>
-              {{ data['状态'] }}</span>
-          </td>
-          <!-- <td>{{ data["CPU"] }}</td> -->
-          <td>{{ data["是否为虚拟机"] }}</td>
-          <!-- <td>{{ data["本地磁盘"] }}</td>
-          <td>{{ data["审计状态"] }}</td>
-          <td>{{ data["审计负责人"] }}</td> -->
-          <td>{{ data["运维负责人"] }}</td>
-        </tr>
-      </tbody>
-    </nz-table>
+    <nz-tabset [nzType]="'card'" [(nzSelectedIndex)]="selectModalType">
+      <nz-tab nzTitle="待认领机器">
+        <nz-table #nzTable nzShowSizeChanger [nzShowTotal]="totalTemplate" [nzData]="listOfDisplayData"
+          [nzLoading]="loadingData" [nzPageSize]="10" [nzScroll]="{ y: '350px' }"
+          (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="refreshStatus()"
+          (nzPageSizeChange)="refreshStatus()">
+          <thead (nzSortChange)="sort($event)" nzSingleSort>
+            <tr>
+              <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="_allChecked" [nzIndeterminate]="_indeterminate"
+                (nzCheckedChange)="_checkAll($event)"></th>
+              <th nzWidth="150px" nzShowSort nzSortKey="名称">
+                名称
+              </th>
+              <th nzWidth="250px" nzShowSort nzSortKey="ip">ip</th>
+              <th nzWidth="150px" nzShowSort nzSortKey="功能类型">功能类型</th>
+              <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th>
+              <!-- <th nzWidth="200px" nzShowSort nzSortKey="CPU">CPU</th> -->
+              <th nzWidth="250px" nzShowSort nzSortKey="是否为虚拟机">
+                是否为虚拟机
+              </th>
+              <!-- <th nzWidth="150px" nzShowSort nzSortKey="本地磁盘">本地磁盘</th>
+            <th nzWidth="150px" nzShowSort nzSortKey="审计状态">审计状态</th>
+            <th nzWidth="150px" nzShowSort nzSortKey="审计负责人">审计负责人</th> -->
+              <th nzWidth="150px" nzShowSort nzSortKey="运维负责人">运维负责人</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of nzTable.data">
+              <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)"></td>
+              <td>{{ data["名称"] }}</td>
+              <td>{{ data["ip"] }}</td>
+              <!-- <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td> -->
+              <td>{{ data["功能类型"] }}</td>
+              <td>
+                <span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle"
+                    [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i>
+                  {{ data['状态'] }}</span>
+              </td>
+              <!-- <td>{{ data["CPU"] }}</td> -->
+              <td>{{ data["是否为虚拟机"] }}</td>
+              <!-- <td>{{ data["本地磁盘"] }}</td>
+            <td>{{ data["审计状态"] }}</td>
+            <td>{{ data["审计负责人"] }}</td> -->
+              <td>{{ data["运维负责人"] }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </nz-tab>
+      <nz-tab nzTitle="主机配置变更">
+        <nz-collapse style= "height:500px;overflow-y: scroll;margin-bottom: 20px;">
+          <nz-collapse-panel *ngFor="let panel of objectKeys(hostConfigList)" [nzHeader]="panel"
+            [nzActive]="activePanelList[panel].active">
+            <nz-table [nzData]="hostConfigList[panel]" [nzScroll]="{ y: '200px' }">
+              <thead>
+                <tr>
+                  <th nzWidth="150px">名称</th>
+                  <th nzWidth="150px">内容</th>
+                  <th nzWidth="250px">描述</th>
+                  <th nzWidth="150px">变更号</th>
+                  <th nzWidth="150px">时间</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let data of hostConfigList[panel]">
+                  <td>{{ data["instanceName"] }}</td>
+                  <td>{{ data["content"] }}</td>
+                  <td>{{ data["description"] }}</td>
+                  <td>{{ data["changeFormNumber"] }}</td>
+                  <td>{{ data["time"] }}</td>
+                </tr>
+              </tbody>
+            </nz-table>
+          </nz-collapse-panel>
+        </nz-collapse>
+        <nz-pagination [(nzPageIndex)]="hostConfigPageNum" (nzPageIndexChange)="getHostChangeList()" [nzTotal]="hostTotal"></nz-pagination>
+      </nz-tab>
+    </nz-tabset>
   </ng-template>
 </nz-modal>
 
 <nz-modal [nzBodyStyle]="{ padding: 24 }" [(nzVisible)]="isNewsVisible" nzWidth="1300" [nzTitle]="modalTitle2"
-  [nzContent]="modalContent2" (nzOnCancel)="handleNewsCancel()">
+  [nzContent]="modalContent2" (nzOnCancel)="handleNewsCancel()" (nzOnOk)="handleNewsCancel()">
   <ng-template #modalTitle2>
     消息订阅
   </ng-template>
@@ -250,7 +284,7 @@
       <button nz-button nzType="primary" style="float:right" (click)="addModules()">添加</button>
     </div>
     <div *ngFor="let data of currentList;let i=index">
-      <nz-cascader [nzOptions]="treeOptions" [(ngModel)]="data.options"  (ngModelChange)="onOptionsChanges($event,i)">
+      <nz-cascader [nzOptions]="treeOptions" [(ngModel)]="data.options" (ngModelChange)="onOptionsChanges($event,i)">
       </nz-cascader>
       <label nz-checkbox [(ngModel)]="data.isNew">新增</label>
       <label nz-checkbox [(ngModel)]="data.isChange">修改</label>

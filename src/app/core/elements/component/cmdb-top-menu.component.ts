@@ -348,57 +348,103 @@ export class CmdbTopMenuComponent implements OnInit {
       });
     }
   }
-
+  objectKeys = Object.keys;
+  hostConfigList: any = {};
+  hostTotal = 0
+  hostConfigPageNum = 1;
+  activePanelList: any = [];
   showModal() {
     // $('#shareModal').modal('show')
     this.isTransferVisible = true;
+    this.getHostChangeList();
   }
 
+  //主机配置变更
+  getHostChangeList() {
+    let url =
+      "warehouse/showConfigChange.do?pageSize=10&pageNum=" +
+      this.hostConfigPageNum;
+    this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
+      if (data["code"] == "000000") {
+        this.hostConfigList = data.data.resultSet;
+        this.hostTotal = data.data.rowCount;
+        for (let temp in this.hostConfigList) {
+          this.activePanelList[temp] = { active: false };
+        }
+      } else {
+        swal("获取主机配置变更失败", data.message, "error");
+      }
+    });
+  }
   // 消息订阅
-  ordername = ""
-  sysname =""
-  isNewsedit = false
-  newseidtid = ''
+  ordername = "";
+  sysname = "";
+  isNewsedit = false;
+  newseidtid = "";
   newNews() {
     this.newVisible = true;
-    this.isNewsedit = false
+    this.isNewsedit = false;
   }
   saveNews() {
-    let that =this
-    let tList = []
-    for(let i of that.currentList){
-      let ChangeTypeList = []
-      if(i.isNew){ChangeTypeList.push('新增')}
-      if(i.isChange){ChangeTypeList.push('修改')}
-      if(i.isDel){ChangeTypeList.push('删除')}
-      if(!i.options){
-        toastr["error"]("模型不能为空", "消息订阅：");
-        return
+    let that = this;
+    let tList = [];
+    for (let i of that.currentList) {
+      let ChangeTypeList = [];
+      if (i.isNew) {
+        ChangeTypeList.push("新增");
       }
-      tList.push({'ID':i.id,'ModuleID':i.options[2],'ChangeType': ChangeTypeList.toString()})
+      if (i.isChange) {
+        ChangeTypeList.push("修改");
+      }
+      if (i.isDel) {
+        ChangeTypeList.push("删除");
+      }
+      if (!i.options) {
+        toastr["error"]("模型不能为空", "消息订阅：");
+        return;
+      }
+      tList.push({
+        ID: i.id,
+        ModuleID: i.options[2],
+        ChangeType: ChangeTypeList.toString(),
+      });
     }
     // 保存消息订阅
-    let url = "" 
-    if(!that.isNewsedit){
-      url ="subscriptionMessage/insertMessage.do?Name="+that.ordername+'&SystemName='+that.sysname +'&ModuleID_ChangeTypes='+JSON.stringify(tList);
-    }else{
-      url ="subscriptionMessage/updateMessage.do?ID="+that.newseidtid+"&Name="+that.ordername+'&SystemName='+that.sysname +'&ID_ModuleID_ChangeTypes='+JSON.stringify(tList);
-    }
-  this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
-    if (data["code"] == "000000") {
-      that.handleNewCancel()
-      toastr["success"]("保存成功", "消息订阅：");
-      that.getMessageList()
+    let url = "";
+    if (!that.isNewsedit) {
+      url =
+        "subscriptionMessage/insertMessage.do?Name=" +
+        that.ordername +
+        "&SystemName=" +
+        that.sysname +
+        "&ModuleID_ChangeTypes=" +
+        JSON.stringify(tList);
     } else {
-      swal("获取支持人员失败", data.message, "error");
+      url =
+        "subscriptionMessage/updateMessage.do?ID=" +
+        that.newseidtid +
+        "&Name=" +
+        that.ordername +
+        "&SystemName=" +
+        that.sysname +
+        "&ID_ModuleID_ChangeTypes=" +
+        JSON.stringify(tList);
     }
-  });
+    this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
+      if (data["code"] == "000000") {
+        that.handleNewCancel();
+        toastr["success"]("保存成功", "消息订阅：");
+        that.getMessageList();
+      } else {
+        swal("获取支持人员失败", data.message, "error");
+      }
+    });
   }
   handleNewCancel() {
     this.newVisible = false;
-    this.ordername = ""
-    this.sysname = ""
-    this.currentList = []
+    this.ordername = "";
+    this.sysname = "";
+    this.currentList = [];
   }
 
   treeOptions: any[] | null = null; // 模型树
@@ -407,7 +453,7 @@ export class CmdbTopMenuComponent implements OnInit {
   // 添加 消息订阅
   addModules() {
     this.currentList.push({
-      id:'',
+      id: "",
       options: null,
       isNew: false,
       isChange: false,
@@ -446,46 +492,54 @@ export class CmdbTopMenuComponent implements OnInit {
       }
     });
   }
-  onOptionsChanges(values: any,index:any): void {
-    for(let tempi in this.currentList){
-      if(JSON.stringify(this.currentList[tempi].options) == JSON.stringify(values)&&tempi!=index){
+  onOptionsChanges(values: any, index: any): void {
+    for (let tempi in this.currentList) {
+      if (
+        JSON.stringify(this.currentList[tempi].options) ==
+          JSON.stringify(values) &&
+        tempi != index
+      ) {
         toastr["error"]("模型重复", "消息订阅：");
         setTimeout(() => {
-          this.currentList[index].options = null
+          this.currentList[index].options = null;
         }, 10);
-       
-        return
+
+        return;
       }
     }
   }
-  
+
   // 编辑消息订阅
-  changeNews(temp:any){
+  changeNews(temp: any) {
     let that = this;
-    let url = "subscriptionMessage/getSubscriptionMessageList.do?ID="+temp.id;
+    let url = "subscriptionMessage/getSubscriptionMessageList.do?ID=" + temp.id;
     this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
       if (data["code"] == "000000") {
-        that.isNewsedit = true
-        that.newseidtid = temp.id
-        that.newVisible = true
+        that.isNewsedit = true;
+        that.newseidtid = temp.id;
+        that.newVisible = true;
         that.ordername = temp.name;
-        that.sysname = temp.systemName
-        for(let temp of data['data']){
-           that.currentList.push({'id':temp.id,'options':that.treeOptionsPath[temp.moduleID],'isNew':temp.changeType.indexOf('新增') > -1,'isChange':temp.changeType.indexOf('修改') > -1,'isDel':temp.changeType.indexOf('删除') > -1})
+        that.sysname = temp.systemName;
+        for (let temp of data["data"]) {
+          that.currentList.push({
+            id: temp.id,
+            options: that.treeOptionsPath[temp.moduleID],
+            isNew: temp.changeType.indexOf("新增") > -1,
+            isChange: temp.changeType.indexOf("修改") > -1,
+            isDel: temp.changeType.indexOf("删除") > -1,
+          });
         }
       } else {
         swal("获取消息订阅信息失败", data.message, "error");
       }
     });
-    
-
   }
   // 新建消息订阅
   showNewsModal() {
     let that = this;
     let tempOptions = [];
     that.isNewsVisible = true;
-    that.isNewsedit = false
+    that.isNewsedit = false;
     that.loadingData2 = true;
     that.getMessageList();
     let url2 = "module/getModuleLsit.do";
@@ -493,23 +547,31 @@ export class CmdbTopMenuComponent implements OnInit {
       if (data["code"] == "000000") {
         tempOptions = data["data"];
         for (let t of tempOptions) {
-          t.label = t.ParentCategoryName.substring(0,t.ParentCategoryName.indexOf("("));
+          t.label = t.ParentCategoryName.substring(
+            0,
+            t.ParentCategoryName.indexOf("(")
+          );
           t.value = t.ParentCategoryID;
           if (t.Children && t.Children.length > 0) {
             for (let c1 of t.Children) {
-              c1.label = c1.CategoryName.substring(0,c1.CategoryName.indexOf("("));
+              c1.label = c1.CategoryName.substring(
+                0,
+                c1.CategoryName.indexOf("(")
+              );
               c1.value = c1.CategoryID;
               if (c1.Children && c1.Children.length > 0) {
                 for (let c2 of c1.Children) {
-                  let temppath =[]
-                  temppath.push(t.ParentCategoryID)
-                  temppath.push(c1.CategoryID)
-                  temppath.push(c2.moduleID)
-                  c2.label = c2.moduleName.substring(0,c2.moduleName.indexOf("("));
+                  let temppath = [];
+                  temppath.push(t.ParentCategoryID);
+                  temppath.push(c1.CategoryID);
+                  temppath.push(c2.moduleID);
+                  c2.label = c2.moduleName.substring(
+                    0,
+                    c2.moduleName.indexOf("(")
+                  );
                   c2.value = c2.moduleID;
                   c2.isLeaf = true;
-                  that.treeOptionsPath[c2.moduleID] = temppath
-
+                  that.treeOptionsPath[c2.moduleID] = temppath;
                 }
                 c1.children = c1.Children;
               }
@@ -663,7 +725,8 @@ export class CmdbTopMenuComponent implements OnInit {
     $("#windowMask").remove();
     this.showChangeLabelDiv = -1;
   }
-  isTransferVisible = false; // 待认领机器
+  isTransferVisible = false; //
+  selectModalType = 0;
   isResetVisible1 = false; //认领
   isResetVisible2 = false; //移交
   isNewsVisible = false; // 消息订阅
@@ -813,7 +876,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }, 10);
     const that = this;
     if (that.sortName2 && that.sortValue2) {
-      const tdata = JSON.parse(JSON.stringify(that._dataSet2))
+      const tdata = JSON.parse(JSON.stringify(that._dataSet2));
       setTimeout(() => {
         let tempsortlist = tdata.sort((a: any, b: any) =>
           that.sortValue2 === "ascend"
