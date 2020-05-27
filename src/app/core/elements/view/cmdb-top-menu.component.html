@@ -191,7 +191,7 @@
         <nz-collapse style= "height:500px;overflow-y: scroll;margin-bottom: 20px;">
           <nz-collapse-panel *ngFor="let panel of objectKeys(hostConfigList)" [nzHeader]="panel"
             [nzActive]="activePanelList[panel].active">
-            <nz-table [nzData]="hostConfigList[panel]" [nzScroll]="{ y: '200px' }">
+            <nz-table #hostconfigtabel [nzData]="hostConfigList[panel]" [nzScroll]="{ y: '200px' }">
               <thead>
                 <tr>
                   <th nzWidth="150px">名称</th>
@@ -202,7 +202,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let data of hostConfigList[panel]">
+                <tr *ngFor="let data of hostconfigtabel.data">
                   <td>{{ data["instanceName"] }}</td>
                   <td>{{ data["content"] }}</td>
                   <td>{{ data["description"] }}</td>
