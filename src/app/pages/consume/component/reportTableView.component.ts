@@ -545,6 +545,8 @@ export class reportTableView implements OnInit {
           }
         } else {
           self.repeatHostlist = [];
+          self.loadingHostList = false;
+          toastr["warning"](data.message);
         }
       },
       dataType: "json",
