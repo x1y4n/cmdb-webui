@@ -810,7 +810,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 let result = data.data;
-                if(result[0]['工号']){
+                if(result[0].hasOwnProperty("工号")){
                     // 支持人员增加工号和部门
                     result = data.data.map((itemd:any) => {
                         return {

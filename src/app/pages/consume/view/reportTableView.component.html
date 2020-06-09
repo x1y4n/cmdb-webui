@@ -444,9 +444,9 @@
         <div style="margin-bottom: 6px;width:30%;display: inline-block;">
           <span>运维负责人：</span>
           <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedYunWei"
-            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event)" nzAllowClear
+            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event,1)" nzAllowClear
             nzPlaceHolder="请选择运维负责人">
-            <ng-container *ngFor="let item of personTree">
+            <ng-container *ngFor="let item of personTree1">
               <nz-option *ngIf="!isPersonLoading" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
             </ng-container>
             <nz-option *ngIf="isPersonLoading" nzDisabled nzCustomContent>
@@ -457,9 +457,9 @@
         <div style="margin-bottom: 6px;width:30%;display: inline-block;">
           <span>&nbsp;&nbsp;&nbsp;支持人员：</span>
           <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedZhiChi"
-            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event)" nzAllowClear
+            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event,2)" nzAllowClear
             nzPlaceHolder="请选择支持人员">
-            <ng-container *ngFor="let item of personTree">
+            <ng-container *ngFor="let item of personTree2">
               <nz-option *ngIf="!isPersonLoading" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
             </ng-container>
             <nz-option *ngIf="isPersonLoading" nzDisabled nzCustomContent>
@@ -504,7 +504,7 @@
             </nz-option>
           </nz-select>
         </div>
-        <div style="margin-bottom: 6px;width: 100px;float: right;">
+        <div style="margin-bottom: 6px;width: 60px;float: right;">
           <button nz-button style="float: right;" nzType="primary" (click)="searchRepeatHost(1)">搜索</button>
         </div>
       </div>

@@ -166,7 +166,7 @@ export class reportTableView implements OnInit {
     this.getOpinionList();
     this.getErrorList();
     this.getMaintainGroupList();
-    this.getPersonList("");
+    this.getPersonList("",0);
     this.getSystemList("");
     this.getMachineRoomList();
   }
@@ -417,6 +417,8 @@ export class reportTableView implements OnInit {
   selectedMachineRoom: any = []; //所选机房
   maintainTree: any = []; // 维护组树
   personTree: any = []; // 人员树
+  personTree1: any = []; // 人员树运维
+  personTree2: any = []; // 人员树支持
   systemTree: any = []; // 系统树
   machineRoomTree: any = []; // 机房树
   repeatType: number;
@@ -574,7 +576,7 @@ export class reportTableView implements OnInit {
   isPersonLoading: boolean = false;
   isSystemLoading: boolean = false;
   // 获取支持人员列表
-  getPersonList(value: string) {
+  getPersonList(value: string, type: number) {
     let self = this;
     self.isPersonLoading = true;
     $.ajax({
@@ -586,10 +588,20 @@ export class reportTableView implements OnInit {
         value,
       success: function (data: any) {
         if (data.code == "000000") {
-          self.personTree = data.data;
+          if(type == 0){
+            self.personTree = data.data;
+            self.personTree1 = data.data;
+            self.personTree2 = data.data;
+          }else if(type == 1){
+            self.personTree1 = data.data;
+          }else if(type == 2){
+            self.personTree2 = data.data;
+          }
           self.isPersonLoading = false;
         } else {
           self.personTree = [];
+          self.personTree1 = [];
+          self.personTree2 = [];
           self.isPersonLoading = false;
         }
       },
