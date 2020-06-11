@@ -146,7 +146,7 @@ export class CmdbLoginComponent implements OnInit {
                         //     console.log("关闭");
                         //  };
                         if (data.data["isAdmin"] == '30') {
-                            let link = ['/main/front-page'];
+                            let link = ['/main/resource-main'];
                             this.router.navigate(link);
                         } else {
                             let link = ['/main/maintain'];

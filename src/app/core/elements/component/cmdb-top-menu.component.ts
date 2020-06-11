@@ -1065,7 +1065,7 @@ export class CmdbTopMenuComponent implements OnInit {
   }
 
   redirectAll() {
-    this.router.navigate(["/main/front-page"]);
+    this.router.navigate(["/main/resource-main"]);
   }
 
   ngOnChanges() {

@@ -101,7 +101,7 @@ export class AppComponent implements OnInit {
                                 this.router.navigate([link]);
                         } else {
                             if (data.data["isAdmin"] == '30') {
-                                let link = ['/main/front-page'];
+                                let link = ['/main/resource-main'];
                                 this.router.navigate(link);
                             } else {
                                 let link = ['/main/maintain'];

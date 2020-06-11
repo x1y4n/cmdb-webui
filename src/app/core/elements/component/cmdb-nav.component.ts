@@ -64,12 +64,19 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                     this.isAdmin = arr[1]
                 }
             }
-            this.tabs = [{
-                name: '总览',
+            this.tabs = [
+            // {
+            //     name: '总览',
+            //     // icon:'fa fa-area-chart',
+            //     link: 'front-page',
+            //     show: true
+            // }, 
+            {
+                name: '资源查询',
                 // icon:'fa fa-area-chart',
-                link: 'front-page',
+                link: 'resource-main',
                 show: true
-            }, {
+            },{
                 name: '维护管理',
                 // icon:'fa fa-area-chart',
                 link: 'maintain',
@@ -90,11 +97,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 // icon:'fa fa-area-chart',
                 link: 'business',
                 show: this.isAdmin == '30' || this.isAdmin == '15' ? true : false
-            }, {
-                name: '资源查询',
-                // icon:'fa fa-area-chart',
-                link: 'resource-main',
-                show: true
             }
             ]
             this.tabss = [
