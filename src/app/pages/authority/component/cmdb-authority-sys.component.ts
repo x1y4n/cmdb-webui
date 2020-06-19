@@ -42,11 +42,17 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         name: '姓名',
         value: 'username'
     }, {
+        name: '工号',
+        value: 'hireID'
+    }, {
         name: '性别',
         value: 'sex'
     }, {
         name: '手机',
         value: 'mobile'
+    }, {
+        name: '微信',
+        value: 'weChat'
     }, {
         name: '地址',
         value: 'address'
@@ -73,6 +79,8 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     //当前用户
     curUser: any = {}
 
+    // 用户搜索关键字
+    keywords: string = ''
     //页面高度
     pageHeight: string
     tabHeight: number
@@ -124,7 +132,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
 
     //获取组织表格数据
     getTableData() {
-        let url = 'user/getUserByOrgID.do?organizationID=' + this.selectOrgID
+        let url = 'user/getUserByOrgID.do?organizationID=' + this.selectOrgID + '&keyword=' + this.keywords
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data['code'] == '000000') {
                 this.tableData = data.data
@@ -152,7 +160,9 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 "comment": "",
                 "email": "",
                 "loginname": "",
+                "hireID": "",
                 "mobile": "",
+                "weChat":"",
                 "password": "123456",
                 "sessionID": "",
                 "sex": "",
@@ -312,7 +322,6 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                             new cookie().setCookie("password", data.data["password"], 2*60, "/");
                             new cookie().setCookie("img", data.data["imagePath"], 2*60, "/");
                             new cookie().setCookie("trueName", data.data["username"], 2*60, "/");
-                            console.log('ddddddddddddddddd' + this.newOrEditData.loginname)
                             this.CmdbService.setUser(Math.random().toString())
                         }
                     });

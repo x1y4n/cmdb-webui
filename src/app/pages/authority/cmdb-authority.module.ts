@@ -19,12 +19,13 @@ import { SimpleNavtModule } from '../../core/simpNav/simple-nav.module'
 import { SearchPipeModule } from '../../core/pipe/cmdb-filter.module'
 // import { SearchPipe } from '../../core/pipe/search-filter.pipe'
 import { NavSearchPipe } from '../../core/pipe/nav-search-filter.pipe'
+import { NgZorroAntdModule } from 'ng-zorro-antd';
 
 
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, SimpleNavtModule, CmdbTreeModule, CmdbTableModule, SearchPipeModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, FileUploadModule, ZorkTopoModule, SimpleNavtModule, CmdbTreeModule, CmdbTableModule, SearchPipeModule, NgZorroAntdModule],
     exports: [CmdbAuthorityComponent, CmdbAuthoritySysComponent, CmdbAuthorityRoleComponent, CmdbAuthorityTabstoryComponent, CmdbAuthorityTabComponent],
     declarations: [CmdbAuthorityComponent, CmdbAuthoritySysComponent, CmdbAuthorityRoleComponent, CmdbAuthorityTabstoryComponent, CmdbAuthorityTabComponent],
     providers: [CmdbService],
