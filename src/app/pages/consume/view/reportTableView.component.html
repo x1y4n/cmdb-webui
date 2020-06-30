@@ -347,7 +347,7 @@
     [totalNumber]="totalNumber" [end]='totalPage' [length]='totalPage' [currPage]='selectPage'
     (change)='pageChange($event)'></zork-paging>
   <!-- 登录查询 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 520px;" *ngIf="type=='loginSearch'">
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px;overflow-y: scroll;" *ngIf="type=='loginSearch'">
     <table *ngIf="loginInfoList.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
@@ -373,7 +373,7 @@
     </table>
   </div>
   <!-- 认领率 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 520px;" *ngIf="type=='claimRate'">
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px;overflow-y: scroll;" *ngIf="type=='claimRate'">
     <table *ngIf="claimRateList.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
@@ -402,7 +402,7 @@
     </table>
   </div>
   <!-- 待下架主机清单 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 520px;" *ngIf="type=='removedMachine'">
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px;overflow-y: scroll;" *ngIf="type=='removedMachine'">
     <table *ngIf="removedmachinekey.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
