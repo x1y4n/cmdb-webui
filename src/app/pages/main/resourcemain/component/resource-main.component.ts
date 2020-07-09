@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpClient, HttpRequest, HttpResponse } from '@angular/common/http';
 import { NzMessageService, UploadFile } from 'ng-zorro-antd';
@@ -23,7 +23,7 @@ declare var layer: any;
     templateUrl: './../view/resource-main.component.html',
     styleUrls: ['./style.css']
 })
-export class ResourceMainComponent implements OnInit {
+export class ResourceMainComponent implements OnInit, AfterViewInit {
     // btnUploadIsDisabled: Boolean; //使上传按钮失效
     // selectFileName: any = "未选择文件";
     // uploader: FileUploader = new FileUploader({
@@ -412,6 +412,23 @@ export class ResourceMainComponent implements OnInit {
         this._dataSet = []
         this.listOfDisplayData = []
         this.currentTotal = 0
+       
+    }
+    ngAfterViewInit() {
+        this.setScrollTop()
+        Observable.fromEvent(window, 'resize')
+        .debounceTime(100) // 以免频繁处理
+        .subscribe((event) => {
+            // 这里处理页面变化时的操作
+            this.setScrollTop()
+        });
+    }
+    setScrollTop(){
+        if($("#scrollTop").width() > 900){
+            $("#scrollTop").css("overflow","hidden");
+        }else{
+            $("#scrollTop").css("overflow-x","scroll");
+        }
     }
     // 全局搜索查询
     queryES() {
