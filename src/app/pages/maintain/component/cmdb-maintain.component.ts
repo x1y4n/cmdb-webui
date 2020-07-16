@@ -35,7 +35,6 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
         "维护动态",
         "自动发现"
     ];
-    // navTabs: Array<string> = ['维护组', '我的资源', '待审批实例', '维护动态'];
     //维护组列表
     maintainGroups: any = [];
     //navTabs选中序号
@@ -253,12 +252,8 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
     getMaintainGroupList(keyword?: string) {
         let ngthis = this;
         let maintainList = keyword ? "private_init" : this.keyword;
-        if (keyword) {
-            if (this.keyword == "") {
-                maintainList = "private_init";
-            } else {
-                maintainList = this.keyword;
-            }
+        if (keyword && this.keyword == "") {
+            maintainList = "private_init";
         } else {
             maintainList = this.keyword;
         }

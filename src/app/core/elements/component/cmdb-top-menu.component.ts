@@ -337,17 +337,21 @@ export class CmdbTopMenuComponent implements OnInit {
     } else if (index == 2) {
       this.isResetVisible2 = true;
       // 移交
-      let url =
-        "warehouse/getWarehouseInstance.do?moduleID=88&maintain=0&pageNum=1&pageSize=999999";
-      this.CmdbService.postDataByFullUrl(url, "").subscribe((data) => {
-        if (data["code"] == "000000") {
-          this.allPersonList = data["data"]["resultSet"];
-        } else {
-          swal("获取支持人员失败", data.message, "error");
-        }
-      });
+      this.onSearchOption('')
     }
   }
+  isSelectOptionLoading:boolean = false
+      //引用选项太多时取前100
+      onSearchOption(value: string){
+        this.isSelectOptionLoading = true
+        let url = 'moduleAttributes/getAttributesReference2.do?attributesID=2572' + "&keyword=" + value
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data['code'] == '000000') {
+                this.allPersonList = data.data
+                this.isSelectOptionLoading = false
+            }
+        })
+    }
   objectKeys = Object.keys;
   hostConfigList: any = {};
   hostTotal = 0

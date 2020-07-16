@@ -103,7 +103,19 @@ export class AppComponent implements OnInit {
                             if (data.data["isAdmin"] == '30') {
                                 let link = ['/main/resource-main'];
                                 this.router.navigate(link);
-                            } else {
+                            } else if(data.data["isAdmin"] == '5'){
+                                new cookie().deleteCookie("userID", "/");
+                                new cookie().deleteCookie("userName", "/");
+                                new cookie().deleteCookie("trueName", "/");
+                                new cookie().deleteCookie("sessionID", "/");
+                                new cookie().deleteCookie("password", "/");
+                                new cookie().deleteCookie("img", "/");
+                                new cookie().deleteCookie("isAdmin", "/");
+                                new cookie().deleteCookie("loginpass", "/");
+                                new cookie().deleteCookie("loginuser", "/");
+                                let link = ['/norole'];
+                                this.router.navigate(link);
+                            }else{
                                 let link = ['/main/maintain'];
                                 this.router.navigate(link);
                             }

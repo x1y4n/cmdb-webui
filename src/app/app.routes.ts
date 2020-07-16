@@ -10,6 +10,10 @@ export const routes: Route[] = [
         loadChildren: './core/login/cmdb-login.module#CmdbLoginModule'
     },
     {
+        path: 'norole',
+        loadChildren: './pages/norole/page-norole.module#PageNoroleModule'
+    },
+    {
         path: 'main',
         loadChildren: './pages/main/page-main.module#PageMainModule'
     },

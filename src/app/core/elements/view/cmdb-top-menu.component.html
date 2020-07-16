@@ -315,8 +315,12 @@
       </ng-template>
     </nz-list>
     <p style="margin: 20px 10px 10px 10px">移交给:</p>
-    <nz-select style="width: 100%;" nzShowSearch nzAllowClear nzPlaceHolder="请选择" [(ngModel)]="selectedPerson">
-      <nz-option *ngFor="let option of allPersonList" [nzLabel]="option['名称']" [nzValue]="option.ModuleInstanceID">
+    <nz-select style="width: 100%;" [(ngModel)]="selectedPerson" nzPlaceHolder="请选择支持人员" nzAllowClear nzShowSearch [nzServerSearch]="true" (nzOnSearch)="onSearchOption($event)">
+      <ng-container *ngFor="let option of allPersonList">
+        <nz-option *ngIf="!isSelectOptionLoading" [nzValue]="option.ID" [nzLabel]="option.Name"></nz-option>
+      </ng-container>
+      <nz-option *ngIf="isSelectOptionLoading" nzDisabled nzCustomContent>
+        <i class="anticon anticon-loading anticon-spin loading-icon"></i> Loading Data...
       </nz-option>
     </nz-select>
   </ng-template>
