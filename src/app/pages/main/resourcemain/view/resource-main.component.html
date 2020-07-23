@@ -5,28 +5,36 @@
       <form nz-form [formGroup]="validateForm" class="ant-advanced-search-form"
         style="background-color: #ffffff;border:0;padding-bottom: 12px;">
         <div id="scrollTop" style="width:100%;">
-        <div nz-row style="border-bottom: 1px solid #f0f2f5;min-width: 900px;">
-          <div nz-col [nzSpan]="8" *ngFor="let control of controlArray">
-            <nz-form-item nzFlex>
-              <nz-form-label [nzFor]="control.name">
-                {{control.name == '主机名' ? '&#12288;&#12288;&#12288;' + control.name:control.name}}</nz-form-label>
-              <nz-form-control>
-                <input style="font-size: 12px;" nz-input [placeholder]="control.name=='IP地址'?'批量时下载模板后上传查询':''" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
-              </nz-form-control>
-              <div *ngIf="control.name=='IP地址'" style="margin: 5px 0 0 10px;font-size: 18px;">
-                <nz-tooltip [nzTitle]="'下载模板'">
-               <i nz-tooltip class="anticon anticon-download" (click)="downloadFile()"></i>
-
-              </nz-tooltip>
-                <nz-tooltip [nzTitle]="'上传附件'">
-                  <nz-upload  [nzBeforeUpload]="beforeUpload">
-                      <i style="font-size: 18px;" nz-tooltip class="anticon anticon-upload"></i>
-                  </nz-upload>
-              </nz-tooltip>
-              </div>
-            </nz-form-item>
+          <div nz-row style="border-bottom: 1px solid #f0f2f5;min-width: 950px;">
+            <div nz-col [nzSpan]="8" *ngFor="let control of controlArray">
+              <nz-form-item nzFlex>
+                <nz-form-label [nzFor]="control.name">
+                  {{control.name == '主机名' ? '&#12288;&#12288;&#12288;' + control.name:control.name}}</nz-form-label>
+                <nz-form-control>
+                  <input style="font-size: 12px;" nz-input [placeholder]="control.name=='IP地址'?'批量时下载模板后上传查询':''"
+                    [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
+                </nz-form-control>
+                <div *ngIf="control.name=='IP地址'" style="margin: 5px 0 0 10px;font-size: 18px;display: flex;flex-wrap: nowrap;">
+                  <nz-tooltip [nzTitle]="'下载模板'">
+                    <i nz-tooltip class="anticon anticon-download" (click)="downloadFile(1)"></i>
+                  </nz-tooltip>
+                  <nz-tooltip [nzTitle]="'上传附件'">
+                    <nz-upload [nzBeforeUpload]="beforeUpload">
+                      <i style="font-size: 18px;margin-right: 10px;" nz-tooltip class="anticon anticon-upload"></i>
+                    </nz-upload>
+                  </nz-tooltip>
+                  <nz-tooltip [nzTitle]="'IP网段下载模板'">
+                    <i style="color: #1890ff;" nz-tooltip class="anticon anticon-download" (click)="downloadFile(2)"></i>
+                  </nz-tooltip>
+                  <nz-tooltip [nzTitle]="'IP网段上传附件'">
+                    <nz-upload [nzBeforeUpload]="beforeIPUpload">
+                      <i style="font-size: 18px;color: #1890ff;" nz-tooltip class="anticon anticon-upload"></i>
+                    </nz-upload>
+                  </nz-tooltip>
+                </div>
+              </nz-form-item>
+            </div>
           </div>
-        </div>
         </div>
         <div nz-row style="padding-top: 10px;">
           <div nz-col [nzSpan]="24">
@@ -153,7 +161,8 @@
         </ul>
       </div>
     </div>
-    <nz-modal  [nzTitle]="modalTitle" [nzContent]="modalContent"  [(nzVisible)]="isFeedBack"  (nzOnCancel)="feedBackCancel()" (nzOnOk)="feedBackOk()">
+    <nz-modal [nzTitle]="modalTitle" [nzContent]="modalContent" [(nzVisible)]="isFeedBack"
+      (nzOnCancel)="feedBackCancel()" (nzOnOk)="feedBackOk()">
       <ng-template #modalTitle>
         错误反馈
       </ng-template>
@@ -177,7 +186,9 @@
                   style="font-size: 12px;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;height: 35px;">
                   关系信息 </span>
 
-                <button nz-button  nzSize="small"  nzType="primary"  style="float: right;margin-right: 16px;margin-top:5px;" (click)="errorFeedBack(modal.title,modal.modalId)">错误反馈</button>
+                <button nz-button nzSize="small" nzType="primary"
+                  style="float: right;margin-right: 16px;margin-top:5px;"
+                  (click)="errorFeedBack(modal.title,modal.modalId)">错误反馈</button>
               </div>
               <!--基础属性-->
               <div *ngIf='modal.newModInsFlag==1' style=" height: 93%;overflow-y: auto;width: 100% ">

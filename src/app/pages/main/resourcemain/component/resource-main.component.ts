@@ -4,7 +4,6 @@ import { HttpClient, HttpRequest, HttpResponse } from '@angular/common/http';
 import { NzMessageService, UploadFile } from 'ng-zorro-antd';
 import { Observable } from 'rxjs/Observable';
 import * as FileSaver from 'file-saver';
-// import { FileUploader } from 'ng2-file-upload';
 import { CmdbService } from '../../../../core/service/cmdb-service.service';
 import * as XLSX from 'xlsx';
 import {
@@ -24,17 +23,9 @@ declare var layer: any;
     styleUrls: ['./style.css']
 })
 export class ResourceMainComponent implements OnInit, AfterViewInit {
-    // btnUploadIsDisabled: Boolean; //使上传按钮失效
-    // selectFileName: any = "未选择文件";
-    // uploader: FileUploader = new FileUploader({
-    //     url: config.webServer +'instance/ipBulkQuery.do',
-    //     method: 'POST',
-    //     itemAlias: 'file',
-    //     autoUpload: false,
-    //     allowedFileType: ['xlsx', 'xls'],
-    // });
     uploading = false;
     fileList: UploadFile[] = [];
+    IPfileList: UploadFile[] = [];
     // 查询关键字
     keyword: string = ''
     validateForm: FormGroup;
@@ -90,23 +81,37 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
         this.fileList =[]
         if(file.name.indexOf('.xlsx')>0){
             this.fileList.push(file);
-            this.handleUpload()
+            this.handleUpload(1)
         }else{
             toastr["warning"]("文件格式错误", "提示：");
         }
         return false
     }
+
+    beforeIPUpload = (file: UploadFile): any => {
+        this.IPfileList =[]
+        if(file.name.indexOf('.xlsx')>0){
+            this.IPfileList.push(file);
+            this.handleUpload(2)
+        }else{
+            toastr["warning"]("文件格式错误", "提示：");
+        }
+        return false
+    }
+
     fileName =''
-    handleUpload(): void {
+    handleUpload(type:number): void {
         let that = this
         const formData = new FormData();
-        this.fileList.forEach((file: any) => {
+        const result = type == 1 ? this.fileList : this.IPfileList
+        const url =  type == 1 ? 'instance/ipBulkQuery.do' : 'instance/ipNetworkSegmentQuery.do'
+        result.forEach((file: any) => {
             that.fileName =file.name
             formData.append('file', file);
         });
         this.uploading = true;
         var xhr = new XMLHttpRequest();
-        xhr.open('post', config.webServer + 'instance/ipBulkQuery.do', true);
+        xhr.open('post', config.webServer + url, true);
 
         xhr.responseType = "blob"; // 返回类型blob
         xhr.withCredentials = true;
@@ -119,6 +124,7 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
                 var blob = xhr.response;
                 var fileName = that.fileName;
                 that.fileList =[]
+                that.IPfileList =[]
                 if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
                     navigator.msSaveBlob(blob, fileName);
                 } else {
@@ -132,44 +138,6 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
         };
 
     }
-    // selectedFileOnChanged(event: any) {
-    //     // 打印文件选择名称
-    //     this.btnUploadIsDisabled = false;
-    //     this.selectFileName = event.target.value.substr(event.target.value.lastIndexOf("\\") + 1);
-    //     console.log(this.selectFileName);
-    // }
-
-    // uploadFile() {
-    //     // 上传
-    //     this.btnUploadIsDisabled = true;
-    //     this.uploader.queue[0].onSuccess = (response, status, headers) => {
-    //         // 上传文件成功
-    //         if (status === 200) {
-    //             // 上传文件后获取服务器返回的数据
-    //             this.btnUploadIsDisabled = false;
-    //             var blob = new Blob([response],{type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8'
-    //         });
-    //             console.log('1',headers)
-    //             var fileName = '实例.xls';
-    //             if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
-    //                 navigator.msSaveBlob(blob, fileName);
-    //             } else {
-    //                 var link = document.createElement("a");
-    //                 link.href = window.URL.createObjectURL(blob);
-    //                 link.download = fileName;
-    //                 link.click();
-    //                 window.URL.revokeObjectURL(link.href);
-    //             }
-    //         } else {
-    //             // 上传文件后获取服务器返回的数据错误
-    //             this.btnUploadIsDisabled = false;
-    //         }
-    //     };
-    //     this.uploader.queue[0].upload(); // 开始上传
-    // }
-    // selectFile() {
-    //     document.getElementById("file").click();
-    // }
 
     filterState(value: string[]): void {
         this.searchState = value;
@@ -250,9 +218,11 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
     currentTotal: number = 0
 
     // 批量查询下载模板
-    downloadFile(){
+    downloadFile(type: number){
+        const url =  type == 1 ? 'instance/ipBulkQueryTemplateDownload.do' : 'instance/ipNetworkSegmentTemplateDownload.do'
+        const filename =  type == 1 ? 'ip批量查询模板.xlsx' : 'ip网段批量查询模板.xlsx'
         var xhr = new XMLHttpRequest();
-        xhr.open('post', config.webServer + 'instance/ipBulkQueryTemplateDownload.do', true);
+        xhr.open('post', config.webServer + url, true);
 
         xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
         xhr.responseType = "blob"; // 返回类型blob
@@ -263,7 +233,7 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
         xhr.onreadystatechange = function () {
             if (xhr.readyState == 4 && xhr.status == 200) {
                 var blob = xhr.response;
-                var fileName = 'ip批量查询模板.xlsx';
+                var fileName = filename;
                 if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
                     navigator.msSaveBlob(blob, fileName);
                 } else {
@@ -424,7 +394,7 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
         });
     }
     setScrollTop(){
-        if($("#scrollTop").width() > 900){
+        if($("#scrollTop").width() > 950){
             $("#scrollTop").css("overflow","hidden");
         }else{
             $("#scrollTop").css("overflow-x","scroll");
