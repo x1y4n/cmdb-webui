@@ -1,14 +1,9 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output, Injectable } from '@angular/core';
-import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
+import { Component, OnInit, Injectable } from '@angular/core';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Observable } from 'rxjs/Observable';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Subscription } from 'rxjs/Subscription';
-import { keysPipe } from '../public.pipe';
 import { TimelineComponent } from '../../../core/timeline/component/timeline.component';
-import { HtmlPipe } from '../htmlPipe.pipe'
 declare var toastr: any;
-declare var config: any;
 declare var $: any;
 declare var swal: any;
 declare var layer: any;
@@ -20,34 +15,36 @@ declare var layer: any;
     styleUrls: ['../view/style.css']
 })
 @Injectable()
-export class PublicComponent implements OnInit, OnChanges {
+export class PublicComponent implements OnInit {
     //页面的高度自适应
     pageHeight: number
     tabHeight: number
 
     // 查询关键字
     keyword: string = ''
-
+    moduleName: string = ""
+    showbackbtn: boolean = true
     // 结果
     result: Array<any> = []
     htmlTxt: string = '<span style="color:red">hahah</span>'
 
     // 分页
-    curPage: number = 1
-    totalPage: number = 1
-    pageLength: number = 20
+    total: number = 1
+    pageSize: number = 10;
+    pageLength: number = 10
     selectPage: number = 1
-    totalNumber: number = 1
-
+    attrList: any = []
+    attrList2: any = []
+    dataSet: any = [];
+    loadingData = false
+    _allChecked = false;
+    _indeterminate = false;
 
     //时间轴数据
     timelineData: Array<any> = []
 
     // 当前实例
     curIns: string = '';
-
-
-    index: number = -1;
     modalList: any[] = [];
     ids: any[] = [];
     wait: any;
@@ -57,6 +54,11 @@ export class PublicComponent implements OnInit, OnChanges {
 
     //定义一个加载变量
     loading: number = 0;
+
+    tipList: any ={
+        '主机':'包含所属系统、运维负责人等信息',
+        '服务器':'包含序列号、机柜、U数等信息'
+    }
 
     constructor(
         private CmdbService: CmdbService,
@@ -93,14 +95,40 @@ export class PublicComponent implements OnInit, OnChanges {
             "showMethod": "fadeIn",
             "hideMethod": "fadeOut"
         }
+        this.showbackbtn = true
         this.route.queryParams.subscribe((item:any) => {
             this.keyword = item.keywords
-            this.index = -1;
-            this.queryES()
+            if(item.moduletype == '全部分类'){
+                this.moduleName = ''
+                this.queryES()
+            }else{
+                this.showbackbtn = false
+                this.moduleName = item.moduletype
+                this.queryES(item.moduletype)
+            }
+            
         })
 
 
 
+    }
+
+    // 新全局查询部分
+    refreshStatus(): void {
+        if (this.dataSet.length === 0) {
+            this._allChecked = false
+            this._indeterminate = false
+            return
+        }
+        const allChecked = this.dataSet.every((value: any) => value.checked === true);
+        const allUnChecked = this.dataSet.every((value:any) => !value.checked);
+        this._allChecked = allChecked;
+        this._indeterminate = (!allChecked) && (!allUnChecked);
+    }
+
+    _checkAll(value: boolean): void {
+        this.dataSet.forEach((data: any) => data.checked = value);
+        this.refreshStatus();
     }
 
 
@@ -122,11 +150,10 @@ export class PublicComponent implements OnInit, OnChanges {
         var mlength = that.modalList.length;
         that.ids.push(row.ID);
         that.modalList.push(temp);
-        console.log("sss",that.modalList);
         setTimeout(() => {
             layer.open({
                 type: 1,
-                title: temp.title,
+                title: [temp.title, 'text-align: center;font-size: 18px;font-weight: 600;'],
                 area: ['1150px', '650px'],
                 shade: 0,
                 maxmin: true,
@@ -148,31 +175,51 @@ export class PublicComponent implements OnInit, OnChanges {
 
     }
 
-    moduleName: string = ""
 
-    chooseModule(index: number, name: string) {
+    chooseModule(name: string) {
         this.moduleName = name || "";
-        this.curPage = this.selectPage = 1
-        this.index = index;
+        this.selectPage = 1
         this.queryES(name)
     }
 
+    searchData(reset: boolean = false): void {
+        if (reset) {
+          this.selectPage = 1;
+        }
+        this.loadingData = true;
+        this.queryES(this.moduleName)
+      }
+    shownodata: boolean = false
     // 全局搜索查询
     queryES(muduleName?: string) {
+        let fromn = 10 * (this.selectPage - 1)
         this.loading = 0
+        this.shownodata = false
         muduleName = muduleName || ""
-        let url = 'es/search.do?'
-        let params = 'queryItem=' + this.keyword + '&pageNum=' + this.selectPage + '&pageSize=' + this.pageLength + "&moduleName=" + muduleName
+        let url = 'es/globalSearch.do'
+        let params = 'queryItem=' + this.keyword + '&from=' +  fromn + '&size=' + this.pageSize + "&moduleName=" + muduleName
         this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
             this.loading = 1;
             if (data.code == '000000') {
                 if (!muduleName) {
-                    this.moduleNumber = this.transformData(data.data.moduleCount);
+                    this.moduleNumber = this.transformData(data.data);
+                    if(this.moduleNumber.length == 0 ){
+                        this.shownodata = true
+                    }
+                    if(this.moduleNumber.length == 1){
+                        this.showbackbtn = false
+                        this.moduleName = this.moduleNumber[0].moduleName
+                        this.queryES(this.moduleName)
+                    }
+                }else{
+                    this.dataSet = data.data.resultSet
+                    this.attrList = data.data.attributes.split(',')
+                    this.attrList2 =  this.attrList.slice(1)
+                    this.loadingData = false
+                    this._allChecked = false
+                    this.total = data.data.resultCount
+                    
                 }
-                this.result = this.transformhighLight(data.data.resultSet)
-                this.curPage = data.data.pageNum
-                this.totalPage = data.data.pageCount
-                this.totalNumber = data.data.resultCount
             }
         })
     }
@@ -181,61 +228,28 @@ export class PublicComponent implements OnInit, OnChanges {
 
     //统计全部的实例数
     transformData(obj: any) {
-        if (obj !== null && Object.prototype.toString.call(obj) == "[object Object]") {
+        if (obj && obj.length > 0) {
             let transfoemedData = []
             let all = 0
-            for (let key in obj) {
-                if (obj.hasOwnProperty(key)) {
-                    all += Number(obj[key])
+            for (let key of obj) {
+                if (Object.keys(key)[0]) {
+                    all += Number(key[Object.keys(key)[0]])
                     transfoemedData.push({
-                        moduleName: key,
-                        moduleCount: obj[key]
+                        moduleName: Object.keys(key)[0],
+                        moduleCount: key[Object.keys(key)[0]]
                     })
                 }
             }
             this.allCount = all;
             return transfoemedData
+        }else{
+            return []
         }
     }
 
     //将返回的实例数据进行过滤，去掉不需要的信息
     filterData() {
         let reg = /^[a-zA-Z]+$/
-    }
-
-    // 分页
-    pageChange(selectPage: any) {
-        if (selectPage != undefined && Number(selectPage) != this.selectPage) {
-            this.selectPage = Number(selectPage);
-            this.queryES(this.moduleName)
-        }
-    }
-
-    // 跳转详情
-    // showDetail(res: any) {
-    //     console.log(res)
-    // 查出是实例停在原处弹框 mouduleInstance
-    // if (res._TYPE_ == 'mouduleInstance') {
-    // this.curIns = res.moduleName
-    // this.insDetail.dialog('open')
-    // } else if (res._TYPE_ == 'maintainGroup') {
-    // // 维护组跳到维护
-    // this.router.navigate(['maintain'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
-    // this.CmdbService.setResult(res)
-    // } else if (res._TYPE_ == 'consumeGroup') {
-    //     this.router.navigate(['consume'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
-    //     this.CmdbService.setResult(res)
-    // }
-
-    // }
-
-    jump() {
-        // this.router.navigate(['maintain'], { queryParams: { type: 'GS' }, relativeTo: this.route.parent })
-    }
-
-
-    ngOnChanges() {
-
     }
 
 
@@ -380,7 +394,7 @@ export class PublicComponent implements OnInit, OnChanges {
         setTimeout(() => {
             layer.open({
                 type: 1,
-                title: row['名称'],
+                title: [row['名称'], 'text-align: center;font-size: 18px;font-weight: 600;'],
                 content: $(`#${row.private_id}`),
                 area: ['1150px', '650px'],
                 shade: 0,
@@ -509,19 +523,6 @@ export class PublicComponent implements OnInit, OnChanges {
 
     }
 
-    backIns() {
-        this.newModInsFlag = 1
-        this.ind = this.ind - 1
-        this.selRowName = this.saveName[this.ind]
-        this.saveName.splice(this.ind + 1, 1)
-        this.insAttrData = this.saveAllResult[this.ind]['insAttrData']
-        this.timelineData = this.saveAllResult[this.ind]['timelineData']
-        this.nextAttrData = this.saveAllResult[this.ind]['nextAttrData']
-        this.InsRela = this.saveAllResult[this.ind]['InsRela']
-        this.allRelaGroup = this.saveAllResult[this.ind]['allRelaGroup']
-        this.saveAllResult.splice(this.ind + 1, 1)
-    }
-
     getStyle(name: string) {
         if (name === '名称') {
             return {
@@ -625,7 +626,7 @@ export class PublicComponent implements OnInit, OnChanges {
         if (Array.isArray(res)) {
             for (let item of res) {
                 for (let key of Object.keys(item)) {
-                    blank = item[key].toString()
+                    blank = item[key] ? item[key].toString() : ''
                     if (blank.indexOf(this.keyword) > -1 && key.toString() != 'ID' && key.toString() != 'moduleID') {
                         item[key] = blank.replace(re, tag)
                     }

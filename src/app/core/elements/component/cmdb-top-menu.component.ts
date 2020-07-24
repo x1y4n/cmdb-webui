@@ -96,6 +96,8 @@ export class CmdbTopMenuComponent implements OnInit {
 
   // 全局搜索关键字
   keywords: string = "";
+  moduletype: string = "全部分类";
+  moduletypelist: Array<any> = [{ moduleName: "全部分类" }];
 
   maintainKey: string = "";
   searchBoxWidth: string;
@@ -131,14 +133,11 @@ export class CmdbTopMenuComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.router.events
-      .filter((event) => event instanceof NavigationStart)
-      .subscribe((res: any) => {
-        if (res.url.indexOf("/main/resource-main?keywords") == -1) {
-          this.keywords = "";
-        }
-      });
-
+    this.route.queryParams.subscribe((item: any) => {
+      this.keywords = item.keywords || "";
+      this.moduletype = item.moduletype || "全部分类";
+    });
+    this.getAllModule();
     this.getTable();
     // this.getPcTable()
     // this.getHostTable()
@@ -225,6 +224,26 @@ export class CmdbTopMenuComponent implements OnInit {
     } else {
       return "no-search";
     }
+  }
+  getAllModule() {
+    const that = this;
+    let url = "module/getModules.do";
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data["code"] == "000000") {
+        that.moduletypelist = that.moduletypelist
+          .concat(data["data"])
+          .filter((item) => {
+            return (
+              item.moduleName != "IP" &&
+              item.moduleName != "云服务器" &&
+              item.moduleName != "云资源池" &&
+              item.moduleName != "云集群"
+            );
+          });
+      } else {
+        that.moduletypelist = [{ moduleName: "全部分类" }];
+      }
+    });
   }
 
   getTable() {
@@ -337,24 +356,27 @@ export class CmdbTopMenuComponent implements OnInit {
     } else if (index == 2) {
       this.isResetVisible2 = true;
       // 移交
-      this.onSearchOption('')
+      this.onSearchOption("");
     }
   }
-  isSelectOptionLoading:boolean = false
-      //引用选项太多时取前100
-      onSearchOption(value: string){
-        this.isSelectOptionLoading = true
-        let url = 'moduleAttributes/getAttributesReference2.do?attributesID=2572' + "&keyword=" + value
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.allPersonList = data.data
-                this.isSelectOptionLoading = false
-            }
-        })
-    }
+  isSelectOptionLoading: boolean = false;
+  //引用选项太多时取前100
+  onSearchOption(value: string) {
+    this.isSelectOptionLoading = true;
+    let url =
+      "moduleAttributes/getAttributesReference2.do?attributesID=2572" +
+      "&keyword=" +
+      value;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data["code"] == "000000") {
+        this.allPersonList = data.data;
+        this.isSelectOptionLoading = false;
+      }
+    });
+  }
   objectKeys = Object.keys;
   hostConfigList: any = {};
-  hostTotal = 0
+  hostTotal = 0;
   hostConfigPageNum = 1;
   activePanelList: any = [];
   showModal() {
@@ -914,10 +936,12 @@ export class CmdbTopMenuComponent implements OnInit {
   search() {
     let temp = this.keywords.replace(/^\s+|\s+$/gm, "");
     this.keywords = temp;
-    // this.router.navigate(['/main/global-search'], { queryParams: { keywords: this.keywords } })
-    this.router.navigate(["/main/resource-main"], {
-      queryParams: { keywords: this.keywords },
+    this.router.navigate(["/main/global-search"], {
+      queryParams: { keywords: this.keywords, moduletype: this.moduletype },
     });
+    // this.router.navigate(["/main/resource-main"], {
+    //   queryParams: { keywords: this.keywords },
+    // });
   }
   //登出
   checkoutlog() {

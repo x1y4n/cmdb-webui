@@ -10,11 +10,11 @@ import { keysPipe } from './public.pipe'
 import { TimelineModule } from '../../core/timeline/timeline.module';
 import { HtmlPipe } from './htmlPipe.pipe'
 import { PublicRoutingModule } from './public-routing.module';
-
+import { NgZorroAntdModule } from 'ng-zorro-antd';
 
 
 @NgModule({
-    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, TimelineModule, PublicRoutingModule],
+    imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, TimelineModule, PublicRoutingModule, NgZorroAntdModule],
     declarations: [PublicComponent, keysPipe, HtmlPipe],
     providers: [CmdbService]
 })

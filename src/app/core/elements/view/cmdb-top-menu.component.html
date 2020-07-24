@@ -7,6 +7,17 @@
     style="float:left;font-family: PingFangSC-Medium;font-size: 16px;color: rgba(0,0,0,0.70);letter-spacing: 0.23px;font-weight: 550;line-height:  62px;margin-left:  50px;">
     当前位置：{{ currentSite }}
   </div>
+  <div style="float:left;width: calc(100% - 550px);padding: 15px 48px 0;">
+    <nz-input-group [nzAddOnBefore]="addOnBeforeTemplate">
+      <input type="text" nz-input [(ngModel)]="keywords" placeholder="请输入关键字，回车查询" (keyup.enter)="search()" readonly   
+      onfocus="this.removeAttribute('readonly');">
+    </nz-input-group>
+    <ng-template #addOnBeforeTemplate>
+      <nz-select style="width: 150px;" [(ngModel)]="moduletype">
+        <nz-option  *ngFor="let module of moduletypelist" [nzLabel]="module.moduleName" [nzValue]="module.moduleName"></nz-option>
+      </nz-select>
+    </ng-template>
+  </div>
   <ul
     style="float:right;font-family: PingFangSC-Regular;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;">
     <!-- 消息订阅 -->
@@ -38,7 +49,7 @@
       </a>
     </li>
   </ul>
-  <div [style.width]="searchBoxWidth" style="float:left;height:62px;line-height:62px;padding-left:40px">
+  <!-- <div [style.width]="searchBoxWidth" style="float:left;height:62px;line-height:62px;padding-left:40px">
     <div class="slide-nav" style="height:36px;display:inline-block" [style.width]="barWidth">
       <input type="text" onfocus="this.placeholder=''" onblur="this.placeholder='请输入IP/主机名/序列号/运维负责人，回车查询'"
         placeholder="请输入IP/主机名/序列号/运维负责人，回车查询" [(ngModel)]="keywords" style="width:100%;height:100%"
@@ -46,9 +57,7 @@
 
     </div>
     <span style="cursor: pointer;margin-left: -30px;font-size: 16px;margin-right: 20px;" (click)="reset()">✖</span>
-    <!-- <i style="zoom:132%;cursor:pointer" title="展开全局搜索" (click)="search()" class="fa fa-search">
-    </i> -->
-  </div>
+  </div> -->
 </div>
 
 <!--更多待认领模态框-->
@@ -189,7 +198,7 @@
         </nz-table>
       </nz-tab>
       <nz-tab nzTitle="主机配置变更">
-        <nz-collapse style= "height:500px;overflow-y: scroll;margin-bottom: 20px;">
+        <nz-collapse style="height:500px;overflow-y: scroll;margin-bottom: 20px;">
           <nz-collapse-panel *ngFor="let panel of objectKeys(hostConfigList)" [nzHeader]="panel"
             [nzActive]="activePanelList[panel].active">
             <nz-table #hostconfigtabel [nzData]="hostConfigList[panel]" [nzScroll]="{ y: '200px' }">
@@ -214,7 +223,8 @@
             </nz-table>
           </nz-collapse-panel>
         </nz-collapse>
-        <nz-pagination [(nzPageIndex)]="hostConfigPageNum" (nzPageIndexChange)="getHostChangeList()" [nzTotal]="hostTotal"></nz-pagination>
+        <nz-pagination [(nzPageIndex)]="hostConfigPageNum" (nzPageIndexChange)="getHostChangeList()"
+          [nzTotal]="hostTotal"></nz-pagination>
       </nz-tab>
     </nz-tabset>
   </ng-template>
@@ -315,7 +325,8 @@
       </ng-template>
     </nz-list>
     <p style="margin: 20px 10px 10px 10px">移交给:</p>
-    <nz-select style="width: 100%;" [(ngModel)]="selectedPerson" nzPlaceHolder="请选择支持人员" nzAllowClear nzShowSearch [nzServerSearch]="true" (nzOnSearch)="onSearchOption($event)">
+    <nz-select style="width: 100%;" [(ngModel)]="selectedPerson" nzPlaceHolder="请选择支持人员" nzAllowClear nzShowSearch
+      [nzServerSearch]="true" (nzOnSearch)="onSearchOption($event)">
       <ng-container *ngFor="let option of allPersonList">
         <nz-option *ngIf="!isSelectOptionLoading" [nzValue]="option.ID" [nzLabel]="option.Name"></nz-option>
       </ng-container>
