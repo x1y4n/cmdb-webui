@@ -1,638 +1,819 @@
-import { Component, OnInit, Injectable } from '@angular/core';
-import { CmdbService } from '../../../core/service/cmdb-service.service';
-import { Observable } from 'rxjs/Observable';
-import { Router, ActivatedRoute } from '@angular/router';
-import { TimelineComponent } from '../../../core/timeline/component/timeline.component';
+import { Component, OnInit, Injectable } from "@angular/core";
+import { CmdbService } from "../../../core/service/cmdb-service.service";
+import { Observable } from "rxjs/Observable";
+import { Router, ActivatedRoute } from "@angular/router";
+import { TimelineComponent } from "../../../core/timeline/component/timeline.component";
+import * as XLSX from "xlsx";
+import * as FileSaver from "file-saver";
 declare var toastr: any;
 declare var $: any;
 declare var swal: any;
 declare var layer: any;
-
+declare var config: any;
 
 @Component({
-    selector: 'public',
-    templateUrl: './../view/public.component.html',
-    styleUrls: ['../view/style.css']
+  selector: "public",
+  templateUrl: "./../view/public.component.html",
+  styleUrls: ["../view/style.css"],
 })
 @Injectable()
 export class PublicComponent implements OnInit {
-    //页面的高度自适应
-    pageHeight: number
-    tabHeight: number
+  //页面的高度自适应
+  pageHeight: number;
+  tabHeight: number;
+  tabInfos: number;
+  exlName: string
+  // 查询关键字
+  keyword: string = "";
+  moduleName: string = "";
+  showbackbtn: boolean = true;
+  // 结果
+  result: Array<any> = [];
+  htmlTxt: string = '<span style="color:red">hahah</span>';
 
-    // 查询关键字
-    keyword: string = ''
-    moduleName: string = ""
-    showbackbtn: boolean = true
-    // 结果
-    result: Array<any> = []
-    htmlTxt: string = '<span style="color:red">hahah</span>'
+  // 分页
+  total: number = 1;
+  pageSize: number = 10;
+  selectPage: number = 1;
+  attrList: any = [];
+  attrList2: any = [];
+  dataSet: any = [];
+  loadingData = false;
+  _allChecked = false;
+  _indeterminate = false;
+  // 导出时关系多选
+  allRelaChecked = false;
+  RelaIndeterminate = false;
+  checkRela: any = []; // 导出时多选关系
+  //时间轴数据
+  timelineData: Array<any> = [];
 
-    // 分页
-    total: number = 1
-    pageSize: number = 10;
-    pageLength: number = 10
-    selectPage: number = 1
-    attrList: any = []
-    attrList2: any = []
-    dataSet: any = [];
-    loadingData = false
-    _allChecked = false;
-    _indeterminate = false;
+  // 当前实例
+  curIns: string = "";
+  modalList: any[] = [];
+  ids: any[] = [];
+  wait: any;
+  moduleNumber: any = [];
 
-    //时间轴数据
-    timelineData: Array<any> = []
+  globalSearch: any;
 
-    // 当前实例
-    curIns: string = '';
-    modalList: any[] = [];
-    ids: any[] = [];
-    wait: any;
-    moduleNumber: any = []
+  //定义一个加载变量
+  loading: number = 0;
 
-    globalSearch: any;
+  tipList: any = {
+    主机: "包含所属系统、运维负责人等信息",
+    服务器: "包含序列号、机柜、U数等信息",
+  };
 
-    //定义一个加载变量
-    loading: number = 0;
+  constructor(
+    private CmdbService: CmdbService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {}
 
-    tipList: any ={
-        '主机':'包含所属系统、运维负责人等信息',
-        '服务器':'包含序列号、机柜、U数等信息'
-    }
+  ngOnInit() {
+    this.pageHeight = document.documentElement.clientHeight - 105;
+    this.tabHeight = document.documentElement.clientHeight - 145;
+    this.globalSearch = document.body.offsetWidth - 270;
+    // 页面监听
+    Observable.fromEvent(window, "resize")
+      .debounceTime(100) // 以免频繁处理
+      .subscribe((event) => {
+        // 这里处理页面变化时的操作
+        this.pageHeight = document.documentElement.clientHeight - 105;
+        this.tabHeight = document.documentElement.clientHeight - 145;
 
-    constructor(
-        private CmdbService: CmdbService,
-        private router: Router,
-        private route: ActivatedRoute
-    ) { }
-
-    ngOnInit() {
-        this.pageHeight = document.documentElement.clientHeight - 105
-        this.tabHeight = document.documentElement.clientHeight - 145
-        this.globalSearch = document.body.offsetWidth - 270
-        // 页面监听
-        Observable.fromEvent(window, 'resize')
-            .debounceTime(100) // 以免频繁处理
-            .subscribe((event) => {
-                // 这里处理页面变化时的操作
-                this.pageHeight = document.documentElement.clientHeight - 105
-                this.tabHeight = document.documentElement.clientHeight - 145
-
-                this.globalSearch = document.body.offsetWidth - 270
-                // console.log(this.pageHeight);
-            });
-        toastr.options = {
-            "closeButton": true,
-            "debug": true,
-            "positionClass": "toast-bottom-right",
-            "onclick": null,
-            "showDuration": "1000",
-            "hideDuration": "1000",
-            "timeOut": "5000",
-            "extendedTimeOut": "1000",
-            "showEasing": "swing",
-            "hideEasing": "linear",
-            "showMethod": "fadeIn",
-            "hideMethod": "fadeOut"
-        }
-        this.showbackbtn = true
-        this.route.queryParams.subscribe((item:any) => {
-            this.keyword = item.keywords
-            if(item.moduletype == '全部分类'){
-                this.moduleName = ''
-                this.queryES()
-            }else{
-                this.showbackbtn = false
-                this.moduleName = item.moduletype
-                this.queryES(item.moduletype)
-            }
-            
-        })
-
-
-
-    }
-
-    // 新全局查询部分
-    refreshStatus(): void {
-        if (this.dataSet.length === 0) {
-            this._allChecked = false
-            this._indeterminate = false
-            return
-        }
-        const allChecked = this.dataSet.every((value: any) => value.checked === true);
-        const allUnChecked = this.dataSet.every((value:any) => !value.checked);
-        this._allChecked = allChecked;
-        this._indeterminate = (!allChecked) && (!allUnChecked);
-    }
-
-    _checkAll(value: boolean): void {
-        this.dataSet.forEach((data: any) => data.checked = value);
-        this.refreshStatus();
-    }
-
-
-    showLayer(row: any) {
-        var that = this;
-        let temp = {
-            title: that.insAttrData['名称'],
-            Id: row.ID,
-            newModInsFlag: 1,
-            allRelaGroup: that.allRelaGroup,
-            attrGroup: that.attrGroup,
-            nextAttrData: that.nextAttrData,
-            insAttrData: that.insAttrData,
-            InsRela: that.InsRela,
-            timelineData: that.timelineData,
-            isFade: true,
-            isLoadingFinish: false,
-        }
-        var mlength = that.modalList.length;
-        that.ids.push(row.ID);
-        that.modalList.push(temp);
-        setTimeout(() => {
-            layer.open({
-                type: 1,
-                title: [temp.title, 'text-align: center;font-size: 18px;font-weight: 600;'],
-                area: ['1150px', '650px'],
-                shade: 0,
-                maxmin: true,
-                moveOut: true,
-                offset: 'auto',
-                content: $(`#${row.ID}`),
-                zIndex: layer.zIndex,
-                success: function (layero: any) {
-                    layer.setTop(layero);
-                    layer.close(that.wait);
-                },
-                end: function () {
-                    //右上角关闭回调
-                    that.modalList.splice(mlength, 1);
-                    that.ids.splice(that.ids.indexOf(row.ID), 1);
-                },
-            });
-        }, 1);
-
-    }
-
-
-    chooseModule(name: string) {
-        this.moduleName = name || "";
-        this.selectPage = 1
-        this.queryES(name)
-    }
-
-    searchData(reset: boolean = false): void {
-        if (reset) {
-          this.selectPage = 1;
-        }
-        this.loadingData = true;
-        this.queryES(this.moduleName)
+        this.globalSearch = document.body.offsetWidth - 270;
+        // console.log(this.pageHeight);
+      });
+    toastr.options = {
+      closeButton: true,
+      debug: true,
+      positionClass: "toast-bottom-right",
+      onclick: null,
+      showDuration: "1000",
+      hideDuration: "1000",
+      timeOut: "5000",
+      extendedTimeOut: "1000",
+      showEasing: "swing",
+      hideEasing: "linear",
+      showMethod: "fadeIn",
+      hideMethod: "fadeOut",
+    };
+    this.showbackbtn = true;
+    this.route.queryParams.subscribe((item: any) => {
+      this.keyword = item.keywords;
+      if (item.moduletype == "全部分类") {
+        this.moduleName = "";
+        this.queryES();
+      } else {
+        this.showbackbtn = false;
+        this.moduleName = item.moduletype;
+        this.queryES(item.moduletype);
       }
-    shownodata: boolean = false
-    // 全局搜索查询
-    queryES(muduleName?: string) {
-        let fromn = 10 * (this.selectPage - 1)
-        this.loading = 0
-        this.shownodata = false
-        muduleName = muduleName || ""
-        let url = 'es/globalSearch.do'
-        let params = 'queryItem=' + this.keyword + '&from=' +  fromn + '&size=' + this.pageSize + "&moduleName=" + muduleName
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            this.loading = 1;
-            if (data.code == '000000') {
-                if (!muduleName) {
-                    this.moduleNumber = this.transformData(data.data);
-                    if(this.moduleNumber.length == 0 ){
-                        this.shownodata = true
-                    }
-                    if(this.moduleNumber.length == 1){
-                        this.showbackbtn = false
-                        this.moduleName = this.moduleNumber[0].moduleName
-                        this.queryES(this.moduleName)
-                    }
-                }else{
-                    this.dataSet = data.data.resultSet
-                    this.attrList = data.data.attributes.split(',')
-                    this.attrList2 =  this.attrList.slice(1)
-                    this.loadingData = false
-                    this._allChecked = false
-                    this.total = data.data.resultCount
-                    
-                }
+    });
+  }
+  exportLoading: number = 0;
+  // 导出时关系多选
+  exportModule() {
+    var that = this
+    that.getModuleRalationshipList()
+    that.checkRela.forEach((item:any) => item.checked = false);
+    that.allRelaChecked = false
+    that.RelaIndeterminate = false
+    layer.open({
+        type: 1,
+        title: '确认导出实例',
+        area: ['420px', '320px'],
+        shade: 0,
+        offset: 'auto',
+        content: $(`#checkcheck`),
+        btn: ['导出全部', '导出当前页','导出所选'],
+        btnAlign: 'c',
+        yes: function () {
+            layer.closeAll();
+            that.resposeExportInstance("all")
+        },
+        btn2: function () {
+            layer.closeAll();
+            that.resposeExportInstance("sec")
+        },
+        btn3: function () {
+            layer.closeAll();
+            that.resposeExportInstance("select")
+        },
+        end: function () {
+            $('#checkcheck').css({ display: 'none' })
+        },
+        zIndex: layer.zIndex,
+        success: function (layero: any) {
+            layer.setTop(layero);
+
+        }
+    });
+}
+tableN: string;
+resposeExportInstance(allOrCurrent: string) {
+    let selmtID = []
+    if(allOrCurrent == 'select'){
+        let arr: Array<any> = []
+        for (let datas of this.dataSet) {
+            if (datas.checked) {
+                arr.push(datas.ID)
             }
-        })
+        }
+        selmtID = arr
+        if(selmtID.length == 0){
+            toastr["warning"]('未选择实例','导出实例');
+            return
+         }
     }
+    let that = this;
+    that.exportLoading = 1
+    let url, data;
+    url = config.webServer + 'instance/exportInstance.do'
+    this.tableN = "实例"
 
-    allCount: number = 0;
-
-    //统计全部的实例数
-    transformData(obj: any) {
-        if (obj && obj.length > 0) {
-            let transfoemedData = []
-            let all = 0
-            for (let key of obj) {
-                if (Object.keys(key)[0]) {
-                    all += Number(key[Object.keys(key)[0]])
-                    transfoemedData.push({
-                        moduleName: Object.keys(key)[0],
-                        moduleCount: key[Object.keys(key)[0]]
-                    })
-                }
-            }
-            this.allCount = all;
-            return transfoemedData
-        }else{
-            return []
+    var checkedrela = []
+    for(let ch of that.checkRela){
+        if(ch.checked){
+            checkedrela.push(ch.ralationshipID)
         }
     }
 
-    //将返回的实例数据进行过滤，去掉不需要的信息
-    filterData() {
-        let reg = /^[a-zA-Z]+$/
+    if (allOrCurrent == "all") {
+        data = "&moduleID=" + this.tabInfos
+    } else {
+        data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize="+this.pageSize;
+    }
+    data += "&keyword=" + this.keyword
+    if(allOrCurrent == "select"){
+        data += "&instanceIDs="+ JSON.stringify(selmtID);
+    }
+    if (checkedrela.length > 0) {
+        data = data + "&needRelationship=true"+ "&relationshipIDs=" + checkedrela
+    } else {
+        data = data + "&needRelationship="+ "&relationshipIDs=" + checkedrela;
     }
 
+    var xhr = new XMLHttpRequest();
+    xhr.open('post', url, true);
 
-    //点进去
-    //第一次双击row子发送的id ModuleInstanceID ModuleName
-    ind: number = 0;
-    newModInsFlag: number = 1
-    insAttrData: any = [];
-    nextAttrData: any = []
-    isMaintain: any;
-    attrGroup: Array<any> = []
-    allRelaGroup: any;
-    saveAllResult: Array<any> = [];
-    InsRela: Array<any> = [];
-    selRowName: string = "";
-    selRow: any = {}
-    saveName: Array<any> = []
-    async showDetail(row: any) {
-        if (this.ids.indexOf(row.ID) != -1) {
-            return;
+    xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xhr.responseType = "blob"; // 返回类型blob
+    xhr.withCredentials = true;
+    xhr.send(data)
+
+
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            var blob = xhr.response;
+            var fileName = that.exlName + that.tableN + '.xls';
+            if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
+                navigator.msSaveBlob(blob, fileName);
+            } else {
+                var link = document.createElement("a");
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileName;
+                link.click();
+                window.URL.revokeObjectURL(link.href);
+            }
+
+            that.exportLoading = 0;
+            if (allOrCurrent == "all") {
+                toastr["success"]('成功导出全部实例', '导出实例');
+            } else {
+                toastr["success"]('成功导出当页实例', '导出实例');
+            }
+
         }
-        this.wait = layer.open({
-            type: 3,
-            time: 5000,
-            zIndex: layer.zIndex,
-            success: function (layero: any) {
-                layer.setTop(layero);
-            },
-        });
-        let that = this;
-        that.ind = 0
-        that.newModInsFlag = 1
-        that.selRow = row
-        that.isMaintain = row.isUsable
-        that.saveAllResult[that.ind] = {}
-        that.saveAllResult[that.ind] = {
-            insAttrData: '',
-            attrData: '',
-            InsRela: '',
-            timelineData: '',
-            allRelaGroup: '',
-        };
-        let url = 'instance/queryInstance.do?moduleID=' + row.moduleID + '&pageSize=99999&pageNum=1&instanceID=' + row.ID;
-        that.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data.code == '000000') {
-                if (data.data.resultSet.length !== 0) {
-                    that.selRowName = data.data.resultSet[0]['名称'];
-                    that.insAttrData = data.data.resultSet[0];
-                    that.getAttrGroup();
-                    //把结果保存
-                    that.saveAllResult[that.ind]['insAttrData'] = that.insAttrData;
-                    that.saveAllResult[that.ind]['attrData'] = that.getAttrData(row.moduleID);
-                    that.saveAllResult[that.ind]['allRelaGroup'] = that.getAllRelaGroup(row.moduleID);
-                    that.saveAllResult[that.ind]['timelineData'] = that.getTimeLineData(row.moduleID, row.ID);
-                    that.saveName.push(that.selRowName);
-                    // this.insDetail.dialog("open")
-                    setTimeout(() => {
-                        that.showLayer(row);
-                    }, 1000);
+    };
 
-                } else {
-                    toastr["error"]("当前实例不存在", '提示：');
-                    layer.close(that.wait);
-                }
-
-            }
-        });
-        let tempins= await this.getInsRela(row.moduleID, row.ID);
-        this.saveAllResult[this.ind]['InsRela'] = tempins;
-        setTimeout(() => {
-            for (let temp of this.modalList) {
-                if (temp.Id == row.ID) {
-                    temp['InsRela'] = tempins;
-                    temp['isLoadingFinish'] = true;
-                }
-            }
-        }, 1000);
+}
+  updateAllRelaChecked(): void {
+    this.RelaIndeterminate = false;
+    if (this.allRelaChecked) {
+      this.checkRela.forEach((item: any) => (item.checked = true));
+    } else {
+      this.checkRela.forEach((item: any) => (item.checked = false));
     }
+  }
 
-    async showDetails(row: any) {
-        if (this.ids.indexOf(row.private_id) != -1) {
-            return;
-        }
-        this.wait = layer.open({
-            type: 3,
-            time: 5000,
-            zIndex: layer.zIndex,
-            success: function (layero: any) {
-                layer.setTop(layero);
-            },
-        });
-        this.newModInsFlag = 1
-        this.ind += 1
-        this.insAttrData = row
-        this.saveAllResult[this.ind] = {}
-        this.saveAllResult[this.ind] = {
-            insAttrData: '',
-            attrData: '',
-            InsRela: '',
-            timelineData: '',
-            timelineDatas: '',
-            allRelaGroup: '',
-        }
-        this.selRowName = row['名称'];
-        this.saveName.push(this.selRowName);
-        this.saveAllResult[this.ind]['insAttrData'] = row;
-        this.getAttrData(row.private_ralationshipModuleID);
-        this.getAllRelaGroup(row.private_ralationshipModuleID)
-        this.getTimeLineData(row.private_ralationshipModuleID, row.private_id)
-        setTimeout(() => {
-            this.showLayer1(row);
-        }, 1000);
-        let tempins= await this.getInsRela(row.private_ralationshipModuleID, row.private_id);
-        setTimeout(() => {
-            for (let temp of this.modalList) {
-                if (temp.Id == row.private_id) {
-                    temp['InsRela'] = tempins;
-                    temp['isLoadingFinish'] = true;
-                }
-            }
-        }, 1000);
+  updateSingleRelaChecked(list: string[]): void {
+    for (let ch of this.checkRela) {
+      if (list.indexOf(ch.ralationshipID) > -1) {
+        ch.checked = true;
+      } else {
+        ch.checked = false;
+      }
     }
-    // 弹窗
-    showLayer1(row: any) {
-        let that = this;
-        var mlength = that.modalList.length;
-        that.ids.push(row.private_id);
-        that.modalList.push({
-            Id: row.private_id,
-            allRelaGroup: that.allRelaGroup,
-            title: row['名称'],
-            attrGroup: that.attrGroup,
-            insAttrData: that.insAttrData,
-            nextAttrData: that.nextAttrData,
-            InsRela: that.InsRela,
-            newModInsFlag: 1,
-            isFade: true,
-            timelineData: that.timelineData,
-            isLoadingFinish: false,
-        });
-        console.log(that.modalList);
-        setTimeout(() => {
-            layer.open({
-                type: 1,
-                title: [row['名称'], 'text-align: center;font-size: 18px;font-weight: 600;'],
-                content: $(`#${row.private_id}`),
-                area: ['1150px', '650px'],
-                shade: 0,
-                maxmin: true,
-                moveOut: true,
-                offset: 'auto',
-                zIndex: layer.zIndex,
-                success: function (layero: any) {
-                    layer.setTop(layero);
-                    layer.close(that.wait);
-                },
-                end: function () {
-                    that.modalList.splice(mlength, 1);
-                    that.ids.splice(that.ids.indexOf(row.private_id), 1);
-                },
+    if (this.checkRela.every((item: any) => item.checked === false)) {
+      this.allRelaChecked = false;
+      this.RelaIndeterminate = false;
+    } else if (this.checkRela.every((item: any) => item.checked === true)) {
+      this.allRelaChecked = true;
+      this.RelaIndeterminate = false;
+    } else {
+      this.RelaIndeterminate = true;
+    }
+  }
+  getModuleRalationshipList() {
+    this.checkRela = [];
+    this.allRelaChecked = false;
+    this.RelaIndeterminate = false;
+    let url =
+      "ralationship/getModuleRalationshipList.do?selectedModuleID=" + this.tabInfos;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data["code"] == "000000") {
+        for (let temp of data.data) {
+          this.checkRela.push({
+            ralationshipModule: temp.ralationshipModule,
+            ralationshipID: temp.ralationshipID,
+            checked: false,
+          });
+        }
+      }
+    });
+  }
+
+  // 新全局查询部分
+  refreshStatus(): void {
+    if (this.dataSet.length === 0) {
+      this._allChecked = false;
+      this._indeterminate = false;
+      return;
+    }
+    const allChecked = this.dataSet.every(
+      (value: any) => value.checked === true
+    );
+    const allUnChecked = this.dataSet.every((value: any) => !value.checked);
+    this._allChecked = allChecked;
+    this._indeterminate = !allChecked && !allUnChecked;
+  }
+
+  _checkAll(value: boolean): void {
+    this.dataSet.forEach((data: any) => (data.checked = value));
+    this.refreshStatus();
+  }
+
+  showLayer(row: any) {
+    var that = this;
+    let temp = {
+      title: that.insAttrData["名称"],
+      Id: row.ID,
+      newModInsFlag: 1,
+      ip: that.moduleName == '主机'?  row.IP:'',
+      allRelaGroup: that.allRelaGroup,
+      attrGroup: that.attrGroup,
+      nextAttrData: that.nextAttrData,
+      insAttrData: that.insAttrData,
+      InsRela: that.InsRela,
+      timelineData: that.timelineData,
+      isFade: true,
+      isLoadingFinish: false,
+    };
+    var mlength = that.modalList.length;
+    that.ids.push(row.ID);
+    that.modalList.push(temp);
+    setTimeout(() => {
+      layer.open({
+        type: 1,
+        title: [
+          temp.title,
+          "text-align: center;font-size: 18px;font-weight: 600;",
+        ],
+        area: ["1150px", "650px"],
+        shade: 0,
+        maxmin: true,
+        moveOut: true,
+        offset: "auto",
+        content: $(`#${row.ID}`),
+        zIndex: layer.zIndex,
+        success: function (layero: any) {
+          layer.setTop(layero);
+          layer.close(that.wait);
+        },
+        end: function () {
+          //右上角关闭回调
+          that.modalList.splice(mlength, 1);
+          that.ids.splice(that.ids.indexOf(row.ID), 1);
+        },
+      });
+    }, 1);
+  }
+
+  chooseModule(name: string) {
+    this.moduleName = name || "";
+    this.exlName = name || ""
+    this._allChecked = false;
+    this._indeterminate = false;
+    this.selectPage = 1;
+    this.queryES(name);
+  }
+  // 错误反馈
+  isFeedBack =false
+  attributeValueIncorrect = false
+  relationshipIncorrect = false
+  feedbackip:any = ''
+  feedbackinsid:any = ''
+  errorFeedBack(ip:any,insid:any){
+    this.attributeValueIncorrect = false
+    this.relationshipIncorrect = false
+    this.feedbackip = ip
+    this.feedbackinsid = insid
+    this.isFeedBack = true
+  }
+  feedBackCancel(){
+    this.isFeedBack = false
+  }
+
+  feedBackOk(){
+      let that =this
+      $.ajax({
+          type: "POST",
+          xhrFields: { withCredentials: true },
+          url: config.webServer + "dataFeedback/add.do",
+          data: {attributeValueIncorrect:that.attributeValueIncorrect,relationshipIncorrect:that.relationshipIncorrect,hostIP:that.feedbackip,moduleID:that.tabInfos,moduleInstanceID:that.feedbackinsid},
+          success: function (data: any) {
+              if (data.code == "000000") {
+                  that.isFeedBack = false
+                  toastr["success"]("错误反馈成功", "提示：");
+              } else {
+                  toastr["warning"](data.message);
+              }
+          },
+          dataType: "json"
+      });
+  }
+  searchData(reset: boolean = false): void {
+    if (reset) {
+      this.selectPage = 1;
+    }
+    this.loadingData = true;
+    this.queryES(this.moduleName);
+  }
+  shownodata: boolean = false;
+  // 全局搜索查询
+  queryES(muduleName?: string) {
+    let fromn = 10 * (this.selectPage - 1);
+    this.loading = 0;
+    this.shownodata = false;
+    muduleName = muduleName || "";
+    let url = "es/globalSearch.do";
+    let params =
+      "queryItem=" +
+      this.keyword +
+      "&from=" +
+      fromn +
+      "&size=" +
+      this.pageSize +
+      "&moduleName=" +
+      muduleName;
+    this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
+      this.loading = 1;
+      if (data.code == "000000") {
+        if (!muduleName) {
+          this.moduleNumber = this.transformData(data.data);
+          if (this.moduleNumber.length == 0) {
+            this.shownodata = true;
+          }
+          if (this.moduleNumber.length == 1) {
+            this.showbackbtn = false;
+            this.moduleName = this.moduleNumber[0].moduleName;
+            this.queryES(this.moduleName);
+          }
+        } else {
+          this.dataSet = data.data.resultSet;
+          this.tabInfos = data.data.resultSet[0].moduleID
+          this.attrList = data.data.attributes.split(",");
+          this.attrList2 = this.attrList.slice(1);
+          this.loadingData = false;
+          this.total = data.data.resultCount;
+        }
+      }
+    });
+  }
+
+  allCount: number = 0;
+
+  //统计全部的实例数
+  transformData(obj: any) {
+    if (obj && obj.length > 0) {
+      let transfoemedData = [];
+      let all = 0;
+      for (let key of obj) {
+        if (Object.keys(key)[0]) {
+          all += Number(key[Object.keys(key)[0]]);
+          transfoemedData.push({
+            moduleName: Object.keys(key)[0],
+            moduleCount: key[Object.keys(key)[0]],
+          });
+        }
+      }
+      this.allCount = all;
+      return transfoemedData;
+    } else {
+      return [];
+    }
+  }
+
+  //将返回的实例数据进行过滤，去掉不需要的信息
+  filterData() {
+    let reg = /^[a-zA-Z]+$/;
+  }
+
+  //点进去
+  //第一次双击row子发送的id ModuleInstanceID ModuleName
+  ind: number = 0;
+  newModInsFlag: number = 1;
+  insAttrData: any = [];
+  nextAttrData: any = [];
+  isMaintain: any;
+  attrGroup: Array<any> = [];
+  allRelaGroup: any;
+  saveAllResult: Array<any> = [];
+  InsRela: Array<any> = [];
+  selRowName: string = "";
+  selRow: any = {};
+  saveName: Array<any> = [];
+  async showDetail(row: any) {
+    if (this.ids.indexOf(row.ID) != -1) {
+      return;
+    }
+    this.wait = layer.open({
+      type: 3,
+      time: 5000,
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        layer.setTop(layero);
+      },
+    });
+    let that = this;
+    that.ind = 0;
+    that.newModInsFlag = 1;
+    that.selRow = row;
+    that.isMaintain = row.isUsable;
+    that.saveAllResult[that.ind] = {};
+    that.saveAllResult[that.ind] = {
+      insAttrData: "",
+      attrData: "",
+      InsRela: "",
+      timelineData: "",
+      allRelaGroup: "",
+    };
+    let url =
+      "instance/queryInstance.do?moduleID=" +
+      row.moduleID +
+      "&pageSize=99999&pageNum=1&instanceID=" +
+      row.ID;
+    that.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        if (data.data.resultSet.length !== 0) {
+          that.selRowName = data.data.resultSet[0]["名称"];
+          that.insAttrData = data.data.resultSet[0];
+          that.getAttrGroup();
+          //把结果保存
+          that.saveAllResult[that.ind]["insAttrData"] = that.insAttrData;
+          that.saveAllResult[that.ind]["attrData"] = that.getAttrData(
+            row.moduleID
+          );
+          that.saveAllResult[that.ind]["allRelaGroup"] = that.getAllRelaGroup(
+            row.moduleID
+          );
+          that.saveAllResult[that.ind]["timelineData"] = that.getTimeLineData(
+            row.moduleID,
+            row.ID
+          );
+          that.saveName.push(that.selRowName);
+          // this.insDetail.dialog("open")
+          setTimeout(() => {
+            that.showLayer(row);
+          }, 1000);
+        } else {
+          toastr["error"]("当前实例不存在", "提示：");
+          layer.close(that.wait);
+        }
+      }
+    });
+    let tempins = await this.getInsRela(row.moduleID, row.ID);
+    this.saveAllResult[this.ind]["InsRela"] = tempins;
+    setTimeout(() => {
+      for (let temp of this.modalList) {
+        if (temp.Id == row.ID) {
+          temp["InsRela"] = tempins;
+          temp["isLoadingFinish"] = true;
+        }
+      }
+    }, 1000);
+  }
+
+
+  //获取模型下数据
+  getAttrData(moduleID: any) {
+    let arr = this.saveAllResult;
+    let ind = this.ind;
+    let url = "moduleAttributes/getAttributesList.do?moduleID=" + moduleID;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data["code"] == "000000") {
+        this.nextAttrData = data.data;
+        console.log(this.nextAttrData);
+        arr[ind]["nextAttrData"] = this.nextAttrData;
+        this.saveAllResult = arr;
+        // return data.data
+      }
+    });
+    // this.data = data['data'];
+  }
+
+  //获取模型属性分组
+  getAttrGroup() {
+    let url = "attributesGroup/getAttributesGroup.do";
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data["code"] == "000000") {
+        this.attrGroup = data["data"];
+      } else {
+        toastr["error"](data["message"], "提示：");
+      }
+    });
+  }
+
+  //获取所有关系分组 带moduleid则只返回关系组下有CI的组
+  getAllRelaGroup(moduleID?: string) {
+    let ind = this.ind;
+    let arr = this.saveAllResult;
+    let url = "";
+    if (moduleID && moduleID != undefined) {
+      url =
+        "ralationshipGroup/getRalationshipGroupList.do?moduleID=" + moduleID;
+    } else {
+      url = "ralationshipGroup/getRalationshipGroupList.do";
+    }
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data["code"] == "000000") {
+        this.allRelaGroup = data.data;
+        arr[ind]["allRelaGroup"] = this.allRelaGroup;
+        this.saveAllResult = arr;
+        // return data['data']
+      }
+    });
+  }
+
+  //获取当前模型全部CI关系
+
+  getInsRela(moduleID: string, insID: string) {
+    return new Promise((resolve) => {
+      let arr = this.saveAllResult;
+      let ind = this.ind;
+      let url =
+        "instance/getRelationshipedInstance.do?moduleID=" +
+        moduleID +
+        "&instanceID=" +
+        insID;
+      this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+        if (data.code == "000000") {
+          let insRela = data.data;
+
+          for (let inss of data.data) {
+            if (inss.instance.length > 0) {
+              let arr = [];
+              for (let i = 0; i < inss.instance.length; i++) {
+                if (inss.instance[i].private_selected) {
+                  arr.push(inss.instance[i]);
+                }
+              }
+              inss.instance = arr;
+            }
+          }
+          for (let ins of insRela) {
+            //获取该CI的所有模型属性名
+            let url2 =
+              "moduleAttributes/getAttributesList.do?moduleID=" +
+              ins.ralationshipModuleID;
+            this.CmdbService.getDataByFullUrl(url2).subscribe((datas) => {
+              if (datas.code == "000000") {
+                ins.thData = [];
+
+                for (let attrName of datas.data) {
+                  ins.thData.push({
+                    name: attrName.attributesName,
+                    value: attrName.attributesName,
+                  });
+                }
+                this.InsRela = insRela;
+                arr[ind]["InsRela"] = this.InsRela;
+                resolve(this.InsRela);
+                this.saveAllResult = arr;
+                return this.InsRela;
+              }
             });
-        }, 500);
+          }
+        }
+      });
+    });
+  }
 
+  getStyle(name: string) {
+    if (name === "名称") {
+      return {
+        "max-width": "fit-content",
+      };
+    } else {
+      return {
+        "max-width": "110px",
+      };
     }
+  }
 
-    //获取模型下数据
-    getAttrData(moduleID: any) {
-        let arr = this.saveAllResult
-        let ind = this.ind
-        let url = 'moduleAttributes/getAttributesList.do?moduleID=' + moduleID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.nextAttrData = data.data
-                console.log(this.nextAttrData)
-                arr[ind]['nextAttrData'] = this.nextAttrData
-                this.saveAllResult = arr
-                // return data.data
+  //动态时间轴
+  fadeShow(modal: any) {
+    modal.isFade = !modal.isFade;
+  }
+
+  //所选择的维护圈
+  selMainID: string = "";
+
+  //选择所属的维护圈子
+  chooseGroup(id: string) {
+    let url = "warehouse/setMaintainGroup.do?maintainGroupID=" + id;
+    let params = "instanceID=" + this.selRow.InstanceID;
+    this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
+      if (data["code"] == "000000") {
+        swal("认领成功", "", "success");
+        //提醒父组件重新发请求获取数据
+        // this.mainMDiv = false
+        this.selRow.InstanceID = "";
+        this.selMainID = "";
+        // this.getData()
+        $("#rowDetail").modal("hide");
+      } else {
+        swal("认领失败", data.message, "error");
+      }
+    });
+  }
+
+  //获取时间轴数据
+  getTimeLineData(moduleID: string, instanceID: string) {
+    var curThis = this;
+    let ind = curThis.ind;
+    let arr = curThis.saveAllResult;
+    let url =
+      "warehouse/getRecord.do?moduleID=" +
+      moduleID +
+      "&instanceID=" +
+      instanceID;
+    curThis.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data["code"] == "000000") {
+        // curThis.timelineData = data.data
+        // arr[ind]['timelineData'] = this.timelineData
+        // this.saveAllResult = arr
+
+        let timelineDatas = data.data;
+        curThis.timelineData = [];
+        timelineDatas.forEach((item: any) => {
+          if (item.description == null) {
+            const T = {
+              user: item.content.substring(0, item.content.indexOf(" ")),
+              type: "",
+              oldData: "",
+              newData: item.content.substring(
+                item.content.indexOf(" "),
+                item.content.length
+              ),
+              time: item.time,
+              changeFormNumber: item.changeFormNumber,
+            };
+            curThis.timelineData.push(T);
+          } else {
+            var fit = item.content
+              .substring(item.content.indexOf(" "), item.content.indexOf("关"))
+              .trim();
+            // console.log(fit)
+            if (fit == "删除" || fit == "新增" || fit == "新增-待审批") {
+              const L = {
+                user: item.content.substring(0, item.content.indexOf(" ")),
+                type: " ",
+                oldData: item.content
+                  .substring(
+                    item.content.indexOf(" "),
+                    item.content.indexOf("系") + 1
+                  )
+                  .trim(),
+                newData: item.description.substring(
+                  item.description.indexOf("与"),
+                  item.description.indexOf("系") + 1
+                ),
+                time: item.time,
+                changeFormNumber: item.changeFormNumber,
+              };
+              curThis.timelineData.push(L);
+            } else {
+              if (item.description.indexOf("[") != -1) {
+                for (let temp of item.description.split("，")) {
+                  if (temp.length > 0) {
+                    temp = temp + "，";
+                    const T = {
+                      user: item.content.substring(
+                        0,
+                        item.content.indexOf(" ")
+                      ),
+                      type: temp.substring(
+                        temp.indexOf("[") + 1,
+                        temp.indexOf("]由")
+                      ),
+                      oldData: temp.substring(
+                        temp.indexOf("由[") + 2,
+                        temp.indexOf("]改")
+                      ),
+                      newData: temp.substring(
+                        temp.indexOf("为[") + 2,
+                        temp.indexOf("]，")
+                      ),
+                      time: item.time,
+                      changeFormNumber: item.changeFormNumber,
+                    };
+                    curThis.timelineData.push(T);
+                  }
+                }
+              } else {
+                const T = {
+                  user: item.content.substring(0, item.content.indexOf(" ")),
+                  type: "",
+                  oldData: "",
+                  newData: item.description,
+                  time: item.time,
+                  changeFormNumber: item.changeFormNumber,
+                };
+                curThis.timelineData.push(T);
+              }
             }
-
+          }
         });
-        // this.data = data['data'];
-    }
 
+        arr[ind]["timelineData"] = curThis.timelineData;
+        this.saveAllResult = arr;
+        // return data.data
+      }
+    });
+  }
 
-    //获取模型属性分组
-    getAttrGroup() {
-        let url = 'attributesGroup/getAttributesGroup.do'
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.attrGroup = data['data']
-            } else {
-                toastr["error"](data['message'], '提示：');
-            }
-        })
-    }
-
-
-
-    //获取所有关系分组 带moduleid则只返回关系组下有CI的组
-    getAllRelaGroup(moduleID?: string) {
-        let ind = this.ind
-        let arr = this.saveAllResult
-        let url = ''
-        if (moduleID && moduleID != undefined) {
-            url = 'ralationshipGroup/getRalationshipGroupList.do?moduleID=' + moduleID
-        } else {
-            url = 'ralationshipGroup/getRalationshipGroupList.do'
+  transformhighLight(res: Array<any>) {
+    let tag = '<span style="color: red">' + this.keyword + "</span>";
+    let re = new RegExp(this.keyword, "g");
+    let blank;
+    if (Array.isArray(res)) {
+      for (let item of res) {
+        for (let key of Object.keys(item)) {
+          blank = item[key] ? item[key].toString() : "";
+          if (
+            blank.indexOf(this.keyword) > -1 &&
+            key.toString() != "ID" &&
+            key.toString() != "moduleID"
+          ) {
+            item[key] = blank.replace(re, tag);
+          }
         }
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                this.allRelaGroup = data.data
-                arr[ind]['allRelaGroup'] = this.allRelaGroup
-                this.saveAllResult = arr
-                // return data['data']
-
-            }
-        })
+      }
     }
-
-
-
-
-    //获取当前模型全部CI关系
-
-    getInsRela(moduleID: string, insID: string) {
-        return new Promise((resolve) => {
-            let arr = this.saveAllResult
-            let ind = this.ind
-            let url = 'instance/getRelationshipedInstance.do?moduleID=' + moduleID + '&instanceID=' + insID
-            this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-                if (data.code == '000000') {
-                    let insRela = data.data
-
-                    for (let inss of data.data) {
-                        if (inss.instance.length > 0) {
-                            let arr = []
-                            for (let i = 0; i < inss.instance.length; i++) {
-                                if (inss.instance[i].private_selected) {
-                                    arr.push(inss.instance[i])
-                                }
-                            }
-                            inss.instance = arr
-                        }
-                    }
-                    for (let ins of insRela) {
-                        //获取该CI的所有模型属性名
-                        let url2 = 'moduleAttributes/getAttributesList.do?moduleID=' + ins.ralationshipModuleID
-                        this.CmdbService.getDataByFullUrl(url2).subscribe(datas => {
-                            if (datas.code == '000000') {
-                                ins.thData = [];
-
-                                for (let attrName of datas.data) {
-                                    ins.thData.push({
-                                        name: attrName.attributesName,
-                                        value: attrName.attributesName
-                                    })
-                                }
-                                this.InsRela = insRela
-                                arr[ind]['InsRela'] = this.InsRela
-                                resolve(this.InsRela);
-                                this.saveAllResult = arr
-                                return this.InsRela
-                            }
-                        })
-                    }
-
-                }
-            })
-
-        })
-
-    }
-
-    getStyle(name: string) {
-        if (name === '名称') {
-            return {
-                'max-width': 'fit-content'
-            }
-        } else {
-            return {
-                'max-width': '110px'
-            }
-        }
-    }
-
-    //动态时间轴
-    fadeShow(modal: any) {
-        modal.isFade = !modal.isFade;
-    }
-
-
-    //所选择的维护圈
-    selMainID: string = ''
-
-    //选择所属的维护圈子
-    chooseGroup(id: string) {
-        let url = 'warehouse/setMaintainGroup.do?maintainGroupID=' + id
-        let params = 'instanceID=' + this.selRow.InstanceID
-        this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
-            if (data['code'] == '000000') {
-                swal("认领成功", "", "success");
-                //提醒父组件重新发请求获取数据
-                // this.mainMDiv = false
-                this.selRow.InstanceID = ''
-                this.selMainID = ''
-                // this.getData()
-                $('#rowDetail').modal('hide')
-            } else {
-                swal("认领失败", data.message, "error");
-            }
-        })
-    }
-
-    //获取时间轴数据
-    getTimeLineData(moduleID: string, instanceID: string) {
-        var curThis = this
-        let ind = curThis.ind
-        let arr = curThis.saveAllResult
-        let url = 'warehouse/getRecord.do?moduleID=' + moduleID + '&instanceID=' + instanceID
-        curThis.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                // curThis.timelineData = data.data
-                // arr[ind]['timelineData'] = this.timelineData
-                // this.saveAllResult = arr
-
-                let timelineDatas = data.data
-                curThis.timelineData = []
-                timelineDatas.forEach((item: any) => {
-                    if (item.description == null) {
-                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "), item.content.length), 'time': item.time,'changeFormNumber': item.changeFormNumber }
-                        curThis.timelineData.push(T)
-                    } else {
-                        var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
-                        // console.log(fit)
-                        if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
-                            const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time,'changeFormNumber': item.changeFormNumber }
-                            curThis.timelineData.push(L)
-                        } else {
-                            if (item.description.indexOf('[') != -1) {
-
-                                for (let temp of item.description.split('，')) {
-                                    if (temp.length > 0) {
-                                        temp = temp + '，'
-                                        const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time,'changeFormNumber': item.changeFormNumber }
-                                        curThis.timelineData.push(T)
-                                    }
-
-                                }
-                            } else {
-                                const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time,'changeFormNumber': item.changeFormNumber }
-                                curThis.timelineData.push(T)
-                            }
-
-                        }
-                    }
-
-
-
-
-                })
-
-                arr[ind]['timelineData'] = curThis.timelineData
-                this.saveAllResult = arr
-                // return data.data
-
-            }
-        })
-    }
-
-    transformhighLight(res: Array<any>) {
-        let tag = '<span style="color: red">' + this.keyword + '</span>';
-        let re = new RegExp(this.keyword, 'g');
-        let blank;
-        if (Array.isArray(res)) {
-            for (let item of res) {
-                for (let key of Object.keys(item)) {
-                    blank = item[key] ? item[key].toString() : ''
-                    if (blank.indexOf(this.keyword) > -1 && key.toString() != 'ID' && key.toString() != 'moduleID') {
-                        item[key] = blank.replace(re, tag)
-                    }
-                }
-            }
-        }
-        return res;
-    }
+    return res;
+  }
 }
