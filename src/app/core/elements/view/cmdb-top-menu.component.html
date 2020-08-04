@@ -1,13 +1,13 @@
 <div style="padding-right:50px;height:62px;overflow: hidden;">
-  <div style="float:left">
+  <!-- <div style="float:left">
     <img style="width: 24px;top: 18px;left: 32px;position:  relative;height:  24px;"
       src="../../../../../src/assets/img/lm/more.png" (click)="redirectAll()" />
-  </div>
-  <div
+  </div> -->
+  <!-- <div
     style="float:left;font-family: PingFangSC-Medium;font-size: 16px;color: rgba(0,0,0,0.70);letter-spacing: 0.23px;font-weight: 550;line-height:  62px;margin-left:  50px;">
     当前位置：{{ currentSite }}
-  </div>
-  <div style="float:left;width: calc(100% - 550px);padding: 15px 48px 0;">
+  </div> -->
+  <div style="float: left;width: calc(100% - 350px);padding: 15px 0 0 20px;">
     <nz-input-group [nzAddOnBefore]="addOnBeforeTemplate">
       <input type="text" nz-input [(ngModel)]="keywords" placeholder="请输入关键字，回车查询" (keyup.enter)="search()" readonly   
       onfocus="this.removeAttribute('readonly');">

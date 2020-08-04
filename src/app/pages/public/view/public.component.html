@@ -30,8 +30,8 @@
           <tr>
             <th nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="_allChecked"
               [nzIndeterminate]="_indeterminate" (nzCheckedChange)="_checkAll($event)"></th>
-            <th nzWidth="150px" nzLeft="60px">{{attrList[0]}}</th>
-            <th *ngFor="let attr of attrList2, let i = index" nzWidth="150px">{{attr}}</th>
+            <th nzWidth="150px" nzLeft="60px" nzShowSort [(nzSort)]="sortkey1" (nzSortChange)="sort(attrList[0],-1,$event)">{{attrList[0]}}</th>
+            <th *ngFor="let attr of attrList2, let i = index" nzWidth="150px" nzShowSort [(nzSort)]="sortkey[i]" (nzSortChange)="sort(attr,i,$event)" [nzShowFilter]="showFilter(attr)" [nzFilters]="getFilterList(attr)" (nzFilterChange)="filter($event, attr)">{{attr}}</th>
           </tr>
         </thead>
         <tbody>

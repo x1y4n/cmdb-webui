@@ -223,6 +223,7 @@ summary {
 .module-name{
     height: 40px;
     line-height: 40px;
+    font-weight: 600;
 }
 .module-count{
     height: 120px;

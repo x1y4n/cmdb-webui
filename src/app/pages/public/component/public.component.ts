@@ -22,7 +22,7 @@ export class PublicComponent implements OnInit {
   pageHeight: number;
   tabHeight: number;
   tabInfos: number;
-  exlName: string
+  exlName: string;
   // 查询关键字
   keyword: string = "";
   moduleName: string = "";
@@ -56,9 +56,6 @@ export class PublicComponent implements OnInit {
   moduleNumber: any = [];
 
   globalSearch: any;
-
-  //定义一个加载变量
-  loading: number = 0;
 
   tipList: any = {
     主机: "包含所属系统、运维负责人等信息",
@@ -109,6 +106,7 @@ export class PublicComponent implements OnInit {
       } else {
         this.showbackbtn = false;
         this.moduleName = item.moduletype;
+        this.loadingData = true;
         this.queryES(item.moduletype);
       }
     });
@@ -116,120 +114,137 @@ export class PublicComponent implements OnInit {
   exportLoading: number = 0;
   // 导出时关系多选
   exportModule() {
-    var that = this
-    that.getModuleRalationshipList()
-    that.checkRela.forEach((item:any) => item.checked = false);
-    that.allRelaChecked = false
-    that.RelaIndeterminate = false
+    var that = this;
+    that.getModuleRalationshipList();
+    that.checkRela.forEach((item: any) => (item.checked = false));
+    that.allRelaChecked = false;
+    that.RelaIndeterminate = false;
     layer.open({
-        type: 1,
-        title: '确认导出实例',
-        area: ['420px', '320px'],
-        shade: 0,
-        offset: 'auto',
-        content: $(`#checkcheck`),
-        btn: ['导出全部', '导出当前页','导出所选'],
-        btnAlign: 'c',
-        yes: function () {
-            layer.closeAll();
-            that.resposeExportInstance("all")
-        },
-        btn2: function () {
-            layer.closeAll();
-            that.resposeExportInstance("sec")
-        },
-        btn3: function () {
-            layer.closeAll();
-            that.resposeExportInstance("select")
-        },
-        end: function () {
-            $('#checkcheck').css({ display: 'none' })
-        },
-        zIndex: layer.zIndex,
-        success: function (layero: any) {
-            layer.setTop(layero);
-
-        }
+      type: 1,
+      title: "确认导出实例",
+      area: ["420px", "320px"],
+      shade: 0,
+      offset: "auto",
+      content: $(`#checkcheck`),
+      btn: ["导出全部", "导出当前页", "导出所选"],
+      btnAlign: "c",
+      yes: function () {
+        layer.closeAll();
+        that.resposeExportInstance("all");
+      },
+      btn2: function () {
+        layer.closeAll();
+        that.resposeExportInstance("sec");
+      },
+      btn3: function () {
+        layer.closeAll();
+        that.resposeExportInstance("select");
+      },
+      end: function () {
+        $("#checkcheck").css({ display: "none" });
+      },
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        layer.setTop(layero);
+      },
     });
-}
-tableN: string;
-resposeExportInstance(allOrCurrent: string) {
-    let selmtID = []
-    if(allOrCurrent == 'select'){
-        let arr: Array<any> = []
-        for (let datas of this.dataSet) {
-            if (datas.checked) {
-                arr.push(datas.ID)
-            }
+  }
+  tableN: string;
+  resposeExportInstance(allOrCurrent: string) {
+    let selmtID = [];
+    if (allOrCurrent == "select") {
+      let arr: Array<any> = [];
+      for (let datas of this.dataSet) {
+        if (datas.checked) {
+          arr.push(datas.ID);
         }
-        selmtID = arr
-        if(selmtID.length == 0){
-            toastr["warning"]('未选择实例','导出实例');
-            return
-         }
+      }
+      selmtID = arr;
+      if (selmtID.length == 0) {
+        toastr["warning"]("未选择实例", "导出实例");
+        return;
+      }
     }
     let that = this;
-    that.exportLoading = 1
+    that.exportLoading = 1;
     let url, data;
-    url = config.webServer + 'instance/exportInstance.do'
-    this.tableN = "实例"
+    url = config.webServer + "instance/exportInstance.do";
+    this.tableN = "实例";
 
-    var checkedrela = []
-    for(let ch of that.checkRela){
-        if(ch.checked){
-            checkedrela.push(ch.ralationshipID)
-        }
+    var checkedrela = [];
+    for (let ch of that.checkRela) {
+      if (ch.checked) {
+        checkedrela.push(ch.ralationshipID);
+      }
     }
+    let fromn = 10 * (this.selectPage - 1);
 
     if (allOrCurrent == "all") {
-        data = "&moduleID=" + this.tabInfos
+      data = "&moduleID=" + this.tabInfos;
     } else {
-        data = "&moduleID=" + this.tabInfos + "&pageNum=" + this.selectPage + "&pageSize="+this.pageSize;
+      data =
+        "&moduleID=" +
+        this.tabInfos +
+        "&from=" +
+        fromn +
+        "&size=" +
+        this.pageSize;
     }
-    data += "&keyword=" + this.keyword
-    if(allOrCurrent == "select"){
-        data += "&instanceIDs="+ JSON.stringify(selmtID);
+    data += "&keyword=" + this.keyword + "&isEsExport=true"+ "&sort="+this.sortName+ "&sortWay="+this.sortValue;
+
+    if (allOrCurrent == "select") {
+      data += "&instanceIDs=" + JSON.stringify(selmtID);
     }
     if (checkedrela.length > 0) {
-        data = data + "&needRelationship=true"+ "&relationshipIDs=" + checkedrela
+      data += "&needRelationship=true" + "&relationshipIDs=" + checkedrela;
     } else {
-        data = data + "&needRelationship="+ "&relationshipIDs=" + checkedrela;
+      data += "&needRelationship=" + "&relationshipIDs=" + checkedrela;
+    }
+    if (this.status && this.status.length > 0) {
+      data +=  "&status=" + this.status.toString();
+    }
+    if (this.isVirtual && this.isVirtual.length > 0) {
+      data +=  "&isVirtual=" + this.isVirtual.toString();
+    }
+    if (this.deploy && this.deploy.length > 0) {
+      data +=  "&deploy=" + this.deploy.toString();
+    }
+    if (this.positionStatus && this.positionStatus.length > 0) {
+      data +=  "&positionStatus=" + this.positionStatus.toString();
     }
 
     var xhr = new XMLHttpRequest();
-    xhr.open('post', url, true);
+    xhr.open("post", url, true);
 
     xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xhr.responseType = "blob"; // 返回类型blob
     xhr.withCredentials = true;
-    xhr.send(data)
-
+    xhr.send(data);
 
     xhr.onreadystatechange = function () {
-        if (xhr.readyState == 4 && xhr.status == 200) {
-            var blob = xhr.response;
-            var fileName = that.exlName + that.tableN + '.xls';
-            if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
-                navigator.msSaveBlob(blob, fileName);
-            } else {
-                var link = document.createElement("a");
-                link.href = window.URL.createObjectURL(blob);
-                link.download = fileName;
-                link.click();
-                window.URL.revokeObjectURL(link.href);
-            }
-
-            that.exportLoading = 0;
-            if (allOrCurrent == "all") {
-                toastr["success"]('成功导出全部实例', '导出实例');
-            } else {
-                toastr["success"]('成功导出当页实例', '导出实例');
-            }
-
+      if (xhr.readyState == 4 && xhr.status == 200) {
+        var blob = xhr.response;
+        var fileName = that.exlName + that.tableN + ".xls";
+        if (window.navigator.msSaveOrOpenBlob) {
+          // IE浏览器下
+          navigator.msSaveBlob(blob, fileName);
+        } else {
+          var link = document.createElement("a");
+          link.href = window.URL.createObjectURL(blob);
+          link.download = fileName;
+          link.click();
+          window.URL.revokeObjectURL(link.href);
         }
-    };
 
-}
+        that.exportLoading = 0;
+        if (allOrCurrent == "all") {
+          toastr["success"]("成功导出全部实例", "导出实例");
+        } else {
+          toastr["success"]("成功导出当页实例", "导出实例");
+        }
+      }
+    };
+  }
   updateAllRelaChecked(): void {
     this.RelaIndeterminate = false;
     if (this.allRelaChecked) {
@@ -262,7 +277,8 @@ resposeExportInstance(allOrCurrent: string) {
     this.allRelaChecked = false;
     this.RelaIndeterminate = false;
     let url =
-      "ralationship/getModuleRalationshipList.do?selectedModuleID=" + this.tabInfos;
+      "ralationship/getModuleRalationshipList.do?selectedModuleID=" +
+      this.tabInfos;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
         for (let temp of data.data) {
@@ -302,7 +318,7 @@ resposeExportInstance(allOrCurrent: string) {
       title: that.insAttrData["名称"],
       Id: row.ID,
       newModInsFlag: 1,
-      ip: that.moduleName == '主机'?  row.IP:'',
+      ip: that.moduleName == "主机" ? row.IP : "",
       allRelaGroup: that.allRelaGroup,
       attrGroup: that.attrGroup,
       nextAttrData: that.nextAttrData,
@@ -344,48 +360,61 @@ resposeExportInstance(allOrCurrent: string) {
 
   chooseModule(name: string) {
     this.moduleName = name || "";
-    this.exlName = name || ""
+    this.exlName = name || "";
     this._allChecked = false;
     this._indeterminate = false;
     this.selectPage = 1;
+    this.loadingData = true;
+    this.sortkey1 = ""
+    this.sortkey = []
+    this.sortName = "";
+    this.sortValue = "";
     this.queryES(name);
   }
   // 错误反馈
-  isFeedBack =false
-  attributeValueIncorrect = false
-  relationshipIncorrect = false
-  feedbackip:any = ''
-  feedbackinsid:any = ''
-  errorFeedBack(ip:any,insid:any){
-    this.attributeValueIncorrect = false
-    this.relationshipIncorrect = false
-    this.feedbackip = ip
-    this.feedbackinsid = insid
-    this.isFeedBack = true
+  isFeedBack = false;
+  attributeValueIncorrect = false;
+  relationshipIncorrect = false;
+  feedbackip: any = "";
+  feedbackinsid: any = "";
+  errorFeedBack(ip: any, insid: any) {
+    this.attributeValueIncorrect = false;
+    this.relationshipIncorrect = false;
+    this.feedbackip = ip;
+    this.feedbackinsid = insid;
+    this.isFeedBack = true;
   }
-  feedBackCancel(){
-    this.isFeedBack = false
+  feedBackCancel() {
+    this.isFeedBack = false;
   }
 
-  feedBackOk(){
-      let that =this
-      $.ajax({
-          type: "POST",
-          xhrFields: { withCredentials: true },
-          url: config.webServer + "dataFeedback/add.do",
-          data: {attributeValueIncorrect:that.attributeValueIncorrect,relationshipIncorrect:that.relationshipIncorrect,hostIP:that.feedbackip,moduleID:that.tabInfos,moduleInstanceID:that.feedbackinsid},
-          success: function (data: any) {
-              if (data.code == "000000") {
-                  that.isFeedBack = false
-                  toastr["success"]("错误反馈成功", "提示：");
-              } else {
-                  toastr["warning"](data.message);
-              }
-          },
-          dataType: "json"
-      });
+  feedBackOk() {
+    let that = this;
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "dataFeedback/add.do",
+      data: {
+        attributeValueIncorrect: that.attributeValueIncorrect,
+        relationshipIncorrect: that.relationshipIncorrect,
+        hostIP: that.feedbackip,
+        moduleID: that.tabInfos,
+        moduleInstanceID: that.feedbackinsid,
+      },
+      success: function (data: any) {
+        if (data.code == "000000") {
+          that.isFeedBack = false;
+          toastr["success"]("错误反馈成功", "提示：");
+        } else {
+          toastr["warning"](data.message);
+        }
+      },
+      dataType: "json",
+    });
   }
   searchData(reset: boolean = false): void {
+    this._allChecked = false;
+    this._indeterminate = false;
     if (reset) {
       this.selectPage = 1;
     }
@@ -393,24 +422,129 @@ resposeExportInstance(allOrCurrent: string) {
     this.queryES(this.moduleName);
   }
   shownodata: boolean = false;
+
+  sortName: any = "";
+  sortValue: any = "";
+  isVirtual: any = "";
+  status: any = "";
+  deploy: any = "";
+  positionStatus: any = "";
+  searchvalue: any = "";
+  filterAttrList = ["状态", "部署环境", "是否为虚拟机"];
+  filterList1: Array<any> = [
+    { text: "运行中", value: "运行中" },
+    { text: "已关机", value: "已关机" },
+    { text: "已下架", value: "已下架" },
+  ];
+  filterList2: Array<any> = [
+    { text: "是", value: "是" },
+    { text: "否", value: "否" },
+  ];
+  filterList3: Array<any> = [
+    { text: "生产", value: "生产" },
+    { text: "仿真", value: "仿真" },
+    { text: "测试", value: "测试" },
+    { text: "灾备", value: "灾备" },
+  ];
+  filterList4: Array<any> = [
+    { text: "库房", value: "库房" },
+    { text: "机房", value: "机房" },
+    { text: "在外", value: "在外" },
+  ];
+  sortkey1:any =""
+  sortkey:Array<any> = []
+  sort(attr:any,index:any, sort: any): void {
+    this.sortkey = []
+    this.sortkey[index] = sort;
+
+    if(index !== -1){
+      this.sortkey1 = ""
+    }
+    this.sortName = attr;
+    this.sortValue = sort == "descend" ? "DESC" : "ASC";
+    this._allChecked = false;
+    this._indeterminate = false;
+    this.selectPage = 1;
+    this.loadingData = true;
+
+    this.queryES(this.moduleName);
+  }
+
+  
+  filter(searchvalue: any, attr: string): void {
+    switch (attr) {
+      case "状态":
+        this.status = searchvalue;
+        break;
+      case "是否为虚拟机":
+        this.isVirtual = searchvalue;
+        break;
+      case "部署环境":
+        this.deploy = searchvalue;
+        break;
+      case "位置状态":
+        this.positionStatus = searchvalue;
+        break;
+      default:
+    }
+    this._allChecked = false;
+    this._indeterminate = false;
+    this.selectPage = 1;
+    this.loadingData = true;
+    this.queryES(this.moduleName);
+  }
+  showFilter(attr: string) {
+    return (
+      (this.moduleName == "主机" && this.filterAttrList.indexOf(attr) > -1) ||
+      (this.moduleName == "服务器" && attr == "位置状态")
+    );
+  }
+  getFilterList(attr: string) {
+    switch (attr) {
+      case "状态":
+        return this.filterList1;
+      case "是否为虚拟机":
+        return this.filterList2;
+      case "部署环境":
+        return this.filterList3;
+      case "位置状态":
+        return this.filterList4;
+      default:
+        return false;
+    }
+  }
   // 全局搜索查询
   queryES(muduleName?: string) {
     let fromn = 10 * (this.selectPage - 1);
-    this.loading = 0;
     this.shownodata = false;
     muduleName = muduleName || "";
     let url = "es/globalSearch.do";
     let params =
-      "queryItem=" +
+      "keyword=" +
       this.keyword +
       "&from=" +
       fromn +
       "&size=" +
       this.pageSize +
       "&moduleName=" +
-      muduleName;
+      muduleName +
+      "&sort=" +
+      this.sortName +
+      "&sortWay=" +
+      this.sortValue;
+    if (this.status && this.status.length > 0) {
+      params +=  "&status=" + this.status.toString();
+    }
+    if (this.isVirtual && this.isVirtual.length > 0) {
+      params +=  "&isVirtual=" + this.isVirtual.toString();
+    }
+    if (this.deploy && this.deploy.length > 0) {
+      params +=  "&deploy=" + this.deploy.toString();
+    }
+    if (this.positionStatus && this.positionStatus.length > 0) {
+      params +=  "&positionStatus=" + this.positionStatus.toString();
+    }
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
-      this.loading = 1;
       if (data.code == "000000") {
         if (!muduleName) {
           this.moduleNumber = this.transformData(data.data);
@@ -420,11 +554,16 @@ resposeExportInstance(allOrCurrent: string) {
           if (this.moduleNumber.length == 1) {
             this.showbackbtn = false;
             this.moduleName = this.moduleNumber[0].moduleName;
+            this.loadingData = true;
+            this.sortkey1 = ""
+            this.sortkey = []
+            this.sortName = "";
+            this.sortValue = "";
             this.queryES(this.moduleName);
           }
         } else {
           this.dataSet = data.data.resultSet;
-          this.tabInfos = data.data.resultSet[0].moduleID
+          this.tabInfos = data.data.resultSet[0]?data.data.resultSet[0].moduleID:'';
           this.attrList = data.data.attributes.split(",");
           this.attrList2 = this.attrList.slice(1);
           this.loadingData = false;
@@ -535,7 +674,7 @@ resposeExportInstance(allOrCurrent: string) {
         }
       }
     });
-    let tempins = await this.getInsRela(row.moduleID, row.ID);
+    let tempins = await this.getInsRela(row.moduleID, row.ID, row['是否为虚拟机']);
     this.saveAllResult[this.ind]["InsRela"] = tempins;
     setTimeout(() => {
       for (let temp of this.modalList) {
@@ -546,7 +685,6 @@ resposeExportInstance(allOrCurrent: string) {
       }
     }, 1000);
   }
-
 
   //获取模型下数据
   getAttrData(moduleID: any) {
@@ -600,15 +738,17 @@ resposeExportInstance(allOrCurrent: string) {
 
   //获取当前模型全部CI关系
 
-  getInsRela(moduleID: string, insID: string) {
+  getInsRela(moduleID: string, insID: string, isVir:string) {
     return new Promise((resolve) => {
       let arr = this.saveAllResult;
       let ind = this.ind;
       let url =
-        "instance/getRelationshipedInstance.do?moduleID=" +
+        "instance/resourceGetRelationshipedInstance.do?moduleID=" +
         moduleID +
         "&instanceID=" +
-        insID;
+        insID+
+        "&isVirtual=" +
+        isVir;
       this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
         if (data.code == "000000") {
           let insRela = data.data;
