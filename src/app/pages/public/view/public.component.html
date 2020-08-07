@@ -161,8 +161,8 @@
                   <div class="rela-table">
                     <ng-container *ngFor='let rela of modal.InsRela'>
                       <div style="border-bottom: 1px solid #ccc;"
-                        *ngIf="rela.instance&&rela.instance.length>0&&rela.ralationshipModule!='云服务器'">
-                        <span class="rela-spans" style="margin-top:10px;">
+                        *ngIf="rela.instance&&rela.instance.length>0">
+                        <span class="rela-spans">
                           {{rela.ralationshipTypeName }} {{ rela.ralationshipModule}}:</span>
                         <!--table-->
                         <div class="scroll-style" style="width:100%;overflow-x:auto;margin-bottom: 24px;">

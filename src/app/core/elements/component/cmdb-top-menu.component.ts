@@ -137,7 +137,12 @@ export class CmdbTopMenuComponent implements OnInit {
       this.keywords = item.keywords || "";
       this.moduletype = item.moduletype || "全部分类";
     });
-    this.getAllModule();
+    if(localStorage.getItem('allmodule')){
+      this.moduletypelist = JSON.parse(localStorage.getItem('allmodule'))
+    }else{
+      this.getAllModule();
+    }
+    
     this.getTable();
     // this.getPcTable()
     // this.getHostTable()
@@ -240,6 +245,7 @@ export class CmdbTopMenuComponent implements OnInit {
               item.moduleName != "云集群"
             );
           });
+          localStorage.setItem('allmodule', JSON.stringify(this.moduletypelist))
       } else {
         that.moduletypelist = [{ moduleName: "全部分类" }];
       }

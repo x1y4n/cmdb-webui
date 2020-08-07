@@ -177,7 +177,7 @@ export class PublicComponent implements OnInit {
         checkedrela.push(ch.ralationshipID);
       }
     }
-    let fromn = 10 * (this.selectPage - 1);
+    let fromn = this.pageSize * (this.selectPage - 1);
 
     if (allOrCurrent == "all") {
       data = "&moduleID=" + this.tabInfos;
@@ -190,7 +190,14 @@ export class PublicComponent implements OnInit {
         "&size=" +
         this.pageSize;
     }
-    data += "&keyword=" + this.keyword + "&isEsExport=true"+ "&sort="+this.sortName+ "&sortWay="+this.sortValue;
+    data +=
+      "&keyword=" +
+      this.keyword +
+      "&isEsExport=true" +
+      "&sort=" +
+      this.sortName +
+      "&sortWay=" +
+      this.sortValue;
 
     if (allOrCurrent == "select") {
       data += "&instanceIDs=" + JSON.stringify(selmtID);
@@ -201,16 +208,16 @@ export class PublicComponent implements OnInit {
       data += "&needRelationship=" + "&relationshipIDs=" + checkedrela;
     }
     if (this.status && this.status.length > 0) {
-      data +=  "&status=" + this.status.toString();
+      data += "&status=" + this.status.toString();
     }
     if (this.isVirtual && this.isVirtual.length > 0) {
-      data +=  "&isVirtual=" + this.isVirtual.toString();
+      data += "&isVirtual=" + this.isVirtual.toString();
     }
     if (this.deploy && this.deploy.length > 0) {
-      data +=  "&deploy=" + this.deploy.toString();
+      data += "&deploy=" + this.deploy.toString();
     }
     if (this.positionStatus && this.positionStatus.length > 0) {
-      data +=  "&positionStatus=" + this.positionStatus.toString();
+      data += "&positionStatus=" + this.positionStatus.toString();
     }
 
     var xhr = new XMLHttpRequest();
@@ -365,8 +372,8 @@ export class PublicComponent implements OnInit {
     this._indeterminate = false;
     this.selectPage = 1;
     this.loadingData = true;
-    this.sortkey1 = ""
-    this.sortkey = []
+    this.sortkey1 = "";
+    this.sortkey = [];
     this.sortName = "";
     this.sortValue = "";
     this.queryES(name);
@@ -451,14 +458,14 @@ export class PublicComponent implements OnInit {
     { text: "机房", value: "机房" },
     { text: "在外", value: "在外" },
   ];
-  sortkey1:any =""
-  sortkey:Array<any> = []
-  sort(attr:any,index:any, sort: any): void {
-    this.sortkey = []
+  sortkey1: any = "";
+  sortkey: Array<any> = [];
+  sort(attr: any, index: any, sort: any): void {
+    this.sortkey = [];
     this.sortkey[index] = sort;
 
-    if(index !== -1){
-      this.sortkey1 = ""
+    if (index !== -1) {
+      this.sortkey1 = "";
     }
     this.sortName = attr;
     this.sortValue = sort == "descend" ? "DESC" : "ASC";
@@ -470,7 +477,6 @@ export class PublicComponent implements OnInit {
     this.queryES(this.moduleName);
   }
 
-  
   filter(searchvalue: any, attr: string): void {
     switch (attr) {
       case "状态":
@@ -515,7 +521,7 @@ export class PublicComponent implements OnInit {
   }
   // 全局搜索查询
   queryES(muduleName?: string) {
-    let fromn = 10 * (this.selectPage - 1);
+    let fromn = this.pageSize * (this.selectPage - 1);
     this.shownodata = false;
     muduleName = muduleName || "";
     let url = "es/globalSearch.do";
@@ -533,16 +539,16 @@ export class PublicComponent implements OnInit {
       "&sortWay=" +
       this.sortValue;
     if (this.status && this.status.length > 0) {
-      params +=  "&status=" + this.status.toString();
+      params += "&status=" + this.status.toString();
     }
     if (this.isVirtual && this.isVirtual.length > 0) {
-      params +=  "&isVirtual=" + this.isVirtual.toString();
+      params += "&isVirtual=" + this.isVirtual.toString();
     }
     if (this.deploy && this.deploy.length > 0) {
-      params +=  "&deploy=" + this.deploy.toString();
+      params += "&deploy=" + this.deploy.toString();
     }
     if (this.positionStatus && this.positionStatus.length > 0) {
-      params +=  "&positionStatus=" + this.positionStatus.toString();
+      params += "&positionStatus=" + this.positionStatus.toString();
     }
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
@@ -555,20 +561,25 @@ export class PublicComponent implements OnInit {
             this.showbackbtn = false;
             this.moduleName = this.moduleNumber[0].moduleName;
             this.loadingData = true;
-            this.sortkey1 = ""
-            this.sortkey = []
+            this.sortkey1 = "";
+            this.sortkey = [];
             this.sortName = "";
             this.sortValue = "";
             this.queryES(this.moduleName);
           }
         } else {
           this.dataSet = data.data.resultSet;
-          this.tabInfos = data.data.resultSet[0]?data.data.resultSet[0].moduleID:'';
+          this.tabInfos = data.data.resultSet[0]
+            ? data.data.resultSet[0].moduleID
+            : "";
           this.attrList = data.data.attributes.split(",");
           this.attrList2 = this.attrList.slice(1);
           this.loadingData = false;
           this.total = data.data.resultCount;
         }
+      } else {
+        this.loadingData = false;
+        toastr["warning"](data.message);
       }
     });
   }
@@ -674,7 +685,11 @@ export class PublicComponent implements OnInit {
         }
       }
     });
-    let tempins = await this.getInsRela(row.moduleID, row.ID, row['是否为虚拟机']);
+    let tempins = await this.getInsRela(
+      row.moduleID,
+      row.ID,
+      row["是否为虚拟机"]
+    );
     this.saveAllResult[this.ind]["InsRela"] = tempins;
     setTimeout(() => {
       for (let temp of this.modalList) {
@@ -738,7 +753,7 @@ export class PublicComponent implements OnInit {
 
   //获取当前模型全部CI关系
 
-  getInsRela(moduleID: string, insID: string, isVir:string) {
+  getInsRela(moduleID: string, insID: string, isVir: string) {
     return new Promise((resolve) => {
       let arr = this.saveAllResult;
       let ind = this.ind;
@@ -746,7 +761,7 @@ export class PublicComponent implements OnInit {
         "instance/resourceGetRelationshipedInstance.do?moduleID=" +
         moduleID +
         "&instanceID=" +
-        insID+
+        insID +
         "&isVirtual=" +
         isVir;
       this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
