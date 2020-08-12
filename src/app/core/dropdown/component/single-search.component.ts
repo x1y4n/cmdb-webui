@@ -169,9 +169,11 @@ export class SingleSearchComponent implements OnChanges, OnInit {
 
     //获取焦点展示列表
     show() {
-        setTimeout(() => {
-            this.listShow = true
-        }, 200)
+      if (this.listShow) {
+        this.fade();
+      } else {
+        this.listShow = true;
+      }
     }
     //鼠标离开隐藏列表
     fade() {

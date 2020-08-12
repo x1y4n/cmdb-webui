@@ -150,7 +150,9 @@ export class SelTableComponent implements OnInit, OnChanges {
     keyword: string = "";
     //获取焦点展示列表
     show() {
-       
+        if (this.listShow) {
+            this.fade();
+        } else {
         this.listShow = true
         let url = 'instance/getSingleRelationshipedInstance.do?'
         let param;
@@ -167,6 +169,7 @@ export class SelTableComponent implements OnInit, OnChanges {
 
             }
         })
+        }
         // this.search()
     }
     //鼠标离开隐藏列表

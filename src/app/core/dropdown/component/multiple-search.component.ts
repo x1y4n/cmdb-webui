@@ -126,8 +126,12 @@ export class MultipleSearchComponent implements OnChanges, OnInit {
     }
     //获取焦点展示列表
     show() {
-        this.listShow = true
-        this.dataShown = this.data
+      if (this.listShow) {
+        this.fade();
+      } else {
+        this.listShow = true;
+        this.dataShown = this.data;
+      }
     }
     //鼠标离开隐藏列表
     fade() {
