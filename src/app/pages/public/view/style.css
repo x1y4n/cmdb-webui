@@ -202,7 +202,8 @@ summary {
 }
 
 .selRelaIns {
-    border-bottom: 2px #0077D2 solid;
+    background: #3a88ff!important;
+    color: white;
 }
 
 .module-nav{

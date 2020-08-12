@@ -812,13 +812,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
 
             }
         })
-        var b = 'admin 删除关系'
-        var c = 'admin 删除与D1的存放在关系'
-        const sub = b.substring(b.indexOf(" "), b.indexOf("系") + 1).trim()
-        const sc = c.substring(c.indexOf("与"), c.indexOf("系") + 1)
-
-
-
     }
 
 

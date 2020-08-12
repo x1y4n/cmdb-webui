@@ -173,10 +173,8 @@ export class CmdbLoginComponent implements OnInit {
 
 
             } else {
-                // this.error = data["message"];
-                this.error = "用户名或密码不正确";
+                this.error = data["message"] ? data["message"]: '登录错误';
                 this.openAlert();
-                console.log("登录失败");
             }
         });
 
