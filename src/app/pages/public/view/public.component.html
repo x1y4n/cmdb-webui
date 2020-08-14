@@ -16,6 +16,7 @@
   <ng-template #totalTemplate>
     {{'共'+total+'条'}}
   </ng-template>
+
   <div class="tab-content" *ngIf="moduleName" style="height: calc(100% - 55px);">
     <div class="titlepart">
       <span style="line-height: 32px">{{moduleName}}</span>
@@ -24,8 +25,8 @@
     <div class="tablepart" style="padding: 12px 24px;height: calc(100% - 44px);overflow-y: scroll;">
       <nz-table #nzTable nzShowSizeChanger [nzFrontPagination]="false" [nzData]="dataSet" [nzShowTotal]='totalTemplate'
         [nzLoading]="loadingData" [nzTotal]="total" [(nzPageIndex)]="selectPage" [(nzPageSize)]="pageSize"
-        [nzScroll]="{x:150*attrList.length+250 +'px',y:'450px'}" (nzPageIndexChange)="searchData()"
-        (nzPageSizeChange)="searchData(true)">
+        [nzScroll]="{x:150*attrList.length+250 +'px',y:'450px'}" (nzPageIndexChange)="showConfimModal(false)"
+        (nzPageSizeChange)="showConfimModal(true)">
         <thead>
           <tr>
             <th nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="_allChecked"

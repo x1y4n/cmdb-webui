@@ -35,6 +35,7 @@ export class PublicComponent implements OnInit {
   total: number = 1;
   pageSize: number = 10;
   selectPage: number = 1;
+  bfselectPage: number = 1;
   attrList: any = [];
   attrList2: any = [];
   dataSet: any = [];
@@ -371,6 +372,7 @@ export class PublicComponent implements OnInit {
     this._allChecked = false;
     this._indeterminate = false;
     this.selectPage = 1;
+    this.bfselectPage = 1;
     this.loadingData = true;
     this.sortkey1 = "";
     this.sortkey = [];
@@ -419,11 +421,46 @@ export class PublicComponent implements OnInit {
       dataType: "json",
     });
   }
-  searchData(reset: boolean = false): void {
+  isReset: boolean = false;
+  showConfimModal(isreset: boolean): void {
+    let ngthis = this;
+    let arr: Array<any> = [];
+    for (let datas of this.dataSet) {
+      if (datas.checked) {
+        arr.push(datas.ID);
+      }
+    }
+    this.isReset = isreset;
+    if (arr.length > 0) {
+      swal({
+        title: '翻页会清空本页勾选项',
+        text: "是否确定翻页？",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonClass: "btn-danger",
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        closeOnConfirm: true,
+        closeOnCancel: true
+    }, function (isConfirm: any) {
+        if (isConfirm) {
+          ngthis.bfselectPage = ngthis.selectPage
+          ngthis.searchData();
+        }else{
+          ngthis.selectPage = ngthis.bfselectPage
+        }
+    })
+    } else {
+      ngthis.bfselectPage = ngthis.selectPage
+      this.searchData();
+    }
+  }
+  searchData(): void {
     this._allChecked = false;
     this._indeterminate = false;
-    if (reset) {
+    if (this.isReset) {
       this.selectPage = 1;
+      this.bfselectPage = 1
     }
     this.loadingData = true;
     this.queryES(this.moduleName);
@@ -467,11 +504,17 @@ export class PublicComponent implements OnInit {
     if (index !== -1) {
       this.sortkey1 = "";
     }
-    this.sortName = attr;
-    this.sortValue = sort == "descend" ? "DESC" : "ASC";
+    if (sort) {
+      this.sortName = attr;
+      this.sortValue = sort == "descend" ? "DESC" : "ASC";
+    } else {
+      this.sortName = "";
+      this.sortValue = "";
+    }
     this._allChecked = false;
     this._indeterminate = false;
     this.selectPage = 1;
+    this.bfselectPage = 1
     this.loadingData = true;
 
     this.queryES(this.moduleName);
@@ -496,6 +539,7 @@ export class PublicComponent implements OnInit {
     this._allChecked = false;
     this._indeterminate = false;
     this.selectPage = 1;
+    this.bfselectPage = 1
     this.loadingData = true;
     this.queryES(this.moduleName);
   }

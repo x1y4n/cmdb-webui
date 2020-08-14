@@ -46,7 +46,10 @@ export class AppComponent implements OnInit {
         // } else {
         //     this.display = 'none';
         //     this.showLogin = true;
-
+        if(window.location.href.indexOf('login') > 0){
+            console.log('111')
+            return;
+        }
         if (window.location.href.indexOf('?') > 0 && window.location.href.indexOf('&') > 0) {
             let location: any = window.location.href.split('?')[1].split('&');
             this.userName = location[0].split("=")[1];
@@ -63,6 +66,7 @@ export class AppComponent implements OnInit {
                 this.setlogin(url, 2);
             }
         } else {
+            console.log('222')
             let rem = new cookie().getCookieValue("remember");
             // if (rem == true || rem == "true") {
                 let user = new cookie().getCookieValue("userName");
