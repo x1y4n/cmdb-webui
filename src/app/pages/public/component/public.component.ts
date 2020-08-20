@@ -560,7 +560,7 @@ export class PublicComponent implements OnInit {
       case "位置状态":
         return this.filterList4;
       default:
-        return false;
+        return [];
     }
   }
   // 全局搜索查询

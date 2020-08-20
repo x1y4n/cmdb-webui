@@ -1,7 +1,7 @@
-<div class="portlet-body" [style.height.px]="pageHeight" [style.width.px]="globalSearch"
-  style="float: right;margin-bottom: 0px;margin-right: 24px;height: 727px;position:  relative;top: 36px;background:white">
+<div class="portlet-body" [style.height.px]="pageHeight"
+  style="float:left;margin-left:236px;position:relative;margin-top:25px;background:white;width:calc(100% - 255px);">
   <div class="tabbable-line"
-    style="/*box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);*/margin-bottom:0px;background-color: white">
+    style="margin-bottom:0px;background-color: white">
     <div class="nav-top-font2">{{keyword}} 在各类型下的匹配数量</div>
   </div>
   <div class="module-nav" *ngIf="!moduleName&&moduleNumber&&moduleNumber.length>0">
@@ -39,8 +39,8 @@
           <tr *ngFor="let data of nzTable.data" (dblclick)="showDetail(data)">
             <td nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)">
             </td>
-            <td nzWidth="150px" nzLeft="60px" [title]="data[attrList[0]]">{{ data[attrList[0]] }}</td>
-            <td *ngFor="let key of attrList2, let i = index" nzWidth="150px" [title]="data[key]">{{data[key]}}</td>
+            <td nzWidth="150px" nzLeft="60px" [title]="data[attrList[0]]"><span [innerHTML]="data[attrList[0]] | highlight: keyword"></span> </td>
+            <td *ngFor="let key of attrList2, let i = index" nzWidth="150px" [title]="data[key]"><span [innerHTML]="data[key] | highlight: keyword"></span></td>
           </tr>
         </tbody>
       </nz-table>

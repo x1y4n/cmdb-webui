@@ -7,15 +7,19 @@
     style="float:left;font-family: PingFangSC-Medium;font-size: 16px;color: rgba(0,0,0,0.70);letter-spacing: 0.23px;font-weight: 550;line-height:  62px;margin-left:  50px;">
     当前位置：{{ currentSite }}
   </div> -->
-  <div style="float: left;width: calc(100% - 380px);padding: 15px 0 0 20px;">
-    <nz-input-group [nzAddOnBefore]="addOnBeforeTemplate">
+  <div style="float: left;width: calc(100% - 380px);padding: 15px 0 0 9px;">
+    <nz-input-group  [nzAddOnBefore]="addOnBeforeTemplate" [nzAddOnAfter]="suffixIconButton">
       <input type="text" nz-input [(ngModel)]="keywords" placeholder="请输入关键字，回车查询" (keyup.enter)="search()" readonly   
       onfocus="this.removeAttribute('readonly');">
+      <i class="anticon anticon-close" *ngIf="!!keywords&&keywords!=''" style="position: absolute;right: 50px;top: 9px;z-index: 200;cursor: pointer;" (click)="keywords=''"></i>
     </nz-input-group>
     <ng-template #addOnBeforeTemplate>
       <nz-select style="width: 150px;" nzShowSearch  [(ngModel)]="moduletype">
         <nz-option  *ngFor="let module of moduletypelist" [nzLabel]="module.moduleName" [nzValue]="module.moduleName"></nz-option>
       </nz-select>
+    </ng-template>
+    <ng-template #suffixIconButton>
+      <i class="anticon anticon-search" style="cursor: pointer;" (click)="search()"></i>
     </ng-template>
   </div>
   <ul
