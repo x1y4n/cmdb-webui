@@ -97,12 +97,12 @@ module.exports = {
     new CopyWebpackPlugin([
       {
         from: path.resolve(__dirname, '../resource/**/*'),
-        to: path.resolve(__dirname, '../cmdb-webui'),
+        to: path.resolve(__dirname, '../cmdb'),
         toType: 'dir'
       },
       {
         from: path.resolve(__dirname, '../src/config.js'),
-        to: path.resolve(__dirname, '../cmdb-webui')
+        to: path.resolve(__dirname, '../cmdb')
       },
 
     ]),

@@ -1,0 +1,78 @@
+<div class="page-content-wrapper" style="margin-top:30px">
+  <div class="module-main p-height" [style.height.px]="pageHeight + 27" style=" margin-left: 235px;">
+    <div class="cmdb-maintaingroup">
+      <div class="maintaingroup-slider">
+        <div class="maintaingroup-slider-content">
+          <p *ngIf="userName === 'cmdbadmin'" [ngClass]="{'active': isNewMaintainer}" (click)="toggleMenu(true)">新建维护组
+          </p>
+          <p [ngClass]="{'active': !isNewMaintainer}" (click)="toggleMenu(false)">修改维护组</p>
+        </div>
+      </div>
+      <div class="maintaingroup-main">
+        <div *ngIf="isNewMaintainer" style="height: 100%">
+          <form nz-form [formGroup]="validateForm" class="ant-advanced-search-form"
+            style="background-color: #ffffff;border:0;padding-bottom: 12px;height: 100%">
+            <div class="newForm">
+              <div nz-row>
+                <div nz-col [nzSpan]="8" *ngFor="let control of controlArray let controlIndex=index">
+                  <nz-form-item nzFlex>
+                    <nz-form-label [nzFor]="control.name" style="width: 160px">
+                      {{control.name}}
+                    </nz-form-label>
+                    <nz-form-control>
+                      <input *ngIf="control.name=='维护组名称'" style="font-size: 12px;width: 200px;" nz-input
+                        [placeholder]="" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
+                      <nz-select *ngIf="control.name!='维护组名称'" style="font-size: 12px;width: 200px;"
+                        [formControlName]="control.key" [attr.id]="control.key" nzShowSearch
+                        [nzServerSearch]='control.nzServerSearch' [nzMode]="control.nzMode || 'default'"
+                        (nzOnSearch)="onvalueSearch($event, controlIndex, 1)">
+                        <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label">
+                        </nz-option>
+                      </nz-select>
+                    </nz-form-control>
+                  </nz-form-item>
+                </div>
+              </div>
+            </div>
+            <div style="text-align: right;margin: 16px 24px;">
+              <button nz-button nzType="default" (click)="resetValidateForm()">取消</button>
+              <button nz-button nzType="primary" (click)="saveValidateForm()">保存</button>
+            </div>
+          </form>
+        </div>
+        <div *ngIf="!isNewMaintainer" style="height: 100%">
+          <form nz-form [formGroup]="validateForm1" class="ant-advanced-search-form"
+            style="background-color: #ffffff;border:0;padding-bottom: 12px;height: 100%">
+            <div class="newForm">
+              <div nz-row>
+                <div nz-col [nzSpan]="8" *ngFor="let control of controlArrayEdit let controlIndex=index">
+                  <nz-form-item nzFlex>
+                    <nz-form-label [nzFor]="control.name" style="width: 160px">
+                      {{control.name}}
+                    </nz-form-label>
+                    <nz-form-control>
+                      <input *ngIf="control.name=='所属应用系统' || control.name=='管理员'" style="font-size: 12px;width: 200px;"
+                        nz-input [placeholder]="" [formControlName]="control.key" [attr.id]="control.key"
+                        autocomplete="off" disabled="true">
+                      <nz-select *ngIf="control.name!='所属应用系统' && control.name!='管理员'"
+                        style="font-size: 12px;width: 200px;" [formControlName]="control.key" [attr.id]="control.key"
+                        nzShowSearch [nzServerSearch]='control.nzServerSearch' [nzMode]="control.nzMode || 'default'"
+                        (nzOnSearch)="onvalueSearch($event, controlIndex, 2)" (ngModelChange)="onNgModelChange($event,controlIndex)">
+                        <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label">
+                        </nz-option>
+                      </nz-select>
+                    </nz-form-control>
+                  </nz-form-item>
+                </div>
+              </div>
+            </div>
+            <div style="text-align: right;margin: 16px 24px;">
+              <button nz-button nzType="default" (click)="resetValidateForm1()">取消</button>
+              <button nz-button nzType="primary" (click)="saveValidateForm1()">保存</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

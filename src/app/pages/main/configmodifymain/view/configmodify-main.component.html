@@ -1,0 +1,214 @@
+<div class="page-content-wrapper" style="margin-top:30px">
+  <div class="module-main p-height" [style.height.px]="pageHeight + 27" style=" margin-left: 235px;">
+    <div class="cmdb-configmodify">
+      <div class="configmodify-slider">
+        <div class="configmodify-slider-content">
+          <p [ngClass]="{'active': isAutoDiscover}" (click)="toggleMenu(true)">自动发现</p>
+          <p [ngClass]="{'active': !isAutoDiscover}" (click)="toggleMenu(false)">通知设置</p>
+        </div>
+      </div>
+      <div class="configmodify-main">
+        <div *ngIf="isAutoDiscover" style="height: 100%">
+          <form nz-form [formGroup]="validateForm" class="ant-advanced-search-form"
+            style="background-color: #ffffff;border:0;padding-bottom: 12px">
+            <div class="newForm">
+              <div nz-row>
+                <div nz-col [nzSpan]="12" *ngFor="let control of controlArray let controlIndex=index">
+                  <nz-form-item nzFlex>
+                    <nz-form-label [nzFor]="control.name" style="width: 160px">
+                      {{control.name}}
+                    </nz-form-label>
+                    <nz-form-control>
+                      <nz-range-picker *ngIf="control.name=='时间范围'" [nzShowTime]="{ nzFormat: 'HH:mm' }"
+                        nzFormat="yyyy-MM-dd HH:mm" [nzPlaceHolder]="[ '开始时间', '结束时间' ]"
+                        (ngModelChange)=" onChange($event)" (nzOnOk)="onOk($event)" [formControlName]="control.key"
+                        [attr.id]="control.key"></nz-range-picker>
+                      <input *ngIf="control.name!='时间范围'" style="font-size: 12px;width: 300px;" nz-input
+                        [placeholder]="" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
+                    </nz-form-control>
+                  </nz-form-item>
+                </div>
+              </div>
+              <div style="text-align: right;margin: 0 24px 16px 24px;">
+                <button nz-button nzType="default" (click)="resetValidateForm()">重置</button>
+                <button nz-button nzType="primary" (click)="searchAutoDiscoverHost()">查询</button>
+              </div>
+            </div>
+          </form>
+          <nz-table #ajaxTable nzShowSizeChanger [nzScroll]="{ y:pageHeight - 310 + 'px'}" [nzFrontPagination]="false"
+            [nzData]="autoDiscoverList" [nzLoading]="autoDiscoverLoading" [nzTotal]="autoDiscovertotal"
+            [(nzPageIndex)]="autoDiscoverpageNum" [(nzPageSize)]="pageSize" [(nzPageSize)]="autoDiscoverpageSize"
+            (nzPageIndexChange)="initAutoDiscoverData()" (nzPageSizeChange)="initAutoDiscoverData(true)">
+            <thead>
+              <tr>
+                <th nzWidth="400px">维护组名称</th>
+                <th nzWidth="120px">IP</th>
+                <th nzWidth="400px">主机名</th>
+                <th nzWidth="400px">原值</th>
+                <th nzWidth="400px">现值</th>
+                <th nzWidth="400px">自动发现时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of ajaxTable.data">
+                <td nzWidth="400px" *ngIf="!data.hidden" [attr.rowspan]="data['rowspan']">{{data.GroupName}}</td>
+                <td nzWidth="120px" *ngIf="!data.hidden" [attr.rowspan]="data['rowspan']">{{data.ip}}</td>
+                <td nzWidth="400px" *ngIf="!data.hidden" [attr.rowspan]="data['rowspan']">{{data.InstanceName}}</td>
+                <td nzWidth="400px">{{data.originValue}}</td>
+                <td nzWidth="400px">{{data.autoFindValue}}</td>
+                <td nzWidth="400px" *ngIf="!data.hidden" [attr.rowspan]="data['rowspan']">{{data.Time}}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+        <div *ngIf="!isAutoDiscover" style="height: 100%">
+          <span class="notify-label">是否发送通知：</span>
+          <nz-switch [(ngModel)]="isNoticed"></nz-switch>
+          <div class="notify-content">
+            <div *ngIf="isNoticed">
+              <nz-row>
+                <span class="notify-label">通知方式：</span>
+                <nz-checkbox-group [(ngModel)]="checkOptionsOne" (ngModelChange)="notifyStyleChange(checkOptionsOne)">
+                </nz-checkbox-group>
+              </nz-row>
+              <nz-row>
+                <span class="notify-label">通知频率：</span>
+                <nz-select ngSize="small" nzShowSearch nzAllowClear style="width: 200px;" [(ngModel)]="noticeFrequency">
+                  <nz-option *ngFor="let list of notifyFrequencyList" [nzValue]="list.ID" [nzLabel]="list.Frequency">
+                  </nz-option>
+                </nz-select>
+              </nz-row>
+              <nz-row>
+                <span class="notify-label">被通知配置项：</span>
+                <nz-radio-group [(ngModel)]="isAll">
+                  <label nz-radio [nzValue]="true">所有</label>
+                  <label nz-radio [nzValue]="false">自定义</label>
+                </nz-radio-group>
+              </nz-row>
+              <nz-row *ngIf="!isAll">
+                <span class="notify-label"></span>
+                <button nz-button nzType="default" (click)="selectMatainer(0)">选择维护组</button>
+                <button nz-button nzType="default" (click)="selectMatainer(1)">选择主机</button>
+                <button nz-button nzType="default" (click)="selectMatainer(2)">选择服务器</button>
+              </nz-row>
+              <nz-row *ngIf="!isAll">
+                <span class="notify-label"></span>
+                <button nz-button nzType="primary" (click)="selectMatainer(3)">查看选择结果</button>
+              </nz-row>
+            </div>
+          </div>
+          <div style="text-align: right;margin: 0 24px 16px 24px;">
+            <button nz-button nzType="default" (click)="resetValidateForm1()">取消</button>
+            <button nz-button nzType="primary" (click)="saveValidateForm1()">保存</button>
+          </div>
+        </div>
+      </div>
+      <!--弹框展示row细节-->
+      <ng-container class="hostserver-modal">
+        <div [id]="title" style="overflow-x: hidden;height:100%">
+          <div style="width: 100%;height:100%;position: relative;">
+            <div style="height: 100%;width:100%;background-color: #ffffff;overflow:hidden">
+              <div style="float: left;width:100%;height: 100%;">
+                <div style="padding: 16px;">
+                  <nz-input-group nzSearch style="width: 300px;margin: 16px 0;" [nzSuffix]="anticonSearch">
+                    <input type="text" nz-input placeholder="请输入关键词搜索" [(ngModel)]="keyword"
+                      (keyup.enter)="keywordSearch()">
+                  </nz-input-group>
+                  <ng-template #anticonSearch>
+                    <i class="anticon anticon-search" style="margin-right: 8px;" (click)="keywordSearch()"></i>
+                  </ng-template>
+                  <nz-table *ngIf="maintainval===0" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'420px'}"
+                    [nzFrontPagination]="false" [nzData]="selectTableList" [nzLoading]="loading" [nzTotal]="total"
+                    [(nzPageIndex)]="pageNum" [(nzPageSize)]="pageSize" (nzPageIndexChange)="initData()"
+                    (nzPageSizeChange)="initData(true)">
+                    <thead>
+                      <tr>
+                        <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="allChecked" [nzIndeterminate]="indeterminate"
+                          (nzCheckedChange)="checkAll($event)"></th>
+                        <th nzWidth="400px">维护组名称</th>
+                        <th nzWidth="600px">所属应用系统</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let data of ajaxTable.data">
+                        <td nzWidth="60px" nzShowCheckbox [(nzChecked)]="data.checked"
+                          (nzCheckedChange)="refreshData($event)"></td>
+                        <td nzWidth="400px">{{data.groupName}}</td>
+                        <td nzWidth="600px">{{data.label}}</td>
+                      </tr>
+                    </tbody>
+                  </nz-table>
+                  <nz-table *ngIf="maintainval===1" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'420px'}"
+                    [nzFrontPagination]="false" [nzData]="selectTableList" [nzLoading]="loading" [nzTotal]="total"
+                    [(nzPageIndex)]="pageNum" [(nzPageSize)]="pageSize" (nzPageIndexChange)="initData()"
+                    (nzPageSizeChange)="initData(true)">
+                    <thead>
+                      <tr>
+                        <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="allChecked" [nzIndeterminate]="indeterminate"
+                          (nzCheckedChange)="checkAll($event)"></th>
+                        <th nzWidth="400px">IP</th>
+                        <th nzWidth="600px">主机名</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let data of ajaxTable.data">
+                        <td nzWidth="60px" nzShowCheckbox [(nzChecked)]="data.checked"
+                          (nzCheckedChange)="refreshData($event)"></td>
+                        <td nzWidth="400px">{{data.ip}}</td>
+                        <td nzWidth="600px">{{data.InstanceName}}</td>
+                      </tr>
+                    </tbody>
+                  </nz-table>
+                  <nz-table *ngIf="maintainval===2" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'420px'}"
+                    [nzFrontPagination]="false" [nzData]="selectTableList" [nzLoading]="loading" [nzTotal]="total"
+                    [(nzPageIndex)]="pageNum" [(nzPageSize)]="pageSize" (nzPageIndexChange)="initData()"
+                    (nzPageSizeChange)="initData(true)">
+                    <thead>
+                      <tr>
+                        <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="allChecked" [nzIndeterminate]="indeterminate"
+                          (nzCheckedChange)="checkAll($event)"></th>
+                        <th nzWidth="400px">IP</th>
+                        <th nzWidth="600px">序列号</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let data of ajaxTable.data">
+                        <td nzWidth="60px" nzShowCheckbox [(nzChecked)]="data.checked"
+                          (nzCheckedChange)="refreshData($event)"></td>
+                        <td nzWidth="400px">{{data.ip}}</td>
+                        <td nzWidth="600px">{{data.InstanceName}}</td>
+                      </tr>
+                    </tbody>
+                  </nz-table>
+                  <nz-table *ngIf="maintainval===3" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'420px'}"
+                    [nzFrontPagination]="false" [nzData]="selectTableList" [nzLoading]="loading" [nzTotal]="total"
+                    [(nzPageIndex)]="pageNum" [(nzPageSize)]="pageSize" (nzPageIndexChange)="initData()"
+                    (nzPageSizeChange)="initData(true)">
+                    <thead>
+                      <tr>
+                        <th>维护组名称</th>
+                        <th>主机</th>
+                        <th>服务器</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let data of ajaxTable.data">
+                        <td>{{data.groupName}}</td>
+                        <td>{{data.hostName}}</td>
+                        <td>{{data.serverName}}</td>
+                      </tr>
+                    </tbody>
+                  </nz-table>
+                  <!-- <div style="text-align: right;margin: 0 24px 16px 24px;">
+                    <button nz-button nzType="default" (click)="cancelAddInstance()">取消</button>
+                    <button nz-button nzType="primary" (click)="addInstance()">添加</button>
+                  </div> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

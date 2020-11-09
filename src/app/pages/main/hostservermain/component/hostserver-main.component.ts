@@ -1,0 +1,768 @@
+import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs/Observable';
+import { CmdbService } from '../../../../core/service/cmdb-service.service';
+import {
+  FormBuilder,
+  FormGroup,
+  FormControl
+} from '@angular/forms'
+import { registerLocaleData } from '@angular/common';
+import zh from '@angular/common/locales/zh';
+import { indexOf, values } from 'lodash';
+import { fa_IR } from 'ng-zorro-antd';
+registerLocaleData(zh);
+declare var $: any;
+declare var config: any;
+declare var toastr: any;
+declare var layer: any;
+
+@Component({
+
+  selector: 'hostserver-main',
+  templateUrl: './../view/hostserver-main.component.html',
+  styleUrls: ['./base-style.css', './style.css']
+})
+
+export class HostserverMainComponent implements OnInit {
+  maintaingrouplist: Array<any> = [];
+  maintainGroupID: Number = 0;
+  activehost: Boolean = true;
+  hostServerKeyword: String = '';
+  pageIndex: number = 1;
+  pageSize: number = 10;
+  total: Number = 0;
+  serverpageIndex: number = 1;
+  serverpageSize: number = 10;
+  servertotal: Number = 0;
+  hostServerDataListAll: Array<any> = [];
+  hostServerDataList: Array<any> = [];
+  serverDataListAll: Array<any> = [];
+  serverDataList: Array<any> = [];
+  loading: Boolean = false;
+  serverloading: Boolean = false
+  orderBy: String = '';
+  order: String = '';
+  filterGender: Array<any> = [
+    { text: 'male', value: 'male' },
+    { text: 'female', value: 'female' }
+  ];
+  searchGenderList: Array<any> = [];
+
+  allChecked1 = false;
+  indeterminate1 = false;
+  allChecked2 = false;
+  indeterminate2 = false;
+  advancedSearch: Object = {};
+  isBatchEdit: Boolean = false
+
+  // 服务器详情
+  modalList: Array<any> = [];
+  wait: any;
+  title: string = '';
+  newModInsFlag: Number = 1;
+
+  modifiedloading: Boolean = false
+  // 基础属性
+  validateForm: FormGroup;
+  controlArray: any = [
+    { name: '名称', key: '名称', disabled: false },
+    { name: '状态', key: '状态', disabled: false, lists: [] },
+    { name: '部署环境', key: '部署环境', disabled: false, lists: [] },
+    { name: '运维负责人', key: '运维负责人', disabled: false, lists: [], nzServerSearch: true },
+    { name: '所属应用系统', key: '所属应用系统', disabled: false, lists: [], nzServerSearch: true },
+    { name: '是否为虚拟机', key: '是否为虚拟机', disabled: false, lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
+  ];
+  isEditAttrInfo: Boolean = false
+
+  validateServerForm: FormGroup
+  controlServerArray: any = [
+    { name: '标签名称', key: '标签名称', disabled: false },
+    { name: '品牌', key: '品牌', disabled: false, lists: [] },
+    { name: '产品序列号', key: '产品序列号', disabled: false, lists: [] },
+    { name: '机柜编号', key: '机柜编号', disabled: false, lists: [], nzServerSearch: true },
+    { name: '所在机柜内部坐标', key: '所在机柜内部坐标', disabled: false, lists: [], nzServerSearch: true },
+    { name: 'U数', key: 'U数', disabled: false, lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
+  ];
+
+  validateForm1: FormGroup;
+  controlArray1: any = [
+    { name: '时间范围', key: 'dateTime' },
+    { name: '用户', key: 'username', lists: [] },
+    {
+      name: '类型', key: 'typeValue',
+      lists: [{ label: '新增', value: '新增' }, { label: '修改', value: '修改' }, { label: '删除', value: '删除' }]
+    },
+  ];
+  // 变更
+  username: String = '';
+  typeValue: String = '';
+  startTime: string = '';
+  endTime: string = '';
+  modifiedListAll: Array<any> = [];
+  modifiedList: Array<any> = [];
+  modifiedtotal: number = 0
+  modifiedpageSize: number = 10
+  modifiedpageIndex: number = 1
+  ModuleInstanceID: Number = 0
+  selectedIDs: Array<any> = []
+  selectedDatas: Array<any> = []
+  serverColumn: Array<any> = []
+  hostIDs: Array<any> = []  // 非自动发现主机
+
+  removeHostOrServer: Boolean = false
+  hostserverTitle: String = ''
+  removerUserList: Array<any> = []
+  removerUserId: number = 0
+
+  constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
+  }
+  //页面的高度自适应
+  pageHeight: number
+  pageWeight: Number
+  ngOnInit() {
+    // 获取维护组数据
+    this.pageHeight = document.documentElement.clientHeight - 110
+    this.pageWeight = document.documentElement.clientWidth - 226
+    Observable.fromEvent(window, 'resize')
+      .debounceTime(100) // 以免频繁处理
+      .subscribe((event) => {
+        // 这里处理页面变化时的操作
+        this.pageHeight = document.documentElement.clientHeight - 110
+        this.pageWeight = document.documentElement.clientWidth - 226
+      });
+    this.validateForm = this.fb.group({});
+    for (let i of this.controlArray) {
+      this.validateForm.addControl(i.key, new FormControl());
+    }
+    this.validateServerForm = this.fb.group({});
+    for (let i of this.controlServerArray) {
+      this.validateServerForm.addControl(i.key, new FormControl());
+    }
+    this.validateForm1 = this.fb.group({});
+    for (let i of this.controlArray1) {
+      this.validateForm1.addControl(i.key, new FormControl());
+    }
+    this.startTime = this.formatDateTime(new Date())
+    this.endTime = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
+    this.getMaintainGroupByUser()
+    this.serverColumn = ['名称', '云集群', '健康状态', '标签名称', '品牌', '型号', '产品序列号',
+      '机柜编号', '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人',
+      'MA到期时间', '电源类型', '电源功率', '电源数量', '采购申请人', '采购项目', '采购原因',
+      '合同号或采购流水号', '购买日期', '价格', '供应商', '服务商', '送货人', '入库人', '库存位置',
+      '入库变更号', '资产归属', '资产编码', '财务编码', '财务条形码', '报废日期', '设备领用人',
+      '出库日期', '出库变更单号', '用途描述', '开启超线程', '位置状态', '设备级别',
+      '下架变更单号', '下架原因', '审计负责人', '审计状态', '最后审计时间']
+    this.getAllUser('')
+  }
+
+  /**
+   * 获取当前用户的维护组
+   */
+  getMaintainGroupByUser() {
+    let url = 'maintainGroupMember/getMaintainGroupByUser.do'
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        if (!data.data || data.data.length === 0) {
+          let userName = this.CmdbService.getUserName()
+          toastr['warning'](`${userName}名下在CMDB中未找到任何维护组，如需维护主机服务器信息，请联系CMDB管理员创建维护组`)
+        }
+        this.maintaingrouplist = data.data
+        if (data.data.length > 0) this.maintainGroupID = data.data[0].maintainGroupID
+        this.getInstanceListByGroupID(83)
+        this.getInstanceListByGroupID(82)
+      }
+    })
+  }
+  toggleMenu(val: Boolean) {
+    this.activehost = val
+    this.initData()
+    // this.getInstanceListByGroupID(this.activehost ? 83 : 82)
+    this.searchData(true)
+  }
+  hostServerSearch() {
+    this.pageIndex = 0
+    this.serverpageIndex = 0
+    this.getInstanceListByGroupID(this.activehost ? 83 : 82)
+  }
+
+  sort(sort: { key: string, value: string }): void {
+    this.orderBy = sort.key;
+    this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asce' : sort.value;
+    this.searchData();
+  }
+
+  searchData(reset: boolean = false): void {
+    if (reset) {
+      this.pageIndex = 1;
+      this.serverpageIndex = 1;
+    }
+    if (this.activehost) {
+      this.hostServerDataList = this.hostServerDataListAll.slice(this.pageSize * (this.pageIndex - 1), this.pageSize * this.pageIndex)
+    } else {
+      this.serverDataList = this.serverDataListAll.slice(this.serverpageSize * (this.serverpageIndex - 1), this.serverpageSize * this.serverpageIndex)
+    }
+    this.refreshStatus()
+  }
+
+  updateFilter(value: string[]): void {
+    this.searchGenderList = value;
+    this.searchData(true);
+  }
+
+  checkAll(value: boolean): void {
+    if (this.activehost) {
+      this.hostServerDataList.forEach(data => data.checked = value);
+    } else {
+      this.serverDataList.forEach(data => data.checked = value);
+    }
+    this.refreshStatus();
+  }
+  refreshStatus(): void {
+    let allChecked1 = false
+    let allUnChecked1 = false
+    let hasChecked1 = false
+    let allChecked2 = false
+    let allUnChecked2 = false
+    let hasChecked2 = false
+    if (this.activehost) {
+      allChecked1 = this.hostServerDataListAll.length > 0 && this.hostServerDataList.every(value => value.checked === true);
+      allUnChecked1 = this.hostServerDataList.every(value => !value.checked);
+      hasChecked1 = this.hostServerDataListAll.some(value => value.checked === true)
+    } else {
+      allChecked2 = this.serverDataListAll.length > 0 && this.serverDataList.every(value => value.checked === true);
+      allUnChecked2 = this.serverDataList.every(value => !value.checked);
+      hasChecked2 = this.serverDataListAll.some(value => value.checked === true)
+    }
+
+    if (this.activehost) {
+      this.allChecked1 = allChecked1;
+      this.indeterminate1 = (!allChecked1) && (!allUnChecked1) || (!allChecked1) && hasChecked1
+    } else {
+      this.allChecked2 = allChecked2;
+      this.indeterminate2 = (!allChecked2) && (!allUnChecked2) || (!allChecked2) && hasChecked2
+    }
+    // 获取选中的主机/服务器信息
+    if (this.activehost) {
+      this.selectedDatas[this.pageIndex - 1] = []
+      this.hostServerDataList.forEach(data => {
+        if (data.checked) {
+          this.selectedDatas[this.pageIndex - 1].push(data)
+        }
+      });
+    } else {
+      this.selectedDatas[this.serverpageIndex - 1] = []
+      this.serverDataList.forEach(data => {
+        if (data.checked) {
+          this.selectedDatas[this.serverpageIndex - 1].push(data)
+        }
+      });
+    }
+    this.modalList.splice(0)
+    this.selectedDatas.forEach(arr => {
+      this.modalList.push(...arr)
+    })
+    this.modalList.forEach(item => {
+      this.selectedIDs.push('ModuleInstanceID')
+    })
+  }
+  maintainGroupChange() {
+    this.initData()
+    this.getInstanceListByGroupID(83)
+    this.getInstanceListByGroupID(82)
+  }
+  initData() {
+    this.hostServerKeyword = '';
+    this.allChecked1 = false;
+    this.indeterminate1 = false;
+    this.allChecked2 = false;
+    this.indeterminate2 = false
+    this.pageIndex = 1;
+    this.serverpageIndex = 1;
+    this.selectedIDs.splice(0)
+    this.selectedDatas.splice(0)
+    this.initTableDataAll()
+  }
+  initTableDataAll() {
+    if (this.activehost) {
+      this.hostServerDataListAll.forEach(item => item.checked = false);
+    } else {
+      this.serverDataListAll.forEach(item => item.checked = false);
+    }
+  }
+  /**
+   * 根据模型id与维护组id获取实例
+   */
+  getInstanceListByGroupID(moduleID: number) {
+    let regex = "((25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))\\.){3}(25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))"
+    let isIp = false
+    this.hostServerKeyword.match(regex) ? isIp = true : isIp = false
+    let url = ''
+    if (this.activehost) {
+      url = `maintainGroup/getInstanceListByGroupID.do?moduleID=${moduleID}`
+        + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
+        + (isIp ? `&relaKeyword=${this.hostServerKeyword}&ralationshipID=145` : `&keyword=${this.hostServerKeyword}`)
+        + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
+      this.loading = true;
+    } else {
+      url = `maintainGroup/getInstanceListByGroupID.do?moduleID=${moduleID}`
+        + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
+        + (isIp ? `&relaKeyword=${this.hostServerKeyword}&ralationshipID=145` : `&keyword=${this.hostServerKeyword}`)
+        + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
+      this.serverloading = true
+    }
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        if (moduleID === 83) {
+          this.loading = false;
+          this.hostServerDataListAll = data.data.resultSet
+          this.hostServerDataListAll.forEach(item => {
+            let arr: Array<any> = []
+            item['IP'].forEach((ele: Object) => {
+              arr.push(ele["名称"])
+            });
+            item['IP'] = arr.join(',')
+            item.checked = false
+          });
+          this.total = data.data.resultCount
+        } else {
+          this.serverloading = false
+          this.serverDataListAll = data.data.resultSet
+          this.serverDataListAll.forEach(item => {
+            let arr: Array<any> = []
+            item['云集群'].forEach((ele: Object) => {
+              arr.push(ele["名称"])
+            });
+            item['云集群'] = arr.join(',')
+            item.checked = false
+          });
+          this.servertotal = data.data.resultCount
+        }
+        this.searchData(true)
+      }
+    })
+  }
+  /**
+   * 双击查看主机详情信息
+   */
+  async showDetail(val: Object) {
+    this.removeHostOrServer = false
+    this.modalList.splice(0)
+    this.modalList.push(val)
+    this.ModuleInstanceID = val['ModuleInstanceID']
+    this.isBatchEdit = false
+    this.wait = layer.open({
+      type: 3,
+      time: 10000,
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        console.log((layero))
+        layer.setTop(layero);
+      },
+    });
+    this.hostIDs = [val['ModuleInstanceID']]
+    this.getHostFieldWithNotAutofind()
+    this.modalList.forEach((model: Object, modelIndex: number) => {
+      this.getRelationshipedInstance(model, modelIndex)
+    })
+    this.getRecord()
+    // 获取运维负责人 所属应用系统id信息
+    if (this.activehost) {
+      this.getAttributesOption(2553)
+      this.getAttributesOption(2630)
+      await this.getAttributesReference(2572, '')
+      await this.getAttributesReference(3152, '')
+      let maintainObj = this.controlArray[3].listsAll.find((item: Object) => {
+        return item['label'] == val['运维负责人']
+      })
+      let maintainId = maintainObj ? maintainObj.value : ''
+      let labelObj = this.controlArray[4].listsAll.find((item: Object) => {
+        return item['label'] === val['所属应用系统']
+      })
+      let labelId = labelObj ? labelObj.value : ''
+      let virtual: String = val['是否为虚拟机'] === '是' ? 'true' : 'false'
+      this.controlArray[3].selectedDate = maintainId
+      this.controlArray[4].selectedDate = labelId
+      this.validateForm.patchValue({
+        '名称': val['名称'], '状态': val['状态'], '部署环境': val['部署环境'], '运维负责人': maintainId, '所属应用系统': labelId, '是否为虚拟机': virtual
+      })
+      this.title = '主机详情'
+    } else {
+      this.getAttributesOption(204)
+      this.validateServerForm.patchValue({
+        '标签名称': val['标签名称'], '品牌': val['品牌'], '产品序列号': val['产品序列号'],
+        '机柜编号': val['机柜编号'], '所在机柜内部坐标': val['所在机柜内部坐标'], 'U数': val['U数']
+      })
+      this.title = '服务器详情'
+    }
+    this.isEditAttrInfo = false
+    this.showLayer(this.modalList);
+  }
+  getSelectValue(values: any, controlIndex: number) {
+    if (controlIndex === 3) {
+      this.validateForm.value['运维负责人'] = values
+    } else if (controlIndex === 4) {
+      this.validateForm.value['所属应用系统'] = values
+    }
+  }
+  /**
+   * 获取主机关系信息
+   */
+  getRelationshipedInstance(model: Object, modelIndex: number) {
+    let url = `instance/getRelationshipedInstance.do?moduleID=${this.activehost ? 83 : 82}` +
+      `&instanceID=${model['ModuleInstanceID']}&from=1&to=99999`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        this.modalList[modelIndex]['allRelaGroup'] = data.data
+      }
+    });
+  }
+  /**
+   * 获取主机的非自动发现字段
+   */
+  getHostFieldWithNotAutofind() {
+    let url = `instance/getHostFieldWithNotAutofind.do?hostIDs=${this.hostIDs.join(',')}`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        this.controlArray.forEach((item: string) => {
+          if (data.data.indexOf(item['name']) !== -1) this.validateForm.get(item['name']).disable()
+        });
+      }
+    });
+  }
+  /**
+   * attributesID=204 主机品牌列表
+   * 
+   */
+  getAttributesOption(val: Number): void {
+    let url = `moduleAttributes/getAttributesOption.do?attributesID=${val}`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        let listArr: Array<any> = []
+        data.data[0].Value.split(',').forEach((ele: string) => {
+          listArr.push({
+            label: ele,
+            value: ele.toUpperCase()
+          })
+        });
+        if (val === 2553) this.controlArray[1].lists = listArr
+        if (val === 2630) this.controlArray[2].lists = listArr
+        if (val === 204) this.controlServerArray[1].lists = listArr
+      }
+    });
+  }
+  getAttributesReference(val: Number, keyword: String) {
+    return new Promise((resolve, reject) => {
+      let url = `moduleAttributes/getAttributesReference.do?attributesID=${val}&keyword=${keyword}`
+      this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        if (data.code == '000000') {
+          let listArr: Array<any> = []
+          if (val === 2572) {
+            let arr = data.data
+            arr.forEach((ele: Object) => {
+              listArr.push({
+                label: `${ele['Name']}|${ele['工号']}|${ele['部门']}`,
+                value: ele['ID']
+              })
+            });
+            this.controlArray[3].listsAll = listArr
+            this.controlArray[3].lists = listArr.slice(0, 20);
+          }
+          if (val === 3152) {
+            let arr = data.data
+            arr.forEach((ele: Object) => {
+              listArr.push({
+                label: `${ele['Name']}`,
+                value: ele['ID']
+              })
+            });
+            this.controlArray[4].listsAll = listArr
+            this.controlArray[4].lists = listArr.slice(0, 20);
+          }
+          resolve("ok");
+        }
+      });
+    });
+  }
+  /**
+   * 获取关系信息
+   */
+
+  /**
+   * 远程搜索
+   */
+  onSearch(val: String, controlIndex: number) {
+    if (controlIndex === 3) {
+      this.getAttributesReference(2572, val)
+    }
+    if (controlIndex === 4) {
+      this.getAttributesReference(3152, val)
+    };
+  }
+  // 弹窗
+  showLayer(row: any) {
+    const that = this
+    setTimeout(() => {
+      layer.open({
+        type: 1,
+        title: [that.title, 'text-align: left;font-size: 18px;font-weight: 600'],
+        content: $(`#${row['名称']}`),
+        area: ['1150px', '650px'],
+        shade: 0,
+        maxmin: false,
+        moveOut: true,
+        offset: 'auto',
+        zIndex: layer.zIndex,
+        success: function (layero: any) {
+          layer.setTop(layero);
+          layer.close(that.wait);
+        },
+        end: function () {
+          //右上角关闭回调
+          layer.close(that.wait);
+        },
+      });
+    }, 500);
+  }
+
+  editAttrInfo(): void {
+    this.isEditAttrInfo = true
+  }
+  saveAttrInfo(): void {
+    let url = `instance/batchModifyHost.do`
+    const modifyInstances: Array<any> = []
+    let batchModifyInstanceIDs: Array<any> = []
+    this.modalList.forEach(modal => {
+      batchModifyInstanceIDs.push(modal.ModuleInstanceID)
+    })
+    let params = {
+      moduleID: this.activehost ? 83 : 82,
+      batchModifyInstanceIDs: batchModifyInstanceIDs,
+      batchModifyInstanceField: this.validateForm.value,
+      modifyInstances: modifyInstances,
+    }
+    let that = this
+    $.ajax({
+      type: "POST",
+      url: config.webServer + url,
+      dataType: "json",
+      contentType: "application/json",
+      xhrFields: { withCredentials: true },
+      data: JSON.stringify(params),
+      success: function (data: object) {
+        if (data['code'] == "000000") {
+          toastr["success"]("编辑成功", "提示：");
+          that.isEditAttrInfo = false
+          that.getInstanceListByGroupID(83)
+          layer.close(that.wait);
+        } else {
+          toastr["warning"](data['message']);
+        }
+      },
+      error: function (data: object) {
+        //
+      }
+    })
+  }
+  cancelEditAttrInfo(): void {
+    this.isEditAttrInfo = false
+    this.validateForm.reset();
+  }
+  submitForm(): void {
+    // 提交
+  }
+
+  onTimeChange(result: Date): void {
+
+  }
+
+  onTimeOk(result: Date): void {
+    this.startTime = this.formatDateTime(result[0]);
+    this.endTime = this.formatDateTime(result[1]);
+  }
+  formatDateTime(date: any) {
+    var y = date.getFullYear();
+    var m = date.getMonth() + 1;
+    m = m < 10 ? ('0' + m) : m;
+    var d = date.getDate();
+    d = d < 10 ? ('0' + d) : d;
+    var h = date.getHours();
+    h = h < 10 ? ('0' + h) : h;
+    var minute = date.getMinutes();
+    minute = minute < 10 ? ('0' + minute) : minute;
+    var second = date.getSeconds();
+    second = second < 10 ? ('0' + second) : second;
+    return y + '-' + m + '-' + d + ' ' + h + ':' + minute + ':' + second;
+  }
+
+  /**
+   * 操作
+   */
+  async editDetail() {
+    if (this.selectedIDs.length === 0) {
+      return toastr["warning"](`请选择编辑的主机`);
+    }
+    this.wait = layer.open({
+      type: 3,
+      time: 10000,
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        layer.setTop(layero);
+      },
+    });
+    this.hostIDs = this.selectedIDs
+    this.getHostFieldWithNotAutofind()
+
+    this.validateForm.reset();
+    this.getAttributesOption(2553)
+    this.getAttributesOption(2630)
+    await this.getAttributesReference(2572, '')
+    await this.getAttributesReference(3152, '')
+    this.showLayer(this.modalList)
+    this.removeHostOrServer = false
+    this.title = '批量编辑'
+    this.isBatchEdit = true
+  }
+  // 弹窗
+  showLayerRemove(row: any) {
+    const that = this
+    setTimeout(() => {
+      layer.open({
+        type: 1,
+        title: [that.title, 'text-align: left;font-size: 18px;font-weight: 600'],
+        content: $(`#${row['名称']}`),
+        area: ['1150px', '650px'],
+        shade: 0,
+        maxmin: false,
+        moveOut: true,
+        offset: 'auto',
+        zIndex: layer.zIndex,
+        btn: ['保存', '取消'],
+        success: function (layero: any) {
+          layer.setTop(layero);
+          layer.close(that.wait);
+        },
+        end: function () {
+          //右上角关闭回调
+          layer.close(that.wait);
+        },
+        yes: function (index: number, layero: any) {
+          that.toRemove(index)
+        },
+        btn2: function (index: number, layero: any) {
+          layer.close(index);
+          that.toCancelRemove()
+          //return false 开启该代码可禁止点击该按钮关闭
+        },
+      });
+    }, 500);
+  }
+  // 获取所有用户  管理员 成员
+  getAllUser(keyword: String): void {
+    let url = `user/getAllUser.do?keyword=${keyword}`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        this.removerUserList = data.data
+      }
+    });
+  }
+  removerUserChange(val: any) {
+
+  }
+  /**
+   * 移交主机
+   */
+  transferHost(): void {
+    if (this.selectedIDs.length === 0) {
+      return toastr["warning"](`请选择移交的主机`);
+    }
+    this.wait = layer.open({
+      type: 3,
+      time: 10000,
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        layer.setTop(layero);
+      },
+    });
+    this.removeHostOrServer = true
+    this.title = '移交'
+    this.hostserverTitle = '要移交的主机列表'
+    this.showLayerRemove(this.modalList);
+  }
+  /**
+   * 下架服务器
+   */
+  removeServer(): void {
+    if (this.selectedIDs.length === 0) {
+      return toastr["warning"](`请选择下架的服务器`);
+    }
+    this.wait = layer.open({
+      type: 3,
+      time: 10000,
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        layer.setTop(layero);
+      },
+    });
+    this.removeHostOrServer = true
+    this.title = '下架'
+    this.hostserverTitle = '要下架的服务器列表'
+    this.showLayerRemove(this.modalList);
+
+  }
+  toRemove(closeIndex: number) {
+    let url = ''
+    if (this.title == '移交') {
+      url = `maintainGroup/transferHost.do`
+    } else {
+      url = `maintainGroup/offServerFromCabinet.do`
+    }
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        layer.close(closeIndex);
+      }
+    });
+  }
+  toCancelRemove() {
+
+  }
+  /**
+   * 导出服务器或主机
+   */
+  exportHost(): void {
+    let url = `instance/exportInstanceForMaintain.do?moduleID=${this.activehost ? 83 : 82}&groupID=${this.maintainGroupID}`
+    window.location.href = `${config.webServer}${url}`
+  }
+
+  /**
+   * 变更记录
+   */
+  getRecord() {
+    this.modifiedpageIndex = 1;
+    let username = this.validateForm1.value.username || ''
+    let typeValue = this.validateForm1.value.typeValue || ''
+    this.modifiedloading = true
+    let url = `warehouse/getRecord.do?moduleID=${this.activehost ? 83 : 82}&instanceID=${this.ModuleInstanceID}&startTime=${this.startTime}&endTime=${this.endTime}&username=${username}&type=${typeValue}`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        this.modifiedListAll = data.data
+        this.modifiedListAll.forEach((ele: object) => {
+          ele['info'] = ele['description'].match(/(?<=\[).*?(?=\])/g) || []
+          ele['attr'] = ele['content'].match(/(?<=\ ).*?(?=\实例-)/g)
+        });
+        this.modifiedtotal = this.modifiedListAll.length
+        this.initModifiedData()
+      }
+      this.modifiedloading = false
+    });
+  }
+  initModifiedData() {
+    this.modifiedList = this.modifiedListAll.slice((this.modifiedpageIndex - 1) * this.modifiedpageSize, this.modifiedpageIndex * this.modifiedpageSize)
+  }
+  timeValue: undefined
+  resetSearch() {
+    this.validateForm1.reset()
+  }
+  queryModification() {
+    this.getRecord()
+  }
+}

@@ -97,6 +97,31 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 // icon:'fa fa-area-chart',
                 link: 'business',
                 show: this.isAdmin == '30' || this.isAdmin == '15' ? true : false
+            }, {
+                name: '基础资源维护',
+                // icon:'fa fa-area-chart',
+                link: '*',
+                show: true,
+                children: [
+                  {
+                    name: '主机服务器',
+                    // icon:'fa fa-area-chart',
+                    link: 'hostserver-main',
+                    show: true
+                  },
+                  {
+                    name: '维护组管理',
+                    // icon:'fa fa-area-chart',
+                    link: 'maintaingroup-main',
+                    show: true
+                  },
+                  {
+                    name: '配置变更',
+                    // icon:'fa fa-area-chart',
+                    link: 'configmodify-main',
+                    show: true
+                  },
+                ]
             }
             ]
             this.tabss = [
@@ -191,6 +216,9 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         if (param == '帮助（版本V2.3.4）') {
             window.open('resource/helper/ICMDB-guidebook.pdf')
         }
+    }
+    setCurrentPageView() {
+      
     }
 
 

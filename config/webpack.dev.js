@@ -6,7 +6,7 @@ var helpers = require('./helpers');
 module.exports = webpackMerge(commonConfig, {
 
   output: {
-    path: helpers.root('cmdb-webui'),
+    path: helpers.root('cmdb'),
     publicPath: '',
     filename: '[name].js',
     chunkFilename: '[id].chunk.js'

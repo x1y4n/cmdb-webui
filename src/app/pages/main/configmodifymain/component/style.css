@@ -1,0 +1,68 @@
+.cmdb-configmodify {
+  height: 100%;
+  overflow-y: scroll;
+  padding-right: 12px;
+  overflow-x: hidden;
+  padding-bottom: 10px;
+}
+.configmodify-slider {
+  width: 200px;
+  background-color: #fff;
+  height: 100%;
+  margin-right: 16px;
+  padding-top: 24px;
+  float: left;
+}
+.configmodify-slider .configmodify-slider-select {
+  width: calc(100% - 32px);
+  margin: 16px;
+}
+.configmodify-main {
+  width: calc(100% - 216px);
+  height: 100%;
+  float: left;
+  background: #fff;
+  padding: 24px 16px;
+}
+.configmodify-slider-content > p {
+  background: #fff;
+  font-weight: bold;
+  line-height: 20px;
+  margin: 0;
+  padding: 10px 28px;
+}
+.configmodify-slider-content > p:hover {
+  cursor: pointer;
+}
+.configmodify-slider-content > p.active {
+  background: #3888ff;
+  color: #ffffff;
+}
+/* 主界面 */
+.configmodify-main .newForm {
+  height: calc(100% - 24px);
+  border-bottom: 1px solid #f0f2f5;
+  min-width: 950px;
+}
+::ng-deep .ant-switch {
+  border-radius: 11px !important;
+}
+.configmodify-main .notify-content {
+  margin: 16px 0;
+  border-top: 1px solid #f0f2f5;
+  border-bottom: 1px solid #f0f2f5;
+  padding: 8px 0;
+  height: calc(100% - 84px);
+}
+.notify-label {
+  display: inline-block;
+  width: 160px;
+  text-align: right;
+}
+.configmodify-main .notify-content nz-row {
+  padding: 8px 0;
+}
+::ng-deep .ant-radio-inner{
+  overflow: hidden;
+  border-radius: 10px !important;
+}

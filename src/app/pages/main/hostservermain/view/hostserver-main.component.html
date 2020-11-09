@@ -1,0 +1,291 @@
+<div class="page-content-wrapper" style="margin-top:30px">
+  <div class="module-main p-height" [style.height.px]="pageHeight + 27" style=" margin-left: 235px;">
+    <div class="cmdb-hostserver">
+      <div class="hostserver-slider">
+        <nz-select ngSize="small" class="hostserver-slider-select" nzShowSearch nzAllowClear
+          [(ngModel)]="maintainGroupID" (ngModelChange)='maintainGroupChange()'>
+          <nz-option *ngFor="let group of maintaingrouplist" [nzValue]="group.maintainGroupID"
+            [nzLabel]="group.groupName"></nz-option>
+        </nz-select>
+        <div class="hostserver-slider-content">
+          <p [ngClass]="{'active': activehost}" (click)="toggleMenu(true)">主机({{total}})</p>
+          <p [ngClass]="{'active': !activehost}" (click)="toggleMenu(false)">服务器({{servertotal}})</p>
+        </div>
+      </div>
+      <div class="hostserver-main">
+        <div class="hostserver-main-header">
+          <div>
+            <nz-input-group [nzSuffix]="suffixTemplate">
+              <input type="text" nz-input placeholder="请输入关键字查询" [(ngModel)]="hostServerKeyword"
+                (keyup.enter)="hostServerSearch()">
+            </nz-input-group>
+            <ng-template #suffixTemplate><i class="anticon anticon-search" (click)="hostServerSearch()"></i>
+            </ng-template>
+          </div>
+          <div>
+            <button nz-button nzType="default" nzValue="small" *ngIf='activehost' (click)="editDetail()">编辑</button>
+            <button nz-button nzType="default" nzValue="small" *ngIf='activehost' (click)="transferHost()">移交</button>
+            <button nz-button nzType="default" nzValue="small" *ngIf='!activehost' (click)="removeServer()">下架</button>
+            <button nz-button nzType="default" nzValue="small" (click)="exportHost()">导出</button>
+          </div>
+        </div>
+        <nz-table *ngIf="activehost" #ajaxTable nzShowSizeChanger [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}"
+          [nzFrontPagination]="false" [nzData]="hostServerDataList" [nzLoading]="loading" [nzTotal]="total"
+          [(nzPageIndex)]="pageIndex" [(nzPageSize)]="pageSize" (nzPageIndexChange)="searchData()"
+          (nzPageSizeChange)="searchData(true)">
+          <thead (nzSortChange)="sort($event)" nzSingleSort>
+            <tr>
+              <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked1"
+                [nzIndeterminate]="indeterminate1" (nzCheckedChange)="checkAll($event, 1)"></th>
+              <th nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">名称</th>
+              <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="IP">IP</th>
+              <th nzShowSort nzWidth="100px" nzSortKey="状态">状态</th>
+              <th nzShowSort nzWidth="100px" nzSortKey="是否为虚拟机">是否虚拟机</th>
+              <th nzShowSort nzWidth="100px" nzSortKey="所属应用系统">所属应用系统</th>
+              <th nzShowSort nzWidth="200px" nzSortKey="部署环境">部署环境</th>
+              <th nzShowSort nzWidth="100px" nzSortKey="运维负责人">运维负责人</th>
+              <th nzShowSort nzWidth="100px" nzSortKey="操作系统类型">操作系统类型</th>
+              <th nzShowSort nzWidth="300px" nzSortKey="操作系统版本">操作系统版本</th>
+              <th nzShowSort nzWidth="60px" nzSortKey="操作系统位数">操作系统位数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of ajaxTable.data" (dblclick)='showDetail(data)'>
+              <td nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked"
+                (nzCheckedChange)="refreshStatus($event)"></td>
+              <td nzWidth="150px" nzLeft="60px">{{data['名称']}}</td>
+              <td nzWidth="150px" nzLeft="210px">{{data['IP']}}</td>
+              <td nzWidth="100px">
+                <span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle"
+                    [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '未运行' ? '#fadb14' : 'red' }"></i>
+                  {{ data['状态'] }}</span>
+              </td>
+              <td nzWidth="100px">{{data['是否为虚拟机']}}</td>
+              <td nzWidth="100px">{{data['所属应用系统']}}</td>
+              <td nzWidth="200px">{{data['部署环境']}}</td>
+              <td nzWidth="100px">{{data['运维负责人']}}</td>
+              <td nzWidth="100px">{{data['操作系统类型']}}</td>
+              <td nzWidth="300px">{{data['操作系统版本']}}</td>
+              <td nzWidth="100px">{{data['操作系统位数']}}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+        <nz-table *ngIf="!activehost" #ajaxTable nzShowSizeChanger
+          [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}" [nzFrontPagination]="false" [nzData]="serverDataList"
+          [nzLoading]="serverloading" [nzTotal]="servertotal" [(nzPageIndex)]="serverpageIndex"
+          [(nzPageSize)]="serverpageSize" (nzPageIndexChange)="searchData()" (nzPageSizeChange)="searchData(true)">
+          <thead (nzSortChange)="sort($event)" nzSingleSort>
+            <tr>
+              <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked2"
+                [nzIndeterminate]="indeterminate2" (nzCheckedChange)="checkAll($event, 2)"></th>
+              <th *ngFor="let column of serverColumn" nzShowSort nzWidth="150px" nzLeft="60px" [nzSortKey]="column">
+                {{column}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of ajaxTable.data" (dblclick)='showDetail(data)'>
+              <td nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked"
+                (nzCheckedChange)="refreshStatus($event)"></td>
+              <td *ngFor="let column of serverColumn" nzWidth="150px" nzLeft="60px">{{data[column]}}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+    </div>
+    <!--主机弹框展示row细节-->
+    <ng-container *ngFor="let modal of modalList" class="hostserver-modal">
+      <div *ngIf='modal !== null' [id]="modal.modalId" style="overflow-x: hidden;height:100%">
+        <div style="width: 100%;height:100%;position: relative;">
+          <div style="height: 100%;width:100%;background-color: #F6F6F6;overflow:hidden">
+            <div *ngIf="!removeHostOrServer" style="float: left;width:100%;height: 100%;">
+              <div>
+                <span (click)='newModInsFlag=1' [ngClass]="{'selRelaIns':newModInsFlag==1}"
+                  class="hostserver-modal-header">
+                  属性信息 </span>
+                <span *ngIf='!isBatchEdit' (click)='newModInsFlag=2' [ngClass]="{'selRelaIns':newModInsFlag==2}"
+                  class="hostserver-modal-header">
+                  关系信息 </span>
+                <span *ngIf='!isBatchEdit' (click)='newModInsFlag=3' [ngClass]="{'selRelaIns':newModInsFlag==3}"
+                  class="hostserver-modal-header">
+                  变更记录 </span>
+              </div>
+              <!--基础属性-->
+              <div [hidden]='newModInsFlag!=1' style=" height: 93%;overflow-y: auto;width: 100% ">
+                <form *ngIf="activehost" nz-form [formGroup]="validateForm" class="ant-advanced-search-form"
+                  style="background-color: #ffffff;border:0;padding-bottom: 12px;height: 100%">
+                  <button nz-button nzType="primary" style="margin-bottom: 16px;" (click)="editAttrInfo()">编辑</button>
+                  <div id="scrollTop" style="width:100%;">
+                    <div nz-row style="border-bottom: 1px solid #f0f2f5;min-width: 950px;">
+                      <div nz-col [nzSpan]="8" *ngFor="let control of controlArray let controlIndex=index">
+                        <nz-form-item nzFlex>
+                          <nz-form-label [nzFor]="control.name" style="width: 160px">
+                            {{control.name}}
+                          </nz-form-label>
+                          <nz-form-control>
+                            <input *ngIf="control.name=='名称'" style="font-size: 12px;width: 200px;" nz-input
+                              [placeholder]="" [formControlName]="control.key" [attr.id]="control.key"
+                              autocomplete="off">
+                            <single-search *ngIf="control.name=='所属应用系统'||control.name=='运维负责人'" style="font-size:12px; width:250px;position:relative;left:-108px;" [textPosition]="'0px'"
+                              [data]='control.listsAll' [tit]="'请选择'" [param2]="'value'" [doFlag]='doFlag'
+                              [selectedDate]='control.selectedDate' [param1]="'label'"
+                              (dataSubmit)='getSelectValue($event, controlIndex)'></single-search>
+                            <nz-select *ngIf="control.name!='名称'&&control.name!='所属应用系统'&&control.name!='运维负责人'" style="font-size: 12px;width: 200px;"
+                              [formControlName]="control.key" [attr.id]="control.key" nzShowSearch
+                              [nzServerSearch]='control.nzServerSearch' (nzOnSearch)="onSearch($event, controlIndex)">
+                              <nz-option *ngFor="let list of control.lists" [nzValue]="list.value"
+                                [nzLabel]="list.label"></nz-option>
+                            </nz-select>
+                          </nz-form-control>
+                        </nz-form-item>
+                      </div>
+                    </div>
+                    <div nz-row style="padding-top: 10px;">
+                      <div nz-col [nzSpan]="24">
+                      </div>
+                    </div>
+                  </div>
+                  <div *ngIf='isEditAttrInfo' style="text-align: right;margin: 24px;">
+                    <button nz-button nzType="primary" (click)="saveAttrInfo()">保存</button>
+                    <button nz-button nzType="default" (click)="cancelEditAttrInfo()">取消</button>
+                  </div>
+                </form>
+                <form *ngIf="!activehost" nz-form [formGroup]="validateServerForm" class="ant-advanced-search-form"
+                  style="background-color: #ffffff;border:0;padding-bottom: 12px;height: 100%">
+                  <div id="scrollTop" style="width:100%;">
+                    <div nz-row style="border-bottom: 1px solid #f0f2f5;min-width: 950px;">
+                      <div nz-col [nzSpan]="8" *ngFor="let control of controlServerArray let controlIndex=index">
+                        <nz-form-item nzFlex>
+                          <nz-form-label [nzFor]="control.name" style="width: 160px">
+                            {{control.name}}
+                          </nz-form-label>
+                          <nz-form-control>
+                            <input *ngIf="control.name!='品牌'" style="font-size: 12px;width: 200px;" nz-input
+                              [placeholder]="" [formControlName]="control.key" [attr.id]="control.key"
+                              autocomplete="off">
+                            <nz-select *ngIf="control.name=='品牌'" style="font-size: 12px;width: 200px;"
+                              [formControlName]="control.key" [attr.id]="control.key" nzShowSearch
+                              [nzServerSearch]='control.nzServerSearch' (nzOnSearch)="onSearch($event, controlIndex)">
+                              <nz-option *ngFor="let list of control.lists" [nzValue]="list.value"
+                                [nzLabel]="list.label"></nz-option>
+                            </nz-select>
+                          </nz-form-control>
+                        </nz-form-item>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <!--基础属性-->
+              <div [hidden]='newModInsFlag!=2'
+                style=" height: 93%;overflow-y: auto;width: 100%; padding: 24px;background: #fff ">
+                <div *ngFor='let info of modal.allRelaGroup'>
+                  <div>
+                    {{modal.editModuleIns}}
+                  </div>
+                  <sel-table [data]='info' [isRelationShipEditable]=true [selectedInstanceID]="modal['ID']"></sel-table>
+                </div>
+              </div>
+              <!--变更记录-->
+              <div [hidden]='newModInsFlag!=3'
+                style=" height: 93%;overflow-y: auto;width: 100%; padding: 24px;background: #fff ">
+                <form nz-form [formGroup]="validateForm1" class="ant-advanced-search-form"
+                  style="background-color: #ffffff;border:0;padding-bottom: 12px">
+                  <div class="newForm">
+                    <div nz-row>
+                      <div nz-col [nzSpan]="12" *ngFor="let control of controlArray1 let controlIndex=index">
+                        <nz-form-item nzFlex>
+                          <nz-form-label [nzFor]="control.name" style="width: 160px">
+                            {{control.name}}
+                          </nz-form-label>
+                          <nz-form-control>
+                            <nz-range-picker *ngIf="control.name=='时间范围'" [nzShowTime]="{ nzFormat: 'HH:mm' }"
+                              nzFormat="yyyy-MM-dd HH:mm" [nzPlaceHolder]="[ '开始时间', '结束时间' ]"
+                              (ngModelChange)="onTimeChange($event)" (nzOnOk)="onTimeOk($event)"
+                              [formControlName]="control.key" [attr.id]="control.key"></nz-range-picker>
+                            <input *ngIf="control.name=='用户'" style="font-size: 12px;width: 300px;" nz-input
+                              [placeholder]="" [formControlName]="control.key" [attr.id]="control.key"
+                              autocomplete="off">
+                            <nz-select *ngIf="control.name=='类型'" style="font-size: 12px;width: 200px;"
+                              [formControlName]="control.key" [attr.id]="control.key" nzShowSearch nzAllowClear
+                              [nzServerSearch]='control.nzServerSearch' (nzOnSearch)="onSearch($event, controlIndex)">
+                              <nz-option *ngFor="let list of control.lists" [nzValue]="list.value"
+                                [nzLabel]="list.label"></nz-option>
+                            </nz-select>
+                          </nz-form-control>
+                        </nz-form-item>
+                      </div>
+                      <div nz-col [nzSpan]="12" style="text-align: right;padding-right: 24px">
+                        <button nz-button nzType="default" (click)="resetSearch()">重置</button>
+                        <button nz-button nzType="primary" (click)="queryModification()">查询</button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+                <nz-table style="margin-top: 16px;" #ajaxTable1 nzShowSizeChanger
+                  [nzScroll]="{y:pageHeight - 300 + 'px'}" [nzFrontPagination]="false" [nzData]="modifiedList"
+                  [nzLoading]="modifiedloading" [nzTotal]="modifiedtotal" [(nzPageIndex)]="modifiedpageIndex"
+                  [(nzPageSize)]="modifiedpageSize" (nzPageIndexChange)="initModifiedData()"
+                  (nzPageSizeChange)="initModifiedData(true)">
+                  <thead (nzSortChange)="sort($event)" nzSingleSort>
+                    <tr>
+                      <th>变更单号</th>
+                      <th>属性</th>
+                      <th>原值</th>
+                      <th>现值</th>
+                      <th>时间</th>
+                      <th>用户</th>
+                      <th>类型</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let data of ajaxTable1.data">
+                      <td>{{data.changeFormNumber}}</td>
+                      <td>{{data.info[0]}}</td>
+                      <td>{{data.info[1]}}</td>
+                      <td>{{data.info[2]}}</td>
+                      <td>{{data.time}}</td>
+                      <td>{{data.UserName}}</td>
+                      <td>{{data.attr}}</td>
+                    </tr>
+                  </tbody>
+                </nz-table>
+              </div>
+            </div>
+            <!-- 主机移交 服务器下架 -->
+            <div *ngIf="removeHostOrServer" style="float: left;width:100%;height: 100%;background-color: #fff;">
+              <div class="hostserver-dia" *ngIf="title==='移交'">
+                <div style="border: 1px solid #E8E8E8;margin: 24px;">
+                  <div class="dia-header">{{hostserverTitle}}</div>
+                  <ul class="dia-content">
+                    <li *ngFor="let data of modalList">
+                      <span>{{data['名称']}}</span>, &nbsp;&nbsp;
+                      <span>{{data['IP'][0] ? data['IP'][0]['name2'] : ''}}</span>
+                    </li>
+                  </ul>
+                </div>
+                <nz-row style="margin-left: 24px;">
+                  移交给：<nz-select style="width: 200px;" nzShowSearch nzAllowClear [(ngModel)]="removerUserId"
+                    (ngModelChange)='removerUserChange(val)'>
+                    <nz-option *ngFor="let user of removerUserList" [nzValue]="user.id" [nzLabel]="user.username">
+                    </nz-option>
+                  </nz-select>
+                </nz-row>
+              </div>
+              <div class="hostserver-dia" *ngIf="title!=='移交'">
+                <div style="border: 1px solid #E8E8E8;margin: 24px;">
+                  <div class="dia-header">{{hostserverTitle}}</div>
+                  <ul class="dia-content">
+                    <li *ngFor="let data of modalList">
+                      <span>{{data['名称']}}</span>, &nbsp;&nbsp;
+                      <span>{{data['带外IP']}}</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
