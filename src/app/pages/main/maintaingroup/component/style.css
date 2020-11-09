@@ -1,0 +1,46 @@
+.cmdb-maintaingroup {
+  height: 100%;
+  overflow-y: scroll;
+  padding-right: 12px;
+  overflow-x: hidden;
+  padding-bottom: 10px;
+}
+.maintaingroup-slider {
+  width: 200px;
+  background-color: #fff;
+  height: 100%;
+  margin-right: 16px;
+  padding-top: 24px;
+  float: left;
+}
+.maintaingroup-slider .maintaingroup-slider-select {
+  width: calc(100% - 32px);
+  margin: 16px;
+}
+.maintaingroup-main {
+  width: calc(100% - 216px);
+  height: 100%;
+  float: left;
+  background: #fff;
+  padding: 24px 16px;
+}
+.maintaingroup-slider-content > p {
+  background: #fff;
+  font-weight: bold;
+  line-height: 20px;
+  margin: 0;
+  padding: 10px 28px;
+}
+.maintaingroup-slider-content > p:hover {
+  cursor: pointer;
+}
+.maintaingroup-slider-content > p.active {
+  background: #3888ff;
+  color: #ffffff;
+}
+/* 主界面 */
+.maintaingroup-main .newForm {
+  height: calc(100% - 24px);
+  border-bottom: 1px solid #f0f2f5;
+  min-width: 950px;
+}

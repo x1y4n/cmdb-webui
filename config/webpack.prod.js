@@ -9,7 +9,7 @@ const ENV = process.env.NODE_ENV = process.env.ENV = 'production';
 module.exports = webpackMerge(commonConfig, {
 
   output: {
-    path: helpers.root('cmdb-webui'),
+    path: helpers.root('cmdb'),
     publicPath: '',
     filename: '[name].[hash].js',
     chunkFilename: '[id].[hash].chunk.js'

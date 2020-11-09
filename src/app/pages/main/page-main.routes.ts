@@ -57,5 +57,15 @@ export const pageMainRoutes: Route[] = [{
     }, {
         path: 'global-search',
         loadChildren: '../public/public.module#PublicModule'
-    }]
+    }, {
+        path: 'hostserver-main',
+        loadChildren: './hostservermain/hostserver-main.module#HostserverMainModule'
+    }, {
+        path: 'maintaingroup-main',
+        loadChildren: './maintaingroup/maintaingroup-main.module#MaintaingroupMainModule'
+    }, {
+        path: 'configmodify-main',
+        loadChildren: './configmodifymain/configmodify-main.module#ConfigmodifyMainModule'
+    },
+  ]
 }]

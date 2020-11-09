@@ -1,0 +1,115 @@
+.cmdb-hostserver {
+  height: 100%;
+  overflow-y: scroll;
+  padding-right: 12px;
+  overflow-x: hidden;
+  padding-bottom: 10px;
+}
+.hostserver-slider {
+  width: 200px;
+  background-color: #fff;
+  height: 100%;
+  margin-right: 16px;
+  float: left;
+}
+.hostserver-slider .hostserver-slider-select {
+  width: calc(100% - 32px);
+  margin: 16px;
+}
+.hostserver-main {
+  width: calc(100% - 216px);
+  height: 100%;
+  float: left;
+  background: #fff;
+  padding: 24px 16px;
+}
+.hostserver-slider-content > p {
+  background: #fff;
+  font-weight: bold;
+  line-height: 20px;
+  margin: 0;
+  padding: 10px 28px;
+}
+.hostserver-slider-content > p:hover {
+  cursor: pointer;
+}
+.hostserver-slider-content > p.active {
+  background: #3888ff;
+  color: #ffffff;
+}
+/* 主界面 */
+.hostserver-main-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.hostserver-main-header button {
+  margin-left: 8px;
+}
+.hostserver-main thead tr th {
+  background: #f0f3f5;
+  border: 1px solid #e8e8e8;
+  font-size: 12px !important;
+}
+th,
+td {
+  padding: 8px !important;
+  font-size: 14px;
+  text-align: center !important;
+  min-width: 150px;
+}
+.ant-modal-header {
+  background-color: #fff;
+}
+.hostserver-modal-header {
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-block;
+  padding: 8px;
+  height: 35px;
+  background: #fff;
+}
+.layui-layer-content {
+  background-color: #fff !important;
+}
+/* :host ::ng-deep .ant-calendar-picker {
+  margin: 0 8px 12px 0;
+} */
+.hostsever-modification > div > span {
+  width: 70px;
+  display: inline-block;
+  text-align: right;
+}
+.hostsever-modification > div > input {
+  width: calc(100% - 80px);
+}
+.hostsever-modification > div > nz-select {
+  width: 200px;
+}
+.hostserver-dia {
+  border-bottom: 1px solid #e8e8e8;
+  height: 100%;
+  overflow: auto;
+}
+.dia-header {
+  font-size: 12px;
+  font-weight: bold;
+  color: #666666;
+  height: 40px;
+  line-height: 40px;
+  background: #f0f3f5;
+  border-bottom: 1px solid #e8e8e8;
+  padding: 0 24px;
+}
+.dia-content {
+  list-style: none;
+  padding: 0;
+}
+.dia-content li {
+  padding: 12px 24px;
+  color: #333333;
+}
+.tit {
+  padding-top: 0px !important;
+}
