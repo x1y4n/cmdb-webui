@@ -10,7 +10,6 @@ import {ResourceMainRoutingModule} from './maintaingroup-routing.module'
 import { NgZorroAntdModule } from 'ng-zorro-antd';
 
 
-
 @NgModule({
     imports: [
         CommonModule,
@@ -19,7 +18,7 @@ import { NgZorroAntdModule } from 'ng-zorro-antd';
         ResourceMainRoutingModule,
         NgZorroAntdModule,
         ReactiveFormsModule,
-        HttpClientModule
+        HttpClientModule,
         // BrowserAnimationsModule
     ],
     declarations: [MaintaingroupMainComponent],

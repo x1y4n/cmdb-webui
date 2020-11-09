@@ -72,6 +72,7 @@ export class HostserverMainComponent implements OnInit {
     { name: '所属应用系统', key: '所属应用系统', disabled: false, lists: [], nzServerSearch: true },
     { name: '是否为虚拟机', key: '是否为虚拟机', disabled: false, lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
   ];
+  patchHostValue: object = {}
   isEditAttrInfo: Boolean = false
 
   validateServerForm: FormGroup
@@ -382,8 +383,11 @@ export class HostserverMainComponent implements OnInit {
       let virtual: String = val['是否为虚拟机'] === '是' ? 'true' : 'false'
       this.controlArray[3].selectedDate = maintainId
       this.controlArray[4].selectedDate = labelId
+      this.patchHostValue = {
+        '名称': val['名称'], '状态': val['状态'], '部署环境': val['部署环境'], '运维负责人': val['运维负责人'], '所属应用系统': val['所属应用系统'], '是否为虚拟机': virtual
+      }
       this.validateForm.patchValue({
-        '名称': val['名称'], '状态': val['状态'], '部署环境': val['部署环境'], '运维负责人': maintainId, '所属应用系统': labelId, '是否为虚拟机': virtual
+        '名称': val['名称'], '状态': val['状态'], '部署环境': val['部署环境'], '运维负责人': val['运维负责人'], '所属应用系统': val['所属应用系统'], '是否为虚拟机': virtual
       })
       this.title = '主机详情'
     } else {
@@ -424,7 +428,7 @@ export class HostserverMainComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         this.controlArray.forEach((item: string) => {
-          if (data.data.indexOf(item['name']) !== -1) this.validateForm.get(item['name']).disable()
+          if (data.data.indexOf(item['name']) === -1) this.validateForm.get(item['name']).disable()
         });
       }
     });
@@ -566,6 +570,9 @@ export class HostserverMainComponent implements OnInit {
   cancelEditAttrInfo(): void {
     this.isEditAttrInfo = false
     this.validateForm.reset();
+    if(this.title === '主机详情') {
+      this.validateForm.patchValue(this.patchHostValue)
+    }
   }
   submitForm(): void {
     // 提交

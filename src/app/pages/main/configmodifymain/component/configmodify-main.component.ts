@@ -50,7 +50,7 @@ export class ConfigmodifyMainComponent implements OnInit {
       ]
     },
   ];
-  isNoticed: Boolean = true;
+  isNoticed: Boolean = false;
   noticeWay: Array<any> = [];
   noticeFrequency: String = '';
   isAll: Boolean = true;
@@ -257,42 +257,64 @@ export class ConfigmodifyMainComponent implements OnInit {
     } else if (this.maintainval === 3) {
       this.getNoticeInstanceAndMaintain()
     }
-    this.showLayer({})
+    this.showLayer({}, val)
   }
   // 弹窗
-  showLayer(row: any) {
+  showLayer(row: any, val: Number) {
     const that = this
     setTimeout(() => {
-      layer.open({
-        type: 1,
-        title: [`选择${that.title}`, 'text-align: left;font-size: 18px;font-weight: 600'],
-        content: $(`#${this.title}`),
-        area: ['1150px', '650px'],
-        shade: 0,
-        maxmin: false,
-        moveOut: true,
-        offset: 'auto',
-        zIndex: layer.zIndex,
-        btn: ['添加', '取消'],
-        btnAlign: 'r',
-        success: function (layero: any) {
-          layer.setTop(layero);
-          layer.close(that.wait);
-        },
-        end: function () {
-          //右上角关闭回调
-        },
-        yes: function (index: number, layero: any) {
-          that.addInstance(index)
-        },
-        btn2: function (index: number, layero: any) {
-          layer.close(index);
-          that.allChecked = false
-          that.indeterminate = false
-          that.selectedDatas.splice(0)
-          //return false 开启该代码可禁止点击该按钮关闭
-        },
-      });
+      if(val === 3) {
+        layer.open({
+          type: 1,
+          title: [`选择${that.title}`, 'text-align: left;font-size: 18px;font-weight: 600'],
+          content: $(`#${this.title}`),
+          area: ['1150px', '650px'],
+          shade: 0,
+          maxmin: false,
+          moveOut: true,
+          offset: 'auto',
+          zIndex: layer.zIndex,
+          btnAlign: 'r',
+          success: function (layero: any) {
+            layer.setTop(layero);
+            layer.close(that.wait);
+          },
+          end: function () {
+            //右上角关闭回调
+          },
+        });
+      } else {
+        layer.open({
+          type: 1,
+          title: [`选择${that.title}`, 'text-align: left;font-size: 18px;font-weight: 600'],
+          content: $(`#${this.title}`),
+          area: ['1150px', '650px'],
+          shade: 0,
+          maxmin: false,
+          moveOut: true,
+          offset: 'auto',
+          zIndex: layer.zIndex,
+          btn: ['添加', '取消'],
+          btnAlign: 'r',
+          success: function (layero: any) {
+            layer.setTop(layero);
+            layer.close(that.wait);
+          },
+          end: function () {
+            //右上角关闭回调
+          },
+          yes: function (index: number, layero: any) {
+            that.addInstance(index)
+          },
+          btn2: function (index: number, layero: any) {
+            layer.close(index);
+            that.allChecked = false
+            that.indeterminate = false
+            that.selectedDatas.splice(0)
+            //return false 开启该代码可禁止点击该按钮关闭
+          },
+        });
+      }
     }, 500);
   }
   addInstance(closeIndex: number): void {
@@ -322,6 +344,7 @@ export class ConfigmodifyMainComponent implements OnInit {
     let url = `noticeSetting/getNoticeSetting.do?`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
+        if(data.data === '当前用户未设置通知配置') return toastr["warning"](data.message);
         let settingStr = data.data.match(/(?<=\{).*?(?=\})/g)
         let settingArr: Array<any>
         if (settingStr) settingArr = settingStr[0].split(', ')
@@ -344,6 +367,8 @@ export class ConfigmodifyMainComponent implements OnInit {
             item['checked'] = false
           }
         })
+      } else {
+        toastr["warning"](data.message);
       }
     })
   }
