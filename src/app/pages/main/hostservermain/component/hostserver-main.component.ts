@@ -72,11 +72,12 @@ export class HostserverMainComponent implements OnInit {
     { name: '所属应用系统', key: '所属应用系统', disabled: false, lists: [], nzServerSearch: true },
     { name: '是否为虚拟机', key: '是否为虚拟机', disabled: false, lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
   ];
+  patchHostValue: object = {}
   isEditAttrInfo: Boolean = false
 
   validateServerForm: FormGroup
   controlServerArray: any = [
-    { name: '标签名称', key: '标签名称', disabled: false },
+    { name: '标签', key: '标签', disabled: false },
     { name: '品牌', key: '品牌', disabled: false, lists: [] },
     { name: '产品序列号', key: '产品序列号', disabled: false, lists: [] },
     { name: '机柜编号', key: '机柜编号', disabled: false, lists: [], nzServerSearch: true },
@@ -113,7 +114,7 @@ export class HostserverMainComponent implements OnInit {
   hostserverTitle: String = ''
   removerUserList: Array<any> = []
   removerUserId: number = 0
-
+  layerIndex: number = -1
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
   }
   //页面的高度自适应
@@ -145,7 +146,7 @@ export class HostserverMainComponent implements OnInit {
     this.startTime = this.formatDateTime(new Date())
     this.endTime = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
     this.getMaintainGroupByUser()
-    this.serverColumn = ['名称', '云集群', '健康状态', '标签名称', '品牌', '型号', '产品序列号',
+    this.serverColumn = ['名称', '云集群', '健康状态', '标签', '品牌', '型号', '产品序列号',
       '机柜编号', '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人',
       'MA到期时间', '电源类型', '电源功率', '电源数量', '采购申请人', '采购项目', '采购原因',
       '合同号或采购流水号', '购买日期', '价格', '供应商', '服务商', '送货人', '入库人', '库存位置',
@@ -298,13 +299,13 @@ export class HostserverMainComponent implements OnInit {
     this.hostServerKeyword.match(regex) ? isIp = true : isIp = false
     let url = ''
     if (this.activehost) {
-      url = `maintainGroup/getInstanceListByGroupID.do?moduleID=${moduleID}`
+      url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
         + (isIp ? `&relaKeyword=${this.hostServerKeyword}&ralationshipID=145` : `&keyword=${this.hostServerKeyword}`)
         + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
       this.loading = true;
     } else {
-      url = `maintainGroup/getInstanceListByGroupID.do?moduleID=${moduleID}`
+      url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
         + (isIp ? `&relaKeyword=${this.hostServerKeyword}&ralationshipID=145` : `&keyword=${this.hostServerKeyword}`)
         + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
@@ -316,11 +317,6 @@ export class HostserverMainComponent implements OnInit {
           this.loading = false;
           this.hostServerDataListAll = data.data.resultSet
           this.hostServerDataListAll.forEach(item => {
-            let arr: Array<any> = []
-            item['IP'].forEach((ele: Object) => {
-              arr.push(ele["名称"])
-            });
-            item['IP'] = arr.join(',')
             item.checked = false
           });
           this.total = data.data.resultCount
@@ -328,11 +324,11 @@ export class HostserverMainComponent implements OnInit {
           this.serverloading = false
           this.serverDataListAll = data.data.resultSet
           this.serverDataListAll.forEach(item => {
-            let arr: Array<any> = []
-            item['云集群'].forEach((ele: Object) => {
-              arr.push(ele["名称"])
-            });
-            item['云集群'] = arr.join(',')
+            // let arr: Array<any> = []
+            // item['云集群'].forEach((ele: Object) => {
+            //   arr.push(ele["名称"])
+            // });
+            // item['云集群'] = arr.join(',')
             item.checked = false
           });
           this.servertotal = data.data.resultCount
@@ -382,14 +378,17 @@ export class HostserverMainComponent implements OnInit {
       let virtual: String = val['是否为虚拟机'] === '是' ? 'true' : 'false'
       this.controlArray[3].selectedDate = maintainId
       this.controlArray[4].selectedDate = labelId
+      this.patchHostValue = {
+        '名称': val['名称'], '状态': val['状态'], '部署环境': val['部署环境'], '运维负责人': val['运维负责人'], '所属应用系统': val['所属应用系统'], '是否为虚拟机': virtual
+      }
       this.validateForm.patchValue({
-        '名称': val['名称'], '状态': val['状态'], '部署环境': val['部署环境'], '运维负责人': maintainId, '所属应用系统': labelId, '是否为虚拟机': virtual
+        '名称': val['名称'], '状态': val['状态'], '部署环境': val['部署环境'], '运维负责人': val['运维负责人'], '所属应用系统': val['所属应用系统'], '是否为虚拟机': virtual
       })
       this.title = '主机详情'
     } else {
       this.getAttributesOption(204)
       this.validateServerForm.patchValue({
-        '标签名称': val['标签名称'], '品牌': val['品牌'], '产品序列号': val['产品序列号'],
+        '标签': val['标签'], '品牌': val['品牌'], '产品序列号': val['产品序列号'],
         '机柜编号': val['机柜编号'], '所在机柜内部坐标': val['所在机柜内部坐标'], 'U数': val['U数']
       })
       this.title = '服务器详情'
@@ -424,7 +423,7 @@ export class HostserverMainComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         this.controlArray.forEach((item: string) => {
-          if (data.data.indexOf(item['name']) !== -1) this.validateForm.get(item['name']).disable()
+          if (data.data.indexOf(item['name']) === -1) this.validateForm.get(item['name']).disable()
         });
       }
     });
@@ -502,7 +501,7 @@ export class HostserverMainComponent implements OnInit {
   showLayer(row: any) {
     const that = this
     setTimeout(() => {
-      layer.open({
+      this.layerIndex =  layer.open({
         type: 1,
         title: [that.title, 'text-align: left;font-size: 18px;font-weight: 600'],
         content: $(`#${row['名称']}`),
@@ -534,6 +533,7 @@ export class HostserverMainComponent implements OnInit {
     this.modalList.forEach(modal => {
       batchModifyInstanceIDs.push(modal.ModuleInstanceID)
     })
+
     let params = {
       moduleID: this.activehost ? 83 : 82,
       batchModifyInstanceIDs: batchModifyInstanceIDs,
@@ -553,7 +553,7 @@ export class HostserverMainComponent implements OnInit {
           toastr["success"]("编辑成功", "提示：");
           that.isEditAttrInfo = false
           that.getInstanceListByGroupID(83)
-          layer.close(that.wait);
+          layer.close(that.layerIndex);
         } else {
           toastr["warning"](data['message']);
         }
@@ -566,6 +566,9 @@ export class HostserverMainComponent implements OnInit {
   cancelEditAttrInfo(): void {
     this.isEditAttrInfo = false
     this.validateForm.reset();
+    if(this.title === '主机详情') {
+      this.validateForm.patchValue(this.patchHostValue)
+    }
   }
   submitForm(): void {
     // 提交

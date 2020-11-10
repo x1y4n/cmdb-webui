@@ -69,6 +69,7 @@ export class MaintaingroupMainComponent implements OnInit {
       this.validateForm1.addControl(i.key, new FormControl());
     }
     this.userName = this.CmdbService.getUserName()
+    if(this.userName !== 'cmdbadmin') this.isNewMaintainer = false
     this.getAttributesReference(3152, '')
     this.queryInstance()
     this.getAllUser('')
@@ -131,15 +132,22 @@ export class MaintaingroupMainComponent implements OnInit {
             value: ele['id']
           })
         });
-        this.controlArray[3].listALL = listArr
+        this.controlArray[3].listsAll = listArr
         this.controlArray[3].lists = listArr.slice(0, 20)
-        this.controlArray[4].listALL = listArr
+        this.controlArray[4].listsAll = listArr
         this.controlArray[4].lists = listArr.slice(0, 20)
-        this.controlArrayEdit[2].listALL = listArr
-        this.controlArrayEdit[3].listALL = listArr
-        this.controlArrayEdit[3].lists = listArr.slice(0, 20)
+        this.controlArrayEdit[2].listsAll = listArr
+        this.controlArrayEdit[3].listsAll = listArr
+        this.controlArrayEdit[3].lists = listArr
       }
     });
+  }
+  getSelectValue(values: any, controlIndex: number) {
+    // if (controlIndex === 3) {
+    //   this.validateForm.value['运维负责人'] = values
+    // } else if (controlIndex === 4) {
+    //   this.validateForm.value['所属应用系统'] = values
+    // }
   }
   // 获取所有维护组信息
   getAllMaintainGroup(): void {
@@ -154,7 +162,7 @@ export class MaintaingroupMainComponent implements OnInit {
           })
         });
         this.allMaintainGroup = data.data
-        this.controlArrayEdit[0].listALL = listArr
+        this.controlArrayEdit[0].listsAll = listArr
         this.controlArrayEdit[0].lists = listArr.slice(0, 20)
       }
     })
@@ -175,28 +183,17 @@ export class MaintaingroupMainComponent implements OnInit {
     }
   }
   userSearch(keyword: string, arrObj: Object) {
-    arrObj['lists'] = arrObj['listALL'].filter((list: Object, i: number) => {
+    arrObj['lists'] = arrObj['listsAll'].filter((list: Object, i: number) => {
       return list['label'] && list['label'].toLocaleLowerCase().indexOf(keyword.toLocaleLowerCase()) !== -1
     })
   }
 
   onNgModelChange(val: Number, index: number): void {
-    if (index === 0) {
+    if (index === 0 && val) {
       this.getMaintainMember(val)
-      // let cObj =  this.allMaintainGroup.find(item => {
-      //   return item.maintainGroupID === val
-      // })
-      // let groupManagerObj : Object
-      // let arr : Array<any> =  this.controlArrayEdit[2].listALL
-      // groupManagerObj = arr.find((item: Object) => {
-      //   return item['value'] == cObj.groupManagerID
-      // })
-      // this.validateForm1.patchValue({label: cObj.label, groupManagerName: groupManagerObj['label']})
-      // this.groupManagerID = groupManagerObj['value']
     }
   }
   // 获取某个维护组详细信息
-  // http://192.168.1.245:8080/webserver/maintainGroupMember/getMaintainMember.do?maintainGroupID=109
   getMaintainMember(id: Number): void {
     let url = `maintainGroupMember/getMaintainMember.do?maintainGroupID=${id}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -209,10 +206,9 @@ export class MaintaingroupMainComponent implements OnInit {
         this.validateForm1.patchValue({
           label: data.data.Label,
           groupManagerName: data.data.GroupManagerName,
-          // groupMemberIDs: ids
+          groupMemberIDs: ids
         })
         this.groupManagerID = data.data.GroupManagerID
-        console.log(this.validateForm1)
       } else {
         toastr["warning"](data.message);
       }
