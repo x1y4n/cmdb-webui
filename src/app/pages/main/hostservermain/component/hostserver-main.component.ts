@@ -42,6 +42,8 @@ export class HostserverMainComponent implements OnInit {
   serverloading: Boolean = false
   orderBy: String = '';
   order: String = '';
+  serverorderBy: String = '';
+  serverorder: String = '';
   filterGender: Array<any> = [
     { text: 'male', value: 'male' },
     { text: 'female', value: 'female' }
@@ -143,8 +145,8 @@ export class HostserverMainComponent implements OnInit {
     for (let i of this.controlArray1) {
       this.validateForm1.addControl(i.key, new FormControl());
     }
-    this.startTime = this.formatDateTime(new Date())
-    this.endTime = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
+    this.endTime = this.formatDateTime(new Date())
+    this.startTime = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
     this.getMaintainGroupByUser()
     this.serverColumn = ['名称', '云集群', '健康状态', '标签', '品牌', '型号', '产品序列号',
       '机柜编号', '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人',
@@ -189,9 +191,13 @@ export class HostserverMainComponent implements OnInit {
   sort(sort: { key: string, value: string }): void {
     this.orderBy = sort.key;
     this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asce' : sort.value;
-    this.searchData();
+    this.getInstanceListByGroupID(83)
   }
-
+  serversort(sort: { key: string, value: string }): void {
+    this.serverorderBy = sort.key;
+    this.serverorder = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asce' : sort.value;
+    this.getInstanceListByGroupID(82)
+  }
   searchData(reset: boolean = false): void {
     if (reset) {
       this.pageIndex = 1;
@@ -298,15 +304,16 @@ export class HostserverMainComponent implements OnInit {
     let isIp = false
     this.hostServerKeyword.match(regex) ? isIp = true : isIp = false
     let url = ''
-    if (this.activehost) {
+    if (moduleID === 83) {
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
         + (isIp ? `&relaKeyword=${this.hostServerKeyword}&ralationshipID=145` : `&keyword=${this.hostServerKeyword}`)
         + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
       this.loading = true;
     } else {
+      console.log(this.serverorderBy, 'sss')
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
-        + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
+        + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.serverorder}&orderBy=${this.serverorderBy}`
         + (isIp ? `&relaKeyword=${this.hostServerKeyword}&ralationshipID=145` : `&keyword=${this.hostServerKeyword}`)
         + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
       this.serverloading = true
