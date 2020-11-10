@@ -38,7 +38,7 @@
               <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked1"
                 [nzIndeterminate]="indeterminate1" (nzCheckedChange)="checkAll($event, 1)"></th>
               <th nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">名称</th>
-              <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="IP">IP</th>
+              <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">ip</th>
               <th nzShowSort nzWidth="100px" nzSortKey="状态">状态</th>
               <th nzShowSort nzWidth="100px" nzSortKey="是否为虚拟机">是否虚拟机</th>
               <th nzShowSort nzWidth="100px" nzSortKey="所属应用系统">所属应用系统</th>
@@ -54,7 +54,7 @@
               <td nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked"
                 (nzCheckedChange)="refreshStatus($event)"></td>
               <td nzWidth="150px" nzLeft="60px">{{data['名称']}}</td>
-              <td nzWidth="150px" nzLeft="210px">{{data['IP']}}</td>
+              <td nzWidth="150px" nzLeft="210px">{{data['ip']}}</td>
               <td nzWidth="100px">
                 <span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle"
                     [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '未运行' ? '#fadb14' : 'red' }"></i>

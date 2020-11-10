@@ -189,22 +189,11 @@ export class MaintaingroupMainComponent implements OnInit {
   }
 
   onNgModelChange(val: Number, index: number): void {
-    if (index === 0) {
+    if (index === 0 && val) {
       this.getMaintainMember(val)
-      // let cObj =  this.allMaintainGroup.find(item => {
-      //   return item.maintainGroupID === val
-      // })
-      // let groupManagerObj : Object
-      // let arr : Array<any> =  this.controlArrayEdit[2].listsAll
-      // groupManagerObj = arr.find((item: Object) => {
-      //   return item['value'] == cObj.groupManagerID
-      // })
-      // this.validateForm1.patchValue({label: cObj.label, groupManagerName: groupManagerObj['label']})
-      // this.groupManagerID = groupManagerObj['value']
     }
   }
   // 获取某个维护组详细信息
-  // http://192.168.1.245:8080/webserver/maintainGroupMember/getMaintainMember.do?maintainGroupID=109
   getMaintainMember(id: Number): void {
     let url = `maintainGroupMember/getMaintainMember.do?maintainGroupID=${id}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
