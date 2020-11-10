@@ -74,7 +74,7 @@
           [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}" [nzFrontPagination]="false" [nzData]="serverDataList"
           [nzLoading]="serverloading" [nzTotal]="servertotal" [(nzPageIndex)]="serverpageIndex"
           [(nzPageSize)]="serverpageSize" (nzPageIndexChange)="searchData()" (nzPageSizeChange)="searchData(true)">
-          <thead (nzSortChange)="sort($event)" nzSingleSort>
+          <thead (nzSortChange)="serversort($event)" nzSingleSort>
             <tr>
               <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked2"
                 [nzIndeterminate]="indeterminate2" (nzCheckedChange)="checkAll($event, 2)"></th>
@@ -226,7 +226,7 @@
                   [nzLoading]="modifiedloading" [nzTotal]="modifiedtotal" [(nzPageIndex)]="modifiedpageIndex"
                   [(nzPageSize)]="modifiedpageSize" (nzPageIndexChange)="initModifiedData()"
                   (nzPageSizeChange)="initModifiedData(true)">
-                  <thead (nzSortChange)="sort($event)" nzSingleSort>
+                  <thead nzSingleSort>
                     <tr>
                       <th>变更单号</th>
                       <th>属性</th>
