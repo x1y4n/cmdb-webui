@@ -9,5 +9,5 @@ release_build:
     image: hub.zorkdata.com/devops/node12.14:a1ab8729
     allow_failure: false
     script:
-      - 'bash /cicd-script/npm/yarn_build.sh'
-      - 'bash /cicd-script/npm/tag_release.sh'
+      - 'bash /cicd-script/npm/yarn_build.sh cmdb'
+      - 'bash /cicd-script/npm/tag_release.sh cmdb'
