@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "QuickStart package.json from the documentation, supplemented with testing support",
   "scripts": {
-    "dev": "rimraf cmdb-webui && webpack -w --config config/webpack.dev.js --progress --profile --bail",
-    "build": "rimraf cmdb-webui && webpack --config config/webpack.prod.js --progress --profile --bail"
+    "dev": "rimraf cmdb && webpack -w --config config/webpack.dev.js --progress --profile --bail",
+    "build": "rimraf cmdb && webpack --config config/webpack.prod.js --progress --profile --bail"
   },
   "keywords": [],
   "author": "",
