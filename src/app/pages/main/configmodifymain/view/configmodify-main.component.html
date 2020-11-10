@@ -44,6 +44,7 @@
                 <th nzWidth="400px">维护组名称</th>
                 <th nzWidth="120px">IP</th>
                 <th nzWidth="400px">主机名</th>
+                <th nzWidth="400px">属性名</th>
                 <th nzWidth="400px">原值</th>
                 <th nzWidth="400px">现值</th>
                 <th nzWidth="400px">自动发现时间</th>
@@ -54,6 +55,7 @@
                 <td nzWidth="400px" *ngIf="!data.hidden" [attr.rowspan]="data['rowspan']">{{data.GroupName}}</td>
                 <td nzWidth="120px" *ngIf="!data.hidden" [attr.rowspan]="data['rowspan']">{{data.ip}}</td>
                 <td nzWidth="400px" *ngIf="!data.hidden" [attr.rowspan]="data['rowspan']">{{data.InstanceName}}</td>
+                <td nzWidth="400px" *ngIf="!data.hidden" [attr.rowspan]="data['rowspan']">{{data.attributeName}}</td>
                 <td nzWidth="400px">{{data.originValue}}</td>
                 <td nzWidth="400px">{{data.autoFindValue}}</td>
                 <td nzWidth="400px" *ngIf="!data.hidden" [attr.rowspan]="data['rowspan']">{{data.Time}}</td>

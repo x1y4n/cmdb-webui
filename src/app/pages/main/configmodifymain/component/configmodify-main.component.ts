@@ -174,6 +174,7 @@ export class ConfigmodifyMainComponent implements OnInit {
                   originValue: attr['originValue'],
                   autoFindValue: attr['autoFindValue'],
                   Time: ele['Time'],
+                  attributeName: attr['attributeName'],
                   rowspan: 1
                   // rowspan: attributes.length
                 })
@@ -185,6 +186,7 @@ export class ConfigmodifyMainComponent implements OnInit {
                   originValue: attr['originValue'],
                   autoFindValue: attr['autoFindValue'],
                   Time: ele['Time'],
+                  attributeName: attr['attributeName'],
                   rowspan: 1,
                   // hidden: true
                 })
@@ -198,6 +200,7 @@ export class ConfigmodifyMainComponent implements OnInit {
               originValue: '',
               autoFindValue: '',
               Time: ele['Time'],
+              attributeName: '',
               rowspan: 1
             })
           }
