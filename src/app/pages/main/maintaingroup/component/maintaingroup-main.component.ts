@@ -69,7 +69,9 @@ export class MaintaingroupMainComponent implements OnInit {
       this.validateForm1.addControl(i.key, new FormControl());
     }
     this.userName = this.CmdbService.getUserName()
-    if(this.userName !== 'cmdbadmin') this.isNewMaintainer = false
+    if(this.userName !== 'cmdbadmin') {
+      this.toggleMenu(false)
+    }
     this.getAttributesReference(3152, '')
     this.queryInstance()
     this.getAllUser('')
@@ -149,9 +151,9 @@ export class MaintaingroupMainComponent implements OnInit {
     //   this.validateForm.value['所属应用系统'] = values
     // }
   }
-  // 获取所有维护组信息
+  // 获取当前用户维护组信息
   getAllMaintainGroup(): void {
-    let url = `maintainGroup/getAllMaintainGroup.do?moduleID=172&pageSize=30&pageNum=1`
+    let url = `maintainGroupMember/getMaintainGroupByUser.do`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         let listArr: Array<any> = []
