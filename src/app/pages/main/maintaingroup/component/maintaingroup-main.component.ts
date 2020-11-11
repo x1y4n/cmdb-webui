@@ -33,8 +33,8 @@ export class MaintaingroupMainComponent implements OnInit {
     { name: '维护组名称', key: 'groupName' },
     { name: '所属应用系统', key: 'label', lists: [], nzServerSearch: true },
     { name: '所属行政组', key: 'organizationID', lists: [] },
-    { name: '管理员', key: 'groupManagerID', lists: [], nzServerSearch: true },
-    { name: '成员', key: 'groupMemberIDs', lists: [], nzServerSearch: true, nzMode: 'multiple' },
+    { name: '管理员', key: 'groupManagerID', lists: [] },
+    { name: '成员', key: 'groupMemberIDs', lists: [], nzMode: 'multiple' },
   ];
   validateForm1: FormGroup
   controlArrayEdit: any = [
@@ -69,7 +69,7 @@ export class MaintaingroupMainComponent implements OnInit {
       this.validateForm1.addControl(i.key, new FormControl());
     }
     this.userName = this.CmdbService.getUserName()
-    if(this.userName !== 'cmdbadmin') {
+    if (this.userName !== 'cmdbadmin') {
       this.toggleMenu(false)
     }
     this.getAttributesReference(3152, '')
@@ -134,12 +134,8 @@ export class MaintaingroupMainComponent implements OnInit {
             value: ele['id']
           })
         });
-        this.controlArray[3].listsAll = listArr
-        this.controlArray[3].lists = listArr.slice(0, 20)
-        this.controlArray[4].listsAll = listArr
-        this.controlArray[4].lists = listArr.slice(0, 20)
-        this.controlArrayEdit[2].listsAll = listArr
-        this.controlArrayEdit[3].listsAll = listArr
+        this.controlArray[3].lists = listArr
+        this.controlArray[4].lists = listArr
         this.controlArrayEdit[3].lists = listArr
       }
     });
@@ -164,8 +160,7 @@ export class MaintaingroupMainComponent implements OnInit {
           })
         });
         this.allMaintainGroup = data.data
-        this.controlArrayEdit[0].listsAll = listArr
-        this.controlArrayEdit[0].lists = listArr.slice(0, 20)
+        this.controlArrayEdit[0].lists = listArr
       }
     })
   }
@@ -185,7 +180,7 @@ export class MaintaingroupMainComponent implements OnInit {
     }
   }
   userSearch(keyword: string, arrObj: Object) {
-    arrObj['lists'] = arrObj['listsAll'].filter((list: Object, i: number) => {
+    arrObj['lists'] = arrObj['lists'].filter((list: Object, i: number) => {
       return list['label'] && list['label'].toLocaleLowerCase().indexOf(keyword.toLocaleLowerCase()) !== -1
     })
   }
@@ -219,14 +214,25 @@ export class MaintaingroupMainComponent implements OnInit {
   resetValidateForm(): void {
     this.validateForm.reset()
   }
+  checkName(val: string){ 
+    var regEn = /[`~!@#$%^&*()_+<>?:"{},.\/;'[\]]/im,
+	  regCn = /[·！#￥（——）：；“”‘、，|《。》？、【】[\]]/im;
+    if(regEn.test(val) || regCn.test(val)) {
+      return false;
+    } else {
+      return true
+    }
+  }
   saveValidateForm(): void {
     let url = `maintainGroup/newAddMaintainGroup.do`
     const { groupName, label, groupManagerID, organizationID, groupMemberIDs } = this.validateForm.value
+    if(!this.checkName(groupName)) return toastr["warning"]('维护组名称不支持输入特殊字符');
+    if (!groupName || !label || !groupManagerID || !organizationID || !groupManagerID) return toastr["warning"]('请输入完整信息');
     let groupMember = groupMemberIDs.join(',')
     let params = `groupName=${groupName}&label=${label}&groupManagerID=${groupManagerID}&organizationID=${organizationID}&groupMemberIDs=${groupMember}`
     this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe(data => {
       if (data.code == "000000") {
-        toastr["success"]("新建维护组成功成功", "提示：");
+        toastr["success"]("修改维护组成功", "提示：");
         this.resetValidateForm()
       } else {
         toastr["warning"](data.message);

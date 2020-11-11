@@ -114,8 +114,9 @@ export class ConfigmodifyMainComponent implements OnInit {
     for (let i of this.controlSettingArray) {
       this.validateForm1.addControl(i.key, new FormControl());
     }
-    this.dateTime['startTime'] = this.formatDateTime(new Date())
-    this.dateTime['endTime'] = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
+    this.dateTime['endTime'] = this.formatDateTime(new Date())
+    this.dateTime['startTime'] = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
+    this.validateForm.patchValue({'时间范围': [this.dateTime['startTime'], this.dateTime['endTime']]})
     this.searchAutoDiscoverHost()
     this.getNoticeFrequency()
   }

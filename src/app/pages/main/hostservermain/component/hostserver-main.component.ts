@@ -190,12 +190,12 @@ export class HostserverMainComponent implements OnInit {
 
   sort(sort: { key: string, value: string }): void {
     this.orderBy = sort.key;
-    this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : sort.value;
+    this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : '';
     this.getInstanceListByGroupID(83)
   }
   serversort(sort: { key: string, value: string }): void {
     this.serverorderBy = sort.key;
-    this.serverorder = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : sort.value;
+    this.serverorder = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : '';
     this.getInstanceListByGroupID(82)
   }
   searchData(reset: boolean = false): void {
@@ -374,11 +374,11 @@ export class HostserverMainComponent implements OnInit {
       this.getAttributesOption(2630)
       await this.getAttributesReference(2572, '')
       await this.getAttributesReference(3152, '')
-      let maintainObj = this.controlArray[3].listsAll.find((item: Object) => {
+      let maintainObj = this.controlArray[3].lists.find((item: Object) => {
         return item['label'] == val['运维负责人']
       })
       let maintainId = maintainObj ? maintainObj.value : ''
-      let labelObj = this.controlArray[4].listsAll.find((item: Object) => {
+      let labelObj = this.controlArray[4].lists.find((item: Object) => {
         return item['label'] === val['所属应用系统']
       })
       let labelId = labelObj ? labelObj.value : ''
@@ -470,8 +470,7 @@ export class HostserverMainComponent implements OnInit {
                 value: ele['ID']
               })
             });
-            this.controlArray[3].listsAll = listArr
-            this.controlArray[3].lists = listArr.slice(0, 20);
+            this.controlArray[3].lists = listArr
           }
           if (val === 3152) {
             let arr = data.data
@@ -481,8 +480,7 @@ export class HostserverMainComponent implements OnInit {
                 value: ele['ID']
               })
             });
-            this.controlArray[4].listsAll = listArr
-            this.controlArray[4].lists = listArr.slice(0, 20);
+            this.controlArray[4].lists = listArr
           }
           resolve("ok");
         }
