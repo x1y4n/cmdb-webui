@@ -381,6 +381,7 @@ export class ConfigmodifyMainComponent implements OnInit {
       `isNoticed=${this.isNoticed}&noticeWay=${this.noticeWay.join(',')}&noticeFrequency=${this.noticeFrequency}&isAll=${this.isAll}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
+        this.getNoticeSetting()
         toastr["success"]("通知设置更新成功", "提示：");
       } else {
         toastr["warning"](data.message);

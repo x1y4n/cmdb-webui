@@ -757,7 +757,13 @@ export class HostserverMainComponent implements OnInit {
         this.modifiedListAll = data.data
         this.modifiedListAll.forEach((ele: object) => {
           ele['info'] = ele['description'].match(/(?<=\[).*?(?=\])/g) || []
-          ele['attr'] = ele['content'].match(/(?<=\ ).*?(?=\实例-)/g)
+          // 判断变更类型
+          const arr = ['新增', '修改', '删除']
+          arr.forEach(item => {
+            if(ele['content'].indexOf(item) !== -1) {
+              ele['attr'] = item
+            }
+          })
         });
         this.modifiedtotal = this.modifiedListAll.length
         this.initModifiedData()
