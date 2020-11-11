@@ -190,12 +190,12 @@ export class HostserverMainComponent implements OnInit {
 
   sort(sort: { key: string, value: string }): void {
     this.orderBy = sort.key;
-    this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asce' : sort.value;
+    this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : sort.value;
     this.getInstanceListByGroupID(83)
   }
   serversort(sort: { key: string, value: string }): void {
     this.serverorderBy = sort.key;
-    this.serverorder = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asce' : sort.value;
+    this.serverorder = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : sort.value;
     this.getInstanceListByGroupID(82)
   }
   searchData(reset: boolean = false): void {
@@ -300,21 +300,21 @@ export class HostserverMainComponent implements OnInit {
    * 根据模型id与维护组id获取实例
    */
   getInstanceListByGroupID(moduleID: number) {
-    let regex = "((25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))\\.){3}(25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))"
-    let isIp = false
-    this.hostServerKeyword.match(regex) ? isIp = true : isIp = false
+    // let regex = "((25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))\\.){3}(25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))"
+    // let isIp = false
+    // this.hostServerKeyword.match(regex) ? isIp = true : isIp = false
     let url = ''
     if (moduleID === 83) {
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
-        + (isIp ? `&relaKeyword=${this.hostServerKeyword}&ralationshipID=145` : `&keyword=${this.hostServerKeyword}`)
+        +`&keyword=${this.hostServerKeyword}`
         + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
       this.loading = true;
     } else {
       console.log(this.serverorderBy, 'sss')
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.serverorder}&orderBy=${this.serverorderBy}`
-        + (isIp ? `&relaKeyword=${this.hostServerKeyword}&ralationshipID=145` : `&keyword=${this.hostServerKeyword}`)
+        + `&keyword=${this.hostServerKeyword}`
         + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
       this.serverloading = true
     }
