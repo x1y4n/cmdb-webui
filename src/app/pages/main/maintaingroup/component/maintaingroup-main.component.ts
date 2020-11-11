@@ -70,7 +70,6 @@ export class MaintaingroupMainComponent implements OnInit {
     }
     this.userName = this.CmdbService.getUserName()
     if(this.userName !== 'cmdbadmin') {
-      // this.isNewMaintainer = false
       this.toggleMenu(false)
     }
     this.getAttributesReference(3152, '')
