@@ -87,8 +87,8 @@ export class HostserverMainComponent implements OnInit {
     { name: 'U数', key: 'U数', disabled: false, lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
   ];
 
-  validateForm1: FormGroup;
-  controlArray1: any = [
+  validateFormServer: FormGroup;
+  controlArrayServer: any = [
     { name: '时间范围', key: 'dateTime' },
     { name: '用户', key: 'username', lists: [] },
     {
@@ -141,9 +141,9 @@ export class HostserverMainComponent implements OnInit {
     for (let i of this.controlServerArray) {
       this.validateServerForm.addControl(i.key, new FormControl());
     }
-    this.validateForm1 = this.fb.group({});
-    for (let i of this.controlArray1) {
-      this.validateForm1.addControl(i.key, new FormControl());
+    this.validateFormServer = this.fb.group({});
+    for (let i of this.controlArrayServer) {
+      this.validateFormServer.addControl(i.key, new FormControl());
     }
     this.getMaintainGroupByUser()
     this.serverColumn = ['名称', '云集群', '健康状态', '标签', '品牌', '型号', '产品序列号',
@@ -364,9 +364,7 @@ export class HostserverMainComponent implements OnInit {
     this.modalList.forEach((model: Object, modelIndex: number) => {
       this.getRelationshipedInstance(model, modelIndex)
     })
-    this.endTime = this.formatDateTime(new Date())
-    this.startTime = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
-    this.validateForm1.patchValue({'dateTime': [this.startTime, this.endTime]})
+    this.validateFormServer.patchValue({'dateTime': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()]})
     this.getRecord()
     // 获取运维负责人 所属应用系统id信息
     if (this.activehost) {
@@ -575,17 +573,18 @@ export class HostserverMainComponent implements OnInit {
       this.validateForm.patchValue(this.patchHostValue)
     }
   }
-  submitForm(): void {
-    // 提交
-  }
 
-  onTimeChange(result: Date): void {
-
+  onTimeChange(result: Array<any> ): void {
+    if(!result || result.length === 0) {
+      this.startTime =  ''
+      this.endTime = ''
+    } else {
+      this.startTime = this.formatDateTime(result[0])
+      this.endTime = this.formatDateTime(result[1])
+    }
   }
 
   onTimeOk(result: Date): void {
-    this.startTime = this.formatDateTime(result[0]);
-    this.endTime = this.formatDateTime(result[1]);
   }
   formatDateTime(date: any) {
     var y = date.getFullYear();
@@ -746,8 +745,8 @@ export class HostserverMainComponent implements OnInit {
    */
   getRecord() {
     this.modifiedpageIndex = 1;
-    let username = this.validateForm1.value.username || ''
-    let typeValue = this.validateForm1.value.typeValue || ''
+    let username = this.validateFormServer.value.username || ''
+    let typeValue = this.validateFormServer.value.typeValue || ''
     this.modifiedloading = true
     let url = `warehouse/getRecord.do?moduleID=${this.activehost ? 83 : 82}&instanceID=${this.ModuleInstanceID}&startTime=${this.startTime}&endTime=${this.endTime}&username=${username}&type=${typeValue}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
@@ -772,9 +771,8 @@ export class HostserverMainComponent implements OnInit {
   initModifiedData() {
     this.modifiedList = this.modifiedListAll.slice((this.modifiedpageIndex - 1) * this.modifiedpageSize, this.modifiedpageIndex * this.modifiedpageSize)
   }
-  timeValue: undefined
   resetSearch() {
-    this.validateForm1.reset()
+    this.validateFormServer.reset()
   }
   queryModification() {
     this.getRecord()

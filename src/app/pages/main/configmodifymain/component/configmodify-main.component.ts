@@ -127,11 +127,16 @@ export class ConfigmodifyMainComponent implements OnInit {
     }
   }
 
-  onChange(result: Date): void {
+  onChange(result: Array<any>): void {
+    if(!result || result.length === 0) {
+      this.dateTime['startTime'] =  ''
+      this.dateTime['endTime'] = ''
+    } else {
+      this.dateTime['startTime'] = this.formatDateTime(result[0])
+      this.dateTime['endTime'] = this.formatDateTime(result[1])
+    }
   }
   onOk(result: Date): void {
-    this.dateTime['startTime'] = this.formatDateTime(result[0]);
-    this.dateTime['endTime'] = this.formatDateTime(result[1]);
   }
   formatDateTime(date: any) {
     var y = date.getFullYear();

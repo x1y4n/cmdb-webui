@@ -184,11 +184,11 @@
               <!--变更记录-->
               <div [hidden]='newModInsFlag!=3'
                 style=" height: 93%;overflow-y: auto;width: 100%; padding: 24px;background: #fff ">
-                <form nz-form [formGroup]="validateForm1" class="ant-advanced-search-form"
+                <form nz-form [formGroup]="validateFormServer" class="ant-advanced-search-form"
                   style="background-color: #ffffff;border:0;padding-bottom: 12px">
                   <div class="newForm">
                     <div nz-row>
-                      <div nz-col [nzSpan]="12" *ngFor="let control of controlArray1 let controlIndex=index">
+                      <div nz-col [nzSpan]="12" *ngFor="let control of controlArrayServer let controlIndex=index">
                         <nz-form-item nzFlex>
                           <nz-form-label [nzFor]="control.name" style="width: 160px">
                             {{control.name}}
