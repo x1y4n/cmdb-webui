@@ -145,8 +145,6 @@ export class HostserverMainComponent implements OnInit {
     for (let i of this.controlArray1) {
       this.validateForm1.addControl(i.key, new FormControl());
     }
-    this.endTime = this.formatDateTime(new Date())
-    this.startTime = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
     this.getMaintainGroupByUser()
     this.serverColumn = ['名称', '云集群', '健康状态', '标签', '品牌', '型号', '产品序列号',
       '机柜编号', '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人',
@@ -189,13 +187,13 @@ export class HostserverMainComponent implements OnInit {
   }
 
   sort(sort: { key: string, value: string }): void {
-    this.orderBy = sort.key;
-    this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : sort.value;
+    this.orderBy = sort.value ? sort.key : '';
+    this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : '';
     this.getInstanceListByGroupID(83)
   }
   serversort(sort: { key: string, value: string }): void {
-    this.serverorderBy = sort.key;
-    this.serverorder = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : sort.value;
+    this.serverorderBy = sort.value ? sort.key : '';
+    this.serverorder = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : '';
     this.getInstanceListByGroupID(82)
   }
   searchData(reset: boolean = false): void {
@@ -311,7 +309,6 @@ export class HostserverMainComponent implements OnInit {
         + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
       this.loading = true;
     } else {
-      console.log(this.serverorderBy, 'sss')
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.serverorder}&orderBy=${this.serverorderBy}`
         + `&keyword=${this.hostServerKeyword}`
@@ -348,6 +345,7 @@ export class HostserverMainComponent implements OnInit {
    * 双击查看主机详情信息
    */
   async showDetail(val: Object) {
+    this.newModInsFlag = 1
     this.removeHostOrServer = false
     this.modalList.splice(0)
     this.modalList.push(val)
@@ -358,7 +356,6 @@ export class HostserverMainComponent implements OnInit {
       time: 10000,
       zIndex: layer.zIndex,
       success: function (layero: any) {
-        console.log((layero))
         layer.setTop(layero);
       },
     });
@@ -367,6 +364,9 @@ export class HostserverMainComponent implements OnInit {
     this.modalList.forEach((model: Object, modelIndex: number) => {
       this.getRelationshipedInstance(model, modelIndex)
     })
+    this.endTime = this.formatDateTime(new Date())
+    this.startTime = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
+    this.validateForm1.patchValue({'dateTime': [this.startTime, this.endTime]})
     this.getRecord()
     // 获取运维负责人 所属应用系统id信息
     if (this.activehost) {
@@ -374,11 +374,11 @@ export class HostserverMainComponent implements OnInit {
       this.getAttributesOption(2630)
       await this.getAttributesReference(2572, '')
       await this.getAttributesReference(3152, '')
-      let maintainObj = this.controlArray[3].listsAll.find((item: Object) => {
+      let maintainObj = this.controlArray[3].lists.find((item: Object) => {
         return item['label'] == val['运维负责人']
       })
       let maintainId = maintainObj ? maintainObj.value : ''
-      let labelObj = this.controlArray[4].listsAll.find((item: Object) => {
+      let labelObj = this.controlArray[4].lists.find((item: Object) => {
         return item['label'] === val['所属应用系统']
       })
       let labelId = labelObj ? labelObj.value : ''
@@ -470,8 +470,7 @@ export class HostserverMainComponent implements OnInit {
                 value: ele['ID']
               })
             });
-            this.controlArray[3].listsAll = listArr
-            this.controlArray[3].lists = listArr.slice(0, 20);
+            this.controlArray[3].lists = listArr
           }
           if (val === 3152) {
             let arr = data.data
@@ -481,8 +480,7 @@ export class HostserverMainComponent implements OnInit {
                 value: ele['ID']
               })
             });
-            this.controlArray[4].listsAll = listArr
-            this.controlArray[4].lists = listArr.slice(0, 20);
+            this.controlArray[4].lists = listArr
           }
           resolve("ok");
         }
