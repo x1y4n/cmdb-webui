@@ -309,7 +309,6 @@ export class HostserverMainComponent implements OnInit {
         + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
       this.loading = true;
     } else {
-      console.log(this.serverorderBy, 'sss')
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.serverorder}&orderBy=${this.serverorderBy}`
         + `&keyword=${this.hostServerKeyword}`
@@ -357,7 +356,6 @@ export class HostserverMainComponent implements OnInit {
       time: 10000,
       zIndex: layer.zIndex,
       success: function (layero: any) {
-        console.log((layero))
         layer.setTop(layero);
       },
     });

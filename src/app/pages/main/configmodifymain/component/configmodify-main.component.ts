@@ -128,7 +128,6 @@ export class ConfigmodifyMainComponent implements OnInit {
   }
 
   onChange(result: Date): void {
-    // console.log('Selected Time: ', result);
   }
   onOk(result: Date): void {
     this.dateTime['startTime'] = this.formatDateTime(result[0]);
