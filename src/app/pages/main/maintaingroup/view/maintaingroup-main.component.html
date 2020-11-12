@@ -24,7 +24,7 @@
                         [placeholder]="" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
                       <nz-select *ngIf="control.name!='维护组名称'" style="font-size: 12px;width: 200px;"
                         [formControlName]="control.key" [attr.id]="control.key" nzShowSearch
-                        [nzServerSearch]='control.nzServerSearch' [nzMode]="control.nzMode || 'default'"
+                         [nzMode]="control.nzMode || 'default'"
                         (nzOnSearch)="onvalueSearch($event, controlIndex, 1)">
                         <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label">
                         </nz-option>
@@ -56,7 +56,7 @@
                         autocomplete="off" disabled="true">
                       <nz-select *ngIf="control.name!='所属应用系统' && control.name!='管理员'"
                         style="font-size: 12px;width: 200px;" [formControlName]="control.key" [attr.id]="control.key"
-                        nzShowSearch [nzServerSearch]='control.nzServerSearch' [nzMode]="control.nzMode || 'default'"
+                        nzShowSearch [nzMode]="control.nzMode || 'default'"
                         (nzOnSearch)="onvalueSearch($event, controlIndex, 2)" (ngModelChange)="onNgModelChange($event,controlIndex)">
                         <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label">
                         </nz-option>

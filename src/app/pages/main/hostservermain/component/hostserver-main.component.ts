@@ -145,8 +145,6 @@ export class HostserverMainComponent implements OnInit {
     for (let i of this.controlArray1) {
       this.validateForm1.addControl(i.key, new FormControl());
     }
-    this.endTime = this.formatDateTime(new Date())
-    this.startTime = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
     this.getMaintainGroupByUser()
     this.serverColumn = ['名称', '云集群', '健康状态', '标签', '品牌', '型号', '产品序列号',
       '机柜编号', '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人',
@@ -189,12 +187,12 @@ export class HostserverMainComponent implements OnInit {
   }
 
   sort(sort: { key: string, value: string }): void {
-    this.orderBy = sort.key;
+    this.orderBy = sort.value ? sort.key : '';
     this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : '';
     this.getInstanceListByGroupID(83)
   }
   serversort(sort: { key: string, value: string }): void {
-    this.serverorderBy = sort.key;
+    this.serverorderBy = sort.value ? sort.key : '';
     this.serverorder = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : '';
     this.getInstanceListByGroupID(82)
   }
@@ -348,6 +346,7 @@ export class HostserverMainComponent implements OnInit {
    * 双击查看主机详情信息
    */
   async showDetail(val: Object) {
+    this.newModInsFlag = 1
     this.removeHostOrServer = false
     this.modalList.splice(0)
     this.modalList.push(val)
@@ -367,6 +366,9 @@ export class HostserverMainComponent implements OnInit {
     this.modalList.forEach((model: Object, modelIndex: number) => {
       this.getRelationshipedInstance(model, modelIndex)
     })
+    this.endTime = this.formatDateTime(new Date())
+    this.startTime = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
+    this.validateForm1.patchValue({'dateTime': [this.startTime, this.endTime]})
     this.getRecord()
     // 获取运维负责人 所属应用系统id信息
     if (this.activehost) {
