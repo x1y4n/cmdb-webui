@@ -78,7 +78,10 @@
             <tr>
               <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked2"
                 [nzIndeterminate]="indeterminate2" (nzCheckedChange)="checkAll($event, 2)"></th>
-              <th *ngFor="let column of serverColumn" nzShowSort nzWidth="150px" nzLeft="60px" [nzSortKey]="column">
+              <th nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="ip">ip</th>
+              <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="产品序列号">产品序列号</th>
+              <th *ngFor="let column of serverColumn" nzShowSort style="min-width: 168px" nzLeft="360px"
+                [nzSortKey]="column">
                 {{column}}</th>
             </tr>
           </thead>
@@ -86,7 +89,9 @@
             <tr *ngFor="let data of ajaxTable.data" (dblclick)='showDetail(data)'>
               <td nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked"
                 (nzCheckedChange)="refreshStatus($event)"></td>
-              <td *ngFor="let column of serverColumn" nzWidth="150px" nzLeft="60px">{{data[column]}}</td>
+              <td nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="ip">{{data['ip']}}</td>
+              <td nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="产品序列号">{{data['产品序列号']}}</td>
+              <td *ngFor="let column of serverColumn" style="min-width: 168px" nzLeft="360px">{{data[column]}}</td>
             </tr>
           </tbody>
         </nz-table>
@@ -122,12 +127,13 @@
                             {{control.name}}
                           </nz-form-label>
                           <nz-form-control>
-                            <input *ngIf="control.name=='名称'||control.name=='所属应用系统'||control.name=='运维负责人'" style="font-size: 12px;width: 200px;" nz-input
-                              [placeholder]="" [formControlName]="control.key" [attr.id]="control.key"
-                              autocomplete="off">
-                            <nz-select *ngIf="control.name!='名称'&&control.name!='所属应用系统'&&control.name!='运维负责人'" style="font-size: 12px;width: 200px;"
-                              [formControlName]="control.key" [attr.id]="control.key" nzShowSearch
-                              [nzServerSearch]='control.nzServerSearch' (nzOnSearch)="onSearch($event, controlIndex)">
+                            <input *ngIf="control.name=='名称'||control.name=='所属应用系统'||control.name=='运维负责人'"
+                              style="font-size: 12px;width: 200px;" nz-input [placeholder]=""
+                              [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
+                            <nz-select *ngIf="control.name!='名称'&&control.name!='所属应用系统'&&control.name!='运维负责人'"
+                              style="font-size: 12px;width: 200px;" [formControlName]="control.key"
+                              [attr.id]="control.key" nzShowSearch [nzServerSearch]='control.nzServerSearch'
+                              (nzOnSearch)="onSearch($event, controlIndex)">
                               <nz-option *ngFor="let list of control.lists" [nzValue]="list.value"
                                 [nzLabel]="list.label"></nz-option>
                             </nz-select>
@@ -211,8 +217,8 @@
                         </nz-form-item>
                       </div>
                       <div nz-col [nzSpan]="12" style="text-align: right;padding-right: 24px">
-                        <button nz-button nzType="default" (click)="resetSearch()">重置</button>
                         <button nz-button nzType="primary" (click)="queryModification()">查询</button>
+                        <button nz-button nzType="default" (click)="resetSearch()">重置</button>
                       </div>
                     </div>
                   </div>

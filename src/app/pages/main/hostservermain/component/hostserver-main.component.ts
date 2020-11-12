@@ -146,8 +146,8 @@ export class HostserverMainComponent implements OnInit {
       this.validateFormServer.addControl(i.key, new FormControl());
     }
     this.getMaintainGroupByUser()
-    this.serverColumn = ['名称', '云集群', '健康状态', '标签', '品牌', '型号', '产品序列号',
-      '机柜编号', '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人',
+    this.serverColumn = ['机柜编号','所在机柜内部坐标', 'U数', '品牌', '型号', '名称', 
+      '云集群', '健康状态', '标签', '带外IP', '入库日期', '签收人',
       'MA到期时间', '电源类型', '电源功率', '电源数量', '采购申请人', '采购项目', '采购原因',
       '合同号或采购流水号', '购买日期', '价格', '供应商', '服务商', '送货人', '入库人', '库存位置',
       '入库变更号', '资产归属', '资产编码', '财务编码', '财务条形码', '报废日期', '设备领用人',
