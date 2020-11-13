@@ -67,24 +67,24 @@ export class HostserverMainComponent implements OnInit {
   // 基础属性
   validateForm: FormGroup;
   controlArray: any = [
-    { name: '名称', key: '名称', disabled: false },
-    { name: '状态', key: '状态', disabled: false, lists: [] },
-    { name: '部署环境', key: '部署环境', disabled: false, lists: [] },
-    { name: '运维负责人', key: '运维负责人', disabled: false, lists: [], nzServerSearch: true },
-    { name: '所属应用系统', key: '所属应用系统', disabled: false, lists: [], nzServerSearch: true },
-    { name: '是否为虚拟机', key: '是否为虚拟机', disabled: false, lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
+    { name: '名称', key: '名称'},
+    { name: '状态', key: '状态', lists: [] },
+    { name: '部署环境', key: '部署环境', lists: [] },
+    { name: '运维负责人', key: '运维负责人', lists: [], nzServerSearch: true },
+    { name: '所属应用系统', key: '所属应用系统', lists: [], nzServerSearch: true },
+    { name: '是否为虚拟机', key: '是否为虚拟机', lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
   ];
   patchHostValue: object = {}
   isEditAttrInfo: Boolean = false
 
   validateServerForm: FormGroup
   controlServerArray: any = [
-    { name: '标签', key: '标签', disabled: false },
-    { name: '品牌', key: '品牌', disabled: false, lists: [] },
-    { name: '产品序列号', key: '产品序列号', disabled: false, lists: [] },
-    { name: '机柜编号', key: '机柜编号', disabled: false, lists: [], nzServerSearch: true },
-    { name: '所在机柜内部坐标', key: '所在机柜内部坐标', disabled: false, lists: [], nzServerSearch: true },
-    { name: 'U数', key: 'U数', disabled: false, lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
+    { name: '标签', key: '标签'},
+    { name: '品牌', key: '品牌', lists: [] },
+    { name: '产品序列号', key: '产品序列号', lists: [] },
+    { name: '机柜编号', key: '机柜编号', lists: [], nzServerSearch: true },
+    { name: '所在机柜内部坐标', key: '所在机柜内部坐标', lists: [], nzServerSearch: true },
+    { name: 'U数', key: 'U数', lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
   ];
 
   validateFormServer: FormGroup;
@@ -146,13 +146,12 @@ export class HostserverMainComponent implements OnInit {
       this.validateFormServer.addControl(i.key, new FormControl());
     }
     this.getMaintainGroupByUser()
-    this.serverColumn = ['机柜编号','所在机柜内部坐标', 'U数', '品牌', '型号', '名称', 
-      '云集群', '健康状态', '标签', '带外IP', '入库日期', '签收人',
-      'MA到期时间', '电源类型', '电源功率', '电源数量', '采购申请人', '采购项目', '采购原因',
-      '合同号或采购流水号', '购买日期', '价格', '供应商', '服务商', '送货人', '入库人', '库存位置',
-      '入库变更号', '资产归属', '资产编码', '财务编码', '财务条形码', '报废日期', '设备领用人',
-      '出库日期', '出库变更单号', '用途描述', '开启超线程', '位置状态', '设备级别',
-      '下架变更单号', '下架原因', '审计负责人', '审计状态', '最后审计时间']
+    this.serverColumn = ['健康状态', '标签名称', '品牌', '型号', '产品序列号', '机柜编号', 
+    '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人', 'MA到期时间', '电源类型', '电源功率',
+    '电源数量', '采购申请人', '采购项目', '采购原因', '合同号或采购流水号', '购买日期', '价格', '供应商', '服务商', '送货人',
+    '入库人', '库存位置', '入库变更单号', '资产归属', '资产负责人', '资产编码', '财务编码', '财务条形码', '报废日期', '设备领用人',
+    '出库日期', '出库变更单号', '用途描述', '开启超线程', '位置状态', '设备级别', '下架变更单号', '下架原因', '审计负责人', '审计状态', 
+    '最后审计时间' ]
     this.getAllUser('')
   }
 
@@ -753,7 +752,7 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == '000000') {
         this.modifiedListAll = data.data
         this.modifiedListAll.forEach((ele: object) => {
-          ele['info'] = ele['description'].match(/(?<=\[).*?(?=\])/g) || []
+          ele['info'] = ele['description'] && ele['description'].match(/(?<=\[).*?(?=\])/g) || []
           // 判断变更类型
           const arr = ['新增', '修改', '删除']
           arr.forEach(item => {
