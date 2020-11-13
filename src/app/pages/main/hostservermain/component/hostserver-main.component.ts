@@ -67,19 +67,20 @@ export class HostserverMainComponent implements OnInit {
   // 基础属性
   validateForm: FormGroup;
   controlArray: any = [
-    { name: '名称', key: '名称'},
-    { name: '状态', key: '状态', lists: [] },
-    { name: '部署环境', key: '部署环境', lists: [] },
-    { name: '运维负责人', key: '运维负责人', lists: [], nzServerSearch: true },
-    { name: '所属应用系统', key: '所属应用系统', lists: [], nzServerSearch: true },
-    { name: '是否为虚拟机', key: '是否为虚拟机', lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
+    { name: '名称', disabled: false, key: '名称' },
+    { name: '状态', disabled: false, key: '状态', lists: [] },
+    { name: '部署环境', disabled: false, key: '部署环境', lists: [] },
+    { name: '运维负责人', disabled: false, key: '运维负责人', lists: [], nzServerSearch: true },
+    { name: '所属应用系统', disabled: false, key: '所属应用系统', lists: [], nzServerSearch: true },
+    { name: '是否为虚拟机', disabled: false, key: '是否为虚拟机', lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
   ];
+  hasAutoFindHostField: Boolean = false
   patchHostValue: object = {}
   isEditAttrInfo: Boolean = false
 
   validateServerForm: FormGroup
   controlServerArray: any = [
-    { name: '标签', key: '标签'},
+    { name: '标签', key: '标签' },
     { name: '品牌', key: '品牌', lists: [] },
     { name: '产品序列号', key: '产品序列号', lists: [] },
     { name: '机柜编号', key: '机柜编号', lists: [], nzServerSearch: true },
@@ -117,6 +118,7 @@ export class HostserverMainComponent implements OnInit {
   removerUserList: Array<any> = []
   removerUserId: number = 0
   layerIndex: number = -1
+  exportLoading: Boolean = false
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
   }
   //页面的高度自适应
@@ -146,12 +148,12 @@ export class HostserverMainComponent implements OnInit {
       this.validateFormServer.addControl(i.key, new FormControl());
     }
     this.getMaintainGroupByUser()
-    this.serverColumn = ['健康状态', '标签名称', '品牌', '型号', '产品序列号', '机柜编号', 
-    '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人', 'MA到期时间', '电源类型', '电源功率',
-    '电源数量', '采购申请人', '采购项目', '采购原因', '合同号或采购流水号', '购买日期', '价格', '供应商', '服务商', '送货人',
-    '入库人', '库存位置', '入库变更单号', '资产归属', '资产负责人', '资产编码', '财务编码', '财务条形码', '报废日期', '设备领用人',
-    '出库日期', '出库变更单号', '用途描述', '开启超线程', '位置状态', '设备级别', '下架变更单号', '下架原因', '审计负责人', '审计状态', 
-    '最后审计时间' ]
+    this.serverColumn = ['健康状态', '标签名称', '品牌', '型号', '产品序列号', '机柜编号',
+      '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人', 'MA到期时间', '电源类型', '电源功率',
+      '电源数量', '采购申请人', '采购项目', '采购原因', '合同号或采购流水号', '购买日期', '价格', '供应商', '服务商', '送货人',
+      '入库人', '库存位置', '入库变更单号', '资产归属', '资产负责人', '资产编码', '财务编码', '财务条形码', '报废日期', '设备领用人',
+      '出库日期', '出库变更单号', '用途描述', '开启超线程', '位置状态', '设备级别', '下架变更单号', '下架原因', '审计负责人', '审计状态',
+      '最后审计时间']
     this.getAllUser('')
   }
 
@@ -304,7 +306,7 @@ export class HostserverMainComponent implements OnInit {
     if (moduleID === 83) {
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
-        +`&keyword=${this.hostServerKeyword}`
+        + `&keyword=${this.hostServerKeyword}`
         + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
       this.loading = true;
     } else {
@@ -363,7 +365,7 @@ export class HostserverMainComponent implements OnInit {
     this.modalList.forEach((model: Object, modelIndex: number) => {
       this.getRelationshipedInstance(model, modelIndex)
     })
-    this.validateFormServer.patchValue({'dateTime': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()]})
+    this.validateFormServer.patchValue({ 'dateTime': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()] })
     this.getRecord()
     // 获取运维负责人 所属应用系统id信息
     if (this.activehost) {
@@ -426,8 +428,14 @@ export class HostserverMainComponent implements OnInit {
     let url = `instance/getHostFieldWithNotAutofind.do?hostIDs=${this.hostIDs.join(',')}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
-        this.controlArray.forEach((item: string) => {
-          if (data.data.indexOf(item['name']) === -1) this.validateForm.get(item['name']).disable()
+        this.hasAutoFindHostField = false
+        this.controlArray.forEach((item: string, index: number) => {
+          if (data.data.indexOf(item['name']) === -1) {
+            this.validateForm.get(item['name']).disable()
+          } else {
+            this.hasAutoFindHostField = true
+            this.validateForm.get(item['name']).enable()
+          }
         });
       }
     });
@@ -503,7 +511,7 @@ export class HostserverMainComponent implements OnInit {
   showLayer(row: any) {
     const that = this
     setTimeout(() => {
-      this.layerIndex =  layer.open({
+      this.layerIndex = layer.open({
         type: 1,
         title: [that.title, 'text-align: left;font-size: 18px;font-weight: 600'],
         content: $(`#${row['名称']}`),
@@ -535,7 +543,6 @@ export class HostserverMainComponent implements OnInit {
     this.modalList.forEach(modal => {
       batchModifyInstanceIDs.push(modal.ModuleInstanceID)
     })
-
     let params = {
       moduleID: this.activehost ? 83 : 82,
       batchModifyInstanceIDs: batchModifyInstanceIDs,
@@ -568,14 +575,14 @@ export class HostserverMainComponent implements OnInit {
   cancelEditAttrInfo(): void {
     this.isEditAttrInfo = false
     this.validateForm.reset();
-    if(this.title === '主机详情') {
+    if (this.title === '主机详情') {
       this.validateForm.patchValue(this.patchHostValue)
     }
   }
 
-  onTimeChange(result: Array<any> ): void {
-    if(!result || result.length === 0) {
-      this.startTime =  ''
+  onTimeChange(result: Array<any>): void {
+    if (!result || result.length === 0) {
+      this.startTime = ''
       this.endTime = ''
     } else {
       this.startTime = this.formatDateTime(result[0])
@@ -735,8 +742,32 @@ export class HostserverMainComponent implements OnInit {
    * 导出服务器或主机
    */
   exportHost(): void {
-    let url = `instance/exportInstanceForMaintain.do?moduleID=${this.activehost ? 83 : 82}&groupID=${this.maintainGroupID}`
-    window.location.href = `${config.webServer}${url}`
+    this.exportLoading = true
+    let url = `${config.webServer}instance/exportInstanceForMaintain.do`
+    let that = this
+    var xhr = new XMLHttpRequest();
+    xhr.open('post', url, true);
+    xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xhr.responseType = "blob"; // 返回类型blob
+    xhr.withCredentials = true;
+    xhr.send(`moduleID=${this.activehost ? 83 : 82}&groupID=${this.maintainGroupID}`)
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState == 4 && xhr.status == 200) {
+        var blob = xhr.response;
+        var fileName = that.activehost ? '主机实例.xlsx' : '服务器实例.xlsx';
+        if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
+          navigator.msSaveBlob(blob, fileName);
+        } else {
+          var link = document.createElement("a");
+          link.href = window.URL.createObjectURL(blob);
+          link.download = fileName;
+          link.click();
+          window.URL.revokeObjectURL(link.href);
+        }
+        that.exportLoading = false;
+      }
+    };
+
   }
 
   /**
@@ -756,7 +787,7 @@ export class HostserverMainComponent implements OnInit {
           // 判断变更类型
           const arr = ['新增', '修改', '删除']
           arr.forEach(item => {
-            if(ele['content'].indexOf(item) !== -1) {
+            if (ele['content'].indexOf(item) !== -1) {
               ele['attr'] = item
             }
           })

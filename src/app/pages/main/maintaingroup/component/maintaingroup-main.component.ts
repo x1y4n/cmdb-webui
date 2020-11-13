@@ -239,7 +239,7 @@ export class MaintaingroupMainComponent implements OnInit {
     const { groupName, label, groupManagerID, organizationID, groupMemberIDs } = this.validateForm.value
     if(!this.checkName(groupName)) return toastr["warning"]('维护组名称不支持输入特殊字符');
     if (!groupName || !label || !groupManagerID || !organizationID || !groupManagerID) return toastr["warning"]('请输入完整信息');
-    let groupMember = groupMemberIDs.join(',')
+    let groupMember = groupMemberIDs && groupMemberIDs.join(',')
     let params = `groupName=${groupName}&label=${label}&groupManagerID=${groupManagerID}&organizationID=${organizationID}&groupMemberIDs=${groupMember}`
     this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe(data => {
       if (data.code == "000000") {
@@ -257,7 +257,8 @@ export class MaintaingroupMainComponent implements OnInit {
     // 修改维护组名称的时候 获取当前维护组详情 （所属应用系统id，名称  管理员id 名称）
     let url = `maintainGroup/newModifyMaintainGroup.do`
     const { maintainGroupID, groupManagerID, groupMemberIDs } = this.validateForm1.value
-    let groupMember = groupMemberIDs.join(',')
+    if(!maintainGroupID) return toastr["warning"]('请选择维护组');
+    let groupMember = groupMemberIDs && groupMemberIDs.join(',')
     let params = `maintainGroupID=${maintainGroupID}&groupManagerID=${groupManagerID}&groupMemberIDs=${groupMember}`
     this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe(data => {
       if (data.code == "000000") {

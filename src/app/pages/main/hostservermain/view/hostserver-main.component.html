@@ -97,6 +97,19 @@
         </nz-table>
       </div>
     </div>
+    <div class="container" *ngIf="exportLoading">
+      <div class="mask-screen"></div>
+      <div class="box">
+        <p class="export-title">正在导出，请稍等......</p>
+        <ul class="loading-far">
+          <li class="circle-loading"></li>
+          <li class="circle-loading"></li>
+          <li class="circle-loading"></li>
+          <li class="circle-loading"></li>
+          <li class="circle-loading"></li>
+        </ul>
+      </div>
+    </div>
     <!--主机弹框展示row细节-->
     <ng-container *ngFor="let modal of modalList" class="hostserver-modal">
       <div *ngIf='modal !== null' [id]="modal.modalId" style="overflow-x: hidden;height:100%">
@@ -118,7 +131,7 @@
               <div [hidden]='newModInsFlag!=1' style=" height: 93%;overflow-y: auto;width: 100% ">
                 <form *ngIf="activehost" nz-form [formGroup]="validateForm" class="ant-advanced-search-form"
                   style="background-color: #ffffff;border:0;padding-bottom: 12px;height: 100%">
-                  <button nz-button nzType="primary" style="margin-bottom: 16px;" (click)="editAttrInfo()">编辑</button>
+                  <button nz-button nzType="primary" style="margin-bottom: 16px;" (click)="editAttrInfo()" [disabled]='!hasAutoFindHostField'>编辑</button>
                   <div id="scrollTop" style="width:100%;">
                     <div nz-row style="border-bottom: 1px solid #f0f2f5;min-width: 950px;">
                       <div nz-col [nzSpan]="8" *ngFor="let control of controlArray let controlIndex=index">
