@@ -119,6 +119,18 @@ export class HostserverMainComponent implements OnInit {
   removerUserId: number = 0
   layerIndex: number = -1
   exportLoading: Boolean = false
+  // 主机筛选字段
+  filtersOfStatus: Array<any> = []
+  filtersOfVirtualMachine: Array<any> = [
+    { text: '是', value: '是' },
+    { text: '否', value: '否' },
+  ]
+  filtersOfDeployEnv: Array<any> = []
+  filterObject: Object = {
+    status: '',
+    isVirtual: '',
+    depEnvironment: ''
+  }
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
   }
   //页面的高度自适应
@@ -135,6 +147,9 @@ export class HostserverMainComponent implements OnInit {
         this.pageHeight = document.documentElement.clientHeight - 110
         this.pageWeight = document.documentElement.clientWidth - 226
       });
+    // 获取主机筛选字段
+    this.getAttributesOption(2553, true)
+    this.getAttributesOption(2630, true)
     this.validateForm = this.fb.group({});
     for (let i of this.controlArray) {
       this.validateForm.addControl(i.key, new FormControl());
@@ -178,7 +193,6 @@ export class HostserverMainComponent implements OnInit {
   toggleMenu(val: Boolean) {
     this.activehost = val
     this.initData()
-    // this.getInstanceListByGroupID(this.activehost ? 83 : 82)
     this.searchData(true)
   }
   hostServerSearch() {
@@ -213,6 +227,15 @@ export class HostserverMainComponent implements OnInit {
   updateFilter(value: string[]): void {
     this.searchGenderList = value;
     this.searchData(true);
+  }
+
+  filterChange(select: Array<any>, searchAddress: any) {
+    let arr: Array<any> = []
+    select.forEach(ele => {
+      arr.push("\'" + ele + "\'")
+    });
+    this.filterObject[searchAddress] = arr.join(',')
+    this.getInstanceListByGroupID(83)
   }
 
   checkAll(value: boolean): void {
@@ -303,43 +326,41 @@ export class HostserverMainComponent implements OnInit {
     // let isIp = false
     // this.hostServerKeyword.match(regex) ? isIp = true : isIp = false
     let url = ''
+    // const {status, isVirtual, depEnvironment} = this.filterObject
     if (moduleID === 83) {
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
-        + `&keyword=${this.hostServerKeyword}`
-        + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
+        + `&keyword=${this.hostServerKeyword}&advancedSearch=${JSON.stringify(this.advancedSearch)}`
+        + `&status=${this.filterObject['status']}&isVirtual=${this.filterObject['isVirtual']}&depEnvironment=${this.filterObject['depEnvironment']}`
       this.loading = true;
     } else {
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.serverorder}&orderBy=${this.serverorderBy}`
-        + `&keyword=${this.hostServerKeyword}`
-        + `&advancedSearch=${JSON.stringify(this.advancedSearch)}`
+        + `&keyword=${this.hostServerKeyword}&advancedSearch=${JSON.stringify(this.advancedSearch)}`
+        + ``
       this.serverloading = true
     }
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         if (moduleID === 83) {
-          this.loading = false;
           this.hostServerDataListAll = data.data.resultSet
           this.hostServerDataListAll.forEach(item => {
             item.checked = false
           });
           this.total = data.data.resultCount
         } else {
-          this.serverloading = false
           this.serverDataListAll = data.data.resultSet
           this.serverDataListAll.forEach(item => {
-            // let arr: Array<any> = []
-            // item['云集群'].forEach((ele: Object) => {
-            //   arr.push(ele["名称"])
-            // });
-            // item['云集群'] = arr.join(',')
             item.checked = false
           });
           this.servertotal = data.data.resultCount
         }
         this.searchData(true)
+      } else {
+        toastr["warning"](data['message']);
       }
+      moduleID === 83 ? this.loading = false : this.serverloading = false
+     
     })
   }
   /**
@@ -369,8 +390,8 @@ export class HostserverMainComponent implements OnInit {
     this.getRecord()
     // 获取运维负责人 所属应用系统id信息
     if (this.activehost) {
-      this.getAttributesOption(2553)
-      this.getAttributesOption(2630)
+      this.getAttributesOption(2553, false)
+      this.getAttributesOption(2630, false)
       await this.getAttributesReference(2572, '')
       await this.getAttributesReference(3152, '')
       let maintainObj = this.controlArray[3].lists.find((item: Object) => {
@@ -392,7 +413,7 @@ export class HostserverMainComponent implements OnInit {
       })
       this.title = '主机详情'
     } else {
-      this.getAttributesOption(204)
+      this.getAttributesOption(204, false)
       this.validateServerForm.patchValue({
         '标签': val['标签'], '品牌': val['品牌'], '产品序列号': val['产品序列号'],
         '机柜编号': val['机柜编号'], '所在机柜内部坐标': val['所在机柜内部坐标'], 'U数': val['U数']
@@ -444,20 +465,29 @@ export class HostserverMainComponent implements OnInit {
    * attributesID=204 主机品牌列表
    * 
    */
-  getAttributesOption(val: Number): void {
+  getAttributesOption(val: Number, isFilter: Boolean): void {
     let url = `moduleAttributes/getAttributesOption.do?attributesID=${val}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         let listArr: Array<any> = []
         data.data[0].Value.split(',').forEach((ele: string) => {
-          listArr.push({
-            label: ele,
-            value: ele.toUpperCase()
-          })
+          if (isFilter) {
+            listArr.push({
+              text: ele,
+              value: ele
+            })
+          } else {
+            listArr.push({
+              label: ele,
+              value: ele.toUpperCase()
+            })
+          }
         });
-        if (val === 2553) this.controlArray[1].lists = listArr
-        if (val === 2630) this.controlArray[2].lists = listArr
-        if (val === 204) this.controlServerArray[1].lists = listArr
+        if (val === 2553 && isFilter) this.filtersOfStatus = listArr
+        if (val === 2630 && isFilter) this.filtersOfDeployEnv = listArr
+        if (val === 2553 && !isFilter) this.controlArray[1].lists = listArr
+        if (val === 2630 && !isFilter) this.controlArray[2].lists = listArr
+        if (val === 204 && !isFilter) this.controlServerArray[1].lists = listArr
       }
     });
   }
@@ -626,8 +656,8 @@ export class HostserverMainComponent implements OnInit {
     this.getHostFieldWithNotAutofind()
 
     this.validateForm.reset();
-    this.getAttributesOption(2553)
-    this.getAttributesOption(2630)
+    this.getAttributesOption(2553, false)
+    this.getAttributesOption(2630, false)
     await this.getAttributesReference(2572, '')
     await this.getAttributesReference(3152, '')
     this.showLayer(this.modalList)

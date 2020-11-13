@@ -39,10 +39,10 @@
                 [nzIndeterminate]="indeterminate1" (nzCheckedChange)="checkAll($event, 1)"></th>
               <th nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">名称</th>
               <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">ip</th>
-              <th nzShowSort nzWidth="100px" nzSortKey="状态">状态</th>
-              <th nzShowSort nzWidth="100px" nzSortKey="是否为虚拟机">是否虚拟机</th>
+              <th nzShowSort nzWidth="100px" nzSortKey="状态" nzShowFilter [nzFilters]="filtersOfStatus" (nzFilterChange)="filterChange($event,'status')">状态</th>
+              <th nzShowSort nzWidth="100px" nzSortKey="是否为虚拟机" nzShowFilter [nzFilters]="filtersOfVirtualMachine" (nzFilterChange)="filterChange($event,'isVirtual')">是否虚拟机</th>
               <th nzShowSort nzWidth="100px" nzSortKey="所属应用系统">所属应用系统</th>
-              <th nzShowSort nzWidth="200px" nzSortKey="部署环境">部署环境</th>
+              <th nzShowSort nzWidth="200px" nzSortKey="部署环境" nzShowFilter [nzFilters]="filtersOfDeployEnv" (nzFilterChange)="filterChange($event,'depEnvironment')">部署环境</th>
               <th nzShowSort nzWidth="100px" nzSortKey="运维负责人">运维负责人</th>
               <th nzShowSort nzWidth="100px" nzSortKey="操作系统类型">操作系统类型</th>
               <th nzShowSort nzWidth="300px" nzSortKey="操作系统版本">操作系统版本</th>
