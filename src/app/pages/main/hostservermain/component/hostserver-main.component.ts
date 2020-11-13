@@ -309,15 +309,25 @@ export class HostserverMainComponent implements OnInit {
     this.serverpageIndex = 1;
     this.selectedIDs.splice(0)
     this.selectedDatas.splice(0)
-    this.initTableDataAll()
-  }
-  initTableDataAll() {
-    if (this.activehost) {
-      this.hostServerDataListAll.forEach(item => item.checked = false);
-    } else {
-      this.serverDataListAll.forEach(item => item.checked = false);
+    this.filterObject = {
+      status: '',
+      isVirtual: '',
+      depEnvironment: ''
     }
+    if(this.activehost) {
+      this.getInstanceListByGroupID(83)
+    } else {
+      this.getInstanceListByGroupID(82)
+    }
+    // this.initTableDataAll()
   }
+  // initTableDataAll() {
+  //   if (this.activehost) {
+  //     this.hostServerDataListAll.forEach(item => item.checked = false);
+  //   } else {
+  //     this.serverDataListAll.forEach(item => item.checked = false);
+  //   }
+  // }
   /**
    * 根据模型id与维护组id获取实例
    */
