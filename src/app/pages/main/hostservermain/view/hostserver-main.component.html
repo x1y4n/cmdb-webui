@@ -78,8 +78,8 @@
             <tr>
               <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked2"
                 [nzIndeterminate]="indeterminate2" (nzCheckedChange)="checkAll($event, 2)"></th>
-              <th nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="ip">ip</th>
-              <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="产品序列号">产品序列号</th>
+              <th nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">名称</th>
+              <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">ip</th>
               <th *ngFor="let column of serverColumn" nzShowSort style="min-width: 168px" nzLeft="360px"
                 [nzSortKey]="column">
                 {{column}}</th>
@@ -89,12 +89,25 @@
             <tr *ngFor="let data of ajaxTable.data" (dblclick)='showDetail(data)'>
               <td nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked"
                 (nzCheckedChange)="refreshStatus($event)"></td>
-              <td nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="ip">{{data['ip']}}</td>
-              <td nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="产品序列号">{{data['产品序列号']}}</td>
+              <td nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">{{data['名称']}}</td>
+              <td nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">{{data['ip']}}</td>
               <td *ngFor="let column of serverColumn" style="min-width: 168px" nzLeft="360px">{{data[column]}}</td>
             </tr>
           </tbody>
         </nz-table>
+      </div>
+    </div>
+    <div class="container" *ngIf="exportLoading">
+      <div class="mask-screen"></div>
+      <div class="box">
+        <p class="export-title">正在导出，请稍等......</p>
+        <ul class="loading-far">
+          <li class="circle-loading"></li>
+          <li class="circle-loading"></li>
+          <li class="circle-loading"></li>
+          <li class="circle-loading"></li>
+          <li class="circle-loading"></li>
+        </ul>
       </div>
     </div>
     <!--主机弹框展示row细节-->
@@ -118,7 +131,7 @@
               <div [hidden]='newModInsFlag!=1' style=" height: 93%;overflow-y: auto;width: 100% ">
                 <form *ngIf="activehost" nz-form [formGroup]="validateForm" class="ant-advanced-search-form"
                   style="background-color: #ffffff;border:0;padding-bottom: 12px;height: 100%">
-                  <button nz-button nzType="primary" style="margin-bottom: 16px;" (click)="editAttrInfo()">编辑</button>
+                  <button nz-button nzType="primary" style="margin-bottom: 16px;" (click)="editAttrInfo()" [disabled]='!hasAutoFindHostField'>编辑</button>
                   <div id="scrollTop" style="width:100%;">
                     <div nz-row style="border-bottom: 1px solid #f0f2f5;min-width: 950px;">
                       <div nz-col [nzSpan]="8" *ngFor="let control of controlArray let controlIndex=index">
@@ -177,14 +190,14 @@
                   </div>
                 </form>
               </div>
-              <!--基础属性-->
+              <!--关系信息-->
               <div [hidden]='newModInsFlag!=2'
                 style=" height: 93%;overflow-y: auto;width: 100%; padding: 24px;background: #fff ">
                 <div *ngFor='let info of modal.allRelaGroup'>
                   <div>
                     {{modal.editModuleIns}}
                   </div>
-                  <sel-table [data]='info' [isRelationShipEditable]=true [selectedInstanceID]="modal['ID']"></sel-table>
+                  <sel-table [data]='info' [isRelationShipEditable]=false [selectedInstanceID]="modal['ID']"></sel-table>
                 </div>
               </div>
               <!--变更记录-->

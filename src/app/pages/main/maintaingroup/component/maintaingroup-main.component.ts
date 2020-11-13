@@ -37,15 +37,14 @@ export class MaintaingroupMainComponent implements OnInit {
     { name: '成员', key: 'groupMemberIDs', lists: [], nzMode: 'multiple' },
   ];
   validateForm1: FormGroup
+  userName: String = this.CmdbService.getUserName()
   controlArrayEdit: any = [
     { name: '维护组名称', key: 'maintainGroupID', lists: [] },
     { name: '所属应用系统', key: 'label' },
-    { name: '管理员', key: 'groupManagerName' },
+    { name: '管理员', key: 'groupManagerID' },
     { name: '成员', key: 'groupMemberIDs', lists: [], nzMode: 'multiple' },
   ];
-  userName: String = ''
   allMaintainGroup: Array<any> = []
-  groupManagerID: Number = 0
   //页面的高度自适应
   pageHeight: number
   pageWeight: Number
@@ -66,12 +65,17 @@ export class MaintaingroupMainComponent implements OnInit {
     }
     this.validateForm1 = this.fb.group({});
     for (let i of this.controlArrayEdit) {
-      this.validateForm1.addControl(i.key, new FormControl());
+      if(i.key === 'groupManagerID') {
+        this.validateForm1.addControl(i.key, new FormControl());
+      } else {
+        this.validateForm1.addControl(i.key, new FormControl());
+      }
     }
-    this.userName = this.CmdbService.getUserName()
     if (this.userName !== 'cmdbadmin') {
       this.toggleMenu(false)
+      this.validateForm1.get('groupManagerID').disable()
     }
+    this.validateForm1.get('label').disable()
     this.getAttributesReference(3152, '')
     this.queryInstance()
     this.getAllUser('')
@@ -87,17 +91,15 @@ export class MaintaingroupMainComponent implements OnInit {
   }
   // 获取所属应用系统
   getAttributesReference(val: Number, keyword: String): void {
-    let url = `moduleAttributes/getAttributesReference2.do?attributesID=${val}&keyword=${keyword}`
+    let url = `moduleAttributes/getAttributesReference.do?attributesID=${val}&keyword=${keyword}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         let listArr: Array<any> = []
         if (val === 3152) {
-          let arr = data.data.slice(0, 20);
-          arr.forEach((ele: Object) => {
+          data.data.forEach((ele: Object) => {
             listArr.push({
               label: `${ele['Name']}`,
               value: ele['Name']
-              // value: ele['ID']
             })
           });
           this.controlArray[1].listsAll = listArr
@@ -142,6 +144,8 @@ export class MaintaingroupMainComponent implements OnInit {
         this.controlArray[3].lists = listArr
         this.controlArray[4].listsAll = listArr
         this.controlArray[4].lists = listArr
+        this.controlArrayEdit[2].listsAll = listArr
+        this.controlArrayEdit[2].lists = listArr
         this.controlArrayEdit[3].listsAll = listArr
         this.controlArrayEdit[3].lists = listArr
       }
@@ -210,10 +214,9 @@ export class MaintaingroupMainComponent implements OnInit {
         });
         this.validateForm1.patchValue({
           label: data.data.Label,
-          groupManagerName: data.data.GroupManagerName,
+          groupManagerID: data.data.GroupManagerID,
           groupMemberIDs: ids
         })
-        this.groupManagerID = data.data.GroupManagerID
       } else {
         toastr["warning"](data.message);
       }
@@ -236,7 +239,7 @@ export class MaintaingroupMainComponent implements OnInit {
     const { groupName, label, groupManagerID, organizationID, groupMemberIDs } = this.validateForm.value
     if(!this.checkName(groupName)) return toastr["warning"]('维护组名称不支持输入特殊字符');
     if (!groupName || !label || !groupManagerID || !organizationID || !groupManagerID) return toastr["warning"]('请输入完整信息');
-    let groupMember = groupMemberIDs.join(',')
+    let groupMember = groupMemberIDs && groupMemberIDs.join(',')
     let params = `groupName=${groupName}&label=${label}&groupManagerID=${groupManagerID}&organizationID=${organizationID}&groupMemberIDs=${groupMember}`
     this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe(data => {
       if (data.code == "000000") {
@@ -253,9 +256,10 @@ export class MaintaingroupMainComponent implements OnInit {
   saveValidateForm1(): void {
     // 修改维护组名称的时候 获取当前维护组详情 （所属应用系统id，名称  管理员id 名称）
     let url = `maintainGroup/newModifyMaintainGroup.do`
-    const { maintainGroupID, groupMemberIDs } = this.validateForm1.value
-    let groupMember = groupMemberIDs.join(',')
-    let params = `maintainGroupID=${maintainGroupID}&groupManagerID=${this.groupManagerID}&groupMemberIDs=${groupMember}`
+    const { maintainGroupID, groupManagerID, groupMemberIDs } = this.validateForm1.value
+    if(!maintainGroupID) return toastr["warning"]('请选择维护组');
+    let groupMember = groupMemberIDs && groupMemberIDs.join(',')
+    let params = `maintainGroupID=${maintainGroupID}&groupManagerID=${groupManagerID}&groupMemberIDs=${groupMember}`
     this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe(data => {
       if (data.code == "000000") {
         toastr["success"]("修改维护组成功", "提示：");

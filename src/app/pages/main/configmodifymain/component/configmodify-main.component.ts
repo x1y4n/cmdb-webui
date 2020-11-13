@@ -114,22 +114,40 @@ export class ConfigmodifyMainComponent implements OnInit {
     for (let i of this.controlSettingArray) {
       this.validateForm1.addControl(i.key, new FormControl());
     }
-    this.dateTime['endTime'] = this.formatDateTime(new Date())
-    this.dateTime['startTime'] = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
-    this.validateForm.patchValue({'时间范围': [this.dateTime['startTime'], this.dateTime['endTime']]})
-    this.searchAutoDiscoverHost()
+    this.initAutoForm()
     this.getNoticeFrequency()
+  }
+  // 获取当前用户下的 所有维护组
+  getMaintainGroup() {
+    this.loading = true
+    let url = `maintainGroupMember/getMaintainGroupByUser.do?`
+    let params = `isNoticeSetting=1&keyword=`
+    this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
+      if (data.code == '000000') {
+        if (data.data.length > 0) this.validateForm.patchValue({ 'maintainGroupName': data.data[0].groupName })
+      }
+    })
   }
   toggleMenu(val: Boolean) {
     this.isAutoDiscover = val
     if (!val) {
       this.getNoticeSetting()
+    } else {
+      this.initAutoForm()
     }
   }
-
+  // 初始化自动发现界面
+  initAutoForm(): void {
+    this.validateForm.reset()
+    this.dateTime['endTime'] = this.formatDateTime(new Date())
+    this.dateTime['startTime'] = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
+    this.getMaintainGroup()
+    this.validateForm.patchValue({ '时间范围': [this.dateTime['startTime'], this.dateTime['endTime']] })
+    this.searchAutoDiscoverHost()
+  }
   onChange(result: Array<any>): void {
-    if(!result || result.length === 0) {
-      this.dateTime['startTime'] =  ''
+    if (!result || result.length === 0) {
+      this.dateTime['startTime'] = ''
       this.dateTime['endTime'] = ''
     } else {
       this.dateTime['startTime'] = this.formatDateTime(result[0])
@@ -271,7 +289,7 @@ export class ConfigmodifyMainComponent implements OnInit {
   showLayer(row: any, val: Number) {
     const that = this
     setTimeout(() => {
-      if(val === 3) {
+      if (val === 3) {
         layer.open({
           type: 1,
           title: [`选择${that.title}`, 'text-align: left;font-size: 18px;font-weight: 600'],
@@ -352,7 +370,7 @@ export class ConfigmodifyMainComponent implements OnInit {
     let url = `noticeSetting/getNoticeSetting.do?`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
-        if(data.data === '当前用户未设置通知配置') return toastr["warning"](data.message);
+        if (data.data === '当前用户未设置通知配置') return toastr["warning"](data.message);
         let settingStr = data.data.match(/(?<=\{).*?(?=\})/g)
         let settingArr: Array<any>
         if (settingStr) settingArr = settingStr[0].split(', ')
