@@ -320,7 +320,7 @@ export class ConfigmodifyMainComponent implements OnInit {
           moveOut: true,
           offset: 'auto',
           zIndex: layer.zIndex,
-          btn: ['添加', '取消'],
+          btn: ['确认', '取消'],
           btnAlign: 'r',
           success: function (layero: any) {
             layer.setTop(layero);
@@ -509,7 +509,7 @@ export class ConfigmodifyMainComponent implements OnInit {
     }
     this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
       if (data.code == '000000') {
-        toastr["success"]("添加成功", "提示：");
+        toastr["success"]("更新成功", "提示：");
         layer.close(closeIndex);
         this.allChecked = false
         this.indeterminate = false
