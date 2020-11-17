@@ -191,13 +191,17 @@
                         <th>维护组名称</th>
                         <th>主机</th>
                         <th>服务器</th>
+                        <th>操作</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr *ngFor="let data of ajaxTable.data">
-                        <td>{{data.groupName}}</td>
+                        <td>{{data.GroupName}}</td>
                         <td>{{data.hostName}}</td>
                         <td>{{data.serverName}}</td>
+                        <td>
+                          <a (click)="toRemoveNoticeInstanceOrMaintain(data)">移除</a>
+                        </td>
                       </tr>
                     </tbody>
                   </nz-table>
