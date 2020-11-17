@@ -295,9 +295,29 @@ export class HostserverMainComponent implements OnInit {
     })
   }
   maintainGroupChange() {
-    this.initData()
+    this.hostServerKeyword = '';
+    this.allChecked1 = false;
+    this.indeterminate1 = false;
+    this.allChecked2 = false;
+    this.indeterminate2 = false
+    this.pageIndex = 1;
+    this.serverpageIndex = 1;
+    this.selectedIDs.splice(0)
+    this.selectedDatas.splice(0)
+    this.resetFilters()
     this.getInstanceListByGroupID(83)
     this.getInstanceListByGroupID(82)
+  }
+  // 重置筛选数据
+  resetFilters() {
+    this.filtersOfStatus = [...this.filtersOfStatus]
+    this.filtersOfVirtualMachine = [...this.filtersOfVirtualMachine]
+    this.filtersOfDeployEnv = [...this.filtersOfDeployEnv]
+    this.filterObject = {
+      status: '',
+      isVirtual: '',
+      depEnvironment: ''
+    }
   }
   initData() {
     this.hostServerKeyword = '';
@@ -319,15 +339,7 @@ export class HostserverMainComponent implements OnInit {
     } else {
       this.getInstanceListByGroupID(82)
     }
-    // this.initTableDataAll()
   }
-  // initTableDataAll() {
-  //   if (this.activehost) {
-  //     this.hostServerDataListAll.forEach(item => item.checked = false);
-  //   } else {
-  //     this.serverDataListAll.forEach(item => item.checked = false);
-  //   }
-  // }
   /**
    * 根据模型id与维护组id获取实例
    */
@@ -397,6 +409,7 @@ export class HostserverMainComponent implements OnInit {
       this.getRelationshipedInstance(model, modelIndex)
     })
     this.validateFormServer.patchValue({ 'dateTime': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()] })
+    this.onTimeChange([new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()])
     this.getRecord()
     // 获取运维负责人 所属应用系统id信息
     if (this.activehost) {
@@ -583,10 +596,17 @@ export class HostserverMainComponent implements OnInit {
     this.modalList.forEach(modal => {
       batchModifyInstanceIDs.push(modal.ModuleInstanceID)
     })
+    let editKeys = Object.keys(this.validateForm.value)
+    let batchModifyInstanceField = {}
+    editKeys.forEach(item => {
+      if(this.validateForm.value[item]) {
+        batchModifyInstanceField[item] = this.validateForm.value[item]
+      }
+    })
     let params = {
       moduleID: this.activehost ? 83 : 82,
       batchModifyInstanceIDs: batchModifyInstanceIDs,
-      batchModifyInstanceField: this.validateForm.value,
+      batchModifyInstanceField: batchModifyInstanceField,
       modifyInstances: modifyInstances,
     }
     let that = this
@@ -662,6 +682,8 @@ export class HostserverMainComponent implements OnInit {
         layer.setTop(layero);
       },
     });
+    // 重置当前弹框
+    this.newModInsFlag = 1
     this.hostIDs = this.selectedIDs
     this.getHostFieldWithNotAutofind()
 
@@ -821,16 +843,39 @@ export class HostserverMainComponent implements OnInit {
     let url = `warehouse/getRecord.do?moduleID=${this.activehost ? 83 : 82}&instanceID=${this.ModuleInstanceID}&startTime=${this.startTime}&endTime=${this.endTime}&username=${username}&type=${typeValue}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
-        this.modifiedListAll = data.data
-        this.modifiedListAll.forEach((ele: object) => {
-          ele['info'] = ele['description'] && ele['description'].match(/(?<=\[).*?(?=\])/g) || []
+        this.modifiedListAll.splice(0)
+        data.data.forEach((item: any) => {
+          item['info'] = item['description'] && item['description'].match(/(?<=\[).*?(?=\])/g) || []
           // 判断变更类型
           const arr = ['新增', '修改', '删除']
-          arr.forEach(item => {
-            if (ele['content'].indexOf(item) !== -1) {
-              ele['attr'] = item
+          arr.forEach(ele => {
+            if (item['content'].indexOf(ele) !== -1) {
+              item['attr'] = ele
             }
           })
+          if (item.description == null) {
+            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "), item.content.length), 'time': item.time,'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
+            this.modifiedListAll.push(T)
+          } else {
+            var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
+            if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
+              const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time,'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
+              this.modifiedListAll.push(L)
+            } else {
+              if (item.description.indexOf('[') != -1) {
+                for (let temp of item.description.split('，')) {
+                  if (temp.length > 0) {
+                    temp = temp + '，'
+                    const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time,'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
+                    this.modifiedListAll.push(T)
+                  }
+                }
+              } else {
+                const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time,'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
+                this.modifiedListAll.push(T)
+              }
+            }
+          }
         });
         this.modifiedtotal = this.modifiedListAll.length
         this.initModifiedData()

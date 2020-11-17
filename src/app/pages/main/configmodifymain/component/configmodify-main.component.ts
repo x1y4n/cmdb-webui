@@ -320,7 +320,7 @@ export class ConfigmodifyMainComponent implements OnInit {
           moveOut: true,
           offset: 'auto',
           zIndex: layer.zIndex,
-          btn: ['添加', '取消'],
+          btn: ['确认', '取消'],
           btnAlign: 'r',
           success: function (layero: any) {
             layer.setTop(layero);
@@ -342,6 +342,60 @@ export class ConfigmodifyMainComponent implements OnInit {
         });
       }
     }, 500);
+  }
+  // 获取已添加配置数据信息
+  getNoticeInstances(): void {
+    let url = `noticeSetting/getNoticeInstanceAndMaintain.do?noticeSettingID=${this.noticeSettingID}&keyword=${this.keyword}`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        let idArr: Array<any> = []
+        if(this.maintainval === 0) {
+          // 处理维护组已选中数据回显逻辑
+          data.data.noticeMaintain.forEach((item: Object) => {
+            idArr.push(item['MaintainGroupID'])
+          });
+          this.selectTableListAll.forEach((item, index) => {
+            if(idArr.indexOf(item['maintainGroupID']) !== -1) {
+              item.checked = true
+              let selectDataIndex = Math.floor(index / this.pageSize)
+              if(!this.selectedDatas[selectDataIndex]) this.selectedDatas[selectDataIndex] = []
+              this.selectedDatas[selectDataIndex].push(item['maintainGroupID'])
+            }
+          })
+        } else if (this.maintainval === 1) {
+          // 处理主机已选中数据回显逻辑
+          data.data.noticeInstance.forEach((item: Object) => {
+            if (item['ModuleID'] === 83) idArr.push(item['InstanceID'])
+          });
+          this.selectTableListAll.forEach((item, index) => {
+            if(idArr.indexOf(item['ModuleInstanceID']) !== -1) {
+              item.checked = true
+              let selectDataIndex = Math.floor(index / this.pageSize)
+              if(!this.selectedDatas[selectDataIndex]) this.selectedDatas[selectDataIndex] = []
+              this.selectedDatas[selectDataIndex].push(item['ModuleInstanceID'])
+            }
+          })
+        } else if (this.maintainval === 2) {
+          // 处理服务器已选中数据回显逻辑
+          data.data.noticeInstance.forEach((item: Object) => {
+            if (item['ModuleID'] === 82) idArr.push(item['InstanceID'])
+          });
+          this.selectTableListAll.forEach((item, index) => {
+            if(idArr.indexOf(item['ModuleInstanceID']) !== -1) {
+              item.checked = true
+              let selectDataIndex = Math.floor(index / this.pageSize)
+              if(!this.selectedDatas[selectDataIndex]) this.selectedDatas[selectDataIndex] = []
+              this.selectedDatas[selectDataIndex].push(item['ModuleInstanceID'])
+            }
+          })
+        }
+        // 处理表格第一页数据半选中、全选逻辑
+        this.selectTableList = this.selectTableListAll.slice(this.pageSize * (this.pageNum - 1), this.pageSize * this.pageNum)
+        this.refreshData()
+      } else {
+        toastr["warning"](data.message);
+      }
+    })
   }
   addInstance(closeIndex: number): void {
     this.selectedIDs.splice(0)
@@ -421,19 +475,15 @@ export class ConfigmodifyMainComponent implements OnInit {
         this.noticeMaintain = data.data.noticeMaintain
         this.selectTableListAll.splice(0)
         this.noticeMaintain.forEach(item => {
-          this.selectTableListAll.push({
-            groupName: item.GroupName
-          })
+          this.selectTableListAll.push(item)
         })
         this.noticeInstance.forEach(item => {
           if (item.ModuleID === 83) {
-            this.selectTableListAll.push({
-              hostName: item.InstanceName
-            })
+            item.hostName = item.InstanceName,
+            this.selectTableListAll.push(item)
           } else {
-            this.selectTableListAll.push({
-              serverName: item.InstanceName
-            })
+            item.serverName = item.InstanceName,
+            this.selectTableListAll.push(item)
           }
         })
         this.total = this.selectTableListAll.length
@@ -448,7 +498,7 @@ export class ConfigmodifyMainComponent implements OnInit {
   // 添加当前用户配置项
   addNoticeInstanceOrMaintain(closeIndex: number): void {
     // maintainval  0 维护组； 1 主机；  2 选择服务器 
-    let url = `noticeSetting/addNoticeInstanceOrMaintain.do?noticeSettingID=${this.noticeSettingID}&`
+    let url = `noticeSetting/updateNoticeInstanceOrMaintain.do?noticeSettingID=${this.noticeSettingID}&`
     let params = ''
     if (this.maintainval === 0) {
       params = `maintainGroupIDs=${this.selectedIDs.join(',')}`
@@ -459,7 +509,7 @@ export class ConfigmodifyMainComponent implements OnInit {
     }
     this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
       if (data.code == '000000') {
-        toastr["success"]("添加成功", "提示：");
+        toastr["success"]("更新成功", "提示：");
         layer.close(closeIndex);
         this.allChecked = false
         this.indeterminate = false
@@ -481,6 +531,7 @@ export class ConfigmodifyMainComponent implements OnInit {
         this.selectTableListAll = data.data.resultSet
         this.loading = false
         this.initData(true)
+        this.getNoticeInstances()
       } else {
         toastr["warning"](data.message);
       }
@@ -498,6 +549,7 @@ export class ConfigmodifyMainComponent implements OnInit {
         this.total = this.selectTableListAll.length
         this.loading = false
         this.initData(true)
+        this.getNoticeInstances()
       } else {
         toastr["warning"](data.message);
       }
@@ -538,5 +590,19 @@ export class ConfigmodifyMainComponent implements OnInit {
   checkAll(value: boolean): void {
     this.selectTableList.forEach(data => data.checked = value);
     this.refreshData();
+  }
+  /**
+   * 移除当前维护组或实例
+   */
+  toRemoveNoticeInstanceOrMaintain(val: Object): void {
+    let url = `noticeSetting/deleteNoticeInstanceOrMaintain.do?`
+    let params = `noticeSettingID=${val['NoticeSettingID']}&maintainGroupIDs=${val['MaintainGroupID'] || ''}&hostIDs=${val['ModuleID'] === 83 ? val['InstanceID'] : ''}&pcIDs=${val['ModuleID'] === 82 ? val['InstanceID'] : ''}`
+    this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
+      if (data.code == '000000') {
+        this.getNoticeInstanceAndMaintain()
+      } else {
+        toastr["warning"](data.message);
+      }
+    })
   }
 }
