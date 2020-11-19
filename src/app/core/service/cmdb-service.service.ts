@@ -149,7 +149,6 @@ export class CmdbService {
     loginError(data: any) {
         let tempimg = new cookie().getCookieValue("img")
         let hireID = new cookie().getCookieValue("hireID")
-        console.log(data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登录！"}' || !tempimg || window.location.href.indexOf('login')<0)
         // if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登录！"}' || (!tempimg&&window.location.href.indexOf('login')<0)) {
         if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登录！"}' || ((!tempimg && !hireID)&&window.location.href.indexOf('login')<0)) {
             $('.modal-backdrop').remove();

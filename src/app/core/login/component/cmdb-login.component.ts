@@ -114,7 +114,6 @@ export class CmdbLoginComponent implements OnInit {
         url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&pwd=' + new Base64().encode(this.password)
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
-              console.log(data, 'login')
                 this.data = data["data"];
                 // new cookie().setCookie("roles", this.data["roles"], 30, "/");
                 new cookie().setCookie("userID", this.data["id"], 2*60, "/");
