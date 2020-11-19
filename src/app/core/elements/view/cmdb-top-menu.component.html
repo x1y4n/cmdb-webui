@@ -132,6 +132,7 @@
   </div>
 </div>
 <ng-template #totalTemplate>共 {{ total }} 条</ng-template>
+<ng-template #totalTemplate1>共 {{ total1 }} 条</ng-template>
 <ng-template #totalTemplate2>共 {{ total2 }} 条</ng-template>
 <!--更多待认领模态框-->
 <nz-modal [nzBodyStyle]="{ padding: 24 }" [(nzVisible)]="isTransferVisible" nzWidth="1300" [nzTitle]="modalTitle"
@@ -151,6 +152,14 @@
         取消
       </button>
     </div>
+    <div *ngIf="selectModalType == 1" style="overflow: auto">
+      <button nz-button nzType="primary" style="float:left" (click)="setMaintainGroupHost(3)">
+        认领
+      </button>
+      <button nz-button nzType="default" style="float:left" (click)="setMaintainGroupHost(4)">
+        拒绝
+      </button>
+    </div>
   </ng-template>
   <ng-template #modalContent>
     <nz-tabset [nzType]="'card'" [(nzSelectedIndex)]="selectModalType">
@@ -163,43 +172,75 @@
             <tr>
               <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="_allChecked" [nzIndeterminate]="_indeterminate"
                 (nzCheckedChange)="_checkAll($event)"></th>
-              <th nzWidth="150px" nzShowSort nzSortKey="名称">
-                名称
-              </th>
-              <th nzWidth="250px" nzShowSort nzSortKey="ip">ip</th>
-              <th nzWidth="150px" nzShowSort nzSortKey="功能类型">功能类型</th>
-              <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th>
+              <th nzWidth="150px" nzShowSort nzSortKey="ip">ip</th>
+              <th nzWidth="250px" nzShowSort nzSortKey="名称">
+                主机名
+              </th> 
+              <th nzWidth="150px" nzShowSort nzSortKey="来源">
+                推送来源
+              </th> 
+              <!-- <th nzWidth="150px" nzShowSort nzSortKey="功能类型">功能类型</th>
+              <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th> -->
               <!-- <th nzWidth="200px" nzShowSort nzSortKey="CPU">CPU</th> -->
-              <th nzWidth="250px" nzShowSort nzSortKey="是否为虚拟机">
+              <!-- <th nzWidth="250px" nzShowSort nzSortKey="是否为虚拟机">
                 是否为虚拟机
-              </th>
+              </th> -->
               <!-- <th nzWidth="150px" nzShowSort nzSortKey="本地磁盘">本地磁盘</th>
             <th nzWidth="150px" nzShowSort nzSortKey="审计状态">审计状态</th>
             <th nzWidth="150px" nzShowSort nzSortKey="审计负责人">审计负责人</th> -->
-              <th nzWidth="150px" nzShowSort nzSortKey="运维负责人">运维负责人</th>
+              <!-- <th nzWidth="150px" nzShowSort nzSortKey="运维负责人">运维负责人</th> -->
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let data of nzTable.data">
               <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)"></td>
-              <td>{{ data["名称"] }}</td>
               <td>{{ data["ip"] }}</td>
+              <td>{{ data["名称"] }}</td>
+              <td>{{ data["来源"] }}</td>
               <!-- <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td> -->
-              <td>{{ data["功能类型"] }}</td>
+              <!-- <td>{{ data["功能类型"] }}</td>
               <td>
                 <span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle"
                     [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i>
                   {{ data['状态'] }}</span>
-              </td>
+              </td> -->
               <!-- <td>{{ data["CPU"] }}</td> -->
-              <td>{{ data["是否为虚拟机"] }}</td>
+              <!-- <td>{{ data["是否为虚拟机"] }}</td> -->
               <!-- <td>{{ data["本地磁盘"] }}</td>
             <td>{{ data["审计状态"] }}</td>
             <td>{{ data["审计负责人"] }}</td> -->
-              <td>{{ data["运维负责人"] }}</td>
+              <!-- <td>{{ data["运维负责人"] }}</td> -->
             </tr>
           </tbody>
         </nz-table>
+      </nz-tab>
+      <nz-tab nzTitle="移交待确认">
+        <nz-table #nzTable1 nzShowSizeChanger [nzShowTotal]="totalTemplate1" [nzData]="transferedListData"
+        [nzLoading]="transferedLoading" [(nzPageIndex)]="transferedPageIndex" [nzPageSize]="transferedPagesize" [nzScroll]="{ y: '350px' }"
+        (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="refreshStatus()"
+        (nzPageSizeChange)="refreshStatus()">
+        <thead (nzSortChange)="sort($event)" nzSingleSort>
+          <tr>
+            <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="transferedAllChecked" [nzIndeterminate]="transferedIndeterminate"
+              (nzCheckedChange)="transferedCheckAll($event)"></th>
+            <th nzWidth="150px" nzShowSort nzSortKey="ip">ip</th>
+            <th nzWidth="250px" nzShowSort nzSortKey="hostName">
+              主机名
+            </th> 
+            <th nzWidth="150px" nzShowSort nzSortKey="committer">
+              推送来源
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTable1.data">
+            <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="transferedRefreshStatus($event)"></td>
+            <td>{{ data["ip"] }}</td>
+            <td>{{ data["hostName"]}}</td>
+            <td>{{ data["committer"]}}移交</td>
+          </tr>
+        </tbody>
+      </nz-table>
       </nz-tab>
       <nz-tab nzTitle="主机配置变更">
         <nz-collapse style="height:500px;overflow-y: scroll;margin-bottom: 20px;">
@@ -394,6 +435,7 @@
     </div>
   </ng-template>
 </nz-modal>
+
 
 <!--修改密码模态框-->
 <div class="modal fade" id="responsive1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">

@@ -322,6 +322,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                             new cookie().setCookie("password", data.data["password"], 2*60, "/");
                             new cookie().setCookie("img", data.data["imagePath"], 2*60, "/");
                             new cookie().setCookie("trueName", data.data["username"], 2*60, "/");
+                            new cookie().setCookie("hireID", data.data["hireID"], 2*60, "/");
                             this.CmdbService.setUser(Math.random().toString())
                         }
                     });

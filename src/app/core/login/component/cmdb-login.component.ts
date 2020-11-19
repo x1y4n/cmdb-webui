@@ -121,6 +121,7 @@ export class CmdbLoginComponent implements OnInit {
                 new cookie().setCookie("password", this.data["password"], 2*60, "/");
                 new cookie().setCookie("img", this.data["imagePath"], 2*60, "/");
                 new cookie().setCookie("trueName", this.data["username"], 2*60, "/");
+                new cookie().setCookie("hireID", this.data["hireID"], 2*60, "/");
                 //获取是否为管理员身份 存进cookies                
                 let url = 'maintainGroup/checkAdmin.do'
                 this.service.getDataByFullUrl(url).subscribe(data => {
