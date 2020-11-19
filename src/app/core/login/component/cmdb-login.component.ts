@@ -114,6 +114,7 @@ export class CmdbLoginComponent implements OnInit {
         url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&pwd=' + new Base64().encode(this.password)
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
+              console.log(data, 'login')
                 this.data = data["data"];
                 // new cookie().setCookie("roles", this.data["roles"], 30, "/");
                 new cookie().setCookie("userID", this.data["id"], 2*60, "/");
@@ -121,6 +122,7 @@ export class CmdbLoginComponent implements OnInit {
                 new cookie().setCookie("password", this.data["password"], 2*60, "/");
                 new cookie().setCookie("img", this.data["imagePath"], 2*60, "/");
                 new cookie().setCookie("trueName", this.data["username"], 2*60, "/");
+                new cookie().setCookie("hireID", this.data["hireID"], 2*60, "/");
                 //获取是否为管理员身份 存进cookies                
                 let url = 'maintainGroup/checkAdmin.do'
                 this.service.getDataByFullUrl(url).subscribe(data => {

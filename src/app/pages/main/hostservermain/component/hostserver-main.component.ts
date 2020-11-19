@@ -116,6 +116,7 @@ export class HostserverMainComponent implements OnInit {
   removeHostOrServer: Boolean = false
   hostserverTitle: String = ''
   removerUserList: Array<any> = []
+  removerUserListAll: Array<any> = []
   removerUserId: number = 0
   layerIndex: number = -1
   exportLoading: Boolean = false
@@ -609,28 +610,16 @@ export class HostserverMainComponent implements OnInit {
       batchModifyInstanceField: batchModifyInstanceField,
       modifyInstances: modifyInstances,
     }
-    let that = this
-    $.ajax({
-      type: "POST",
-      url: config.webServer + url,
-      dataType: "json",
-      contentType: "application/json",
-      xhrFields: { withCredentials: true },
-      data: JSON.stringify(params),
-      success: function (data: object) {
-        if (data['code'] == "000000") {
-          toastr["success"]("编辑成功", "提示：");
-          that.isEditAttrInfo = false
-          that.getInstanceListByGroupID(83)
-          layer.close(that.layerIndex);
-        } else {
-          toastr["warning"](data['message']);
-        }
-      },
-      error: function (data: object) {
-        //
+    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+      if (data["code"] == "000000") {
+        toastr["success"]("编辑成功", "提示：");
+        this.isEditAttrInfo = false
+        this.getInstanceListByGroupID(83)
+        layer.close(this.layerIndex);
+      } else {
+        toastr["warning"](data['message']);
       }
-    })
+    });
   }
   cancelEditAttrInfo(): void {
     this.isEditAttrInfo = false
@@ -731,17 +720,34 @@ export class HostserverMainComponent implements OnInit {
       });
     }, 500);
   }
-  // 获取所有用户  管理员 成员
+  // 获取移交维护组管理员
   getAllUser(keyword: String): void {
-    let url = `user/getAllUser.do?keyword=${keyword}`
+    let url = `moduleAttributes/getAttributesReference.do?attributesID=2572&keyword=${keyword}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
-        this.removerUserList = data.data
+        this.removerUserListAll = data.data
+        this.initReceiverData(keyword)
       }
     });
   }
-  removerUserChange(val: any) {
-
+  // 只展示前二十条数据
+  initReceiverData(keyword: String) {
+    let filterData = [...this.removerUserListAll]
+    filterData = filterData.filter(item => {
+      return item.Name.indexOf(keyword) !== -1
+    })
+    this.removerUserList = filterData.slice(0,20)
+  }
+  removerUserChange() {
+    // let receiverObj = this.removerUserList.find(item => {
+    //   return item.ID === this.removerUserId
+    // }) || {}
+    // this.receiver = {
+    //   id: receiverObj.ID,
+    //   gonghao: receiverObj['工号'],
+    //   name: receiverObj.Name,
+    //   dept: receiverObj['部门']
+    // }
   }
   /**
    * 移交主机
@@ -785,12 +791,50 @@ export class HostserverMainComponent implements OnInit {
 
   }
   toRemove(closeIndex: number) {
-    let url = ''
     if (this.title == '移交') {
-      url = `maintainGroup/transferHost.do`
+      this.toTransferHost(closeIndex)
     } else {
-      url = `maintainGroup/offServerFromCabinet.do`
+      this.toOffServerFromCabinet(closeIndex)
     }
+  }
+  // 移交主机
+  toTransferHost(closeIndex: number) {
+    let url = `maintainGroup/transferHost.do`
+    let receiverObj = this.removerUserList.find(item => {
+      return item.ID === this.removerUserId
+    }) || {}
+    let receiver = {
+      id: receiverObj.ID,
+      gonghao: receiverObj['工号'],
+      name: receiverObj.Name,
+      dept: receiverObj['部门']
+    }
+    let hosts: Array<any> = []
+    this.selectedDatas.forEach(item => {
+      hosts.push(...item)
+    })
+    hosts = hosts.map((item: any) => {
+      return {
+        instanceID: item.InstanceID,
+        hostId: item.ModuleInstanceID,
+        hostName: item['名称'],
+        IP: item.ip
+      }
+    })
+    let params = {receiver, hosts}
+    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+      if (data['code'] == "000000") {
+        toastr["success"]("移交成功", "提示：");
+        layer.close(closeIndex);
+        this.getInstanceListByGroupID(83)
+      } else {
+        toastr["warning"](data['message']);
+      }
+    });
+  }
+  // 下架服务器
+  toOffServerFromCabinet(closeIndex: number) {
+    let url = `maintainGroup/offServerFromCabinet.do`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         layer.close(closeIndex);

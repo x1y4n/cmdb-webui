@@ -134,12 +134,24 @@ export class CmdbService {
             }
         }
     }
+    getHireId() {
+      let arrCookie = document.cookie.split("; ")
+      for (let i in arrCookie) {
+          let arr = arrCookie[i].split('=')
+          if (arr[0] == 'hireID') {
+              return arr[1]
+          }
+      }
+  }
 
 
     //登录过期跳转
     loginError(data: any) {
         let tempimg = new cookie().getCookieValue("img")
-        if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登录！"}' || (!tempimg&&window.location.href.indexOf('login')<0)) {
+        let hireID = new cookie().getCookieValue("hireID")
+        console.log(data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登录！"}' || !tempimg || window.location.href.indexOf('login')<0)
+        // if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登录！"}' || (!tempimg&&window.location.href.indexOf('login')<0)) {
+        if (data._body == '{"code":"000110","data":null,"message":"会话已失效，请重新登录！"}' || ((!tempimg && !hireID)&&window.location.href.indexOf('login')<0)) {
             $('.modal-backdrop').remove();
             if (document.querySelector(".ui-loading")) {
                 $(".ui-loading").remove()
@@ -239,13 +251,13 @@ export class CmdbService {
      * @param url 
      * @param param 
      */
-    postDataByFullUrl(url: string, params?: any): Observable<any> {
+    postDataByFullUrl(url: string, params?: any, contentType?: string): Observable<any> {
         // this.getSessionID()
 
         var headers = new Headers();
-        headers.append("Content-Type", "application/x-www-form-urlencoded");
+        headers.append("Content-Type", contentType || "application/x-www-form-urlencoded");
         // headers.append("Cookie", 'JSESSIONID=' + this.session);
-        return this.http.post((config.webServer + encodeURI(url)), encodeURI(params), { headers: headers, withCredentials: true })
+        return this.http.post((config.webServer + encodeURI(url)), contentType ? params : encodeURI(params), { headers: headers, withCredentials: true })
             .map(response => this.loginError(response))
             .catch(this.handleError);
     }

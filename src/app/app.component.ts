@@ -51,20 +51,21 @@ export class AppComponent implements OnInit {
             return;
         }
         if (window.location.href.indexOf('?') > 0 && window.location.href.indexOf('&') > 0) {
-            let location: any = window.location.href.split('?')[1].split('&');
-            this.userName = location[0].split("=")[1];
-            this.flag = location[1].split("=")[1];
-
-            console.log(this.userName)
-            console.log(this.flag)
-
-            if (!this.flag) {
-                this.router.navigate(['/login'])
-            } else {
-                let url = "user/login.do";
-                url += "?username=" + this.userName + '&flag=' + this.flag
-                this.setlogin(url, 2);
-            }
+          // let location: any = window.location.href.split('?')[1].split('&');
+          // this.userName = location[0].split("=")[1];
+          // this.flag = location[1].split("=")[1]; 
+          let hashObj = this.getHashParameters()
+            // this.userName = location[0].split("=")[1];
+            // this.flag = location[1].split("=")[1];
+              // if (!this.flag) {
+              //     this.router.navigate(['/login'])
+              // } else {
+                new cookie().setCookie("hashObj", JSON.stringify(hashObj), 2 * 60, "/");
+                new cookie().setCookie("hireID", hashObj['hid'], 2 * 60, "/");
+                  let url = "user/login.do";
+                  url += "?username=xx&password=xx&pwd=xx&todoFlag="+ hashObj['todoFlag'] + '&hid=' + hashObj['hid']
+                  this.setlogin(url, 2);
+              // }
         } else {
             console.log('222')
             let rem = new cookie().getCookieValue("remember");
@@ -82,6 +83,25 @@ export class AppComponent implements OnInit {
 
         }
     }
+    // 获取hash值参数
+    getHashParameters() {
+      let hashValue = (window.location.hash || '').split('?')[1]
+      if(hashValue) {
+        var arr = hashValue.split('&')
+        console.log(arr)
+        var params = {}
+        for (var i = 0; i < arr.length; i++) {
+          var data = arr[i].split('=')
+          if (data.length === 2) {
+            params[data[0]] = data[1]
+          }
+        }
+        return params
+      } else {
+        return null
+      }
+    }
+
     setlogin(url: any, type: any) {
         this.service.getloginInfo(url).subscribe(data => {
             if (data["code"] == "000000") {
@@ -91,6 +111,7 @@ export class AppComponent implements OnInit {
                 new cookie().setCookie("password", d["password"], 2 * 60, "/");
                 new cookie().setCookie("img", d["imagePath"], 2 * 60, "/");
                 new cookie().setCookie("trueName", d["username"], 2 * 60, "/");
+                console.log(new cookie().getCookieValue("userID"))
                 //获取是否为管理员身份 存进cookies                
                 let url2 = 'maintainGroup/checkAdmin.do'
                 this.service.getDataByFullUrl(url2).subscribe(data => {
