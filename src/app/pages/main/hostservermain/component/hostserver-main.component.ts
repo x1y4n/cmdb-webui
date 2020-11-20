@@ -827,7 +827,7 @@ export class HostserverMainComponent implements OnInit {
     let params = {receiver, hosts}
     this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data['code'] == "000000") {
-        toastr["success"]("移交成功", "提示：");
+        toastr["success"]("移交已发起，等待接收人在OA-事务中心处理", "提示：");
         layer.close(closeIndex);
         this.getInstanceListByGroupID(83)
       } else {
