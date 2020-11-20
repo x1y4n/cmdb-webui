@@ -164,8 +164,8 @@
   <ng-template #modalContent>
     <nz-tabset [nzType]="'card'" [(nzSelectedIndex)]="selectModalType">
       <nz-tab nzTitle="待认领机器">
-        <nz-table #nzTable nzShowSizeChanger [nzShowTotal]="totalTemplate" [nzData]="listOfDisplayData"
-          [nzLoading]="loadingData" [nzPageSize]="10" [nzScroll]="{ y: '350px' }"
+        <nz-table #nzTable nzShowSizeChanger [nzShowTotal]="totalTemplate" [nzData]="displayData"
+          [nzLoading]="loadingData" [(nzPageIndex)]="_pageIndex" [nzPageSize]="_pagesize" [nzScroll]="{ y: '350px' }"
           (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="refreshStatus()"
           (nzPageSizeChange)="refreshStatus()">
           <thead (nzSortChange)="sort($event)" nzSingleSort>
