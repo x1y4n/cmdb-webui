@@ -141,7 +141,7 @@ export class AppComponent implements OnInit {
                                 let link = ['/norole'];
                                 this.router.navigate(link);
                             }else{
-                                let link = ['/main/maintain'];
+                                let link = ['/main/resource-main'];
                                 this.router.navigate(link);
                             }
                         }
