@@ -142,19 +142,17 @@ export class CmdbTopMenuComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.init()
     // 获取url参数 todoFlag  tab 判断是否需要打开移交待确认弹框
     // let hashObj = this.getHashParameters()
-    let hashObj = JSON.parse(new cookie().getCookieValue('hashObj'))
+    let hashObj = new cookie().getCookieValue('hashObj') 
+    hashObj = hashObj ? JSON.parse(hashObj) : ''
     if(hashObj && hashObj['todoFlag']) {
-      // 存储hireID
-      // new cookie().setCookie("hireID", hashObj['hid'], 2 * 60, "/");
-      this.transferNotConfirm(true)
       // 跳转至移交待确认tab页
       if(hashObj['tab'] === "confirmTransfer") this.selectModalType = 1
       // 自动弹出小铃铛弹框
       this.showModal()
     }
-    this.init()
   }
 
   // 初始化操作
@@ -319,16 +317,12 @@ export class CmdbTopMenuComponent implements OnInit {
       }
     });
   }
-  transferNotConfirm(hasCookies?: Boolean) {
+  transferNotConfirm() {
     this.transferedLoading = true
     let url = `warehouse/transferNotConfirm.do?hid=${this.CmdbService.getHireId()}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       this.transferedLoading = false
       if (data["code"] == "000000") {
-        if(hasCookies) {
-          // 设置cookie
-          console.log(data)
-        }
         data.data.hosts.forEach((item: Object) => {
            item['名称'] = item['hostName']
         })
@@ -518,6 +512,7 @@ export class CmdbTopMenuComponent implements OnInit {
   showModal() {
     // $('#shareModal').modal('show')
     this.isTransferVisible = true;
+    this.transferNotConfirm()
     this.getHostChangeList();
   }
 
