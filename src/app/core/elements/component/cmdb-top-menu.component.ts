@@ -985,6 +985,14 @@ export class CmdbTopMenuComponent implements OnInit {
   // 认领移交部分
   currentPageDataChange($event: Array<any>): void {
     // this.displayData = $event;
+    this.displayData = this.listOfDisplayData.slice(this._pagesize * (this._pageIndex - 1), this._pagesize * this._pageIndex)
+    this.refreshStatus()
+  }
+   // 认领移交部分
+  currentPageDataChange1($event: Array<any>): void {
+    // this.displayData = $event;
+    this.transferedListData = this.transferedListDataAll.slice(this.transferedPagesize * (this.transferedPageIndex - 1), this.transferedPagesize * this.transferedPageIndex)
+    this.transferedRefreshStatus()
   }
   refreshStatus(): void {
     if (this.listOfDisplayData.length === 0) {
