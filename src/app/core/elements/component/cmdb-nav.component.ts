@@ -19,6 +19,7 @@ declare let swal: any;
 export class CmdbNavComponent implements OnInit, AfterViewInit {
 
     userName: string;
+    getIsAdmin: string;
 
     //页面监听
     pageHeight: number
@@ -42,6 +43,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
 
     ngOnInit() {
         this.userName = this.CmdbService.getUserName()
+        this.getIsAdmin = this.CmdbService.getIsAdmin()
         console.log('this.userNAm' + this.userName)
 
         this.pageHeight = document.documentElement.clientHeight - 45
@@ -80,7 +82,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 name: '维护管理',
                 // icon:'fa fa-area-chart',
                 link: 'maintain',
-                show: true
+                show: this.getIsAdmin === '30'
             }, {
                 name: '消费管理',
                 // icon:'fa fa-area-chart',

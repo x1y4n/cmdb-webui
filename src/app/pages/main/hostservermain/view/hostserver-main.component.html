@@ -281,7 +281,7 @@
                 <nz-row style="margin-left: 24px;">
                   移交给：<nz-select style="width: 200px;" nzShowSearch nzServerSearch nzAllowClear [(ngModel)]="removerUserId"
                     (ngModelChange)='removerUserChange()' (nzOnSearch)="initReceiverData($event)">
-                    <nz-option *ngFor="let user of removerUserList" [nzValue]="user.ID" [nzLabel]="user.Name">
+                    <nz-option *ngFor="let user of removerUserList" [nzValue]="user.ID" [nzLabel]="user.label">
                     </nz-option>
                   </nz-select>
                 </nz-row>

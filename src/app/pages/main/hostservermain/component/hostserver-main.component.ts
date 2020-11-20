@@ -725,6 +725,9 @@ export class HostserverMainComponent implements OnInit {
     let url = `moduleAttributes/getAttributesReference.do?attributesID=2572&keyword=${keyword}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
+        data.data.forEach((item: Object) => {
+          item['label'] = `${item['Name']}|${item['工号']}|${item['部门']}`
+        });
         this.removerUserListAll = data.data
         this.initReceiverData(keyword)
       }

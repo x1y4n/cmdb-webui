@@ -234,7 +234,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
             if (data['code'] == '000000') {
                 this.data = data['data'];
                 this.data.splice(1, 0, this.CICodeData)
-                console.log("this.data:", this.data)
                 this.getOptionData();
             }
         })

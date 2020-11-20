@@ -109,9 +109,11 @@ export class CmdbTopMenuComponent implements OnInit {
   _allChecked = false;
   _dataSet: any = [];
   _indeterminate = false;
-  listOfDisplayData: any = [];
+  listOfDisplayData: Array<any> = [];
+  _pageIndex: number = 1;
+  _pagesize: number = 10;
   loadingData = false;
-  displayData: any = [];
+  displayData: Array<any> = [];
   selectedPerson: any = "";
   selectedGroup: any = "";
 
@@ -134,6 +136,7 @@ export class CmdbTopMenuComponent implements OnInit {
   transferedPagesize: number = 10
   transferedPageIndex: number = 1
   selectedTransferedDatas: Array<any> = []
+  total1: number;
   constructor(
     private router: Router,
     private CmdbService: CmdbService,
@@ -308,8 +311,10 @@ export class CmdbTopMenuComponent implements OnInit {
         //     this.pcDatas = data['data']['pc']['resultSet']
         // }
         // this.hostDatas = data['data']['host']['resultSet']
+        this._pageIndex = 1
         that._dataSet = data["data"]["host"]["resultSet"];
         that.listOfDisplayData = data["data"]["host"]["resultSet"];
+        this.displayData = this.listOfDisplayData.slice(this._pagesize * (this._pageIndex - 1), this._pagesize * this._pageIndex)
         that.loadingData = false;
         that._allChecked = false;
         that._indeterminate = false;
@@ -327,6 +332,7 @@ export class CmdbTopMenuComponent implements OnInit {
            item['名称'] = item['hostName']
         })
         this.transferedListDataAll = data.data.hosts
+        this.total1 = this.transferedListDataAll.length
         this.transferedPageIndex = 1
         this.transferedListData = this.transferedListDataAll.slice(this.transferedPagesize * (this.transferedPageIndex - 1), this.transferedPagesize * this.transferedPageIndex)
         this.transferedRefreshStatus()
@@ -352,12 +358,12 @@ export class CmdbTopMenuComponent implements OnInit {
     this.transferedIndeterminate = (!allChecked) && (!allUnChecked) || (!allChecked) && hasChecked
    
     // 获取选中的主机/服务器信息
-      this.selectedTransferedDatas[this.transferedPageIndex - 1] = []
-      this.transferedListData.forEach(data => {
-        if (data.checked) {
-          this.selectedTransferedDatas[this.transferedPageIndex - 1].push(data)
-        }
-      });
+    this.selectedTransferedDatas[this.transferedPageIndex - 1] = []
+    this.transferedListData.forEach(data => {
+      if (data.checked) {
+        this.selectedTransferedDatas[this.transferedPageIndex - 1].push(data)
+      }
+    });
     
   }
   //获取pc待认领
@@ -937,7 +943,7 @@ export class CmdbTopMenuComponent implements OnInit {
       let url = "warehouse/transfer.do"
       this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
         if (data["code"] == "000000") {
-          swal("移交成功", "", "success");
+          swal("移交已发起，等待接收人在OA-事务中心处理", "", "success");
           this.isResetVisible2 = false;
           this.uploadFlag.emit(Math.random());
           this.selectedList = [];
@@ -978,7 +984,7 @@ export class CmdbTopMenuComponent implements OnInit {
 
   // 认领移交部分
   currentPageDataChange($event: Array<any>): void {
-    this.displayData = $event;
+    // this.displayData = $event;
   }
   refreshStatus(): void {
     if (this.listOfDisplayData.length === 0) {
@@ -986,12 +992,14 @@ export class CmdbTopMenuComponent implements OnInit {
       this._indeterminate = false;
       return;
     }
-    const allChecked = this.displayData.every(
-      (value: any) => value.checked === true
-    );
-    const allUnChecked = this.displayData.every((value: any) => !value.checked);
+    let allChecked = false
+    let allUnChecked = false
+    let hasChecked = false
+    allChecked = this.listOfDisplayData.length > 0 && this.displayData.every(value => value.checked === true);
+    allUnChecked = this.displayData.every(value => !value.checked);
+    hasChecked = this.listOfDisplayData.some(value => value.checked === true)
     this._allChecked = allChecked;
-    this._indeterminate = !allChecked && !allUnChecked;
+    this._indeterminate = (!allChecked) && (!allUnChecked) || (!allChecked) && hasChecked
   }
   sortName: string | null = null;
   sortValue: string | null = null;
