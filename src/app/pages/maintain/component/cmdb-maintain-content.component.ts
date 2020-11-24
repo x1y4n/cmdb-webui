@@ -231,7 +231,11 @@ export class CmdbMaintainContentComponent implements OnInit {
       curthis.paramId = [];
       curthis.selectAll = 0;
       if (curthis.selected == 2) {
-        curthis.getGroupList(curthis.maintainGroupID);
+        if(curthis.isRevokeList) {
+          curthis.getGroupList(curthis.maintainGroupID);
+        } else {
+          curthis.getRevokeList()
+        }
       } else {
         curthis.getActiveList();
       }

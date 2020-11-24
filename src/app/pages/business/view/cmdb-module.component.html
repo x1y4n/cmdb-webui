@@ -1196,7 +1196,7 @@
     </div>
     <div style="text-align:right;padding-right:20px;padding-top:10px;">
 
-      <button type="submit" value="Submit" class="new-btn" (click)='saveInstance() '> 保存 </button>
+      <button type="submit" value="Submit" [class]="disabledSave ? 'disabled-btn' : 'new-btn'" [disabled]="disabledSave" (click)='saveInstance() '> 保存 </button>
       <button type="button" class="cancel-btn " (click)='cancelInstance() '> 退出 </button>
       <button *ngIf='title=="编辑"' type="submit" value="Submit" class="delete-btn " (click)='delInstance()'
         style="background-color:red;">
@@ -1499,6 +1499,7 @@
                                   *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
                                   <sel-table [data]='info' [selectedInstanceID]="modal.editModuleIns['instanceID']"
                                     [isRelationShipEditable]=true (insChange)='editInstance($event,0,2)'
+                                    [initId] = "info.ralationshipID" (initOver)="getInitData($event, modal)"
                                     (dataSubmit)='getRelaData($event,modal.modalId,info.attributesID) '></sel-table>
                                 </div>
                                 <!-- <div [id]="'showmore'+info.selectedModuleID" *ngIf='info.count > 20' style="width: 100%;
@@ -1542,7 +1543,7 @@
             </div>
 
             <div style="text-align:right;padding-right:20px;padding-top:10px;">
-              <button type="submit" value="Submit" class="new-btn" (click)='saveInstance(modal,modal.modalId) '
+              <button type="submit" value="Submit" [class]="disabledSave ? 'disabled-btn' : 'new-btn'" [disabled]="disabledSave" class="new-btn" (click)='saveInstance(modal,modal.modalId) '
                 style="width:4%;"> 保存 </button>
               <button type="button" class="cancel-btn " (click)='cancelInstance(modal,modal.modalId) '
                 style="width:4%;">

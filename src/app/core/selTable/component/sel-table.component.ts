@@ -22,6 +22,8 @@ export class SelTableComponent implements OnInit, OnChanges {
     dataSubmit = new EventEmitter()
     @Output()
     insChange = new EventEmitter()
+    @Output()
+    initOver = new EventEmitter()
 
     listShow: boolean = false
 
@@ -31,6 +33,8 @@ export class SelTableComponent implements OnInit, OnChanges {
     data: any = {}
     @Input()
     isRelationShipEditable: boolean
+    @Input()
+    initId: any
 
     //编辑状态下已经关联的实例
     selectData: Array<any> = []
@@ -52,8 +56,9 @@ export class SelTableComponent implements OnInit, OnChanges {
             return { 'max-width': '90px' }
         }
     }
-    ngOnInit() {
-        this.getAttrnameAsTh()
+    async ngOnInit() {
+      await this.getAttrnameAsTh()
+      this.initOver.emit(this.initId)
     }
 
     ngOnChanges() {
@@ -78,6 +83,7 @@ export class SelTableComponent implements OnInit, OnChanges {
 
     //获取当前模型的属性作为表头
     getAttrnameAsTh() {
+      return new Promise(resolve => {
         let url = 'moduleAttributes/getAttributesList.do?moduleID=' + this.data.ralationshipModuleID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
@@ -85,7 +91,9 @@ export class SelTableComponent implements OnInit, OnChanges {
                     this.allTh.push(th.attributesName)
                 }
             }
+            resolve()
         })
+      })
     }
 
     //选中列表中的数据
