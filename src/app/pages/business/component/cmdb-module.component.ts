@@ -394,7 +394,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     allRelaChecked = false;
     RelaIndeterminate = false;
     isDeletable: any = false
-
+    disabledSave: any = true
+    initIdList: any = []
     changeObject:any = {}
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
@@ -2195,6 +2196,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     getModuleRalationshipList(moduleid: any, isIP: any) {
+      return new Promise((resolve) => {
         this.checkRela = []
         this.allRelaChecked = false
         this.RelaIndeterminate = false
@@ -2214,8 +2216,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     }
 
                 }
+                resolve()
             })
         }
+      })
     }
 
     relationshipName() {
@@ -2917,7 +2921,6 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
     //保存新建模型CI
     saveInstance(info?: any, ind?: number) {
-        console.log('info', info);
         let curP = this.selectPage
         if (this.title == '新建') {
             ind = 0
@@ -3079,6 +3082,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             layer.close($('#NewOrEditModalInstance').parent().parent().attr('id').toString().substring(11, length));
             $('#NewOrEditModalInstance').css({ display: 'none' });
         }
+        this.initIdList = []
+        this.disabledSave = true
         let that = this;
         if (!ins.ID) {
             ins.ID = ins.private_id
@@ -3124,15 +3129,15 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
             that.clickedNum = i;
             that.insModule = ins.moduleID
             namet = ins.moduleName;
-            that.getModuleRalationshipList(ins.moduleID, false);
-            allRelaGroupt = await that.getAllRelaGroup(that.tabInfos);;
+            await that.getModuleRalationshipList(ins.moduleID, false);
+            allRelaGroupt = await that.getAllRelaGroup(that.tabInfos);
             datat = await that.showDateTest();
             mid = ins.moduleID;
             CICodet = ins.CICode;
         } else {
             namet = '';
             that.clickInsInfoID[ins.private_id] = ins.private_ralationshipModuleID
-            that.getModuleRalationshipList(ins.private_ralationshipModuleID, false);
+            await that.getModuleRalationshipList(ins.private_ralationshipModuleID, false);
             allRelaGroupt = await that.getAllRelaGroup(ins.private_ralationshipModuleID);
             datat = await that.getNextAttrData(ins.private_ralationshipModuleID);
             mid = ins.private_ralationshipModuleID;
@@ -3183,7 +3188,12 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         }, 1000);
 
     }
-
+    getInitData(data: any, modal: any) {
+      this.initIdList.push(data)
+      if(this.initIdList.length === modal.allInfo.length) {
+        this.disabledSave = false
+      }
+    }
 
     //删除CI
     delInstance(modal?: any) {

@@ -131,8 +131,8 @@
     </div>
   </div>
 </div>
-<ng-template #totalTemplate>共 {{ total }} 条</ng-template>
-<ng-template #totalTemplate1>共 {{ total1 }} 条</ng-template>
+<!-- <ng-template #totalTemplate>共 {{ total }} 条</ng-template>
+<ng-template #totalTemplate1>共 {{ total1 }} 条</ng-template> -->
 <ng-template #totalTemplate2>共 {{ total2 }} 条</ng-template>
 <!--更多待认领模态框-->
 <nz-modal [nzBodyStyle]="{ padding: 24 }" [(nzVisible)]="isTransferVisible" nzWidth="1300" [nzTitle]="modalTitle"
@@ -164,9 +164,9 @@
   <ng-template #modalContent>
     <nz-tabset [nzType]="'card'" [(nzSelectedIndex)]="selectModalType">
       <nz-tab nzTitle="待认领机器">
-        <nz-table #nzTable nzShowSizeChanger [nzShowTotal]="totalTemplate" [nzData]="displayData"
-          [nzLoading]="loadingData" [(nzPageIndex)]="_pageIndex" [nzPageSize]="_pagesize" [nzScroll]="{ y: '350px' }"
-          (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="refreshStatus()"
+        <nz-table #nzTable nzShowSizeChanger [nzTotal]="total" [nzFrontPagination]="false" [nzData]="displayData"
+          [nzLoading]="loadingData" [(nzPageIndex)]="_pageIndex" [(nzPageSize)]="_pagesize" [nzScroll]="{ y: '350px' }"
+          (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="currentPageDataChange()"
           (nzPageSizeChange)="refreshStatus()">
           <thead (nzSortChange)="sort($event)" nzSingleSort>
             <tr>
@@ -215,9 +215,9 @@
         </nz-table>
       </nz-tab>
       <nz-tab nzTitle="移交待确认">
-        <nz-table #nzTable1 nzShowSizeChanger [nzShowTotal]="totalTemplate1" [nzData]="transferedListData"
-        [nzLoading]="transferedLoading" [(nzPageIndex)]="transferedPageIndex" [nzPageSize]="transferedPagesize" [nzScroll]="{ y: '350px' }"
-        (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="refreshStatus()"
+        <nz-table #nzTable1 nzShowSizeChanger  [nzTotal]="total1" [nzFrontPagination]="false" [nzData]="transferedListData"
+        [nzLoading]="transferedLoading" [(nzPageIndex)]="transferedPageIndex" [(nzPageSize)]="transferedPagesize" [nzScroll]="{ y: '350px' }"
+        (nzCurrentPageDataChange)="currentPageDataChange1($event)"  (nzPageIndexChange)="currentPageDataChange1()"
         (nzPageSizeChange)="refreshStatus()">
         <thead (nzSortChange)="sort($event)" nzSingleSort>
           <tr>

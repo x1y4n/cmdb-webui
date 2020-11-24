@@ -132,6 +132,16 @@ a.new-btn {
     padding-top: 4px;
     margin-right: 4px;
 }
+/* 禁用按钮 */
+button.disabled-btn {
+  border: none;
+  border-radius: 2px !important;
+  height: 25px;
+  line-height: 25px;
+  background: #EBEEF5;
+  font-size: 12px!important;
+  color: #C0C4CC;
+}
 
 /* 各种编辑 编制关系*/
 
