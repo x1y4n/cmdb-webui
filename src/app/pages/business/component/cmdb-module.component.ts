@@ -2844,6 +2844,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
         this.selOptions = {}
         this.selRef = {}
         this.doFlag = Math.random()
+        this.disabledSave = false
 
         layer.open({
             type: 1,
