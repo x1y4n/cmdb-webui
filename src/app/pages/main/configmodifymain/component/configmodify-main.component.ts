@@ -119,13 +119,16 @@ export class ConfigmodifyMainComponent implements OnInit {
   }
   // 获取当前用户下的 所有维护组
   getMaintainGroup() {
-    this.loading = true
-    let url = `maintainGroupMember/getMaintainGroupByUser.do?`
-    let params = `isNoticeSetting=1&keyword=`
-    this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
-      if (data.code == '000000') {
-        if (data.data.length > 0) this.validateForm.patchValue({ 'maintainGroupName': data.data[0].groupName })
-      }
+    return new Promise(resolve => {
+      this.loading = true
+      let url = `maintainGroupMember/getMaintainGroupByUser.do?`
+      let params = `isNoticeSetting=1&keyword=`
+      this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
+        if (data.code == '000000') {
+          if (data.data.length > 0) this.validateForm.patchValue({ 'maintainGroupName': data.data[0].groupName })
+          resolve()
+        }
+      })
     })
   }
   toggleMenu(val: Boolean) {
@@ -137,12 +140,10 @@ export class ConfigmodifyMainComponent implements OnInit {
     }
   }
   // 初始化自动发现界面
-  initAutoForm(): void {
+  async initAutoForm() {
     this.validateForm.reset()
-    this.dateTime['endTime'] = this.formatDateTime(new Date())
-    this.dateTime['startTime'] = this.formatDateTime(new Date(new Date().getTime() - 24 * 60 * 60 * 1000))
-    this.getMaintainGroup()
-    this.validateForm.patchValue({ '时间范围': [this.dateTime['startTime'], this.dateTime['endTime']] })
+    await this.getMaintainGroup()
+    this.validateForm.patchValue({ '时间范围': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()] })
     this.searchAutoDiscoverHost()
   }
   onChange(result: Array<any>): void {
@@ -157,6 +158,7 @@ export class ConfigmodifyMainComponent implements OnInit {
   onOk(result: Date): void {
   }
   formatDateTime(date: any) {
+    console.log(date)
     var y = date.getFullYear();
     var m = date.getMonth() + 1;
     m = m < 10 ? ('0' + m) : m;
@@ -180,10 +182,9 @@ export class ConfigmodifyMainComponent implements OnInit {
     let url = `autoFindConfirm/getConfirmList.do?`
     let params = `startTime=${this.dateTime['startTime']}&endTime=${this.dateTime['endTime']}&maintainGroupName=${this.validateForm.value.maintainGroupName || ''}`
       + `&ip=${this.validateForm.value.ip || ''}&hostName=${this.validateForm.value.hostName || ''}`
+    this.autoDiscoverListAll.splice(0)
     this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
       if (data.code == '000000') {
-        // this.autoDiscoverList = data.data.resultSet
-        this.autoDiscoverListAll.splice(0)
         let arr = data.data.resultSet
         arr.forEach((ele: Object) => {
           let attributes = JSON.parse(ele['ChangeJson']).attributes
@@ -229,10 +230,10 @@ export class ConfigmodifyMainComponent implements OnInit {
           }
         });
         this.autoDiscovertotal = this.autoDiscoverListAll.length
-        this.initAutoDiscoverData(true)
       } else {
         toastr["warning"](data.message);
       }
+      this.initAutoDiscoverData(true)
       this.autoDiscoverLoading = false
     })
   }
