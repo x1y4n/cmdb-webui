@@ -158,7 +158,6 @@ export class ConfigmodifyMainComponent implements OnInit {
   onOk(result: Date): void {
   }
   formatDateTime(date: any) {
-    console.log(date)
     var y = date.getFullYear();
     var m = date.getMonth() + 1;
     m = m < 10 ? ('0' + m) : m;
