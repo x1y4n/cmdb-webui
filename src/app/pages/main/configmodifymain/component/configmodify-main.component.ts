@@ -55,7 +55,6 @@ export class ConfigmodifyMainComponent implements OnInit {
   noticeFrequency: String = '';
   isAll: Boolean = true;
   checkOptionsOne = [
-    { label: '邮件', value: '邮件' },
     { label: '短信', value: '短信' },
     { label: '微信', value: '微信' }
   ];
@@ -475,6 +474,7 @@ export class ConfigmodifyMainComponent implements OnInit {
         this.noticeMaintain = data.data.noticeMaintain
         this.selectTableListAll.splice(0)
         this.noticeMaintain.forEach(item => {
+          item.hostName = 'all'
           this.selectTableListAll.push(item)
         })
         this.noticeInstance.forEach(item => {

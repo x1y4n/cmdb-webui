@@ -123,15 +123,17 @@ export class HostserverMainComponent implements OnInit {
   // 主机筛选字段
   filtersOfStatus: Array<any> = []
   filtersOfVirtualMachine: Array<any> = [
-    { text: '是', value: '是' },
+    { text: '是', value: '是'},
     { text: '否', value: '否' },
   ]
   filtersOfDeployEnv: Array<any> = []
   filterObject: Object = {
-    status: '',
+    status: "'运行中'",
     isVirtual: '',
     depEnvironment: ''
   }
+  statusSelect: Array<any> = ['运行中']
+  filterDropdownVisible: Boolean = false
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
   }
   //页面的高度自适应
@@ -231,6 +233,7 @@ export class HostserverMainComponent implements OnInit {
   }
 
   filterChange(select: Array<any>, searchAddress: any) {
+    this.filterDropdownVisible = false
     let arr: Array<any> = []
     select.forEach(ele => {
       arr.push("\'" + ele + "\'")
@@ -238,7 +241,17 @@ export class HostserverMainComponent implements OnInit {
     this.filterObject[searchAddress] = arr.join(',')
     this.getInstanceListByGroupID(83)
   }
-
+  // 自定义筛选功能
+  filterStatusChange(select: any) {
+    this.statusSelect = select
+  }
+  resetStatus() {
+    this.statusSelect = []
+    this.filtersOfStatus.forEach(item => {
+      item.byDefault = false
+    })
+    this.filterChange(this.statusSelect, 'status')
+  }
   checkAll(value: boolean): void {
     if (this.activehost) {
       this.hostServerDataList.forEach(data => data.checked = value);
@@ -498,7 +511,8 @@ export class HostserverMainComponent implements OnInit {
           if (isFilter) {
             listArr.push({
               text: ele,
-              value: ele
+              value: ele,
+              byDefault: ele === '运行中'
             })
           } else {
             listArr.push({
@@ -507,6 +521,7 @@ export class HostserverMainComponent implements OnInit {
             })
           }
         });
+        console.log(this.filtersOfStatus)
         if (val === 2553 && isFilter) this.filtersOfStatus = listArr
         if (val === 2630 && isFilter) this.filtersOfDeployEnv = listArr
         if (val === 2553 && !isFilter) this.controlArray[1].lists = listArr

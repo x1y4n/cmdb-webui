@@ -67,7 +67,6 @@ export class AppComponent implements OnInit {
                   this.setlogin(url, 2);
               // }
         } else {
-            console.log('222')
             let rem = new cookie().getCookieValue("remember");
             // if (rem == true || rem == "true") {
                 let user = new cookie().getCookieValue("userName");
