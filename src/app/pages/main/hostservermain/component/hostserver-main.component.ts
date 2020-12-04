@@ -836,7 +836,8 @@ export class HostserverMainComponent implements OnInit {
         instanceID: item.InstanceID,
         hostId: item.ModuleInstanceID,
         hostName: item['名称'],
-        IP: item.ip
+        IP: item.ip,
+        yunweifuzeren: item['运维负责人']
       }
     })
     let params = {receiver, hosts}
