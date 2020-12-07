@@ -304,6 +304,7 @@ export class HostserverMainComponent implements OnInit {
     this.selectedDatas.forEach(arr => {
       this.modalList.push(...arr)
     })
+    this.selectedIDs.splice(0)
     this.modalList.forEach(item => {
       this.selectedIDs.push(item['ModuleInstanceID'])
     })
