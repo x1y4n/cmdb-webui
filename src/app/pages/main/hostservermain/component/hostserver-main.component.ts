@@ -305,7 +305,7 @@ export class HostserverMainComponent implements OnInit {
       this.modalList.push(...arr)
     })
     this.modalList.forEach(item => {
-      this.selectedIDs.push('ModuleInstanceID')
+      this.selectedIDs.push(item['ModuleInstanceID'])
     })
   }
   maintainGroupChange() {
@@ -521,7 +521,6 @@ export class HostserverMainComponent implements OnInit {
             })
           }
         });
-        console.log(this.filtersOfStatus)
         if (val === 2553 && isFilter) this.filtersOfStatus = listArr
         if (val === 2630 && isFilter) this.filtersOfDeployEnv = listArr
         if (val === 2553 && !isFilter) this.controlArray[1].lists = listArr
