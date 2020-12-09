@@ -425,11 +425,8 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == '000000') {
         // 过滤将非自动发现字段放到前面
         data.data.sort((a: any, b: any) => {
-          console.log(this.hostFieldWithNotAutofind.indexOf(a.attributesName))
           return this.hostFieldWithNotAutofind.indexOf(a.attributesName) === -1 ? 1 : -1
-          // hostFieldWithNotAutofind
         });
-        console.log(data.data)
         this.modalList[modelIndex]['attrData'] = data.data
         this.getOptionData(model, modelIndex)
       }
