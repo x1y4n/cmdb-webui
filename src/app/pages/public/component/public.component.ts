@@ -115,43 +115,6 @@ export class PublicComponent implements OnInit {
     });
   }
   exportLoading: number = 0;
-  // 导出时关系多选
-  // exportModule() {
-  //   var that = this;
-  //   that.getModuleRalationshipList();
-  //   that.checkRela.forEach((item: any) => (item.checked = false));
-  //   that.allRelaChecked = false;
-  //   that.RelaIndeterminate = false;
-  //   layer.open({
-  //     type: 1,
-  //     title: "确认导出实例",
-  //     area: ["420px", "320px"],
-  //     shade: 0,
-  //     offset: "auto",
-  //     content: $(`#checkcheck`),
-  //     btn: ["导出全部", "导出当前页", "导出所选"],
-  //     btnAlign: "c",
-  //     yes: function () {
-  //       layer.closeAll();
-  //       that.resposeExportInstance("all");
-  //     },
-  //     btn2: function () {
-  //       layer.closeAll();
-  //       that.resposeExportInstance("sec");
-  //     },
-  //     btn3: function () {
-  //       layer.closeAll();
-  //       that.resposeExportInstance("select");
-  //     },
-  //     end: function () {
-  //       $("#checkcheck").css({ display: "none" });
-  //     },
-  //     zIndex: layer.zIndex,
-  //     success: function (layero: any) {
-  //       layer.setTop(layero);
-  //     },
-  //   });
-  // }
   exportModule() {
      // 导出文件
      let final: any = []
@@ -332,17 +295,6 @@ export class PublicComponent implements OnInit {
 
   // 新全局查询部分
   refreshStatus(): void {
-    // if (this.dataSet.length === 0) {
-    //   this._allChecked = false;
-    //   this._indeterminate = false;
-    //   return;
-    // }
-    // const allChecked = this.dataSet.every(
-    //   (value: any) => value.checked === true
-    // );
-    // const allUnChecked = this.dataSet.every((value: any) => !value.checked);
-    // this._allChecked = allChecked;
-    // this._indeterminate = !allChecked && !allUnChecked;
     let allChecked = false
     let allUnChecked = false
     let hasChecked = false
@@ -355,8 +307,8 @@ export class PublicComponent implements OnInit {
   // 全选所有页
   seleceAllPage() {
     this.isAll = !this.isAll
-    this._allChecked = this.isAll
     this.dataSetAll.forEach((data: any) => data.checked = this.isAll);
+    this.refreshStatus()
   }
 
   _checkAll(value: boolean): void {
@@ -466,39 +418,6 @@ export class PublicComponent implements OnInit {
     });
   }
   isReset: boolean = false;
-  // showConfimModal(isreset: boolean): void {
-  //   let ngthis = this;
-  //   let arr: Array<any> = [];
-  //   for (let datas of this.dataSet) {
-  //     if (datas.checked) {
-  //       arr.push(datas.ID);
-  //     }
-  //   }
-  //   this.isReset = isreset;
-  //   if (arr.length > 0) {
-  //     swal({
-  //       title: '翻页会清空本页勾选项',
-  //       text: "是否确定翻页？",
-  //       type: "warning",
-  //       showCancelButton: true,
-  //       confirmButtonClass: "btn-danger",
-  //       confirmButtonText: "确定",
-  //       cancelButtonText: "取消",
-  //       closeOnConfirm: true,
-  //       closeOnCancel: true
-  //   }, function (isConfirm: any) {
-  //       if (isConfirm) {
-  //         ngthis.bfselectPage = ngthis.selectPage
-  //         ngthis.searchData();
-  //       }else{
-  //         ngthis.selectPage = ngthis.bfselectPage
-  //       }
-  //   })
-  //   } else {
-  //     ngthis.bfselectPage = ngthis.selectPage
-  //     this.searchData();
-  //   }
-  // }
   searchData(): void {
     this._allChecked = false;
     this._indeterminate = false;
