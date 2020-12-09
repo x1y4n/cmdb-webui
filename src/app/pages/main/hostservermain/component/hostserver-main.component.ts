@@ -613,7 +613,7 @@ export class HostserverMainComponent implements OnInit {
       // 获取关系信息
       this.getRelationshipedInstance(model, modelIndex)
     })
-
+    this.isEditAttrInfo = false
     this.showLayer(this.modalList)
     this.removeHostOrServer = false
     this.title = '批量编辑'
