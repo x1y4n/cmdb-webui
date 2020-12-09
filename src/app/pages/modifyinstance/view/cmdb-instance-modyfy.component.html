@@ -397,7 +397,9 @@
                         <div *ngIf='relaTab.ralationshipGroupID==info.ralationshipGroupID'>
                           <sel-table [data]='info' [selectedInstanceID]="selectedInstanceID"
                             [isRelationShipEditable]='isRelationShipEditable' (insChange)='clickInsInfo($event)'
-                            (dataSubmit)='getRelaData($event,info.attributesID)'></sel-table>
+                            [initId] = "info.ralationshipID"
+                            (dataSubmit)='getRelaData($event,info.attributesID)'
+                            (initOver)="getInitData($event, allInfo)"></sel-table>
                         </div>
                       </div>
                     </ng-container>
@@ -431,7 +433,7 @@
     <div class="modal-footer" style="background-color:#fff;padding: 10px 15px;">
 
       <button *ngIf='isCurrentInstance && isEdit' type="submit" value="Submit" data-dismiss="modal"
-        class="new-btn save-button" (click)='saveInstance()'> 保存 </button>
+       [class]="disabledSave ? 'disabled-btn' : 'new-btn save-button'" [disabled]="disabledSave" (click)='saveInstance()'> 保存 </button>
       <button  type="button" class="cancel-btn" data-dismiss="modal"
         (click)='removeInsOrder(1)'>
         退出 </button>

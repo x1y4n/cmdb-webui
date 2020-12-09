@@ -47,7 +47,6 @@ export class AppComponent implements OnInit {
         //     this.display = 'none';
         //     this.showLogin = true;
         if(window.location.href.indexOf('login') > 0){
-            console.log('111')
             return;
         }
         if (window.location.href.indexOf('?') > 0 && window.location.href.indexOf('&') > 0) {
@@ -67,7 +66,6 @@ export class AppComponent implements OnInit {
                   this.setlogin(url, 2);
               // }
         } else {
-            console.log('222')
             let rem = new cookie().getCookieValue("remember");
             // if (rem == true || rem == "true") {
                 let user = new cookie().getCookieValue("userName");
@@ -88,7 +86,6 @@ export class AppComponent implements OnInit {
       let hashValue = (window.location.hash || '').split('?')[1]
       if(hashValue) {
         var arr = hashValue.split('&')
-        console.log(arr)
         var params = {}
         for (var i = 0; i < arr.length; i++) {
           var data = arr[i].split('=')
@@ -111,7 +108,6 @@ export class AppComponent implements OnInit {
                 new cookie().setCookie("password", d["password"], 2 * 60, "/");
                 new cookie().setCookie("img", d["imagePath"], 2 * 60, "/");
                 new cookie().setCookie("trueName", d["username"], 2 * 60, "/");
-                console.log(new cookie().getCookieValue("userID"))
                 //获取是否为管理员身份 存进cookies                
                 let url2 = 'maintainGroup/checkAdmin.do'
                 this.service.getDataByFullUrl(url2).subscribe(data => {

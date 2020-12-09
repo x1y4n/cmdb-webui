@@ -120,6 +120,8 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         "level": '',
         "moduleID": ''
     };
+    disabledSave:Boolean = false;
+    initIdList: any = []
     ngOnInit() {
         this.changeNewModInsFlag(1)
 
@@ -155,7 +157,7 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
 
     //初始化数据
     initData() {
-
+        this.disabledSave = true
         this.getAllModuleInfo();
         this.getAllRelaGroup();
         this.getAttrGroup();
@@ -164,9 +166,18 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.getTimeLineData();
 
         this.getAttributesList();
-        this.newModInsFlag = 1;
+        
     }
 
+    getInitData(data: any, allInfo: any) {
+      this.initIdList.push(data)
+      let baseInfo = allInfo.filter((item: Object) => {
+        return item['ralationshipGroupName'] === '基础关系'
+      })
+      if(this.initIdList.length === baseInfo.length) {
+        this.disabledSave = false
+      }
+    }
     //新增实例
     initEmptyData() {
         this.getAllModuleInfo();
@@ -246,7 +257,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
             if (data['code'] == '000000') {
                 this.editModuleIns = data['data']['resultSet'][0];
                 this.dataLoaded = true
-                console.log('editmodule',this.editModuleIns)
                 if (data['data']['resultSet'][0]) {
                     this.oldeditModuleIns = JSON.parse(JSON.stringify(data['data']['resultSet'][0]));
                     this.maintainGroupID = data['data']['resultSet'][0].MaintainGroupID;
@@ -308,6 +318,10 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 this.allInfo = data.data;
+                let baseInfo = this.allInfo.filter((item: Object) => {
+                  return item['ralationshipGroupName'] === '基础关系'
+                })
+                if(baseInfo.length === 0 || this.selectedInstanceID === -10000) this.disabledSave = false
                 this.oldallInfo = JSON.parse(JSON.stringify(data.data));
                 for (let relaData of data.data) {
                     let selectData = []
@@ -383,7 +397,6 @@ export class CmdbInstanceModifyComponent implements OnInit, OnChanges {
                         } else {
                             this.allOptionData.push(JSON.parse(JSON.stringify(obj)))
                         }
-                        console.log('this.option',this.allOptionData)
                     } else {
 
                     }

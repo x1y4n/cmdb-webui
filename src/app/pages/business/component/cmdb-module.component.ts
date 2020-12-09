@@ -3187,11 +3187,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                 }
             }
         }, 1000);
+        let baseInfo = this.relationshipModuleList.filter((item: Object) => {
+          return item['ralationshipGroupName'] === '基础关系'
+        })
+        if(baseInfo.length === 0) this.disabledSave = false
 
     }
     getInitData(data: any, modal: any) {
       this.initIdList.push(data)
-      if(this.initIdList.length === modal.allInfo.length) {
+      let baseInfo = modal.allInfo.filter((item: Object) => {
+        return item['ralationshipGroupName'] === '基础关系'
+      })
+      if(this.initIdList.length === baseInfo.length) {
         this.disabledSave = false
       }
     }

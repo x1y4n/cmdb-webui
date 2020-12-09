@@ -147,7 +147,6 @@ export class CmdbTopMenuComponent implements OnInit {
   ngOnInit() {
     this.init()
     // 获取url参数 todoFlag  tab 判断是否需要打开移交待确认弹框
-    // let hashObj = this.getHashParameters()
     let hashObj = new cookie().getCookieValue('hashObj') 
     hashObj = hashObj ? JSON.parse(hashObj) : ''
     if(hashObj && hashObj['todoFlag']) {
@@ -155,6 +154,8 @@ export class CmdbTopMenuComponent implements OnInit {
       if(hashObj['tab'] === "confirmTransfer") this.selectModalType = 1
       // 自动弹出小铃铛弹框
       this.showModal()
+      // 阻止路由跳转再次弹出小铃铛弹框
+      new cookie().deleteCookie("hashObj", "/");
     }
   }
 
@@ -1174,7 +1175,6 @@ export class CmdbTopMenuComponent implements OnInit {
       new cookie().deleteCookie("isAdmin", "/");
       new cookie().deleteCookie("loginpass", "/");
       new cookie().deleteCookie("loginuser", "/");
-      new cookie().deleteCookie("hashObj", "/");
       new cookie().deleteCookie("hireID", "/");
     }
 

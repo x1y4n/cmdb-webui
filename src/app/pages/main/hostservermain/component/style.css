@@ -113,3 +113,71 @@ td {
 .tit {
   padding-top: 0px !important;
 }
+::ng-deep .modified-record .ant-form-item-label {
+  width: 70px  !important;
+}
+::ng-deep .base-info-form .ant-form-item-label {
+  width: 70px  !important;
+}
+.custom-filter-dropdown {
+  padding: 8px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .2);
+}
+.filter-btn {
+  border-top: 1px solid #e8e8e8;
+  padding: 10px;
+  margin: 12px 0;
+}
+.filter-checkbox {
+  padding: 4px;
+}
+.highLight-icon {
+  color: #1890ff !important;
+}
+
+.attr-div {
+  margin-top: 8px;
+  display: inline-block;
+}
+
+.attr-span-left {
+  display: inline-block;
+  width: 125px;
+  text-align: right;
+  font-size: 12px
+}
+
+.attr-span-right-long {
+  display: inline-block;
+  text-indent: 5px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: relative;
+  top: 5px;
+  width: 650px
+}
+
+.attr-span-right {
+  display: inline-block;
+  text-indent: 5px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: relative;
+  top: 5px;
+  width: 250px
+}
+.single-search-host {
+  display: inline-block;
+  vertical-align: middle;
+  width: 300px;
+}
+::ng-deep .single-search-host > single-search > div > div {
+  position: absolute;
+  left: 0px !important;
+}

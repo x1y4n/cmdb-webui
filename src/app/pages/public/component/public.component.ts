@@ -38,10 +38,12 @@ export class PublicComponent implements OnInit {
   bfselectPage: number = 1;
   attrList: any = [];
   attrList2: any = [];
+  dataSetAll: any = []
   dataSet: any = [];
   loadingData = false;
   _allChecked = false;
   _indeterminate = false;
+  isAll = false
   // 导出时关系多选
   allRelaChecked = false;
   RelaIndeterminate = false;
@@ -113,42 +115,33 @@ export class PublicComponent implements OnInit {
     });
   }
   exportLoading: number = 0;
-  // 导出时关系多选
   exportModule() {
-    var that = this;
-    that.getModuleRalationshipList();
-    that.checkRela.forEach((item: any) => (item.checked = false));
-    that.allRelaChecked = false;
-    that.RelaIndeterminate = false;
-    layer.open({
-      type: 1,
-      title: "确认导出实例",
-      area: ["420px", "320px"],
-      shade: 0,
-      offset: "auto",
-      content: $(`#checkcheck`),
-      btn: ["导出全部", "导出当前页", "导出所选"],
-      btnAlign: "c",
-      yes: function () {
-        layer.closeAll();
-        that.resposeExportInstance("all");
-      },
-      btn2: function () {
-        layer.closeAll();
-        that.resposeExportInstance("sec");
-      },
-      btn3: function () {
-        layer.closeAll();
-        that.resposeExportInstance("select");
-      },
-      end: function () {
-        $("#checkcheck").css({ display: "none" });
-      },
-      zIndex: layer.zIndex,
-      success: function (layero: any) {
-        layer.setTop(layero);
-      },
+     // 导出文件
+     let final: any = []
+     this.dataSetAll.forEach((item: any) => {
+         if (item.checked) {
+            //  final.push({ 'IP': item.ip, '主机名': item['主机名'], '状态': item['状态'], '产品序列号': item['产品序列号'], '机柜编号': item['机柜编号'], '机柜坐标': item['内部坐标'], 'U数': item['U数'], '交换机': item['交换机'], '带外IP': item['带外IP'], '所属服务器名': item['所属服务器'], '所属应用系统': item['所属应用系统'], '运维负责人': item['运维负责人'] })
+            delete item.checked
+            final.push(item)
+         }
+     })
+     if (final.length === 0) {
+         toastr["warning"]("请选择导出内容");
+         return
+     }
+     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(final);
+     const workbook: XLSX.WorkBook = { Sheets: { 'data': worksheet }, SheetNames: ['data'] };
+     const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+     //这里类型如果不正确，下载出来的可能是类似xml文件的东西或者是类似二进制的东西等
+     this.saveAsExcelFile(excelBuffer, this.moduleName);
+  }
+  saveAsExcelFile(buffer: any, fileName: string) {
+    const data: Blob = new Blob([buffer], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8'
     });
+    FileSaver.saveAs(data, fileName + '_export_' + new Date().getTime() + '.xls');
+    this.queryES(this.moduleName);
+    // 如果写成.xlsx,可能不能打开下载的文件，这可能与Excel版本有关
   }
   tableN: string;
   resposeExportInstance(allOrCurrent: string) {
@@ -302,17 +295,20 @@ export class PublicComponent implements OnInit {
 
   // 新全局查询部分
   refreshStatus(): void {
-    if (this.dataSet.length === 0) {
-      this._allChecked = false;
-      this._indeterminate = false;
-      return;
-    }
-    const allChecked = this.dataSet.every(
-      (value: any) => value.checked === true
-    );
-    const allUnChecked = this.dataSet.every((value: any) => !value.checked);
+    let allChecked = false
+    let allUnChecked = false
+    let hasChecked = false
+    allChecked = this.dataSetAll.length > 0 && this.dataSet.every((value: any) => value.checked === true);
+    allUnChecked = this.dataSet.every((value: any) => !value.checked);
+    hasChecked = this.dataSetAll.some((value: any) => value.checked === true)
     this._allChecked = allChecked;
-    this._indeterminate = !allChecked && !allUnChecked;
+    this._indeterminate = (!allChecked) && (!allUnChecked) || (!allChecked) && hasChecked
+  }
+  // 全选所有页
+  seleceAllPage() {
+    this.isAll = !this.isAll
+    this.dataSetAll.forEach((data: any) => data.checked = this.isAll);
+    this.refreshStatus()
   }
 
   _checkAll(value: boolean): void {
@@ -422,39 +418,6 @@ export class PublicComponent implements OnInit {
     });
   }
   isReset: boolean = false;
-  showConfimModal(isreset: boolean): void {
-    let ngthis = this;
-    let arr: Array<any> = [];
-    for (let datas of this.dataSet) {
-      if (datas.checked) {
-        arr.push(datas.ID);
-      }
-    }
-    this.isReset = isreset;
-    if (arr.length > 0) {
-      swal({
-        title: '翻页会清空本页勾选项',
-        text: "是否确定翻页？",
-        type: "warning",
-        showCancelButton: true,
-        confirmButtonClass: "btn-danger",
-        confirmButtonText: "确定",
-        cancelButtonText: "取消",
-        closeOnConfirm: true,
-        closeOnCancel: true
-    }, function (isConfirm: any) {
-        if (isConfirm) {
-          ngthis.bfselectPage = ngthis.selectPage
-          ngthis.searchData();
-        }else{
-          ngthis.selectPage = ngthis.bfselectPage
-        }
-    })
-    } else {
-      ngthis.bfselectPage = ngthis.selectPage
-      this.searchData();
-    }
-  }
   searchData(): void {
     this._allChecked = false;
     this._indeterminate = false;
@@ -572,10 +535,10 @@ export class PublicComponent implements OnInit {
     let params =
       "keyword=" +
       this.keyword +
-      "&from=" +
-      fromn +
-      "&size=" +
-      this.pageSize +
+      // "&from=" +
+      // fromn +
+      // "&size=" +
+      // this.pageSize +
       "&moduleName=" +
       muduleName +
       "&sort=" +
@@ -612,7 +575,9 @@ export class PublicComponent implements OnInit {
             this.queryES(this.moduleName);
           }
         } else {
-          this.dataSet = data.data.resultSet;
+          this.dataSetAll = data.data.resultSet;
+          this.initTableData(true)
+          this.isAll = false
           this.tabInfos = data.data.resultSet[0]
             ? data.data.resultSet[0].moduleID
             : "";
@@ -627,6 +592,14 @@ export class PublicComponent implements OnInit {
       }
     });
   }
+  initTableData(reset: boolean = false): void {
+    if (reset) {
+      this.selectPage = 1;
+    }
+    this.dataSet = this.dataSetAll.slice(this.pageSize * (this.selectPage - 1), this.pageSize * this.selectPage)
+    this.refreshStatus()
+  }
+
 
   allCount: number = 0;
 
@@ -753,7 +726,6 @@ export class PublicComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
         this.nextAttrData = data.data;
-        console.log(this.nextAttrData);
         arr[ind]["nextAttrData"] = this.nextAttrData;
         this.saveAllResult = arr;
         // return data.data
