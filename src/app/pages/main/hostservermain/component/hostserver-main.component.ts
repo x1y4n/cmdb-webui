@@ -65,28 +65,8 @@ export class HostserverMainComponent implements OnInit {
 
   modifiedloading: Boolean = false
   // 基础属性
-  validateForm: FormGroup;
-  controlArray: any = [
-    { name: '名称', disabled: false, key: '名称' },
-    { name: '状态', disabled: false, key: '状态', lists: [] },
-    { name: '部署环境', disabled: false, key: '部署环境', lists: [] },
-    { name: '运维负责人', disabled: false, key: '运维负责人', lists: [], nzServerSearch: true },
-    { name: '所属应用系统', disabled: false, key: '所属应用系统', lists: [], nzServerSearch: true },
-    { name: '是否为虚拟机', disabled: false, key: '是否为虚拟机', lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
-  ];
   hasAutoFindHostField: Boolean = false
-  patchHostValue: object = {}
   isEditAttrInfo: Boolean = false
-
-  validateServerForm: FormGroup
-  controlServerArray: any = [
-    { name: '标签', key: '标签' },
-    { name: '品牌', key: '品牌', lists: [] },
-    { name: '产品序列号', key: '产品序列号', lists: [] },
-    { name: '机柜编号', key: '机柜编号', lists: [], nzServerSearch: true },
-    { name: '所在机柜内部坐标', key: '所在机柜内部坐标', lists: [], nzServerSearch: true },
-    { name: 'U数', key: 'U数', lists: [{ label: '是', value: 'true' }, { label: '否', value: 'false' }] }
-  ];
 
   validateFormServer: FormGroup;
   controlArrayServer: any = [
@@ -134,6 +114,15 @@ export class HostserverMainComponent implements OnInit {
   }
   statusSelect: Array<any> = ['运行中']
   filterDropdownVisible: Boolean = false
+  hostFieldWithNotAutofind: Array<any> = []  // 主机非自动发现属性
+  //所有下拉菜单数据数组 最终数据
+  allOptionData: any = {}
+  //CI编辑模型
+  editModuleIns: Object = {}
+  //CI下拉菜单最终数据
+  selOptions: any = {}
+  isServerMaintainGroup = false
+
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
   }
   //页面的高度自适应
@@ -150,17 +139,9 @@ export class HostserverMainComponent implements OnInit {
         this.pageHeight = document.documentElement.clientHeight - 110
         this.pageWeight = document.documentElement.clientWidth - 226
       });
-    // 获取主机筛选字段
-    this.getAttributesOption(2553, true)
-    this.getAttributesOption(2630, true)
-    this.validateForm = this.fb.group({});
-    for (let i of this.controlArray) {
-      this.validateForm.addControl(i.key, new FormControl());
-    }
-    this.validateServerForm = this.fb.group({});
-    for (let i of this.controlServerArray) {
-      this.validateServerForm.addControl(i.key, new FormControl());
-    }
+    // 获取主机表头筛选字段(状态、是否为虚拟机)
+    this.getAttributesOption(2553)
+    this.getAttributesOption(2630)
     this.validateFormServer = this.fb.group({});
     for (let i of this.controlArrayServer) {
       this.validateFormServer.addControl(i.key, new FormControl());
@@ -319,9 +300,14 @@ export class HostserverMainComponent implements OnInit {
     this.serverpageIndex = 1;
     this.selectedIDs.splice(0)
     this.selectedDatas.splice(0)
+    
+    this.isServerMaintainGroup = false
+    this.maintaingrouplist.forEach(item => {
+      if(item.maintainGroupID === this.maintainGroupID) this.isServerMaintainGroup = item.groupName === '服务器维护组'
+    })
+    this.activehost = !this.isServerMaintainGroup
     this.resetFilters()
-    this.getInstanceListByGroupID(83)
-    this.getInstanceListByGroupID(82)
+    this.activehost ? this.getInstanceListByGroupID(83) : this.getInstanceListByGroupID(82)
   }
   // 重置筛选数据
   resetFilters() {
@@ -345,7 +331,7 @@ export class HostserverMainComponent implements OnInit {
     this.selectedIDs.splice(0)
     this.selectedDatas.splice(0)
     this.filterObject = {
-      status: '',
+      status: "'运行中'",
       isVirtual: '',
       depEnvironment: ''
     }
@@ -360,10 +346,7 @@ export class HostserverMainComponent implements OnInit {
    */
   getInstanceListByGroupID(moduleID: number) {
     // let regex = "((25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))\\.){3}(25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))"
-    // let isIp = false
-    // this.hostServerKeyword.match(regex) ? isIp = true : isIp = false
     let url = ''
-    // const {status, isVirtual, depEnvironment} = this.filterObject
     if (moduleID === 83) {
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
@@ -419,54 +402,38 @@ export class HostserverMainComponent implements OnInit {
       },
     });
     this.hostIDs = [val['ModuleInstanceID']]
-    this.getHostFieldWithNotAutofind()
+    await this.getHostFieldWithNotAutofind()
     this.modalList.forEach((model: Object, modelIndex: number) => {
+      // 获取基础属性
+      this.getWarehouseInstanceAttributes(model, modelIndex)
+      // 获取关系信息
       this.getRelationshipedInstance(model, modelIndex)
     })
     this.validateFormServer.patchValue({ 'dateTime': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()] })
     this.onTimeChange([new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()])
     this.getRecord()
-    // 获取运维负责人 所属应用系统id信息
-    if (this.activehost) {
-      this.getAttributesOption(2553, false)
-      this.getAttributesOption(2630, false)
-      await this.getAttributesReference(2572, '')
-      await this.getAttributesReference(3152, '')
-      let maintainObj = this.controlArray[3].lists.find((item: Object) => {
-        return item['label'] == val['运维负责人']
-      })
-      let maintainId = maintainObj ? maintainObj.value : ''
-      let labelObj = this.controlArray[4].lists.find((item: Object) => {
-        return item['label'] === val['所属应用系统']
-      })
-      let labelId = labelObj ? labelObj.value : ''
-      let virtual: String = val['是否为虚拟机'] === '是' ? 'true' : 'false'
-      this.controlArray[3].selectedDate = maintainId
-      this.controlArray[4].selectedDate = labelId
-      this.patchHostValue = {
-        '名称': val['名称'], '状态': val['状态'], '部署环境': val['部署环境'], '运维负责人': val['运维负责人'], '所属应用系统': val['所属应用系统'], '是否为虚拟机': virtual
-      }
-      this.validateForm.patchValue({
-        '名称': val['名称'], '状态': val['状态'], '部署环境': val['部署环境'], '运维负责人': val['运维负责人'], '所属应用系统': val['所属应用系统'], '是否为虚拟机': virtual
-      })
-      this.title = '主机详情'
-    } else {
-      this.getAttributesOption(204, false)
-      this.validateServerForm.patchValue({
-        '标签': val['标签'], '品牌': val['品牌'], '产品序列号': val['产品序列号'],
-        '机柜编号': val['机柜编号'], '所在机柜内部坐标': val['所在机柜内部坐标'], 'U数': val['U数']
-      })
-      this.title = '服务器详情'
-    }
+    this.title = this.activehost ? '主机详情' : '服务器详情'
     this.isEditAttrInfo = false
     this.showLayer(this.modalList);
   }
-  getSelectValue(values: any, controlIndex: number) {
-    if (controlIndex === 3) {
-      this.validateForm.value['运维负责人'] = values
-    } else if (controlIndex === 4) {
-      this.validateForm.value['所属应用系统'] = values
-    }
+  /**
+   * 获取主机、服务器基础属性
+   */
+  getWarehouseInstanceAttributes(model: Object, modelIndex: number) {
+    let url = `warehouse/getWarehouseInstanceAttributes.do?moduleID=${this.activehost ? 83 : 82}`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+        // 过滤将非自动发现字段放到前面
+        data.data.sort((a: any, b: any) => {
+          console.log(this.hostFieldWithNotAutofind.indexOf(a.attributesName))
+          return this.hostFieldWithNotAutofind.indexOf(a.attributesName) === -1 ? 1 : -1
+          // hostFieldWithNotAutofind
+        });
+        console.log(data.data)
+        this.modalList[modelIndex]['attrData'] = data.data
+        this.getOptionData(model, modelIndex)
+      }
+    });
   }
   /**
    * 获取主机关系信息
@@ -481,101 +448,64 @@ export class HostserverMainComponent implements OnInit {
     });
   }
   /**
+   * 获取所有下拉菜单数据数组 最终数据
+   */
+  getOptionData(model: Object, modelIndex: number) {
+    this.editModuleIns = {}
+    for (let par of this.modalList[0].attrData) {
+      if (par.attributesType == 'OPTION' && this.hostFieldWithNotAutofind.indexOf(par.attributesName) !== -1) {
+        let url = 'moduleAttributes/getAttributesOption.do?attributesID=' + par.attributesID
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data["code"] == "000000") {
+                let str = data['data'][0]['Value'];
+                let arr1 = str.split(',');
+                this.allOptionData[par.attributesName] = arr1
+                if(!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
+            }
+        })
+      } else if (par.attributesType !== 'OPTION' && this.hostFieldWithNotAutofind.indexOf(par.attributesName) !== -1) {
+        if(!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
+      }
+    }
+  }
+  /**
    * 获取主机的非自动发现字段
    */
   getHostFieldWithNotAutofind() {
-    let url = `instance/getHostFieldWithNotAutofind.do?hostIDs=${this.hostIDs.join(',')}`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        this.hasAutoFindHostField = false
-        this.controlArray.forEach((item: string, index: number) => {
-          if (data.data.indexOf(item['name']) === -1) {
-            this.validateForm.get(item['name']).disable()
-          } else {
-            this.hasAutoFindHostField = true
-            this.validateForm.get(item['name']).enable()
-          }
-        });
-      }
-    });
+    return new Promise(resolve => {
+      let url = `instance/getHostFieldWithNotAutofind.do?hostIDs=${this.hostIDs.join(',')}`
+      this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        if (data.code == '000000') {
+          this.hasAutoFindHostField = false
+          this.hostFieldWithNotAutofind = data.data
+          this.hasAutoFindHostField = data.data.length !== 0
+        }
+        resolve()
+      });
+    })
   }
   /**
    * attributesID=204 主机品牌列表
    * 
    */
-  getAttributesOption(val: Number, isFilter: Boolean): void {
+  getAttributesOption(val: Number): void {
     let url = `moduleAttributes/getAttributesOption.do?attributesID=${val}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         let listArr: Array<any> = []
         data.data[0].Value.split(',').forEach((ele: string) => {
-          if (isFilter) {
-            listArr.push({
-              text: ele,
-              value: ele,
-              byDefault: ele === '运行中'
-            })
-          } else {
-            listArr.push({
-              label: ele,
-              value: ele.toUpperCase()
-            })
-          }
+          listArr.push({
+            text: ele,
+            value: ele,
+            byDefault: ele === '运行中'
+          })
         });
-        if (val === 2553 && isFilter) this.filtersOfStatus = listArr
-        if (val === 2630 && isFilter) this.filtersOfDeployEnv = listArr
-        if (val === 2553 && !isFilter) this.controlArray[1].lists = listArr
-        if (val === 2630 && !isFilter) this.controlArray[2].lists = listArr
-        if (val === 204 && !isFilter) this.controlServerArray[1].lists = listArr
+        if (val === 2553) this.filtersOfStatus = listArr
+        if (val === 2630) this.filtersOfDeployEnv = listArr
       }
     });
   }
-  getAttributesReference(val: Number, keyword: String) {
-    return new Promise((resolve, reject) => {
-      let url = `moduleAttributes/getAttributesReference.do?attributesID=${val}&keyword=${keyword}`
-      this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-        if (data.code == '000000') {
-          let listArr: Array<any> = []
-          if (val === 2572) {
-            let arr = data.data
-            arr.forEach((ele: Object) => {
-              listArr.push({
-                label: `${ele['Name']}|${ele['工号']}|${ele['部门']}`,
-                value: ele['ID']
-              })
-            });
-            this.controlArray[3].lists = listArr
-          }
-          if (val === 3152) {
-            let arr = data.data
-            arr.forEach((ele: Object) => {
-              listArr.push({
-                label: `${ele['Name']}`,
-                value: ele['ID']
-              })
-            });
-            this.controlArray[4].lists = listArr
-          }
-          resolve("ok");
-        }
-      });
-    });
-  }
-  /**
-   * 获取关系信息
-   */
-
-  /**
-   * 远程搜索
-   */
-  onSearch(val: String, controlIndex: number) {
-    if (controlIndex === 3) {
-      this.getAttributesReference(2572, val)
-    }
-    if (controlIndex === 4) {
-      this.getAttributesReference(3152, val)
-    };
-  }
+ 
   // 弹窗
   showLayer(row: any) {
     const that = this
@@ -612,17 +542,10 @@ export class HostserverMainComponent implements OnInit {
     this.modalList.forEach(modal => {
       batchModifyInstanceIDs.push(modal.ModuleInstanceID)
     })
-    let editKeys = Object.keys(this.validateForm.value)
-    let batchModifyInstanceField = {}
-    editKeys.forEach(item => {
-      if(this.validateForm.value[item]) {
-        batchModifyInstanceField[item] = this.validateForm.value[item]
-      }
-    })
     let params = {
       moduleID: this.activehost ? 83 : 82,
       batchModifyInstanceIDs: batchModifyInstanceIDs,
-      batchModifyInstanceField: batchModifyInstanceField,
+      batchModifyInstanceField: this.editModuleIns,
       modifyInstances: modifyInstances,
     }
     this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
@@ -638,10 +561,6 @@ export class HostserverMainComponent implements OnInit {
   }
   cancelEditAttrInfo(): void {
     this.isEditAttrInfo = false
-    this.validateForm.reset();
-    if (this.title === '主机详情') {
-      this.validateForm.patchValue(this.patchHostValue)
-    }
   }
 
   onTimeChange(result: Array<any>): void {
@@ -689,17 +608,18 @@ export class HostserverMainComponent implements OnInit {
     // 重置当前弹框
     this.newModInsFlag = 1
     this.hostIDs = this.selectedIDs
-    this.getHostFieldWithNotAutofind()
+    this.isBatchEdit = true
+    await this.getHostFieldWithNotAutofind()
+    this.modalList.forEach((model: Object, modelIndex: number) => {
+      // 获取基础属性
+      this.getWarehouseInstanceAttributes(model, modelIndex)
+      // 获取关系信息
+      this.getRelationshipedInstance(model, modelIndex)
+    })
 
-    this.validateForm.reset();
-    this.getAttributesOption(2553, false)
-    this.getAttributesOption(2630, false)
-    await this.getAttributesReference(2572, '')
-    await this.getAttributesReference(3152, '')
     this.showLayer(this.modalList)
     this.removeHostOrServer = false
     this.title = '批量编辑'
-    this.isBatchEdit = true
   }
   // 弹窗
   showLayerRemove(row: any) {
@@ -757,15 +677,6 @@ export class HostserverMainComponent implements OnInit {
     this.removerUserList = filterData.slice(0,20)
   }
   removerUserChange() {
-    // let receiverObj = this.removerUserList.find(item => {
-    //   return item.ID === this.removerUserId
-    // }) || {}
-    // this.receiver = {
-    //   id: receiverObj.ID,
-    //   gonghao: receiverObj['工号'],
-    //   name: receiverObj.Name,
-    //   dept: receiverObj['部门']
-    // }
   }
   /**
    * 移交主机

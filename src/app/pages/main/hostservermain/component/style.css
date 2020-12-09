@@ -136,3 +136,48 @@ td {
 .highLight-icon {
   color: #1890ff !important;
 }
+
+.attr-div {
+  margin-top: 8px;
+  display: inline-block;
+}
+
+.attr-span-left {
+  display: inline-block;
+  width: 125px;
+  text-align: right;
+  font-size: 12px
+}
+
+.attr-span-right-long {
+  display: inline-block;
+  text-indent: 5px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: relative;
+  top: 5px;
+  width: 650px
+}
+
+.attr-span-right {
+  display: inline-block;
+  text-indent: 5px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: relative;
+  top: 5px;
+  width: 250px
+}
+.single-search-host {
+  display: inline-block;
+  vertical-align: middle;
+  width: 300px;
+}
+::ng-deep .single-search-host > single-search > div > div {
+  position: absolute;
+  left: 0px !important;
+}

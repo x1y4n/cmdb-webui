@@ -91,7 +91,7 @@
                 <span class="notify-label"></span>
                 <button nz-button nzType="default" (click)="selectMatainer(0)">选择维护组</button>
                 <button nz-button nzType="default" (click)="selectMatainer(1)">选择主机</button>
-                <button nz-button nzType="default" (click)="selectMatainer(2)">选择服务器</button>
+                <button nz-button nzType="default" (click)="selectMatainer(2)" *ngIf="hasServerMaintainGroup">选择服务器</button>
               </nz-row>
               <nz-row *ngIf="!isAll">
                 <span class="notify-label"></span>
@@ -190,7 +190,9 @@
                       <tr>
                         <th>维护组名称</th>
                         <th>主机</th>
-                        <th>服务器</th>
+                        <th>主机IP</th>
+                        <th *ngIf="hasServerMaintainGroup">服务器</th>
+                        <th *ngIf="hasServerMaintainGroup">服务器IP</th>
                         <th>操作</th>
                       </tr>
                     </thead>
@@ -198,7 +200,9 @@
                       <tr *ngFor="let data of ajaxTable.data">
                         <td>{{data.GroupName}}</td>
                         <td>{{data.hostName}}</td>
-                        <td>{{data.serverName}}</td>
+                        <td>{{data.hostIp}}</td>
+                        <td *ngIf="hasServerMaintainGroup">{{data.serverName}}</td>
+                        <td *ngIf="hasServerMaintainGroup">{{data.serverIp}}</td>
                         <td>
                           <a (click)="toRemoveNoticeInstanceOrMaintain(data)">移除</a>
                         </td>

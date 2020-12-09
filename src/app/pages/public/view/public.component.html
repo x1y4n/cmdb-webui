@@ -13,6 +13,7 @@
     </div>
   </div>
   <div *ngIf="shownodata" style="text-align: center;margin-top: 40px;color: #c1bbbb;">暂无数据</div>
+
   <ng-template #totalTemplate>
     {{'共'+total+'条'}}
   </ng-template>
@@ -25,8 +26,8 @@
     <div class="tablepart" style="padding: 12px 24px;height: calc(100% - 44px);overflow-y: scroll;">
       <nz-table #nzTable nzShowSizeChanger [nzFrontPagination]="false" [nzData]="dataSet" [nzShowTotal]='totalTemplate'
         [nzLoading]="loadingData" [nzTotal]="total" [(nzPageIndex)]="selectPage" [(nzPageSize)]="pageSize"
-        [nzScroll]="{x:150*attrList.length+250 +'px',y:'450px'}" (nzPageIndexChange)="showConfimModal(false)"
-        (nzPageSizeChange)="showConfimModal(true)">
+        [nzScroll]="{x:150*attrList.length+250 +'px',y:'450px'}" (nzPageIndexChange)="initTableData()"
+        (nzPageSizeChange)="initTableData(true)">
         <thead>
           <tr>
             <th nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="_allChecked"
@@ -44,6 +45,10 @@
           </tr>
         </tbody>
       </nz-table>
+      <button nz-button nzType="primary" style="margin-top: -45px;float: left;height: 35px;"
+      (click)="seleceAllPage()" *ngIf="dataSet.length > 0">
+      {{isAll ? '取消全选': '全选所有页'}}
+    </button>
     </div>
   </div>
 </div>

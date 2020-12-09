@@ -91,6 +91,7 @@ export class ConfigmodifyMainComponent implements OnInit {
   instanceIDs: Array<any> = []
   selectedIDs: Array<any> = []
   selectedDatas: Array<any> = []
+  hasServerMaintainGroup: false  // 当前用户维护组是否包含服务器维护组
   //页面的高度自适应
   pageHeight: number
   pageWeight: Number
@@ -115,16 +116,21 @@ export class ConfigmodifyMainComponent implements OnInit {
     }
     this.initAutoForm()
     this.getNoticeFrequency()
+    this.getMaintainGroup(2)
   }
   // 获取当前用户下的 所有维护组
-  getMaintainGroup() {
+  getMaintainGroup(val: number) {
     return new Promise(resolve => {
       this.loading = true
       let url = `maintainGroupMember/getMaintainGroupByUser.do?`
       let params = `isNoticeSetting=1&keyword=`
       this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
         if (data.code == '000000') {
-          if (data.data.length > 0) this.validateForm.patchValue({ 'maintainGroupName': data.data[0].groupName })
+          if(val === 1 && data.data.length > 0) this.validateForm.patchValue({ 'maintainGroupName': data.data[0].groupName })
+          if(val === 2 && data.data.length > 0) this.hasServerMaintainGroup = data.data.some((item: any) => {
+            return item['groupName'] === '服务器维护组'
+          });
+          console.log(this.hasServerMaintainGroup)
           resolve()
         }
       })
@@ -141,7 +147,7 @@ export class ConfigmodifyMainComponent implements OnInit {
   // 初始化自动发现界面
   async initAutoForm() {
     this.validateForm.reset()
-    await this.getMaintainGroup()
+    await this.getMaintainGroup(1)
     this.validateForm.patchValue({ '时间范围': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()] })
     this.searchAutoDiscoverHost()
   }
@@ -421,6 +427,7 @@ export class ConfigmodifyMainComponent implements OnInit {
   // 获取当前用户通知设置
   getNoticeSetting(): void {
     let url = `noticeSetting/getNoticeSetting.do?`
+    this.initNotify()
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         if (data.data === '当前用户未设置通知配置') return toastr["warning"](data.message);
@@ -447,9 +454,18 @@ export class ConfigmodifyMainComponent implements OnInit {
           }
         })
       } else {
-        toastr["warning"](data.message);
+        // toastr["warning"](data.message);
       }
     })
+  }
+  // 初始化通知设置界面
+  initNotify() {
+    this.isNoticed = false
+    this.checkOptionsOne.forEach(item => {
+      item['checked'] = false
+    })
+    this.noticeFrequency = ''
+    this.isAll = true
   }
   // 修改通知设置
   updateNoticeSetting(): void {
@@ -480,9 +496,11 @@ export class ConfigmodifyMainComponent implements OnInit {
         this.noticeInstance.forEach(item => {
           if (item.ModuleID === 83) {
             item.hostName = item.InstanceName,
+            item.hostIp = item.ip,
             this.selectTableListAll.push(item)
           } else {
             item.serverName = item.InstanceName,
+            item.serverIp = item.ip,
             this.selectTableListAll.push(item)
           }
         })
