@@ -306,16 +306,13 @@ export class HostserverMainComponent implements OnInit {
       if(item.maintainGroupID === this.maintainGroupID) this.isServerMaintainGroup = item.groupName === '服务器维护组'
     })
     this.activehost = !this.isServerMaintainGroup
-    this.resetFilters()
+    if(this.isServerMaintainGroup) this.resetFilters()
     this.activehost ? this.getInstanceListByGroupID(83) : this.getInstanceListByGroupID(82)
   }
   // 重置筛选数据
   resetFilters() {
-    this.filtersOfStatus = [...this.filtersOfStatus]
-    this.filtersOfVirtualMachine = [...this.filtersOfVirtualMachine]
-    this.filtersOfDeployEnv = [...this.filtersOfDeployEnv]
     this.filterObject = {
-      status: '',
+      status: "'运行中'",
       isVirtual: '',
       depEnvironment: ''
     }
@@ -475,6 +472,7 @@ export class HostserverMainComponent implements OnInit {
         if (data.code == '000000') {
           this.hasAutoFindHostField = false
           this.hostFieldWithNotAutofind = data.data
+          if(this.isBatchEdit) this.hostFieldWithNotAutofind.splice(this.hostFieldWithNotAutofind.findIndex(item => item === "节点编号"), 1);
           this.hasAutoFindHostField = data.data.length !== 0
         }
         resolve()

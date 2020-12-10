@@ -280,13 +280,18 @@ export class ConfigmodifyMainComponent implements OnInit {
         layer.setTop(layero);
       }
     });
-    if (this.maintainval === 0) {
-      this.getMaintainGroupByUser()
-    } else if (this.maintainval === 1 || this.maintainval === 2) {
-      this.getInstanceListByGroupMember2()
+    if (this.maintainval === 0 || this.maintainval === 1 || this.maintainval === 2) {
+      this.getNoticeInstances()
     } else if (this.maintainval === 3) {
       this.getNoticeInstanceAndMaintain()
     }
+    // if (this.maintainval === 0) {
+    //   this.getMaintainGroupByUser()
+    // } else if (this.maintainval === 1 || this.maintainval === 2) {
+    //   this.getInstanceListByGroupMember2()
+    // } else if (this.maintainval === 3) {
+    //   this.getNoticeInstanceAndMaintain()
+    // }
     this.showLayer({}, val)
   }
   // 弹窗
@@ -349,63 +354,27 @@ export class ConfigmodifyMainComponent implements OnInit {
   }
   // 获取已添加配置数据信息
   getNoticeInstances(): void {
+    this.selectedIDs = []
     let url = `noticeSetting/getNoticeInstanceAndMaintain.do?noticeSettingID=${this.noticeSettingID}&keyword=${this.keyword}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
-        let idArr: Array<any> = []
-        if(this.maintainval === 0) {
-          // 处理维护组已选中数据回显逻辑
-          data.data.noticeMaintain.forEach((item: Object) => {
-            idArr.push(item['MaintainGroupID'])
+        if (this.maintainval === 0) {
+          data.data.noticeMaintain.forEach((item: any) => {
+            this.selectedIDs.push(item.MaintainGroupID)
           });
-          this.selectTableListAll.forEach((item, index) => {
-            if(idArr.indexOf(item['maintainGroupID']) !== -1) {
-              item.checked = true
-              let selectDataIndex = Math.floor(index / this.pageSize)
-              if(!this.selectedDatas[selectDataIndex]) this.selectedDatas[selectDataIndex] = []
-              this.selectedDatas[selectDataIndex].push(item['maintainGroupID'])
-            }
-          })
-        } else if (this.maintainval === 1) {
-          // 处理主机已选中数据回显逻辑
-          data.data.noticeInstance.forEach((item: Object) => {
-            if (item['ModuleID'] === 83) idArr.push(item['InstanceID'])
+          this.getMaintainGroupByUser()
+        } else if (this.maintainval === 1 || this.maintainval === 2) {
+          data.data.noticeInstance.forEach((item: any) => {
+            this.selectedIDs.push(item.InstanceID)
           });
-          this.selectTableListAll.forEach((item, index) => {
-            if(idArr.indexOf(item['ModuleInstanceID']) !== -1) {
-              item.checked = true
-              let selectDataIndex = Math.floor(index / this.pageSize)
-              if(!this.selectedDatas[selectDataIndex]) this.selectedDatas[selectDataIndex] = []
-              this.selectedDatas[selectDataIndex].push(item['ModuleInstanceID'])
-            }
-          })
-        } else if (this.maintainval === 2) {
-          // 处理服务器已选中数据回显逻辑
-          data.data.noticeInstance.forEach((item: Object) => {
-            if (item['ModuleID'] === 82) idArr.push(item['InstanceID'])
-          });
-          this.selectTableListAll.forEach((item, index) => {
-            if(idArr.indexOf(item['ModuleInstanceID']) !== -1) {
-              item.checked = true
-              let selectDataIndex = Math.floor(index / this.pageSize)
-              if(!this.selectedDatas[selectDataIndex]) this.selectedDatas[selectDataIndex] = []
-              this.selectedDatas[selectDataIndex].push(item['ModuleInstanceID'])
-            }
-          })
+          this.getInstanceListByGroupMember2()
         }
-        // 处理表格第一页数据半选中、全选逻辑
-        this.selectTableList = this.selectTableListAll.slice(this.pageSize * (this.pageNum - 1), this.pageSize * this.pageNum)
-        this.refreshData()
       } else {
         toastr["warning"](data.message);
       }
     })
   }
   addInstance(closeIndex: number): void {
-    this.selectedIDs.splice(0)
-    this.selectedDatas.forEach(arr => {
-      this.selectedIDs.push(...arr)
-    })
     this.addNoticeInstanceOrMaintain(closeIndex)
   }
   keywordSearch(): void {
@@ -413,6 +382,8 @@ export class ConfigmodifyMainComponent implements OnInit {
       this.getMaintainGroupByUser()
     } else if (this.maintainval === 1 || this.maintainval === 2) {
       this.getInstanceListByGroupMember2()
+    } else if (this.maintainval === 3) {
+      this.getNoticeInstanceAndMaintain()
     } else if (this.maintainval === 3) {
       this.getNoticeInstanceAndMaintain()
     }
@@ -489,7 +460,7 @@ export class ConfigmodifyMainComponent implements OnInit {
         this.noticeMaintain = data.data.noticeMaintain
         this.selectTableListAll.splice(0)
         this.noticeMaintain.forEach(item => {
-          item.hostName = 'all'
+          item.GroupName === '服务器维护组' ? item.serverName = 'all' : item.hostName = 'all'
           this.selectTableListAll.push(item)
         })
         this.noticeInstance.forEach(item => {
@@ -546,9 +517,11 @@ export class ConfigmodifyMainComponent implements OnInit {
       if (data.code == '000000') {
         this.total = data.data.resultCount
         this.selectTableListAll = data.data.resultSet
+        this.selectTableListAll.forEach(item => {
+          if(this.selectedIDs.indexOf(item.ModuleInstanceID) !== -1) item.checked = true
+        })
         this.loading = false
         this.initData(true)
-        this.getNoticeInstances()
       } else {
         toastr["warning"](data.message);
       }
@@ -563,10 +536,12 @@ export class ConfigmodifyMainComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
       if (data.code == '000000') {
         this.selectTableListAll = data.data
+        this.selectTableListAll.forEach(item => {
+          if(this.selectedIDs.indexOf(item.maintainGroupID) !== -1) item.checked = true
+        })
         this.total = this.selectTableListAll.length
         this.loading = false
         this.initData(true)
-        this.getNoticeInstances()
       } else {
         toastr["warning"](data.message);
       }
@@ -582,30 +557,36 @@ export class ConfigmodifyMainComponent implements OnInit {
     this.selectTableList = this.selectTableListAll.slice(this.pageSize * (this.pageNum - 1), this.pageSize * this.pageNum)
     this.refreshData()
   }
-  refreshData(): void {
+  refreshData($event?: any, row?: any): void {
     const allChecked = this.selectTableList.every(value => value.checked === true);
     const allUnChecked = this.selectTableList.every(value => !value.checked);
     const hasChecked = this.selectTableListAll.some(value => value.checked === true)
     this.allChecked = allChecked;
-    this.indeterminate = (!allChecked) && (!allUnChecked);
     this.indeterminate = (!allChecked) && (!allUnChecked) || (!allChecked) && hasChecked
-    this.selectedDatas[this.pageNum - 1] = []
-    if (this.maintainval === 0) {
-      this.selectTableList.forEach(data => {
-        if (data.checked) {
-          this.selectedDatas[this.pageNum - 1].push(data['maintainGroupID'])
-        }
-      });
-    } else {
-      this.selectTableList.forEach(data => {
-        if (data.checked) {
-          this.selectedDatas[this.pageNum - 1].push(data['ModuleInstanceID'])
-        }
-      });
+    if($event) {
+      this.selectedIDs.push(this.maintainval === 0 ? row.maintainGroupID : row.ModuleInstanceID)
+    } else if($event === false){
+      if(this.maintainval === 0) {
+        this.selectedIDs.splice(this.selectedIDs.findIndex(item => item === row.maintainGroupID), 1);
+      } else {
+        this.selectedIDs.splice(this.selectedIDs.findIndex(item => item === row.ModuleInstanceID), 1);
+      }
     }
   }
   checkAll(value: boolean): void {
-    this.selectTableList.forEach(data => data.checked = value);
+    this.selectTableList.forEach(row => {
+      row.checked = value
+      let key = this.maintainval === 0 ? row.maintainGroupID : row.ModuleInstanceID
+      if(value) {
+        if(this.selectedIDs.indexOf(key) === -1) this.selectedIDs.push(key)
+      } else if(value === false){
+        if(this.maintainval === 0) {
+          this.selectedIDs.splice(this.selectedIDs.findIndex(item => item === row.maintainGroupID), 1);
+        } else {
+          this.selectedIDs.splice(this.selectedIDs.findIndex(item => item === row.ModuleInstanceID), 1);
+        }
+      }
+    });
     this.refreshData();
   }
   /**
