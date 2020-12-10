@@ -134,7 +134,7 @@
                     <tbody>
                       <tr *ngFor="let data of ajaxTable.data">
                         <td nzWidth="60px" nzShowCheckbox [(nzChecked)]="data.checked"
-                          (nzCheckedChange)="refreshData($event)"></td>
+                          (nzCheckedChange)="refreshData($event, data)"></td>
                         <td nzWidth="400px">{{data.groupName}}</td>
                         <td nzWidth="600px">{{data.label}}</td>
                       </tr>
@@ -155,7 +155,7 @@
                     <tbody>
                       <tr *ngFor="let data of ajaxTable.data">
                         <td nzWidth="60px" nzShowCheckbox [(nzChecked)]="data.checked"
-                          (nzCheckedChange)="refreshData($event)"></td>
+                          (nzCheckedChange)="refreshData($event, data)"></td>
                         <td nzWidth="400px">{{data.ip}}</td>
                         <td nzWidth="600px">{{data.InstanceName}}</td>
                       </tr>
@@ -176,7 +176,7 @@
                     <tbody>
                       <tr *ngFor="let data of ajaxTable.data">
                         <td nzWidth="60px" nzShowCheckbox [(nzChecked)]="data.checked"
-                          (nzCheckedChange)="refreshData($event)"></td>
+                          (nzCheckedChange)="refreshData($event, data)"></td>
                         <td nzWidth="400px">{{data.ip}}</td>
                         <td nzWidth="600px">{{data.InstanceName}}</td>
                       </tr>
