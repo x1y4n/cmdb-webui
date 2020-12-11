@@ -335,15 +335,7 @@ export class PublicComponent implements OnInit {
       isFade: true,
       isLoadingFinish: false,
     };
-    console.log(that.insAttrData)
-    if(this.muduleName === '主机') {
-      let IP = that.insAttrData['IP'] || []
-      let IPList: Array<any> = []
-      IP.forEach((ele: any) => {
-        IPList.push(ele['名称'])
-      });
-      temp.title = IPList.join(',')
-    }
+    if(this.muduleName === '主机') temp.title = row.IP
     var mlength = that.modalList.length;
     that.ids.push(row.ID);
     that.modalList.push(temp);
