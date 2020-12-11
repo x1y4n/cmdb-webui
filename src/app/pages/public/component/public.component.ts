@@ -5,6 +5,7 @@ import { Router, ActivatedRoute } from "@angular/router";
 import { TimelineComponent } from "../../../core/timeline/component/timeline.component";
 import * as XLSX from "xlsx";
 import * as FileSaver from "file-saver";
+import { type } from "os";
 declare var toastr: any;
 declare var $: any;
 declare var swal: any;
@@ -334,6 +335,15 @@ export class PublicComponent implements OnInit {
       isFade: true,
       isLoadingFinish: false,
     };
+    console.log(that.insAttrData)
+    if(this.muduleName === '主机') {
+      let IP = that.insAttrData['IP'] || []
+      let IPList: Array<any> = []
+      IP.forEach((ele: any) => {
+        IPList.push(ele['名称'])
+      });
+      temp.title = IPList.join(',')
+    }
     var mlength = that.modalList.length;
     that.ids.push(row.ID);
     that.modalList.push(temp);
@@ -462,6 +472,7 @@ export class PublicComponent implements OnInit {
   ];
   sortkey1: any = "";
   sortkey: Array<any> = [];
+  muduleName: string = ''
   sort(attr: any, index: any, sort: any): void {
     this.sortkey = [];
     this.sortkey[index] = sort;
@@ -533,6 +544,7 @@ export class PublicComponent implements OnInit {
     let fromn = this.pageSize * (this.selectPage - 1);
     this.shownodata = false;
     muduleName = muduleName || "";
+    this.muduleName = muduleName
     let url = "es/globalSearch.do";
     let params =
       "keyword=" +
