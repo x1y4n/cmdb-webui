@@ -136,7 +136,10 @@ td {
 .highLight-icon {
   color: #1890ff !important;
 }
-
+.filterDropdown {
+  float: left;
+  left: 125px;
+}
 .attr-div {
   margin-top: 8px;
   display: inline-block;
