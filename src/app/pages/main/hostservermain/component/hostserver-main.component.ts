@@ -212,6 +212,10 @@ export class HostserverMainComponent implements OnInit {
     this.searchGenderList = value;
     this.searchData(true);
   }
+  changeDrownStatus() {
+    this.filterDropdownVisible = !this.filterDropdownVisible
+    if(!this.filterDropdownVisible) this.getInstanceListByGroupID(83)
+  }
 
   filterChange(select: Array<any>, searchAddress: any) {
     this.filterDropdownVisible = false

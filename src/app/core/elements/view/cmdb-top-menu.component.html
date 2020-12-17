@@ -229,6 +229,28 @@
             </th> 
             <th nzWidth="150px" nzShowSort nzSortKey="committer">
               推送来源
+              <nz-dropdown class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
+                [nzVisible]="filterDropdownVisible" (nzVisibleChange)="changeDrownStatus()">
+                <i [class]="statusSelect.length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
+                   nz-dropdown></i>
+                <div class="custom-filter-dropdown" *ngIf='filtersOfStatus.length > 0'>
+                  <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event)">
+                    <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfStatus">
+                      <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                    </div>
+                  </nz-checkbox-wrapper>
+                  <div class="filter-btn">
+                    <a class="ant-table-filter-dropdown-link confirm" href="javascript:;"
+                      (click)="filterChange(statusSelect,'status')">
+                      <span>确定</span>
+                    </a>
+                    <a class="ant-table-filter-dropdown-link clear" href="javascript:;"
+                      (click)="resetStatus()">
+                      <span>重置</span>
+                    </a>
+                  </div>
+                </div>
+              </nz-dropdown>
             </th>
           </tr>
         </thead>

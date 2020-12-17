@@ -40,9 +40,10 @@
               <th nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">名称</th>
               <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">ip</th>
               <th nzShowSort nzWidth="100px" nzSortKey="状态" >状态
-                <nz-dropdown nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" [nzVisible]="filterDropdownVisible">
+                <nz-dropdown class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
+                  [nzVisible]="filterDropdownVisible" (nzVisibleChange)="changeDrownStatus()">
                   <i [class]="statusSelect.length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
-                     nz-dropdown (click)="filterDropdownVisible = true"></i>
+                     nz-dropdown></i>
                   <div class="custom-filter-dropdown">
                     <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event)">
                       <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfStatus">
@@ -243,10 +244,10 @@
                               nzFormat="yyyy-MM-dd HH:mm" [nzPlaceHolder]="[ '开始时间', '结束时间' ]"
                               (ngModelChange)="onTimeChange($event)" (nzOnOk)="onTimeOk($event)"
                               [formControlName]="control.key" [attr.id]="control.key"></nz-range-picker>
-                            <input *ngIf="control.name=='用户'" style="font-size: 12px;width: 300px;" nz-input
+                            <input *ngIf="control.name=='用户'" style="font-size: 12px;width: 350px;" nz-input
                               [placeholder]="" [formControlName]="control.key" [attr.id]="control.key"
                               autocomplete="off">
-                            <nz-select *ngIf="control.name=='类型'" style="font-size: 12px;width: 200px;"
+                            <nz-select *ngIf="control.name=='类型'" style="font-size: 12px;width: 350px;"
                               [formControlName]="control.key" [attr.id]="control.key" nzShowSearch nzAllowClear
                               [nzServerSearch]='control.nzServerSearch'>
                               <nz-option *ngFor="let list of control.lists" [nzValue]="list.value"
