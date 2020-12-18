@@ -894,11 +894,7 @@ export class HostserverMainComponent implements OnInit {
     const needRelationship = relationshipIDs.length > 0
     let moduleInstanceIDs: Array<any> = [];
     if(allOrCurrent === 'all') {
-      if(this.activehost) {
-        moduleInstanceIDs = this.hostServerDataListAll.map(item => {return item.ModuleInstanceID})
-      } else {
-        moduleInstanceIDs = this.serverDataListAll.map(item => {return item.ModuleInstanceID})
-      }
+      moduleInstanceIDs = []
     }
     if(allOrCurrent === 'sec') {
       if(this.activehost) {

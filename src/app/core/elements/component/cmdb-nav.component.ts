@@ -106,12 +106,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 show: true,
                 children: [
                   {
-                    name: '主机服务器',
-                    // icon:'fa fa-area-chart',
-                    link: 'hostserver-main',
-                    show: true
-                  },
-                  {
                     name: '维护组管理',
                     // icon:'fa fa-area-chart',
                     link: 'maintaingroup-main',
