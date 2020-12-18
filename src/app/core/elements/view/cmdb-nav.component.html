@@ -36,7 +36,7 @@
                 </a>
             </li>
             <li *ngIf="tab.show" class="nav-item nav-item-gap-smaller" name="Foot" style=" margin-bottom: -5px;">
-              <a *ngIf="tab.children" class="nav-toggle"  style="border:none">
+              <a *ngIf="tab.children" [routerLink]="tab.link" class="nav-toggle"  style="border:none">
                 <div class="smalller-font" style="color: white" [ngSwitch]="tab.name">
                     <img class= " icon-18 " *ngSwitchCase="'基础资源维护'" src="../../../../../src/assets/img/lm/resourcemaintain.png"> 
                     <span *ngIf='showSpan'>{{tab.name}}</span>

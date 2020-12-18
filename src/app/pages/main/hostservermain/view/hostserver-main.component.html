@@ -26,7 +26,7 @@
             <button nz-button nzType="default" nzValue="small" *ngIf='activehost' (click)="editDetail()">编辑</button>
             <button nz-button nzType="default" nzValue="small" *ngIf='activehost' (click)="transferHost()">移交</button>
             <button nz-button nzType="default" nzValue="small" *ngIf='!activehost' (click)="removeServer()">下架</button>
-            <button nz-button nzType="default" nzValue="small" (click)="exportHost()">导出</button>
+            <button nz-button nzType="default" nzValue="small" (click)="showExport()">导出</button>
           </div>
         </div>
         <nz-table *ngIf="activehost" #ajaxTable nzShowSizeChanger [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}"
@@ -133,6 +133,27 @@
         </ul>
       </div>
     </div>
+    <ng-container>
+      <div id="checkcheck" style="font-size: 15px;color: gray; line-height: 30px;display: none;padding:10px">
+        <div style="text-align:center">选择导出当前页还是全部实例</div>
+        <!-- <input type="checkbox" name="haveRela" title="选择关系" id="checkcheckbox" [(ngModel)]='haveRela' />选择关系 -->
+  
+        <div>
+          <label nz-checkbox [(ngModel)]="allRelaChecked" (ngModelChange)="updateAllRelaChecked()"
+            [nzIndeterminate]="RelaIndeterminate">
+            选择全部关系
+          </label>
+        </div>
+  
+        <nz-checkbox-wrapper style="width: 100%;" (nzOnChange)="updateSingleRelaChecked($event)">
+          <div nz-row style="width: 400px;">
+            <div *ngFor='let groupInfo of checkRela' nz-col nzSpan="8"><label nz-checkbox
+                [nzValue]="groupInfo.ralationshipID"
+                [ngModel]="groupInfo.checked">{{groupInfo.ralationshipModule}}</label></div>
+          </div>
+        </nz-checkbox-wrapper>
+      </div>
+    </ng-container>
     <!--主机弹框展示row细节-->
     <ng-container *ngFor="let modal of modalList" class="hostserver-modal">
       <div *ngIf='modal !== null' [id]="modal.modalId" style="overflow-x: hidden;height:100%">
