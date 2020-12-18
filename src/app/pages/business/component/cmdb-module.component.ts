@@ -2216,7 +2216,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     }
 
                 }
-                resolve()
+                resolve(true)
             })
         }
       })
