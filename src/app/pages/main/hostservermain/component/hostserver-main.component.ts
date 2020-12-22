@@ -891,7 +891,7 @@ export class HostserverMainComponent implements OnInit {
     this.checkRela.forEach((rel: Object) => {
       if(rel['checked']) relationshipIDs.push(rel['ralationshipID'])
     })
-    const needRelationship = relationshipIDs.length > 0
+    const needRelationship = relationshipIDs.length > 0 ? true : ''
     let moduleInstanceIDs: Array<any> = [];
     if(allOrCurrent === 'all') {
       moduleInstanceIDs = []
