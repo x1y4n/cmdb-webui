@@ -1,7 +1,15 @@
-import { Component, OnInit, Input, EventEmitter, Output, Renderer, AfterViewInit } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
-import { CmdbService } from '../../service/cmdb-service.service';
-import { Observable } from 'rxjs/Observable';
+import {
+  Component,
+  OnInit,
+  Input,
+  EventEmitter,
+  Output,
+  Renderer,
+  AfterViewInit,
+} from "@angular/core";
+import { Router, ActivatedRoute } from "@angular/router";
+import { CmdbService } from "../../service/cmdb-service.service";
+import { Observable } from "rxjs/Observable";
 declare var config: any;
 declare var cookie: any;
 declare var Base64: any;
@@ -9,216 +17,218 @@ declare var md5: any;
 declare var $: any;
 declare let swal: any;
 
-
 @Component({
-
-    selector: 'cmdb-nav',
-    templateUrl: './../view/cmdb-nav.component.html',
-    styleUrls: ['./style.css']
+  selector: "cmdb-nav",
+  templateUrl: "./../view/cmdb-nav.component.html",
+  styleUrls: ["./style.css"],
 })
 export class CmdbNavComponent implements OnInit, AfterViewInit {
+  userName: string;
+  getIsAdmin: string;
 
-    userName: string;
-    getIsAdmin: string;
+  //页面监听
+  pageHeight: number;
 
-    //页面监听
-    pageHeight: number
+  //密码
+  oldpassword: string = "";
+  newpassword: string = "";
+  new2password: string = "";
+  error: string;
 
-    //密码
-    oldpassword: string = "";
-    newpassword: string = "";
-    new2password: string = "";
-    error: string;
+  //nav收缩
+  navShowOrNot: boolean = true;
 
-    //nav收缩
-    navShowOrNot: boolean = true
+  //是否超级管理员 30超级 20系统 10普通
+  isAdmin: string;
 
-    //是否超级管理员 30超级 20系统 10普通
-    isAdmin: string
+  //下部ul样式
+  // ulBottom: boolean = true
 
-    //下部ul样式
-    // ulBottom: boolean = true
+  constructor(
+    private router: Router,
+    private CmdbService: CmdbService,
+    private route: ActivatedRoute,
+    private renderer: Renderer
+  ) {}
 
-    constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute, private renderer: Renderer) { }
+  ngOnInit() {
+    this.userName = this.CmdbService.getUserName();
+    this.getIsAdmin = this.CmdbService.getIsAdmin();
+    console.log("this.userNAm" + this.userName);
 
-    ngOnInit() {
-        this.userName = this.CmdbService.getUserName()
-        this.getIsAdmin = this.CmdbService.getIsAdmin()
-        console.log('this.userNAm' + this.userName)
+    this.pageHeight = document.documentElement.clientHeight - 45;
 
-        this.pageHeight = document.documentElement.clientHeight - 45
+    // 页面监听
+    Observable.fromEvent(window, "resize")
+      .debounceTime(100) // 以免频繁处理
+      .subscribe((event) => {
+        // 这里处理页面变化时的操作
+        // console.log('ddd' + document.documentElement.clientHeight );
+        this.pageHeight = document.documentElement.clientHeight - 45;
+      });
 
-        // 页面监听
-        Observable.fromEvent(window, 'resize')
-            .debounceTime(100) // 以免频繁处理
-            .subscribe((event) => {
-                // 这里处理页面变化时的操作
-                // console.log('ddd' + document.documentElement.clientHeight );
-                this.pageHeight = document.documentElement.clientHeight - 45
-
-            });
-
-        setTimeout(() => {
-            let arrCookie = document.cookie.split("; ")
-            for (let i in arrCookie) {
-                let arr = arrCookie[i].split('=')
-                if (arr[0] == 'isAdmin') {
-                    this.isAdmin = arr[1]
-                }
-            }
-            this.tabs = [
-            // {
-            //     name: '总览',
-            //     // icon:'fa fa-area-chart',
-            //     link: 'front-page',
-            //     show: true
-            // }, 
-            {
-                name: '资源查询',
-                // icon:'fa fa-area-chart',
-                link: 'resource-main',
-                show: true
-            },{
-                name: '维护管理',
-                // icon:'fa fa-area-chart',
-                link: 'maintain',
-                show: this.getIsAdmin === '30'
-            }, {
-                name: '消费管理',
-                // icon:'fa fa-area-chart',
-                link: 'consume',
-                show: true
-
-            }, {
-                name: '资源管理',
-                // icon:'fa fa-area-chart',
-                link: 'store-main',
-                show: true
-            }, {
-                name: '模型管理',
-                // icon:'fa fa-area-chart',
-                link: 'business',
-                show: this.isAdmin == '30' || this.isAdmin == '15' ? true : false
-            }, {
-                name: '基础资源维护',
-                // icon:'fa fa-area-chart',
-                link: 'hostserver-main',
-                show: true,
-                children: [
-                  {
-                    name: '维护组管理',
-                    // icon:'fa fa-area-chart',
-                    link: 'maintaingroup-main',
-                    show: true
-                  },
-                  {
-                    name: '配置变更',
-                    // icon:'fa fa-area-chart',
-                    link: 'configmodify-main',
-                    show: true
-                  },
-                ]
-            }
-            ]
-            this.tabss = [
-            //     {
-            //     name: '自动发现',
-            //     // icon:'fa fa-tv',
-            //     link: 'auto-main',
-            //     show: (this.isAdmin == '30' || this.isAdmin == '20') ? true : false
-            // },
-             {
-                name: '关系类型管理',
-                // icon:'fa fa-tv',
-                link: 'rela-main',
-                show: this.isAdmin == '30' ? true : false
-            },
-            {
-                name: '图标管理',
-                // icon:'fa fa-tv',
-                link: 'icon-main',
-                show: this.isAdmin == '30' ? true : false
-            },
-            {
-                name: '权限管理',
-                // icon:'fa fa-tv',
-                link: 'authority-main',
-                show: this.isAdmin == '30' ? true : false
-            },
-            {
-                name: '意见反馈',
-                link: 'feedback-main',
-                show: true
-            },
-            {
-                name: '帮助（版本V2.3.4）',
-                // icon:'fa fa-tv',
-                // link: '',
-                show: true
-            }
-            ]
-
-        }, 200);
-
-
-
-    }
-
-    ngAfterViewInit() {
-
-    }
-
-    //nav收缩展开
-    @Output()
-    navTog: EventEmitter<any> = new EventEmitter<any>()
-
-    // 显示文字 滑动收缩美观问题
-    showSpan: boolean = true
-
-    @Input()
-    url: string
-    @Input()
-    id: any
-
-    tabs: Array<any> = []
-
-    tabss: Array<any> = []
-    //nav  show or not 
-    // nav收缩发给父组件标记
-    @Output()
-    navToggleFlag: EventEmitter<any> = new EventEmitter<any>()
-    //nav收缩通知echarts resize
-    navToggle(flag: boolean) {
-        //发给logo
-        this.navToggleFlag.emit(Math.random())
-        this.showSpan = !flag ? false : true
-        let nav1 = document.getElementById("nav1");
-        let preUl = document.getElementById("preUl")
-        nav1.style.width = flag ? '226px' : '0px'
-        preUl.style.width = flag ? '226px' : '0px'
-        setTimeout(() => {
-            this.navTog.emit(flag)
-            this.navShowOrNot = flag
-
-        }, 0)
-        setTimeout(() => {
-            //延迟发布给页面 发布的是变化后的值
-            this.CmdbService.setSize(Math.random().toString())
-        }, 400)
-    }
-
-    //帮助
-    openPage(param: string) {
-        if (param == '帮助（版本V2.3.4）') {
-            window.open('resource/helper/ICMDB-guidebook.pdf')
+    setTimeout(() => {
+      let arrCookie = document.cookie.split("; ");
+      for (let i in arrCookie) {
+        let arr = arrCookie[i].split("=");
+        if (arr[0] == "isAdmin") {
+          this.isAdmin = arr[1];
         }
+      }
+      this.tabs = [
+        // {
+        //     name: '总览',
+        //     // icon:'fa fa-area-chart',
+        //     link: 'front-page',
+        //     show: true
+        // },
+        {
+          name: "资源查询",
+          // icon:'fa fa-area-chart',
+          link: "resource-main",
+          show: true,
+        },
+        {
+          name: "维护管理",
+          // icon:'fa fa-area-chart',
+          link: "maintain",
+          show: this.getIsAdmin === "30",
+        },
+        {
+          name: "消费管理",
+          // icon:'fa fa-area-chart',
+          link: "consume",
+          show: true,
+        },
+        {
+          name: "资源管理",
+          // icon:'fa fa-area-chart',
+          link: "store-main",
+          show: true,
+        },
+        {
+          name: "模型管理",
+          // icon:'fa fa-area-chart',
+          link: "business",
+          show: this.isAdmin == "30" || this.isAdmin == "15" ? true : false,
+        },
+        {
+          name: "应用架构",
+          link: "app-arch",
+          show: true,
+        },
+        {
+          name: "基础资源维护",
+          // icon:'fa fa-area-chart',
+          link: "*",
+          show: true,
+          children: [
+            {
+              name: "主机服务器",
+              // icon:'fa fa-area-chart',
+              link: "hostserver-main",
+              show: true,
+            },
+            {
+              name: "维护组管理",
+              // icon:'fa fa-area-chart',
+              link: "maintaingroup-main",
+              show: true,
+            },
+            {
+              name: "配置变更",
+              // icon:'fa fa-area-chart',
+              link: "configmodify-main",
+              show: true,
+            },
+          ],
+        },
+      ];
+      this.tabss = [
+        //     {
+        //     name: '自动发现',
+        //     // icon:'fa fa-tv',
+        //     link: 'auto-main',
+        //     show: (this.isAdmin == '30' || this.isAdmin == '20') ? true : false
+        // },
+        {
+          name: "关系类型管理",
+          // icon:'fa fa-tv',
+          link: "rela-main",
+          show: this.isAdmin == "30" ? true : false,
+        },
+        {
+          name: "图标管理",
+          // icon:'fa fa-tv',
+          link: "icon-main",
+          show: this.isAdmin == "30" ? true : false,
+        },
+        {
+          name: "权限管理",
+          // icon:'fa fa-tv',
+          link: "authority-main",
+          show: this.isAdmin == "30" ? true : false,
+        },
+        {
+          name: "意见反馈",
+          link: "feedback-main",
+          show: true,
+        },
+        {
+          name: "帮助（版本V2.3.4）",
+          // icon:'fa fa-tv',
+          // link: '',
+          show: true,
+        },
+      ];
+    }, 200);
+  }
+
+  ngAfterViewInit() {}
+
+  //nav收缩展开
+  @Output()
+  navTog: EventEmitter<any> = new EventEmitter<any>();
+
+  // 显示文字 滑动收缩美观问题
+  showSpan: boolean = true;
+
+  @Input()
+  url: string;
+  @Input()
+  id: any;
+
+  tabs: Array<any> = [];
+
+  tabss: Array<any> = [];
+  //nav  show or not
+  // nav收缩发给父组件标记
+  @Output()
+  navToggleFlag: EventEmitter<any> = new EventEmitter<any>();
+  //nav收缩通知echarts resize
+  navToggle(flag: boolean) {
+    //发给logo
+    this.navToggleFlag.emit(Math.random());
+    this.showSpan = !flag ? false : true;
+    let nav1 = document.getElementById("nav1");
+    let preUl = document.getElementById("preUl");
+    nav1.style.width = flag ? "226px" : "0px";
+    preUl.style.width = flag ? "226px" : "0px";
+    setTimeout(() => {
+      this.navTog.emit(flag);
+      this.navShowOrNot = flag;
+    }, 0);
+    setTimeout(() => {
+      //延迟发布给页面 发布的是变化后的值
+      this.CmdbService.setSize(Math.random().toString());
+    }, 400);
+  }
+
+  //帮助
+  openPage(param: string) {
+    if (param == "帮助（版本V2.3.4）") {
+      window.open("resource/helper/ICMDB-guidebook.pdf");
     }
-    setCurrentPageView() {
-      
-    }
-
-
-
-
-
+  }
+  setCurrentPageView() {}
 }

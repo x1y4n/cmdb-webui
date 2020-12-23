@@ -1,71 +1,87 @@
-import { Route } from '@angular/router';
-import { PageMainComponent } from './component/page-main.component'
+import { Route } from "@angular/router";
+import { PageMainComponent } from "./component/page-main.component";
 
-
-export const pageMainRoutes: Route[] = [{
-    path: '',
+export const pageMainRoutes: Route[] = [
+  {
+    path: "",
     component: PageMainComponent,
-    children: [{
-        path: '',
-        redirectTo: 'front-page',
-        pathMatch: 'full'
-    },
-    {
-        path: 'front-page',
-        loadChildren: '../frontpage/cmdb-frontpage.module#CmdbFrontPageModule'
-    }, {
-        path: 'business',
-        loadChildren: './modulemain/module-main.module#ModuleMainModule'
-    },
-    {
-        path: 'store-main',
-        loadChildren: './storemain/store-main.module#StoreMainModule'
-    },
-    {
-        path: 'resource-main',
-        loadChildren: './resourcemain/resource-main.module#ResourceMainModule'
-    },
-    {
-        path: 'rela-main',
-        loadChildren: './relamain/rela-main.module#RelaMainModule'
-    },
-    {
-        path: 'icon-main',
-        loadChildren: './iconmain/icon-main.module#IconMainModule'
-    },
-    {
-        path: 'authority-main',
-        loadChildren: './authoritymain/authority-main.module#AuthorityMainModule'
-    },
-    {
-        path: 'feedback-main',
-        loadChildren: './feedbackmain/feedback-main.module#FeedbackMainModule'
-    },
-    // {
-    //     path: 'auto-main',
-    //     component: AutoMainComponent,
-    //     children: [
-    //         ...cmdbAutoCheckRoutes
-    //     ]
-    // },
-    {
-        path: 'consume',
-        loadChildren: './consumemain/consume-main.module#ConsumeMainModule'
-    }, {
-        path: 'maintain',
-        loadChildren: './maintainmain/maintain-main.module#MaintainMainModule'
-    }, {
-        path: 'global-search',
-        loadChildren: '../public/public.module#PublicModule'
-    }, {
-        path: 'hostserver-main',
-        loadChildren: './hostservermain/hostserver-main.module#HostserverMainModule'
-    }, {
-        path: 'maintaingroup-main',
-        loadChildren: './maintaingroup/maintaingroup-main.module#MaintaingroupMainModule'
-    }, {
-        path: 'configmodify-main',
-        loadChildren: './configmodifymain/configmodify-main.module#ConfigmodifyMainModule'
-    },
-  ]
-}]
+    children: [
+      {
+        path: "",
+        redirectTo: "front-page",
+        pathMatch: "full",
+      },
+      {
+        path: "front-page",
+        loadChildren: "../frontpage/cmdb-frontpage.module#CmdbFrontPageModule",
+      },
+      {
+        path: "business",
+        loadChildren: "./modulemain/module-main.module#ModuleMainModule",
+      },
+      {
+        path: "store-main",
+        loadChildren: "./storemain/store-main.module#StoreMainModule",
+      },
+      {
+        path: "resource-main",
+        loadChildren: "./resourcemain/resource-main.module#ResourceMainModule",
+      },
+      {
+        path: "app-arch",
+        loadChildren: "./apparch/app-arch.module#AppArchModule",
+      },
+      {
+        path: "rela-main",
+        loadChildren: "./relamain/rela-main.module#RelaMainModule",
+      },
+      {
+        path: "icon-main",
+        loadChildren: "./iconmain/icon-main.module#IconMainModule",
+      },
+      {
+        path: "authority-main",
+        loadChildren:
+          "./authoritymain/authority-main.module#AuthorityMainModule",
+      },
+      {
+        path: "feedback-main",
+        loadChildren: "./feedbackmain/feedback-main.module#FeedbackMainModule",
+      },
+      // {
+      //     path: 'auto-main',
+      //     component: AutoMainComponent,
+      //     children: [
+      //         ...cmdbAutoCheckRoutes
+      //     ]
+      // },
+      {
+        path: "consume",
+        loadChildren: "./consumemain/consume-main.module#ConsumeMainModule",
+      },
+      {
+        path: "maintain",
+        loadChildren: "./maintainmain/maintain-main.module#MaintainMainModule",
+      },
+      {
+        path: "global-search",
+        loadChildren: "../public/public.module#PublicModule",
+      },
+      {
+        path: "hostserver-main",
+        loadChildren:
+          "./hostservermain/hostserver-main.module#HostserverMainModule",
+      },
+      {
+        path: "maintaingroup-main",
+        loadChildren:
+          "./maintaingroup/maintaingroup-main.module#MaintaingroupMainModule",
+      },
+      {
+        path: "configmodify-main",
+        loadChildren:
+          "./configmodifymain/configmodify-main.module#ConfigmodifyMainModule",
+      },
+    ],
+  },
+];
