@@ -137,6 +137,10 @@ export class CmdbTopMenuComponent implements OnInit {
   transferedPageIndex: number = 1
   selectedTransferedDatas: Array<any> = []
   total1: number;
+  statusSelect: Array<any> = []
+  filtersOfStatus: Array<any> = []
+  filterDropdownVisible: Boolean = false
+
   constructor(
     private router: Router,
     private CmdbService: CmdbService,
@@ -323,6 +327,23 @@ export class CmdbTopMenuComponent implements OnInit {
       }
     });
   }
+  getFilterSource() {
+    let url = `warehouse/transferNotConfirm.do?hid=${this.CmdbService.getHireId()}`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      this.filtersOfStatus = []
+      if (data["code"] == "000000") {
+        data.data.hosts.forEach((item: any) => {
+          if(this.filtersOfStatus.findIndex(ele => {return ele.value === item.committer}) === -1) {
+            this.filtersOfStatus.push({
+              text: `${item.committer}移交`,
+              value: item.committer,
+              byDefault: false
+            })
+          }
+        })
+      }
+    })
+  }
   transferNotConfirm() {
     this.transferedLoading = true
     let url = `warehouse/transferNotConfirm.do?hid=${this.CmdbService.getHireId()}`
@@ -332,7 +353,13 @@ export class CmdbTopMenuComponent implements OnInit {
         data.data.hosts.forEach((item: Object) => {
            item['名称'] = item['hostName']
         })
-        this.transferedListDataAll = data.data.hosts
+        if(this.statusSelect.length === 0){
+          this.transferedListDataAll = data.data.hosts
+        } else {
+          this.transferedListDataAll = data.data.hosts.filter((item: any) => {
+            return this.statusSelect.indexOf(item.committer) !== -1
+          })
+        }
         this.total1 = this.transferedListDataAll.length
         this.transferedPageIndex = 1
         this.transferedListData = this.transferedListDataAll.slice(this.transferedPagesize * (this.transferedPageIndex - 1), this.transferedPagesize * this.transferedPageIndex)
@@ -340,6 +367,29 @@ export class CmdbTopMenuComponent implements OnInit {
       } else {
       }
     });
+  }
+  changeDrownStatus() {
+    this.filterDropdownVisible = !this.filterDropdownVisible
+    if(!this.filterDropdownVisible) this.transferNotConfirm()
+  }
+  filterChange(select: Array<any>, searchAddress: any) {
+    this.filterDropdownVisible = false
+    let arr: Array<any> = []
+    select.forEach(ele => {
+      arr.push("\'" + ele + "\'")
+    });
+    this.transferNotConfirm()
+  }
+  // 自定义筛选功能
+  filterStatusChange(select: any) {
+    this.statusSelect = select
+  }
+  resetStatus() {
+    this.statusSelect = []
+    this.filtersOfStatus.forEach(item => {
+      item.byDefault = false
+    })
+    this.filterChange(this.statusSelect, 'status')
   }
   // 全选
   transferedCheckAll(value: Boolean) {
@@ -520,6 +570,7 @@ export class CmdbTopMenuComponent implements OnInit {
     // $('#shareModal').modal('show')
     this.isTransferVisible = true;
     this.transferNotConfirm()
+    this.getFilterSource()
     this.getHostChangeList();
   }
 

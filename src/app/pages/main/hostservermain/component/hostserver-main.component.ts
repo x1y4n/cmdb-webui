@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit,EventEmitter } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../../core/service/cmdb-service.service';
 import {
@@ -99,7 +99,20 @@ export class HostserverMainComponent implements OnInit {
   removerUserListAll: Array<any> = []
   removerUserId: number = 0
   layerIndex: number = -1
-  exportLoading: Boolean = false
+  // exportLoading: Boolean = false
+  exportLoading: number = 0;
+  // exlName: string
+  checkRela:any = [];  // 导出时多选关系
+  // 导出时关系多选
+  allRelaChecked = false;
+  RelaIndeterminate = false;
+  // CI搜索框
+  relationshipModuleList: any = [];
+  relashipModuleList: any = {}
+  relationshipModule: string = "999999"
+  ralationshipID: string = ''
+  relationID: EventEmitter<any> = new EventEmitter<any>()
+
   // 主机筛选字段
   filtersOfStatus: Array<any> = []
   filtersOfVirtualMachine: Array<any> = [
@@ -168,9 +181,10 @@ export class HostserverMainComponent implements OnInit {
           toastr['warning'](`${userName}名下在CMDB中未找到任何维护组，如需维护主机服务器信息，请联系CMDB管理员创建维护组`)
         }
         this.maintaingrouplist = data.data
-        if (data.data.length > 0) this.maintainGroupID = data.data[0].maintainGroupID
-        this.getInstanceListByGroupID(83)
-        this.getInstanceListByGroupID(82)
+        if (data.data.length > 0) {
+          this.maintainGroupID = data.data[0].maintainGroupID
+          data.data[0].groupName === '服务器维护组' ? this.getInstanceListByGroupID(82) : this.getInstanceListByGroupID(83)
+        }
       }
     })
   }
@@ -211,6 +225,10 @@ export class HostserverMainComponent implements OnInit {
   updateFilter(value: string[]): void {
     this.searchGenderList = value;
     this.searchData(true);
+  }
+  changeDrownStatus() {
+    this.filterDropdownVisible = !this.filterDropdownVisible
+    if(!this.filterDropdownVisible) this.getInstanceListByGroupID(83)
   }
 
   filterChange(select: Array<any>, searchAddress: any) {
@@ -475,7 +493,7 @@ export class HostserverMainComponent implements OnInit {
           if(this.isBatchEdit) this.hostFieldWithNotAutofind.splice(this.hostFieldWithNotAutofind.findIndex(item => item === "节点编号"), 1);
           this.hasAutoFindHostField = data.data.length !== 0
         }
-        resolve()
+        resolve(true)
       });
     })
   }
@@ -644,7 +662,6 @@ export class HostserverMainComponent implements OnInit {
         },
         btn2: function (index: number, layero: any) {
           layer.close(index);
-          that.toCancelRemove()
           //return false 开启该代码可禁止点击该按钮关闭
         },
       });
@@ -766,26 +783,152 @@ export class HostserverMainComponent implements OnInit {
       }
     });
   }
-  toCancelRemove() {
 
+  getModuleRalationshipList(moduleid: any, isIP: any=true) {
+    return new Promise((resolve) => {
+      this.checkRela = []
+      this.allRelaChecked = false
+      this.RelaIndeterminate = false
+      let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + moduleid
+      this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+          if (data["code"] == "000000") {
+              this.relationshipModuleList = data.data;
+              this.relashipModuleList[moduleid] = data.data;
+              for(let temp of data.data){
+                  this.checkRela.push({ralationshipModule:temp.ralationshipModule, ralationshipID:temp.ralationshipID, checked: false})
+                  if(isIP && temp.ralationshipModule == "IP"){
+                      this.relationshipModule = temp.ralationshipID
+                      this.relationID.emit(temp.ralationshipID)
+                      this.ralationshipID = temp.ralationshipID
+                  }
+              }
+
+          }
+          resolve(true)
+      })
+    })
   }
   /**
    * 导出服务器或主机
    */
-  exportHost(): void {
-    this.exportLoading = true
-    let url = `${config.webServer}instance/exportInstanceForMaintain.do`
+  showExport(ind: number) {
+      var that = this
+      if (ind == 1) {
+          that.exportLoading = 1
+          that.exportHost("all", ind)
+          return;
+      }
+      that.checkRela.forEach((item:any) => item.checked = false);
+      that.allRelaChecked = false
+      that.RelaIndeterminate = false
+      if(this.activehost) {
+        this.getModuleRalationshipList(83, true)
+      } else {
+        this.getModuleRalationshipList(82, true)
+      }
+      layer.open({
+          type: 1,
+          title: '确认导出实例',
+          area: ['420px', '320px'],
+          shade: 0,
+          offset: 'auto',
+          content: $(`#checkcheck`),
+          btn: ['导出全部', '导出当前页','导出所选'],
+          btnAlign: 'c',
+          yes: function () {
+              layer.closeAll();
+              that.exportLoading = 1
+              that.exportHost("all", ind)
+          },
+          btn2: function () {
+              layer.closeAll();
+              that.exportLoading = 1
+              that.exportHost("sec", ind)
+          },
+          btn3: function () {
+              layer.closeAll();
+              that.exportHost("select", ind)
+          },
+          end: function () {
+              $('#checkcheck').css({ display: 'none' })
+          },
+          zIndex: layer.zIndex,
+          success: function (layero: any) {
+              layer.setTop(layero);
+
+          }
+      });
+  }
+  updateAllRelaChecked(): void {
+    this.RelaIndeterminate = false;
+    if (this.allRelaChecked) {
+      this.checkRela.forEach((item:any) => item.checked = true);
+    } else {
+      this.checkRela.forEach((item:any) => item.checked = false);
+    }
+  }
+  updateSingleRelaChecked(list: string[]): void {
+    for(let ch of this.checkRela){
+        if(list.indexOf(ch.ralationshipID) > -1){
+            ch.checked = true
+        }else{
+            ch.checked = false
+        }
+    }
+    if (this.checkRela.every((item:any) => item.checked === false)) {
+      this.allRelaChecked = false;
+      this.RelaIndeterminate = false;
+    } else if (this.checkRela.every((item:any) => item.checked === true)) {
+      this.allRelaChecked = true;
+      this.RelaIndeterminate = false;
+    } else {
+      this.RelaIndeterminate = true;
+    }
+  }
+
+  exportHost(allOrCurrent: string, ind: number): void {
+    let relationshipIDs: Array<any> = []
+    this.checkRela.forEach((rel: Object) => {
+      if(rel['checked']) relationshipIDs.push(rel['ralationshipID'])
+    })
+    const needRelationship = relationshipIDs.length > 0 ? true : ''
+    let moduleInstanceIDs: Array<any> = [];
+    if(allOrCurrent === 'all') {
+      moduleInstanceIDs = []
+    }
+    if(allOrCurrent === 'sec') {
+      if(this.activehost) {
+        moduleInstanceIDs = this.hostServerDataList.map(item => {return item.ModuleInstanceID})
+      } else {
+        moduleInstanceIDs = this.serverDataList.map(item => {return item.ModuleInstanceID})
+      }
+    }
+    if(allOrCurrent === 'select') {
+      if(this.activehost) {
+        this.hostServerDataListAll.forEach(item => {
+          if(item.checked) moduleInstanceIDs.push(item.ModuleInstanceID)
+        })
+      } else {
+        this.serverDataListAll.forEach(item => {
+          if(item.checked) moduleInstanceIDs.push(item.ModuleInstanceID)
+        })
+      }
+    }
+
+    this.exportLoading = 1
+    let url = `${config.webServer}instance/exportInstance.do`
     let that = this
     var xhr = new XMLHttpRequest();
     xhr.open('post', url, true);
     xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xhr.responseType = "blob"; // 返回类型blob
     xhr.withCredentials = true;
-    xhr.send(`moduleID=${this.activehost ? 83 : 82}&groupID=${this.maintainGroupID}`)
+    xhr.send(`moduleID=${this.activehost ? 83 : 82}&maintainGroupID=${this.maintainGroupID}&needRelationship=${needRelationship}` +
+      `&relationshipIDs=${relationshipIDs.join(',')}&isResourceExport=true&moduleInstanceIDs=${moduleInstanceIDs.join(',')}`)
     xhr.onreadystatechange = function () {
       if (xhr.readyState == 4 && xhr.status == 200) {
         var blob = xhr.response;
-        var fileName = that.activehost ? '主机实例.xlsx' : '服务器实例.xlsx';
+        var fileName = that.activehost ? '主机实例.xls' : '服务器实例.xls';
         if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
           navigator.msSaveBlob(blob, fileName);
         } else {
@@ -795,7 +938,7 @@ export class HostserverMainComponent implements OnInit {
           link.click();
           window.URL.revokeObjectURL(link.href);
         }
-        that.exportLoading = false;
+        that.exportLoading = 0;
       }
     };
 

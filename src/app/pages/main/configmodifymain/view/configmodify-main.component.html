@@ -23,7 +23,7 @@
                         nzFormat="yyyy-MM-dd HH:mm" [nzPlaceHolder]="[ '开始时间', '结束时间' ]"
                         (ngModelChange)=" onChange($event)" (nzOnOk)="onOk($event)" [formControlName]="control.key"
                         [attr.id]="control.key"></nz-range-picker>
-                      <input *ngIf="control.name!='时间范围'" style="font-size: 12px;width: 300px;" nz-input
+                      <input *ngIf="control.name!='时间范围'" style="font-size: 12px;width: 350px;" nz-input
                         [placeholder]="" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
                     </nz-form-control>
                   </nz-form-item>
@@ -119,7 +119,7 @@
                   <ng-template #anticonSearch>
                     <i class="anticon anticon-search" style="margin-right: 8px;" (click)="keywordSearch()"></i>
                   </ng-template>
-                  <nz-table *ngIf="maintainval===0" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'420px'}"
+                  <nz-table *ngIf="maintainval===0" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'390px'}"
                     [nzFrontPagination]="false" [nzData]="selectTableList" [nzLoading]="loading" [nzTotal]="total"
                     [(nzPageIndex)]="pageNum" [(nzPageSize)]="pageSize" (nzPageIndexChange)="initData()"
                     (nzPageSizeChange)="initData(true)">
@@ -140,7 +140,7 @@
                       </tr>
                     </tbody>
                   </nz-table>
-                  <nz-table *ngIf="maintainval===1" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'420px'}"
+                  <nz-table *ngIf="maintainval===1" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'390px'}"
                     [nzFrontPagination]="false" [nzData]="selectTableList" [nzLoading]="loading" [nzTotal]="total"
                     [(nzPageIndex)]="pageNum" [(nzPageSize)]="pageSize" (nzPageIndexChange)="initData()"
                     (nzPageSizeChange)="initData(true)">
@@ -161,7 +161,7 @@
                       </tr>
                     </tbody>
                   </nz-table>
-                  <nz-table *ngIf="maintainval===2" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'420px'}"
+                  <nz-table *ngIf="maintainval===2" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'390px'}"
                     [nzFrontPagination]="false" [nzData]="selectTableList" [nzLoading]="loading" [nzTotal]="total"
                     [(nzPageIndex)]="pageNum" [(nzPageSize)]="pageSize" (nzPageIndexChange)="initData()"
                     (nzPageSizeChange)="initData(true)">
@@ -182,7 +182,7 @@
                       </tr>
                     </tbody>
                   </nz-table>
-                  <nz-table *ngIf="maintainval===3" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'420px'}"
+                  <nz-table *ngIf="maintainval===3" #ajaxTable nzShowSizeChanger [nzScroll]="{ y:'390px'}"
                     [nzFrontPagination]="false" [nzData]="selectTableList" [nzLoading]="loading" [nzTotal]="total"
                     [(nzPageIndex)]="pageNum" [(nzPageSize)]="pageSize" (nzPageIndexChange)="initData()"
                     (nzPageSizeChange)="initData(true)">
