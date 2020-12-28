@@ -39,37 +39,77 @@
                 [nzIndeterminate]="indeterminate1" (nzCheckedChange)="checkAll($event, 1)"></th>
               <th nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">名称</th>
               <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">ip</th>
-              <th nzShowSort nzWidth="100px" nzSortKey="状态" >状态
-                <nz-dropdown class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
-                  [nzVisible]="filterDropdownVisible" (nzVisibleChange)="changeDrownStatus()">
-                  <i [class]="statusSelect.length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
-                     nz-dropdown></i>
+              <th *ngFor="let column of hostAttrData" nzShowSort style="min-width: 168px" nzLeft="360px"
+                [nzSortKey]="column">
+                {{column}}
+                <nz-dropdown *ngIf="column === '状态'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
+                  [nzVisible]="filterDropdownVisible[0]" (nzVisibleChange)="changeDrownStatus(0)">
+                  <i [class]="statusSelect[0].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
+                     nz-dropdown style="right: 15px;"></i>
                   <div class="custom-filter-dropdown">
-                    <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event)">
+                    <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,0)">
                       <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfStatus">
                         <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
                       </div>
                     </nz-checkbox-wrapper>
                     <div class="filter-btn">
                       <a class="ant-table-filter-dropdown-link confirm" href="javascript:;"
-                        (click)="filterChange(statusSelect,'status')">
+                        (click)="filterChange(statusSelect[0],'status',0)">
                         <span>确定</span>
                       </a>
                       <a class="ant-table-filter-dropdown-link clear" href="javascript:;"
-                        (click)="resetStatus()">
+                        (click)="resetStatus('status',0)">
                         <span>重置</span>
                       </a>
                     </div>
                   </div>
                 </nz-dropdown>
+                <nz-dropdown *ngIf="column === '是否为虚拟机'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
+                [nzVisible]="filterDropdownVisible[1]" (nzVisibleChange)="changeDrownStatus(1)">
+                <i [class]="statusSelect[1].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
+                  style="right: -15px;"
+                   nz-dropdown></i>
+                <div class="custom-filter-dropdown">
+                  <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,1)">
+                    <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfVirtualMachine">
+                      <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                    </div>
+                  </nz-checkbox-wrapper>
+                  <div class="filter-btn">
+                    <a class="ant-table-filter-dropdown-link confirm" style="margin-right: 16px;" href="javascript:;"
+                      (click)="filterChange(statusSelect[1],'isVirtual',1)">
+                      <span>确定</span>
+                    </a>
+                    <a class="ant-table-filter-dropdown-link clear" href="javascript:;"
+                      (click)="resetStatus('isVirtual',1)">
+                      <span>重置</span>
+                    </a>
+                  </div>
+                </div>
+              </nz-dropdown>
+              <nz-dropdown *ngIf="column === '部署环境'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
+              [nzVisible]="filterDropdownVisible[2]" (nzVisibleChange)="changeDrownStatus(2)">
+              <i [class]="statusSelect[2].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
+                 nz-dropdown></i>
+              <div class="custom-filter-dropdown">
+                <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,2)">
+                  <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfDeployEnv">
+                    <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                  </div>
+                </nz-checkbox-wrapper>
+                <div class="filter-btn">
+                  <a class="ant-table-filter-dropdown-link confirm" style="margin-right: 16px;" href="javascript:;"
+                    (click)="filterChange(statusSelect[2],'depEnvironment',2)">
+                    <span>确定</span>
+                  </a>
+                  <a class="ant-table-filter-dropdown-link clear" href="javascript:;"
+                    (click)="resetStatus('depEnvironment',2)">
+                    <span>重置</span>
+                  </a>
+                </div>
+              </div>
+            </nz-dropdown>
               </th>
-              <th nzShowSort nzWidth="100px" nzSortKey="是否为虚拟机" nzShowFilter [nzFilters]="filtersOfVirtualMachine" (nzFilterChange)="filterChange($event,'isVirtual')">是否虚拟机</th>
-              <th nzShowSort nzWidth="100px" nzSortKey="所属应用系统">所属应用系统</th>
-              <th nzShowSort nzWidth="200px" nzSortKey="部署环境" nzShowFilter [nzFilters]="filtersOfDeployEnv" (nzFilterChange)="filterChange($event,'depEnvironment')">部署环境</th>
-              <th nzShowSort nzWidth="100px" nzSortKey="运维负责人">运维负责人</th>
-              <th nzShowSort nzWidth="100px" nzSortKey="操作系统类型">操作系统类型</th>
-              <th nzShowSort nzWidth="300px" nzSortKey="操作系统版本">操作系统版本</th>
-              <th nzShowSort nzWidth="60px" nzSortKey="操作系统位数">操作系统位数</th>
             </tr>
           </thead>
           <tbody>
@@ -78,18 +118,12 @@
                 (nzCheckedChange)="refreshStatus($event)"></td>
               <td nzWidth="150px" nzLeft="60px">{{data['名称']}}</td>
               <td nzWidth="150px" nzLeft="210px">{{data['ip']}}</td>
-              <td nzWidth="100px">
-                <span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle"
-                    [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '未运行' ? '#fadb14' : 'red' }"></i>
-                  {{ data['状态'] }}</span>
+              <td *ngFor="let column of hostAttrData" style="min-width: 168px" nzLeft="360px">
+                <span *ngIf="column !== '状态'">{{data[column]}}</span>
+                <span *ngIf="column === '状态'"><i class="anticon anticon-exclamation-circle"
+                  [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '未运行' ? '#fadb14' : 'red' }"></i>
+                {{ data['状态'] }}</span>
               </td>
-              <td nzWidth="100px">{{data['是否为虚拟机']}}</td>
-              <td nzWidth="100px">{{data['所属应用系统']}}</td>
-              <td nzWidth="200px">{{data['部署环境']}}</td>
-              <td nzWidth="100px">{{data['运维负责人']}}</td>
-              <td nzWidth="100px">{{data['操作系统类型']}}</td>
-              <td nzWidth="300px">{{data['操作系统版本']}}</td>
-              <td nzWidth="100px">{{data['操作系统位数']}}</td>
             </tr>
           </tbody>
         </nz-table>
@@ -194,7 +228,8 @@
                         <span *ngIf="!isEditAttrInfo" [title]='modal[row.attributesName]'
                           [ngClass]="{'attr-span-right-long':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }">{{modal[row.attributesName]}}</span>
                         <input *ngIf="isEditAttrInfo && row.attributesType !== 'OPTION'" 
-                        class="attr-span-right-long form-control input-inline input-ins-right" 
+                        class="attr-span-right form-control input-ins-right" 
+                        [ngClass]="{'attr-span-right-item':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }"
                         [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000"
                         type='text '
                         [name]="row.instanceColumnName" />
@@ -245,7 +280,7 @@
                   <div>
                     {{modal.editModuleIns}}
                   </div>
-                  <sel-table [data]='info' [isRelationShipEditable]=false [selectedInstanceID]="modal['ID']"></sel-table>
+                  <sel-table *ngIf="info.instance.length !== 0" [data]='info' [isRelationShipEditable]=false [selectedInstanceID]="modal['ID']"></sel-table>
                 </div>
               </div>
               <!--变更记录-->
@@ -292,7 +327,7 @@
                   <thead nzSingleSort>
                     <tr>
                       <th>变更单号</th>
-                      <th>属性</th>
+                      <th>变更项</th>
                       <th>原值</th>
                       <th>现值</th>
                       <th>时间</th>

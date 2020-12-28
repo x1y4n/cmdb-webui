@@ -130,7 +130,7 @@ export class ConfigmodifyMainComponent implements OnInit {
           if(val === 2 && data.data.length > 0) this.hasServerMaintainGroup = data.data.some((item: any) => {
             return item['groupName'] === '服务器维护组'
           });
-          resolve()
+          resolve(true)
         }
       })
     })

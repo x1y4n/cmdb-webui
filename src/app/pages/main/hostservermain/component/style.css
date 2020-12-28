@@ -173,7 +173,7 @@ td {
   text-overflow: ellipsis;
   position: relative;
   top: 5px;
-  width: 250px
+  width: 220px
 }
 .single-search-host {
   display: inline-block;
@@ -183,4 +183,7 @@ td {
 ::ng-deep .single-search-host > single-search > div > div {
   position: absolute;
   left: 0px !important;
+}
+::ng-deep .ant-calendar-picker {
+  width: 350px;
 }
