@@ -389,6 +389,7 @@ export class CmdbTopMenuComponent implements OnInit {
     this.filtersOfStatus.forEach(item => {
       item.byDefault = false
     })
+    this.filtersOfStatus = JSON.parse(JSON.stringify(this.filtersOfStatus))
     this.filterChange(this.statusSelect, 'status')
   }
   // 全选

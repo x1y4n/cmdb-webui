@@ -10,6 +10,7 @@ import { registerLocaleData } from '@angular/common';
 import zh from '@angular/common/locales/zh';
 import { indexOf, values } from 'lodash';
 import { fa_IR } from 'ng-zorro-antd';
+import { async } from '@angular/core/testing';
 registerLocaleData(zh);
 declare var $: any;
 declare var config: any;
@@ -125,8 +126,8 @@ export class HostserverMainComponent implements OnInit {
     isVirtual: '',
     depEnvironment: ''
   }
-  statusSelect: Array<any> = ['运行中']
-  filterDropdownVisible: Boolean = false
+  statusSelect: Array<any> = [['运行中'],[],[]]
+  filterDropdownVisible: Array<any> = [false, false, false]
   hostFieldWithNotAutofind: Array<any> = []  // 主机非自动发现属性
   //所有下拉菜单数据数组 最终数据
   allOptionData: any = {}
@@ -135,6 +136,7 @@ export class HostserverMainComponent implements OnInit {
   //CI下拉菜单最终数据
   selOptions: any = {}
   isServerMaintainGroup = false
+  hostAttrData: Array<any> = []
 
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
   }
@@ -159,6 +161,7 @@ export class HostserverMainComponent implements OnInit {
     for (let i of this.controlArrayServer) {
       this.validateFormServer.addControl(i.key, new FormControl());
     }
+    this.getWarehouseHost()
     this.getMaintainGroupByUser()
     this.serverColumn = ['健康状态', '标签名称', '品牌', '型号', '产品序列号', '机柜编号',
       '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人', 'MA到期时间', '电源类型', '电源功率',
@@ -226,13 +229,13 @@ export class HostserverMainComponent implements OnInit {
     this.searchGenderList = value;
     this.searchData(true);
   }
-  changeDrownStatus() {
-    this.filterDropdownVisible = !this.filterDropdownVisible
-    if(!this.filterDropdownVisible) this.getInstanceListByGroupID(83)
+  changeDrownStatus(val: number) {
+    this.filterDropdownVisible[val] = !this.filterDropdownVisible[val]
+    if(!this.filterDropdownVisible[val]) this.getInstanceListByGroupID(83)
   }
 
-  filterChange(select: Array<any>, searchAddress: any) {
-    this.filterDropdownVisible = false
+  filterChange(select: Array<any>, searchAddress: any, val: number) {
+    this.filterDropdownVisible[val] = false
     let arr: Array<any> = []
     select.forEach(ele => {
       arr.push("\'" + ele + "\'")
@@ -241,15 +244,32 @@ export class HostserverMainComponent implements OnInit {
     this.getInstanceListByGroupID(83)
   }
   // 自定义筛选功能
-  filterStatusChange(select: any) {
-    this.statusSelect = select
+  filterStatusChange(select: any, val: number) {
+    this.statusSelect[val] = select
   }
-  resetStatus() {
-    this.statusSelect = []
-    this.filtersOfStatus.forEach(item => {
-      item.byDefault = false
-    })
-    this.filterChange(this.statusSelect, 'status')
+  resetStatus(column: string, val: number) {
+    this.statusSelect[val] = []
+    let filters: Array<any>
+    if(val === 0) {
+      filters = [...this.filtersOfStatus]
+      filters.forEach(ele => {
+        ele.byDefault = false
+      })
+      this.filtersOfStatus = JSON.parse(JSON.stringify(filters))
+    } else if (val === 1) {
+      filters = [...this.filtersOfVirtualMachine]
+      filters.forEach(ele => {
+        ele.byDefault = false
+      })
+      this.filtersOfVirtualMachine = JSON.parse(JSON.stringify(filters))
+    } else if (val === 2) {
+      filters = [...this.filtersOfDeployEnv]
+      filters.forEach(ele => {
+        ele.byDefault = false
+      })
+      this.filtersOfDeployEnv = JSON.parse(JSON.stringify(filters))
+    }
+    this.filterChange(this.statusSelect[val], column, val)
   }
   checkAll(value: boolean): void {
     if (this.activehost) {
@@ -318,22 +338,31 @@ export class HostserverMainComponent implements OnInit {
     this.serverpageIndex = 1;
     this.selectedIDs.splice(0)
     this.selectedDatas.splice(0)
-    
+
     this.isServerMaintainGroup = false
     this.maintaingrouplist.forEach(item => {
       if(item.maintainGroupID === this.maintainGroupID) this.isServerMaintainGroup = item.groupName === '服务器维护组'
     })
     this.activehost = !this.isServerMaintainGroup
-    if(this.isServerMaintainGroup) this.resetFilters()
+
+    this.resetFilters()
     this.activehost ? this.getInstanceListByGroupID(83) : this.getInstanceListByGroupID(82)
   }
   // 重置筛选数据
   resetFilters() {
+    this.resetStatus('isVirtual',1)
+    this.resetStatus('depEnvironment',2)
+    this.statusSelect[0] = ["'运行中'"]
     this.filterObject = {
       status: "'运行中'",
       isVirtual: '',
       depEnvironment: ''
     }
+    let filters: Array<any>
+    filters = [...this.filtersOfStatus]
+    filters.forEach(ele => {
+      ele.byDefault = ele.value === '运行中'
+    })
   }
   initData() {
     this.hostServerKeyword = '';
@@ -355,6 +384,21 @@ export class HostserverMainComponent implements OnInit {
     } else {
       this.getInstanceListByGroupID(82)
     }
+  }
+  /**
+   * 获取主机关系信息
+   */
+  getWarehouseHost() {
+    let url = `warehouse/getWarehouseInstanceAttributes.do?moduleID=${this.activehost ? 83 : 82}`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data.code == '000000') {
+         data.data.forEach((ele: any) => {
+           if(ele.attributesName !== '名称' && ele.attributesName !== '服务器类型' &&  ele.attributesName !== 'IP') {
+             this.hostAttrData.push(ele.attributesName)
+           }
+        })
+      }
+    });
   }
   /**
    * 根据模型id与维护组id获取实例
@@ -418,16 +462,13 @@ export class HostserverMainComponent implements OnInit {
     });
     this.hostIDs = [val['ModuleInstanceID']]
     await this.getHostFieldWithNotAutofind()
-    this.modalList.forEach((model: Object, modelIndex: number) => {
-      // 获取基础属性
-      this.getWarehouseInstanceAttributes(model, modelIndex)
-      // 获取关系信息
-      this.getRelationshipedInstance(model, modelIndex)
-    })
+    // 获取基础属性
+    this.getWarehouseInstanceAttributes(this.modalList[0], 0)
+    // 获取关系信息
+    await  this.getRelationshipedInstance(this.modalList[0], 0)
     this.validateFormServer.patchValue({ 'dateTime': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()] })
     this.onTimeChange([new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()])
     this.getRecord()
-    this.title = this.activehost ? '主机详情' : '服务器详情'
     this.isEditAttrInfo = false
     this.showLayer(this.modalList);
   }
@@ -439,10 +480,13 @@ export class HostserverMainComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         // 过滤将非自动发现字段放到前面
-        data.data.sort((a: any, b: any) => {
-          return this.hostFieldWithNotAutofind.indexOf(a.attributesName) === -1 ? 1 : -1
-        });
+        // data.data.sort((a: any, b: any) => {
+        //   return this.hostFieldWithNotAutofind.indexOf(a.attributesName) === -1 ? 1 : -1
+        // });
         this.modalList[modelIndex]['attrData'] = data.data
+        if(this.activehost) this.modalList[modelIndex]['attrData'] = data.data.filter((ele: any) => {
+          return ele.attributesName !== '服务器类型' &&  ele.attributesName !== 'IP'
+        })
         this.getOptionData(model, modelIndex)
       }
     });
@@ -451,13 +495,25 @@ export class HostserverMainComponent implements OnInit {
    * 获取主机关系信息
    */
   getRelationshipedInstance(model: Object, modelIndex: number) {
-    let url = `instance/getRelationshipedInstance.do?moduleID=${this.activehost ? 83 : 82}` +
-      `&instanceID=${model['ModuleInstanceID']}&from=1&to=99999`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        this.modalList[modelIndex]['allRelaGroup'] = data.data
-      }
-    });
+    return new Promise(resolve => {
+      let url = `instance/getRelationshipedInstance.do?moduleID=${this.activehost ? 83 : 82}` +
+        `&instanceID=${model['ModuleInstanceID']}&from=1&to=99999`
+      this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+        if (data.code == '000000') {
+          this.modalList[modelIndex]['allRelaGroup'] = data.data
+          const titleArr: Array<any> = []
+          data.data.forEach((ele:any) => {
+            if(ele.ralationshipModule === 'IP') {
+              ele.instance.forEach((ins: any) => {
+                titleArr.push(ins['名称'])
+              });
+            }
+          });
+          this.title = this.activehost ? '主机详情' + titleArr.join(',') : '服务器详情'
+        }
+        resolve(true)
+      });
+    })
   }
   /**
    * 获取所有下拉菜单数据数组 最终数据
@@ -523,9 +579,10 @@ export class HostserverMainComponent implements OnInit {
   showLayer(row: any) {
     const that = this
     setTimeout(() => {
+      const titleName = this.activehost ? this.title : that.title + row[0]['产品序列号']
       this.layerIndex = layer.open({
         type: 1,
-        title: [that.title, 'text-align: left;font-size: 18px;font-weight: 600'],
+        title: [titleName, 'text-align: center;font-size: 18px;font-weight: 600'],
         content: $(`#${row['名称']}`),
         area: ['1150px', '650px'],
         shade: 0,

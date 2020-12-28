@@ -342,6 +342,19 @@ summary {
   width: 635px
 }
 
+.attr-span-right-item {
+  display: inline-block;
+  text-indent: 5px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: relative;
+  top: 5px;
+  width: 220px;
+  margin-right: 405px;
+}
+
 .attr-span-right {
   display: inline-block;
   text-indent: 5px;
@@ -351,7 +364,7 @@ summary {
   text-overflow: ellipsis;
   position: relative;
   top: 5px;
-  width: 250px
+  width: 220px
 }
 
 /*模态框关系span*/
