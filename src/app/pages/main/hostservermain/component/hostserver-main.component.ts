@@ -247,7 +247,7 @@ export class HostserverMainComponent implements OnInit {
   filterStatusChange(select: any, val: number) {
     this.statusSelect[val] = select
   }
-  resetStatus(column: string, val: number) {
+  resetStatus(column: string, val: number, groupChange ?:Boolean) {
     this.statusSelect[val] = []
     let filters: Array<any>
     if(val === 0) {
@@ -269,7 +269,7 @@ export class HostserverMainComponent implements OnInit {
       })
       this.filtersOfDeployEnv = JSON.parse(JSON.stringify(filters))
     }
-    this.filterChange(this.statusSelect[val], column, val)
+    if(!groupChange) this.filterChange(this.statusSelect[val], column, val)
   }
   checkAll(value: boolean): void {
     if (this.activehost) {
@@ -350,8 +350,8 @@ export class HostserverMainComponent implements OnInit {
   }
   // 重置筛选数据
   resetFilters() {
-    this.resetStatus('isVirtual',1)
-    this.resetStatus('depEnvironment',2)
+    this.resetStatus('isVirtual',1,true)
+    this.resetStatus('depEnvironment',2,true)
     this.statusSelect[0] = ["'运行中'"]
     this.filterObject = {
       status: "'运行中'",
@@ -363,6 +363,7 @@ export class HostserverMainComponent implements OnInit {
     filters.forEach(ele => {
       ele.byDefault = ele.value === '运行中'
     })
+    this.filtersOfStatus = JSON.parse(JSON.stringify(filters))
   }
   initData() {
     this.hostServerKeyword = '';
@@ -509,7 +510,8 @@ export class HostserverMainComponent implements OnInit {
               });
             }
           });
-          this.title = this.activehost ? '主机详情' + titleArr.join(',') : '服务器详情'
+          this.title = this.activehost ? titleArr.join(',') : ''
+          // this.title = this.activehost ? '主机详情' + titleArr.join(',') : '服务器详情'
         }
         resolve(true)
       });
