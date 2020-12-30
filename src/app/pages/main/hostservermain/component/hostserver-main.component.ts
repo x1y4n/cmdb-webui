@@ -375,11 +375,12 @@ export class HostserverMainComponent implements OnInit {
     this.serverpageIndex = 1;
     this.selectedIDs.splice(0)
     this.selectedDatas.splice(0)
-    this.filterObject = {
-      status: "'运行中'",
-      isVirtual: '',
-      depEnvironment: ''
-    }
+    // this.filterObject = {
+    //   status: "'运行中'",
+    //   isVirtual: '',
+    //   depEnvironment: ''
+    // }
+    this.resetFilters()
     if(this.activehost) {
       this.getInstanceListByGroupID(83)
     } else {
