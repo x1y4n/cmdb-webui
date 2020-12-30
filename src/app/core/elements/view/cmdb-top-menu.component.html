@@ -219,7 +219,7 @@
         [nzLoading]="transferedLoading" [(nzPageIndex)]="transferedPageIndex" [(nzPageSize)]="transferedPagesize" [nzScroll]="{ y: '350px' }"
         (nzCurrentPageDataChange)="currentPageDataChange1($event)"  (nzPageIndexChange)="currentPageDataChange1()"
         (nzPageSizeChange)="refreshStatus()">
-        <thead (nzSortChange)="sort($event)" nzSingleSort>
+        <thead (nzSortChange)="sortConfirm($event)" nzSingleSort>
           <tr>
             <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="transferedAllChecked" [nzIndeterminate]="transferedIndeterminate"
               (nzCheckedChange)="transferedCheckAll($event)"></th>
