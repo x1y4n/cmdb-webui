@@ -136,7 +136,7 @@ export class HostserverMainComponent implements OnInit {
   //CI下拉菜单最终数据
   selOptions: any = {}
   isServerMaintainGroup = false
-  hostAttrData: Array<any> = []
+  hostAttrData: Array<any> = ["状态", "是否为虚拟机", "所属应用系统", "是否开启超线程", "部署环境", "运维负责人", "操作系统类型", "操作系统版本", "操作系统位数", "CPU", "物理CPU个数", "总逻辑CPU核心数", "内存(GB)", "本地磁盘(GB)", "本地磁盘详细信息", "功能类型", "功能描述", "主机序列号", "计算机名称", "审计负责人", "审计状态", "最后审计时间", "维护公有云内容", "节点编号", "信息状态"]
 
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
   }
@@ -161,7 +161,7 @@ export class HostserverMainComponent implements OnInit {
     for (let i of this.controlArrayServer) {
       this.validateFormServer.addControl(i.key, new FormControl());
     }
-    this.getWarehouseHost()
+    // this.getWarehouseHost()
     this.getMaintainGroupByUser()
     this.serverColumn = ['健康状态', '标签名称', '品牌', '型号', '产品序列号', '机柜编号',
       '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人', 'MA到期时间', '电源类型', '电源功率',
@@ -202,7 +202,7 @@ export class HostserverMainComponent implements OnInit {
     this.getInstanceListByGroupID(this.activehost ? 83 : 82)
   }
 
-  sort(sort: { key: string, value: string }): void {
+  hostSort(sort: { key: string, value: string }): void {
     this.orderBy = sort.value ? sort.key : '';
     this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : '';
     this.getInstanceListByGroupID(83)
@@ -389,18 +389,18 @@ export class HostserverMainComponent implements OnInit {
   /**
    * 获取主机关系信息
    */
-  getWarehouseHost() {
-    let url = `warehouse/getWarehouseInstanceAttributes.do?moduleID=${this.activehost ? 83 : 82}`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-         data.data.forEach((ele: any) => {
-           if(ele.attributesName !== '名称' && ele.attributesName !== '服务器类型' &&  ele.attributesName !== 'IP') {
-             this.hostAttrData.push(ele.attributesName)
-           }
-        })
-      }
-    });
-  }
+  // getWarehouseHost() {
+  //   let url = `warehouse/getWarehouseInstanceAttributes.do?moduleID=${this.activehost ? 83 : 82}`
+  //   this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+  //     if (data.code == '000000') {
+  //        data.data.forEach((ele: any) => {
+  //          if(ele.attributesName !== '名称' && ele.attributesName !== '服务器类型' &&  ele.attributesName !== 'IP') {
+  //            this.hostAttrData.push(ele.attributesName)
+  //          }
+  //       })
+  //     }
+  //   });
+  // }
   /**
    * 根据模型id与维护组id获取实例
    */

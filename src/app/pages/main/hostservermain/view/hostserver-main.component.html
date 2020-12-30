@@ -29,11 +29,11 @@
             <button nz-button nzType="default" nzValue="small" (click)="showExport()">导出</button>
           </div>
         </div>
-        <nz-table *ngIf="activehost" #ajaxTable nzShowSizeChanger [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}"
+        <nz-table *ngIf="activehost" #ajaxTableHost nzShowSizeChanger [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}"
           [nzFrontPagination]="false" [nzData]="hostServerDataList" [nzLoading]="loading" [nzTotal]="total"
           [(nzPageIndex)]="pageIndex" [(nzPageSize)]="pageSize" (nzPageIndexChange)="searchData()"
           (nzPageSizeChange)="searchData(true)">
-          <thead (nzSortChange)="sort($event)" nzSingleSort>
+          <thead (nzSortChange)="hostSort($event)" nzSingleSort>
             <tr>
               <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked1"
                 [nzIndeterminate]="indeterminate1" (nzCheckedChange)="checkAll($event, 1)"></th>
@@ -65,55 +65,55 @@
                   </div>
                 </nz-dropdown>
                 <nz-dropdown *ngIf="column === '是否为虚拟机'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
-                [nzVisible]="filterDropdownVisible[1]" (nzVisibleChange)="changeDrownStatus(1)">
-                <i [class]="statusSelect[1].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
-                  style="right: -15px;"
-                   nz-dropdown></i>
-                <div class="custom-filter-dropdown">
-                  <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,1)">
-                    <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfVirtualMachine">
-                      <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                  [nzVisible]="filterDropdownVisible[1]" (nzVisibleChange)="changeDrownStatus(1)">
+                  <i [class]="statusSelect[1].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
+                    style="right: -15px;"
+                    nz-dropdown></i>
+                  <div class="custom-filter-dropdown">
+                    <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,1)">
+                      <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfVirtualMachine">
+                        <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                      </div>
+                    </nz-checkbox-wrapper>
+                    <div class="filter-btn">
+                      <a class="ant-table-filter-dropdown-link confirm" style="margin-right: 16px;" href="javascript:;"
+                        (click)="filterChange(statusSelect[1],'isVirtual',1)">
+                        <span>确定</span>
+                      </a>
+                      <a class="ant-table-filter-dropdown-link clear" href="javascript:;"
+                        (click)="resetStatus('isVirtual',1)">
+                        <span>重置</span>
+                      </a>
                     </div>
-                  </nz-checkbox-wrapper>
-                  <div class="filter-btn">
-                    <a class="ant-table-filter-dropdown-link confirm" style="margin-right: 16px;" href="javascript:;"
-                      (click)="filterChange(statusSelect[1],'isVirtual',1)">
-                      <span>确定</span>
-                    </a>
-                    <a class="ant-table-filter-dropdown-link clear" href="javascript:;"
-                      (click)="resetStatus('isVirtual',1)">
-                      <span>重置</span>
-                    </a>
                   </div>
-                </div>
-              </nz-dropdown>
-              <nz-dropdown *ngIf="column === '部署环境'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
-              [nzVisible]="filterDropdownVisible[2]" (nzVisibleChange)="changeDrownStatus(2)">
-              <i [class]="statusSelect[2].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
-                 nz-dropdown></i>
-              <div class="custom-filter-dropdown">
-                <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,2)">
-                  <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfDeployEnv">
-                    <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                </nz-dropdown>
+                <nz-dropdown *ngIf="column === '部署环境'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
+                  [nzVisible]="filterDropdownVisible[2]" (nzVisibleChange)="changeDrownStatus(2)">
+                  <i [class]="statusSelect[2].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
+                    nz-dropdown></i>
+                  <div class="custom-filter-dropdown">
+                    <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,2)">
+                      <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfDeployEnv">
+                        <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                      </div>
+                    </nz-checkbox-wrapper>
+                    <div class="filter-btn">
+                      <a class="ant-table-filter-dropdown-link confirm" style="margin-right: 16px;" href="javascript:;"
+                        (click)="filterChange(statusSelect[2],'depEnvironment',2)">
+                        <span>确定</span>
+                      </a>
+                      <a class="ant-table-filter-dropdown-link clear" href="javascript:;"
+                        (click)="resetStatus('depEnvironment',2)">
+                        <span>重置</span>
+                      </a>
+                    </div>
                   </div>
-                </nz-checkbox-wrapper>
-                <div class="filter-btn">
-                  <a class="ant-table-filter-dropdown-link confirm" style="margin-right: 16px;" href="javascript:;"
-                    (click)="filterChange(statusSelect[2],'depEnvironment',2)">
-                    <span>确定</span>
-                  </a>
-                  <a class="ant-table-filter-dropdown-link clear" href="javascript:;"
-                    (click)="resetStatus('depEnvironment',2)">
-                    <span>重置</span>
-                  </a>
-                </div>
-              </div>
-            </nz-dropdown>
+                </nz-dropdown>
               </th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let data of ajaxTable.data" (dblclick)='showDetail(data)'>
+            <tr *ngFor="let data of ajaxTableHost.data" (dblclick)='showDetail(data)'>
               <td nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked"
                 (nzCheckedChange)="refreshStatus($event)"></td>
               <td nzWidth="150px" nzLeft="60px">{{data['名称']}}</td>
