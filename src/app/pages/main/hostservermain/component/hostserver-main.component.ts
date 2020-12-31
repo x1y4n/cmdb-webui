@@ -352,7 +352,7 @@ export class HostserverMainComponent implements OnInit {
   resetFilters() {
     this.resetStatus('isVirtual',1,true)
     this.resetStatus('depEnvironment',2,true)
-    this.statusSelect[0] = ["'运行中'"]
+    this.statusSelect[0] = ['运行中']
     this.filterObject = {
       status: "'运行中'",
       isVirtual: '',
