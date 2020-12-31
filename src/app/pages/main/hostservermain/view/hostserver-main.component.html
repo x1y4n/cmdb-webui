@@ -2,7 +2,7 @@
   <div class="module-main p-height" [style.height.px]="pageHeight + 27" style=" margin-left: 235px;">
     <div class="cmdb-hostserver">
       <div class="hostserver-slider">
-        <nz-select ngSize="small" class="hostserver-slider-select" nzShowSearch nzAllowClear
+        <nz-select ngSize="small" class="hostserver-slider-select" nzShowSearch 
           [(ngModel)]="maintainGroupID" (ngModelChange)='maintainGroupChange()'>
           <nz-option *ngFor="let group of maintaingrouplist" [nzValue]="group.maintainGroupID"
             [nzLabel]="group.groupName"></nz-option>
