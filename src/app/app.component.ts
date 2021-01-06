@@ -134,6 +134,7 @@ export class AppComponent implements OnInit {
                                 new cookie().deleteCookie("isAdmin", "/");
                                 new cookie().deleteCookie("loginpass", "/");
                                 new cookie().deleteCookie("loginuser", "/");
+                                new cookie().deleteCookie("menu", "/");
                                 let link = ['/norole'];
                                 this.router.navigate(link);
                             }else{

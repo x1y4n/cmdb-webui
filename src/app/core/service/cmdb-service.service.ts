@@ -35,6 +35,7 @@ export class CmdbService {
     moduleNodeInfo: any;
 
     currentSite: string = "CMDB";
+    
     //发布nav收缩 相应组件订阅 延迟被发布
     private navSubject: Subject<string> = new Subject()
     private navObservable: Observable<string> = this.navSubject.asObservable()
@@ -70,7 +71,14 @@ export class CmdbService {
     getUser() {
         return this.changeUserObservable
     }
-
+    setMenu(menu: Array<any>) {
+      new cookie().setCookie("menu", JSON.stringify(menu), 2 * 60, "/");
+    }
+    getMenu() {
+      var menu = new cookie().getCookieValue("menu");
+      menu = menu ? JSON.parse(menu) : ''
+      return menu
+    }
     setResult(param: any) {
         this.searchSubject.next(param)
     }

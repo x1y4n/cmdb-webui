@@ -126,6 +126,7 @@ export class ConfigmodifyMainComponent implements OnInit {
       let params = `isNoticeSetting=1&keyword=`
       this.CmdbService.getDataByFullUrl(url + params).subscribe(data => {
         if (data.code == '000000') {
+          this.controlArray[1].lists = data.data
           if(val === 1 && data.data.length > 0) this.validateForm.patchValue({ 'maintainGroupName': data.data[0].groupName })
           if(val === 2 && data.data.length > 0) this.hasServerMaintainGroup = data.data.some((item: any) => {
             return item['groupName'] === '服务器维护组'

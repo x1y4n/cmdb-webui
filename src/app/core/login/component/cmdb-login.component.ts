@@ -72,6 +72,7 @@ export class CmdbLoginComponent implements OnInit {
         this.remember = false//new cookie().getCookieValue("remember") == '' ? false : new cookie().getCookieValue("remember");
         this.username = new Base64().decode(new cookie().getCookieValue("loginuser"));
         this.password = new Base64().decode(new cookie().getCookieValue("loginpass"));
+        new cookie().deleteCookie("menu", "/");
         this.curUrl = window.location.href
     }
 
@@ -159,6 +160,7 @@ export class CmdbLoginComponent implements OnInit {
                             new cookie().deleteCookie("isAdmin", "/");
                             new cookie().deleteCookie("loginpass", "/");
                             new cookie().deleteCookie("loginuser", "/");
+                            new cookie().deleteCookie("menu", "/");
                             let link = ['/norole'];
                             this.router.navigate(link);
                         }else{

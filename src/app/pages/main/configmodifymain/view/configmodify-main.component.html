@@ -23,7 +23,13 @@
                         nzFormat="yyyy-MM-dd HH:mm" [nzPlaceHolder]="[ '开始时间', '结束时间' ]"
                         (ngModelChange)=" onChange($event)" (nzOnOk)="onOk($event)" [formControlName]="control.key"
                         [attr.id]="control.key"></nz-range-picker>
-                      <input *ngIf="control.name!='时间范围'" style="font-size: 12px;width: 350px;" nz-input
+                      <nz-select *ngIf="control.name=='维护组名称'" style="font-size: 12px;width: 350px;"
+                        [formControlName]="control.key" [attr.id]="control.key" nzShowSearch nzAllowClear
+                        [nzServerSearch]='control.nzServerSearch'>
+                        <nz-option *ngFor="let list of control.lists" [nzValue]="list.groupName"
+                          [nzLabel]="list.groupName"></nz-option>
+                      </nz-select>
+                      <input *ngIf="control.name!='时间范围'&&control.name!='维护组名称'" style="font-size: 12px;width: 350px;" nz-input
                         [placeholder]="" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
                     </nz-form-control>
                   </nz-form-item>
@@ -35,7 +41,8 @@
               </div>
             </div>
           </form>
-          <nz-table #ajaxTable nzShowSizeChanger [nzScroll]="{ y:pageHeight - 310 + 'px'}" [nzFrontPagination]="false"
+          <nz-table #ajaxTable nzShowSizeChanger [nzScroll]="{ y:pageHeight - 310 + 'px'}" 
+            [nzFrontPagination]="false"  [nzShowTotal]='totalTemplate'
             [nzData]="autoDiscoverList" [nzLoading]="autoDiscoverLoading" [nzTotal]="autoDiscovertotal"
             [(nzPageIndex)]="autoDiscoverpageNum" [(nzPageSize)]="pageSize" [(nzPageSize)]="autoDiscoverpageSize"
             (nzPageIndexChange)="initAutoDiscoverData()" (nzPageSizeChange)="initAutoDiscoverData(true)">
@@ -62,6 +69,9 @@
               </tr>
             </tbody>
           </nz-table>
+          <ng-template #totalTemplate>
+            {{'共'+autoDiscovertotal+'条'}}
+          </ng-template>
         </div>
         <div *ngIf="!isAutoDiscover" style="height: 100%">
           <span class="notify-label">是否发送通知：</span>

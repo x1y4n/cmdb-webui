@@ -137,6 +137,7 @@ export class HostserverMainComponent implements OnInit {
   selOptions: any = {}
   isServerMaintainGroup = false
   hostAttrData: Array<any> = ["状态", "是否为虚拟机", "所属应用系统", "是否开启超线程", "部署环境", "运维负责人", "操作系统类型", "操作系统版本", "操作系统位数", "CPU", "物理CPU个数", "总逻辑CPU核心数", "内存(GB)", "本地磁盘(GB)", "本地磁盘详细信息", "功能类型", "功能描述", "主机序列号", "计算机名称", "审计负责人", "审计状态", "最后审计时间", "维护公有云内容", "节点编号", "信息状态"]
+  pageTotal: Number = 0
 
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
   }
@@ -195,6 +196,9 @@ export class HostserverMainComponent implements OnInit {
     this.activehost = val
     this.initData()
     this.searchData(true)
+  }
+  clearKeyword() {
+    this.hostServerKeyword = ''
   }
   hostServerSearch() {
     this.pageIndex = 0
@@ -423,6 +427,7 @@ export class HostserverMainComponent implements OnInit {
     }
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
+        this.pageTotal = data.data.resultCount
         if (moduleID === 83) {
           this.hostServerDataListAll = data.data.resultSet
           this.hostServerDataListAll.forEach(item => {

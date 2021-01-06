@@ -41,14 +41,16 @@
       </li>
       <li *ngIf="tab.show" class="nav-item nav-item-gap-smaller" name="Foot" routerLinkActive="active"
         style=" margin-bottom: -5px;">
-        <a *ngIf="tab.children" [routerLink]="tab.link" class="nav-toggle" style="border:none">
+        <a *ngIf="tab.children" [routerLink]="tab.link" class="nav-toggle" style="border:none;position:relative">
           <div class="smalller-font" style="color: white" [ngSwitch]="tab.name">
             <img class=" icon-18 " *ngSwitchCase="'基础资源维护'" src="../../../../../src/assets/img/lm/resourcemaintain.png">
             <span *ngIf='showSpan'>{{tab.name}}</span>
           </div>
+          <i [class]="tab.isCollapse ? 'anticon anticon-down menu-toggle-icon' : 'anticon anticon-up menu-toggle-icon'"
+            (click)="toggleMenuCollapse(tab);$event.stopPropagation()"></i>
         </a>
       </li>
-      <ul class="page-sidebar-menu" *ngIf="tab.children">
+      <ul class="page-sidebar-menu" *ngIf="tab.children&&!tab.isCollapse">
         <ng-container *ngFor="let tabChild of tab.children">
           <li *ngIf="tabChild.show" class="nav-item nav-item-gap-smaller" name="Foot" routerLinkActive="active"
             style=" margin-bottom: -5px;">
