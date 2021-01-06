@@ -75,69 +75,76 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
           this.isAdmin = arr[1];
         }
       }
-      this.tabs = [
-        // {
-        //     name: '总览',
-        //     // icon:'fa fa-area-chart',
-        //     link: 'front-page',
-        //     show: true
-        // },
-        {
-          name: "资源查询",
-          // icon:'fa fa-area-chart',
-          link: "resource-main",
-          show: true,
-        },
-        {
-          name: "维护管理",
-          // icon:'fa fa-area-chart',
-          link: "maintain",
-          show: this.getIsAdmin === "30",
-        },
-        {
-          name: "消费管理",
-          // icon:'fa fa-area-chart',
-          link: "consume",
-          show: true,
-        },
-        {
-          name: "资源管理",
-          // icon:'fa fa-area-chart',
-          link: "store-main",
-          show: true,
-        },
-        {
-          name: "模型管理",
-          // icon:'fa fa-area-chart',
-          link: "business",
-          show: this.isAdmin == "30" || this.isAdmin == "15" ? true : false,
-        },
-        {
-          name: "应用架构",
-          link: "app-arch",
-          show: true,
-        },
-        {
-          name: "基础资源维护",
-          // icon:'fa fa-area-chart',
-          link: "hostserver-main",
-          show: true,
-          children: [
-            {
-              name: "维护组管理",
-              // icon:'fa fa-area-chart',
-              link: "maintaingroup-main",
-              show: true,
-            },
-            {
-              name: "配置变更",
-              // icon:'fa fa-area-chart',
-              link: "configmodify-main",
-              show: true,
-            },
-          ],
-        },
-      ];
+      let menu = this.CmdbService.getMenu()
+      if(menu) {
+        this.tabs = menu
+      } else {
+        this.tabs = [
+          // {
+          //     name: '总览',
+          //     // icon:'fa fa-area-chart',
+          //     link: 'front-page',
+          //     show: true
+          // },
+          {
+            name: "资源查询",
+            // icon:'fa fa-area-chart',
+            link: "resource-main",
+            show: true,
+          },
+          {
+            name: "维护管理",
+            // icon:'fa fa-area-chart',
+            link: "maintain",
+            show: this.getIsAdmin === "30",
+          },
+          {
+            name: "消费管理",
+            // icon:'fa fa-area-chart',
+            link: "consume",
+            show: true,
+          },
+          {
+            name: "资源管理",
+            // icon:'fa fa-area-chart',
+            link: "store-main",
+            show: true,
+          },
+          {
+            name: "模型管理",
+            // icon:'fa fa-area-chart',
+            link: "business",
+            show: this.isAdmin == "30" || this.isAdmin == "15" ? true : false,
+          },
+          {
+            name: "应用架构",
+            link: "app-arch",
+            show: true,
+          },
+          {
+            name: "基础资源维护",
+            // icon:'fa fa-area-chart',
+            link: "hostserver-main",
+            show: true,
+            isCollapse: true,
+            children: [
+              {
+                name: "维护组管理",
+                // icon:'fa fa-area-chart',
+                link: "maintaingroup-main",
+                show: true,
+              },
+              {
+                name: "配置变更",
+                // icon:'fa fa-area-chart',
+                link: "configmodify-main",
+                show: true,
+              },
+            ],
+          },
+        ];
+        this.CmdbService.setMenu(this.tabs)
+      }
       this.tabss = [
         //     {
         //     name: '自动发现',
@@ -216,6 +223,15 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
       //延迟发布给页面 发布的是变化后的值
       this.CmdbService.setSize(Math.random().toString());
     }, 400);
+  }
+
+  toggleMenuCollapse(tab: any) {
+    this.tabs.forEach(ele => {
+      if(ele.name === '基础资源维护'){
+        ele.isCollapse = !ele.isCollapse
+      }
+    })
+    this.CmdbService.setMenu(this.tabs)
   }
 
   //帮助

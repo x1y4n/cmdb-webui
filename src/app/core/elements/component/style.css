@@ -158,3 +158,10 @@
     float: left;
     left: 200px;
   }
+  .menu-toggle-icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 12px;
+    color: #fff !important;
+  }

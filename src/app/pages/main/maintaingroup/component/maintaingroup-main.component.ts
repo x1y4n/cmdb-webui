@@ -226,8 +226,8 @@ export class MaintaingroupMainComponent implements OnInit {
     this.validateForm.reset()
   }
   checkName(val: string){ 
-    var regEn = /[`~!@#$%^&*()_+<>?:"{},.\/;'[\]]/im,
-	  regCn = /[·！#￥（——）：；“”‘、，|《。》？、【】[\]]/im;
+    var regEn = /[`~!@#$%^&*+<>?:"{},.\/;'[\]]/im,
+	  regCn = /[·！#￥：；“”‘、，|《。》？、【】[\]]/im;
     if(regEn.test(val) || regCn.test(val)) {
       return false;
     } else {

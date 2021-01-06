@@ -19,7 +19,9 @@
               <input type="text" nz-input placeholder="请输入关键字查询" [(ngModel)]="hostServerKeyword"
                 (keyup.enter)="hostServerSearch()">
             </nz-input-group>
-            <ng-template #suffixTemplate><i class="anticon anticon-search" (click)="hostServerSearch()"></i>
+            <ng-template #suffixTemplate>
+              <i class="anticon anticon-close" (click)="clearKeyword()"></i>
+              <i class="anticon anticon-search" (click)="hostServerSearch()"></i>
             </ng-template>
           </div>
           <div>
@@ -29,7 +31,8 @@
             <button nz-button nzType="default" nzValue="small" (click)="showExport()">导出</button>
           </div>
         </div>
-        <nz-table *ngIf="activehost" #ajaxTableHost nzShowSizeChanger [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}"
+        <nz-table *ngIf="activehost" #ajaxTableHost nzShowSizeChanger [nzShowTotal]='totalTemplate'
+          [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}"
           [nzFrontPagination]="false" [nzData]="hostServerDataList" [nzLoading]="loading" [nzTotal]="total"
           [(nzPageIndex)]="pageIndex" [(nzPageSize)]="pageSize" (nzPageIndexChange)="searchData()"
           (nzPageSizeChange)="searchData(true)">
@@ -127,7 +130,7 @@
             </tr>
           </tbody>
         </nz-table>
-        <nz-table *ngIf="!activehost" #ajaxTable nzShowSizeChanger
+        <nz-table *ngIf="!activehost" #ajaxTable nzShowSizeChanger [nzShowTotal]='totalTemplate'
           [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}" [nzFrontPagination]="false" [nzData]="serverDataList"
           [nzLoading]="serverloading" [nzTotal]="servertotal" [(nzPageIndex)]="serverpageIndex"
           [(nzPageSize)]="serverpageSize" (nzPageIndexChange)="searchData()" (nzPageSizeChange)="searchData(true)">
@@ -154,6 +157,9 @@
         </nz-table>
       </div>
     </div>
+    <ng-template #totalTemplate>
+      {{'共'+pageTotal+'条'}}
+    </ng-template>
     <div class="container" *ngIf="exportLoading">
       <div class="mask-screen"></div>
       <div class="box">

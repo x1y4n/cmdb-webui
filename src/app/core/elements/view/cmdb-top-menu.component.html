@@ -136,7 +136,8 @@
 <ng-template #totalTemplate2>共 {{ total2 }} 条</ng-template>
 <!--更多待认领模态框-->
 <nz-modal [nzBodyStyle]="{ padding: 24 }" [(nzVisible)]="isTransferVisible" nzWidth="1300" [nzTitle]="modalTitle"
-  [nzContent]="modalContent" [nzFooter]="modalFooter" (nzOnCancel)="handleTransferCancel()">
+  [nzContent]="modalContent" [nzFooter]="modalFooter" (nzOnCancel)="handleTransferCancel()"
+  [nzMaskClosable]="false">
   <ng-template #modalTitle>
     待认领机器
   </ng-template>
