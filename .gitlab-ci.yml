@@ -1,5 +1,33 @@
 stages:
-    - release_build
+  - sonar_push
+  - sonar_scan
+  - release_build
+
+before_script:
+  - 'echo "Build fold : $PWD"'
+  - 'echo "PROJECT NAME : $CI_PROJECT_NAME"'
+  - 'echo "PROJECT ID : $CI_PROJECT_ID"'
+  - 'echo "PROJECT URL : $CI_PROJECT_URL"'
+  - 'echo "ENVIRONMENT URL : $CI_ENVIRONMENT_URL"'
+  - 'echo "DOCKER REGISTRY URL : $DOCKER_REGISTRY_URL"'
+  - 'export COMMIT_ID_SHORT=${CI_COMMIT_SHA:0:8}'
+  - 'export PATH=$PATH:/usr/bin'
+
+sonar_push:
+  stage: sonar_push
+  when: manual
+  image: hub.zorkdata.com/devops/sonar_runner:00be5a71
+  allow_failure: true
+  script:
+    - 'bash /cicd-script/sonar_push.sh "-Dsonar.sources=./src"'
+
+sonar_scan:
+  stage: sonar_scan
+  when: always
+  image: hub.zorkdata.com/devops/sonar_runner:00be5a71
+  allow_failure: false
+  script:
+    - 'bash /cicd-script/sonar_review.sh "-Dsonar.sources=./src"'
 
 release_build:
     stage: release_build
