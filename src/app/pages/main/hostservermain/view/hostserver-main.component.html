@@ -2,14 +2,16 @@
   <div class="module-main p-height" [style.height.px]="pageHeight + 27" style=" margin-left: 235px;">
     <div class="cmdb-hostserver">
       <div class="hostserver-slider">
-        <nz-select ngSize="small" class="hostserver-slider-select" nzShowSearch 
-          [(ngModel)]="maintainGroupID" (ngModelChange)='maintainGroupChange()'>
+        <nz-select ngSize="small" class="hostserver-slider-select" nzShowSearch [(ngModel)]="maintainGroupID"
+          (ngModelChange)='maintainGroupChange()'>
           <nz-option *ngFor="let group of maintaingrouplist" [nzValue]="group.maintainGroupID"
             [nzLabel]="group.groupName"></nz-option>
         </nz-select>
         <div class="hostserver-slider-content">
-          <p [ngClass]="{'active': activehost}" *ngIf="!isServerMaintainGroup" (click)="toggleMenu(true)">主机({{total}})</p>
-          <p [ngClass]="{'active': !activehost}" *ngIf="isServerMaintainGroup" (click)="toggleMenu(false)">服务器({{servertotal}})</p>
+          <p [ngClass]="{'active': activehost}" *ngIf="!isServerMaintainGroup" (click)="toggleMenu(true)">主机({{total}})
+          </p>
+          <p [ngClass]="{'active': !activehost}" *ngIf="isServerMaintainGroup" (click)="toggleMenu(false)">
+            服务器({{servertotal}})</p>
         </div>
       </div>
       <div class="hostserver-main">
@@ -32,10 +34,9 @@
           </div>
         </div>
         <nz-table *ngIf="activehost" #ajaxTableHost nzShowSizeChanger [nzShowTotal]='totalTemplate'
-          [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}"
-          [nzFrontPagination]="false" [nzData]="hostServerDataList" [nzLoading]="loading" [nzTotal]="total"
-          [(nzPageIndex)]="pageIndex" [(nzPageSize)]="pageSize" (nzPageIndexChange)="searchData()"
-          (nzPageSizeChange)="searchData(true)">
+          [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}" [nzFrontPagination]="false"
+          [nzData]="hostServerDataList" [nzLoading]="loading" [nzTotal]="total" [(nzPageIndex)]="pageIndex"
+          [(nzPageSize)]="pageSize" (nzPageIndexChange)="searchData()" (nzPageSizeChange)="searchData(true)">
           <thead (nzSortChange)="hostSort($event)" nzSingleSort>
             <tr>
               <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked1"
@@ -45,14 +46,15 @@
               <th *ngFor="let column of hostAttrData" nzShowSort style="min-width: 168px" nzLeft="360px"
                 [nzSortKey]="column">
                 {{column}}
-                <nz-dropdown *ngIf="column === '状态'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
-                  [nzVisible]="filterDropdownVisible[0]" (nzVisibleChange)="changeDrownStatus(0)">
+                <nz-dropdown *ngIf="column === '状态'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter'
+                  [nzClickHide]="false" [nzVisible]="filterDropdownVisible[0]" (nzVisibleChange)="changeDrownStatus(0)">
                   <i [class]="statusSelect[0].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
-                     nz-dropdown style="right: 15px;"></i>
+                    nz-dropdown style="right: 15px;"></i>
                   <div class="custom-filter-dropdown">
                     <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,0)">
                       <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfStatus">
-                        <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                        <div><label nz-checkbox [nzValue]="filterItem['value']"
+                            [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
                       </div>
                     </nz-checkbox-wrapper>
                     <div class="filter-btn">
@@ -67,15 +69,16 @@
                     </div>
                   </div>
                 </nz-dropdown>
-                <nz-dropdown *ngIf="column === '是否为虚拟机'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
-                  [nzVisible]="filterDropdownVisible[1]" (nzVisibleChange)="changeDrownStatus(1)">
+                <nz-dropdown *ngIf="column === '是否为虚拟机'" class="filterDropdown" nzTrigger="click"
+                  nzPlacement='bottomCenter' [nzClickHide]="false" [nzVisible]="filterDropdownVisible[1]"
+                  (nzVisibleChange)="changeDrownStatus(1)">
                   <i [class]="statusSelect[1].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
-                    style="right: -15px;"
-                    nz-dropdown></i>
+                    style="right: -15px;" nz-dropdown></i>
                   <div class="custom-filter-dropdown">
                     <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,1)">
                       <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfVirtualMachine">
-                        <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                        <div><label nz-checkbox [nzValue]="filterItem['value']"
+                            [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
                       </div>
                     </nz-checkbox-wrapper>
                     <div class="filter-btn">
@@ -90,14 +93,16 @@
                     </div>
                   </div>
                 </nz-dropdown>
-                <nz-dropdown *ngIf="column === '部署环境'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
-                  [nzVisible]="filterDropdownVisible[2]" (nzVisibleChange)="changeDrownStatus(2)">
+                <nz-dropdown *ngIf="column === '部署环境'" class="filterDropdown" nzTrigger="click"
+                  nzPlacement='bottomCenter' [nzClickHide]="false" [nzVisible]="filterDropdownVisible[2]"
+                  (nzVisibleChange)="changeDrownStatus(2)">
                   <i [class]="statusSelect[2].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
                     nz-dropdown></i>
                   <div class="custom-filter-dropdown">
                     <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event,2)">
                       <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfDeployEnv">
-                        <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+                        <div><label nz-checkbox [nzValue]="filterItem['value']"
+                            [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
                       </div>
                     </nz-checkbox-wrapper>
                     <div class="filter-btn">
@@ -119,17 +124,104 @@
             <tr *ngFor="let data of ajaxTableHost.data" (dblclick)='showDetail(data)'>
               <td nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked"
                 (nzCheckedChange)="refreshStatus($event)"></td>
-              <td nzWidth="150px" nzLeft="60px">{{data['名称']}}</td>
-              <td nzWidth="150px" nzLeft="210px">{{data['ip']}}</td>
+              <td nzWidth="150px" nzLeft="60px">
+                <span *ngIf="!isBatchEdit || !modalInstanceObj[data.ModuleInstanceID]" [title]="data['名称']">
+                  {{data['名称']}}
+                </span>
+                <span *ngIf="isBatchEdit && modalInstanceObj[data.ModuleInstanceID]">
+                  <input [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns']['名称']" maxlength="50"
+                    type='text' class="form-control input-inline" style="text-align: center;width: 150px;" />
+                </span>
+              </td>
+              <td nzWidth="150px" nzLeft="210px">
+                <span [title]="data['ip']">{{data['ip']}}</span>
+              </td>
               <td *ngFor="let column of hostAttrData" style="min-width: 168px" nzLeft="360px">
-                <span *ngIf="column !== '状态'">{{data[column]}}</span>
-                <span *ngIf="column === '状态'"><i class="anticon anticon-exclamation-circle"
-                  [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '未运行' ? '#fadb14' : 'red' }"></i>
-                {{ data['状态'] }}</span>
+                <span *ngIf="!isBatchEdit || !modalInstanceObj[data.ModuleInstanceID]">
+                  <span *ngIf="column !== '状态'" [title]="data[column]">{{data[column]}}</span>
+                  <span *ngIf="column === '状态'"><i class="anticon anticon-exclamation-circle"
+                      [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '未运行' ? '#fadb14' : 'red' }"></i>
+                    {{ data['状态'] }}</span>
+                </span>
+                <span *ngIf="isBatchEdit && modalInstanceObj[data.ModuleInstanceID]">
+                  <span *ngFor='let row of data.attrData'>
+                    <span
+                      *ngIf="(row.ralationshipID !==null || disabledModifyAttr.indexOf(row['attributesName']) !== -1)&&column===row.attributesName"
+                      style="text-align: center;"
+                      [title]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]">
+                      {{modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]}}
+                    </span>
+                    <span *ngIf="disabledModifyAttr.indexOf(row['attributesName']) === -1">
+                      <input [disabled]="row.instanceColumnName=='CICode'" class="form-control input-inline"
+                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
+                        maxlength="50" *ngIf="row.attributesType==='STRING'&&column===row.attributesName" type='text'
+                        style="text-align: center;width: 150px;" [name]="row.instanceColumnName" />
+                      <!-- 整数 -->
+                      <input #text
+                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
+                        maxlength="20" *ngIf="row.attributesType==='INTEGER'&&column===row.attributesName"
+                        (focus)="validInsFlag=' '" (blur)="validateIns(row,text.value)" type='text'
+                        style="text-align: center;width: 150px;" [name]="row.instanceColumnName"
+                        class="form-control input-inline" />
+                      <!-- 小数 -->
+                      <input #text
+                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
+                        maxlength="18" *ngIf="row.attributesType==='DECIMAL'&&column===row.attributesName"
+                        (focus)="validInsFlag=' '" (blur)="validateIns(row,text.value)" type='text'
+                        style="text-align: center;width: 150px;" [name]="row.instanceColumnName"
+                        class="form-control input-inline" />
+                      <!-- 日期 -->
+                      <input *ngIf="row.attributesType==='DATE'&&column===row.attributesName"
+                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
+                        type='date' style="text-align: center;width: 150px;" [name]="row.instanceColumnName"
+                        class="form-control input-inline" />
+                      <!-- 长文本 -->
+                      <input [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
+                        maxlength="1000" *ngIf="row.attributesType==='LONGSTRING'&&column===row.attributesName"
+                        style="width: 160px;" type='text ' style="text-align: center;width: 150px;"
+                        class="form-control input-inline" [name]="row.instanceColumnName" />
+                      <!--下拉菜单-->
+                      <ng-container *ngIf="row.attributesType==='OPTION'&&column===row.attributesName">
+                        <single-select [width]="'160px'" [textPosition]="'0'" class="table-search"
+                          [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag'
+                          [selectedDate]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
+                          [param1]="''"
+                          (dataSubmit)="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]=$event">
+                        </single-select>
+                      </ng-container>
+                      <ng-container *ngIf="row.attributesType==='REFERENCE'&&column===row.attributesName">
+                        <single-select *ngIf="row.ralationshipID ==null" [textPosition]="'0'" [width]="'220px'"
+                          [data]='insRefData[row.instanceColumnName]' [tit]="'请选择下拉菜单'" [param2]="'ID'"
+                          [doFlag]='doFlag'
+                          [selectedDate]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
+                          [param1]="'Name'"
+                          (dataSubmit)="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]=$event">
+                        </single-select>
+                      </ng-container>
+                      <!-- 文章 -->
+                      <textarea *ngIf="row.attributesType==='TEXT'&&column===row.attributesName" style="width: 160px;"
+                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
+                        cols="50" rows="1" [name]="row.instanceColumnName" class="form-control input-inline"></textarea>
+                      <!-- 布尔 -->
+                      <span *ngIf="row.attributesType==='BOOLEAN'&&column===row.attributesName" style="width: 160px;">
+                        <nz-radio-group
+                          [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]">
+                          <label nz-radio nzValue="是">是</label>
+                          <label nz-radio nzValue="否">否</label>
+                        </nz-radio-group>
+                      </span>
+                    </span>
+                  </span>
+                </span>
               </td>
             </tr>
           </tbody>
         </nz-table>
+        <div style="position: absolute; bottom: 48px;" *ngIf='isBatchEdit'>
+          <button nz-button nzType="default" nzValue="small" *ngIf='activehost' (click)="saveAttrInfo()">保存</button>
+          <button nz-button nzType="default" nzValue="small" *ngIf='activehost'
+            (click)="cancelBatchModify()">取消</button>
+        </div>
         <nz-table *ngIf="!activehost" #ajaxTable nzShowSizeChanger [nzShowTotal]='totalTemplate'
           [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}" [nzFrontPagination]="false" [nzData]="serverDataList"
           [nzLoading]="serverloading" [nzTotal]="servertotal" [(nzPageIndex)]="serverpageIndex"
@@ -149,9 +241,14 @@
             <tr *ngFor="let data of ajaxTable.data" (dblclick)='showDetail(data)'>
               <td nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked"
                 (nzCheckedChange)="refreshStatus($event)"></td>
-              <td nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">{{data['名称']}}</td>
-              <td nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">{{data['ip']}}</td>
-              <td *ngFor="let column of serverColumn" style="min-width: 168px" nzLeft="360px">{{data[column]}}</td>
+              <td nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">
+                <span [title]="data['名称']">{{data['名称']}}</span>
+              </td>
+              <td nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">
+                <span [title]="data['ip']">{{data['ip']}}</span>
+              </td>
+              <td *ngFor="let column of serverColumn" style="min-width: 168px" nzLeft="360px" [title]="data[column]">
+                {{data[column]}}</td>
             </tr>
           </tbody>
         </nz-table>
@@ -177,14 +274,14 @@
       <div id="checkcheck" style="font-size: 15px;color: gray; line-height: 30px;display: none;padding:10px">
         <div style="text-align:center">选择导出当前页还是全部实例</div>
         <!-- <input type="checkbox" name="haveRela" title="选择关系" id="checkcheckbox" [(ngModel)]='haveRela' />选择关系 -->
-  
+
         <div>
           <label nz-checkbox [(ngModel)]="allRelaChecked" (ngModelChange)="updateAllRelaChecked()"
             [nzIndeterminate]="RelaIndeterminate">
             选择全部关系
           </label>
         </div>
-  
+
         <nz-checkbox-wrapper style="width: 100%;" (nzOnChange)="updateSingleRelaChecked($event)">
           <div nz-row style="width: 400px;">
             <div *ngFor='let groupInfo of checkRela' nz-col nzSpan="8"><label nz-checkbox
@@ -212,43 +309,117 @@
                   变更记录 </span>
               </div>
               <!--基础属性-->
-              <div [hidden]='newModInsFlag!=1' style=" height: 93%;overflow-y: auto; padding: 12px; background: #fff ; width: 100% ">
-                <button *ngIf="activehost&&!isBatchEdit" nz-button nzType="primary" style="margin-bottom: 16px;" (click)="editAttrInfo()" [disabled]='!hasAutoFindHostField'>编辑</button>
+              <div [hidden]='newModInsFlag!=1'
+                style=" height: 93%;overflow-y: auto; padding: 12px; background: #fff ; width: 100% ">
+                <!-- <button *ngIf="activehost&&!isBatchEdit" nz-button nzType="primary" style="margin-bottom: 16px;" (click)="editAttrInfo()" [disabled]='!hasAutoFindHostField'>编辑</button> -->
                 <!-- 查看主机、服务器详情 -->
                 <div *ngIf='!isBatchEdit'>
-                  <div class="attr-div">
-                    <span class="attr-span-left ">名称:</span>
-                    <span [title]='modal["名称"]' class="attr-span-right">{{modal['名称']}}</span>
-                  </div>
-                  <!-- {{modal}} -->
-                  <!-- <ng-container *ngFor='let notAutoFindAttr of hostFieldWithNotAutofind'> -->
                   <ng-container *ngFor='let row of modal.attrData'>
-                    <ng-container *ngIf="row.attributesName!=='名称'">
-                      <div class="attr-div" *ngIf="hostFieldWithNotAutofind.indexOf(row.attributesName) === -1">
-                        <span class="attr-span-left ">{{row.attributesName}} :</span>
-                        <span [title]='modal[row.attributesName]'
-                          [ngClass]="{'attr-span-right-long':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }">{{modal[row.attributesName]}}</span>
-                      </div>
-                      <div class="attr-div" *ngIf="hostFieldWithNotAutofind.indexOf(row.attributesName) !== -1">
-                        <span class="attr-span-left ">{{row.attributesName}} :</span>
-                        <span *ngIf="!isEditAttrInfo" [title]='modal[row.attributesName]'
-                          [ngClass]="{'attr-span-right-long':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }">{{modal[row.attributesName]}}</span>
-                        <input *ngIf="isEditAttrInfo && row.attributesType !== 'OPTION'" 
+                    <ng-container>
+                      <!-- 主机详情 -->
+                      <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }"
+                        style="font-size: 12px;">
+                        <span
+                          [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '722px ' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                          style="float:left">
+                          <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
+                            <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'>
+                              <span *ngIf='row.isRequired ' style="width:15px;color:red">*</span>
+                              <span *ngIf='!row.isRequired' style="width:15px;visibility:hidden">*</span>
+                              {{row.attributesName}}:
+                            </span>
+                            <!-- row.ralationshipID !==null || -->
+                            <input
+                              *ngIf="row.ralationshipID !==null || disabledModifyAttr.indexOf(row['attributesName']) !== -1"
+                              disabled class="form-control input-inline input-ins-right"
+                              [(ngModel)]='modal.editModuleIns[row.attributesName] ' maxlength="20" type='text'
+                              [name]="row.instanceColumnName" />
+                            <span *ngIf="disabledModifyAttr.indexOf(row['attributesName']) === -1">
+                              <!-- <span *ngIf="!isEditAttrInfo" [title]='modal[row.attributesName]'
+                                [ngClass]="{'attr-span-right-long':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }">{{modal[row.attributesName]}}</span> -->
+                              <input class="form-control input-inline input-ins-right"
+                                [disabled]="row.instanceColumnName=='CICode'"
+                                [(ngModel)]='modal.editModuleIns[row.attributesName]' maxlength="50"
+                                *ngSwitchCase="'STRING'" type='text' [name]="row.instanceColumnName" />
+                              <!-- 整数 -->
+                              <input #text class="form-control input-inline input-ins-right"
+                                [(ngModel)]='modal.editModuleIns[row.attributesName] ' maxlength="20"
+                                *ngSwitchCase="'INTEGER'" (focus)="validInsFlag=' '"
+                                (blur)="validateIns(row,text.value)" type='text' [name]="row.instanceColumnName" />
+                              <!-- 小数 -->
+                              <input #text class="form-control input-inline input-ins-right"
+                                [(ngModel)]='modal.editModuleIns[row.attributesName] ' maxlength="18"
+                                *ngSwitchCase="'DECIMAL'" (focus)="validInsFlag=' '"
+                                (blur)="validateIns(row,text.value)" type='text' [name]="row.instanceColumnName" />
+                              <!-- 日期 -->
+                              <input class="form-control input-inline input-ins-right"
+                                [(ngModel)]='modal.editModuleIns[row.attributesName]' *ngSwitchCase="'DATE'" type='date'
+                                [name]="row.instanceColumnName" />
+                              <!-- 长文本 -->
+                              <input class="form-control input-inline"
+                                [(ngModel)]='modal.editModuleIns[row.attributesName]' maxlength="1000"
+                                *ngSwitchCase="'LONGSTRING'"
+                                style="width: 589px;position: relative;top: -2px;float: left;left: 8px;" type='text '
+                                [name]="row.instanceColumnName" />
+                              <!--下拉菜单-->
+                              <ng-container *ngSwitchCase="'OPTION'">
+                                <single-search [width]="'220px'" [textPosition]="'-100px'"
+                                  [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''"
+                                  [doFlag]='doFlag' [selectedDate]='modal.editModuleIns[row.attributesName]'
+                                  [param1]="''" (dataSubmit)='modal.editModuleIns[row.attributesName]=$event'>
+                                </single-search>
+                              </ng-container>
+                              <ng-container *ngSwitchCase="'REFERENCE'">
+                                <single-search *ngIf="row.ralationshipID ==null" [textPosition]="'-100px'"
+                                  [width]="'220px'" [data]='insRefData[row.instanceColumnName]' [tit]="'请选择下拉菜单'"
+                                  [param2]="'ID'" [doFlag]='doFlag'
+                                  [selectedDate]='modal.editModuleIns[row.attributesName]' [param1]="'Name'"
+                                  (dataSubmit)='modal.editModuleIns[row.attributesName]=$event'>
+                                </single-search>
+                                <!-- <input *ngIf="row.ralationshipID !==null" disabled
+                                  class="form-control input-inline input-ins-right"
+                                  [(ngModel)]='editModuleIns[row.attributesName] ' maxlength="20" type='text'
+                                  [name]="row.instanceColumnName" /> -->
+                              </ng-container>
+                              <!-- 文章 -->
+                              <textarea *ngSwitchCase="'TEXT'" class="form-control"
+                                style="width: 586px;position: relative;top: -2px;left: 8px;"
+                                [(ngModel)]='modal.editModuleIns[row.attributesName] ' cols="50" rows="6"
+                                [name]="row.instanceColumnName"></textarea>
+                              <!-- 布尔 -->
+                              <span *ngSwitchCase="'BOOLEAN'"
+                                style="width: 164px;display: inline-block;padding-left: 20px;position:  relative;top: 6px;">
+                                <label class="mt-radio mt-radio-outline" style="font-size: 12px"> 是
+                                  <input value='是' [(ngModel)]='modal.editModuleIns[row.attributesName] ' type='radio'
+                                    [name]="row.instanceColumnName" />
+                                  <span></span>
+                                </label>
+                                <label class="mt-radio mt-radio-outline" style="font-size: 12px"> 否
+                                  <input type='radio' value='否'
+                                    style='width: 30px;display: inline-block;margin-left:-2px;margin-top: 10px; '
+                                    [name]="row.instanceColumnName"
+                                    [(ngModel)]='modal.editModuleIns[row.attributesName] ' />
+                                  <span></span>
+                                </label>
+                              </span>
+                            </span>
+                          </span>
+                        </span>
+                        <!-- <input *ngIf="row.attributesType !== 'OPTION'" 
                         class="attr-span-right form-control input-ins-right" 
                         [ngClass]="{'attr-span-right-item':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }"
                         [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000"
                         type='text '
                         [name]="row.instanceColumnName" />
-                        <!--下拉菜单-->
-                        <div *ngIf="isEditAttrInfo && row.attributesType == 'OPTION'" class="attr-div-right-long single-search-host">
+                        <div *ngIf="row.attributesType == 'OPTION'" class="attr-div-right-long single-search-host">
                           <single-search
                             [width]="'220px'" [textPosition]="'0px'"
                             [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag'
                             [selectedDate]='editModuleIns[row.attributesName]' [param1]="''"
                             (dataSubmit)='editModuleIns[row.attributesName]=$event'
-                            ></single-search>
-                        </div>
+                            ></single-search> -->
                       </div>
+                      <!-- </div> -->
                     </ng-container>
                   </ng-container>
                 </div>
@@ -258,14 +429,13 @@
                     <ng-container *ngIf="row.attributesName!=='名称'">
                       <div class="attr-div" *ngIf="hostFieldWithNotAutofind.indexOf(row.attributesName) !== -1">
                         <span class="attr-span-left ">{{row.attributesName}} :</span>
-                        <input *ngIf="row.attributesType !== 'OPTION'"  
-                        class="attr-span-right-long form-control input-inline input-ins-right" 
-                        [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000"
-                        [name]="row.instanceColumnName" />
+                        <input *ngIf="row.attributesType !== 'OPTION'"
+                          class="attr-span-right-long form-control input-inline input-ins-right"
+                          [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000"
+                          [name]="row.instanceColumnName" />
                         <!--下拉菜单-->
                         <div *ngIf="row.attributesType == 'OPTION'" class="attr-div-right-long single-search-host">
-                          <single-search
-                            [width]="'220px'" [textPosition]="'0px'"
+                          <single-search [width]="'220px'" [textPosition]="'0px'"
                             [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag'
                             [selectedDate]='editModuleIns[row.attributesName]' [param1]="''"
                             (dataSubmit)='editModuleIns[row.attributesName]=$event'></single-search>
@@ -274,19 +444,23 @@
                     </ng-container>
                   </ng-container>
                 </div>
-                <div *ngIf='isEditAttrInfo && activehost || isBatchEdit' style="text-align: right;margin: 24px;">
+                <div *ngIf='activehost' style="text-align: right;margin: 24px;">
+                  <button nz-button nzType="primary" (click)="saveAttrInfo()">保存</button>
+                  <!-- <button *ngIf="!isBatchEdit" nz-button nzType="default" (click)="cancelEditAttrInfo()">取消</button> -->
+                </div>
+                <!-- <div *ngIf='isEditAttrInfo && activehost || isBatchEdit' style="text-align: right;margin: 24px;">
                   <button nz-button nzType="primary" (click)="saveAttrInfo()">保存</button>
                   <button *ngIf="!isBatchEdit" nz-button nzType="default" (click)="cancelEditAttrInfo()">取消</button>
-                </div>
+                </div> -->
               </div>
               <!--关系信息-->
-              <div [hidden]='newModInsFlag!=2'
-                style=" height: 93%;overflow-y: auto;width: 100%; background: #fff ">
+              <div [hidden]='newModInsFlag!=2' style=" height: 93%;overflow-y: auto;width: 100%; background: #fff ">
                 <div *ngFor='let info of modal.allRelaGroup'>
-                  <div>
+                  <!-- <div>
                     {{modal.editModuleIns}}
-                  </div>
-                  <sel-table *ngIf="info.instance.length !== 0" [data]='info' [isRelationShipEditable]=false [selectedInstanceID]="modal['ID']"></sel-table>
+                  </div> -->
+                  <sel-table *ngIf="info.instance.length !== 0" [data]='info' [isRelationShipEditable]=false
+                    [selectedInstanceID]="modal['ID']"></sel-table>
                 </div>
               </div>
               <!--变更记录-->
@@ -368,8 +542,9 @@
                   </ul>
                 </div>
                 <nz-row style="margin-left: 24px;">
-                  移交给：<nz-select style="width: 200px;" nzShowSearch nzServerSearch nzAllowClear [(ngModel)]="removerUserId"
-                    (ngModelChange)='removerUserChange()' (nzOnSearch)="initReceiverData($event)">
+                  移交给：<nz-select style="width: 200px;" nzShowSearch nzServerSearch nzAllowClear
+                    [(ngModel)]="removerUserId" (ngModelChange)='removerUserChange()'
+                    (nzOnSearch)="initReceiverData($event)">
                     <nz-option *ngFor="let user of removerUserList" [nzValue]="user.ID" [nzLabel]="user.label">
                     </nz-option>
                   </nz-select>

@@ -53,7 +53,9 @@
 }
 th,
 td {
-  padding: 8px !important;
+  padding: 0px !important;
+  /* line-height: 38px; */
+  height: 38px;
   font-size: 14px;
   text-align: center !important;
   min-width: 150px;
@@ -111,6 +113,7 @@ td {
   color: #333333;
 }
 .tit {
+  width: 168px;
   padding-top: 0px !important;
 }
 ::ng-deep .modified-record .ant-form-item-label {
@@ -145,27 +148,16 @@ td {
   display: inline-block;
 }
 
+
 .attr-span-left {
   display: inline-block;
-  width: 125px;
+  width: 150px;
   text-align: right;
   font-size: 12px
 }
 
-.attr-span-right-long {
-  display: inline-block;
-  text-indent: 5px;
-  font-size: 12px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  position: relative;
-  top: 5px;
-  width: 650px
-}
-
 .attr-span-right {
-  display: inline-block;
+  display: inline-block; 
   text-indent: 5px;
   font-size: 12px;
   overflow: hidden;
@@ -173,7 +165,6 @@ td {
   text-overflow: ellipsis;
   position: relative;
   top: 5px;
-  width: 220px
 }
 .single-search-host {
   display: inline-block;
@@ -186,4 +177,27 @@ td {
 }
 ::ng-deep .ant-calendar-picker {
   width: 350px;
+}
+
+/* 调整表格中下拉框样式 */
+/* ::ng-deep .table-search .mr {
+  width: 168px !important;
+  margin-bottom: 0 !important;
+  left: 0 !important;
+}
+::ng-deep .table-search .mr .tit {
+  text-indent: 0 !important;
+} */
+
+::ng-deep .ant-dropdown {
+  width: 168px !important;
+}
+::ng-deep .ant-radio-inner {
+  border-radius: 50% !important;
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }

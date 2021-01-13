@@ -1,4 +1,4 @@
-import { Component, OnInit,EventEmitter } from '@angular/core';
+import { Component, OnInit, EventEmitter } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../../core/service/cmdb-service.service';
 import {
@@ -60,6 +60,7 @@ export class HostserverMainComponent implements OnInit {
 
   // 服务器详情
   modalList: Array<any> = [];
+  modalInstanceObj: Object = {};
   wait: any;
   title: string = '';
   newModInsFlag: Number = 1;
@@ -103,7 +104,7 @@ export class HostserverMainComponent implements OnInit {
   // exportLoading: Boolean = false
   exportLoading: number = 0;
   // exlName: string
-  checkRela:any = [];  // 导出时多选关系
+  checkRela: any = [];  // 导出时多选关系
   // 导出时关系多选
   allRelaChecked = false;
   RelaIndeterminate = false;
@@ -117,7 +118,7 @@ export class HostserverMainComponent implements OnInit {
   // 主机筛选字段
   filtersOfStatus: Array<any> = []
   filtersOfVirtualMachine: Array<any> = [
-    { text: '是', value: '是'},
+    { text: '是', value: '是' },
     { text: '否', value: '否' },
   ]
   filtersOfDeployEnv: Array<any> = []
@@ -126,7 +127,7 @@ export class HostserverMainComponent implements OnInit {
     isVirtual: '',
     depEnvironment: ''
   }
-  statusSelect: Array<any> = [['运行中'],[],[]]
+  statusSelect: Array<any> = [['运行中'], [], []]
   filterDropdownVisible: Array<any> = [false, false, false]
   hostFieldWithNotAutofind: Array<any> = []  // 主机非自动发现属性
   //所有下拉菜单数据数组 最终数据
@@ -135,6 +136,30 @@ export class HostserverMainComponent implements OnInit {
   editModuleIns: Object = {}
   //CI下拉菜单最终数据
   selOptions: any = {}
+  //CI引用数据
+  insRefData: any = {}
+  //CI引用的最终数据
+  selRef: any = {}
+  testDate: Array<any> = []
+  //模型数据
+  data: Array<any> = [{
+    "attributesGroupID": 0,
+    "attributesGroupName": '',
+    "attributesID": 0,
+    "attributesName": '',
+    "attributesType": '',
+    "createTime": 0,
+    "createUser": '',
+    "instanceColumnName": '',
+    "isCode": false,
+    "isRequired": false,
+    "islabel": false,
+    "issable": true,
+    "length": '',
+    "level": '',
+    "moduleID": ''
+  }]
+  attrData: Array<any>
   isServerMaintainGroup = false
   hostAttrData: Array<any> = ["状态", "是否为虚拟机", "所属应用系统", "是否开启超线程", "部署环境", "运维负责人", "操作系统类型", "操作系统版本", "操作系统位数", "CPU", "物理CPU个数", "总逻辑CPU核心数", "内存(GB)", "本地磁盘(GB)", "本地磁盘详细信息", "功能类型", "功能描述", "主机序列号", "计算机名称", "审计负责人", "审计状态", "最后审计时间", "维护公有云内容", "节点编号", "信息状态"]
   pageTotal: Number = 0
@@ -156,7 +181,7 @@ export class HostserverMainComponent implements OnInit {
         this.pageWeight = document.documentElement.clientWidth - 226
       });
     // 获取主机表头筛选字段(状态、是否为虚拟机)
-    this.getAttributesOption(2553)
+    // this.getAttributesOption(2553)
     this.getAttributesOption(2630)
     this.validateFormServer = this.fb.group({});
     for (let i of this.controlArrayServer) {
@@ -171,6 +196,8 @@ export class HostserverMainComponent implements OnInit {
       '出库日期', '出库变更单号', '用途描述', '开启超线程', '位置状态', '设备级别', '下架变更单号', '下架原因', '审计负责人', '审计状态',
       '最后审计时间']
     this.getAllUser('')
+    // 获取当前维护组下相关属性信息
+    this.getWarehouseInstanceAttributes()
   }
 
   /**
@@ -187,7 +214,7 @@ export class HostserverMainComponent implements OnInit {
         this.maintaingrouplist = data.data
         if (data.data.length > 0) {
           this.maintainGroupID = data.data[0].maintainGroupID
-          data.data[0].groupName === '服务器维护组' ? this.getInstanceListByGroupID(82) : this.getInstanceListByGroupID(83)
+          data.data[0].groupName === '服务器维护组' ? this.getInstanceListByGroupID(82) : this.getInstanceListByGroupID(83, true)
         }
       }
     })
@@ -235,7 +262,7 @@ export class HostserverMainComponent implements OnInit {
   }
   changeDrownStatus(val: number) {
     this.filterDropdownVisible[val] = !this.filterDropdownVisible[val]
-    if(!this.filterDropdownVisible[val]) this.getInstanceListByGroupID(83)
+    if (!this.filterDropdownVisible[val]) this.getInstanceListByGroupID(83)
   }
 
   filterChange(select: Array<any>, searchAddress: any, val: number) {
@@ -251,10 +278,10 @@ export class HostserverMainComponent implements OnInit {
   filterStatusChange(select: any, val: number) {
     this.statusSelect[val] = select
   }
-  resetStatus(column: string, val: number, groupChange ?:Boolean) {
+  resetStatus(column: string, val: number, groupChange?: Boolean) {
     this.statusSelect[val] = []
     let filters: Array<any>
-    if(val === 0) {
+    if (val === 0) {
       filters = [...this.filtersOfStatus]
       filters.forEach(ele => {
         ele.byDefault = false
@@ -273,7 +300,7 @@ export class HostserverMainComponent implements OnInit {
       })
       this.filtersOfDeployEnv = JSON.parse(JSON.stringify(filters))
     }
-    if(!groupChange) this.filterChange(this.statusSelect[val], column, val)
+    if (!groupChange) this.filterChange(this.statusSelect[val], column, val)
   }
   checkAll(value: boolean): void {
     if (this.activehost) {
@@ -345,17 +372,18 @@ export class HostserverMainComponent implements OnInit {
 
     this.isServerMaintainGroup = false
     this.maintaingrouplist.forEach(item => {
-      if(item.maintainGroupID === this.maintainGroupID) this.isServerMaintainGroup = item.groupName === '服务器维护组'
+      if (item.maintainGroupID === this.maintainGroupID) this.isServerMaintainGroup = item.groupName === '服务器维护组'
     })
     this.activehost = !this.isServerMaintainGroup
 
     this.resetFilters()
-    this.activehost ? this.getInstanceListByGroupID(83) : this.getInstanceListByGroupID(82)
+    this.activehost ? this.getInstanceListByGroupID(83, true) : this.getInstanceListByGroupID(82)
+    this.getWarehouseInstanceAttributes()
   }
   // 重置筛选数据
   resetFilters() {
-    this.resetStatus('isVirtual',1,true)
-    this.resetStatus('depEnvironment',2,true)
+    this.resetStatus('isVirtual', 1, true)
+    this.resetStatus('depEnvironment', 2, true)
     this.statusSelect[0] = ['运行中']
     this.filterObject = {
       status: "'运行中'",
@@ -385,7 +413,7 @@ export class HostserverMainComponent implements OnInit {
     //   depEnvironment: ''
     // }
     this.resetFilters()
-    if(this.activehost) {
+    if (this.activehost) {
       this.getInstanceListByGroupID(83)
     } else {
       this.getInstanceListByGroupID(82)
@@ -409,7 +437,7 @@ export class HostserverMainComponent implements OnInit {
   /**
    * 根据模型id与维护组id获取实例
    */
-  getInstanceListByGroupID(moduleID: number) {
+  getInstanceListByGroupID(moduleID: number, resetStatus?: Boolean) {
     // let regex = "((25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))\\.){3}(25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))"
     let url = ''
     if (moduleID === 83) {
@@ -434,6 +462,17 @@ export class HostserverMainComponent implements OnInit {
             item.checked = false
           });
           this.total = data.data.resultCount
+          if (resetStatus) {
+            let listArr: Array<any> = []
+            data.data.hostStatus.forEach((ele: string) => {
+              listArr.push({
+                text: ele[Object.keys(ele)[0]],
+                value: ele[Object.keys(ele)[0]],
+                byDefault: ele[Object.keys(ele)[0]] === '运行中'
+              })
+            });
+            this.filtersOfStatus = listArr
+          }
         } else {
           this.serverDataListAll = data.data.resultSet
           this.serverDataListAll.forEach(item => {
@@ -446,7 +485,7 @@ export class HostserverMainComponent implements OnInit {
         toastr["warning"](data['message']);
       }
       moduleID === 83 ? this.loading = false : this.serverloading = false
-     
+
     })
   }
   /**
@@ -468,11 +507,12 @@ export class HostserverMainComponent implements OnInit {
       },
     });
     this.hostIDs = [val['ModuleInstanceID']]
-    await this.getHostFieldWithNotAutofind()
+    // await this.getHostFieldWithNotAutofind()
     // 获取基础属性
-    this.getWarehouseInstanceAttributes(this.modalList[0], 0)
+    this.getWarehouseInstanceAttributes()
+    this.getModelAttr()
     // 获取关系信息
-    await  this.getRelationshipedInstance(this.modalList[0], 0)
+    await this.getRelationshipedInstance(this.modalList[0], 0)
     this.validateFormServer.patchValue({ 'dateTime': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()] })
     this.onTimeChange([new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()])
     this.getRecord()
@@ -482,35 +522,56 @@ export class HostserverMainComponent implements OnInit {
   /**
    * 获取主机、服务器基础属性
    */
-  getWarehouseInstanceAttributes(model: Object, modelIndex: number) {
+  getWarehouseInstanceAttributes() {
     let url = `warehouse/getWarehouseInstanceAttributes.do?moduleID=${this.activehost ? 83 : 82}`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
-        // 过滤将非自动发现字段放到前面
-        // data.data.sort((a: any, b: any) => {
-        //   return this.hostFieldWithNotAutofind.indexOf(a.attributesName) === -1 ? 1 : -1
-        // });
-        this.modalList[modelIndex]['attrData'] = data.data
-        if(this.activehost) this.modalList[modelIndex]['attrData'] = data.data.filter((ele: any) => {
-          return ele.attributesName !== '服务器类型' &&  ele.attributesName !== 'IP'
-        })
-        this.getOptionData(model, modelIndex)
+        this.attrData = data.data
+        this.getOptionData()
       }
     });
+  }
+  /**
+   * 分配当前属性值
+   * @param model 
+   * @param modelIndex 
+   */
+  getModelAttr() {
+    this.modalInstanceObj = {}
+    this.modalList.forEach((modal, modelIndex) => {
+      modal['attrData'] = this.attrData
+      modal['editModuleIns'] = {}
+      for (let par of this.attrData) {
+        if (par.attributesType == 'REFERENCE' && this.disabledModifyAttr.indexOf(par['attributesName']) === -1) {
+          this.insRefData[par.instanceColumnName].forEach((itemd: any) => {
+            if (par.instanceColumnName)
+              if(modal[par.attributesName] === itemd.Name){
+                 modal.editModuleIns[par.attributesName] = itemd.ID
+               }
+          });
+        } else {
+          modal.editModuleIns[par.attributesName] = modal[par.attributesName]
+        }
+      }
+      if (this.activehost) this.modalList[modelIndex]['attrData'] = this.attrData.filter((ele: any) => {
+        return ele.attributesName !== '服务器类型' && ele.attributesName !== 'IP'
+      })
+      this.modalInstanceObj[modal.ModuleInstanceID]= JSON.parse(JSON.stringify(modal))
+    })
   }
   /**
    * 获取主机关系信息
    */
   getRelationshipedInstance(model: Object, modelIndex: number) {
     return new Promise(resolve => {
-      let url = `instance/getRelationshipedInstance.do?moduleID=${this.activehost ? 83 : 82}` +
-        `&instanceID=${model['ModuleInstanceID']}&from=1&to=99999`
+      let url = `instance/resourceGetRelationshipedInstance.do?moduleID=${this.activehost ? 83 : 82}` +
+        `&instanceID=${model['ModuleInstanceID']}&isVirtual=${model['是否为虚拟机']}`
       this.CmdbService.getDataByFullUrl(url).subscribe(data => {
         if (data.code == '000000') {
           this.modalList[modelIndex]['allRelaGroup'] = data.data
           const titleArr: Array<any> = []
-          data.data.forEach((ele:any) => {
-            if(ele.ralationshipModule === 'IP') {
+          data.data.forEach((ele: any) => {
+            if (ele.ralationshipModule === 'IP') {
               ele.instance.forEach((ins: any) => {
                 titleArr.push(ins['名称'])
               });
@@ -523,26 +584,86 @@ export class HostserverMainComponent implements OnInit {
       });
     })
   }
+  disabledModifyAttr: Array<any> = ['运维负责人', 'IP', '所属应用系统', '主机序列号']
   /**
    * 获取所有下拉菜单数据数组 最终数据
    */
-  getOptionData(model: Object, modelIndex: number) {
+  getOptionData() {
     this.editModuleIns = {}
-    for (let par of this.modalList[0].attrData) {
-      if (par.attributesType == 'OPTION' && this.hostFieldWithNotAutofind.indexOf(par.attributesName) !== -1) {
+    for (let par of this.attrData) {
+      if (par.attributesType == 'OPTION') {
         let url = 'moduleAttributes/getAttributesOption.do?attributesID=' + par.attributesID
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data["code"] == "000000") {
-                let str = data['data'][0]['Value'];
-                let arr1 = str.split(',');
-                this.allOptionData[par.attributesName] = arr1
-                if(!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
-            }
+          if (data["code"] == "000000") {
+            let str = data['data'][0]['Value'];
+            let arr1 = str.split(',');
+            this.allOptionData[par.attributesName] = arr1
+            // if (!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
+          }
         })
-      } else if (par.attributesType !== 'OPTION' && this.hostFieldWithNotAutofind.indexOf(par.attributesName) !== -1) {
-        if(!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
+      } else if (par.attributesType == 'REFERENCE') {
+        //实例取引用attrid发请求获取属性下引用模型中的实例                            
+        this.getInsRef(par)
+      }
+      if (par.attributesType !== 'OPTION' && par['attributesType'] !== 'REFERENCE' || this.disabledModifyAttr.indexOf(par['attributesName']) !== -1) {
+        // if (!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
       }
     }
+  }
+  getInsRef(attr: any) {
+    let url = 'moduleAttributes/getAttributesReference.do?attributesID=' + attr.attributesID
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data['code'] == '000000') {
+        let result = data.data;
+        if (result[0].hasOwnProperty("工号")) {
+          // 支持人员增加工号和部门
+          result = data.data.map((itemd: any) => {
+            return {
+              ID: itemd.ID,
+              Name: itemd.Name + '|' + itemd['工号'] + '|' + itemd['部门']
+            }
+          })
+        }
+        this.insRefData[attr.instanceColumnName] = result
+        this.selectOptionList[attr.attributesID] = result.slice(0, 20);
+        this.insRefData[attr.attributesName] = result
+      }
+    })
+  }
+  // getOptionData(model: Object) {
+  //   this.editModuleIns = {}
+  //   for (let par of this.modalList[0].attrData) {
+  //     if (par.attributesType == 'OPTION') {
+  //       let url = 'moduleAttributes/getAttributesOption.do?attributesID=' + par.attributesID
+  //       this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+  //         if (data["code"] == "000000") {
+  //           let str = data['data'][0]['Value'];
+  //           let arr1 = str.split(',');
+  //           this.allOptionData[par.attributesName] = arr1
+  //           if (!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
+  //         }
+  //       })
+  //     } else if (par.attributesType == 'REFERENCE') {
+  //       //实例取引用attrid发请求获取属性下引用模型中的实例                            
+  //       this.getInsRef(par, model)
+  //     }
+  //     if (par.attributesType !== 'OPTION' && par['attributesType'] !== 'REFERENCE' || this.disabledModifyAttr.indexOf(par['attributesName']) !== -1) {
+  //       if (!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
+  //     }
+  //   }
+  // }
+  isSelectOptionLoading: boolean = false
+  selectOptionList: any = {}
+  //引用选项太多时取前100
+  onSearchOption(value: string, aid: number) {
+    this.isSelectOptionLoading = true
+    let url = 'moduleAttributes/getAttributesReference2.do?attributesID=' + aid + "&keyword=" + value
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      if (data['code'] == '000000') {
+        this.selectOptionList[aid] = data.data
+        this.isSelectOptionLoading = false
+      }
+    })
   }
   /**
    * 获取主机的非自动发现字段
@@ -554,7 +675,7 @@ export class HostserverMainComponent implements OnInit {
         if (data.code == '000000') {
           this.hasAutoFindHostField = false
           this.hostFieldWithNotAutofind = data.data
-          if(this.isBatchEdit) this.hostFieldWithNotAutofind.splice(this.hostFieldWithNotAutofind.findIndex(item => item === "节点编号"), 1);
+          if (this.isBatchEdit) this.hostFieldWithNotAutofind.splice(this.hostFieldWithNotAutofind.findIndex(item => item === "节点编号"), 1);
           this.hasAutoFindHostField = data.data.length !== 0
         }
         resolve(true)
@@ -582,7 +703,7 @@ export class HostserverMainComponent implements OnInit {
       }
     });
   }
- 
+
   // 弹窗
   showLayer(row: any) {
     const that = this
@@ -613,18 +734,34 @@ export class HostserverMainComponent implements OnInit {
   editAttrInfo(): void {
     this.isEditAttrInfo = true
   }
+  // 取消批量编辑
+  cancelBatchModify() {
+    this.isBatchEdit = false
+  }
   saveAttrInfo(): void {
     let url = `instance/batchModifyHost.do`
-    const modifyInstances: Array<any> = []
-    let batchModifyInstanceIDs: Array<any> = []
-    this.modalList.forEach(modal => {
-      batchModifyInstanceIDs.push(modal.ModuleInstanceID)
-    })
+    let modifyInstances: Array<any> = []
+    if(this.isBatchEdit) {
+      Object.keys(this.modalInstanceObj).forEach((insId: any) => {
+        const moduleIns = {...this.modalInstanceObj[insId].editModuleIns}
+        if(moduleIns) {
+          Object.keys(moduleIns).forEach(ele => {
+            if(this.disabledModifyAttr.indexOf(ele) !== -1) delete moduleIns[ele]
+          })
+        }
+        moduleIns['moduleInstanceID'] = insId
+        modifyInstances.push({...moduleIns})
+      })
+    } else {
+      modifyInstances[0] = {}
+      Object.keys(this.modalList[0].editModuleIns).forEach(ele => {
+        if(this.disabledModifyAttr.indexOf(ele) === -1) modifyInstances[0][ele] = this.modalList[0].editModuleIns[ele]
+      })
+      modifyInstances[0]['moduleInstanceID'] = this.modalList[0]['ModuleInstanceID']
+    }
     let params = {
       moduleID: this.activehost ? 83 : 82,
-      batchModifyInstanceIDs: batchModifyInstanceIDs,
-      batchModifyInstanceField: this.editModuleIns,
-      modifyInstances: modifyInstances,
+      modifyInstances: modifyInstances
     }
     this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data["code"] == "000000") {
@@ -632,6 +769,7 @@ export class HostserverMainComponent implements OnInit {
         this.isEditAttrInfo = false
         this.getInstanceListByGroupID(83)
         layer.close(this.layerIndex);
+        this.isBatchEdit = false
       } else {
         toastr["warning"](data['message']);
       }
@@ -675,27 +813,27 @@ export class HostserverMainComponent implements OnInit {
     if (this.selectedIDs.length === 0) {
       return toastr["warning"](`请选择编辑的主机`);
     }
-    this.wait = layer.open({
-      type: 3,
-      time: 10000,
-      zIndex: layer.zIndex,
-      success: function (layero: any) {
-        layer.setTop(layero);
-      },
-    });
+    // this.wait = layer.open({
+    //   type: 3,
+    //   time: 10000,
+    //   zIndex: layer.zIndex,
+    //   success: function (layero: any) {
+    //     layer.setTop(layero);
+    //   },
+    // });
     // 重置当前弹框
     this.newModInsFlag = 1
     this.hostIDs = this.selectedIDs
     this.isBatchEdit = true
-    await this.getHostFieldWithNotAutofind()
+    // await this.getHostFieldWithNotAutofind()
     this.modalList.forEach((model: Object, modelIndex: number) => {
       // 获取基础属性
-      this.getWarehouseInstanceAttributes(model, modelIndex)
+      this.getWarehouseInstanceAttributes()
+      this.getModelAttr()
       // 获取关系信息
-      this.getRelationshipedInstance(model, modelIndex)
     })
     this.isEditAttrInfo = false
-    this.showLayer(this.modalList)
+    // this.showLayer(this.modalList)
     this.removeHostOrServer = false
     this.title = '批量编辑'
   }
@@ -751,7 +889,7 @@ export class HostserverMainComponent implements OnInit {
     filterData = filterData.filter(item => {
       return item.Name.indexOf(keyword) !== -1
     })
-    this.removerUserList = filterData.slice(0,20)
+    this.removerUserList = filterData.slice(0, 20)
   }
   removerUserChange() {
   }
@@ -828,7 +966,7 @@ export class HostserverMainComponent implements OnInit {
         yunweifuzeren: item['运维负责人']
       }
     })
-    let params = {receiver, hosts}
+    let params = { receiver, hosts }
     this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data['code'] == "000000") {
         toastr["success"]("移交已发起，等待接收人在OA-事务中心处理", "提示：");
@@ -849,27 +987,27 @@ export class HostserverMainComponent implements OnInit {
     });
   }
 
-  getModuleRalationshipList(moduleid: any, isIP: any=true) {
+  getModuleRalationshipList(moduleid: any, isIP: any = true) {
     return new Promise((resolve) => {
       this.checkRela = []
       this.allRelaChecked = false
       this.RelaIndeterminate = false
       let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + moduleid
       this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-          if (data["code"] == "000000") {
-              this.relationshipModuleList = data.data;
-              this.relashipModuleList[moduleid] = data.data;
-              for(let temp of data.data){
-                  this.checkRela.push({ralationshipModule:temp.ralationshipModule, ralationshipID:temp.ralationshipID, checked: false})
-                  if(isIP && temp.ralationshipModule == "IP"){
-                      this.relationshipModule = temp.ralationshipID
-                      this.relationID.emit(temp.ralationshipID)
-                      this.ralationshipID = temp.ralationshipID
-                  }
-              }
-
+        if (data["code"] == "000000") {
+          this.relationshipModuleList = data.data;
+          this.relashipModuleList[moduleid] = data.data;
+          for (let temp of data.data) {
+            this.checkRela.push({ ralationshipModule: temp.ralationshipModule, ralationshipID: temp.ralationshipID, checked: false })
+            if (isIP && temp.ralationshipModule == "IP") {
+              this.relationshipModule = temp.ralationshipID
+              this.relationID.emit(temp.ralationshipID)
+              this.ralationshipID = temp.ralationshipID
+            }
           }
-          resolve(true)
+
+        }
+        resolve(true)
       })
     })
   }
@@ -877,73 +1015,73 @@ export class HostserverMainComponent implements OnInit {
    * 导出服务器或主机
    */
   showExport(ind: number) {
-      var that = this
-      if (ind == 1) {
-          that.exportLoading = 1
-          that.exportHost("all", ind)
-          return;
-      }
-      that.checkRela.forEach((item:any) => item.checked = false);
-      that.allRelaChecked = false
-      that.RelaIndeterminate = false
-      if(this.activehost) {
-        this.getModuleRalationshipList(83, true)
-      } else {
-        this.getModuleRalationshipList(82, true)
-      }
-      layer.open({
-          type: 1,
-          title: '确认导出实例',
-          area: ['420px', '320px'],
-          shade: 0,
-          offset: 'auto',
-          content: $(`#checkcheck`),
-          btn: ['导出全部', '导出当前页','导出所选'],
-          btnAlign: 'c',
-          yes: function () {
-              layer.closeAll();
-              that.exportLoading = 1
-              that.exportHost("all", ind)
-          },
-          btn2: function () {
-              layer.closeAll();
-              that.exportLoading = 1
-              that.exportHost("sec", ind)
-          },
-          btn3: function () {
-              layer.closeAll();
-              that.exportHost("select", ind)
-          },
-          end: function () {
-              $('#checkcheck').css({ display: 'none' })
-          },
-          zIndex: layer.zIndex,
-          success: function (layero: any) {
-              layer.setTop(layero);
+    var that = this
+    if (ind == 1) {
+      that.exportLoading = 1
+      that.exportHost("all", ind)
+      return;
+    }
+    that.checkRela.forEach((item: any) => item.checked = false);
+    that.allRelaChecked = false
+    that.RelaIndeterminate = false
+    if (this.activehost) {
+      this.getModuleRalationshipList(83, true)
+    } else {
+      this.getModuleRalationshipList(82, true)
+    }
+    layer.open({
+      type: 1,
+      title: '确认导出实例',
+      area: ['420px', '320px'],
+      shade: 0,
+      offset: 'auto',
+      content: $(`#checkcheck`),
+      btn: ['导出全部', '导出当前页', '导出所选'],
+      btnAlign: 'c',
+      yes: function () {
+        layer.closeAll();
+        that.exportLoading = 1
+        that.exportHost("all", ind)
+      },
+      btn2: function () {
+        layer.closeAll();
+        that.exportLoading = 1
+        that.exportHost("sec", ind)
+      },
+      btn3: function () {
+        layer.closeAll();
+        that.exportHost("select", ind)
+      },
+      end: function () {
+        $('#checkcheck').css({ display: 'none' })
+      },
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        layer.setTop(layero);
 
-          }
-      });
+      }
+    });
   }
   updateAllRelaChecked(): void {
     this.RelaIndeterminate = false;
     if (this.allRelaChecked) {
-      this.checkRela.forEach((item:any) => item.checked = true);
+      this.checkRela.forEach((item: any) => item.checked = true);
     } else {
-      this.checkRela.forEach((item:any) => item.checked = false);
+      this.checkRela.forEach((item: any) => item.checked = false);
     }
   }
   updateSingleRelaChecked(list: string[]): void {
-    for(let ch of this.checkRela){
-        if(list.indexOf(ch.ralationshipID) > -1){
-            ch.checked = true
-        }else{
-            ch.checked = false
-        }
+    for (let ch of this.checkRela) {
+      if (list.indexOf(ch.ralationshipID) > -1) {
+        ch.checked = true
+      } else {
+        ch.checked = false
+      }
     }
-    if (this.checkRela.every((item:any) => item.checked === false)) {
+    if (this.checkRela.every((item: any) => item.checked === false)) {
       this.allRelaChecked = false;
       this.RelaIndeterminate = false;
-    } else if (this.checkRela.every((item:any) => item.checked === true)) {
+    } else if (this.checkRela.every((item: any) => item.checked === true)) {
       this.allRelaChecked = true;
       this.RelaIndeterminate = false;
     } else {
@@ -954,28 +1092,28 @@ export class HostserverMainComponent implements OnInit {
   exportHost(allOrCurrent: string, ind: number): void {
     let relationshipIDs: Array<any> = []
     this.checkRela.forEach((rel: Object) => {
-      if(rel['checked']) relationshipIDs.push(rel['ralationshipID'])
+      if (rel['checked']) relationshipIDs.push(rel['ralationshipID'])
     })
     const needRelationship = relationshipIDs.length > 0 ? true : ''
     let moduleInstanceIDs: Array<any> = [];
-    if(allOrCurrent === 'all') {
+    if (allOrCurrent === 'all') {
       moduleInstanceIDs = []
     }
-    if(allOrCurrent === 'sec') {
-      if(this.activehost) {
-        moduleInstanceIDs = this.hostServerDataList.map(item => {return item.ModuleInstanceID})
+    if (allOrCurrent === 'sec') {
+      if (this.activehost) {
+        moduleInstanceIDs = this.hostServerDataList.map(item => { return item.ModuleInstanceID })
       } else {
-        moduleInstanceIDs = this.serverDataList.map(item => {return item.ModuleInstanceID})
+        moduleInstanceIDs = this.serverDataList.map(item => { return item.ModuleInstanceID })
       }
     }
-    if(allOrCurrent === 'select') {
-      if(this.activehost) {
+    if (allOrCurrent === 'select') {
+      if (this.activehost) {
         this.hostServerDataListAll.forEach(item => {
-          if(item.checked) moduleInstanceIDs.push(item.ModuleInstanceID)
+          if (item.checked) moduleInstanceIDs.push(item.ModuleInstanceID)
         })
       } else {
         this.serverDataListAll.forEach(item => {
-          if(item.checked) moduleInstanceIDs.push(item.ModuleInstanceID)
+          if (item.checked) moduleInstanceIDs.push(item.ModuleInstanceID)
         })
       }
     }
@@ -1031,24 +1169,24 @@ export class HostserverMainComponent implements OnInit {
             }
           })
           if (item.description == null) {
-            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "), item.content.length), 'time': item.time,'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
+            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "), item.content.length), 'time': item.time, 'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
             this.modifiedListAll.push(T)
           } else {
             var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
             if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
-              const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time,'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
+              const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time, 'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
               this.modifiedListAll.push(L)
             } else {
               if (item.description.indexOf('[') != -1) {
                 for (let temp of item.description.split('，')) {
                   if (temp.length > 0) {
                     temp = temp + '，'
-                    const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time,'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
+                    const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time, 'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
                     this.modifiedListAll.push(T)
                   }
                 }
               } else {
-                const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time,'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
+                const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time, 'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
                 this.modifiedListAll.push(T)
               }
             }
