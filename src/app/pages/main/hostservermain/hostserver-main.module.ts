@@ -22,9 +22,9 @@ import {CmdbDropDownModule} from '../../../core/dropdown/dropdown.module'
         ReactiveFormsModule,
         HttpClientModule,
         SelTableModule,
-        CmdbDropDownModule
+        CmdbDropDownModule,
         // BrowserAnimationsModule
     ],
-    declarations: [HostserverMainComponent],
+    declarations: [HostserverMainComponent, ],
 })
 export class HostserverMainModule {}

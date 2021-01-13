@@ -1,0 +1,26 @@
+<div [style.width]="width">
+  <div class='mr'  (mouseover)='showX=true' style="width: 168px;">
+      <div (click)="show()" class="contain" #c>
+          <div class="title" [ngStyle]="{'text-indent':textPosition}">{{title}}</div>
+          <span *ngIf='showX' (click)='empty()' class='empty-drop-x'>×</span>
+          <nz-dropdown class="drap-icon" [nzTrigger]="'click'" [nzPlacement]="'bottomRight'">
+            <span nz-dropdown class="drap-icon-down">
+              <i class="anticon anticon-down"></i>
+            </span>
+            <ul nz-menu>
+              <div  nz-menu [style.width]="c.offsetWidth" *ngIf="listShow" class="listbottom">
+                <input type="text" #i [style.width]="c.offsetWidth-4" (keyup)="search(i.value)">
+                <ul class="list-unstyled list" [style.width]="c.offsetWidth-4">
+                    <ng-container *ngIf="param1==''">
+                        <li [title]='val' *ngFor="let val of dataShown" (click)="select(val)">{{val}}</li>
+                    </ng-container>
+                    <ng-container *ngIf="param1!=''">
+                        <li [title]='val[param1]' *ngFor="let val of dataShown" (click)="select(val)">{{val[param1]}}</li>
+                    </ng-container>
+                </ul>
+              </div>
+            </ul>
+          </nz-dropdown>
+      </div>
+  </div>
+</div>
