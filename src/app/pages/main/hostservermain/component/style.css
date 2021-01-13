@@ -148,12 +148,6 @@ td {
   display: inline-block;
 }
 
-.attr-span-left {
-  display: inline-block;
-  width: 125px;
-  text-align: right;
-  font-size: 12px
-}
 
 .attr-span-left {
   display: inline-block;
