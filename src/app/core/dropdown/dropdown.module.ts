@@ -8,11 +8,10 @@ import { ContextSearchMenuComponent } from './component/context-searchmenu.compo
 import { SingleSearchTwoComponent } from './component/single-search-two.component'
 import { groupSelectComponent } from './component/group-select.component';
 import {SingleSelectComponent} from './component/single-select.component'
-import {SingleSelect1Component} from './component/single-select1.component'
 @NgModule({
     imports: [CommonModule, FormsModule, NgZorroAntdModule],
-    exports: [MultipleSearchComponent, SingleSearchComponent, ContextSearchMenuComponent, SingleSearchTwoComponent, groupSelectComponent,SingleSelectComponent,SingleSelect1Component],
-    declarations: [MultipleSearchComponent, SingleSearchComponent, ContextSearchMenuComponent, SingleSearchTwoComponent,groupSelectComponent,SingleSelectComponent,SingleSelect1Component],
+    exports: [MultipleSearchComponent, SingleSearchComponent, ContextSearchMenuComponent, SingleSearchTwoComponent, groupSelectComponent,SingleSelectComponent],
+    declarations: [MultipleSearchComponent, SingleSearchComponent, ContextSearchMenuComponent, SingleSearchTwoComponent,groupSelectComponent,SingleSelectComponent],
     providers: [],
 })
 export class CmdbDropDownModule {
