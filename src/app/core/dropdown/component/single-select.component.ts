@@ -25,7 +25,7 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
             border: 1px solid #6587b5;
         }     
         .contain{
-            width:100%;
+            width:150px;
             min-height:34px;
             border:1px solid #c2cad8;
             position:relative;
@@ -41,11 +41,12 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
             position:absolute;
             z-index: 20000;
             background: #fff;
-            width:100%
+            left: 9px;
+            width:150px
         }
         .listbottom>input{
             height:34px;
-            width:100%
+            width:142px
         }
         .contain>span{
             position: absolute;
@@ -65,18 +66,24 @@ import { Component, OnChanges, OnDestroy, OnInit, Input, EventEmitter, Output, S
         }
         .contain .empty-drop-x{
             position: absolute !important;
-            top: -4px;
-            right: 16px;
+            top: 0px;
+            right: 20px;
             padding: 4px 2px;
         }
         .drap-icon {
           position: absolute !important;
-          right: 0;
-          top: 0;
+          right: -16px;
+          top: -16px;
+          width: 160px;
         }
         .drap-icon i {
           padding: 4px 2px;
-          z-index: 1
+          position: absolute;
+          top: -8px;
+          right: -4px;
+        }
+        .ant-dropdown {
+          
         }
     `]
 })
