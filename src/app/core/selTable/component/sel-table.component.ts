@@ -91,7 +91,7 @@ export class SelTableComponent implements OnInit, OnChanges {
                     this.allTh.push(th.attributesName)
                 }
             }
-            resolve()
+            resolve(true)
         })
       })
     }
@@ -173,6 +173,11 @@ export class SelTableComponent implements OnInit, OnChanges {
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.dataShown = data.data;
+                if(this.data.ralationshipID === 148) {
+                  this.dataShown.instance.forEach((ele: any) => {
+                    ele['名称'] = `${ele['名称']}|${ele['工号']}|${ele['部门']}`  
+                  });
+                }
             } else {
 
             }
@@ -214,6 +219,11 @@ export class SelTableComponent implements OnInit, OnChanges {
         this.CmdbService.postDataByFullUrl(url, param).subscribe(data => {
             if (data['code'] == '000000') {
                 this.dataShown = data.data;
+                if(this.data.ralationshipID === 148) {
+                  this.dataShown.instance.forEach((ele: any) => {
+                    ele['名称'] = `${ele['名称']}|${ele['工号']}|${ele['部门']}`  
+                  });
+                }
             } else {
 
             }

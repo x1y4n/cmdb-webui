@@ -326,7 +326,6 @@ export class HostserverMainComponent implements OnInit {
       allUnChecked2 = this.serverDataList.every(value => !value.checked);
       hasChecked2 = this.serverDataListAll.some(value => value.checked === true)
     }
-
     if (this.activehost) {
       this.allChecked1 = allChecked1;
       this.indeterminate1 = (!allChecked1) && (!allUnChecked1) || (!allChecked1) && hasChecked1
@@ -482,10 +481,6 @@ export class HostserverMainComponent implements OnInit {
    */
   async showDetail(val: Object) {
     this.newModInsFlag = 1
-    this.removeHostOrServer = false
-    this.modalList.splice(0)
-    this.modalList.push(val)
-    this.ModuleInstanceID = val['ModuleInstanceID']
     this.isBatchEdit = false
     this.wait = layer.open({
       type: 3,
@@ -495,6 +490,16 @@ export class HostserverMainComponent implements OnInit {
         layer.setTop(layero);
       },
     });
+    this.activehost ? this.hostServerDataListAll.forEach(item => {
+      item.checked = false
+    }) : this.serverDataListAll.forEach(item => {
+      item.checked = false
+    })
+    this.refreshStatus()
+    this.removeHostOrServer = false
+    this.modalList.splice(0)
+    this.modalList.push(val)
+    this.ModuleInstanceID = val['ModuleInstanceID']
     this.hostIDs = [val['ModuleInstanceID']]
     // await this.getHostFieldWithNotAutofind()
     // 获取基础属性
