@@ -51,10 +51,10 @@
                       {{control.name}}
                     </nz-form-label>
                     <nz-form-control>
-                      <input *ngIf="control.name=='所属应用系统'" style="font-size: 12px;width: 200px;"
+                      <input *ngIf="control.name=='所属应用系统'||control.name=='所属行政组'" style="font-size: 12px;width: 200px;"
                         nz-input [placeholder]="" [formControlName]="control.key" [attr.id]="control.key"
                         autocomplete="off">
-                      <nz-select *ngIf="control.name!='所属应用系统'" [disabled]='true'
+                      <nz-select *ngIf="control.name!='所属应用系统'&&control.name!=='所属行政组'" [disabled]='true'
                         style="font-size: 12px;width: 200px;" [formControlName]="control.key" [attr.id]="control.key"
                         nzShowSearch [nzMode]="control.nzMode || 'default'"
                         (nzOnSearch)="onvalueSearch($event, controlIndex, 2)" (ngModelChange)="onNgModelChange($event,controlIndex)">
