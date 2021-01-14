@@ -41,6 +41,7 @@ export class MaintaingroupMainComponent implements OnInit {
   controlArrayEdit: any = [
     { name: '维护组名称', key: 'maintainGroupID', lists: [] },
     { name: '所属应用系统', key: 'label' },
+    { name: '所属行政组', key: 'OrganizationName' },
     { name: '管理员', key: 'groupManagerID' },
     { name: '成员', key: 'groupMemberIDs', lists: [], nzMode: 'multiple' },
   ];
@@ -76,6 +77,7 @@ export class MaintaingroupMainComponent implements OnInit {
       this.validateForm1.get('groupManagerID').disable()
     }
     this.validateForm1.get('label').disable()
+    this.validateForm1.get('OrganizationName').disable()
     this.getAttributesReference(3152, '')
     this.queryInstance()
     this.getAllUser('')
@@ -144,10 +146,10 @@ export class MaintaingroupMainComponent implements OnInit {
         this.controlArray[3].lists = listArr
         this.controlArray[4].listsAll = listArr
         this.controlArray[4].lists = listArr
-        this.controlArrayEdit[2].listsAll = listArr
-        this.controlArrayEdit[2].lists = listArr
         this.controlArrayEdit[3].listsAll = listArr
         this.controlArrayEdit[3].lists = listArr
+        this.controlArrayEdit[4].listsAll = listArr
+        this.controlArrayEdit[4].lists = listArr
       }
     });
   }
@@ -215,7 +217,8 @@ export class MaintaingroupMainComponent implements OnInit {
         this.validateForm1.patchValue({
           label: data.data.Label,
           groupManagerID: data.data.GroupManagerID,
-          groupMemberIDs: ids
+          groupMemberIDs: ids,
+          OrganizationName: data.data.OrganizationName
         })
       } else {
         toastr["warning"](data.message);

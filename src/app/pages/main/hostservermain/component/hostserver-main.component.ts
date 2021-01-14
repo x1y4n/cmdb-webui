@@ -420,26 +420,14 @@ export class HostserverMainComponent implements OnInit {
     }
   }
   /**
-   * 获取主机关系信息
-   */
-  // getWarehouseHost() {
-  //   let url = `warehouse/getWarehouseInstanceAttributes.do?moduleID=${this.activehost ? 83 : 82}`
-  //   this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-  //     if (data.code == '000000') {
-  //        data.data.forEach((ele: any) => {
-  //          if(ele.attributesName !== '名称' && ele.attributesName !== '服务器类型' &&  ele.attributesName !== 'IP') {
-  //            this.hostAttrData.push(ele.attributesName)
-  //          }
-  //       })
-  //     }
-  //   });
-  // }
-  /**
    * 根据模型id与维护组id获取实例
    */
   getInstanceListByGroupID(moduleID: number, resetStatus?: Boolean) {
     // let regex = "((25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))\\.){3}(25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))"
     let url = ''
+    this.modalInstanceObj = {}
+    this.isBatchEdit = false
+    this.modifiedList
     if (moduleID === 83) {
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
@@ -462,17 +450,18 @@ export class HostserverMainComponent implements OnInit {
             item.checked = false
           });
           this.total = data.data.resultCount
-          if (resetStatus) {
-            let listArr: Array<any> = []
-            data.data.hostStatus.forEach((ele: string) => {
-              listArr.push({
-                text: ele[Object.keys(ele)[0]],
-                value: ele[Object.keys(ele)[0]],
-                byDefault: ele[Object.keys(ele)[0]] === '运行中'
-              })
-            });
-            this.filtersOfStatus = listArr
-          }
+          // if (resetStatus) {
+          let statusArr = this.filterObject['status'].split(',')
+          let listArr: Array<any> = []
+          data.data.hostStatus.forEach((ele: string) => {
+            listArr.push({
+              text: ele[Object.keys(ele)[0]],
+              value: ele[Object.keys(ele)[0]],
+              byDefault: statusArr.indexOf(`'${ele[Object.keys(ele)[0]]}'`) !== -1
+            })
+          });
+          this.filtersOfStatus = listArr
+          // }
         } else {
           this.serverDataListAll = data.data.resultSet
           this.serverDataListAll.forEach(item => {
@@ -509,7 +498,7 @@ export class HostserverMainComponent implements OnInit {
     this.hostIDs = [val['ModuleInstanceID']]
     // await this.getHostFieldWithNotAutofind()
     // 获取基础属性
-    this.getWarehouseInstanceAttributes()
+    // this.getWarehouseInstanceAttributes()
     this.getModelAttr()
     // 获取关系信息
     await this.getRelationshipedInstance(this.modalList[0], 0)
@@ -549,6 +538,9 @@ export class HostserverMainComponent implements OnInit {
                  modal.editModuleIns[par.attributesName] = itemd.ID
                }
           });
+          setTimeout(() => {
+            this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
+          }, 500);
         } else {
           modal.editModuleIns[par.attributesName] = modal[par.attributesName]
         }
@@ -828,7 +820,7 @@ export class HostserverMainComponent implements OnInit {
     // await this.getHostFieldWithNotAutofind()
     this.modalList.forEach((model: Object, modelIndex: number) => {
       // 获取基础属性
-      this.getWarehouseInstanceAttributes()
+      // this.getWarehouseInstanceAttributes()
       this.getModelAttr()
       // 获取关系信息
     })
