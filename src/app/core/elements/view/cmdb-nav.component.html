@@ -19,7 +19,7 @@
       <div style="text-align: center">
         <span style="cursor:pointer;display:inline-block;margin-top: 25px;margin-bottom: 10px;" id="navToggle"
           (click)='navToggle(false)'>
-          <img style="zoom: 55%;margin: 15px" src="../../../../../src/assets/img/lm/left btn.png">
+          <img style="zoom: 55%;margin: 15px" alt="" src="../../../../../src/assets/img/lm/left btn.png">
         </span>
       </div>
     </li>
@@ -28,13 +28,13 @@
         style=" margin-bottom: -5px;">
         <a *ngIf="!tab.children" [routerLink]="tab.link" class="nav-toggle" style="border:none">
           <div class="smalller-font" style="color: white" [ngSwitch]="tab.name">
-            <img class=" icon-18 " *ngSwitchCase="'总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'资源管理'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'资源查询'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'应用架构'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'总览'" src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'维护管理'" src="../../../../../src/assets/img/lm/weihuguanli icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'消费管理'" src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'资源管理'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'资源查询'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'应用架构'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
             <span *ngIf='showSpan'>{{tab.name}}</span>
           </div>
         </a>
@@ -43,7 +43,7 @@
         style=" margin-bottom: -5px;">
         <a *ngIf="tab.children" [routerLink]="tab.link" class="nav-toggle" style="border:none;position:relative">
           <div class="smalller-font" style="color: white" [ngSwitch]="tab.name">
-            <img class=" icon-18 " *ngSwitchCase="'基础资源维护'" src="../../../../../src/assets/img/lm/resourcemaintain.png">
+            <img class=" icon-18 " *ngSwitchCase="'基础资源维护'" alt="" src="../../../../../src/assets/img/lm/resourcemaintain.png">
             <span *ngIf='showSpan'>{{tab.name}}</span>
           </div>
           <i [class]="tab.isCollapse ? 'anticon anticon-down menu-toggle-icon' : 'anticon anticon-up menu-toggle-icon'"
@@ -70,13 +70,13 @@
         routerLinkActive="active" style=" margin-bottom: -5px;">
         <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
           <div style="color: white" [ngSwitch]="tab.name">
-            <img class=" icon-18 " *ngSwitchCase="'自动发现'" src="../../../../../src/assets/img/lm/zidongfaxian_icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'关系类型管理'"
+            <img class=" icon-18 " alt="" *ngSwitchCase="'自动发现'" src="../../../../../src/assets/img/lm/zidongfaxian_icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'关系类型管理'"
               src="../../../../../src/assets/img/lm/guanxileixing icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'权限管理'"
+            <img class=" icon-18 " alt="" *ngSwitchCase="'图标管理'" src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'权限管理'"
               src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
-            <img class=" icon-18 " *ngSwitchCase="'意见反馈'"
+            <img class=" icon-18 " alt="" *ngSwitchCase="'意见反馈'"
               src="../../../../../src/assets/img/lm/bangzhu icon.png">&nbsp;&nbsp;
             <span *ngIf='showSpan'>{{tab.name}}</span>
           </div>
@@ -87,7 +87,7 @@
         (click)='openPage(tab.name)' style=" margin-bottom: -5px;">
         <a class="nav-toggle" style="border:none">
           <div style="color: white" [ngSwitch]="tab.name">
-            <img class=" icon-18 " *ngSwitchCase="'帮助（版本V2.3.4）'"
+            <img class=" icon-18 " alt="" *ngSwitchCase="'帮助（版本V2.3.4）'"
               src="../../../../../src/assets/img/lm/bangzhu icon.png">&nbsp;&nbsp;
             <span *ngIf='showSpan'>{{tab.name}}</span>
           </div>
@@ -111,7 +111,7 @@
       <!-- SIDEBAR USER TITLE -->
       <div class="profile-usertitle" style="margin-top:50px">
         <span (click)='navToggle(true)'>
-          <img style="cursor:pointer;zoom: 55%;margin-bottom: 20px"
+          <img style="cursor:pointer;zoom: 55%;margin-bottom: 20px" alt=""
             src="../../../../../src/assets/img/lm/right btn.png">
         </span>
       </div>
@@ -120,17 +120,17 @@
       <li *ngIf="tab.show" class="nav-item" name="Foot" routerLinkActive="a-active" style=" margin-bottom: -5px;">
         <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
           <div style="color: white" [ngSwitch]="tab.name">
-            <img class=" icon-18 " title='总览' *ngSwitchCase="'总览'"
+            <img class=" icon-18 " title='总览' *ngSwitchCase="'总览'" alt=""
               src="../../../../../src/assets/img/lm/ziyuanzonglan icon.png">
-            <img class=" icon-18 " title='维护管理' *ngSwitchCase="'维护管理'"
+            <img class=" icon-18 " title='维护管理' *ngSwitchCase="'维护管理'" alt=""
               src="../../../../../src/assets/img/lm/weihuguanli icon.png">
-            <img class=" icon-18 " title='消费管理' *ngSwitchCase="'消费管理'"
+            <img class=" icon-18 " title='消费管理' *ngSwitchCase="'消费管理'" alt=""
               src="../../../../../src/assets/img/lm/xiaofeiguanli icon.png">
-            <img class=" icon-18 " title='资源管理' *ngSwitchCase="'资源管理'"
+            <img class=" icon-18 " title='资源管理' *ngSwitchCase="'资源管理'" alt=""
               src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
-            <img class=" icon-18 " title='资源查询' *ngSwitchCase="'资源查询'"
+            <img class=" icon-18 " title='资源查询' *ngSwitchCase="'资源查询'" alt=""
               src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
-            <img class=" icon-18 " title='模型管理' *ngSwitchCase="'模型管理'"
+            <img class=" icon-18 " title='模型管理' *ngSwitchCase="'模型管理'" alt=""
               src="../../../../../src/assets/img/lm/moxingguanli icon.png">
           </div>
         </a>
@@ -143,13 +143,13 @@
         style=" margin-bottom: -5px;">
         <a [routerLink]="tab.link" class="nav-toggle" style="border:none">
           <div style="color: white" [ngSwitch]="tab.name">
-            <img class=" icon-18 " *ngSwitchCase="'自动发现'" title='自动发现'
+            <img class=" icon-18 " *ngSwitchCase="'自动发现'" title='自动发现' alt=""
               src="../../../../../src/assets/img/lm/zidongfaxian_icon.png">
-            <img class=" icon-18 " title='关系类型管理' *ngSwitchCase="'关系类型管理'"
+            <img class=" icon-18 " title='关系类型管理' *ngSwitchCase="'关系类型管理'" alt=""
               src="../../../../../src/assets/img/lm/guanxileixing icon.png">
-            <img class=" icon-18 " title='图标管理' *ngSwitchCase="'图标管理'"
+            <img class=" icon-18 " title='图标管理' *ngSwitchCase="'图标管理'" alt=""
               src="../../../../../src/assets/img/lm/tubiaoguanli icon.png">
-            <img class=" icon-18 " title='权限管理' *ngSwitchCase="'权限管理'"
+            <img class=" icon-18 " title='权限管理' *ngSwitchCase="'权限管理'" alt=""
               src="../../../../../src/assets/img/lm/quanxianguanli icon.png">
           </div>
         </a>
@@ -158,7 +158,7 @@
         style=" margin-bottom: -5px;">
         <a class="nav-toggle" style="border:none">
           <div style="color: white" [ngSwitch]="tab.name">
-            <img class=" icon-18 " title='帮助（版本V2.3.4）' *ngSwitchCase="'帮助（版本V2.3.4）'"
+            <img class=" icon-18 " title='帮助（版本V2.3.4）' *ngSwitchCase="'帮助（版本V2.3.4）'" alt=""
               src="../../../../../src/assets/img/lm/bangzhu icon.png">
           </div>
         </a>

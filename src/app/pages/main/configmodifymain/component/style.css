@@ -44,9 +44,6 @@
   border-bottom: 1px solid #f0f2f5;
   min-width: 950px;
 }
-::ng-deep .ant-switch {
-  border-radius: 11px !important;
-}
 .configmodify-main .notify-content {
   margin: 16px 0;
   border-top: 1px solid #f0f2f5;
@@ -59,13 +56,13 @@
   width: 160px;
   text-align: right;
 }
-.configmodify-main .notify-content nz-row {
+.configmodify-main .notify-content .ant-row {
   padding: 8px 0;
 }
-::ng-deep .ant-radio-inner{
+:host ::ng-deep .ant-radio-inner{
   overflow: hidden;
   border-radius: 10px !important;
 }
-::ng-deep .ant-form-item-label {
+:host ::ng-deep .ant-form-item-label {
   width: 85px  !important;
 }

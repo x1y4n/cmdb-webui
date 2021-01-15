@@ -567,12 +567,12 @@ export class CmdbTableComponent implements OnInit {
 
     getRelationship(moduleID: number, instanceID: number) {
         let url = "instance/getRelationshipedInstance.do?moduleID=" + moduleID + "&instanceID=" + instanceID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                // console.log(data.data)
-            } else {
+        this.CmdbService.getDataByFullUrl(url).subscribe(() => {
+            // if (data['code'] == '000000') {
+            //     // console.log(data.data)
+            // } else {
 
-            }
+            // }
         })
     }
 

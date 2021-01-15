@@ -48,8 +48,8 @@
     margin-bottom: 18px;
 }
 
-.nav nav-tabs>li>a {
-    font-family: PingFangSC-Medium;
+.nav .nav-tabs>li>a {
+    font-family: PingFangSC-Medium, sans-serif;
 }
 
 .selIcon {
@@ -89,7 +89,6 @@
 .input-left4 {
     background-color: #0077D2;
     border: none;
-    height: 34px;
     float: left;
     min-width: 118px;
     height: 34px;
@@ -349,7 +348,7 @@ summary {
     display: inline-block;
     padding: 8px;
     margin-right: 10px;
-    font-family: PingFangSC-Regular;
+    font-family: PingFangSC-Regular, sans-serif;
     font-size: 12px;
     color: rgba(0, 0, 0, 0.80);
     letter-spacing: 0.23px;

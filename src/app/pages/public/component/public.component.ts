@@ -666,7 +666,6 @@ export class PublicComponent implements OnInit {
     that.newModInsFlag = 1;
     that.selRow = row;
     that.isMaintain = row.isUsable;
-    that.saveAllResult[that.ind] = {};
     that.saveAllResult[that.ind] = {
       insAttrData: "",
       attrData: "",

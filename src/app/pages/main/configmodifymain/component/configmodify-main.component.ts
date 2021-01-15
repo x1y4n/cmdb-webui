@@ -385,9 +385,7 @@ export class ConfigmodifyMainComponent implements OnInit {
       this.getInstanceListByGroupMember2()
     } else if (this.maintainval === 3) {
       this.getNoticeInstanceAndMaintain()
-    } else if (this.maintainval === 3) {
-      this.getNoticeInstanceAndMaintain()
-    }
+    } 
   }
   resetValidateForm1(): void {
     this.getNoticeSetting()

@@ -608,7 +608,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             preList = [...preList, ...i.preAllocation]
                         }
                     }
-                    filterList.map(item => {
+                    filterList.forEach(item => {
 
                         if (!!item['所在机柜内部坐标'] && (item['所在机柜内部坐标'].indexOf("-")) != -1) {
                             let arr = []
@@ -641,7 +641,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             self.cabinetDetailList[41 - (index - 1)].ushu = "1"
                         }
                     })
-                    preList.map(item => {
+                    preList.forEach(item => {
                         if (!!item['preU'] && (item['preU'].indexOf("-")) != -1) {
                             let arr = []
                             arr = item['preU'].substring(1).split("-")

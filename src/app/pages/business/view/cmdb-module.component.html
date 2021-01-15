@@ -23,7 +23,7 @@
   <div class="tab-content" [style.height.px]="tabHeight+10" style="margin-top: -15px; margin-left: -25px;">
     <!--属性定义-->
     <div *ngIf='show==1' class="portlet scroll-style" id="tab_1"
-      style="margin-bottom:0px;margin-left:18px;height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
+      style="margin-left:18px;height: 98%;margin-bottom: 24px;overflow:auto;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
       <div class="portlet-title">
         <div class="caption" style="font-size:14px;float:right">
           <div class="actions">
@@ -219,9 +219,9 @@
                 </td>
                 <td>
                   <ng-container *ngIf="isSuperAdmin=='true'||!data.isSystemDefined">
-                    <img *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 45%"
+                    <img alt="" *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 45%"
                       (click)="editMouRela(data)" src="../../../../../src/assets/img/lm/ic_create_48px.png">
-                    <img *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 53%"
+                    <img alt="" *ngIf='data.ralationshipID!=relaSelRow&&!editRelaFlag' style="cursor:pointer;zoom: 53%"
                       (click)="deleteMouRela(data.ralationshipID)"
                       src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                     <i *ngIf='data.ralationshipID==relaSelRow&&editRelaFlag' class=" glyphicon glyphicon-remove "
@@ -424,7 +424,7 @@
     </div>
     <!--编辑属性-->
     <div *ngIf='show==4' class="portlet" id="tab_4"
-      style="margin-bottom:0px;width:98%;height: 98%;margin-bottom: 24px;margin-left:2%;overflow: hidden;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
+      style="width:98%;height: 98%;margin-bottom: 24px;margin-left:2%;overflow: hidden;background: #FFFFFF;box-shadow: 2px 2px 4px 0 rgba(0,0,0,0.10);border-radius: 2px;">
       <div class="portlet-title" style="position:absolute;right:36px">
         <div class="caption" style="font-size:14px;float:right">
           <div class="actions">
@@ -474,7 +474,7 @@
                     [style.cursor]="row.attributesName=='名称'?'not-allowed':'move'"
                     style="text-align:center;position:relative">
                     <td style="width: 35px">
-                      <img style="cursor:pointer;zoom: 53%" title="移除属性" *ngIf="row.attributesName!='名称'"
+                      <img alt="" style="cursor:pointer;zoom: 53%" title="移除属性" *ngIf="row.attributesName!='名称'"
                         (click)='removeModelRow(row)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                     </td>
                     <td style="width:80px">
@@ -626,9 +626,9 @@
                   <span> {{group.attributesGroupName}}
                     <!--<i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group) ' ></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group) '></i></span>-->
-                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 53%;float:right"
+                    <img alt="" *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 53%;float:right"
                       (click)='delAGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right"
+                    <img alt="" *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right"
                       (click)='editAGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
                   </span>
                 </li>
@@ -699,9 +699,9 @@
                   <span> {{group.ralationshipGroupName}}
                     <!--<i style="cursor:pointer" class="glyphicon glyphicon-edit" (click)='editAGN(group) ' ></i>
                                     <i style="cursor:pointer" class="glyphicon glyphicon-trash" (click)='delAGN(group) '></i></span>-->
-                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 53%;float:right"
+                    <img alt="" *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 53%;float:right"
                       (click)='delRGN(group) ' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
-                    <img *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right"
+                    <img alt="" *ngIf='group.systemDefined==false' style="cursor:pointer;zoom: 40%;float:right"
                       (click)='editRGN(group)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
                   </span>
                 </li>

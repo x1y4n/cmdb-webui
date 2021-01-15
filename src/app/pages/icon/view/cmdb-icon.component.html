@@ -22,12 +22,12 @@
             <div class="portlet-body" style="margin:0px;width:100%">
                 <div *ngFor='let icon of this.iconInUnit' (mouseover)='showDeleteID=icon.imageID' (mouseleave)='showDeleteID=""' style="width: 96px;float: left;position:relative;padding: 1%;">
                     <div style="height:auto;width: 100%">
-                        <img [src]='webServer + icon.imagePath' style="height:auto;width:98%;padding-left:  20px;padding-right:  20px;" />
+                        <img [src]='webServer + icon.imagePath' alt="" style="height:auto;width:98%;padding-left:  20px;padding-right:  20px;" />
                     </div>
                     <p style="margin-top:10px;margin-bottom:0px">
                         <span class="icon-name">{{icon['imageName']}}</span>
                         <img [ngStyle]="{'visibility':tabInfo!=0&&showDeleteID==icon.imageID?'visible':'hidden'}" class="icon-delete" (click)='delIcon(icon.imageID)'
-                            src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                            src="../../../../../src/assets/img/lm/ic_delete_48px.png" alt="">
                     </p>
                 </div>
             </div>

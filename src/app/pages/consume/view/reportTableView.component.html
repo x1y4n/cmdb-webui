@@ -91,7 +91,7 @@
       </div>
     </div>
     <div class="col-md-9" style="margin-top: 10px;">
-      <div style="padding-left: 10px;font-family: PingFang-SC-Medium;font-size: 20px;color: #000000;">
+      <div style="padding-left: 10px;font-family: PingFang-SC-Medium, sans-serif;font-size: 20px;color: #000000;">
         当前{{kblselect == 1 ?'应用子系统' :'模型'}}：
         {{kblselect == 1 ? instanceName : modelName}}</div>
       <div *ngIf="kblselect == 1">
@@ -728,7 +728,7 @@
   <nz-modal [nzVisible]="previewVisible" [nzContent]="modalContent" [nzFooter]="null"
     (nzOnCancel)="previewVisible=false">
     <ng-template #modalContent>
-      <img [src]="previewImage" [ngStyle]="{ 'width': '100%' }" />
+      <img [src]="previewImage" alt="" [ngStyle]="{ 'width': '100%' }" />
     </ng-template>
   </nz-modal>
   <div class="col-md-12" style="margin-bottom:20px;height: 520px; overflow-y: scroll;" *ngIf="type=='errorList'">

@@ -174,7 +174,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
             let file = document.getElementById("fileInput");
             if (file.outerHTML) {
-                file.outerHTML = file.outerHTML;
+                // file.outerHTML = file.outerHTML;
                 // var files = $('#fileInput')
                 $('#fileInput').on('change', function (files: any) {
                     console.log(files)
@@ -188,7 +188,6 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + data.imagePath + '" />'
             let file = document.getElementById("fileInput");
             if (file.outerHTML) {
-                file.outerHTML = file.outerHTML;
                 // var files = $('#fileInput')
                 $('#fileInput').on('change', function (files: any) {
                     console.log(files)
@@ -274,9 +273,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             this.newOrEditData.organizationID = this.selectOrgID
         }
         //验证密码是否改动 未改动不加密
-        if (this.newOrEditData.password == this.prePassword) {
-            this.newOrEditData.password
-        } else {
+        if (this.newOrEditData.password != this.prePassword) {
             //先验证长度
             if (this.newOrEditData.password.length < 6) {
                 toastr["warning"]("密码长度不能少于6位", "提示：");
@@ -347,7 +344,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         let preDiv = document.getElementById('preview')
         let imgs = $('#preview img')
         if (file.outerHTML) {
-            file.outerHTML = file.outerHTML;
+            // file.outerHTML = file.outerHTML;
             preDiv.removeChild(imgs[0])
         }
     }

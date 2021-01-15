@@ -1,6 +1,6 @@
 <div class="col-md-12" [style.height.px]="pageHeight*0.87+50" style="padding:0; margin:24px 10px 10px 10px; width:99.2%;background:white">
     <div class="col-md-2" *ngIf="isDisplayEdite" style="height:100%">
-        <div style="font-family: PingFangSC-Medium; font-size: 16px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;">
+        <div style="font-family: PingFangSC-Medium, sans-serif; font-size: 16px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;">
             <div _ngcontent-c4="" style="float:left;height:33px; width:4px; margin:0 5px 0 0; background:#007BD4;"></div>
             显示列表:{{topoName}}
         </div>
@@ -87,7 +87,7 @@
                     <i *ngIf="i!==queryModuleResult.length-1">--></i>
                 </span>
             </p>
-            <div  style="margin-top: -10px; position: absolute;margin-top: 0; right: 20px; height: 44px; padding: 8px; margin-right: 0;">
+            <div  style="position: absolute;margin-top: 0; right: 20px; height: 44px; padding: 8px; margin-right: 0;">
                 <button class="new-btn" (click)="saveInstance()" >保存</button>
                 <button *ngIf="selectedOption==3&&ralationshipLevel==1" class="export-btn share-topo" (click)='shareToMaintain(0)'>分享</button>
                 <button *ngIf="selectedOption==3&&ralationshipLevel==1" class="new-btn publish-topo" (click)="ConsumeIssue()">发布</button>

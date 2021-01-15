@@ -66,11 +66,11 @@ export class MaintaingroupMainComponent implements OnInit {
     }
     this.validateForm1 = this.fb.group({});
     for (let i of this.controlArrayEdit) {
-      if(i.key === 'groupManagerID') {
+      // if(i.key === 'groupManagerID') {
         this.validateForm1.addControl(i.key, new FormControl());
-      } else {
-        this.validateForm1.addControl(i.key, new FormControl());
-      }
+      // } else {
+      //   this.validateForm1.addControl(i.key, new FormControl());
+      // }
     }
     if (this.userName !== 'cmdbadmin') {
       this.toggleMenu(false)

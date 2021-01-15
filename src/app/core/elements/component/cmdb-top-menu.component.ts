@@ -1235,9 +1235,9 @@ export class CmdbTopMenuComponent implements OnInit {
   outlogin() {
     let url = "user/logout.do";
     this.CmdbService.getData(url).subscribe((data: any) => {
-      if (data["code"] == "000000") {
-      } else {
-      }
+      // if (data["code"] == "000000") {
+      // } else {
+      // }
     });
     let isremeber = new cookie().getCookieValue("remember");
     if (isremeber == "true" || isremeber == true) {

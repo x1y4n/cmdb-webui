@@ -28,9 +28,9 @@
                 <li *ngFor="let tab1 of tabs;let i=index" class="nav-item">
                     <a (mouseover)='hoverTab12(1,tab1)' class="nav-link nav-toggle" style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                         (click)='togglePar(tab1.ParentCategoryID)'>
-                        <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
+                        <img style="zoom:85%" alt="" src="../../../../../src/assets/img/lm/xitong icon.png">
                         <span class="title">{{tab1.ParentCategoryName}}</span>
-                        <img *ngIf='hoverID==tab1.ParentCategoryID' class="iconss" (click)='deleteModule(1,tab1.ParentCategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                        <img *ngIf='hoverID==tab1.ParentCategoryID' alt="" class="iconss" (click)='deleteModule(1,tab1.ParentCategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                         <!-- <span class="arrow"></span> -->
                         <i [class]="(selectParID == tab1.ParentCategoryID && ulShowF1==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:0;font-size:16px;color:#a6adb6;" aria-hidden="true"></i>
                     </a>
@@ -39,9 +39,9 @@
                         <li *ngFor="let tab2 of tab1.Children;let j=index" class="nav-item">
                             <a (mouseover)='hoverTab12(2,tab2)' style="text-decoration:none;color:#555;display:inline-block;width:100%" [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                                 (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
-                                <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
+                                <img alt="" src="../../../../../src/assets/img/lm/yijimokuai icon.png">
                                 <span class="title">{{tab2.CategoryName}}</span>
-                                <img *ngIf='hoverID==tab2.CategoryID' class="iconss" (click)='deleteModule(2,tab2.CategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                <img alt="" *ngIf='hoverID==tab2.CategoryID' class="iconss" (click)='deleteModule(2,tab2.CategoryID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                 <!-- <span class="arrow"></span> -->
                                 <i [class]="(selectCateID == tab2.CategoryID && ulShowF2==1)?'fa fa-angle-down':'fa fa-angle-right'" style="float:right;margin-right:15px;font-size:16px;color:#a6adb6;" aria-hidden="true"></i>
                                 <!--<div *ngIf='rightClickID == tab2.CategoryID'  class="rightclick-div" [id]='tab2.CategoryID'>
@@ -53,16 +53,16 @@
                             <ul *ngIf='selectCateID == tab2.CategoryID && ulShowF2==1' class="nav-item" style="list-style: none;;padding-left:20px">
                                 <li (mouseover)="hoverTab3(tab3)" *ngFor="let tab3 of tab2.Children;let k=index" class="nav-item" [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
                                     <a style="text-decoration:none;display:inline-block" (click)='tabClick(tab3.moduleID,tab2.CategoryID)'>
-                                        <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
+                                        <img alt="" style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
                                         <span class="title">{{tab3.moduleName}}</span>
                                     </a>
-                                    <img *ngIf="hoverModel==tab3.moduleID" style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab3)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                                    <img alt="" *ngIf="hoverModel==tab3.moduleID" style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab3)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
                                     <!-- <img style="cursor:pointer;zoom: 42%" (click)='delModel(tab3.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png"
                                         *ngIf="hoverModel==tab3.moduleID" class="mt-sweetalert" data-title="Do you agree to the Terms and Conditions?"
                                         data-type="warning" data-allow-outside-click="true" data-show-confirm-button="true" data-show-cancel-button="true"
                                         data-cancel-button-class="btn-danger" data-cancel-button-text='No, I do not agree' data-confirm-button-text='Yes, I agree'
                                         data-confirm-button-class="btn-info" /> -->
-                                    <img *ngIf="hoverModel==tab3.moduleID" style="cursor:pointer;zoom: 55%" (click)='delModel(tab3.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                                    <img alt="" *ngIf="hoverModel==tab3.moduleID" style="cursor:pointer;zoom: 55%" (click)='delModel(tab3.moduleID)' src="../../../../../src/assets/img/lm/ic_delete_48px.png">
                                 </li>
                             </ul>
                             <!--<img style="cursor:pointer;zoom: 42%" (click)='newOrEditModal(2,tab2)' data-toggle="modal" data-target="#newOrEditModal"
@@ -265,7 +265,7 @@
                                         <div class="row" style="height:230px;overflow-y:auto;overflow-x:hidden;padding-left:10px;padding-right:5px">
                                             <div *ngFor="let icon of iconInGroup" (click)='chooseIcon(icon.imageID,icon.imageName)' [id]='icon.imageID' class="portlet light portlet-fit col-lg-2 col-md-2 col-sm-4 col-xs-6"
                                                 style="width: 95px;height:45px;border: none;text-align:center;cursor:pointer;">
-                                                <img style="height:43px" [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" [src]="webServer + icon.imagePath" />
+                                                <img alt="" style="height:43px" [ngClass]="{'chooseIcon':icon.imageID==iconSelID}" [src]="webServer + icon.imagePath" />
                                                 <p style="margin:5px auto;width:  100%;"> {{icon['imageName']}} </p>
                                             </div>
                                         </div>

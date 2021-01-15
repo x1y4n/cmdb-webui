@@ -426,7 +426,6 @@ export class HostserverMainComponent implements OnInit {
     let url = ''
     this.modalInstanceObj = {}
     this.isBatchEdit = false
-    this.modifiedList
     if (moduleID === 83) {
       url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
         + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`

@@ -296,7 +296,7 @@
                                 <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
 
                             </ul> -->
-                <ul style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:  0 auto;">
+                <ul style="padding:0px;overflow-y: auto;width: 95%;margin:  0 auto;">
                   <li *ngFor='let groupInfo of modal.mainMGroup'>
                     <!-- <a href="javascript:;" (click)='chooseGroup(groupInfo.maintainGroupID, '',  groupInfo.systemList.length)' >
                                             {{groupInfo.groupName}}
@@ -313,7 +313,7 @@
                           aria-hidden="true"></i>
                       </span> </a>
                     <ul *ngIf="groupInfo.systemList.length!==0 && (modal.selMainID==groupInfo.maintainGroupID)"
-                      style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+                      style="padding:0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
                       <li *ngFor="let item of groupInfo.systemList">
                         <a href="javascript:;" href="javascript:;" style="width:100%;height:100%;display:block;"
                           (click)='chooseGroup(modal,groupInfo.maintainGroupID, item.ID, 0)'>{{item.Name}}</a>
