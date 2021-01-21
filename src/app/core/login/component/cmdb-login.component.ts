@@ -147,10 +147,11 @@ export class CmdbLoginComponent implements OnInit {
                         // this.webSocket.onclose = function(){
                         //     console.log("关闭");
                         //  };
-                        if (data.data["isAdmin"] == '30') {
-                            let link = ['/main/resource-main'];
-                            this.router.navigate(link);
-                        } else if(data.data["isAdmin"] == '5'){
+                        // if (data.data["isAdmin"] == '30') {
+                        //     let link = ['/main/resource-main'];
+                        //     this.router.navigate(link);
+                        // } else 
+                        if(data.data["isAdmin"] == '5'){
                             new cookie().deleteCookie("userID", "/");
                             new cookie().deleteCookie("userName", "/");
                             new cookie().deleteCookie("trueName", "/");

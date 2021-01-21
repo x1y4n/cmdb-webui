@@ -25,7 +25,7 @@ declare var layer: any;
 })
 export class ConfigmodifyMainComponent implements OnInit {
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) { }
-  isAutoDiscover: Boolean = true;
+  isAutoDiscover: boolean = true;
   validateForm: FormGroup;
   validateForm1: FormGroup;
   controlArray: any = [
@@ -50,10 +50,10 @@ export class ConfigmodifyMainComponent implements OnInit {
       ]
     },
   ];
-  isNoticed: Boolean = false;
+  isNoticed: boolean = false;
   noticeWay: Array<any> = [];
-  noticeFrequency: String = '';
-  isAll: Boolean = true;
+  noticeFrequency: string = '';
+  isAll: boolean = true;
   checkOptionsOne = [
     { label: '短信', value: '短信' },
     { label: '微信', value: '微信' }
@@ -65,8 +65,8 @@ export class ConfigmodifyMainComponent implements OnInit {
     { label: '每月一次', value: '每月一次' }
   ]
   wait: any;
-  title: String = ''
-  maintainval: Number = 0
+  title: string = ''
+  maintainval: number = 0
   selectTableListAll: Array<any> = []
   selectTableList: Array<any> = []
   // columnList: Array<any> = [
@@ -75,26 +75,26 @@ export class ConfigmodifyMainComponent implements OnInit {
   autoDiscovertotal: number = 0
   autoDiscoverpageNum: number = 1
   autoDiscoverpageSize: number = 10
-  autoDiscoverLoading: Boolean = false
+  autoDiscoverLoading: boolean = false
   noticeInstance: Array<any> = []
   noticeMaintain: Array<any> = []
-  keyword: String = ''
+  keyword: string = ''
   pageSize: number = 10
   pageNum: number = 1
   total: number = 0
-  loading: Boolean = false
+  loading: boolean = false
   allChecked = false;
   indeterminate = false;
-  noticeSettingID: Number = 0
+  noticeSettingID: number = 0
   maintainGroupIDs: Array<any> = []
-  maintainGroupName: String = ''
+  maintainGroupName: string = ''
   instanceIDs: Array<any> = []
   selectedIDs: Array<any> = []
   selectedDatas: Array<any> = []
   hasServerMaintainGroup: false  // 当前用户维护组是否包含服务器维护组
   //页面的高度自适应
   pageHeight: number
-  pageWeight: Number
+  pageWeight: number
   ngOnInit() {
     // 获取维护组数据
     this.pageHeight = document.documentElement.clientHeight - 110
@@ -136,7 +136,7 @@ export class ConfigmodifyMainComponent implements OnInit {
       })
     })
   }
-  toggleMenu(val: Boolean) {
+  toggleMenu(val: boolean) {
     this.isAutoDiscover = val
     if (!val) {
       this.getNoticeSetting()
@@ -269,7 +269,7 @@ export class ConfigmodifyMainComponent implements OnInit {
    * 通知配置项为自定义时，选择方式
    * val: 0 维护组； 1 主机；  2 选择服务器  3 查看选择结果
    */
-  selectMatainer(val: Number): void {
+  selectMatainer(val: number): void {
     this.keyword = ''
     this.maintainval = val
     this.title = val === 0 ? "维护组" : val === 1 ? '主机' : val === 2 ? '服务器' : '结果列表'
@@ -409,11 +409,11 @@ export class ConfigmodifyMainComponent implements OnInit {
           obj[arr[0]] = arr[1]
         })
         this.noticeSettingID = +obj['ID']
-        this.isNoticed = eval(obj['isNoticed'])
+        this.isNoticed = obj['isNoticed']
         this.noticeFrequency = this.notifyFrequencyList.find(item => {
           return item['Frequency'] == obj['noticeFrequency']
         })['ID']
-        this.isAll = eval(obj['isAll'])
+        this.isAll = obj['isAll']
         this.noticeWay = obj['noticeWay'].slice(1, obj['noticeWay'].length - 1).split(',')
         this.checkOptionsOne.forEach(item => {
           if (this.noticeWay.indexOf(item['value']) !== -1) {
@@ -464,12 +464,12 @@ export class ConfigmodifyMainComponent implements OnInit {
         })
         this.noticeInstance.forEach(item => {
           if (item.ModuleID === 83) {
-            item.hostName = item.InstanceName,
-            item.hostIp = item.ip,
+            item.hostName = item.InstanceName
+            item.hostIp = item.ip
             this.selectTableListAll.push(item)
           } else {
-            item.serverName = item.InstanceName,
-            item.serverIp = item.ip,
+            item.serverName = item.InstanceName
+            item.serverIp = item.ip
             this.selectTableListAll.push(item)
           }
         })

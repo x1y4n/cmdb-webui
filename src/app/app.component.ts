@@ -66,7 +66,7 @@ export class AppComponent implements OnInit {
                   this.setlogin(url, 2);
               // }
         } else {
-            let rem = new cookie().getCookieValue("remember");
+            // let rem = new cookie().getCookieValue("remember");
             // if (rem == true || rem == "true") {
                 let user = new cookie().getCookieValue("userName");
                 let pass = new cookie().getCookieValue("loginpass");
@@ -121,10 +121,11 @@ export class AppComponent implements OnInit {
                                 let link = window.location.href.split('#')[1];
                                 this.router.navigate([link]);
                         } else {
-                            if (data.data["isAdmin"] == '30') {
-                                let link = ['/main/resource-main'];
-                                this.router.navigate(link);
-                            } else if(data.data["isAdmin"] == '5'){
+                            // if (data.data["isAdmin"] == '30') {
+                            //     let link = ['/main/resource-main'];
+                            //     this.router.navigate(link);
+                            // } else 
+                            if(data.data["isAdmin"] == '5'){
                                 new cookie().deleteCookie("userID", "/");
                                 new cookie().deleteCookie("userName", "/");
                                 new cookie().deleteCookie("trueName", "/");
