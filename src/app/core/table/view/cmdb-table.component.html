@@ -165,7 +165,7 @@
         <div class="col-md-11 modal-text" style="font-size:16px; margin-left:3%; "><span style="line-height: 34px;">请选择维护组：</span>
           <input maxlength="14" [(ngModel)]='keyword' type="text" (keyup.enter)='setMaintainGroup()' name='search' class="form-control input-circle"
           style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 100%;" placeholder="请输入关键字搜索，回车查询"></div>
-        <ul style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:  0 auto;" id="mainM">
+        <ul style="padding:0px;overflow-y: auto;width: 95%;margin:  0 auto;" id="mainM">
           <li *ngFor='let groupInfo of mainMGroup'>
             <a href="javascript:;" [ngClass]="{'selMainLi':selMainID==groupInfo.maintainGroupID}"
               (click)='chooseGroup(groupInfo.maintainGroupID)'>
@@ -175,7 +175,7 @@
                   aria-hidden="true"></i></span>
             </a>
             <ul *ngIf="groupInfo.systemList.length!==0 && selMainID==groupInfo.maintainGroupID"
-              style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+              style="padding:0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
               <li *ngFor="let item of groupInfo.systemList">
                 <a href="javascript:;" [ngClass]="{'selMainLi':appSystemID==item.ID}"
                   (click)='chooseMaintain(item.ID, groupInfo.maintainGroupID)'>{{item.Name}}</a>

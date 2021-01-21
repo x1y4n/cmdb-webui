@@ -607,7 +607,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.ind += 1
         this.insAttrData = row
         // this.isMaintain = row.isUsable
-        this.saveAllResult[this.ind] = {}
         this.saveAllResult[this.ind] = {
             insAttrData: '',
             attrData: '',

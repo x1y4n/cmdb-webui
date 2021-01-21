@@ -338,7 +338,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         })
     }
     cancel() {
-        this.newOrEditData == ''
+        this.newOrEditData = ''
         $('#newOrEditUser').modal('hide')
         let file = document.getElementById("fileInput");
         let preDiv = document.getElementById('preview')

@@ -1,6 +1,6 @@
 <div class="dataTables_wrapper" style="padding-right:20px">
     <div class="dataTables_paginate paging_bootstrap_full_number" id="sample_1_paginate" style="font-size: x-small">
-        <span *ngIf="isShow" style="float:left;margin-top:15px;margin-left:10px;margin:5px 12px 0">(共{{totalPage}}页,{{totalNumber}}条)</span>
+        <span *ngIf="isShow" style="float:left;margin:5px 12px 0">(共{{totalPage}}页,{{totalNumber}}条)</span>
         <ul class="pagination dis_select" style="visibility: visible;">
             <li [class.disabled]="currPage == begin">
                 <a (click)="toBegin()" title="First">
@@ -12,17 +12,17 @@
             </li>
             <li *ngFor="let num of getPageNums()" [ngClass]="setClasses(num)">
                 <a (click)="pageClick(num)">
-                    <font>{{num}}</font>
+                    <span>{{num}}</span>
                 </a>
             </li>
             <li [class.disabled]="currPage == end" class="next">
                 <a (click)="next()" title="Next">
-                    <font>></font>
+                    <span>></span>
                 </a>
             </li>
             <li [class.disabled]="currPage == end" class="next">
                 <a (click)="toEnd()" title="Last">
-                    <font>>></font>
+                    <span>>></span>
                 </a>
             </li>
         </ul>

@@ -189,7 +189,7 @@ function getRelationshipNum(curInstanceID,topologyJson){
     var relationshipNums = {relationshipNum: []};
     var moduleID = parseInt(curInstanceID.split("_")[0]);
     var instanceID = parseInt(curInstanceID.split("_")[1]);
-    if(instanceID-instanceID != 0) {
+    if(instanceID != instanceID) {
          alertMsg("当前节点未关联模型实例，不存在任何关系！");
          return;
      } else {
@@ -1901,7 +1901,7 @@ twaver.Util.ext('TopologyEditor', Object, {
 
                         function enterIn(evt){
                             var evt=evt?evt:(window.event?window.event:null);
-                            if (evt.keyCode==13){
+                            if (evt && evt.keyCode==13){
                                 if(currentElement){
                                     e.element.setName(addChangeLineSimbol($(input).html()));
                                     $(input).remove(); 
@@ -2235,7 +2235,7 @@ twaver.Util.ext('TopologyEditor', Object, {
                     }, 100)
                 }
                 self.network.setMovableFunction(function(element){
-                    element.getClassName()=='twaver.Node';
+                    element.getClassName()='twaver.Node';
                 })
             }
         }

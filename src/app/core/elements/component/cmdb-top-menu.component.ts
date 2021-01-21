@@ -1109,7 +1109,7 @@ export class CmdbTopMenuComponent implements OnInit {
     setTimeout(() => {
       let dataList = that.transferedListDataAll
       if(!that.sortConfirmValue) return that.transferedListData = dataList.slice(that.transferedPagesize * (that.transferedPageIndex - 1), that.transferedPagesize * that.transferedPageIndex)
-      let tempsortlist = dataList.sort((a: any, b: any) =>
+      dataList.sort((a: any, b: any) =>
         that.sortConfirmValue === "ascend"
           ? a[that.sortConfirmName] > b[that.sortConfirmName]
             ? 1
@@ -1118,7 +1118,7 @@ export class CmdbTopMenuComponent implements OnInit {
           ? 1
           : -1
       );
-      that.transferedListData = tempsortlist.slice(that.transferedPagesize * (that.transferedPageIndex - 1), that.transferedPagesize * that.transferedPageIndex)
+      that.transferedListData = dataList.slice(that.transferedPagesize * (that.transferedPageIndex - 1), that.transferedPagesize * that.transferedPageIndex)
     }, 10);
   }
   _checkAll(value: boolean): void {

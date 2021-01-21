@@ -59,10 +59,10 @@
 .configmodify-main .notify-content .ant-row {
   padding: 8px 0;
 }
-:host ::ng-deep .ant-radio-inner{
+:host::ng-deep .ant-radio-inner{
   overflow: hidden;
   border-radius: 10px !important;
 }
-:host ::ng-deep .ant-form-item-label {
+:host::ng-deep .ant-form-item-label {
   width: 85px  !important;
 }

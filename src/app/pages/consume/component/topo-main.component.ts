@@ -464,8 +464,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             success: function (data: any) {
 
 
-                ngthis.machineInfoList = []
-
                 ngthis.machineInfoList = data.data;
                 if (ngthis.machineInfoList.length == 0) {
                     toastr["warning"]("搜索结果不存在", "消费管理-机柜视图");
