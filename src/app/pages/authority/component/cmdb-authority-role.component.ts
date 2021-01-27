@@ -546,8 +546,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             // node["computerId"] = value["node"]["ext"]["computerId"];
             // node["workerNodeId"] = value["node"]["ext"]["agentadress"];
             if (node["id"] == '1') {
-                node["state"] = '{ "opened" : true }';
-                node["state"] = '{ "selected" : true }';
+                // node["state"] = '{ "opened" : true }';
+                // node["state"] = '{ "selected" : true }';
                 node["state"] = '{ "disabled" : false }';
             }
             // if (node["sysType"] == 'agent') {

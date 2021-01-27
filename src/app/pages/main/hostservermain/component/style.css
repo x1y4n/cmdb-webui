@@ -116,10 +116,10 @@ td {
   width: 168px;
   padding-top: 0px !important;
 }
-:host ::ng-deep .modified-record .ant-form-item-label {
+/deep/ .modified-record .ant-form-item-label {
   width: 70px  !important;
 }
-:host ::ng-deep .base-info-form .ant-form-item-label {
+/deep/ .base-info-form .ant-form-item-label {
   width: 70px  !important;
 }
 .custom-filter-dropdown {
@@ -171,11 +171,11 @@ td {
   vertical-align: middle;
   width: 300px;
 }
-:host:ng-deep .single-search-host > .single-search > div > div {
+/deep/ .single-search-host > .single-search > div > div {
   position: absolute;
   left: 0px !important;
 }
-:host::ng-deep .ant-calendar-picker {
+/deep/ .ant-calendar-picker {
   width: 350px;
 }
 
@@ -189,10 +189,10 @@ td {
   text-indent: 0 !important;
 } */
 
-:host::ng-deep .ant-dropdown {
+/deep/ .ant-dropdown {
   width: 168px !important;
 }
-:host::ng-deep .ant-radio-inner {
+/deep/ .ant-radio-inner {
   border-radius: 50% !important;
 }
 
