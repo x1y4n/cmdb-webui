@@ -44,9 +44,9 @@
               <th nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">名称</th>
               <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">ip</th>
               <th *ngFor="let column of hostAttrData" nzShowSort style="min-width: 168px" nzLeft="360px"
-                [nzSortKey]="column">
-                {{column}}
-                <nz-dropdown *ngIf="column === '状态'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter'
+                [nzSortKey]="column.attributesName">
+                {{column.attributesName}}
+                <nz-dropdown *ngIf="column.attributesName === '状态'" class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter'
                   [nzClickHide]="false" [nzVisible]="filterDropdownVisible[0]" (nzVisibleChange)="changeDrownStatus(0)">
                   <i [class]="statusSelect[0].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
                     nz-dropdown style="right: 15px;"></i>
@@ -69,7 +69,7 @@
                     </div>
                   </div>
                 </nz-dropdown>
-                <nz-dropdown *ngIf="column === '是否为虚拟机'" class="filterDropdown" nzTrigger="click"
+                <nz-dropdown *ngIf="column.attributesName === '是否为虚拟机'" class="filterDropdown" nzTrigger="click"
                   nzPlacement='bottomCenter' [nzClickHide]="false" [nzVisible]="filterDropdownVisible[1]"
                   (nzVisibleChange)="changeDrownStatus(1)">
                   <i [class]="statusSelect[1].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
@@ -93,7 +93,7 @@
                     </div>
                   </div>
                 </nz-dropdown>
-                <nz-dropdown *ngIf="column === '部署环境'" class="filterDropdown" nzTrigger="click"
+                <nz-dropdown *ngIf="column.attributesName === '部署环境'" class="filterDropdown" nzTrigger="click"
                   nzPlacement='bottomCenter' [nzClickHide]="false" [nzVisible]="filterDropdownVisible[2]"
                   (nzVisibleChange)="changeDrownStatus(2)">
                   <i [class]="statusSelect[2].length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
@@ -125,94 +125,98 @@
               <td nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked"
                 (nzCheckedChange)="refreshStatus($event)"></td>
               <td nzWidth="150px" nzLeft="60px">
-                <span *ngIf="!isBatchEdit || !modalInstanceObj[data.ModuleInstanceID]" [title]="data['名称']">
+                <span *ngIf="!isBatchEdit || !modalInstanceObj[data.ModuleInstanceID];else elseBlock1" [title]="data['名称']">
                   {{data['名称']}}
                 </span>
-                <span *ngIf="isBatchEdit && modalInstanceObj[data.ModuleInstanceID]">
+                <ng-template #elseBlock1>
                   <input [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns']['名称']" maxlength="50"
                     type='text' class="form-control input-inline" style="text-align: center;width: 150px;" />
-                </span>
+                </ng-template>
               </td>
               <td nzWidth="150px" nzLeft="210px">
                 <span [title]="data['ip']">{{data['ip']}}</span>
               </td>
               <td *ngFor="let column of hostAttrData" style="min-width: 168px" nzLeft="360px">
-                <span *ngIf="!isBatchEdit || !modalInstanceObj[data.ModuleInstanceID]">
-                  <span *ngIf="column !== '状态'" [title]="data[column]">{{data[column]}}</span>
-                  <span *ngIf="column === '状态'"><i class="anticon anticon-exclamation-circle"
-                      [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '未运行' ? '#fadb14' : 'red' }"></i>
-                    {{ data['状态'] }}</span>
+                <span *ngIf="!isBatchEdit || !modalInstanceObj[data.ModuleInstanceID];else elseBlock2">
+                  <span *ngIf="column.attributesName !== '状态';else elseBlock4" [title]="data[column.attributesName]">{{data[column.attributesName]}}</span>
+                  <ng-template #elseBlock4>
+                    <span><i class="anticon anticon-exclamation-circle"
+                        [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '未运行' ? '#fadb14' : 'red' }"></i>
+                      {{ data['状态'] }}</span>
+                  </ng-template>
                 </span>
-                <span *ngIf="isBatchEdit && modalInstanceObj[data.ModuleInstanceID]">
-                  <span *ngFor='let row of data.attrData'>
-                    <span
-                      *ngIf="(row.ralationshipID !==null || disabledModifyAttr.indexOf(row['attributesName']) !== -1)&&column===row.attributesName"
-                      style="text-align: center;"
-                      [title]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]">
-                      {{modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]}}
-                    </span>
-                    <span *ngIf="disabledModifyAttr.indexOf(row['attributesName']) === -1">
-                      <input [disabled]="row.instanceColumnName=='CICode'" class="form-control input-inline"
-                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
-                        maxlength="50" *ngIf="row.attributesType==='STRING'&&column===row.attributesName" type='text'
-                        style="text-align: center;width: 150px;" [name]="row.instanceColumnName" />
-                      <!-- 整数 -->
-                      <input #text
-                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
-                        maxlength="20" *ngIf="row.attributesType==='INTEGER'&&column===row.attributesName"
-                        (focus)="validInsFlag=' '" (blur)="validateIns(row,text.value)" type='text'
-                        style="text-align: center;width: 150px;" [name]="row.instanceColumnName"
-                        class="form-control input-inline" />
-                      <!-- 小数 -->
-                      <input #text
-                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
-                        maxlength="18" *ngIf="row.attributesType==='DECIMAL'&&column===row.attributesName"
-                        (focus)="validInsFlag=' '" (blur)="validateIns(row,text.value)" type='text'
-                        style="text-align: center;width: 150px;" [name]="row.instanceColumnName"
-                        class="form-control input-inline" />
-                      <!-- 日期 -->
-                      <input *ngIf="row.attributesType==='DATE'&&column===row.attributesName"
-                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
-                        type='date' style="text-align: center;width: 150px;" [name]="row.instanceColumnName"
-                        class="form-control input-inline" />
-                      <!-- 长文本 -->
-                      <input [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
-                        maxlength="1000" *ngIf="row.attributesType==='LONGSTRING'&&column===row.attributesName"
-                        style="width: 160px;" type='text ' style="text-align: center;width: 150px;"
-                        class="form-control input-inline" [name]="row.instanceColumnName" />
-                      <!--下拉菜单-->
-                      <ng-container *ngIf="row.attributesType==='OPTION'&&column===row.attributesName">
-                        <single-select [width]="'160px'" [textPosition]="'0'" class="table-search"
-                          [data]='allOptionData[row.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag'
-                          [selectedDate]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
-                          [param1]="''"
-                          (dataSubmit)="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]=$event">
-                        </single-select>
-                      </ng-container>
-                      <ng-container *ngIf="row.attributesType==='REFERENCE'&&column===row.attributesName">
-                        <single-select *ngIf="row.ralationshipID ==null" [textPosition]="'0'" [width]="'220px'"
-                          [data]='insRefData[row.instanceColumnName]' [tit]="'请选择下拉菜单'" [param2]="'ID'"
-                          [doFlag]='doFlag'
-                          [selectedDate]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
-                          [param1]="'Name'"
-                          (dataSubmit)="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]=$event">
-                        </single-select>
-                      </ng-container>
-                      <!-- 文章 -->
-                      <textarea *ngIf="row.attributesType==='TEXT'&&column===row.attributesName" style="width: 160px;"
-                        [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]"
-                        cols="50" rows="1" [name]="row.instanceColumnName" class="form-control input-inline"></textarea>
-                      <!-- 布尔 -->
-                      <span *ngIf="row.attributesType==='BOOLEAN'&&column===row.attributesName" style="width: 160px;">
-                        <nz-radio-group
-                          [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][row.attributesName]">
-                          <label nz-radio nzValue="是">是</label>
-                          <label nz-radio nzValue="否">否</label>
-                        </nz-radio-group>
+                <ng-template #elseBlock2>
+                  <span
+                    *ngIf="(column.ralationshipID !==null || disabledModifyAttr.indexOf(column['attributesName']) !== -1);else elseBlock3"
+                    style="text-align: center;"
+                    [title]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]">
+                    {{modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]}}
+                  </span>
+                  <ng-template #elseBlock3>
+                    <span>
+                      <span [ngSwitch]="column.attributesType">
+                        <input [disabled]="column.instanceColumnName=='CICode'" class="form-control input-inline"
+                          [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]"
+                          maxlength="50" *ngSwitchCase="'STRING'" type='text'
+                          style="text-align: center;width: 150px;" [name]="column.instanceColumnName" />
+                        <!-- 整数 -->
+                        <input #text
+                          [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]"
+                          maxlength="20" *ngSwitchCase="'INTEGER'"
+                          (focus)="validInsFlag=' '" (blur)="validateIns(column,text.value)" type='text'
+                          style="text-align: center;width: 150px;" [name]="column.instanceColumnName"
+                          class="form-control input-inline" />
+                        <!-- 小数 -->
+                        <input #text
+                          [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]"
+                          maxlength="18" *ngSwitchCase="'DECIMAL'"
+                          (focus)="validInsFlag=' '" (blur)="validateIns(column,text.value)" type='text'
+                          style="text-align: center;width: 150px;" [name]="column.instanceColumnName"
+                          class="form-control input-inline" />
+                        <!-- 日期 -->
+                        <input *ngSwitchCase="'DATE'"
+                          [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]"
+                          type='date' style="text-align: center;width: 150px;" [name]="column.instanceColumnName"
+                          class="form-control input-inline" />
+                        <!-- 长文本 -->
+                        <input [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]"
+                          maxlength="1000"  *ngSwitchCase="'LONGSTRING'"
+                          style="width: 160px;" type='text ' style="text-align: center;width: 150px;"
+                          class="form-control input-inline" [name]="column.instanceColumnName" />
+                        <!--下拉菜单-->
+                        <ng-container *ngSwitchCase="'OPTION'">
+                          <single-select [width]="'160px'" [textPosition]="'0'" class="table-search"
+                            [data]='allOptionData[column.attributesName]' [tit]="'请选择下拉菜单'" [param2]="''" [doFlag]='doFlag'
+                            [selectedDate]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]"
+                            [param1]="''"
+                            (dataSubmit)="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]=$event">
+                          </single-select>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'REFERENCE'">
+                          <single-select *ngIf="column.ralationshipID ==null" [textPosition]="'0'" [width]="'220px'"
+                            [data]='insRefData[column.instanceColumnName]' [tit]="'请选择下拉菜单'" [param2]="'ID'"
+                            [doFlag]='doFlag'
+                            [selectedDate]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]"
+                            [param1]="'Name'"
+                            (dataSubmit)="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]=$event">
+                          </single-select>
+                        </ng-container>
+                        <!-- 文章 -->
+                        <textarea *ngSwitchCase="'TEXT'"  style="width: 160px;"
+                          [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]"
+                          cols="50" rows="1" [name]="column.instanceColumnName" class="form-control input-inline"></textarea>
+                        <!-- 布尔 -->
+                        <span  *ngSwitchCase="'BOOLEAN'" style="width: 160px;">
+                          <nz-radio-group
+                            [(ngModel)]="modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][column.attributesName]">
+                            <label nz-radio nzValue="是">是</label>
+                            <label nz-radio nzValue="否">否</label>
+                          </nz-radio-group>
+                        </span>
                       </span>
                     </span>
-                  </span>
-                </span>
+                  </ng-template>
+                </ng-template>
               </td>
             </tr>
           </tbody>
@@ -320,7 +324,7 @@
                       <div class="attr-div" [ngStyle]="{'height':row.attributesType === 'TEXT' ? '128px':'34spx' }"
                         style="font-size: 12px;">
                         <span
-                          [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '722px ' :row.attributesType === 'TEXT' ? '740px':'365px' }"
+                          [ngStyle]="{'width':row.attributesType === 'LONGSTRING' ? '722px ' :row.attributesType === 'TEXT' ? '722px':'358px' }"
                           style="float:left">
                           <span class="input-group" style="margin:6px" [ngSwitch]="row.attributesType">
                             <span class="input-group-addon input-inline input-left-span" [title]='row.attributesName'>
@@ -382,7 +386,7 @@
                                   [name]="row.instanceColumnName" /> -->
                               </ng-container>
                               <!-- 文章 -->
-                              <textarea *ngSwitchCase="'TEXT'" class="form-control"
+                              <textarea *ngSwitchCase="'TEXT'" class="form-control input-inline"
                                 style="width: 586px;position: relative;top: -2px;left: 8px;"
                                 [(ngModel)]='modal.editModuleIns[row.attributesName] ' cols="50" rows="6"
                                 [name]="row.instanceColumnName"></textarea>
