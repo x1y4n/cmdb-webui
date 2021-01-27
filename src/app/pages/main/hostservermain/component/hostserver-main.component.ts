@@ -528,7 +528,7 @@ export class HostserverMainComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         this.attrData = data.data
-        if(this.ModuleInstanceID === 83) {
+        if(this.activehost) {
           this.hostAttrData.forEach(item => {
             const attr = data.data.find((ele: any) => {
               return ele.attributesName === item.attributesName
