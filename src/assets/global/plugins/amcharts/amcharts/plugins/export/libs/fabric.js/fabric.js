@@ -1897,7 +1897,7 @@ fabric.Collection = {
       reOpacity = /alpha\s*\(\s*opacity\s*=\s*([^\)]+)\)/,
 
       /** @ignore */
-      setOpacity = function (element) { return element; };
+      setOpacity = function (element, value) { return element; };
 
   if (supportsOpacity) {
     /** @ignore */

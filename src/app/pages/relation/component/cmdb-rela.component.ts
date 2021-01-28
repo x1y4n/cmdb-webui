@@ -170,7 +170,6 @@ export class CmdbRelaComponent {
                 this.resultSet['link.des'] = rela['styleObject'] && rela['styleObject']['link.des'] || ''
                 this.resultSet['link.type'] = rela['styleObject'] && rela['styleObject']['link.type'] || 'arc'
                 if (rela['styleObject'] && rela['styleObject']['link.pattern']) {
-                    this.resultSet['link.pattern'] = []
                     this.resultSet['link.pattern'] = [rela['styleObject']['link.pattern'][0], rela['styleObject']['link.pattern'][1]]
                 } else {
                     this.resultSet['link.pattern'] = [10, 0]

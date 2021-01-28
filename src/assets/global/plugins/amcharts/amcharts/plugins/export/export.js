@@ -625,7 +625,7 @@ if ( !AmCharts.translations[ "export" ][ "en" ] ) {
 					}
 				}
 
-				if ( !exist || _this.libs.reload ) {
+				if ( (!exist || _this.libs.reload) && node) {
 					node.addEventListener( "load", callback );
 					document.head.appendChild( node );
 				}
@@ -1101,7 +1101,7 @@ if ( !AmCharts.translations[ "export" ][ "en" ] ) {
 
 					// CREATE INITIAL LINE / ARROW; JUST ON LEFT CLICK
 					if ( _this.drawing.buffer.isPressed && !_this.drawing.buffer.line ) {
-						if ( !_this.drawing.buffer.isSelected && _this.drawing.mode != "pencil" && ( p.xD > 5 || p.xD > 5 ) ) {
+						if ( !_this.drawing.buffer.isSelected && _this.drawing.mode != "pencil" && ( p.xD > 5) ) {
 							_this.drawing.buffer.hasLine = true;
 							_this.setup.fabric.isDrawingMode = false;
 							_this.setup.fabric._onMouseUpInDrawingMode( e );
@@ -1848,9 +1848,9 @@ if ( !AmCharts.translations[ "export" ][ "en" ] ) {
 				function enchant( value, column ) {
 
 					// STRING
-					if ( typeof value === "string" ) {
-						value = value;
-					}
+					// if ( typeof value === "string" ) {
+					// 	value = value;
+					// }
 
 					// WRAP IN QUOTES				
 					if ( typeof value === "string" ) {
@@ -2007,9 +2007,10 @@ if ( !AmCharts.translations[ "export" ][ "en" ] ) {
 
 								if ( cfg.stringify ) {
 									value = String( value );
-								} else {
-									value = value;
-								}
+                } 
+                // else {
+								// 	value = value;
+								// }
 								buffer.push( value );
 							}
 						}
