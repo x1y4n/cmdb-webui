@@ -355,6 +355,7 @@ export class HostserverMainComponent implements OnInit {
       this.modalList.push(...arr)
     })
     this.selectedIDs.splice(0)
+    this.modalInstanceObj = {}
     this.modalList.forEach(modal => {
       this.selectedIDs.push(modal['ModuleInstanceID'])
       modal['editModuleIns'] = {}
@@ -517,7 +518,27 @@ export class HostserverMainComponent implements OnInit {
     // await this.getHostFieldWithNotAutofind()
     // 获取基础属性
     // this.getWarehouseInstanceAttributes()
-    this.getModelAttr()
+    this.modalList.forEach((modal) => {
+    modal['editModuleIns'] = {}
+    for (let par of this.attrData) {
+        if (par.attributesType == 'REFERENCE' && this.disabledModifyAttr.indexOf(par['attributesName']) === -1) {
+          const moduleIns = this.insRefData[par.instanceColumnName].find((itemd: any) => {
+            return modal[par.attributesName] === itemd.Name
+          })
+          modal.editModuleIns[par.attributesName] = moduleIns ? moduleIns.ID : ''
+        } else {
+          modal.editModuleIns[par.attributesName] = modal[par.attributesName]
+        }
+      }
+      this.modalInstanceObj[modal.ModuleInstanceID] = JSON.parse(JSON.stringify(modal))
+    })
+    this.activehost? this.modalList[0]['attrData'] = this.attrData.filter((ele: any) => {
+      return ele.attributesName !== '服务器类型' && ele.attributesName !== 'IP'
+    }): this.modalList[0]['attrData'] = this.attrData
+    setTimeout(() => {
+      this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
+    }, 200);
+    // this.getModelAttr()
     // 获取关系信息
     await this.getRelationshipedInstance(this.modalList[0], 0)
     this.validateFormServer.patchValue({ 'dateTime': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()] })
@@ -570,12 +591,12 @@ export class HostserverMainComponent implements OnInit {
     //   }
     //   this.modalInstanceObj[modal.ModuleInstanceID] = JSON.parse(JSON.stringify(modal))
     // })
-    if (this.activehost) this.modalList[0]['attrData'] = this.attrData.filter((ele: any) => {
-      return ele.attributesName !== '服务器类型' && ele.attributesName !== 'IP'
-    })
-    setTimeout(() => {
-      this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
-    }, 200);
+    // if (this.activehost) this.modalList[0]['attrData'] = this.attrData.filter((ele: any) => {
+    //   return ele.attributesName !== '服务器类型' && ele.attributesName !== 'IP'
+    // })
+    // setTimeout(() => {
+    //   this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
+    // }, 200);
   }
   /**
    * 获取主机关系信息
@@ -832,7 +853,10 @@ export class HostserverMainComponent implements OnInit {
       return toastr["warning"](`请选择编辑的主机`);
     }
     this.isBatchEdit = true
-    this.getModelAttr()
+    // this.getModelAttr()
+    setTimeout(() => {
+      this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
+    }, 200);
     this.isEditAttrInfo = false
     // this.modalInstanceObj = this.modalList
     // this.showLayer(this.modalList)
