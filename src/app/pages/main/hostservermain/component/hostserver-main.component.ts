@@ -161,7 +161,14 @@ export class HostserverMainComponent implements OnInit {
   }]
   attrData: Array<any>
   isServerMaintainGroup = false
-  hostAttrData: Array<any> = ["状态", "是否为虚拟机", "所属应用系统", "是否开启超线程", "部署环境", "运维负责人", "操作系统类型", "操作系统版本", "操作系统位数", "CPU", "物理CPU个数", "总逻辑CPU核心数", "内存(GB)", "本地磁盘(GB)", "本地磁盘详细信息", "功能类型", "功能描述", "主机序列号", "计算机名称", "审计负责人", "审计状态", "最后审计时间", "维护公有云内容", "节点编号", "信息状态"]
+  // hostAttrData: Array<any> = ["状态", "是否为虚拟机", "所属应用系统", "是否开启超线程", "部署环境", "运维负责人", "操作系统类型", "操作系统版本", "操作系统位数", "CPU", "物理CPU个数", "总逻辑CPU核心数", "内存(GB)", "本地磁盘(GB)", "本地磁盘详细信息", "功能类型", "功能描述", "主机序列号", "计算机名称", "审计负责人", "审计状态", "最后审计时间", "维护公有云内容", "节点编号", "信息状态"]
+  hostAttrData: Array<any> = [{attributesName: "状态"},{attributesName: "是否为虚拟机"},{attributesName: "所属应用系统"}, 
+    {attributesName: "是否开启超线程"},{attributesName: "部署环境"},{attributesName: "运维负责人"},{attributesName: "操作系统类型"},
+    {attributesName: "操作系统版本"},{attributesName: "操作系统位数"},{attributesName: "物理CPU个数"},{attributesName: "CPU"},
+    {attributesName: "总逻辑CPU核心数"},{attributesName: "内存(GB)"},{attributesName: "本地磁盘(GB)"},{attributesName: "本地磁盘详细信息"},
+    {attributesName: "功能类型"},{attributesName: "功能描述"},{attributesName: "主机序列号"},{attributesName: "计算机名称"},
+    {attributesName: "审计负责人"},{attributesName: "审计状态"},{attributesName: "最后审计时间"},{attributesName: "维护公有云内容"},
+    {attributesName: "节点编号"},{attributesName: "信息状态"}]
   pageTotal: Number = 0
 
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
@@ -520,6 +527,18 @@ export class HostserverMainComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         this.attrData = data.data
+        if(this.activehost) {
+          this.hostAttrData.forEach(item => {
+            const attr = data.data.find((ele: any) => {
+              return ele.attributesName === item.attributesName
+            })
+            item.attributesType = attr.attributesType
+            item.ralationshipID = attr.ralationshipID
+            item.instanceColumnName = attr.instanceColumnName
+            item.ralationshipID = attr.ralationshipID
+            item.attributesID = attr.attributesID
+          })
+        }
         this.getOptionData()
       }
     });
@@ -542,9 +561,7 @@ export class HostserverMainComponent implements OnInit {
                  modal.editModuleIns[par.attributesName] = itemd.ID
                }
           });
-          setTimeout(() => {
-            this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
-          }, 500);
+          this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
         } else {
           modal.editModuleIns[par.attributesName] = modal[par.attributesName]
         }
@@ -818,8 +835,8 @@ export class HostserverMainComponent implements OnInit {
     //   },
     // });
     // 重置当前弹框
-    this.newModInsFlag = 1
-    this.hostIDs = this.selectedIDs
+    // this.newModInsFlag = 1
+    // this.hostIDs = this.selectedIDs
     this.isBatchEdit = true
     // await this.getHostFieldWithNotAutofind()
     this.modalList.forEach((model: Object, modelIndex: number) => {
