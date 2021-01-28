@@ -63,6 +63,6 @@
   overflow: hidden;
   border-radius: 10px !important;
 }
-:host ::ng-deep .ant-form-item-label {
+/deep/ .ant-form-item-label {
   width: 85px  !important;
 }
