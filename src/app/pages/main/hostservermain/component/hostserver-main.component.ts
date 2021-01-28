@@ -162,13 +162,13 @@ export class HostserverMainComponent implements OnInit {
   attrData: Array<any>
   isServerMaintainGroup = false
   // hostAttrData: Array<any> = ["状态", "是否为虚拟机", "所属应用系统", "是否开启超线程", "部署环境", "运维负责人", "操作系统类型", "操作系统版本", "操作系统位数", "CPU", "物理CPU个数", "总逻辑CPU核心数", "内存(GB)", "本地磁盘(GB)", "本地磁盘详细信息", "功能类型", "功能描述", "主机序列号", "计算机名称", "审计负责人", "审计状态", "最后审计时间", "维护公有云内容", "节点编号", "信息状态"]
-  hostAttrData: Array<any> = [{attributesName: "状态"},{attributesName: "是否为虚拟机"},{attributesName: "所属应用系统"}, 
-    {attributesName: "是否开启超线程"},{attributesName: "部署环境"},{attributesName: "运维负责人"},{attributesName: "操作系统类型"},
-    {attributesName: "操作系统版本"},{attributesName: "操作系统位数"},{attributesName: "物理CPU个数"},{attributesName: "CPU"},
-    {attributesName: "总逻辑CPU核心数"},{attributesName: "内存(GB)"},{attributesName: "本地磁盘(GB)"},{attributesName: "本地磁盘详细信息"},
-    {attributesName: "功能类型"},{attributesName: "功能描述"},{attributesName: "主机序列号"},{attributesName: "计算机名称"},
-    {attributesName: "审计负责人"},{attributesName: "审计状态"},{attributesName: "最后审计时间"},{attributesName: "维护公有云内容"},
-    {attributesName: "节点编号"},{attributesName: "信息状态"}]
+  hostAttrData: Array<any> = [{ attributesName: "状态" }, { attributesName: "是否为虚拟机" }, { attributesName: "所属应用系统" },
+  { attributesName: "是否开启超线程" }, { attributesName: "部署环境" }, { attributesName: "运维负责人" }, { attributesName: "操作系统类型" },
+  { attributesName: "操作系统版本" }, { attributesName: "操作系统位数" }, { attributesName: "物理CPU个数" }, { attributesName: "CPU" },
+  { attributesName: "总逻辑CPU核心数" }, { attributesName: "内存(GB)" }, { attributesName: "本地磁盘(GB)" }, { attributesName: "本地磁盘详细信息" },
+  { attributesName: "功能类型" }, { attributesName: "功能描述" }, { attributesName: "主机序列号" }, { attributesName: "计算机名称" },
+  { attributesName: "审计负责人" }, { attributesName: "审计状态" }, { attributesName: "最后审计时间" }, { attributesName: "维护公有云内容" },
+  { attributesName: "节点编号" }, { attributesName: "信息状态" }]
   pageTotal: Number = 0
 
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
@@ -328,20 +328,8 @@ export class HostserverMainComponent implements OnInit {
       allChecked1 = this.hostServerDataListAll.length > 0 && this.hostServerDataList.every(value => value.checked === true);
       allUnChecked1 = this.hostServerDataList.every(value => !value.checked);
       hasChecked1 = this.hostServerDataListAll.some(value => value.checked === true)
-    } else {
-      allChecked2 = this.serverDataListAll.length > 0 && this.serverDataList.every(value => value.checked === true);
-      allUnChecked2 = this.serverDataList.every(value => !value.checked);
-      hasChecked2 = this.serverDataListAll.some(value => value.checked === true)
-    }
-    if (this.activehost) {
       this.allChecked1 = allChecked1;
       this.indeterminate1 = (!allChecked1) && (!allUnChecked1) || (!allChecked1) && hasChecked1
-    } else {
-      this.allChecked2 = allChecked2;
-      this.indeterminate2 = (!allChecked2) && (!allUnChecked2) || (!allChecked2) && hasChecked2
-    }
-    // 获取选中的主机/服务器信息
-    if (this.activehost) {
       this.selectedDatas[this.pageIndex - 1] = []
       this.hostServerDataList.forEach(data => {
         if (data.checked) {
@@ -349,6 +337,11 @@ export class HostserverMainComponent implements OnInit {
         }
       });
     } else {
+      allChecked2 = this.serverDataListAll.length > 0 && this.serverDataList.every(value => value.checked === true);
+      allUnChecked2 = this.serverDataList.every(value => !value.checked);
+      hasChecked2 = this.serverDataListAll.some(value => value.checked === true)
+      this.allChecked2 = allChecked2;
+      this.indeterminate2 = (!allChecked2) && (!allUnChecked2) || (!allChecked2) && hasChecked2
       this.selectedDatas[this.serverpageIndex - 1] = []
       this.serverDataList.forEach(data => {
         if (data.checked) {
@@ -356,13 +349,26 @@ export class HostserverMainComponent implements OnInit {
         }
       });
     }
+   
     this.modalList.splice(0)
     this.selectedDatas.forEach(arr => {
       this.modalList.push(...arr)
     })
     this.selectedIDs.splice(0)
-    this.modalList.forEach(item => {
-      this.selectedIDs.push(item['ModuleInstanceID'])
+    this.modalList.forEach(modal => {
+      this.selectedIDs.push(modal['ModuleInstanceID'])
+      modal['editModuleIns'] = {}
+      for (let par of this.attrData) {
+        if (par.attributesType == 'REFERENCE' && this.disabledModifyAttr.indexOf(par['attributesName']) === -1) {
+          const moduleIns = this.insRefData[par.instanceColumnName].find((itemd: any) => {
+            return modal[par.attributesName] === itemd.Name
+          })
+          modal.editModuleIns[par.attributesName] = moduleIns ? moduleIns.ID : ''
+        } else {
+          modal.editModuleIns[par.attributesName] = modal[par.attributesName]
+        }
+      }
+      this.modalInstanceObj[modal.ModuleInstanceID] = JSON.parse(JSON.stringify(modal))
     })
   }
   maintainGroupChange() {
@@ -528,7 +534,7 @@ export class HostserverMainComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         this.attrData = data.data
-        if(this.activehost) {
+        if (this.activehost) {
           this.hostAttrData.forEach(item => {
             const attr = data.data.find((ele: any) => {
               return ele.attributesName === item.attributesName
@@ -550,28 +556,26 @@ export class HostserverMainComponent implements OnInit {
    * @param modelIndex 
    */
   getModelAttr() {
-    this.modalInstanceObj = {}
-    this.modalList.forEach((modal, modelIndex) => {
-      modal['attrData'] = this.attrData
-      modal['editModuleIns'] = {}
-      for (let par of this.attrData) {
-        if (par.attributesType == 'REFERENCE' && this.disabledModifyAttr.indexOf(par['attributesName']) === -1) {
-          this.insRefData[par.instanceColumnName].forEach((itemd: any) => {
-            if (par.instanceColumnName)
-              if(modal[par.attributesName] === itemd.Name){
-                 modal.editModuleIns[par.attributesName] = itemd.ID
-               }
-          });
-          this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
-        } else {
-          modal.editModuleIns[par.attributesName] = modal[par.attributesName]
-        }
-      }
-      if (this.activehost) this.modalList[modelIndex]['attrData'] = this.attrData.filter((ele: any) => {
-        return ele.attributesName !== '服务器类型' && ele.attributesName !== 'IP'
-      })
-      this.modalInstanceObj[modal.ModuleInstanceID]= JSON.parse(JSON.stringify(modal))
+    // this.modalList.forEach((modal) => {
+    //   modal['editModuleIns'] = {}
+    //   for (let par of this.attrData) {
+    //     if (par.attributesType == 'REFERENCE' && this.disabledModifyAttr.indexOf(par['attributesName']) === -1) {
+    //       const moduleIns = this.insRefData[par.instanceColumnName].find((itemd: any) => {
+    //         return modal[par.attributesName] === itemd.Name
+    //       })
+    //       modal.editModuleIns[par.attributesName] = moduleIns ? moduleIns.ID : ''
+    //     } else {
+    //       modal.editModuleIns[par.attributesName] = modal[par.attributesName]
+    //     }
+    //   }
+    //   this.modalInstanceObj[modal.ModuleInstanceID] = JSON.parse(JSON.stringify(modal))
+    // })
+    if (this.activehost) this.modalList[0]['attrData'] = this.attrData.filter((ele: any) => {
+      return ele.attributesName !== '服务器类型' && ele.attributesName !== 'IP'
     })
+    setTimeout(() => {
+      this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
+    }, 200);
   }
   /**
    * 获取主机关系信息
@@ -755,21 +759,21 @@ export class HostserverMainComponent implements OnInit {
   saveAttrInfo(): void {
     let url = `instance/batchModifyHost.do`
     let modifyInstances: Array<any> = []
-    if(this.isBatchEdit) {
+    if (this.isBatchEdit) {
       Object.keys(this.modalInstanceObj).forEach((insId: any) => {
-        const moduleIns = {...this.modalInstanceObj[insId].editModuleIns}
-        if(moduleIns) {
+        const moduleIns = { ...this.modalInstanceObj[insId].editModuleIns }
+        if (moduleIns) {
           Object.keys(moduleIns).forEach(ele => {
-            if(this.disabledModifyAttr.indexOf(ele) !== -1) delete moduleIns[ele]
+            if (this.disabledModifyAttr.indexOf(ele) !== -1) delete moduleIns[ele]
           })
         }
         moduleIns['moduleInstanceID'] = insId
-        modifyInstances.push({...moduleIns})
+        modifyInstances.push({ ...moduleIns })
       })
     } else {
       modifyInstances[0] = {}
       Object.keys(this.modalList[0].editModuleIns).forEach(ele => {
-        if(this.disabledModifyAttr.indexOf(ele) === -1) modifyInstances[0][ele] = this.modalList[0].editModuleIns[ele]
+        if (this.disabledModifyAttr.indexOf(ele) === -1) modifyInstances[0][ele] = this.modalList[0].editModuleIns[ele]
       })
       modifyInstances[0]['moduleInstanceID'] = this.modalList[0]['ModuleInstanceID']
     }
@@ -827,26 +831,10 @@ export class HostserverMainComponent implements OnInit {
     if (this.selectedIDs.length === 0) {
       return toastr["warning"](`请选择编辑的主机`);
     }
-    // this.wait = layer.open({
-    //   type: 3,
-    //   time: 10000,
-    //   zIndex: layer.zIndex,
-    //   success: function (layero: any) {
-    //     layer.setTop(layero);
-    //   },
-    // });
-    // 重置当前弹框
-    // this.newModInsFlag = 1
-    // this.hostIDs = this.selectedIDs
     this.isBatchEdit = true
-    // await this.getHostFieldWithNotAutofind()
-    this.modalList.forEach((model: Object, modelIndex: number) => {
-      // 获取基础属性
-      // this.getWarehouseInstanceAttributes()
-      this.getModelAttr()
-      // 获取关系信息
-    })
+    this.getModelAttr()
     this.isEditAttrInfo = false
+    // this.modalInstanceObj = this.modalList
     // this.showLayer(this.modalList)
     this.removeHostOrServer = false
     this.title = '批量编辑'
