@@ -53,7 +53,7 @@
 					cells += '<td style="width:50%; ">'+createTime+'</td>';
 					cells += '</tr>';
 				}
-			if(opts.htmlBox===''||(typeof(opts.htmlBox)!=='Obeject')){
+			if(opts.htmlBox===''){
 				var abx = _v.prev();
 				if(!abx.hasClass('pagerHtmlWrap')){
 					var d = '<div class="pagerHtmlWrap"></div>';

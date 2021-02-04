@@ -562,7 +562,6 @@ export class HostserverMainComponent implements OnInit {
             item.attributesType = attr.attributesType
             item.ralationshipID = attr.ralationshipID
             item.instanceColumnName = attr.instanceColumnName
-            item.ralationshipID = attr.ralationshipID
             item.attributesID = attr.attributesID
           })
         }

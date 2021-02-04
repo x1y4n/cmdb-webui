@@ -3766,6 +3766,7 @@ if (typeof console !== 'undefined') {
         doc.loadXML(string.replace(/<!DOCTYPE[\s\S]*?(\[[\s\S]*\])*?>/i, ''));
       }
 
+      if(!doc) return;
       fabric.parseSVGDocument(doc.documentElement, function (results, options) {
         callback(results, options);
       }, reviver);
@@ -5074,6 +5075,7 @@ fabric.ElementsParser.prototype.checkIfDone = function() {
         ];
       }
 
+      if(!markup) reutrn;
       for (var i = 0; i < this.colorStops.length; i++) {
         markup.push(
           //jscs:disable validateIndentation
@@ -5143,6 +5145,7 @@ fabric.ElementsParser.prototype.checkIfDone = function() {
         if (typeof opacity !== 'undefined') {
           color = new fabric.Color(color).setAlpha(opacity).toRgba();
         }
+        if(!gradient) return;
         gradient.addColorStop(parseFloat(offset), color);
       }
 

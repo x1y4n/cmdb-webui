@@ -244,10 +244,11 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
                 this.maintainGroupString += maintainGroup.maintainGroupID + ",";
             }
         }
-        this.maintainGroupString.substring(
+        const matain = this.maintainGroupString.substring(
             0,
             this.maintainGroupString.lastIndexOf(",") - 1
         );
+        console.log(matain)
     }
     getMaintainGroupList(keyword?: string) {
         let ngthis = this;

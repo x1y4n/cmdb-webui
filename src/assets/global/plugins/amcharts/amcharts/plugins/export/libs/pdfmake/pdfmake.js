@@ -20816,7 +20816,7 @@
 	  var ending = ws.ending || ws.ended;
 	  var last = ending && (!chunk || ws.length === chunk.length);
 
-	  if (!chunk === null && !Buffer.isBuffer(chunk))
+	  if (!chunk == null && !Buffer.isBuffer(chunk))
 	    return cb(new Error('invalid input'));
 
 	  // If it's the last chunk, or a final flush, we use the Z_FINISH flush flag.
