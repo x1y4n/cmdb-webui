@@ -9,13 +9,14 @@ table{
     margin-bottom: 20px;
 }
 td{
-    min-width: 80px;
+    min-width: 100px;
     padding:5px 2px;
     text-align:center;
-    word-break: keep-all;
-    white-space: nowrap;
+    word-break: break-all;
+    /* word-break: keep-all; */
+    /* white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-overflow: ellipsis; */
     border: 1px solid #ddd
 }
 th{
