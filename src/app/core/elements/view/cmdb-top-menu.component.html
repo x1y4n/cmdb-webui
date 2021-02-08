@@ -36,7 +36,7 @@
       <a (click)="showModal()" style="text-decoration: none;">
         <span class="icon-bell" style="font-size:22px;color:#79869a;"></span>
         <span class="badge badge-default"
-          style="background-color:#3598dc;color:#fff;font-weight:300;position: absolute;top:9px;right:60%;">{{ this.total == 0 ? '': this.total}}</span>
+          style="background-color:#3598dc;color:#fff;font-weight:300;position: absolute;top:9px;right:60%;">{{ this.total + this.total1 == 0 ? '': this.total + this.total1}}</span>
       </a>
     </li>
     <li (click)="changePass()" style="float:left;list-style: none;margin-right: 15px;">
