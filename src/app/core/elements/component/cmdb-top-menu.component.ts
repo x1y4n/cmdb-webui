@@ -176,6 +176,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }
     
     this.getTable();
+    this.transferNotConfirm()
     // this.getPcTable()
     // this.getHostTable()
     this.ready();
