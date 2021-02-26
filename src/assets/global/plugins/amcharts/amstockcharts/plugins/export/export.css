@@ -318,7 +318,7 @@
 ** SHAPE
 */
 .amcharts-export-menu .export-drawing-shape a {
-	font: 0/0 a;
+	font: 0/0 a sans-serif;
 	text-shadow: none;
 	color: transparent;
 }
