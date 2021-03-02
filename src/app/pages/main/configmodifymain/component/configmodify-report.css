@@ -1,0 +1,31 @@
+.configmodify-report {
+  width: 100%;
+  height: 100%;
+}
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.report-table th {
+  padding: 0 10px;
+  height: 40px;
+  font-size: 14px;
+  font-family: PingFang-SC-Bold, PingFang-SC;
+  font-weight: bold;
+  color: #666666;
+  line-height: 40px;
+}
+.report-table td {
+  padding:0 10px;
+  height: 40px;
+  font-size: 12px;
+  font-family: PingFang-SC-Regular, PingFang-SC;
+  font-weight: 400;
+  color: #333333;
+  line-height: 40px;
+}
+.btn-operat {
+  margin: 0 4px;
+}

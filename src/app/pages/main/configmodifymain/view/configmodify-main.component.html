@@ -3,12 +3,13 @@
     <div class="cmdb-configmodify">
       <div class="configmodify-slider">
         <div class="configmodify-slider-content">
-          <p [ngClass]="{'active': isAutoDiscover}" (click)="toggleMenu(true)">自动发现</p>
-          <p [ngClass]="{'active': !isAutoDiscover}" (click)="toggleMenu(false)">通知设置</p>
+          <p [ngClass]="{'active': 1===isAutoDiscover}" (click)="toggleMenu(1)">自动发现</p>
+          <p [ngClass]="{'active': 2===isAutoDiscover}" (click)="toggleMenu(2)">通知设置</p>
+          <p [ngClass]="{'active': 3===isAutoDiscover}" (click)="toggleMenu(3)">报表推送</p>
         </div>
       </div>
       <div class="configmodify-main">
-        <div *ngIf="isAutoDiscover" style="height: 100%">
+        <div *ngIf="1===isAutoDiscover" style="height: 100%">
           <form nz-form [formGroup]="validateForm"
             style="background-color: #ffffff;border:0;padding-bottom: 12px">
             <div class="newForm">
@@ -73,7 +74,7 @@
             {{'共'+autoDiscovertotal+'条'}}
           </ng-template>
         </div>
-        <div *ngIf="!isAutoDiscover" style="height: 100%">
+        <div *ngIf="2===isAutoDiscover" style="height: 100%">
           <span class="notify-label">是否发送通知：</span>
           <nz-switch [(ngModel)]="isNoticed"></nz-switch>
           <div class="notify-content">
@@ -114,6 +115,8 @@
             <button nz-button nzType="default" (click)="resetValidateForm1()">取消</button>
           </div>
         </div>
+        <!-- 报表推送主界面 -->
+        <configmodify-report></configmodify-report>
       </div>
       <!--弹框展示row细节-->
       <ng-container class="hostserver-modal">

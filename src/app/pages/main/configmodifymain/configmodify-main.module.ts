@@ -8,7 +8,7 @@ import { ConfigmodifyMainComponent } from './component/configmodify-main.compone
 import {ConfigModifyMainRoutingModule} from './configmodify-routing.module'
 // import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgZorroAntdModule } from 'ng-zorro-antd';
-
+import { ConfigmodifyReportModule} from './configmodify-report.module'
 
 
 @NgModule({
@@ -19,7 +19,8 @@ import { NgZorroAntdModule } from 'ng-zorro-antd';
         ConfigModifyMainRoutingModule,
         NgZorroAntdModule,
         ReactiveFormsModule,
-        HttpClientModule
+        HttpClientModule,
+        ConfigmodifyReportModule
         // BrowserAnimationsModule
     ],
     declarations: [ConfigmodifyMainComponent],

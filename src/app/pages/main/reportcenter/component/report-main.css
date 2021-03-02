@@ -1,0 +1,106 @@
+.report-main {
+  width: 100%;
+  height: calc(100% - 72px);
+  background: #fff;
+  padding: 0 24px;
+  overflow: auto;
+}
+.content-title {
+  font-size: 14px;
+  font-family: PingFang-SC-Bold, PingFang-SC;
+  font-weight: bold;
+  color: #666666;
+  height: 40px;
+  line-height: 40px;
+}
+.overview.content-title {
+  height: 48px;
+  line-height: 48px;
+}
+.overview.content-title::before {
+  width: 2px;
+  height: 14px;
+  background: #3a88ff;
+  content: " ";
+  display: inline-block;
+  margin: 0 8px 0 0;
+  line-height: 48px;
+}
+.report-main .overview-card {
+  height: 180px;
+  width: 100%;
+}
+.report-main .overview-card .overview-card-item {
+  width: calc(33.33% - 16px);
+  border-radius: 8px !important;
+  float: left;
+  height: 100%;
+  color: #fff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.overview-decoration {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.report-main .overview-card .overview-card-item:nth-child(1) {
+  background: linear-gradient(231deg, #3895ff 0%, #681aff 100%);
+  margin-right: 24px;
+}
+.report-main .overview-card .overview-card-item:nth-child(2) {
+  background: linear-gradient(231deg, #b838ff 0%, #1aaaff 100%);
+  margin-right: 24px;
+}
+.report-main .overview-card .overview-card-item:nth-child(3) {
+  background: linear-gradient(231deg, #ff7658 0%, #9d1aff 100%);
+}
+.report-main .overview-card .overview-card-item .overview-icon {
+  width: 80px;
+  height: 80px;
+  vertical-align: middle;
+  float: left;
+  /* margin: 50px 0; */
+}
+.overview-card-item > div {
+  float: left;
+  /* height: 180px; */
+  /* margin-top: 63px; */
+}
+.overview-name {
+  font-size: 14px;
+  font-family: PingFang-SC-Bold, PingFang-SC;
+  font-weight: bold;
+  margin: 0;
+}
+.overview-count {
+  font-size: 32px;
+  font-family: DINAlternate-Bold, DINAlternate;
+  font-weight: bold;
+  margin: 0;
+}
+.echarts-container {
+  float: left;
+  width: calc(50%);
+  height: 300px;
+}
+.group-table th {
+  padding: 0 10px;
+  height: 40px;
+  font-size: 14px;
+  font-family: PingFang-SC-Bold, PingFang-SC;
+  font-weight: bold;
+  color: #666666;
+  line-height: 40px;
+}
+.group-table td {
+  padding:0 10px;
+  height: 40px;
+  font-size: 12px;
+  font-family: PingFang-SC-Regular, PingFang-SC;
+  font-weight: 400;
+  color: #333333;
+  line-height: 40px;
+}

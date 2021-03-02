@@ -1,0 +1,118 @@
+<div class="report-main">
+  <div class="content-title overview">总览</div>
+  <div class="overview-card">
+    <div class="overview-card-item" *ngFor="let overviewItem of overviewList">
+      <img
+        class="overview-decoration"
+        src="../../../../../assets/img/report-center/icon-decoration.svg"
+        alt=""
+      />
+      <img
+        class="overview-icon"
+        *ngIf="overviewItem.name === '系统总数'"
+        src="../../../../../assets/img/report-center/icon-report-system.svg"
+        alt=""
+      />
+      <img
+        class="overview-icon"
+        *ngIf="overviewItem.name === '主机总数'"
+        src="../../../../../assets/img/report-center/icon-report-host.svg"
+        alt=""
+      />
+      <div>
+        <p class="overview-name">{{ overviewItem.name }}</p>
+        <p class="overview-count">{{ overviewItem.count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="content-title overview clearfix">各维护组统计</div>
+  <div class="group-table">
+    <nz-table #nzTable [nzData]="displayData">
+      <thead (nzSortChange)="sortChange($event)" nzSingleSort>
+        <tr>
+          <th
+            nzShowSort
+            nzSortKey="维护组"
+            nzShowFilter
+            [nzFilters]="filterGroupArray"
+            (nzFilterChange)="filterGroupChange($event)"
+          >
+            维护组
+          </th>
+          <th nzShowSort nzSortKey="主机总数">主机总数</th>
+          <th nzShowSort nzSortKey="云化比率">云化比率</th>
+          <th nzShowSort nzSortKey="自动发现覆盖率">自动发现覆盖率</th>
+          <th nzShowSort nzSortKey="信息空白率">
+            信息空白率
+            <nz-tooltip [nzTitle]="infoEmptyRateTip">
+              <i nz-tooltip class="anticon anticon-question-circle-o"></i>
+            </nz-tooltip>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of nzTable.data">
+          <td>{{ data.name }}</td>
+          <td>{{ data.age }}</td>
+          <td>{{ data.address }}</td>
+          <td>{{ data.name }}</td>
+          <td>{{ data.age }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+  <div class="overview-echarts">
+    <div>
+      <div class="echarts-container">
+        <div class="content-title">主机状态占比</div>
+        <report-echarts [echartData]="echartsHostStatusRateData"></report-echarts>
+      </div>
+      <div class="echarts-container">
+        <div class="content-title">主机类型占比</div>
+        <report-echarts [echartData]="echartsHostTypeData"></report-echarts>
+      </div>
+      <div class="echarts-container">
+        <div class="content-title">主机部署环境分布占比</div>
+        <report-echarts [echartData]="echartsHostEnvData"></report-echarts>
+      </div>
+      <div class="echarts-container">
+        <div class="content-title">主机OS版本统计Top5-Linux</div>
+        <report-echarts [echartData]="echartsLinuxVersionData"></report-echarts>
+      </div>
+    </div>
+  </div>
+  <div class="content-title overview clearfix">
+    已关机未下架服务器
+    <nz-tooltip [nzTitle]="poweroffUnremovedServerTips">
+      <i nz-tooltip class="anticon anticon-question-circle-o"></i>
+    </nz-tooltip>
+  </div>
+  <div class="group-table">
+    <nz-table #nzTable [nzData]="displayData">
+      <thead (nzSortChange)="sortChange($event)" nzSingleSort>
+        <tr>
+          <th
+            nzShowSort
+            nzSortKey="标签名称"
+            nzShowFilter
+            [nzFilters]="filterGroupArray"
+            (nzFilterChange)="filterGroupChange($event)"
+          >
+            标签名称
+          </th>
+          <th nzShowSort nzSortKey="IP">IP</th>
+          <th nzShowSort nzSortKey="序列号">序列号</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of nzTable.data">
+          <td>{{ data.name }}</td>
+          <td>{{ data.age }}</td>
+          <td>{{ data.address }}</td>
+          <td><a href="javascript:void(0)" class="btn-primary-text" (click)="removeServer" >下架</a></td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>

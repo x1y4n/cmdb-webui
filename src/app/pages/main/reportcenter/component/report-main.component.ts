@@ -1,0 +1,97 @@
+import { Component, OnInit } from "@angular/core";
+import { Observable } from "rxjs/Observable";
+import { DomSanitizer } from "@angular/platform-browser";
+import {
+  echartsServerData,
+  echartsAllServerData,
+  echartsHostData,
+  echartsAllHostData,
+  echartsHostTypeData,
+  echartsHostEnvData,
+  echartsLinuxVersionData,
+  echartsWindowsVersionData
+} from "./data";
+
+declare var $: any;
+declare var config: any;
+declare var toastr: any;
+declare var layer: any;
+@Component({
+  selector: "report-main",
+  templateUrl: "./../view/report-main.component.html",
+  styleUrls: ["./report-main.css"],
+})
+export class ReportMainComponent implements OnInit {
+  pageHeight: number;
+  overviewList: Array<object> = [
+    { name: "系统总数", count: 233 },
+    { name: "服务器总数", count: 332 },
+    { name: "主机总数", count: 3029 },
+  ];
+  echartsServerData: any = echartsServerData;
+  echartsAllServerData: any = echartsAllServerData;
+  echartsHostData: any = echartsHostData;
+  echartsAllHostData: any = echartsAllHostData;
+  echartsHostTypeData: any = echartsHostTypeData;
+  echartsHostEnvData: any = echartsHostEnvData;
+  echartsLinuxVersionData: any = echartsLinuxVersionData;
+  echartsWindowsVersionData: any = echartsWindowsVersionData;
+  filterGroupArray: Array<Object> = [
+    { text: 'London', value: 'London' },
+    { text: 'Sidney', value: 'Sidney' }
+  ];
+  data = [
+    {
+      name   : 'John Brown',
+      age    : 32,
+      address: 'New York No. 1 Lake Park'
+    },
+    {
+      name   : 'Jim Green',
+      age    : 42,
+      address: 'London No. 1 Lake Park'
+    },
+    {
+      name   : 'Joe Black',
+      age    : 32,
+      address: 'Sidney No. 1 Lake Park'
+    },
+    {
+      name   : 'Jim Red',
+      age    : 32,
+      address: 'London No. 2 Lake Park'
+    }
+  ];
+  displayData = [ ...this.data ];
+  infoEmptyRateTip = '信息空白率是指主机属性有没有值，属性包括名称/状态/是否为虚拟机/所属应用系统/部署环境/运维负责人/操作系统类型/操作系统版本/操作系统位数/CPU/物理CPU个数/总逻辑CPU核心数/内存/本地磁盘/本地磁盘详情信息/功能类型/主机序列号'
+  poweroffUnremovedServerTips = '仅统计物理机'
+
+  constructor(private sanitizer: DomSanitizer) {}
+  ngOnInit() {
+    this.pageHeight = document.documentElement.clientHeight - 110;
+
+    // 页面监听
+    Observable.fromEvent(window, "resize")
+      .debounceTime(100) // 以免频繁处理
+      .subscribe((event) => {
+        // 这里处理页面变化时的操作
+        this.pageHeight = document.documentElement.clientHeight - 110;
+        // console.log(this.pageHeight);
+      });
+  }
+
+  filterGroupChange(value: string[]): void {
+    // this.searchAddress = value;
+    // this.search();
+  }
+
+  sortChange(sortName: string, value: string): void {
+    // this.sortName = sortName;
+    // this.sortValue = value;
+    // for (const key in this.sortMap) {
+    //   this.sortMap[ key ] = (key === sortName ? value : null);
+    // }
+    // this.search(this.searchNameList, this.searchAddressList);
+  }
+
+}

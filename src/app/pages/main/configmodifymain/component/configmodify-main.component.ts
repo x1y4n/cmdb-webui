@@ -25,7 +25,7 @@ declare var layer: any;
 })
 export class ConfigmodifyMainComponent implements OnInit {
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) { }
-  isAutoDiscover: Boolean = true;
+  isAutoDiscover: number = 1;
   validateForm: FormGroup;
   validateForm1: FormGroup;
   controlArray: any = [
@@ -136,7 +136,7 @@ export class ConfigmodifyMainComponent implements OnInit {
       })
     })
   }
-  toggleMenu(val: Boolean) {
+  toggleMenu(val: number) {
     this.isAutoDiscover = val
     if (!val) {
       this.getNoticeSetting()

@@ -1,0 +1,538 @@
+export const echartsServerData = {
+  grid: {
+    left: "16px",
+    right: "3%",
+    top: "5%",
+    bottom: "3%",
+    containLabel: true,
+  },
+  tooltip: {
+    trigger: "axis",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    textStyle: {
+      color: "#666",
+    },
+    extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
+  },
+  xAxis: {
+    data: ["库房", "已下架"],
+    axisTick: {
+      alignWithLabel: true,
+    },
+    axisLine: {
+      show: false,
+    },
+  },
+  yAxis: {
+    axisLine: {
+      show: false,
+    },
+    axisTick: {
+      show: false,
+    },
+  },
+  series: [
+    {
+      type: "bar",
+      data: [19, 15],
+      //设置柱子的宽度
+      barWidth: 30,
+      z: 3,
+      label: {
+        position: "top",
+        show: true,
+      },
+      //配置样式
+      itemStyle: {
+        //通常情况下：
+        normal: {
+          //每个柱子的颜色即为colorList数组里的每一项，如果柱子数目多于colorList的长度，则柱子颜色循环使用该数组
+          color: function (params: any) {
+            var colorList = ["#5AB3FF", "#34E399"];
+            return colorList[params.dataIndex];
+          },
+          label: {
+            show: true, //开启显示
+            position: "top", //在上方显示
+            textStyle: {
+              //数值样式
+              color: "#666",
+              fontSize: 14,
+            },
+          },
+        },
+      },
+    },
+  ], //控制边距
+};
+export const echartsAllServerData = {
+  tooltip: {
+    trigger: "axis",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    textStyle: {
+      color: "#666",
+    },
+    extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
+  },
+  grid: {
+    left: "16px",
+    right: "3%",
+    top: "32px",
+    bottom: "3%",
+    containLabel: true,
+  },
+  legend: {
+    x: "right",
+    y: "top",
+    data: ["库房", "已上架"],
+  },
+  xAxis: {
+    type: "category",
+    data: ["卡园", "外高桥"],
+    axisTick: {
+      alignWithLabel: true,
+    },
+    axisLine: {
+      show: false,
+    },
+    axisLabel: {
+      interval: 0, //横轴信息全部显示
+    },
+  },
+  yAxis: {
+    type: "value",
+    axisLine: {
+      show: false,
+    },
+    axisTick: {
+      show: false,
+    },
+  },
+  series: [
+    {
+      name: "库房",
+      type: "bar",
+      barWidth: "15px",
+      itemStyle: {
+        normal: {
+          color: "#5AB3FF",
+          label: {
+            show: true, //开启显示
+            position: "top", //在上方显示
+            textStyle: {
+              //数值样式
+              color: "#666",
+              fontSize: 14,
+            },
+          },
+        },
+      },
+      data: ["221", "32"],
+    },
+    {
+      name: "已上架",
+      type: "bar",
+      barWidth: "15px",
+      itemStyle: {
+        normal: {
+          color: "#34E399",
+          label: {
+            show: true, //开启显示
+            position: "top", //在上方显示
+            textStyle: {
+              //数值样式
+              color: "#666",
+              fontSize: 14,
+            },
+          },
+        },
+      },
+      data: ["221", "22"],
+    },
+  ],
+};
+export const echartsHostData = {
+  grid: {
+    left: "16px",
+    right: "3%",
+    top: "5%",
+    bottom: "3%",
+    containLabel: true,
+  },
+  tooltip: {
+    trigger: "axis",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    textStyle: {
+      color: "#666",
+    },
+    extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
+  },
+  xAxis: {
+    data: ["库房", "已下架"],
+    axisTick: {
+      alignWithLabel: true,
+    },
+    axisLine: {
+      show: false,
+    },
+  },
+  yAxis: {
+    axisLine: {
+      show: false,
+    },
+    axisTick: {
+      show: false,
+    },
+  },
+  series: [
+    {
+      type: "bar",
+      data: [19, 15],
+      //设置柱子的宽度
+      barWidth: 30,
+      z: 3,
+      label: {
+        position: "top",
+        show: true,
+      },
+      //配置样式
+      itemStyle: {
+        //通常情况下：
+        normal: {
+          //每个柱子的颜色即为colorList数组里的每一项，如果柱子数目多于colorList的长度，则柱子颜色循环使用该数组
+          color: function (params: any) {
+            var colorList = ["#5AB3FF", "#34E399"];
+            return colorList[params.dataIndex];
+          },
+          label: {
+            show: true, //开启显示
+            position: "top", //在上方显示
+            textStyle: {
+              //数值样式
+              color: "#666",
+              fontSize: 14,
+            },
+          },
+        },
+      },
+    },
+  ], //控制边距
+};
+export const echartsAllHostData = {
+  tooltip: {
+    trigger: "axis",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    textStyle: {
+      color: "#666",
+    },
+    extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
+  },
+  grid: {
+    left: "16px",
+    right: "3%",
+    top: "32px",
+    bottom: "3%",
+    containLabel: true,
+  },
+  legend: {
+    x: "right",
+    y: "top",
+    data: ["库房", "已上架"],
+  },
+  xAxis: {
+    type: "category",
+    data: ["卡园", "外高桥"],
+    axisTick: {
+      alignWithLabel: true,
+    },
+    axisLine: {
+      show: false,
+    },
+    axisLabel: {
+      interval: 0, //横轴信息全部显示
+    },
+  },
+  yAxis: {
+    type: "value",
+    axisLine: {
+      show: false,
+    },
+    axisTick: {
+      show: false,
+    },
+  },
+  series: [
+    {
+      name: "库房",
+      type: "bar",
+      barWidth: "15px",
+      itemStyle: {
+        normal: {
+          color: "#5AB3FF",
+          label: {
+            show: true, //开启显示
+            position: "top", //在上方显示
+            textStyle: {
+              //数值样式
+              color: "#666",
+              fontSize: 14,
+            },
+          },
+        },
+      },
+      data: ["221", "32"],
+    },
+    {
+      name: "已上架",
+      type: "bar",
+      barWidth: "15px",
+      itemStyle: {
+        normal: {
+          color: "#34E399",
+          label: {
+            show: true, //开启显示
+            position: "top", //在上方显示
+            textStyle: {
+              //数值样式
+              color: "#666",
+              fontSize: 14,
+            },
+          },
+        },
+      },
+      data: ["221", "22"],
+    },
+  ],
+};
+
+export const echartsHostTypeData = {
+  legend: {
+    orient: "vertical",
+    x: "left",
+    y: "bottom",
+    data: ["物理机", "虚拟机"],
+  },
+  tooltip: {
+    trigger: "item",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    textStyle: {
+      color: "#666",
+    },
+    extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
+  },
+  series: [
+    {
+      type: "pie",
+      radius: ["0%", "60%"],
+      avoidLabelOverlap: true,
+      label: {
+        show: false,
+        position: "center",
+        normal: {
+          formatter: `{b}:\n {d}%`,
+        },
+      },
+      data: [
+        {
+          value: 59.2,
+          name: "物理机",
+          itemStyle: { normal: { color: "#5AD88B" } },
+        },
+        {
+          value: 30,
+          name: "虚拟机",
+          itemStyle: { normal: { color: "#625BF9" } },
+        },
+      ],
+    },
+  ],
+};
+
+export const echartsHostEnvData = {
+  legend: {
+    orient: "vertical",
+    x: "left",
+    y: "bottom",
+    data: ["生产", "灾备", "测试", "仿真"],
+  },
+  tooltip: {
+    trigger: "item",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    textStyle: {
+      color: "#666",
+    },
+    extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
+  },
+  series: [
+    {
+      type: "pie",
+      radius: ["0%", "60%"],
+      avoidLabelOverlap: true,
+      label: {
+        show: false,
+        position: "center",
+        normal: {
+          formatter: `{b}:\n {d}%`,
+        },
+      },
+      data: [
+        {
+          value: 59.2,
+          name: "生产",
+          itemStyle: { normal: { color: "#5E93FF" } },
+        },
+        {
+          value: 30,
+          name: "灾备",
+          itemStyle: { normal: { color: "#FFE84B" } },
+        },
+        {
+          value: 59.2,
+          name: "测试",
+          itemStyle: { normal: { color: "#5AD8A6" } },
+        },
+        {
+          value: 30,
+          name: "仿真",
+          itemStyle: { normal: { color: "#FF6B4E" } },
+        },
+      ],
+    },
+  ],
+};
+
+export const echartsLinuxVersionData = {
+  tooltip: {
+    trigger: "axis",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    textStyle: {
+      color: "#666",
+    },
+    extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
+  },
+  grid: {
+    left: "16px",
+    right: "3%",
+    top: "5%",
+    bottom: "3%",
+    containLabel: true,
+  },
+  xAxis: {
+    type: "value",
+    axisTick: {
+      show: false,
+    },
+    axisLine: {
+      show: false,
+    },
+  },
+  yAxis: {
+    type: "category",
+    data: [20, 30],
+    axisLine: {
+      show: false,
+    },
+    axisTick: {
+      alignWithLabel: true,
+    },
+  },
+  series: [
+    {
+      name: "新增",
+      type: "bar",
+      barWidth: "15px",
+      itemStyle: { normal: { color: "#1A96FF" } },
+      data: [201, 220],
+    },
+  ],
+};
+
+export const echartsWindowsVersionData = {
+  tooltip: {
+    trigger: "axis",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    textStyle: {
+      color: "#666",
+    },
+    extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
+  },
+  grid: {
+    left: "16px",
+    right: "3%",
+    top: "5%",
+    bottom: "3%",
+    containLabel: true,
+  },
+  xAxis: {
+    type: "value",
+    axisTick: {
+      show: false,
+    },
+    axisLine: {
+      show: false,
+    },
+  },
+  yAxis: {
+    type: "category",
+    data: [20, 30],
+    axisLine: {
+      show: false,
+    },
+    axisTick: {
+      alignWithLabel: true,
+    },
+  },
+  series: [
+    {
+      name: "新增",
+      type: "bar",
+      barWidth: "15px",
+      itemStyle: { normal: { color: "#34E399" } },
+      data: [201, 220],
+    },
+  ],
+};
+
+// 主机状态占比
+export const echartsHostStatusRateData = {
+  legend: {
+    orient: "vertical",
+    x: "left",
+    y: "bottom",
+    data: ["运行中", "已关机"],
+  },
+  tooltip: {
+    trigger: "item",
+    backgroundColor: "rgba(255,255,255,0.7)",
+    textStyle: {
+      color: "#666",
+    },
+    extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
+  },
+  series: [
+    {
+      type: "pie",
+      radius: ["0%", "60%"],
+      avoidLabelOverlap: true,
+      label: {
+        show: false,
+        position: "center",
+        normal: {
+          formatter: `{b}:\n {d}%`,
+        },
+      },
+      data: [
+        {
+          value: 59.2,
+          name: "运行中",
+          itemStyle: { normal: { color: "#5B74FD" } },
+        },
+        {
+          value: 30,
+          name: "已关机",
+          itemStyle: { normal: { color: "#F9695B" } },
+        }
+      ],
+    },
+  ],
+};
