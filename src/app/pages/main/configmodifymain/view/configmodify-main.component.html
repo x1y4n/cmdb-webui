@@ -116,7 +116,9 @@
           </div>
         </div>
         <!-- 报表推送主界面 -->
-        <configmodify-report></configmodify-report>
+        <configmodify-report *ngIf="configService.getListInfo()"></configmodify-report>
+        <!-- 报表推送编辑界面 -->
+        <configmodify-report-edit *ngIf="!configService.getListInfo()"></configmodify-report-edit>
       </div>
       <!--弹框展示row细节-->
       <ng-container class="hostserver-modal">

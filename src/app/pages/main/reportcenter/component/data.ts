@@ -57,7 +57,7 @@ export const echartsServerData = {
             textStyle: {
               //数值样式
               color: "#666",
-              fontSize: 14,
+              fontSize: 12,
             },
           },
         },
@@ -88,7 +88,7 @@ export const echartsAllServerData = {
   },
   xAxis: {
     type: "category",
-    data: ["卡园", "外高桥"],
+    data: ["1卡园", "外高桥","卡园", "外高桥","1卡园", "外高2桥","卡园", "外高桥","卡园", "外高桥","卡园", "外高桥","1卡园", "外高3桥","2卡园", "外高4桥","2卡园", "外高4桥","2卡园", "外高4桥",],
     axisTick: {
       alignWithLabel: true,
     },
@@ -112,7 +112,7 @@ export const echartsAllServerData = {
     {
       name: "库房",
       type: "bar",
-      barWidth: "15px",
+      barWidth: "50%",
       itemStyle: {
         normal: {
           color: "#5AB3FF",
@@ -122,17 +122,17 @@ export const echartsAllServerData = {
             textStyle: {
               //数值样式
               color: "#666",
-              fontSize: 14,
+              fontSize: 12,
             },
           },
         },
       },
-      data: ["221", "32"],
+      data: ["221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32"],
     },
     {
       name: "已上架",
       type: "bar",
-      barWidth: "15px",
+      barWidth: "50%",
       itemStyle: {
         normal: {
           color: "#34E399",
@@ -142,14 +142,27 @@ export const echartsAllServerData = {
             textStyle: {
               //数值样式
               color: "#666",
-              fontSize: 14,
+              fontSize: 12,
             },
           },
         },
       },
-      data: ["221", "22"],
+      data: ["221", "22","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32"],
     },
   ],
+  dataZoom: [{
+    type: 'slider',
+    show: true,
+    start: 0,
+    end: 50,
+    handleSize: 8
+  },
+  {
+    type: 'inside',
+    start: 0,
+    end: 50
+  }
+],
 };
 export const echartsHostData = {
   grid: {
@@ -210,7 +223,7 @@ export const echartsHostData = {
             textStyle: {
               //数值样式
               color: "#666",
-              fontSize: 14,
+              fontSize: 12,
             },
           },
         },
@@ -275,7 +288,7 @@ export const echartsAllHostData = {
             textStyle: {
               //数值样式
               color: "#666",
-              fontSize: 14,
+              fontSize: 12,
             },
           },
         },
@@ -295,7 +308,7 @@ export const echartsAllHostData = {
             textStyle: {
               //数值样式
               color: "#666",
-              fontSize: 14,
+              fontSize: 12,
             },
           },
         },
@@ -441,7 +454,15 @@ export const echartsLinuxVersionData = {
       name: "新增",
       type: "bar",
       barWidth: "15px",
-      itemStyle: { normal: { color: "#1A96FF" } },
+      itemStyle: { normal: { color: "#1A96FF",label: {
+        show: true, //开启显示
+        position: "right", //在上方显示
+        textStyle: {
+          //数值样式
+          color: "#666",
+          fontSize: 12,
+        },
+      }, } },
       data: [201, 220],
     },
   ],
@@ -487,7 +508,15 @@ export const echartsWindowsVersionData = {
       name: "新增",
       type: "bar",
       barWidth: "15px",
-      itemStyle: { normal: { color: "#34E399" } },
+      itemStyle: { normal: { color: "#34E399",label: {
+        show: true, //开启显示
+        position: "right", //在上方显示
+        textStyle: {
+          //数值样式
+          color: "#666",
+          fontSize: 12,
+        },
+      }, } },
       data: [201, 220],
     },
   ],

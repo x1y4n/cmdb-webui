@@ -7,19 +7,28 @@
           nz-input
           placeholder="请输入任务名称搜索"
           [(ngModel)]="taskKeyword"
-          (keyup.enter)="hostServerSearch()"
+          (keyup.enter)="taskSearch()"
         />
       </nz-input-group>
       <ng-template #suffixTemplate>
         <i class="anticon anticon-search"></i>
       </ng-template>
     </div>
-    <button nz-button nzType="primary">
+    <button nz-button nzType="primary" (click)="addTask()">
       <i class="anticon anticon-plus"></i>新建任务
     </button>
   </div>
   <div class="report-table">
-    <nz-table #nzTable [nzData]="displayData">
+    <nz-table
+      #nzTable
+      [nzData]="displayData"
+      nzShowSizeChanger
+      [nzShowTotal]="totalTemplate"
+      [nzTotal]="totalNum"
+      (nzPageIndexChange)="pageIndexChange()"
+      (nzPageSizeChange)="pageSizeChange()"
+    >
+    <!-- [(nzPageSize)]="currentPageSize" -->
       <thead (nzSortChange)="sortChange($event)" nzSingleSort>
         <tr>
           <th nzShowSort nzSortKey="任务名称">任务名称</th>
@@ -35,7 +44,14 @@
           <th nzShowSort nzSortKey="创建人">创建人</th>
           <th nzShowSort nzSortKey="创建时间">创建时间</th>
           <th nzShowSort nzSortKey="左后更新时间">左后更新时间</th>
-          <th nzShowSort nzSortKey="操作"  nzWidth="150px" style="text-align: center;">操作</th>
+          <th
+            nzShowSort
+            nzSortKey="操作"
+            nzWidth="150px"
+            style="text-align: center"
+          >
+            操作
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -45,7 +61,7 @@
           <td>{{ data.address }}</td>
           <td>{{ data.name }}</td>
           <td>{{ data.name }}</td>
-          <td style="text-align: center;" nzWidth="150px">
+          <td style="text-align: center" nzWidth="150px">
             <nz-tooltip nzTitle="查看">
               <img
                 nz-tooltip
@@ -68,6 +84,7 @@
                 class="btn-operat"
                 src="../../../../../assets/img/report-center/icon-edit.png"
                 alt=""
+                (click)="addTask()"
               />
             </nz-tooltip>
             <nz-tooltip nzTitle="删除">
@@ -78,15 +95,21 @@
                 src="../../../../../assets/img/report-center/icon-prohibit-delete.png"
                 alt=""
               />
-              <img
-                *ngIf="1 !== data.status"
-                nz-tooltip
-                class="btn-operat"
-                src="../../../../../assets/img/report-center/icon-delete.png"
-                alt=""
-              />
+              <nz-popconfirm
+                [nzTitle]="'Sure to delete?'"
+                (nzOnConfirm)="deleteRow(data.key)"
+              >
+                <img
+                  *ngIf="1 !== data.status"
+                  nz-tooltip
+                  nz-popconfirm
+                  class="btn-operat"
+                  src="../../../../../assets/img/report-center/icon-delete.png"
+                  alt=""
+                />
+              </nz-popconfirm>
             </nz-tooltip>
-            <nz-tooltip [nzTitle]="1 !== data.status? '启动': '停止'">
+            <nz-tooltip [nzTitle]="1 !== data.status ? '启动' : '停止'">
               <img
                 *ngIf="1 === data.status"
                 nz-tooltip
@@ -106,5 +129,8 @@
         </tr>
       </tbody>
     </nz-table>
+    <ng-template #totalTemplate>
+      {{ "共" + totalNum + "条" }}
+    </ng-template>
   </div>
 </div>

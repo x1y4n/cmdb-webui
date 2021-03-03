@@ -27,7 +27,15 @@
   </div>
   <div class="content-title overview clearfix">各维护组统计</div>
   <div class="group-table">
-    <nz-table #nzTable [nzData]="displayData">
+    <nz-table
+      #nzTable
+      [nzData]="displayData"
+      nzShowSizeChanger
+      [nzShowTotal]="totalTemplate"
+      [nzTotal]="totalNum"
+      (nzPageIndexChange)="pageIndexChange()"
+      (nzPageSizeChange)="pageSizeChange()"
+    >
       <thead (nzSortChange)="sortChange($event)" nzSingleSort>
         <tr>
           <th
@@ -60,12 +68,17 @@
         </tr>
       </tbody>
     </nz-table>
+    <ng-template #totalTemplate>
+      {{ "共" + totalNum + "条" }}
+    </ng-template>
   </div>
   <div class="overview-echarts">
     <div>
       <div class="echarts-container">
         <div class="content-title">主机状态占比</div>
-        <report-echarts [echartData]="echartsHostStatusRateData"></report-echarts>
+        <report-echarts
+          [echartData]="echartsHostStatusRateData"
+        ></report-echarts>
       </div>
       <div class="echarts-container">
         <div class="content-title">主机类型占比</div>
@@ -88,7 +101,15 @@
     </nz-tooltip>
   </div>
   <div class="group-table">
-    <nz-table #nzTable [nzData]="displayData">
+    <nz-table
+      #nzTable
+      [nzData]="displayData"
+      nzShowSizeChanger
+      [nzShowTotal]="totalTemplateServer"
+      [nzTotal]="totalNum"
+      (nzPageIndexChange)="pageIndexChange()"
+      (nzPageSizeChange)="pageSizeChange()"
+    >
       <thead (nzSortChange)="sortChange($event)" nzSingleSort>
         <tr>
           <th
@@ -110,9 +131,19 @@
           <td>{{ data.name }}</td>
           <td>{{ data.age }}</td>
           <td>{{ data.address }}</td>
-          <td><a href="javascript:void(0)" class="btn-primary-text" (click)="removeServer" >下架</a></td>
+          <td>
+            <a
+              href="javascript:void(0)"
+              class="btn-primary-text"
+              (click)="(removeServer)"
+              >下架</a
+            >
+          </td>
         </tr>
       </tbody>
     </nz-table>
+    <ng-template #totalTemplateServer>
+      {{ "共" + totalNum + "条" }}
+    </ng-template>
   </div>
 </div>

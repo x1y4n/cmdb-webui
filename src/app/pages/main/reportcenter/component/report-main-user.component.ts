@@ -54,6 +54,7 @@ export class ReportMainUserComponent implements OnInit {
     }
   ];
   displayData = [ ...this.data ];
+  totalNum: number = 100;
   infoEmptyRateTip = '信息空白率是指主机属性有没有值，属性包括名称/状态/是否为虚拟机/所属应用系统/部署环境/运维负责人/操作系统类型/操作系统版本/操作系统位数/CPU/物理CPU个数/总逻辑CPU核心数/内存/本地磁盘/本地磁盘详情信息/功能类型/主机序列号'
   poweroffUnremovedServerTips = '仅统计物理机'
 
@@ -83,6 +84,8 @@ export class ReportMainUserComponent implements OnInit {
     // }
     // this.search(this.searchNameList, this.searchAddressList);
   }
+  pageIndexChange() {}
+  pageSizeChange() {}
 
   // 下架服务器
   removeServer() {}

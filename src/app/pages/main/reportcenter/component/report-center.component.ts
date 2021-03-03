@@ -20,7 +20,7 @@ export class ReportCenterComponent implements OnInit {
   activeGroupIndex: number = 0;
   updateTime: string = '2020-01-29 16：30：32'
   adminGroup = ''  // 行政组id
-  isAdmin = 0
+  isAdmin = 1
 
   constructor(private sanitizer: DomSanitizer) {}
   ngOnInit() {
@@ -38,4 +38,6 @@ export class ReportCenterComponent implements OnInit {
   reportGroupChange(index: number) {
     this.activeGroupIndex = index
   }
+  // 导出页面未pdf
+  exportPdf() {}
 }

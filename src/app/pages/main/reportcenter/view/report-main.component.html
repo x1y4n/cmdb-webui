@@ -71,7 +71,15 @@
   </div>
   <div class="content-title overview clearfix">各行政组统计</div>
   <div class="group-table">
-    <nz-table #nzTable [nzData]="displayData">
+    <nz-table
+      #nzTable
+      [nzData]="displayData"
+      nzShowSizeChanger
+      [nzShowTotal]="totalTemplate"
+      [nzTotal]="totalNum"
+      (nzPageIndexChange)="pageIndexChange()"
+      (nzPageSizeChange)="pageSizeChange()"
+    >
       <thead (nzSortChange)="sortChange($event)" nzSingleSort>
         <tr>
           <th
@@ -113,5 +121,8 @@
         </tr>
       </tbody>
     </nz-table>
+    <ng-template #totalTemplate>
+      {{ "共" + totalNum + "条" }}
+    </ng-template>
   </div>
 </div>

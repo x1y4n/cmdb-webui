@@ -1,7 +1,9 @@
-import { Component, OnInit, ɵConsole } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
+import { Component, OnInit } from '@angular/core';
+import { Observable } from "rxjs";
 import { CmdbService } from '../../../../core/service/cmdb-service.service';
 import { registerLocaleData } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ConfigService } from '../config.service'
 import zh from '@angular/common/locales/zh';
 registerLocaleData(zh);
 import {
@@ -24,7 +26,9 @@ declare var layer: any;
   styleUrls: ['base-style.css', './style.css']
 })
 export class ConfigmodifyMainComponent implements OnInit {
-  constructor(private fb: FormBuilder, private CmdbService: CmdbService) { }
+  constructor(private fb: FormBuilder, private CmdbService: CmdbService, 
+    private route: ActivatedRoute, private router: Router, private configService: ConfigService ) { 
+    }
   isAutoDiscover: number = 1;
   validateForm: FormGroup;
   validateForm1: FormGroup;
@@ -138,10 +142,12 @@ export class ConfigmodifyMainComponent implements OnInit {
   }
   toggleMenu(val: number) {
     this.isAutoDiscover = val
-    if (!val) {
-      this.getNoticeSetting()
-    } else {
+    this.configService.setListInfo(true)
+    // this.configService.changemessage('Message from child 1.');
+    if (1 === val) {
       this.initAutoForm()
+    } else if(2 === val){
+      this.getNoticeSetting()
     }
   }
   // 初始化自动发现界面
