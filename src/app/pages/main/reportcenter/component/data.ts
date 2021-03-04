@@ -41,6 +41,7 @@ export const echartsServerData = {
       label: {
         position: "top",
         show: true,
+        distance: -10,
       },
       //配置样式
       itemStyle: {
@@ -54,6 +55,7 @@ export const echartsServerData = {
           label: {
             show: true, //开启显示
             position: "top", //在上方显示
+            distance: -10,
             textStyle: {
               //数值样式
               color: "#666",
@@ -68,6 +70,7 @@ export const echartsServerData = {
 export const echartsAllServerData = {
   tooltip: {
     trigger: "axis",
+    // trigger: 'item',
     backgroundColor: "rgba(255,255,255,0.7)",
     textStyle: {
       color: "#666",
@@ -77,7 +80,7 @@ export const echartsAllServerData = {
   grid: {
     left: "16px",
     right: "3%",
-    top: "32px",
+    top: "45px",
     bottom: "3%",
     containLabel: true,
   },
@@ -85,10 +88,17 @@ export const echartsAllServerData = {
     x: "right",
     y: "top",
     data: ["库房", "已上架"],
+    itemGap: 5
   },
   xAxis: {
     type: "category",
-    data: ["1卡园", "外高桥","卡园", "外高桥","1卡园", "外高2桥","卡园", "外高桥","卡园", "外高桥","卡园", "外高桥","1卡园", "外高3桥","2卡园", "外高4桥","2卡园", "外高4桥","2卡园", "外高4桥",],
+    data: [
+      "1卡园",
+      "外高桥",
+      "卡园",
+      "外高桥",
+      "1卡园",
+    ],
     axisTick: {
       alignWithLabel: true,
     },
@@ -108,17 +118,43 @@ export const echartsAllServerData = {
       show: false,
     },
   },
+  dataZoom: [
+    {
+      type: "slider",
+      show: true,
+      start: 94,
+      end: 100,
+      handleSize: 8,
+    },
+    {
+      type: "inside",
+      start: 94,
+      end: 100,
+    },
+    {
+      type: "slider",
+      show: true,
+      yAxisIndex: 0,
+      filterMode: "empty",
+      width: 12,
+      height: "70%",
+      handleSize: 8,
+      showDataShadow: false,
+      left: "93%",
+    },
+  ],
   series: [
     {
       name: "库房",
       type: "bar",
-      barWidth: "50%",
+      barWidth: 20,
       itemStyle: {
         normal: {
           color: "#5AB3FF",
           label: {
             show: true, //开启显示
             position: "top", //在上方显示
+            distance: -10,
             textStyle: {
               //数值样式
               color: "#666",
@@ -127,18 +163,25 @@ export const echartsAllServerData = {
           },
         },
       },
-      data: ["221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32"],
+      data: [
+        "221",
+        "32",
+        "800",
+        "32",
+        "221",
+      ],
     },
     {
       name: "已上架",
       type: "bar",
-      barWidth: "50%",
+      barWidth: 20,
       itemStyle: {
         normal: {
           color: "#34E399",
           label: {
             show: true, //开启显示
-            position: "top", //在上方显示
+            position: 'top', //在上方显示
+            distance: -10,
             textStyle: {
               //数值样式
               color: "#666",
@@ -147,22 +190,15 @@ export const echartsAllServerData = {
           },
         },
       },
-      data: ["221", "22","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32","221", "32"],
+      data: [
+        "11",
+        "32",
+        "1200",
+        "33",
+        "800",
+      ],
     },
   ],
-  dataZoom: [{
-    type: 'slider',
-    show: true,
-    start: 0,
-    end: 50,
-    handleSize: 8
-  },
-  {
-    type: 'inside',
-    start: 0,
-    end: 50
-  }
-],
 };
 export const echartsHostData = {
   grid: {
@@ -207,6 +243,7 @@ export const echartsHostData = {
       label: {
         position: "top",
         show: true,
+        distance: -10,
       },
       //配置样式
       itemStyle: {
@@ -220,6 +257,7 @@ export const echartsHostData = {
           label: {
             show: true, //开启显示
             position: "top", //在上方显示
+            distance: -10,
             textStyle: {
               //数值样式
               color: "#666",
@@ -243,7 +281,7 @@ export const echartsAllHostData = {
   grid: {
     left: "16px",
     right: "3%",
-    top: "32px",
+    top: "45px",
     bottom: "3%",
     containLabel: true,
   },
@@ -278,13 +316,14 @@ export const echartsAllHostData = {
     {
       name: "库房",
       type: "bar",
-      barWidth: "15px",
+      barWidth: 20,
       itemStyle: {
         normal: {
           color: "#5AB3FF",
           label: {
             show: true, //开启显示
             position: "top", //在上方显示
+            distance: -10,
             textStyle: {
               //数值样式
               color: "#666",
@@ -298,13 +337,14 @@ export const echartsAllHostData = {
     {
       name: "已上架",
       type: "bar",
-      barWidth: "15px",
+      barWidth: 20,
       itemStyle: {
         normal: {
           color: "#34E399",
           label: {
             show: true, //开启显示
             position: "top", //在上方显示
+            distance: -10,
             textStyle: {
               //数值样式
               color: "#666",
@@ -454,15 +494,22 @@ export const echartsLinuxVersionData = {
       name: "新增",
       type: "bar",
       barWidth: "15px",
-      itemStyle: { normal: { color: "#1A96FF",label: {
-        show: true, //开启显示
-        position: "right", //在上方显示
-        textStyle: {
-          //数值样式
-          color: "#666",
-          fontSize: 12,
+      itemStyle: {
+        normal: {
+          color: "#1A96FF",
+          label: {
+            show: true, //开启显示
+            position: "right", //在上方显示
+            distance: 0,
+            offset: -20,
+            textStyle: {
+              //数值样式
+              color: "#666",
+              fontSize: 12,
+            },
+          },
         },
-      }, } },
+      },
       data: [201, 220],
     },
   ],
@@ -508,15 +555,21 @@ export const echartsWindowsVersionData = {
       name: "新增",
       type: "bar",
       barWidth: "15px",
-      itemStyle: { normal: { color: "#34E399",label: {
-        show: true, //开启显示
-        position: "right", //在上方显示
-        textStyle: {
-          //数值样式
-          color: "#666",
-          fontSize: 12,
+      itemStyle: {
+        normal: {
+          color: "#34E399",
+          label: {
+            show: true, //开启显示
+            position: "right", //在上方显示
+            distance: 0,
+            textStyle: {
+              //数值样式
+              color: "#666",
+              fontSize: 12,
+            },
+          },
         },
-      }, } },
+      },
       data: [201, 220],
     },
   ],
@@ -560,7 +613,7 @@ export const echartsHostStatusRateData = {
           value: 30,
           name: "已关机",
           itemStyle: { normal: { color: "#F9695B" } },
-        }
+        },
       ],
     },
   ],

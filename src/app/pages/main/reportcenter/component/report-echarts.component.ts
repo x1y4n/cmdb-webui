@@ -28,6 +28,7 @@ export class ReportEchartsComponent implements OnInit {
       .debounceTime(100) // 以免频繁处理
       .subscribe((event) => {
         // 这里处理页面变化时的操作
+        this.resizeEchart()
         this.pageHeight = document.documentElement.clientHeight - 110;
         // console.log(this.pageHeight);
       });

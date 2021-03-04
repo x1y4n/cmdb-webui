@@ -73,6 +73,7 @@
   <div class="group-table">
     <nz-table
       #nzTable
+      [nzScroll]="{ x: '980px'}"
       [nzData]="displayData"
       nzShowSizeChanger
       [nzShowTotal]="totalTemplate"
@@ -86,22 +87,25 @@
             nzShowSort
             nzSortKey="行政组"
             nzShowFilter
+            nzWidth="120px"
             [nzFilters]="filterGroupArray"
             (nzFilterChange)="filterGroupChange($event)"
           >
             行政组
           </th>
-          <th nzShowSort nzSortKey="服务器总数">服务器总数</th>
-          <th nzShowSort nzSortKey="主机总数">主机总数</th>
-          <th nzShowSort nzSortKey="云化比率">云化比率</th>
-          <th nzShowSort nzSortKey="自动发现覆盖率">自动发现覆盖率</th>
-          <th nzShowSort nzSortKey="信息空白率">
+          <th nzShowSort nzWidth="120px" nzSortKey="服务器总数">服务器总数</th>
+          <th nzShowSort nzWidth="100px" nzSortKey="主机总数">主机总数</th>
+          <th nzShowSort nzWidth="100px" nzSortKey="云化比率">云化比率</th>
+          <th nzShowSort nzWidth="145px" nzSortKey="自动发现覆盖率">
+            自动发现覆盖率
+          </th>
+          <th nzShowSort nzWidth="135px" nzSortKey="信息空白率">
             信息空白率
             <nz-tooltip [nzTitle]="infoEmptyRateTip">
               <i nz-tooltip class="anticon anticon-question-circle-o"></i>
             </nz-tooltip>
           </th>
-          <th>
+          <th nzShowSort nzWidth="180px">
             已关机未下架服务器
             <nz-tooltip [nzTitle]="poweroffUnremovedServerTips">
               <i nz-tooltip class="anticon anticon-question-circle-o"></i>
@@ -111,13 +115,13 @@
       </thead>
       <tbody>
         <tr *ngFor="let data of nzTable.data">
-          <td>{{ data.name }}</td>
-          <td>{{ data.age }}</td>
-          <td>{{ data.address }}</td>
-          <td>{{ data.name }}</td>
-          <td>{{ data.age }}</td>
-          <td>{{ data.address }}</td>
-          <td>{{ data.address }}</td>
+          <td [title]="data['name']">{{ data.name }}</td>
+          <td [title]="data['name']">{{ data.age }}</td>
+          <td [title]="data['name']">{{ data.address }}</td>
+          <td [title]="data['name']">{{ data.name }}</td>
+          <td [title]="data['name']">{{ data.age }}</td>
+          <td [title]="data['name']">{{ data.address }}</td>
+          <td [title]="data['name']">{{ data.address }}</td>
         </tr>
       </tbody>
     </nz-table>

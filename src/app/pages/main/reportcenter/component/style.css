@@ -50,6 +50,7 @@ ul {
 .module-top img {
   vertical-align: middle;
   padding-left: 16px;
+  cursor: pointer;
 }
 .clearfix::before {
   visibility: hidden;

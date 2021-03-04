@@ -39,5 +39,7 @@ export class ReportCenterComponent implements OnInit {
     this.activeGroupIndex = index
   }
   // 导出页面未pdf
-  exportPdf() {}
+  exportPdf() {
+    console.log('export')
+  }
 }

@@ -94,6 +94,7 @@
   font-weight: bold;
   color: #666666;
   line-height: 40px;
+  text-align: center;
 }
 .group-table td {
   padding:0 10px;
@@ -103,4 +104,15 @@
   font-weight: 400;
   color: #333333;
   line-height: 40px;
+}
+
+td {
+  min-width: 50px;
+  max-width: 110px;
+  text-align: center;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
 }
