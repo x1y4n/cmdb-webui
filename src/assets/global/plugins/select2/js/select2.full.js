@@ -315,7 +315,7 @@ var requirejs, require, define;
             //Pull out the defined dependencies and pass the ordered
             //values to the callback.
             //Default to [require, exports, module] if no deps
-            deps = !deps.length && callback.length ? ['require', 'exports', 'module'] : deps;
+            deps = !deps.length && callback && callback.length ? ['require', 'exports', 'module'] : deps;
             for (i = 0; i < deps.length; i += 1) {
                 map = makeMap(deps[i], relName);
                 depName = map.f;
@@ -6387,13 +6387,12 @@ S2.define('jquery.select2',[
           var instance = $(this).data('select2');
 
           if (instance == null && window.console && console.error) {
-            console.error(
+           return console.error(
               'The select2(\'' + options + '\') method was called on an ' +
               'element that is not using Select2.'
             );
           }
-
-          ret = instance[options].apply(instance, args);
+          if(instance) ret =  instance[options].apply(instance, args);
         });
 
         // Check if we should be returning `this`

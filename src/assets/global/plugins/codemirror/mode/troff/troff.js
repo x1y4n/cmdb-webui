@@ -56,7 +56,7 @@ CodeMirror.defineMode('troff', function() {
         stream.skipToEnd();
         return 'quote';
       }
-      if ((stream.match(/[A-Z]/) && stream.match(/[A-Z]/)) || (stream.match(/[a-z]/) && stream.match(/[a-z]/))) {
+      if (stream.match(/[A-Z]/) || stream.match(/[a-z]/)) {
         return 'attribute';
       }
     }

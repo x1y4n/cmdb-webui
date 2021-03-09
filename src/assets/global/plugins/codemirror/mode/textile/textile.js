@@ -362,7 +362,8 @@
     },
 
     layoutLength: function(stream, state) {
-      if (stream.eat(".") && stream.eat("."))
+      if (stream.eat("."))
+      // if (stream.eat(".") && stream.eat("."))
         state.spanningLayout = true;
 
       state.mode = Modes.text;

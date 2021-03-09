@@ -707,7 +707,8 @@ var setParameters = function setParameters(params) {
       }
     }();
 
-    if ((typeof _ret === 'undefined' ? 'undefined' : _typeof(_ret)) === "object") return _ret.v;
+    if ((typeof _ret === 'undefined' ? undefined : _typeof(_ret)) === "object") return _ret.v;
+    // if ((typeof _ret === 'undefined' ? 'undefined' : _typeof(_ret)) === "object") return _ret.v;
   }
 
   /*
@@ -957,7 +958,8 @@ exports.default = sweetAlert = _swal = function swal() {
 
   var params = (0, _utils.extend)({}, _defaultParams2.default);
 
-  switch (typeof customizations === 'undefined' ? 'undefined' : _typeof(customizations)) {
+  switch (typeof customizations === 'undefined' ? undefined : _typeof(customizations)) {
+  // switch (typeof customizations === 'undefined' ? 'undefined' : _typeof(customizations)) {
 
     // Ex: swal("Hello", "Just testing", "info");
     case 'string':
@@ -1053,7 +1055,8 @@ sweetAlert.setDefaults = _swal.setDefaults = function (userParams) {
   if (!userParams) {
     throw new Error('userParams is required');
   }
-  if ((typeof userParams === 'undefined' ? 'undefined' : _typeof(userParams)) !== 'object') {
+  if ((typeof userParams === 'undefined' ? undefined : _typeof(userParams)) !== 'object') {
+  // if ((typeof userParams === 'undefined' ? 'undefined' : _typeof(userParams)) !== 'object') {
     throw new Error('userParams has to be a object');
   }
 

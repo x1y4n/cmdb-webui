@@ -58,7 +58,7 @@ html {
     scrollbar-face-color: #bfbfbf;
     /*滚动条颜色*/
     scrollbar-highlight-color: #000;
-    scrollbar-3dlight-color: #000;
+    /* scrollbar-3dlight-color: #000; */
     scrollbar-darkshadow-color: #000;
     scrollbar-Shadow-color: #adadad;
     /*滑块边色*/
