@@ -516,6 +516,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     }
                 })
             }
+            return true
         })
     }
 
@@ -832,9 +833,27 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     //切换tab
     showOrNot(state: number) {
         let that = this;
-        state == 1 ? this.showDatas() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : state == 3 ? (this.curPage = 1, setTimeout(() => {
-            that.pageComponent.currPage = 1
-        }, 100), this.showDatas(), this.showData(), this.getmoduleInstance()) : (this.showFloatTip = null, this.showOption = false, this.showReference = false)
+        // state == 1 ? this.showDatas() : state == 2 ? (this.getModuleRale(), this.cancelMouRela()) : state == 3 ? (this.curPage = 1, setTimeout(() => {
+        //     that.pageComponent.currPage = 1
+        // }, 100), this.showDatas(), this.showData(), this.getmoduleInstance()) : (this.showFloatTip = null, this.showOption = false, this.showReference = false)
+        if(state == 1) {
+          this.showDatas()
+        } else if (state == 2) {
+          this.getModuleRale()
+          this.cancelMouRela()
+        } else if ( state == 3) {
+          this.curPage = 1
+          setTimeout(() => {
+              that.pageComponent.currPage = 1
+          }, 100)
+          this.showDatas()
+          this.showData()
+          this.getmoduleInstance()
+        } else {
+          this.showFloatTip = null
+          this.showOption = false
+          this.showReference = false
+        }
         this.show = state
         this.upFile1 = false
         this.upFile2 = false
@@ -3062,7 +3081,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             }
                             this.selTableInfo[arr['ralationshipID']] = newArr
                             if (newArr.length > 0) {
-                                let param2 = curThis.getAttrData(arr['ralationshipModuleID'], arr.ralationshipID)
+                                curThis.getAttrData(arr['ralationshipModuleID'], arr.ralationshipID)
                             }
                         }
                     }
@@ -3366,7 +3385,7 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                             }
                             this.selTableInfo[arr['ralationshipID']] = newArr
                             if (newArr.length > 0) {
-                                let param2 = curThis.getAttrData(arr['ralationshipModuleID'], arr.ralationshipID)
+                                curThis.getAttrData(arr['ralationshipModuleID'], arr.ralationshipID)
                             }
                         }
                     }

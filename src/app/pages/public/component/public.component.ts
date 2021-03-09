@@ -686,13 +686,16 @@ export class PublicComponent implements OnInit {
           that.getAttrGroup();
           //把结果保存
           that.saveAllResult[that.ind]["insAttrData"] = that.insAttrData;
-          that.saveAllResult[that.ind]["attrData"] = that.getAttrData(
+          // that.saveAllResult[that.ind]["attrData"] = that.getAttrData(
+          that.getAttrData(
             row.moduleID
           );
-          that.saveAllResult[that.ind]["allRelaGroup"] = that.getAllRelaGroup(
+          // that.saveAllResult[that.ind]["allRelaGroup"] = that.getAllRelaGroup(
+          that.getAllRelaGroup(
             row.moduleID
           );
-          that.saveAllResult[that.ind]["timelineData"] = that.getTimeLineData(
+          // that.saveAllResult[that.ind]["timelineData"] = that.getTimeLineData(
+          that.getTimeLineData(
             row.moduleID,
             row.ID
           );

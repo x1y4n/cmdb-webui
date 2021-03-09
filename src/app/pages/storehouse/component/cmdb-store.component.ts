@@ -514,10 +514,14 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
                 this.getAttrGroup();
                 //把结果保存
                 this.saveAllResult[this.ind]['insAttrData'] = this.insAttrData;
-                this.saveAllResult[this.ind]['attrData'] = this.getAttrData(this.tabInfos);
-                this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos);
-                this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
-                this.saveAllResult[this.ind]['timelineDatas'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
+                // this.saveAllResult[this.ind]['attrData'] = this.getAttrData(this.tabInfos);
+                // this.saveAllResult[this.ind]['allRelaGroup'] = this.getAllRelaGroup(this.tabInfos);
+                // this.saveAllResult[this.ind]['timelineData'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
+                // this.saveAllResult[this.ind]['timelineDatas'] = this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
+                this.getAttrData(this.tabInfos);
+                this.getAllRelaGroup(this.tabInfos);
+                this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
+                this.getTimeLineData(this.tabInfos, row.ModuleInstanceID);
                 this.saveName.push(this.selRowName);
                 setTimeout(() => {
                     this.showLayer(row);
