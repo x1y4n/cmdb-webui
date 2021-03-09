@@ -799,15 +799,15 @@ demo.Util = {
         var count = elements.length;
         var lastItem = elements[count - 1];
         var gap;
-        if (isEvenGap) {
+        // if (isEvenGap) {
             var realSize = 0;
             elements.forEach(function (item, index, array) {
                 realSize += isHorizontal ? item.getWidth() : item.getHeight();
             });
             gap = ((isHorizontal ? bounds.width : bounds.height) - realSize) / (count - 1);
-        } else {
-            gap = (isHorizontal ? (bounds.width - lastItem.getWidth()) : (bounds.height - lastItem.getHeight())) / (count - 1);
-        }
+        // } else {
+        //     gap = (isHorizontal ? (bounds.width - lastItem.getWidth()) : (bounds.height - lastItem.getHeight())) / (count - 1);
+        // }
         var currentLocation = isHorizontal ? bounds.x : bounds.y;
 
         elements.forEach(function (node, index, array) {
