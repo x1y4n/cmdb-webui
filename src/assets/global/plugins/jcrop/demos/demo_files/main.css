@@ -110,7 +110,7 @@ textarea {
   clear: both;
 }
 .hide-text {
-  font: 0/0 a;
+  font: 0/0 a, sans-serif;
   color: transparent;
   text-shadow: none;
   background-color: transparent;
@@ -2507,7 +2507,6 @@ button.close {
   margin-bottom: 0;
   font-size: 14px;
   line-height: 20px;
-  *line-height: 20px;
   text-align: center;
   vertical-align: middle;
   cursor: pointer;
@@ -4183,7 +4182,6 @@ input[type="submit"].btn.btn-mini {
   margin: -250px 0 0 -280px;
   background-color: #ffffff;
   border: 1px solid #999;
-  border: 1px solid rgba(0, 0, 0, 0.3);
   *border: 1px solid #999;
   /* IE6-7 */
 

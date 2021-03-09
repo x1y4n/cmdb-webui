@@ -516,8 +516,8 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
                     }
                 })
             }
-            return true
-        })
+          })
+        return true;
     }
 
     judgeIsarray(temp:any){
