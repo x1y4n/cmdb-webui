@@ -18,7 +18,7 @@
   clear: both;
 }
 .hide-text {
-  font: 0/0 a;
+  font: 0/0 a,  sans-serif;
   color: transparent;
   text-shadow: none;
   background-color: transparent;
