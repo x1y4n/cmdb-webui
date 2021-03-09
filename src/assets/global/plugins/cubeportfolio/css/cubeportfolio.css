@@ -3582,7 +3582,7 @@
 
 .cbp-search-icon:after {
   content: '\f002';
-  font-family: 'FontAwesome';
+  font-family: 'FontAwesome', sans-serif;
   font-size: 14px;
   color: #797979;
   line-height: 36px;
