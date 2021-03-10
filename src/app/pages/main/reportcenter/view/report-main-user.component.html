@@ -33,6 +33,7 @@
       nzShowSizeChanger
       [nzShowTotal]="totalTemplate"
       [nzTotal]="totalNum"
+      [nzPageSize]="groupPageSize"
       (nzPageIndexChange)="pageIndexChange()"
       (nzPageSizeChange)="pageSizeChange()"
     >
@@ -44,13 +45,14 @@
             nzShowFilter
             [nzFilters]="filterGroupArray"
             (nzFilterChange)="filterGroupChange($event)"
+            id=""
           >
             维护组
           </th>
-          <th nzShowSort nzSortKey="主机总数">主机总数</th>
-          <th nzShowSort nzSortKey="云化比率">云化比率</th>
-          <th nzShowSort nzSortKey="自动发现覆盖率">自动发现覆盖率</th>
-          <th nzShowSort nzSortKey="信息空白率">
+          <th nzShowSort nzSortKey="主机总数" id="">主机总数</th>
+          <th nzShowSort nzSortKey="云化比率" id="">云化比率</th>
+          <th nzShowSort nzSortKey="自动发现覆盖率" id="">自动发现覆盖率</th>
+          <th nzShowSort nzSortKey="信息空白率" id="">
             信息空白率
             <nz-tooltip [nzTitle]="infoEmptyRateTip">
               <i nz-tooltip class="anticon anticon-question-circle-o"></i>
@@ -59,8 +61,15 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of nzTable.data">
-          <td>{{ data.name }}</td>
+        <tr *ngFor="let data of nzTable.data" (dblclick)="toGroupDetail(data)">
+          <td>
+            <a
+            href="javascript:void(0)"
+            class="btn-primary-text"
+            (click)="toGroupDetail(data)"
+            >{{data.name}}</a
+          >
+          </td>
           <td>{{ data.age }}</td>
           <td>{{ data.address }}</td>
           <td>{{ data.name }}</td>
@@ -71,6 +80,9 @@
     <ng-template #totalTemplate>
       {{ "共" + totalNum + "条" }}
     </ng-template>
+  </div>
+  <div class="content-title overview">
+    {{currentGroupName}}详情
   </div>
   <div class="overview-echarts">
     <div>
@@ -105,6 +117,7 @@
       #nzTable
       [nzData]="displayData"
       nzShowSizeChanger
+      [nzPageSize]="serverPageSize"
       [nzShowTotal]="totalTemplateServer"
       [nzTotal]="totalNum"
       (nzPageIndexChange)="pageIndexChange()"
@@ -118,12 +131,13 @@
             nzShowFilter
             [nzFilters]="filterGroupArray"
             (nzFilterChange)="filterGroupChange($event)"
+            id=""
           >
             标签名称
           </th>
-          <th nzShowSort nzSortKey="IP">IP</th>
-          <th nzShowSort nzSortKey="序列号">序列号</th>
-          <th>操作</th>
+          <th nzShowSort nzSortKey="IP" id="">IP</th>
+          <th nzShowSort nzSortKey="序列号" id="">序列号</th>
+          <th id="">操作</th>
         </tr>
       </thead>
       <tbody>

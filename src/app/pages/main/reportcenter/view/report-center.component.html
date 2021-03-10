@@ -42,8 +42,8 @@
           />
         </div>
       </div>
-      <report-main *ngIf='1===isAdmin'></report-main>
-      <report-main-user *ngIf='0===isAdmin'></report-main-user>
+      <report-main [pageSize]='pageSize' *ngIf='1===isAdmin'></report-main>
+      <report-main-user [groupPageSize]='pageSize' [serverPageSize]='pageSize' *ngIf='0===isAdmin'></report-main-user>
     </div>
   </div>
 </div>

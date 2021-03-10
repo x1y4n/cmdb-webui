@@ -88,17 +88,11 @@ export const echartsAllServerData = {
     x: "right",
     y: "top",
     data: ["库房", "已上架"],
-    itemGap: 5
+    itemGap: 5,
   },
   xAxis: {
     type: "category",
-    data: [
-      "1卡园",
-      "外高桥",
-      "卡园",
-      "外高桥",
-      "1卡园",
-    ],
+    data: ["1卡园", "外高桥", "卡园", "外高桥", "1卡园"],
     axisTick: {
       alignWithLabel: true,
     },
@@ -163,13 +157,7 @@ export const echartsAllServerData = {
           },
         },
       },
-      data: [
-        "221",
-        "32",
-        "800",
-        "32",
-        "221",
-      ],
+      data: ["221", "32", "800", "32", "221"],
     },
     {
       name: "已上架",
@@ -180,7 +168,7 @@ export const echartsAllServerData = {
           color: "#34E399",
           label: {
             show: true, //开启显示
-            position: 'top', //在上方显示
+            position: "top", //在上方显示
             distance: -10,
             textStyle: {
               //数值样式
@@ -190,13 +178,7 @@ export const echartsAllServerData = {
           },
         },
       },
-      data: [
-        "11",
-        "32",
-        "1200",
-        "33",
-        "800",
-      ],
+      data: ["11", "32", "1200", "33", "800"],
     },
   ],
 };
@@ -491,7 +473,7 @@ export const echartsLinuxVersionData = {
   },
   series: [
     {
-      name: "新增",
+      name: "主机OS版本统计Top5-Linux",
       type: "bar",
       barWidth: "15px",
       itemStyle: {
@@ -499,9 +481,9 @@ export const echartsLinuxVersionData = {
           color: "#1A96FF",
           label: {
             show: true, //开启显示
-            position: "right", //在上方显示
+            position: "right", //在右方显示
             distance: 0,
-            offset: -20,
+            offset: 'middle',
             textStyle: {
               //数值样式
               color: "#666",
@@ -552,15 +534,17 @@ export const echartsWindowsVersionData = {
   },
   series: [
     {
-      name: "新增",
+      name: "主机OS版本统计Top5-Windows",
       type: "bar",
       barWidth: "15px",
+      stack: 'chart',
+      z: 3,
       itemStyle: {
         normal: {
           color: "#34E399",
           label: {
             show: true, //开启显示
-            position: "right", //在上方显示
+            position: "right", //在右方显示
             distance: 0,
             textStyle: {
               //数值样式

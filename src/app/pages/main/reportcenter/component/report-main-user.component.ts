@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, Input } from "@angular/core";
 import { Observable } from "rxjs/Observable";
 import { DomSanitizer } from "@angular/platform-browser";
 import {
@@ -57,6 +57,9 @@ export class ReportMainUserComponent implements OnInit {
   totalNum: number = 100;
   infoEmptyRateTip = '信息空白率是指主机属性有没有值，属性包括名称/状态/是否为虚拟机/所属应用系统/部署环境/运维负责人/操作系统类型/操作系统版本/操作系统位数/CPU/物理CPU个数/总逻辑CPU核心数/内存/本地磁盘/本地磁盘详情信息/功能类型/主机序列号'
   poweroffUnremovedServerTips = '仅统计物理机'
+  @Input() groupPageSize: number = 10
+  @Input() serverPageSize: number = 10
+  currentGroupName: string= ''
 
   constructor(private sanitizer: DomSanitizer) {}
   ngOnInit() {
@@ -86,6 +89,11 @@ export class ReportMainUserComponent implements OnInit {
   }
   pageIndexChange() {}
   pageSizeChange() {}
+  // 查看当前维护组详情
+  toGroupDetail(row: any) {
+    console.log(row)
+    this.currentGroupName = row.name
+  }
 
   // 下架服务器
   removeServer() {}

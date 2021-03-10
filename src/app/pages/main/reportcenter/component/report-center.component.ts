@@ -16,11 +16,13 @@ export class ReportCenterComponent implements OnInit {
   reportList: Array<any> = [
     {title: '服务器主机统计(全部)'},
     {title: '服务器主机统计（各行政组）'},
+    {title: '服务器主机统计（各行政组）'},
   ];
   activeGroupIndex: number = 0;
   updateTime: string = '2020-01-29 16：30：32'
   adminGroup = ''  // 行政组id
-  isAdmin = 1
+  isAdmin = 0
+  pageSize: number = 10
 
   constructor(private sanitizer: DomSanitizer) {}
   ngOnInit() {
@@ -40,6 +42,7 @@ export class ReportCenterComponent implements OnInit {
   }
   // 导出页面未pdf
   exportPdf() {
+    this.pageSize = 50
     console.log('export')
   }
 }
