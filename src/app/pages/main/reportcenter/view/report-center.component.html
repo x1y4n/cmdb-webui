@@ -7,30 +7,33 @@
     <div class="module-aside">
       <ul>
         <li
-          *ngFor="let reportItem of reportList; let index = index"
+          *ngFor="let reportItem of ReportViewData; let index = index"
           [class]="
             index === activeGroupIndex ? 'report-list active' : 'report-list'
           "
-          (click)="reportGroupChange(index)"
+          (click)="reportGroupChange(index, reportItem)"
         >
-          {{ reportItem.title }}
+          {{ reportItem.name }}
         </li>
       </ul>
     </div>
-    <div class="module-layout">
+    <div class="module-layout" *ngIf="!reportDetail">
       <div class="module-top">
         <div>
           <nz-select
-            *ngIf='1 === activeGroupIndex'
-            style="width: 200px;"
+            *ngIf="'serverHostGroup' === reportType"
+            style="width: 200px"
             nzShowSearch
             nzAllowClear
             nzPlaceHolder="Select a person"
-            [(ngModel)]="adminGroup"
+            [(ngModel)]="adminGroupId"
+            ngModelChange="adminGroupChange()"
           >
-            <nz-option nzLabel="Jack" nzValue="jack"></nz-option>
-            <nz-option nzLabel="Lucy" nzValue="lucy"></nz-option>
-            <nz-option nzLabel="Tom" nzValue="tom"></nz-option>
+            <nz-option
+              *ngFor="let groupItem of adminGroupList"
+              [nzLabel]="groupItem['名称']"
+              [nzValue]="groupItem['ID']"
+            ></nz-option>
           </nz-select>
         </div>
         <div>
@@ -42,8 +45,27 @@
           />
         </div>
       </div>
-      <report-main [pageSize]='pageSize' *ngIf='1===isAdmin'></report-main>
-      <report-main-user [groupPageSize]='pageSize' [serverPageSize]='pageSize' *ngIf='0===isAdmin'></report-main-user>
+      <report-main
+        [pageSize]="pageSize"
+        *ngIf="
+          'serverHostAll' === reportType || 'serverHostGroup' === reportType
+        "
+        #reportMain
+      ></report-main>
+      <report-main-user
+        [groupPageSize]="pageSize"
+        [serverPageSize]="pageSize"
+        *ngIf="'serverHostUser' === reportType"
+        #reportMainUser
+      ></report-main-user>
+    </div>
+    <div class="module-detail" *ngIf="reportDetail">
+      <div style="overflow: hidden; height: 100%; background: #fff">
+        <reportCenter-tableView
+          [type]="reportType"
+          (back)="getBack($event)"
+        ></reportCenter-tableView>
+      </div>
     </div>
   </div>
 </div>
