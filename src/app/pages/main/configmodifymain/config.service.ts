@@ -10,8 +10,9 @@ import { BehaviorSubject, Observable  } from 'rxjs';
 @Injectable()
 
 export class ConfigService {
-  taskData: Object = {};
+  taskId: any = '';
   isListSubject = new BehaviorSubject<boolean>(true);
+  operationType: any = 0
 
   constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
 
@@ -21,15 +22,15 @@ export class ConfigService {
     this.isListSubject.next(data);
   }
   //任务列表点进去
-  setTaskInfo(data: any) {
-    this.taskData = data
+  setTaskId(data: any) {
+    this.taskId = data
   }
-  // setListInfo(data: any) {
-  //   this.isList = data
-  //   console.log(data)
-  // }
-  getTaskInfo() {
-      return this.taskData
+  // 设置操作类型
+  setOperationType(data: any) {
+    this.operationType = data
+  }
+  getTaskId() {
+      return this.taskId
   }
   getListInfo() : Observable<boolean>  {
     let list
@@ -37,5 +38,8 @@ export class ConfigService {
       list = this.isListSubject.value
     })
     return list
+  }
+  getOperationType() {
+    return this.operationType
   }
 }

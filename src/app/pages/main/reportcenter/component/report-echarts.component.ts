@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, AfterViewInit } from "@angular/core";
+import { Component, Input, OnInit, AfterViewInit, OnChanges, SimpleChanges } from "@angular/core";
 import { Observable } from "rxjs/Observable";
 import { DomSanitizer } from "@angular/platform-browser";
 import {NgxEchartsModule} from 'ngx-echarts'
@@ -12,7 +12,7 @@ declare var echarts: any;
   selector: "report-echarts",
   templateUrl: "./../view/report-echarts.component.html",
 })
-export class ReportEchartsComponent implements OnInit {
+export class ReportEchartsComponent implements OnChanges, OnInit {
   pageHeight: number;
   id: string;
   echarts: any;
@@ -20,6 +20,11 @@ export class ReportEchartsComponent implements OnInit {
   @Input() echartData: any = {};
   
   constructor(private sanitizer: DomSanitizer) {}
+  ngOnChanges(changes: SimpleChanges) {
+    setTimeout(() => {
+      this.initEchart()
+    }, 300);
+  }
   ngOnInit() {
     this.pageHeight = document.documentElement.clientHeight - 110;
     this.id = this.getGuid()

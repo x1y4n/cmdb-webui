@@ -14,7 +14,7 @@
         <i class="anticon anticon-search"></i>
       </ng-template>
     </div>
-    <button nz-button nzType="primary" (click)="addTask()">
+    <button nz-button nzType="primary" (click)="addOrEditTask(null, 1)">
       <i class="anticon anticon-plus"></i>新建任务
     </button>
   </div>
@@ -24,28 +24,31 @@
       [nzData]="displayData"
       nzShowSizeChanger
       [nzShowTotal]="totalTemplate"
+      [nzPageSize]="pageSize"
       [nzTotal]="totalNum"
+      [nzLoading]="taskLoading"
       (nzPageIndexChange)="pageIndexChange()"
       (nzPageSizeChange)="pageSizeChange()"
     >
-    <!-- [(nzPageSize)]="currentPageSize" -->
       <thead (nzSortChange)="sortChange($event)" nzSingleSort>
         <tr>
-          <th nzShowSort nzSortKey="任务名称">任务名称</th>
+          <th nzShowSort nzSortKey="任务名称" id="">任务名称</th>
           <th
             nzShowSort
             nzSortKey="状态"
             nzShowFilter
             [nzFilters]="filterGroupArray"
             (nzFilterChange)="filterGroupChange($event)"
+            id=""
           >
             状态
           </th>
-          <th nzShowSort nzSortKey="创建人">创建人</th>
-          <th nzShowSort nzSortKey="创建时间">创建时间</th>
-          <th nzShowSort nzSortKey="左后更新时间">左后更新时间</th>
+          <th nzShowSort id="" nzSortKey="创建人">创建人</th>
+          <th nzShowSort id="" nzSortKey="创建时间">创建时间</th>
+          <th nzShowSort id="" nzSortKey="最后更新时间">最后更新时间</th>
           <th
             nzShowSort
+            id=""
             nzSortKey="操作"
             nzWidth="150px"
             style="text-align: center"
@@ -56,11 +59,21 @@
       </thead>
       <tbody>
         <tr *ngFor="let data of nzTable.data">
-          <td>{{ data.name }}</td>
-          <td>{{ data.age }}</td>
-          <td>{{ data.address }}</td>
-          <td>{{ data.name }}</td>
-          <td>{{ data.name }}</td>
+          <td>{{ data.TaskName }}</td>
+          <td>
+            <!-- <i class="anticon anticon-circle"></i> -->
+            <span *ngIf="data.TaskState === 1">
+              <em class="status-active"></em>
+              已生效</span
+            >
+            <span *ngIf="data.TaskState !== 1"
+              ><em class="status-unactive"></em>未生效</span
+            >
+            <!-- {{ data.TaskState === 1 ? '已生效' : '未生效' }} -->
+          </td>
+          <td>{{ data.CreateUser }}</td>
+          <td>{{ data.CreateTime }}</td>
+          <td>{{ data.UpdateTime }}</td>
           <td style="text-align: center" nzWidth="150px">
             <nz-tooltip nzTitle="查看">
               <img
@@ -68,39 +81,40 @@
                 class="btn-operat"
                 src="../../../../../assets/img/report-center/icon-view.png"
                 alt=""
+                (click)="addOrEditTask(data, 1)"
               />
             </nz-tooltip>
             <nz-tooltip nzTitle="编辑">
               <img
-                *ngIf="1 === data.status"
+                *ngIf="1 === data.TaskState"
                 nz-tooltip
                 class="btn-operat"
                 src="../../../../../assets/img/report-center/icon-prohibit-edit.png"
                 alt=""
               />
               <img
-                *ngIf="1 !== data.status"
+                *ngIf="1 !== data.TaskState"
                 nz-tooltip
                 class="btn-operat"
                 src="../../../../../assets/img/report-center/icon-edit.png"
                 alt=""
-                (click)="addTask()"
+                (click)="addOrEditTask(data, 2)"
               />
             </nz-tooltip>
             <nz-tooltip nzTitle="删除">
               <img
-                *ngIf="1 === data.status"
+                *ngIf="1 === data.TaskState"
                 nz-tooltip
                 class="btn-operat"
                 src="../../../../../assets/img/report-center/icon-prohibit-delete.png"
                 alt=""
               />
               <nz-popconfirm
-                [nzTitle]="'Sure to delete?'"
-                (nzOnConfirm)="deleteRow(data.key)"
+                [nzTitle]="'是否确认删除?'"
+                (nzOnConfirm)="deleteTask(data.ID)"
               >
                 <img
-                  *ngIf="1 !== data.status"
+                  *ngIf="1 !== data.TaskState"
                   nz-tooltip
                   nz-popconfirm
                   class="btn-operat"
@@ -109,20 +123,22 @@
                 />
               </nz-popconfirm>
             </nz-tooltip>
-            <nz-tooltip [nzTitle]="1 !== data.status ? '启动' : '停止'">
+            <nz-tooltip [nzTitle]="1 !== data.TaskState ? '启动' : '停止'">
               <img
-                *ngIf="1 === data.status"
+                *ngIf="1 === data.TaskState"
                 nz-tooltip
                 class="btn-operat"
                 src="../../../../../assets/img/report-center/icon-stop.png"
                 alt=""
+                (click)="stopTask(data.ID)"
               />
               <img
-                *ngIf="1 !== data.status"
+                *ngIf="1 !== data.TaskState"
                 nz-tooltip
                 class="btn-operat"
                 src="../../../../../assets/img/report-center/icon-start.png"
                 alt=""
+                (click)="startTask(data.ID)"
               />
             </nz-tooltip>
           </td>

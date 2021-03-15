@@ -17,7 +17,7 @@
         </li>
       </ul>
     </div>
-    <div class="module-layout" *ngIf="!reportDetail">
+    <div class="module-layout" *ngIf="!reportDetail" id="exportPdf">
       <div class="module-top">
         <div>
           <nz-select
@@ -27,7 +27,7 @@
             nzAllowClear
             nzPlaceHolder="Select a person"
             [(ngModel)]="adminGroupId"
-            ngModelChange="adminGroupChange()"
+            (ngModelChange)="adminGroupChange()"
           >
             <nz-option
               *ngFor="let groupItem of adminGroupList"
@@ -50,6 +50,7 @@
         *ngIf="
           'serverHostAll' === reportType || 'serverHostGroup' === reportType
         "
+        [adminGroupId]="adminGroupId"
         #reportMain
       ></report-main>
       <report-main-user

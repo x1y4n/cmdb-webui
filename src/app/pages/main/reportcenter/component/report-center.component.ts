@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from "@angular/core";
 import { Observable } from "rxjs/Observable";
 import { DomSanitizer } from "@angular/platform-browser";
 import { CmdbService } from '../../../../core/service/cmdb-service.service';
+import * as html2canvas from 'html2canvas'
 
 declare var cookie: any;
 @Component({
@@ -10,8 +11,8 @@ declare var cookie: any;
   styleUrls: ["./style.css"],
 })
 export class ReportCenterComponent implements OnInit {
-  @ViewChild('reportMain')
-  @ViewChild('reportMainUser')
+  @ViewChild('reportMain') reportMain: any
+  @ViewChild('reportMainUser') reportMainUser: any
   pageHeight: number;
   ReportViewData: Array<any> = [];
   adminData: Array<any> = [
@@ -43,17 +44,27 @@ export class ReportCenterComponent implements OnInit {
   adminGroupId = ""; // 行政组id
   adminGroupList: Array<any> = []
 
-  constructor(private sanitizer: DomSanitizer,private CmdbService: CmdbService) {}
+  constructor(private sanitizer: DomSanitizer,private CmdbService: CmdbService,) {}
   ngOnInit() {
     this.isadmin = new cookie().getCookieValue("isAdmin");
+    // this.isadmin = ''
     if (this.isadmin == "30") {
       this.ReportViewData = this.adminData;
       this.queryInstance()
+      setTimeout(() => {
+        this.reportMain.getServerAndHostReportAll()
+      }, 300);
     } else if (this.isadmin === "group") {
       this.ReportViewData = this.leaderData;
       this.queryInstance()
+      setTimeout(() => {
+        this.reportMain.getServerAndHostReportAll()
+      }, 300);
     } else {
       this.ReportViewData = this.userData;
+      setTimeout(() => {
+        this.reportMainUser.getReportByGeneralUser()
+      }, 300);
     }
     this.reportType = this.ReportViewData[0].type;
     this.pageHeight = document.documentElement.clientHeight - 110;
@@ -79,6 +90,13 @@ export class ReportCenterComponent implements OnInit {
     } else {
       this.reportDetail = "reportDetail";
     }
+    if(data.type === "serverHostAll") this.reportMain.getServerAndHostReportAll()
+    if(data.type === "serverHostGroup") {
+      this.adminGroupId = this.adminGroupList[0].ID
+      setTimeout(() => {
+        this.reportMain.getServerAndHostByGroup()
+      }, 200);
+    }
   }
   getBack(type: string) {
     this.reportDetail = type;
@@ -98,14 +116,45 @@ export class ReportCenterComponent implements OnInit {
   /**
    * 行政组切换
    */
-   adminGroupChange() {
-
-   }
+  adminGroupChange() {
+    setTimeout(() => {
+      this.reportMain.getServerAndHostByGroup()
+    }, 200);
+  }
   // 获取行政组下主机统计信息
-
+   
   // 导出页面未pdf
   exportPdf() {
     this.pageSize = 50;
-    console.log("export");
+    let ele = document.getElementById("exportPdf")
+    console.log("export",html2canvas, ele);
+    (html2canvas as any)(ele).then((canvas: any) => {
+      // canvas为转换后的Canvas对象
+      console.log('s')
+      // let oImg = new Image();
+      // oImg.src = canvas.toDataURL(); // 导出图片
+      // this.downloadCodeImg(oImg.src);
+    });
+    // (html2canvas as any)(document.getElementById("exportPdf")).then((canvas: any) => {
+    //   // canvas为转换后的Canvas对象
+    //   console.log('s')
+    //   let oImg = new Image();
+    //   oImg.src = canvas.toDataURL(); // 导出图片
+    //   this.downloadCodeImg(oImg.src);
+    // });
+  }
+  downloadCodeImg(codeIMG: any) {
+    let link = document.createElement("a");
+    let url = codeIMG; //codeIMG  要下载的路径
+    // 将url转成blob地址
+    fetch(url)
+      .then(res => res.blob())
+      .then(blob => {
+        // 将链接地址字符内容转变成blob地址
+        link.href = URL.createObjectURL(blob);
+        link.download = "pic";
+        document.body.appendChild(link);
+        link.click();
+      });
   }
 }

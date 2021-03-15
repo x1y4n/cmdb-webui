@@ -116,3 +116,7 @@ td {
   text-overflow: ellipsis;
   font-size: 12px;
 }
+::ng-deep .ant-dropdown-menu {
+  max-height: 300px;
+  overflow: auto;
+}

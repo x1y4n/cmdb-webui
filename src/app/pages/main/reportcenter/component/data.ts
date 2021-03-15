@@ -15,7 +15,7 @@ export const echartsServerData = {
     extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
   },
   xAxis: {
-    data: ["库房", "已下架"],
+    data: ["库房", "已上架"],
     axisTick: {
       alignWithLabel: true,
     },
@@ -199,7 +199,7 @@ export const echartsHostData = {
     extraCssText: "box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);",
   },
   xAxis: {
-    data: ["库房", "已下架"],
+    data: ["运行中", "已关机"],
     axisTick: {
       alignWithLabel: true,
     },
@@ -270,7 +270,7 @@ export const echartsAllHostData = {
   legend: {
     x: "right",
     y: "top",
-    data: ["库房", "已上架"],
+    data: ["运行中", "已关机"],
   },
   xAxis: {
     type: "category",
@@ -296,7 +296,7 @@ export const echartsAllHostData = {
   },
   series: [
     {
-      name: "库房",
+      name: "运行中",
       type: "bar",
       barWidth: 20,
       itemStyle: {
@@ -317,7 +317,7 @@ export const echartsAllHostData = {
       data: ["221", "32"],
     },
     {
-      name: "已上架",
+      name: "已关机",
       type: "bar",
       barWidth: 20,
       itemStyle: {

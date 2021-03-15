@@ -9,4 +9,5 @@ import { NgZorroAntdModule } from "ng-zorro-antd";
   exports: [ReportMainUserComponent],
   declarations: [ReportMainUserComponent],
 })
+
 export class ReportMainUserModule {}

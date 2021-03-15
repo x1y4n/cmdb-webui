@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit,ViewChild } from '@angular/core';
 import { Observable } from "rxjs";
 import { CmdbService } from '../../../../core/service/cmdb-service.service';
 import { registerLocaleData } from '@angular/common';
@@ -14,7 +14,6 @@ import {
   Validators
 } from '@angular/forms';
 
-
 declare var $: any;
 declare var config: any;
 declare var toastr: any;
@@ -26,6 +25,7 @@ declare var layer: any;
   styleUrls: ['base-style.css', './style.css']
 })
 export class ConfigmodifyMainComponent implements OnInit {
+  @ViewChild('configmodifyReport') configmodifyReport: any
   constructor(private fb: FormBuilder, private CmdbService: CmdbService, 
     private route: ActivatedRoute, private router: Router, private configService: ConfigService ) { 
     }
@@ -148,6 +148,10 @@ export class ConfigmodifyMainComponent implements OnInit {
       this.initAutoForm()
     } else if(2 === val){
       this.getNoticeSetting()
+    } else if (3 === val) {
+      setTimeout(() => {
+        this.configmodifyReport.queryReportPushJobList()
+      }, 200);
     }
   }
   // 初始化自动发现界面

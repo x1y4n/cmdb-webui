@@ -116,9 +116,9 @@
           </div>
         </div>
         <!-- 报表推送主界面 -->
-        <configmodify-report *ngIf="configService.getListInfo()"></configmodify-report>
+        <configmodify-report *ngIf="3===isAutoDiscover&&configService.getListInfo()" #configmodifyReport></configmodify-report>
         <!-- 报表推送编辑界面 -->
-        <configmodify-report-edit *ngIf="!configService.getListInfo()"></configmodify-report-edit>
+        <configmodify-report-edit *ngIf="3===isAutoDiscover&&!configService.getListInfo()" #configmodifyReportEdit></configmodify-report-edit>
       </div>
       <!--弹框展示row细节-->
       <ng-container class="hostserver-modal">

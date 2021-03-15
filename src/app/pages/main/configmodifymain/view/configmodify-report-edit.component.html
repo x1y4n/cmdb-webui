@@ -9,20 +9,20 @@
       <nz-form-control [nzSpan]="12" nzHasFeedback>
         <input
           nz-input
-          formControlName="userName"
+          formControlName="taskName"
           placeholder="请输入任务名称"
         />
         <nz-form-explain
           *ngIf="
-            validateForm.get('userName').hasError('expty') ||
-            validateForm.get('userName').hasError('maxLength')
+            validateForm.get('taskName').hasError('expty') ||
+            validateForm.get('taskName').hasError('maxLength')
           "
         >
-          <ng-container *ngIf="validateForm.get('userName').hasError('expty')">
+          <ng-container *ngIf="validateForm.get('taskName').hasError('expty')">
             请输入任务名称
           </ng-container>
           <ng-container
-            *ngIf="validateForm.get('userName').hasError('maxLength')"
+            *ngIf="validateForm.get('taskName').hasError('maxLength')"
           >
             长度在1 到 20个字符
           </ng-container>
@@ -34,20 +34,20 @@
       <nz-form-control [nzSpan]="12" nzHasFeedback>
         <nz-select
           style="width: 100%"
-          formControlName="reports"
+          formControlName="reportType"
           nzMode="multiple"
           nzPlaceHolder="请选择报表"
         >
           <nz-option
-            *ngFor="let option of listOfOption"
-            [nzLabel]="option.label"
-            [nzValue]="option.value"
+            *ngFor="let option of reportTypeListOfOption"
+            [nzLabel]="option"
+            [nzValue]="option"
           ></nz-option>
         </nz-select>
         <nz-form-explain
           *ngIf="
-            validateForm.get('reports').dirty &&
-            validateForm.get('reports').hasError('required')
+            validateForm.get('reportType').dirty &&
+            validateForm.get('reportType').hasError('required')
           "
           >请选择报表</nz-form-explain
         >
@@ -58,20 +58,20 @@
       <nz-form-control [nzSpan]="12" nzHasFeedback>
         <nz-select
           style="width: 100%"
-          formControlName="email"
+          formControlName="noticeMails"
           nzMode="multiple"
           nzPlaceHolder="请选择接收邮箱"
         >
           <nz-option
-            *ngFor="let option of listOfOption"
-            [nzLabel]="option.label"
-            [nzValue]="option.value"
+            *ngFor="let option of reportEmailShow"
+            [nzLabel]="option"
+            [nzValue]="option"
           ></nz-option>
         </nz-select>
         <nz-form-explain
           *ngIf="
-            validateForm.get('email').dirty &&
-            validateForm.get('email').hasError('required')
+            validateForm.get('noticeMails').dirty &&
+            validateForm.get('noticeMails').hasError('required')
           "
           >请选择接收邮箱</nz-form-explain
         >
@@ -82,19 +82,19 @@
       <nz-form-control [nzSpan]="12" nzHasFeedback>
         <nz-select
           style="width: 100%"
-          formControlName="frequency"
+          formControlName="noticeFrequencyID"
           nzPlaceHolder="请选择推送频率"
         >
           <nz-option
-            *ngFor="let option of listOfOption"
+            *ngFor="let option of noticeFrequencyOfOption"
             [nzLabel]="option.label"
             [nzValue]="option.value"
           ></nz-option>
         </nz-select>
         <nz-form-explain
           *ngIf="
-            validateForm.get('frequency').dirty &&
-            validateForm.get('frequency').hasError('required')
+            validateForm.get('noticeFrequencyID').dirty &&
+            validateForm.get('noticeFrequencyID').hasError('required')
           "
           >请选择推送频率</nz-form-explain
         >

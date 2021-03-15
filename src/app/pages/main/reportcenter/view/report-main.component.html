@@ -117,13 +117,13 @@
       </thead>
       <tbody>
         <tr *ngFor="let data of nzTable.data">
-          <td [title]="data['name']">{{ data.name }}</td>
-          <td [title]="data['name']">{{ data.age }}</td>
-          <td [title]="data['name']">{{ data.address }}</td>
-          <td [title]="data['name']">{{ data.name }}</td>
-          <td [title]="data['name']">{{ data.age }}</td>
-          <td [title]="data['name']">{{ data.address }}</td>
-          <td [title]="data['name']">{{ data.address }}</td>
+          <td [title]="data.maintainName">{{ data.maintainName }}</td>
+          <td [title]="data.serverNum">{{ data.serverNum }}</td>
+          <td [title]="data.hostNum">{{ data.hostNum }}</td>
+          <td [title]="data.virturalRate">{{ data.virturalRate }}</td>
+          <td [title]="data.autoFindRate">{{ data.autoFindRate }}</td>
+          <td [title]="data.blankInfoRate">{{ data.blankInfoRate }}</td>
+          <td [title]="data.offButNotOutNum">{{ data.offButNotOutNum }}</td>
         </tr>
       </tbody>
     </nz-table>

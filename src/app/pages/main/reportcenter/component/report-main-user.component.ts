@@ -7,6 +7,7 @@ import {
   echartsHostEnvData,
   echartsLinuxVersionData,
 } from "./data";
+import { CmdbService } from '../../../../core/service/cmdb-service.service';
 
 declare var $: any;
 declare var config: any;
@@ -61,7 +62,7 @@ export class ReportMainUserComponent implements OnInit {
   @Input() serverPageSize: number = 10
   currentGroupName: string= ''
 
-  constructor(private sanitizer: DomSanitizer) {}
+  constructor(private sanitizer: DomSanitizer, private CmdbService: CmdbService) {}
   ngOnInit() {
     this.pageHeight = document.documentElement.clientHeight - 110;
     // 页面监听
@@ -73,7 +74,20 @@ export class ReportMainUserComponent implements OnInit {
         // console.log(this.pageHeight);
       });
   }
-
+  /**
+   * 获取个人服务器主机统计
+   * @param value 
+   */
+  getReportByGeneralUser() {
+    let url = `reportCenter/getReportByGeneralUser.do`
+    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+      // if (data.code == '000000') {
+      //   console.log(data.data)
+      //   // this.overviewList
+      // }
+    })
+  }
+  //  reportCenter/getReportByGeneralUser.do
   filterGroupChange(value: string[]): void {
     // this.searchAddress = value;
     // this.search();
