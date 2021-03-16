@@ -1,3 +1,10 @@
-<div class="echarts">
-  <div [id]="id" style="width:100%" [style.height.px]='height'></div>
+<div class="echarts" style="position: relative;">
+  <div
+    *ngIf="!(echartData.series[0] && echartData.series[0].data.length)"
+    style="width: 100%;display: flex;justify-content: center;align-items: center;position: absolute;"
+    [style.height.px]='height'
+  >
+    暂无数据
+  </div>
+  <div  [id]="id"  *ngIf="(echartData.series[0] && echartData.series[0].data.length)" style="width:100%" [style.height.px]='height'></div>
 </div>

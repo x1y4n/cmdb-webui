@@ -26,13 +26,13 @@
             nzShowSearch
             nzAllowClear
             nzPlaceHolder="Select a person"
-            [(ngModel)]="adminGroupId"
+            [(ngModel)]="adminGroupName"
             (ngModelChange)="adminGroupChange()"
           >
             <nz-option
               *ngFor="let groupItem of adminGroupList"
-              [nzLabel]="groupItem['名称']"
-              [nzValue]="groupItem['ID']"
+              [nzLabel]="groupItem"
+              [nzValue]="groupItem"
             ></nz-option>
           </nz-select>
         </div>
@@ -50,7 +50,7 @@
         *ngIf="
           'serverHostAll' === reportType || 'serverHostGroup' === reportType
         "
-        [adminGroupId]="adminGroupId"
+        [adminGroupName]="adminGroupName"
         #reportMain
       ></report-main>
       <report-main-user

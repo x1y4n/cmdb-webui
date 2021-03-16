@@ -20,9 +20,13 @@ export class ConfigmodifyReportComponent implements OnInit {
   pageSize: number = 10;
   pageIndex: number = 1;
   data: any = [];
+  dataLists: Array<any> =[]
   displayData = [...this.data];
   totalNum: number = 100;
   taskLoading: boolean = false;
+  sortName: any
+  sortValue: any
+  filterValue:Array<any>= []
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -54,11 +58,37 @@ export class ConfigmodifyReportComponent implements OnInit {
     this.taskLoading = true;
     this.CmdbService.getDataByFullUrl(url + params).subscribe((data) => {
       if (data.code == "000000") {
-        this.displayData = data.data.list;
+        this.dataLists = data.data.list;
         this.totalNum = data.data.total;
       }
+      this.getTaskListByFilter()
       this.taskLoading = false;
     });
+  }
+  getTaskListByFilter() {
+    let datas = [...this.dataLists]
+    let datasFilter: Array<any> = []
+    if(this.filterValue.length === 0) {
+      datasFilter = [...datas]
+    } else {
+      datasFilter = datas.filter(ele => {
+       return this.filterValue.indexOf(ele.TaskState) !== -1
+     })
+    }
+    if(this.taskKeyword) datasFilter = datasFilter.filter(ele => {
+      return ele.TaskName.indexOf(this.taskKeyword) !== -1
+    })
+    // 排序
+    if(this.sortValue === 'ascend') {
+      datasFilter.sort((a: any, b: any)=> {
+         return a[this.sortName] < b[this.sortName] ? -1 : 1
+      })
+    } else if(this.sortValue === 'descend') {
+      datasFilter.sort((a: any, b: any)=> {
+        return a[this.sortName] > b[this.sortName] ? -1 : 1
+     })
+    }
+    this.displayData = datasFilter
   }
   /**
    * 启动报表推送任务
@@ -97,21 +127,20 @@ export class ConfigmodifyReportComponent implements OnInit {
     });
   }
   filterGroupChange(value: string[]): void {
-    // this.searchAddress = value;
-    // this.search();
+    this.filterValue = value
+    this.getTaskListByFilter()
   }
 
-  sortChange(sortName: string, value: string): void {
-    // this.sortName = sortName;
-    // this.sortValue = value;
-    // for (const key in this.sortMap) {
-    //   this.sortMap[ key ] = (key === sortName ? value : null);
-    // }
-    // this.search(this.searchNameList, this.searchAddressList);
+  sortChange(sorts: object): void {
+    this.sortName = sorts['key'];
+    this.sortValue = sorts['value'];
+    this.getTaskListByFilter()
   }
 
-  pageIndexChange() {}
-  pageSizeChange() {}
+  pageIndexChange() {
+  }
+  pageSizeChange() {
+  }
 
   /**
    * 新建/查看/编辑任务
@@ -123,8 +152,14 @@ export class ConfigmodifyReportComponent implements OnInit {
     this.configService.setOperationType(type);
     if (type === 1 || type === 2) {
       this.configService.setTaskId(data.ID);
+      this.configService.setTaskState(data.TaskState)
+    } else {
+      this.configService.setTaskId('');
+      this.configService.setTaskState(0)
     }
   }
   // 关键词搜索
-  taskSearch() {}
+  taskSearch() {
+    this.getTaskListByFilter()
+  }
 }

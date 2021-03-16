@@ -13,7 +13,7 @@ export class ConfigService {
   taskId: any = '';
   isListSubject = new BehaviorSubject<boolean>(true);
   operationType: any = 0
-
+  taskState: any = 0
   constructor(private router: Router, private jsonp: Jsonp, private http: Http) {
 
 
@@ -29,6 +29,9 @@ export class ConfigService {
   setOperationType(data: any) {
     this.operationType = data
   }
+  setTaskState(data: any) {
+    this.taskState = data
+  }
   getTaskId() {
       return this.taskId
   }
@@ -41,5 +44,8 @@ export class ConfigService {
   }
   getOperationType() {
     return this.operationType
+  }
+  getTaskState() {
+    return this.taskState 
   }
 }

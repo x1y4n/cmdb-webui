@@ -37,33 +37,9 @@ export class ReportMainComponent implements OnInit {
   echartsHostEnvData: any = echartsHostEnvData;
   echartsLinuxVersionData: any = echartsLinuxVersionData;
   echartsWindowsVersionData: any = echartsWindowsVersionData;
-  filterGroupArray: Array<Object> = [
-    { text: "London", value: "London" },
-    { text: "Sidney", value: "Sidney" },
-  ];
+  filterGroupArray: Array<Object> = [];
   groupVaule: Array<any> = []
-  data = [
-    {
-      name: "John Brown",
-      age: 32,
-      address: "New York No. 1 Lake Park",
-    },
-    {
-      name: "Jim Green",
-      age: 42,
-      address: "London No. 1 Lake Park",
-    },
-    {
-      name: "Joe Black",
-      age: 32,
-      address: "Sidney No. 1 Lake Park",
-    },
-    {
-      name: "Jim Red",
-      age: 32,
-      address: "London No. 2 Lake Park",
-    },
-  ];
+  data: Array<any> = [];
   displayData = [...this.data];
   infoEmptyRateTip =
     "信息空白率是指主机属性有没有值，属性包括名称/状态/是否为虚拟机/所属应用系统/部署环境/运维负责人/操作系统类型/操作系统版本/操作系统位数/CPU/物理CPU个数/总逻辑CPU核心数/内存/本地磁盘/本地磁盘详情信息/功能类型/主机序列号";
@@ -71,9 +47,11 @@ export class ReportMainComponent implements OnInit {
   totalNum: number = 0;
   @Input() pageSize: number = 10;
   pageIndex: number = 1
-  @Input() adminGroupId: any;
+  @Input() adminGroupName: any;
   reportData: object
   pageLoading: boolean = false
+  sortName: any
+  sortValue: any
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -88,7 +66,6 @@ export class ReportMainComponent implements OnInit {
       .subscribe((event) => {
         // 这里处理页面变化时的操作
         this.pageHeight = document.documentElement.clientHeight - 110;
-        // console.log(this.pageHeight);
       });
   }
 
@@ -107,6 +84,7 @@ export class ReportMainComponent implements OnInit {
           ele.count = data.data[ele.name];
         });
         // 服务器状态统计
+        this.echartsServerData.series[0].data = []
         this.echartsServerData.series[0].data[0] =
           data.data["服务器状态统计"]["库房"];
         this.echartsServerData.series[0].data[1] =
@@ -126,6 +104,7 @@ export class ReportMainComponent implements OnInit {
           this.echartsAllServerData
         );
         // 主机状态统计
+        this.echartsHostData.series[0].data = []
         this.echartsHostData.series[0].data[0] =
           data.data["主机状态"]["运行中"];
         this.echartsHostData.series[0].data[1] =
@@ -197,8 +176,10 @@ export class ReportMainComponent implements OnInit {
    * 筛选各行政组信息
    */
   getGroupInfoByFilter() {
+    if(!this.reportData) return
     let datas = this.reportData['各行政组统计']
-    let datasFilter = []
+    this.totalNum = Object.keys(this.reportData["各行政组统计"]).length
+    let datasFilter: Array<any> = []
     if(this.groupVaule.length === 0) {
       datasFilter = Object.keys(this.reportData["各行政组统计"]).map(ele => {
         return datas[ele]
@@ -208,17 +189,26 @@ export class ReportMainComponent implements OnInit {
        return datas[ele]
      })
     }
-    console.log(datasFilter)
-    this.displayData = datasFilter.slice(this.pageSize * (this.pageIndex - 1), this.pageSize * this.pageIndex)
+    // 排序
+    if(this.sortValue === 'ascend') {
+      datasFilter.sort((a: any, b: any)=> {
+         return a[this.sortName] < b[this.sortName] ? -1 : 1
+      })
+    } else if(this.sortValue === 'descend') {
+      datasFilter.sort((a: any, b: any)=> {
+        return a[this.sortName] > b[this.sortName] ? -1 : 1
+     })
+    }
+     this.displayData = datasFilter
+    // this.displayData = datasFilter.slice(this.pageSize * (this.pageIndex - 1), this.pageSize * this.pageIndex)
   }
   /**
    * 查询行政组下统计信息
    * @param value
    */
   getServerAndHostByGroup() {
-    console.log(this.adminGroupId)
-    if (!this.adminGroupId) return;
-    let url = `reportCenter/getServerAndHostByGroup.do?maintain=${this.adminGroupId}`;
+    if (!this.adminGroupName) return;
+    let url = `reportCenter/getServerAndHostByGroup.do?maintain=${this.adminGroupName}`;
     this.pageLoading = true
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
@@ -228,6 +218,7 @@ export class ReportMainComponent implements OnInit {
           ele.count = data.data[ele.name];
         });
         // 服务器状态统计
+        this.echartsServerData.series[0].data = []
         this.echartsServerData.series[0].data[0] =
           data.data["服务器状态统计"]["库房"];
         this.echartsServerData.series[0].data[1] =
@@ -247,6 +238,7 @@ export class ReportMainComponent implements OnInit {
           this.echartsAllServerData
         );
         // 主机状态统计
+        this.echartsHostData.series[0].data = []
         this.echartsHostData.series[0].data[0] =
           data.data["主机状态统计"]["运行中"];
         this.echartsHostData.series[0].data[1] =
@@ -279,7 +271,6 @@ export class ReportMainComponent implements OnInit {
           data.data["主机部署环境分布占比"]["仿真"];
         this.echartsHostEnvData = Object.assign({}, this.echartsHostEnvData);
         // 主机OS版本统计Top5-Linux
-        console.log(data.data["主机OS版本统计Top5-Linux"])
         let linuxKey =  Object.keys(data.data["主机OS版本统计Top5-Linux"]);
         this.echartsLinuxVersionData.yAxis.data = linuxKey;
         this.echartsLinuxVersionData.series[0].data = linuxKey.map((ele) => {
@@ -290,11 +281,11 @@ export class ReportMainComponent implements OnInit {
           this.echartsLinuxVersionData
         );
         // 主机OS版本统计Top5-windows
-        let windowsKey = Object.keys(data.data["主机OS版本统计Top5-windows"]);
+        let windowsKey = Object.keys(data.data["主机OS版本统计Top5-Windows"]);
         this.echartsWindowsVersionData.yAxis.data = windowsKey;
         this.echartsWindowsVersionData.series[0].data = windowsKey.map(
           (ele) => {
-            return data.data["主机OS版本统计Top5-windows"][ele];
+            return data.data["主机OS版本统计Top5-Windows"][ele];
           }
         );
         this.echartsWindowsVersionData = Object.assign(
@@ -316,20 +307,21 @@ export class ReportMainComponent implements OnInit {
     });
   }
   filterGroupChange(value: string[]): void {
-    console.log(value)
     this.groupVaule = value
+    this.getGroupInfoByFilter()
   }
 
-  sortChange(sortName: string, value: string): void {
-    // this.sortName = sortName;
-    // this.sortValue = value;
-    // for (const key in this.sortMap) {
-    //   this.sortMap[ key ] = (key === sortName ? value : null);
-    // }
-    // this.search(this.searchNameList, this.searchAddressList);
+  sortChange(sorts: object): void {
+    this.sortName = sorts['key'];
+    this.sortValue = sorts['value'];
+    this.getGroupInfoByFilter()
   }
 
-  pageSizeChange(val: number) {
-    this.pageSize = val;
+  pageSizeChange() {
+    this.pageIndex = 1
+    this.getGroupInfoByFilter()
+  }
+  pageIndexChange() {
+    this.getGroupInfoByFilter()
   }
 }

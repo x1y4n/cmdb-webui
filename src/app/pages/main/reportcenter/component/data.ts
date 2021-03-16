@@ -34,7 +34,7 @@ export const echartsServerData = {
   series: [
     {
       type: "bar",
-      data: [19, 15],
+      data: '',
       //设置柱子的宽度
       barWidth: 30,
       z: 3,
@@ -92,7 +92,7 @@ export const echartsAllServerData = {
   },
   xAxis: {
     type: "category",
-    data: ["1卡园", "外高桥", "卡园", "外高桥", "1卡园"],
+    data: '',
     axisTick: {
       alignWithLabel: true,
     },
@@ -157,7 +157,7 @@ export const echartsAllServerData = {
           },
         },
       },
-      data: ["221", "32", "800", "32", "221"],
+      data: '',
     },
     {
       name: "已上架",
@@ -178,7 +178,7 @@ export const echartsAllServerData = {
           },
         },
       },
-      data: ["11", "32", "1200", "33", "800"],
+      data: '',
     },
   ],
 };
@@ -218,7 +218,7 @@ export const echartsHostData = {
   series: [
     {
       type: "bar",
-      data: [19, 15],
+      data: '',
       //设置柱子的宽度
       barWidth: 30,
       z: 3,
@@ -314,7 +314,7 @@ export const echartsAllHostData = {
           },
         },
       },
-      data: ["221", "32"],
+      data: '',
     },
     {
       name: "已关机",
@@ -335,7 +335,7 @@ export const echartsAllHostData = {
           },
         },
       },
-      data: ["221", "22"],
+      data: '',
     },
   ],
 };
@@ -364,17 +364,17 @@ export const echartsHostTypeData = {
         show: false,
         position: "center",
         normal: {
-          formatter: `{b}:\n {d}%`,
+          formatter: `{d}%`,
         },
       },
       data: [
         {
-          value: 59.2,
+          value: 0,
           name: "物理机",
           itemStyle: { normal: { color: "#5AD88B" } },
         },
         {
-          value: 30,
+          value: 0,
           name: "虚拟机",
           itemStyle: { normal: { color: "#625BF9" } },
         },
@@ -407,27 +407,27 @@ export const echartsHostEnvData = {
         show: false,
         position: "center",
         normal: {
-          formatter: `{b}:\n {d}%`,
+          formatter: `{d}%`,
         },
       },
       data: [
         {
-          value: 59.2,
+          value: 0,
           name: "生产",
           itemStyle: { normal: { color: "#5E93FF" } },
         },
         {
-          value: 30,
+          value: 0,
           name: "灾备",
           itemStyle: { normal: { color: "#FFE84B" } },
         },
         {
-          value: 59.2,
+          value: 0,
           name: "测试",
           itemStyle: { normal: { color: "#5AD8A6" } },
         },
         {
-          value: 30,
+          value: 0,
           name: "仿真",
           itemStyle: { normal: { color: "#FF6B4E" } },
         },
@@ -463,7 +463,7 @@ export const echartsLinuxVersionData = {
   },
   yAxis: {
     type: "category",
-    data: [20, 30],
+    data: '',
     axisLine: {
       show: false,
     },
@@ -492,7 +492,7 @@ export const echartsLinuxVersionData = {
           },
         },
       },
-      data: [201, 220],
+      data: '',
     },
   ],
 };
@@ -524,7 +524,7 @@ export const echartsWindowsVersionData = {
   },
   yAxis: {
     type: "category",
-    data: [20, 30],
+    data: '',
     axisLine: {
       show: false,
     },
@@ -554,7 +554,7 @@ export const echartsWindowsVersionData = {
           },
         },
       },
-      data: [201, 220],
+      data: '',
     },
   ],
 };

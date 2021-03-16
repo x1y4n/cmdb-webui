@@ -22,6 +22,9 @@ export class ReportEchartsComponent implements OnChanges, OnInit {
   constructor(private sanitizer: DomSanitizer) {}
   ngOnChanges(changes: SimpleChanges) {
     setTimeout(() => {
+      if(!(this.echartData.series[0] && this.echartData.series[0].data.length)) return
+      const eleEcharts = document.getElementById(this.id)
+      this.echarts = echarts.init(eleEcharts);
       this.initEchart()
     }, 300);
   }
@@ -39,10 +42,12 @@ export class ReportEchartsComponent implements OnChanges, OnInit {
       });
   }
   ngAfterViewInit() {
+    if(!(this.echartData.series[0] && this.echartData.series[0].data.length)) return
     const eleEcharts = document.getElementById(this.id)
     this.echarts = echarts.init(eleEcharts);
     this.initEchart()
   }
+
   // guid
   getGuid() {
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {

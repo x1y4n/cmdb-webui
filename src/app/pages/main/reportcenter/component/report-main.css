@@ -1,8 +1,18 @@
-.report-main {
+.report-main-conatiner {
   width: 100%;
   height: calc(100% - 72px);
   background: #fff;
   padding: 0 24px;
+  overflow: auto;
+}
+.report-main {
+  /* width: 100%;
+  height: calc(100% - 72px);
+  background: #fff;
+  padding: 0 24px;
+  overflow: auto; */
+  width: 100%;
+  height: calc(100%);
   overflow: auto;
 }
 .content-title {

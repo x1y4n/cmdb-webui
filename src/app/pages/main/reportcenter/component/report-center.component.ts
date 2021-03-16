@@ -41,7 +41,7 @@ export class ReportCenterComponent implements OnInit {
   pageSize: number = 10;
   reportType: "";
   reportDetail: string = "";
-  adminGroupId = ""; // 行政组id
+  adminGroupName = ""; // 行政组名
   adminGroupList: Array<any> = []
 
   constructor(private sanitizer: DomSanitizer,private CmdbService: CmdbService,) {}
@@ -92,7 +92,7 @@ export class ReportCenterComponent implements OnInit {
     }
     if(data.type === "serverHostAll") this.reportMain.getServerAndHostReportAll()
     if(data.type === "serverHostGroup") {
-      this.adminGroupId = this.adminGroupList[0].ID
+      this.adminGroupName = this.adminGroupList[0]
       setTimeout(() => {
         this.reportMain.getServerAndHostByGroup()
       }, 200);
@@ -106,10 +106,10 @@ export class ReportCenterComponent implements OnInit {
    * @param keyword 
    */
    queryInstance(): void {
-    let url = `instance/queryInstance.do?moduleID=172&pageSize=30&pageNum=1`
+    let url = `reportCenter/getMaintainOfManager.do`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
-        this.adminGroupList = data.data.resultSet
+        this.adminGroupList = data.data
       }
     })
   }
@@ -128,12 +128,17 @@ export class ReportCenterComponent implements OnInit {
     this.pageSize = 50;
     let ele = document.getElementById("exportPdf")
     console.log("export",html2canvas, ele);
-    (html2canvas as any)(ele).then((canvas: any) => {
-      // canvas为转换后的Canvas对象
-      console.log('s')
-      // let oImg = new Image();
-      // oImg.src = canvas.toDataURL(); // 导出图片
-      // this.downloadCodeImg(oImg.src);
+    (html2canvas as any)(ele, {
+        onrendered: function (canvas: any) {
+            var data = canvas.toDataURL();
+            var docDefinition = {
+                content: [{
+                    image: data,
+                    width: 500,
+                }]
+            };
+            // pdfMake.createPdf(docDefinition).download("Score_Details.pdf");
+        }
     });
     // (html2canvas as any)(document.getElementById("exportPdf")).then((canvas: any) => {
     //   // canvas为转换后的Canvas对象

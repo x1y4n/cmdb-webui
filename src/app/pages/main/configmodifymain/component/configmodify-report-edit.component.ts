@@ -134,7 +134,7 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     if(this.configService.getOperationType() === 0) {
       this.addReportPushJob();
     } else {
-      this.modifyReportPushJob()
+      this.modifyReportPushJob(isStart)
     }
   }
   /**
@@ -162,7 +162,7 @@ export class ConfigmodifyReportEditComponent implements OnInit {
   /**
    * 编辑统计报表
    */
-  modifyReportPushJob() {
+  modifyReportPushJob(isStart?: boolean) {
     let url = `noticeSetting/modifyReportPushJob.do`;
     const {
       taskName,
@@ -177,8 +177,29 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     )}&noticeFrequencyID=${noticeFrequencyID}&ID=${this.configService.getTaskId()}`;
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
+        if(isStart) {
+          // 保存并启动
+        } else {
+          this.configService.setListInfo(true);
+        }
+      }
+    });
+  }
+  /**
+   * 启动当前任务
+   */
+   startTask(id: any) {
+    let url = `noticeSetting/startReportPushJob.do?id=${id}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
         this.configService.setListInfo(true);
       }
     });
+  }
+  /**
+   * 查看状态跳转编辑状态
+   */
+  toEditForm() {
+    this.configService.setOperationType(2)
   }
 }
