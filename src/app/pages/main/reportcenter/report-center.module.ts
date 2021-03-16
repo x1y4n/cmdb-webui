@@ -19,7 +19,7 @@ import { CmdbConsumeModule} from '../../consume/topo-main.module';
     ReactiveFormsModule,
     NgZorroAntdModule,
     ReportMainUserModule,
-    CmdbConsumeModule
+    CmdbConsumeModule,
   ],
   declarations: [ReportCenterComponent],
 })

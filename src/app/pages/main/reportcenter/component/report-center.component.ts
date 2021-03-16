@@ -1,18 +1,22 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, OnInit, ViewChild, ElementRef } from "@angular/core";
 import { Observable } from "rxjs/Observable";
 import { DomSanitizer } from "@angular/platform-browser";
-import { CmdbService } from '../../../../core/service/cmdb-service.service';
-import * as html2canvas from 'html2canvas'
-
+import { CmdbService } from "../../../../core/service/cmdb-service.service";
+// import  html2canvas from 'html2canvas'
+import * as html2canvas from "html2canvas";
+import jsPDF from "jspdf";
+// require('../../../../../resource/global/plugins/bootstrap/js/bootstrap.min.js')
+const E = html2canvas as any;
 declare var cookie: any;
+// declare var HTML2canvas = html2canvas;
 @Component({
   selector: "report-center",
   templateUrl: "./../view/report-center.component.html",
   styleUrls: ["./style.css"],
 })
 export class ReportCenterComponent implements OnInit {
-  @ViewChild('reportMain') reportMain: any
-  @ViewChild('reportMainUser') reportMainUser: any
+  @ViewChild("reportMain") reportMain: any;
+  @ViewChild("reportMainUser") reportMainUser: any;
   pageHeight: number;
   ReportViewData: Array<any> = [];
   adminData: Array<any> = [
@@ -42,28 +46,32 @@ export class ReportCenterComponent implements OnInit {
   reportType: "";
   reportDetail: string = "";
   adminGroupName = ""; // 行政组名
-  adminGroupList: Array<any> = []
+  adminGroupList: Array<any> = [];
 
-  constructor(private sanitizer: DomSanitizer,private CmdbService: CmdbService,) {}
+  constructor(
+    private sanitizer: DomSanitizer,
+    private CmdbService: CmdbService,
+    private ELRef: ElementRef
+  ) {}
   ngOnInit() {
     this.isadmin = new cookie().getCookieValue("isAdmin");
-    // this.isadmin = ''
+    this.isadmin = "";
     if (this.isadmin == "30") {
       this.ReportViewData = this.adminData;
-      this.queryInstance()
+      this.queryInstance();
       setTimeout(() => {
-        this.reportMain.getServerAndHostReportAll()
+        this.reportMain.getServerAndHostReportAll();
       }, 300);
     } else if (this.isadmin === "group") {
       this.ReportViewData = this.leaderData;
-      this.queryInstance()
+      this.queryInstance();
       setTimeout(() => {
-        this.reportMain.getServerAndHostReportAll()
+        this.reportMain.getServerAndHostReportAll();
       }, 300);
     } else {
       this.ReportViewData = this.userData;
       setTimeout(() => {
-        this.reportMainUser.getReportByGeneralUser()
+        this.reportMainUser.getReportByGeneralUser();
       }, 300);
     }
     this.reportType = this.ReportViewData[0].type;
@@ -90,11 +98,12 @@ export class ReportCenterComponent implements OnInit {
     } else {
       this.reportDetail = "reportDetail";
     }
-    if(data.type === "serverHostAll") this.reportMain.getServerAndHostReportAll()
-    if(data.type === "serverHostGroup") {
-      this.adminGroupName = this.adminGroupList[0]
+    if (data.type === "serverHostAll")
+      this.reportMain.getServerAndHostReportAll();
+    if (data.type === "serverHostGroup") {
+      this.adminGroupName = this.adminGroupList[0];
       setTimeout(() => {
-        this.reportMain.getServerAndHostByGroup()
+        this.reportMain.getServerAndHostByGroup();
       }, 200);
     }
   }
@@ -103,58 +112,111 @@ export class ReportCenterComponent implements OnInit {
   }
   /**
    * 获取所有行政组
-   * @param keyword 
+   * @param keyword
    */
-   queryInstance(): void {
-    let url = `reportCenter/getMaintainOfManager.do`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        this.adminGroupList = data.data
+  queryInstance(): void {
+    let url = `reportCenter/getMaintainOfManager.do`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        this.adminGroupList = data.data;
       }
-    })
+    });
   }
   /**
    * 行政组切换
    */
   adminGroupChange() {
     setTimeout(() => {
-      this.reportMain.getServerAndHostByGroup()
+      this.reportMain.getServerAndHostByGroup();
     }, 200);
   }
   // 获取行政组下主机统计信息
-   
-  // 导出页面未pdf
-  exportPdf() {
-    this.pageSize = 50;
-    let ele = document.getElementById("exportPdf")
-    console.log("export",html2canvas, ele);
-    (html2canvas as any)(ele, {
-        onrendered: function (canvas: any) {
-            var data = canvas.toDataURL();
-            var docDefinition = {
-                content: [{
-                    image: data,
-                    width: 500,
-                }]
-            };
-            // pdfMake.createPdf(docDefinition).download("Score_Details.pdf");
+
+  exportPdf(){
+    const targetDom = document.getElementById('exportPdf')
+    const title = '这是导出pdf的标题'
+    const options = {
+        allowTaint: true,
+        height: targetDom.scrollHeight,
+        windowHeight: targetDom.scrollHeight,
+    }
+    html2canvas(targetDom, options).then(function(canvas) {
+        var context = canvas.getContext('2d')
+        // context.mozImageSmoothingEnabled = false
+        // context.webkitImageSmoothingEnabled = false
+        // context.msImageSmoothingEnabled = false
+        context.imageSmoothingEnabled = false
+        var pageData = canvas.toDataURL('image/jpeg', 1.0)
+        var img = new Image()
+        const width = document.documentElement.clientWidth // / 4
+        const height = document.documentElement.clientHeight
+        img.src = pageData
+        img.onload = function () {
+            // 获取dom高度、宽度
+            img.width = img.width / 2
+            img.height = img.height / 2
+            img.style.transform = 'scale(0.5)'
+            let  pdf;
+            if (width > height) {
+                // 此可以根据打印的大小进行自动调节
+                // eslint-disable-next-line
+                pdf = new jsPDF('l', 'mm', [
+                    width * 0.505,
+                    height * 0.545
+                ])
+            } else {
+                // eslint-disable-next-line
+                pdf = new jsPDF('p', 'mm', [
+                    width * 0.505,
+                    height * 0.545
+                ])
+            }
+            pdf.addImage(
+                pageData,
+                'jpeg',
+                0,
+                0,
+                width * 0.505,
+                height * 0.545
+            )
+            pdf.save(title + '.pdf')
+            
         }
-    });
-    // (html2canvas as any)(document.getElementById("exportPdf")).then((canvas: any) => {
-    //   // canvas为转换后的Canvas对象
-    //   console.log('s')
-    //   let oImg = new Image();
-    //   oImg.src = canvas.toDataURL(); // 导出图片
-    //   this.downloadCodeImg(oImg.src);
-    // });
+    })
   }
+  // 导出页面未pdf
+  // exportPdf() {
+  //   this.pageSize = 50;
+  //   // let ele = document.getElementById("exportPdf");
+  //   // let ele = this.ELRef.nativeElemeSnt.querySelectorAll('.exportPdf')[0]
+  //   // console.log("export", html2canvas, ele);
+  //   var pdf = new jsPDF('p','pt','a4');
+  //   // console.log(pdf)
+  //   console.log(html2canvas)
+    
+  //   E(document.getElementById("exportPdf")).then((canvas: any) => {
+  //     // canvas为转换后的Canvas对象
+  //     var contentWidth = canvas.width;
+  //     var contentHeight = canvas.height;
+  //     var imgWidth = 555.28;
+  //     var imgHeight = 555.28/contentWidth * contentHeight;
+  //     console.log('print')
+  //     let oImg = new Image();
+  //     oImg.src = canvas.toDataURL(); // 导出图片
+  //     imgWidth = 555.28;
+  //     imgHeight = 555.28/contentWidth * contentHeight;
+  //     pdf.addImage(oImg.src, 'JPEG', 20, 20, imgWidth, imgHeight );
+  //     // this.downloadCodeImg(oImg.src);
+  //     return pdf
+  //   });
+  // }
   downloadCodeImg(codeIMG: any) {
     let link = document.createElement("a");
     let url = codeIMG; //codeIMG  要下载的路径
     // 将url转成blob地址
     fetch(url)
-      .then(res => res.blob())
-      .then(blob => {
+      .then((res) => res.blob())
+      .then((blob) => {
         // 将链接地址字符内容转变成blob地址
         link.href = URL.createObjectURL(blob);
         link.download = "pic";
