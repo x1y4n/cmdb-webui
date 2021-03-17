@@ -7,6 +7,7 @@ import {ReportMainUserModule} from './report-main-user.module'
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NgZorroAntdModule } from "ng-zorro-antd"
 import { CmdbConsumeModule} from '../../consume/topo-main.module';
+import {ReportService} from './report-service'
 // import { reportTableView} from '../../consume/component/reportTableView.component';
 // import { CmdbWaterMarkComponent } from '../../../../app/core/chart/cmdb-chart.module'
 
@@ -22,5 +23,6 @@ import { CmdbConsumeModule} from '../../consume/topo-main.module';
     CmdbConsumeModule,
   ],
   declarations: [ReportCenterComponent],
+  providers: [ReportService],
 })
 export class ReportCenterModule {}

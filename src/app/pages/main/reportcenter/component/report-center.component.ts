@@ -2,13 +2,11 @@ import { Component, OnInit, ViewChild, ElementRef } from "@angular/core";
 import { Observable } from "rxjs/Observable";
 import { DomSanitizer } from "@angular/platform-browser";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
-// import  html2canvas from 'html2canvas'
+import { ReportService } from "../report-service";
 import * as html2canvas from "html2canvas";
 import jsPDF from "jspdf";
-// require('../../../../../resource/global/plugins/bootstrap/js/bootstrap.min.js')
 const E = html2canvas as any;
 declare var cookie: any;
-// declare var HTML2canvas = html2canvas;
 @Component({
   selector: "report-center",
   templateUrl: "./../view/report-center.component.html",
@@ -40,29 +38,52 @@ export class ReportCenterComponent implements OnInit {
     { name: "服务器主机统计(全部)", type: "serverHostUser" },
   ];
   activeGroupIndex: number = 0;
-  updateTime: string = "2020-01-29 16：30：32";
-  isadmin: any = 0;
-  pageSize: number = 10;
+  updateTime: string = "";
+  isadmin: any = "";
+  trueName: any = "";
+  pageSize: number = 1;
+  isShowSizeChanger: boolean = true
   reportType: "";
   reportDetail: string = "";
   adminGroupName = ""; // 行政组名
   adminGroupList: Array<any> = [];
-
+  adminTrueNameList: Array<any> = [
+    "配置管理员",
+    "姜婷婷",
+    "王厦",
+    "黄豁",
+    "刘钊",
+  ];
+  leaderTrueNameList: Array<any> = [
+    "曾宏祥",
+    "毛梦非",
+    "高勋",
+    "姜婷婷",
+    "谭泽廷",
+    "邹建东",
+    "马辉",
+  ];
   constructor(
     private sanitizer: DomSanitizer,
     private CmdbService: CmdbService,
-    private ELRef: ElementRef
+    private ELRef: ElementRef,
+    private ReportService: ReportService
   ) {}
   ngOnInit() {
-    this.isadmin = new cookie().getCookieValue("isAdmin");
-    this.isadmin = "";
-    if (this.isadmin == "30") {
+    this.trueName = new cookie().getCookieValue("trueName");
+    this.isadmin =
+      this.adminTrueNameList.indexOf(this.trueName) !== -1
+        ? "admin"
+        : this.leaderTrueNameList.indexOf(this.trueName) !== -1
+        ? "leader"
+        : "";
+    if (this.isadmin == "admin") {
       this.ReportViewData = this.adminData;
       this.queryInstance();
       setTimeout(() => {
         this.reportMain.getServerAndHostReportAll();
       }, 300);
-    } else if (this.isadmin === "group") {
+    } else if (this.isadmin === "leader") {
       this.ReportViewData = this.leaderData;
       this.queryInstance();
       setTimeout(() => {
@@ -72,6 +93,7 @@ export class ReportCenterComponent implements OnInit {
       this.ReportViewData = this.userData;
       setTimeout(() => {
         this.reportMainUser.getReportByGeneralUser();
+        console.log(this.reportMainUser.updateTime);
       }, 300);
     }
     this.reportType = this.ReportViewData[0].type;
@@ -132,96 +154,64 @@ export class ReportCenterComponent implements OnInit {
   }
   // 获取行政组下主机统计信息
 
-  exportPdf(){
-    const targetDom = document.getElementById('exportPdf')
-    const title = '这是导出pdf的标题'
-    const options = {
+  exportPdf() {
+    this.pageSize = 1000
+    this.isShowSizeChanger = false
+    let that = this
+    setTimeout(() => {
+      const targetDom = document.getElementById("exportPdf");
+      let reportName =
+        this.ReportViewData.find((ele) => {
+          return ele.type === this.reportType;
+        }).name || "";
+      const title = reportName + this.formatTime(new Date());
+      const options = {
         allowTaint: true,
         height: targetDom.scrollHeight,
         windowHeight: targetDom.scrollHeight,
-    }
-    html2canvas(targetDom, options).then(function(canvas) {
-        var context = canvas.getContext('2d')
-        // context.mozImageSmoothingEnabled = false
-        // context.webkitImageSmoothingEnabled = false
-        // context.msImageSmoothingEnabled = false
-        context.imageSmoothingEnabled = false
-        var pageData = canvas.toDataURL('image/jpeg', 1.0)
-        var img = new Image()
-        const width = document.documentElement.clientWidth // / 4
-        const height = document.documentElement.clientHeight
-        img.src = pageData
+      };
+      html2canvas(targetDom, options).then(function (canvas) {
+        var context = canvas.getContext("2d");
+        context.imageSmoothingEnabled = false;
+        var pageData = canvas.toDataURL("image/jpeg", 1.0);
+        var img = new Image();
+        const width = targetDom.clientWidth; // / 4
+        const height = targetDom.clientHeight;
+        console.log(width, height);
+        img.src = pageData;
         img.onload = function () {
-            // 获取dom高度、宽度
-            img.width = img.width / 2
-            img.height = img.height / 2
-            img.style.transform = 'scale(0.5)'
-            let  pdf;
-            if (width > height) {
-                // 此可以根据打印的大小进行自动调节
-                // eslint-disable-next-line
-                pdf = new jsPDF('l', 'mm', [
-                    width * 0.505,
-                    height * 0.545
-                ])
-            } else {
-                // eslint-disable-next-line
-                pdf = new jsPDF('p', 'mm', [
-                    width * 0.505,
-                    height * 0.545
-                ])
-            }
-            pdf.addImage(
-                pageData,
-                'jpeg',
-                0,
-                0,
-                width * 0.505,
-                height * 0.545
-            )
-            pdf.save(title + '.pdf')
-            
-        }
-    })
-  }
-  // 导出页面未pdf
-  // exportPdf() {
-  //   this.pageSize = 50;
-  //   // let ele = document.getElementById("exportPdf");
-  //   // let ele = this.ELRef.nativeElemeSnt.querySelectorAll('.exportPdf')[0]
-  //   // console.log("export", html2canvas, ele);
-  //   var pdf = new jsPDF('p','pt','a4');
-  //   // console.log(pdf)
-  //   console.log(html2canvas)
-    
-  //   E(document.getElementById("exportPdf")).then((canvas: any) => {
-  //     // canvas为转换后的Canvas对象
-  //     var contentWidth = canvas.width;
-  //     var contentHeight = canvas.height;
-  //     var imgWidth = 555.28;
-  //     var imgHeight = 555.28/contentWidth * contentHeight;
-  //     console.log('print')
-  //     let oImg = new Image();
-  //     oImg.src = canvas.toDataURL(); // 导出图片
-  //     imgWidth = 555.28;
-  //     imgHeight = 555.28/contentWidth * contentHeight;
-  //     pdf.addImage(oImg.src, 'JPEG', 20, 20, imgWidth, imgHeight );
-  //     // this.downloadCodeImg(oImg.src);
-  //     return pdf
-  //   });
-  // }
-  downloadCodeImg(codeIMG: any) {
-    let link = document.createElement("a");
-    let url = codeIMG; //codeIMG  要下载的路径
-    // 将url转成blob地址
-    fetch(url)
-      .then((res) => res.blob())
-      .then((blob) => {
-        // 将链接地址字符内容转变成blob地址
-        link.href = URL.createObjectURL(blob);
-        link.download = "pic";
-        document.body.appendChild(link);
-        link.click();
+          // 获取dom高度、宽度
+          img.width = img.width / 2;
+          img.height = img.height / 2;
+          img.style.transform = "scale(0.5)";
+          let pdf;
+          if (width > height) {
+            // 此可以根据打印的大小进行自动调节
+            // eslint-disable-next-line
+            pdf = new jsPDF("l", "mm", [width * 0.505, height * 0.545]);
+          } else {
+            // eslint-disable-next-line
+            pdf = new jsPDF("p", "mm", [width * 0.505, height * 0.545]);
+          }
+          pdf.addImage(pageData, "jpeg", 0, 0, width * 0.505, height * 0.545);
+          pdf.save(title + ".pdf");
+          that.pageSize = 10
+          that.isShowSizeChanger = true
+        };
       });
+    }, 300);
+  }
+  formatTime(dateTime: any) {
+    let currentDate = new Date(dateTime);
+    let Y: any = currentDate.getFullYear();
+    let M: any = currentDate.getMonth() + 1;
+    let D: any = currentDate.getDate();
+    if (M < 10) {
+      M = "0" + M;
+    }
+    if (D < 10) {
+      D = "0" + D;
+    }
+    return `${Y}${M}${D}`;
   }
 }

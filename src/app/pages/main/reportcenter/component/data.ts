@@ -584,17 +584,17 @@ export const echartsHostStatusRateData = {
         show: false,
         position: "center",
         normal: {
-          formatter: `{b}:\n {d}%`,
+          formatter: `{d}%`,
         },
       },
       data: [
         {
-          value: 59.2,
+          value: 0,
           name: "运行中",
           itemStyle: { normal: { color: "#5B74FD" } },
         },
         {
-          value: 30,
+          value: 0,
           name: "已关机",
           itemStyle: { normal: { color: "#F9695B" } },
         },

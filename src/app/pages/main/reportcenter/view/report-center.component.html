@@ -18,48 +18,52 @@
       </ul>
     </div>
 
-    <div class="module-layout" id="exportPdf" *ngIf="!reportDetail">
-      <div class="module-top">
-        <div>
-          <nz-select
-            *ngIf="'serverHostGroup' === reportType"
-            style="width: 200px"
-            nzShowSearch
-            nzAllowClear
-            nzPlaceHolder="Select a person"
-            [(ngModel)]="adminGroupName"
-            (ngModelChange)="adminGroupChange()"
-          >
-            <nz-option
-              *ngFor="let groupItem of adminGroupList"
-              [nzLabel]="groupItem"
-              [nzValue]="groupItem"
-            ></nz-option>
-          </nz-select>
+    <div class="module-layout" *ngIf="!reportDetail">
+      <div class="export-pdf-container"  id="exportPdf">
+        <div class="module-top">
+          <div>
+            <nz-select
+              *ngIf="'serverHostGroup' === reportType"
+              style="width: 200px"
+              nzShowSearch
+              nzAllowClear
+              nzPlaceHolder="Select a person"
+              [(ngModel)]="adminGroupName"
+              (ngModelChange)="adminGroupChange()"
+            >
+              <nz-option
+                *ngFor="let groupItem of adminGroupList"
+                [nzLabel]="groupItem"
+                [nzValue]="groupItem"
+              ></nz-option>
+            </nz-select>
+          </div>
+          <div>
+            <span>更新时间：{{ ReportService.getUpdateTime() }}</span>
+            <img
+              src="../../../../../assets/img/report-center/icon-download.svg"
+              alt=""
+              (click)="exportPdf()"
+            />
+          </div>
         </div>
-        <div>
-          <span>更新时间：{{ updateTime }}</span>
-          <img
-            src="../../../../../assets/img/report-center/icon-download.svg"
-            alt=""
-            (click)="exportPdf()"
-          />
-        </div>
+        <report-main
+          [pageSize]="pageSize"
+          [isShowSizeChanger]="isShowSizeChanger"
+          *ngIf="
+            'serverHostAll' === reportType || 'serverHostGroup' === reportType
+          "
+          [adminGroupName]="adminGroupName"
+          #reportMain
+        ></report-main>
+        <report-main-user
+          [groupPageSize]="pageSize"
+          [serverPageSize]="pageSize"
+          [isShowSizeChanger]="isShowSizeChanger"
+          *ngIf="'serverHostUser' === reportType"
+          #reportMainUser
+        ></report-main-user>
       </div>
-      <report-main
-        [pageSize]="pageSize"
-        *ngIf="
-          'serverHostAll' === reportType || 'serverHostGroup' === reportType
-        "
-        [adminGroupName]="adminGroupName"
-        #reportMain
-      ></report-main>
-      <report-main-user
-        [groupPageSize]="pageSize"
-        [serverPageSize]="pageSize"
-        *ngIf="'serverHostUser' === reportType"
-        #reportMainUser
-      ></report-main-user>
     </div>
     <div class="module-detail" *ngIf="reportDetail">
       <div style="overflow: hidden; height: 100%; background: #fff">

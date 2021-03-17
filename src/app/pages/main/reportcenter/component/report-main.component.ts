@@ -12,6 +12,7 @@ import {
   echartsWindowsVersionData,
 } from "./data";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
+import {ReportService} from "../report-service"
 
 declare var $: any;
 declare var config: any;
@@ -48,6 +49,7 @@ export class ReportMainComponent implements OnInit {
   @Input() pageSize: number = 10;
   pageIndex: number = 1
   @Input() adminGroupName: any;
+  @Input() isShowSizeChanger: boolean
   reportData: object
   pageLoading: boolean = false
   sortName: any
@@ -55,7 +57,8 @@ export class ReportMainComponent implements OnInit {
 
   constructor(
     private sanitizer: DomSanitizer,
-    private CmdbService: CmdbService
+    private CmdbService: CmdbService,
+    private ReportService: ReportService,
   ) {}
   ngOnInit() {
     this.pageHeight = document.documentElement.clientHeight - 110;
@@ -83,6 +86,7 @@ export class ReportMainComponent implements OnInit {
         this.overviewList.forEach((ele: any) => {
           ele.count = data.data[ele.name];
         });
+        this.ReportService.setUpdateTime(data.data['更新时间'])
         // 服务器状态统计
         this.echartsServerData.series[0].data = []
         this.echartsServerData.series[0].data[0] =
@@ -217,6 +221,7 @@ export class ReportMainComponent implements OnInit {
         this.overviewList.forEach((ele: any) => {
           ele.count = data.data[ele.name];
         });
+        this.ReportService.setUpdateTime(data.data['更新时间'])
         // 服务器状态统计
         this.echartsServerData.series[0].data = []
         this.echartsServerData.series[0].data[0] =

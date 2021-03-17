@@ -77,7 +77,7 @@
           #nzTable
           [nzScroll]="{ x: '980px'}"
           [nzData]="displayData"
-          nzShowSizeChanger
+          [(nzShowSizeChanger)]="isShowSizeChanger"
           [(nzPageSize)]='pageSize'
           [(nzPageIndex)]="pageIndex"
           [nzShowTotal]="totalTemplate"
