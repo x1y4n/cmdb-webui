@@ -67,6 +67,7 @@ export class ReportMainUserComponent implements OnInit {
   @Input() serverPageSize: number = 10;
   serverPageIndex: number = 1
   @Input() isShowSizeChanger: boolean
+  @Input() isDownload: boolean;
   currentGroupName: string = "";
   reportData: object;
   pageLoading: boolean = false;
@@ -84,6 +85,7 @@ export class ReportMainUserComponent implements OnInit {
   filterGroupValue: Array<any> = [];
   filterServerValue: Array<any> = [];
   totalServerNum: number = 0
+  allMaintainGroupDetailList: Array<any> = []
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -129,6 +131,10 @@ export class ReportMainUserComponent implements OnInit {
             }
           );
           this.getMaintainGroupByFilter()
+          this.allMaintainGroupDetailList = []
+          this.filterGroupArray.forEach((ele: any) => {
+            this.allMaintainGroupDetailList.push(this.getGroupDetail(ele.value))
+          })
           // 已关机未下架服务器
           this.serverdatasAll = this.filterGroupArray.map((ele) => {
             return data.data["已关机未下架服务器"][ele["value"]];
@@ -180,8 +186,6 @@ export class ReportMainUserComponent implements OnInit {
     this.maintainGroupData = datasFilter
     this.totalGroupNum = this.maintainGroupData.length
     this.currentGroupName = this.filterGroupArray[0]["value"];
-    // 当前维护组详情获取
-    this.getGroupDetail();
   }
   /**
    * 已关机未下架服务器
@@ -209,10 +213,9 @@ export class ReportMainUserComponent implements OnInit {
   /**
    * 各维护组详情
    */
-  getGroupDetail() {
-    let currentMaintainGroup: Object = this.reportData["维护组详情"][
-      this.currentGroupName
-    ];
+   getGroupDetail(groupName: string) {
+     console.log(groupName)
+    let currentMaintainGroup: Object = this.reportData["维护组详情"][groupName];
     // 主机状态统计
     this.echartsHostStatusRateData.series[0].data = [];
     if(currentMaintainGroup["主机状态占比"]) {
@@ -251,6 +254,13 @@ export class ReportMainUserComponent implements OnInit {
       {},
       this.echartsLinuxVersionData
     );
+    return {
+      groupName: groupName,
+      echartsHostStatusRateData: JSON.parse(JSON.stringify(this.echartsHostStatusRateData)),
+      echartsHostTypeData: JSON.parse(JSON.stringify(this.echartsHostTypeData)),
+      echartsHostEnvData: JSON.parse(JSON.stringify(this.echartsHostEnvData)),
+      echartsLinuxVersionData: JSON.parse(JSON.stringify(this.echartsLinuxVersionData)),
+    }
   }
   filterGroupChange(value: string[]): void {
     this.filterGroupValue = value
@@ -289,7 +299,6 @@ export class ReportMainUserComponent implements OnInit {
   // 查看当前维护组详情
   toGroupDetail(row: any) {
     this.currentGroupName = row.maintainName;
-    this.getGroupDetail();
   }
 
   // 下架服务器

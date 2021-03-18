@@ -10,6 +10,11 @@ import { Observable } from "rxjs/Observable";
 import { Observer } from "rxjs/Observer";
 import { ConfigService } from "../config.service";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
+import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { debounceTime } from 'rxjs/operators/debounceTime';
+import { switchMap } from 'rxjs/operators/switchMap';
+import { HttpClient } from '@angular/common/http';
+import { map } from 'rxjs/operators/map';
 
 @Component({
   selector: "configmodify-report-edit",
@@ -31,11 +36,14 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     { label: "每月", value: 2 },
     { label: "每季度", value: 3 },
   ];
+  searchChange$ = new BehaviorSubject('');
+  randomUserUrl = 'https://api.randomuser.me/?results=5';
 
   constructor(
     private fb: FormBuilder,
     private configService: ConfigService,
-    private CmdbService: CmdbService
+    private CmdbService: CmdbService,
+    private http: HttpClient
   ) {
     this.validateForm = this.fb.group({
       taskName: ["", [Validators.required], [this.userNameAsyncValidator]],
@@ -64,6 +72,9 @@ export class ConfigmodifyReportEditComponent implements OnInit {
       this.getReportPushTaskById(this.configService.getTaskId());
     }
   }
+  onSearch(value: string): void {
+    this.searchChange$.next(value);
+  }
   /**
    * 获取可选报表信息
    * roleId : 登录人员的角色（1 平台管理员和领导 0 普通用户）
@@ -83,6 +94,14 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     let url = `noticeSetting/getPushReportEmails.do`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
+        // const getRandomNameList = (name: string) => this.http.get(`${this.randomUserUrl}`).pipe(map((res: any) => res.results)).pipe(map((list: any) => {
+        //   return list.map((item: any) => `${item.name.first} ${name}`);
+        // }));
+        // console.log(getRandomNameList)
+        // const optionList$: Observable<string[]> = this.searchChange$.asObservable().pipe(debounceTime(500)).pipe(switchMap(getRandomNameList));
+        // optionList$.subscribe(data => {
+        //   this.reportEmailListOfOption = data;
+        // });
         this.reportEmailListOfOption = data.data;
         this.reportEmailShow = this.reportEmailListOfOption.slice(0, 20);
       }
@@ -130,17 +149,20 @@ export class ConfigmodifyReportEditComponent implements OnInit {
   resetForm(): void {
     this.configService.setListInfo(true);
   }
-  toSave(event: any, isStart?: boolean) {
+  /**
+   * taskState 是否启动任务 0 停止 1 启动 
+   */
+  toSave(event: any, taskState?: number) {
     if(this.configService.getOperationType() === 0) {
-      this.addReportPushJob();
+      this.addReportPushJob(taskState);
     } else {
-      this.modifyReportPushJob(isStart)
+      this.modifyReportPushJob(taskState)
     }
   }
   /**
    * 添加报表推送任务
    */
-  addReportPushJob() {
+  addReportPushJob(taskState?: number) {
     let url = `noticeSetting/addReportPushJob.do`;
     const {
       taskName,
@@ -152,7 +174,7 @@ export class ConfigmodifyReportEditComponent implements OnInit {
       ","
     )}&noticeMails=${noticeMails.join(
       ","
-    )}&noticeFrequencyID=${noticeFrequencyID}`;
+    )}&noticeFrequencyID=${noticeFrequencyID}&taskState=${taskState}`;
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
         this.configService.setListInfo(true);
@@ -162,7 +184,7 @@ export class ConfigmodifyReportEditComponent implements OnInit {
   /**
    * 编辑统计报表
    */
-  modifyReportPushJob(isStart?: boolean) {
+  modifyReportPushJob(taskState?: number) {
     let url = `noticeSetting/modifyReportPushJob.do`;
     const {
       taskName,
@@ -174,14 +196,10 @@ export class ConfigmodifyReportEditComponent implements OnInit {
       ","
     )}&noticeMails=${noticeMails.join(
       ","
-    )}&noticeFrequencyID=${noticeFrequencyID}&ID=${this.configService.getTaskId()}`;
+    )}&noticeFrequencyID=${noticeFrequencyID}&ID=${this.configService.getTaskId()}&taskState=${taskState}`;
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
-        if(isStart) {
-          // 保存并启动
-        } else {
-          this.configService.setListInfo(true);
-        }
+        this.configService.setListInfo(true);
       }
     });
   }

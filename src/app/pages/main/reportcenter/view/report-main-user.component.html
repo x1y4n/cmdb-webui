@@ -84,28 +84,32 @@
           {{ "共" + totalGroupNum + "条" }}
         </ng-template>
       </div>
-      <div class="content-title overview">
-        {{currentGroupName}}详情
-      </div>
-      <div class="overview-echarts">
-        <div>
-          <div class="echarts-container">
-            <div class="content-title">主机状态占比</div>
-            <report-echarts
-              [echartData]="echartsHostStatusRateData"
-            ></report-echarts>
+      <div *ngFor="let group of allMaintainGroupDetailList">
+        <div *ngIf="isDownload || !isDownload && currentGroupName === group.groupName">
+          <div class="content-title overview clearfix">
+            {{group.groupName}}详情
           </div>
-          <div class="echarts-container">
-            <div class="content-title">主机类型占比</div>
-            <report-echarts [echartData]="echartsHostTypeData"></report-echarts>
-          </div>
-          <div class="echarts-container">
-            <div class="content-title">主机部署环境分布占比</div>
-            <report-echarts [echartData]="echartsHostEnvData"></report-echarts>
-          </div>
-          <div class="echarts-container">
-            <div class="content-title">主机OS版本统计Top5-Linux</div>
-            <report-echarts [echartData]="echartsLinuxVersionData"></report-echarts>
+          <div class="overview-echarts">
+            <div>
+              <div class="echarts-container">
+                <div class="content-title">主机状态占比</div>
+                <report-echarts
+                  [echartData]="group.echartsHostStatusRateData"
+                ></report-echarts>
+              </div>
+              <div class="echarts-container">
+                <div class="content-title">主机类型占比</div>
+                <report-echarts [echartData]="group.echartsHostTypeData"></report-echarts>
+              </div>
+              <div class="echarts-container">
+                <div class="content-title">主机部署环境分布占比</div>
+                <report-echarts [echartData]="group.echartsHostEnvData"></report-echarts>
+              </div>
+              <div class="echarts-container">
+                <div class="content-title">主机OS版本统计Top5-Linux</div>
+                <report-echarts [echartData]="group.echartsLinuxVersionData"></report-echarts>
+              </div>
+            </div>
           </div>
         </div>
       </div>

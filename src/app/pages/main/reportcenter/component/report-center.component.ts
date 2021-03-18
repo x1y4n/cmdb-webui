@@ -41,7 +41,7 @@ export class ReportCenterComponent implements OnInit {
   updateTime: string = "";
   isadmin: any = "";
   trueName: any = "";
-  pageSize: number = 1;
+  pageSize: number = 10;
   isShowSizeChanger: boolean = true
   reportType: "";
   reportDetail: string = "";
@@ -63,6 +63,7 @@ export class ReportCenterComponent implements OnInit {
     "邹建东",
     "马辉",
   ];
+  isDownload: boolean=false
   constructor(
     private sanitizer: DomSanitizer,
     private CmdbService: CmdbService,
@@ -157,6 +158,7 @@ export class ReportCenterComponent implements OnInit {
   exportPdf() {
     this.pageSize = 1000
     this.isShowSizeChanger = false
+    this.isDownload = true
     let that = this
     setTimeout(() => {
       const targetDom = document.getElementById("exportPdf");
@@ -197,9 +199,10 @@ export class ReportCenterComponent implements OnInit {
           pdf.save(title + ".pdf");
           that.pageSize = 10
           that.isShowSizeChanger = true
+          that.isDownload = false
         };
       });
-    }, 300);
+    }, 1400);
   }
   formatTime(dateTime: any) {
     let currentDate = new Date(dateTime);

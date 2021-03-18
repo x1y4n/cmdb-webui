@@ -6,7 +6,7 @@
   >
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>任务名称</nz-form-label>
-      <nz-form-control [nzSpan]="12" nzHasFeedback >
+      <nz-form-control [nzSpan]="12" nzHasFeedback>
         <input
           nz-input
           formControlName="taskName"
@@ -71,6 +71,22 @@
             [nzValue]="option"
           ></nz-option>
         </nz-select>
+        <!-- <nz-select
+          style="width: 100%"
+          formControlName="noticeMails"
+          nzMode="multiple"
+          nzPlaceHolder="请选择接收邮箱"
+          nzAllowClear
+          nzShowSearch
+          [nzServerSearch]="true"
+          (nzOnSearch)="onSearch($event)"
+        >
+          <nz-option
+            *ngFor="let option of reportEmailShow"
+            [nzLabel]="option"
+            [nzValue]="option"
+          ></nz-option>
+        </nz-select> -->
         <nz-form-explain
           *ngIf="
             validateForm.get('noticeMails').dirty &&
@@ -107,15 +123,35 @@
     <nz-form-item>
       <nz-form-control [nzOffset]="7" [nzSpan]="12">
         <button nz-button (click)="resetForm($event)">取消</button>
-        <button nz-button nzType="primary" [disabled]="configService.getTaskState()===1"
-         *ngIf="configService.getOperationType() === 1" (click)="toEditForm($event)">
+        <button
+          nz-button
+          nzType="primary"
+          [disabled]="configService.getTaskState() === 1"
+          *ngIf="configService.getOperationType() === 1"
+          (click)="toEditForm($event)"
+        >
           编辑
         </button>
-        <span  *ngIf="configService.getOperationType() === 0 || configService.getOperationType() === 2">
-          <button nz-button nzType="primary" [disabled]="!validateForm.valid" (click)="toSave($event)">
+        <span
+          *ngIf="
+            configService.getOperationType() === 0 ||
+            configService.getOperationType() === 2
+          "
+        >
+          <button
+            nz-button
+            nzType="primary"
+            [disabled]="!validateForm.valid"
+            (click)="toSave($event, 0)"
+          >
             保存
           </button>
-          <button nz-button nzType="primary" [disabled]="!validateForm.valid" (click)="toSave($event, true)">
+          <button
+            nz-button
+            nzType="primary"
+            [disabled]="!validateForm.valid"
+            (click)="toSave($event, 1)"
+          >
             保存并启动
           </button>
         </span>

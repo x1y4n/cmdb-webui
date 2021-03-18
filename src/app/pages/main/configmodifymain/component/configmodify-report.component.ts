@@ -4,7 +4,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 import { ActivatedRoute, Router } from "@angular/router";
 import { ConfigService } from "../config.service";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
-
+declare var cookie: any;
 @Component({
   selector: "configmodify-report",
   templateUrl: "./../view/configmodify-report.component.html",
@@ -27,7 +27,23 @@ export class ConfigmodifyReportComponent implements OnInit {
   sortName: any;
   sortValue: any;
   filterValue: Array<any> = [];
-  isAdmin: ''
+  isadmin: any = "";
+  adminTrueNameList: Array<any> = [
+    "配置管理员",
+    "姜婷婷",
+    "王厦",
+    "黄豁",
+    "刘钊",
+  ];
+  leaderTrueNameList: Array<any> = [
+    "曾宏祥",
+    "毛梦非",
+    "高勋",
+    "姜婷婷",
+    "谭泽廷",
+    "邹建东",
+    "马辉",
+  ];
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -37,6 +53,13 @@ export class ConfigmodifyReportComponent implements OnInit {
     private CmdbService: CmdbService
   ) {}
   ngOnInit() {
+    let trueName = new cookie().getCookieValue("trueName");
+    this.isadmin =
+      this.adminTrueNameList.indexOf(trueName) !== -1
+        ? "admin"
+        : this.leaderTrueNameList.indexOf(trueName) !== -1
+        ? "leader"
+        : "";
     this.pageHeight = document.documentElement.clientHeight - 110;
     // 页面监听
     Observable.fromEvent(window, "resize")
@@ -54,8 +77,9 @@ export class ConfigmodifyReportComponent implements OnInit {
    * @param value
    */
   queryReportPushJobList() {
-    let url = `noticeSetting/queryReportPushJobList.do`
-    // if(!this.isAdmin) url = `noticeSetting/queryReportPushJobListByGeneralUser.do`
+    let url = this.isadmin === 'admin' || this.isadmin ==='leader' ?
+      `noticeSetting/queryReportPushJobList.do`
+      : `noticeSetting/queryReportPushJobListByGeneralUser.do`
     let state = this.filterValue.length === 1 ? this.filterValue[0] : null
     let params = `?pageIndex=${this.pageIndex}&pageSize=${this.pageSize}&taskName=${this.taskKeyword}&queryCondition${this.sortName}&querySort=${this.sortValue}&taskState=${state}`;
     this.taskLoading = true;
