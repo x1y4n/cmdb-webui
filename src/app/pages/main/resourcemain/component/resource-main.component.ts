@@ -54,7 +54,6 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
 
     feedBackOk(){
         let that =this
-        console.log(that.remarks)
         $.ajax({
             type: "POST",
             xhrFields: { withCredentials: true },

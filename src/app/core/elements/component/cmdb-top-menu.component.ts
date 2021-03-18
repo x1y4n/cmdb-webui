@@ -105,7 +105,7 @@ export class CmdbTopMenuComponent implements OnInit {
 
   currentSite: string = this.CmdbService.currentSite;
   // 认领移交部分
-  total: number;
+  total: number = 0;
   _allChecked = false;
   _dataSet: any = [];
   _indeterminate = false;
@@ -136,7 +136,7 @@ export class CmdbTopMenuComponent implements OnInit {
   transferedPagesize: number = 10
   transferedPageIndex: number = 1
   selectedTransferedDatas: Array<any> = []
-  total1: number;
+  total1: number = 0;
   statusSelect: Array<any> = []
   filtersOfStatus: Array<any> = []
   filterDropdownVisible: Boolean = false

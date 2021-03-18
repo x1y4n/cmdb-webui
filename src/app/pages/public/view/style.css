@@ -188,7 +188,7 @@ td {
     max-width: 110px;
     text-align: center;
     word-break: keep-all;
-    white-space: nowrap;
+    /* white-space: nowrap; */
     overflow: hidden;
     text-overflow: ellipsis;
 }

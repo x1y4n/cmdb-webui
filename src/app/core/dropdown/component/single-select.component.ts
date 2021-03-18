@@ -183,6 +183,7 @@ export class SingleSelectComponent implements OnChanges, OnInit {
             this.selectedDate = data[this.param2]
             this.dataSubmit.emit(this.selectedDate)
         }
+        this.fade();
     }
 
     //获取焦点展示列表
@@ -191,6 +192,7 @@ export class SingleSelectComponent implements OnChanges, OnInit {
         this.fade();
       } else {
         this.listShow = true;
+        console.log(this.listShow)
       }
     }
     //鼠标离开隐藏列表

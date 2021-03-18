@@ -1,7 +1,7 @@
 <div [style.width]="width">
   <div class='mr' (mouseover)='showX=true' style="width: 150px;" #c>
-    <nz-dropdown class="drap-icon" [nzTrigger]="'click'" [nzPlacement]="'bottomCenter'">
-      <div (click)="show() ;$event.stopPropagation();" (dbclick)="$event.stopPropagation();" nz-dropdown class="contain">
+    <nz-dropdown class="drap-icon" [nzTrigger]="'hover'" [nzPlacement]="'bottomCenter'">
+      <div (click)="show();$event.stopPropagation();" (dbclick)="$event.stopPropagation();" nz-dropdown class="contain">
         <div class="title" [ngStyle]="{'text-indent':textPosition}">{{title}}</div>
         <span *ngIf='showX' (click)='empty()' class='empty-drop-x'>×</span>
         <span class="drap-icon-down">
