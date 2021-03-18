@@ -43,7 +43,7 @@ export class ReportCenterComponent implements OnInit {
   trueName: any = "";
   pageSize: number = 10;
   isShowSizeChanger: boolean = true
-  reportType: "";
+  reportType: string = "";
   reportDetail: string = "";
   adminGroupName = ""; // 行政组名
   adminGroupList: Array<any> = [];
@@ -159,6 +159,12 @@ export class ReportCenterComponent implements OnInit {
     this.pageSize = 1000
     this.isShowSizeChanger = false
     this.isDownload = true
+    if('serverHostAll' === this.reportType || 'serverHostGroup' === this.reportType) {
+      this.reportMain.getGroupInfoByFilter(true)
+    } else {
+      this.reportMainUser.getMaintainGroupByFilter(true)
+      this.reportMainUser.getServerListByFilter(true)
+    }
     let that = this
     setTimeout(() => {
       const targetDom = document.getElementById("exportPdf");
@@ -200,6 +206,12 @@ export class ReportCenterComponent implements OnInit {
           that.pageSize = 10
           that.isShowSizeChanger = true
           that.isDownload = false
+          if('serverHostAll' === that.reportType || 'serverHostGroup' === that.reportType) {
+            that.reportMain.getGroupInfoByFilter()
+          } else {
+            that.reportMainUser.getMaintainGroupByFilter()
+            that.reportMainUser.getServerListByFilter()
+          }
         };
       });
     }, 1400);

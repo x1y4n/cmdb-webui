@@ -72,9 +72,6 @@ export class ConfigmodifyReportEditComponent implements OnInit {
       this.getReportPushTaskById(this.configService.getTaskId());
     }
   }
-  onSearch(value: string): void {
-    this.searchChange$.next(value);
-  }
   /**
    * 获取可选报表信息
    * roleId : 登录人员的角色（1 平台管理员和领导 0 普通用户）
@@ -94,16 +91,20 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     let url = `noticeSetting/getPushReportEmails.do`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        // const getRandomNameList = (name: string) => this.http.get(`${this.randomUserUrl}`).pipe(map((res: any) => res.results)).pipe(map((list: any) => {
-        //   return list.map((item: any) => `${item.name.first} ${name}`);
-        // }));
-        // console.log(getRandomNameList)
-        // const optionList$: Observable<string[]> = this.searchChange$.asObservable().pipe(debounceTime(500)).pipe(switchMap(getRandomNameList));
-        // optionList$.subscribe(data => {
-        //   this.reportEmailListOfOption = data;
-        // });
         this.reportEmailListOfOption = data.data;
-        this.reportEmailShow = this.reportEmailListOfOption.slice(0, 20);
+        this.onSearch()
+      }
+    });
+  }
+  onSearch(value?: string): void {
+    this.reportEmailShow = this.reportEmailListOfOption.filter(ele => {
+      return ele && value && ele.toLowerCase().indexOf(value.toLowerCase()) !== -1 || !value
+    }).splice(0, 20)
+    let noticeMails = this.validateForm.value.noticeMails
+    let mailList =  noticeMails ? noticeMails.split(',') : []
+    mailList.forEach((ele: any) => {
+      if(this.reportEmailListOfOption.indexOf(ele) !== -1 && this.reportEmailShow.indexOf(ele) !== -1) {
+        this.reportEmailShow.push(ele)
       }
     });
   }

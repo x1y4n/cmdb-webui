@@ -54,6 +54,7 @@ export class ReportMainComponent implements OnInit {
   pageLoading: boolean = false
   sortName: any
   sortValue: any
+  @Input() isDownload: boolean;
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -179,12 +180,13 @@ export class ReportMainComponent implements OnInit {
   /**
    * 筛选各行政组信息
    */
-  getGroupInfoByFilter() {
+  getGroupInfoByFilter(isDownload?: boolean) {
     if(!this.reportData) return
     let datas = this.reportData['各行政组统计']
     this.totalNum = Object.keys(this.reportData["各行政组统计"]).length
     let datasFilter: Array<any> = []
-    if(this.groupVaule.length === 0) {
+    console.log(isDownload)
+    if(this.groupVaule.length === 0 || isDownload) {
       datasFilter = Object.keys(this.reportData["各行政组统计"]).map(ele => {
         return datas[ele]
       })
@@ -193,6 +195,7 @@ export class ReportMainComponent implements OnInit {
        return datas[ele]
      })
     }
+    console.log(datasFilter)
     // 排序
     if(this.sortValue === 'ascend') {
       datasFilter.sort((a: any, b: any)=> {

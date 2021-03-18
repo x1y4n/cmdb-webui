@@ -163,12 +163,12 @@ export class ReportMainUserComponent implements OnInit {
   /**
    * 获取各维护组信息
    */
-  getMaintainGroupByFilter() {
+  getMaintainGroupByFilter(isDownload?: boolean) {
     if(!this.reportData) return
     let datasFilter = this.filterGroupArray.map((ele) => {
       return this.reportData["各维护组统计"][ele["value"]];
     });
-    if(this.filterGroupValue.length !== 0) {
+    if(this.filterGroupValue.length !== 0 && !isDownload) {
       datasFilter = datasFilter.filter(ele => {
         return this.filterGroupValue.indexOf(ele.maintainName) !== -1
       })
@@ -190,9 +190,9 @@ export class ReportMainUserComponent implements OnInit {
   /**
    * 已关机未下架服务器
    */
-  getServerListByFilter() {
+  getServerListByFilter(isDownload?: boolean) {
     let datasFilter = [...this.serverdatasAll]
-    if(this.filterServerValue.length !== 0) {
+    if(this.filterServerValue.length !== 0 && !isDownload) {
     datasFilter = datasFilter.filter((ele) => {
       return this.filterServerValue.indexOf(ele.tagName) !== -1
     });
@@ -214,7 +214,6 @@ export class ReportMainUserComponent implements OnInit {
    * 各维护组详情
    */
    getGroupDetail(groupName: string) {
-     console.log(groupName)
     let currentMaintainGroup: Object = this.reportData["维护组详情"][groupName];
     // 主机状态统计
     this.echartsHostStatusRateData.series[0].data = [];

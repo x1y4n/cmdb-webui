@@ -13,8 +13,11 @@
 }
 .module-layout {
   float: left;
-  margin: 0 24px 16px 0;
-  width: calc(100% - 244px);
+  /* margin: 0 24px 16px 0;
+  width: calc(100% - 244px); */
+  margin: 0 0px 16px 0;
+  padding-right: 24px;
+  width: calc(100% - 220px);
   height: 100%;
   overflow: auto;
 }

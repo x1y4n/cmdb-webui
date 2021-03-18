@@ -24,8 +24,8 @@ export class ConfigmodifyReportComponent implements OnInit {
   displayData = [...this.data];
   totalNum: number = 100;
   taskLoading: boolean = false;
-  sortName: any;
-  sortValue: any;
+  sortName: any = '';
+  sortValue: any = '';
   filterValue: Array<any> = [];
   isadmin: any = "";
   adminTrueNameList: Array<any> = [
@@ -81,7 +81,7 @@ export class ConfigmodifyReportComponent implements OnInit {
       `noticeSetting/queryReportPushJobList.do`
       : `noticeSetting/queryReportPushJobListByGeneralUser.do`
     let state = this.filterValue.length === 1 ? this.filterValue[0] : null
-    let params = `?pageIndex=${this.pageIndex}&pageSize=${this.pageSize}&taskName=${this.taskKeyword}&queryCondition${this.sortName}&querySort=${this.sortValue}&taskState=${state}`;
+    let params = `?pageIndex=${this.pageIndex}&pageSize=${this.pageSize}&taskName=${this.taskKeyword}&queryCondition=${this.sortName}&querySort=${this.sortValue}&taskState=${state}`;
     this.taskLoading = true;
     this.CmdbService.getDataByFullUrl(url + params).subscribe((data) => {
       if (data.code == "000000") {

@@ -61,8 +61,11 @@
         <nz-select
           style="width: 100%"
           formControlName="noticeMails"
-          nzMode="multiple"
+          nzMode="tags"
           nzPlaceHolder="请选择接收邮箱"
+          nzAllowClear
+          [nzServerSearch]="true"
+          (nzOnSearch)="onSearch($event)"
           [nzDisabled]="configService.getOperationType() === 1"
         >
           <nz-option
@@ -71,22 +74,6 @@
             [nzValue]="option"
           ></nz-option>
         </nz-select>
-        <!-- <nz-select
-          style="width: 100%"
-          formControlName="noticeMails"
-          nzMode="multiple"
-          nzPlaceHolder="请选择接收邮箱"
-          nzAllowClear
-          nzShowSearch
-          [nzServerSearch]="true"
-          (nzOnSearch)="onSearch($event)"
-        >
-          <nz-option
-            *ngFor="let option of reportEmailShow"
-            [nzLabel]="option"
-            [nzValue]="option"
-          ></nz-option>
-        </nz-select> -->
         <nz-form-explain
           *ngIf="
             validateForm.get('noticeMails').dirty &&
