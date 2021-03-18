@@ -44,6 +44,7 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
     isFeedBack =false
     attributeValueIncorrect = false
     relationshipIncorrect = false
+    remarks: string = ''
     feedbackip:any = ''
     feedbackinsid:any = ''
     // 错误反馈
@@ -53,11 +54,12 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
 
     feedBackOk(){
         let that =this
+        console.log(that.remarks)
         $.ajax({
             type: "POST",
             xhrFields: { withCredentials: true },
             url: config.webServer + "dataFeedback/add.do",
-            data: {attributeValueIncorrect:that.attributeValueIncorrect,relationshipIncorrect:that.relationshipIncorrect,hostIP:that.feedbackip,moduleID:'83',moduleInstanceID:that.feedbackinsid},
+            data: {attributeValueIncorrect:that.attributeValueIncorrect,relationshipIncorrect:that.relationshipIncorrect,hostIP:that.feedbackip,moduleID:'83',moduleInstanceID:that.feedbackinsid,remarks:that.remarks},
             success: function (data: any) {
                 if (data.code == "000000") {
                     that.isFeedBack = false
@@ -72,6 +74,7 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
     errorFeedBack(ip:any,insid:any){
         this.attributeValueIncorrect = false
         this.relationshipIncorrect = false
+        this.remarks = ''
         this.feedbackip = ip
         this.feedbackinsid = insid
         this.isFeedBack = true

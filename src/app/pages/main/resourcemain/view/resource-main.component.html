@@ -145,6 +145,10 @@
       <ng-template #modalContent>
         <label nz-checkbox [(ngModel)]="attributeValueIncorrect">属性错误</label>
         <label nz-checkbox [(ngModel)]="relationshipIncorrect">关系错误</label>
+        <div style="line-height: 60px;">
+          <span>备注:</span>
+          <textarea style="width: calc(100% - 40px);" row="4" nz-input [(ngModel)]="remarks"></textarea>
+        </div>
       </ng-template>
     </nz-modal>
 
