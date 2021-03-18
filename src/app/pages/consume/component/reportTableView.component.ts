@@ -104,6 +104,7 @@ export class reportTableView implements OnInit {
     { label: "实例ID", value: "moduleInstanceID" },
     { label: "属性错误", value: "attributeValueIncorrect" },
     { label: "关系错误", value: "relationshipIncorrect" },
+    { label: "备注", value: "remarks" },
     { label: "反馈时间", value: "feedbackTime" },
     { label: "反馈人", value: "feedbackPerson" },
     { label: "处理时间", value: "handleTime" },
