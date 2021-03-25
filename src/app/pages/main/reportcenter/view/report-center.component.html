@@ -1,0 +1,78 @@
+<div class="page-content-wrapper" style="margin-top: 14px">
+  <div
+    class="module-main p-height"
+    [style.height.px]="pageHeight + 47"
+    style="margin-left: 226px; background-color: #eff5fd"
+  >
+    <div class="module-aside">
+      <ul>
+        <li
+          *ngFor="let reportItem of ReportViewData; let index = index"
+          [class]="
+            index === activeGroupIndex ? 'report-list active' : 'report-list'
+          "
+          (click)="reportGroupChange(index, reportItem)"
+        >
+          {{ reportItem.name }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="module-layout" *ngIf="!reportDetail">
+      <div class="export-pdf-container"  id="exportPdf">
+        <div class="module-top">
+          <div>
+            <nz-select
+              *ngIf="'serverHostGroup' === reportType"
+              style="width: 200px"
+              nzShowSearch
+              nzAllowClear
+              nzPlaceHolder="Select a person"
+              [(ngModel)]="adminGroupName"
+              (ngModelChange)="adminGroupChange()"
+            >
+              <nz-option
+                *ngFor="let groupItem of adminGroupList"
+                [nzLabel]="groupItem"
+                [nzValue]="groupItem"
+              ></nz-option>
+            </nz-select>
+          </div>
+          <div>
+            <span>更新时间：{{ ReportService.getUpdateTime() }}</span>
+            <img
+              src="../../../../../assets/img/report-center/icon-download.svg"
+              alt=""
+              (click)="exportPdf()"
+            />
+          </div>
+        </div>
+        <report-main
+          [pageSize]="pageSize"
+          [isShowSizeChanger]="isShowSizeChanger"
+          *ngIf="
+            'serverHostAll' === reportType || 'serverHostGroup' === reportType
+          "
+          [adminGroupName]="adminGroupName"
+          #reportMain
+        ></report-main>
+        <report-main-user
+          [groupPageSize]="pageSize"
+          [serverPageSize]="pageSize"
+          [isShowSizeChanger]="isShowSizeChanger"
+          [isDownload]="isDownload"
+          *ngIf="'serverHostUser' === reportType"
+          #reportMainUser
+        ></report-main-user>
+      </div>
+    </div>
+    <div class="module-detail" *ngIf="reportDetail">
+      <div style="overflow: hidden; height: 100%; background: #fff">
+        <reportCenter-tableView
+          [type]="reportType"
+          (back)="getBack($event)"
+        ></reportCenter-tableView>
+      </div>
+    </div>
+  </div>
+</div>

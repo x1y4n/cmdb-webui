@@ -1,0 +1,759 @@
+<div *ngIf="loadingList=='loading'" style="width:100%;height:100%;position:absolute;text-align:center;">
+  <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
+</div>
+<div>
+  <!-- 综合查询 -->
+  <div class="col-md-12" style="margin-bottom:20px;" *ngIf="type=='comprehensiveSerach'">
+    <div class="col-md-5" style="margin-top:10px;display: flex;">
+      <span style="height: 30px;line-height: 30px;width: 100px">
+        报表类型：
+      </span>
+      <select [(ngModel)]="selectType" style="padding:2px;height:30px" class="form-control"
+        (change)="getCompreheniveType()">
+        <ng-container *ngFor="let item of comprehensiveArray">
+          <option [value]="item.type">{{item.name}}</option>
+        </ng-container>
+      </select>
+    </div>
+    <div class="col-md-2" style="float: right;padding: 0;">
+      <div style="margin-top: 10px;height: 30px; padding-left: 0;text-align: right;">
+        <button class="template-btn" style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;"
+          (click)="getRequest()">查询</button>
+        <button class="template-btn" style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;"
+          (click)="exportToexcle()">导出</button>
+        <!-- <button class="template-btn" style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;"
+          (click)="goBack()">返回</button> -->
+      </div>
+    </div>
+  </div>
+  <!-- 空白率查询 -->
+  <div class="col-md-12" style="margin-top:20px" *ngIf="type=='blankRateSerach'">
+    <div class="col-md-3" style="margin-top: -10px;">
+      <div class="page-sidebar-wrapper">
+        <div class="page-sidebar" [style.height.px]="pageHeight + 70"
+          style="width:98%; margin-bottom:20px;margin-right:0;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);;background-color:#ffffff;">
+          <!-- <div class="nav-top-font"> 应用子系统 </div> -->
+          <div class="li-group  nav">
+            <ul style="display: flex;flex-flow: row;justify-content: flex-start;">
+              <li class="nav " [ngClass]="{'active':kblselect==1}" style="width: 50%">
+                <a class="nav col-md-12" [ngClass]="{'active':kblselect==1}" (click)="showOrNot(1)">
+                  <span style="padding-bottom: 5px;">应用子系统</span>
+                </a>
+              </li>
+              <li class="nav" [ngClass]="{'active':kblselect==2}" style="width: 50%">
+                <a class="nav col-md-12" [ngClass]="{'active':kblselect==2}" (click)="showOrNot(2)">
+                  <span style="padding-bottom: 5px;">模型</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div *ngIf="kblselect==1" style="height:100%">
+            <form>
+              <div class="input-group input-group-sm" style="border:none;width:90%;margin-left: 10px;">
+                <input maxlength="10" #text type="text" (keyup.enter)='searchModel(text.value)'
+                  class="form-control input-circle-left" style="cursor:text;background-color:#ffffff;color:#a2a2a2"
+                  placeholder="请输入名称搜索" />
+                <span (click)='searchModel(text.value)' class="input-group-addon input-circle-right">
+                  <i class="icon-magnifier" style="cursor:pointer;color:#a2a2a2"></i>
+                </span>
+              </div>
+            </form>
+            <ul class="page-sidebar-menu" style="height: 80%;overflow-y:  auto;">
+              <li *ngFor="let tab of blackSubsys;" class="nav-item">
+                <a class="nav-link nav-toggle"
+                  style="border-top:none;overflow: hidden;text-overflow: ellipsis;height: 39px;white-space: nowrap;"
+                  (click)=' getBlackRate(tab.ID)' [ngClass]="{'selectLi':tab.ID == instanceID}" [title]="tab['名称']">
+                  <span class="title">{{tab['名称']}}</span>
+                </a>
+              </li>
+
+              <li *ngIf="blackSubsys.length >= selectPage2 * 10" class="nav-item">
+                <a class="nav-link nav-toggle" style="border-top:none;text-align: center;color: darkgray;"
+                  (click)=' getMoreSubsysBlack()'>
+                  <span class="title">加载更多</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div *ngIf="kblselect==2" style="height:100%">
+            <ul class="page-sidebar-menu" style="height: 80%;overflow-y:  auto;">
+              <li *ngFor="let tab of blackmodel;" class="nav-item">
+                <a class="nav-link nav-toggle"
+                  style="border-top:none;overflow: hidden;text-overflow: ellipsis;height: 39px;white-space: nowrap;"
+                  (click)=' getBlackRateOfModule(tab.ModuleID,tab.ModuleName)'
+                  [ngClass]="{'selectLi':tab.ModuleID == modelID}" [title]="tab.ModuleName">
+                  <span class="title">{{tab.ModuleName}}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-9" style="margin-top: 10px;">
+      <div style="padding-left: 10px;font-family: PingFang-SC-Medium;font-size: 20px;color: #000000;">
+        当前{{kblselect == 1 ?'应用子系统' :'模型'}}：
+        {{kblselect == 1 ? instanceName : modelName}}</div>
+      <div *ngIf="kblselect == 1">
+        <div *ngFor="let br of blackrateList" [style.height.px]="pageHeight"
+          style="overflow-y: auto;width: 50%;float: left;">
+          <cmdb-watermark-chart [title]="br.name" [datas]="br.brlist"></cmdb-watermark-chart>
+        </div>
+      </div>
+      <div *ngIf="kblselect == 2">
+        <!-- 筛选条件 -->
+        <div *ngIf="modelID != -1" style="margin-top: 20px;">
+          <div style="display: flex;margin-bottom: 10px">
+            <div style="display: flex;margin-right: 50px;">
+              <span style="height: 30px;line-height: 30px;">
+                是否必填项：
+              </span>
+              <select [(ngModel)]="modelRequired" style="padding:2px;height:30px;width: 100px" class="form-control">
+                <ng-container *ngFor="let item of modelRequiredList">
+                  <option [value]="item">{{item}}</option>
+                </ng-container>>
+              </select>
+            </div>
+            <div style="display: flex">
+              <span style="height: 30px;line-height: 30px;">
+                指定日期字段：
+              </span>
+              <select [(ngModel)]="dateType" style="padding:2px;height:30px;width: 150px" class="form-control">
+                <ng-container *ngFor="let item of dateTypeList">
+                  <option [value]="item.instanceColumnName">{{item.attributesName}}</option>
+                </ng-container>>
+              </select>
+            </div>
+          </div>
+          <div style="height: 30px;display: inline-flex;line-height: 30px;">
+            <div style="display: inline-flex;">
+              <span style="width: 100px;">开始日期</span>
+              <input autocomplete="off"
+                style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;"
+                id="test2" />
+            </div>
+            <div style="display: inline-flex; padding-left: 10px;">
+              <span style="width: 100px;">结束日期</span>
+              <input autocomplete="off"
+                style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;"
+                id="test3" />
+            </div>
+            <button class="template-btn"
+              style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;width: 80px;line-height: 30px;height: 30px;margin-left: 40px;"
+              (click)="getRequestModel()">查询</button>
+          </div>
+        </div>
+        <div *ngFor="let br of modelblackrateList" [style.height.px]="pageHeight"
+          style="overflow-y: auto;width: 100%;float: left;">
+          <cmdb-watermark-chart [title]="" [datas]="br.brlist"></cmdb-watermark-chart>
+        </div>
+      </div>
+    </div>
+    <!-- <zork-paging *ngIf="type=='blankRateSerach'" #pages2 [totalPage]="totalPage2" [totalNumber]="totalNumber2"
+      [end]='totalPage2' [length]='totalPage2' [currPage]='selectPage2' (change)='pageChange2($event)'>
+    </zork-paging> -->
+  </div>
+
+  <div class="col-md-12" style="margin-bottom:20px">
+    <!-- 设备出入库条件查询-->
+    <ng-container *ngIf="type=='Device_in_and_out'">
+      <div class="col-md-4">
+        <div style="margin-top: 10px;height: 30px;     display: inline-flex;line-height: 30px;">
+          <span style="width: 100px;">查询日期</span>
+          <input
+            style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none;    border-radius: 4px !IMPORTANT;"
+            id="test2" placeholder="请选择日期" />
+        </div>
+      </div>
+    </ng-container>
+    <!--设备到时间查询-->
+    <ng-container *ngIf="selectType=='Equipment_expires'">
+      <div class="col-md-5" style="margin-top:10px;display: flex">
+        <span style="height: 30px;line-height: 30px;width: 100px">
+          查询类型：
+        </span>
+        <select [(ngModel)]="queryType" style="padding:2px;height:30px" class="form-control" (change)="getCheckquery()">
+
+          <option value="1">软件-linsence</option>
+          <option value="ma">服务器-MA到期告警</option>
+        </select>
+      </div>
+      <div class="col-md-7" style="margin-top:10px" *ngIf="queryType=='ma'">
+        <div style="height: 30px;display: inline-flex;line-height: 30px;">
+          <div style="display: inline-flex;">
+            <span style="width: 100px;">开始日期</span>
+            <input autocomplete="off"
+              style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;"
+              id="test2" />
+          </div>
+          <div style="display: inline-flex; padding-left: 10px;">
+            <span style="width: 100px;">结束日期</span>
+            <input autocomplete="off"
+              style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;"
+              id="test3" />
+          </div>
+        </div>
+      </div>
+    </ng-container>
+    <!-- 设备健康状态-->
+    <ng-container *ngIf="selectType=='Equipment_health_status'">
+      <div class="col-md-5" style="margin-top:10px;height:30px;display: flex">
+        <span style="height: 30px;line-height: 30px;width: 100px">
+          健康状态：
+        </span>
+        <select [(ngModel)]="equipStatus" style="padding:2px;" class="form-control">
+
+          <ng-container *ngFor="let item of equipStatusArray">
+            <option [value]="item.value">{{item.label}}</option>
+          </ng-container>
+        </select>
+      </div>
+    </ng-container>
+    <!-- 核对查询-->
+    <ng-container *ngIf="selectType=='Check_query'">
+      <div class="col-md-5" style="margin-top:10px;height:30px;display: flex">
+        <span style="height: 30px;line-height: 30px;width: 100px">
+          查询类型：
+        </span>
+        <select [(ngModel)]="queryType" (change)="getCheckquery()" style="padding:2px;" class="form-control">
+
+          <option value="zc">资产编号</option>
+          <option value="rk">入库变更单号</option>
+          <option value="ck">出库变更单号</option>
+        </select>
+      </div>
+      <div class="col-md-7" style="margin-top:10px" *ngIf="queryType=='zc' ||queryType=='ck' ">
+        <div style="height: 30px;display: inline-flex;line-height: 30px;">
+          <div style="display: inline-flex;">
+            <span style="width: 150px;">{{queryType == "zc" ? '入库' : '出库'}}开始日期</span>
+            <input autocomplete="off"
+              style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;"
+              id="test2" />
+          </div>
+          <div style="display: inline-flex; padding-left: 10px;">
+            <span style="width: 150px;">{{queryType == "zc" ? '入库' : '出库'}}结束日期</span>
+            <input autocomplete="off"
+              style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none; border-radius: 4px !IMPORTANT;"
+              id="test3" />
+          </div>
+        </div>
+      </div>
+      <div class="col-md-7" style="margin-top:10px" *ngIf="queryType=='rk'">
+        <div class="col-md-12" style="display:flex">
+          <div style=" padding-right: 20px;">
+            <span style="height: 30px;line-height: 30px;width: 100px">
+              入库编号
+            </span>
+          </div>
+          <div class="col-md-2" style="padding:0">
+            <select [(ngModel)]="condition" style="padding:2px;" class="form-control">
+              <option value="eq">等于</option>
+              <option value="neq">不等于</option>
+              <option value="contain">包含</option>
+              <option value="notContain">不包含</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <input [(ngModel)]="rkValue"
+              style="width: 100%; height: 100%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none;    border-radius: 4px !IMPORTANT;"
+              placeholder="入库编号" />
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="col-md-2" style="float: right;padding: 0;" *ngIf="type=='Device_in_and_out'">
+      <div style="margin-top: 10px;height: 30px; padding-left: 0;text-align: right;">
+        <button class="template-btn" style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;"
+          (click)="getRequest()">查询</button>
+        <button class="template-btn" style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;"
+          (click)="exportToexcle()">导出</button>
+        <!-- <button class="template-btn" style="background: #3A88FF;border-radius: 2px !important;margin: 0 5px 0 5px;"
+          (click)="goBack()">返回</button> -->
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 scroll-style" [style.height.px]="pageHeight*0.8-10" style="overflow-y: scroll;"
+    *ngIf="loadingList=='loadingSuccess' && (type=='Device_in_and_out' || type=='comprehensiveSerach')">
+    <div *ngIf="fixedColumnIndex.length!==0" style="float:left;min-width:100px">
+      <table *ngIf="relationshipModuleName.length!=0" class="table table-striped easyui-datagrid">
+        <thead>
+          <tr>
+            <th>
+              <ng-container>序号</ng-container>
+            </th>
+            <ng-container *ngFor="let item of relationshipModuleName, let i= index">
+              <th *ngIf="fixedColumnIndex.includes(item.ralaModuleName)" style="white-space:nowrap;background:#ccc"
+                (dblclick)="fixedColumn(item.ralaModuleName)">
+                <ng-container>{{item.ralaModuleName}}</ng-container>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of detailRelationListArrayShow, let ins=index">
+            <td style="white-space:nowrap;height:29px">
+              <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.rownum}}</a>
+            </td>
+            <ng-container *ngFor="let info of relationshipModuleName, let i = index">
+              <td *ngIf="fixedColumnIndex.includes(info.ralaModuleName)" style="white-space:nowrap;height:29px">
+                <a href="javascript:;"
+                  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a>
+              </td>
+            </ng-container>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="overflow-x:auto;min-height:100%">
+      <table class="table drag-title table-striped easyui-datagrid">
+        <thead>
+          <tr>
+            <!-- ng-containe -->
+            <ng-container *ngFor="let item of relationshipModuleName, let i= index">
+              <th *ngIf="!fixedColumnIndex.includes(item.ralaModuleName)" style="white-space:nowrap"
+                (dblclick)="fixedColumn(item.ralaModuleName)">
+                <ng-container>{{item.ralaModuleName}}</ng-container>
+              </th>
+            </ng-container>
+            <ng-container *ngFor="let info of InstanceAttribute, let i = index">
+              <th draggable="true" *ngIf="!isEn(info.attributesName)" (drag)='dragRela(i)' (drop)='dropRela(i)'
+                (dragover)='dragoverRow(i)' style="white-space:nowrap">
+                {{info.attributesName}}
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of detailRelationListArrayShow, let ins=index">
+            <ng-container *ngFor="let info of relationshipModuleName, let i = index">
+              <td *ngIf="!fixedColumnIndex.includes(info.ralaModuleName)" style="white-space:nowrap;height:29px">
+                <a href="javascript:;"
+                  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a>
+              </td>
+            </ng-container>
+            <ng-container *ngFor="let info of InstanceAttribute, let i = index">
+              <td style="white-space:nowrap;height:29px" *ngIf="!isEn(info.attributesName)">
+                <a href="javascript:;"
+                  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.attributesName]}}</a>
+              </td>
+            </ng-container>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <zork-paging *ngIf="type=='Device_in_and_out' || type=='comprehensiveSerach'" #pages [totalPage]="totalPage"
+    [totalNumber]="totalNumber" [end]='totalPage' [length]='totalPage' [currPage]='selectPage'
+    (change)='pageChange($event)'></zork-paging>
+  <!-- 登录查询 -->
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px;overflow-y: scroll;" *ngIf="type=='loginSearch'">
+    <table *ngIf="loginInfoList.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th>姓名</th>
+          <th>登录时长(秒)</th>
+          <th>登录次数</th>
+        </tr>
+      </thead>
+      <tbody style="height: 500px;overflow-y:auto;">
+        <tr *ngFor="let item of loginInfoList, let ins=index">
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.TrueName}}</a>
+          </td>
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;"
+              style="display:block;height:17px;line-height:17px">&nbsp;{{formatDuring(item.duration)}}</a>
+          </td>
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.loginTimes}}</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- 认领率 -->
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px;overflow-y: scroll;" *ngIf="type=='claimRate'">
+    <table *ngIf="claimRateList.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th>应用子系统</th>
+          <th>认领率</th>
+          <th>全部</th>
+          <th>已认领</th>
+        </tr>
+      </thead>
+      <tbody style="height: 500px;overflow-y:auto;">
+        <tr *ngFor="let item of claimRateList, let ins=index">
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['应用子系统']}}</a>
+          </td>
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['认领率']}}</a>
+          </td>
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['全部']}}</a>
+          </td>
+          <td style="white-space:nowrap;height:29px">
+            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['已认领']}}</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- 待下架主机清单 -->
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px;overflow-y: scroll;" *ngIf="type=='removedMachine'">
+    <table *ngIf="removedmachinekey.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th style="min-width: 100px;text-align: center;" *ngFor="let item of removedmachinekey, let ins=index">
+            {{item.attributesName}}</th>
+        </tr>
+      </thead>
+      <tbody style="height: 500px;overflow-y:auto;">
+        <tr *ngFor="let item1 of removedmachinelist, let ins=index">
+          <td *ngFor="let item2 of removedmachinekey, let ins=index"
+            style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
+            <a href="javascript:;"
+              style="display:block;height:17px;line-height:17px">&nbsp;{{item2.attributesName=='IP'?item1['ip']:item1[item2.attributesName]}}</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- 数据审计 -->
+  <div style="height: 100%;">
+    <div class="col-md-12" style="margin-bottom:20px;height: 100%;" *ngIf="type=='repeatHost'">
+      <span>请选择类型：</span>
+      <nz-select style="width: 500px;margin-bottom:12px;" nzPlaceHolder="请选择查询类型" [(ngModel)]="repeatType"
+        (ngModelChange)="changerepeatType()">
+        <nz-option *ngFor="let option of listOfRepeatType" [nzLabel]="option.label" [nzValue]="option.value">
+        </nz-option>
+      </nz-select>
+      <div *ngIf="repeatType == 0||repeatType == 1||repeatType == 2||repeatType == 3||repeatType == 4">
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
+          <span>所属维护组：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedMaintain"
+            nzAllowClear nzPlaceHolder="请选择维护组">
+            <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
+              <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.MaintainGroupID"
+                [nzLabel]="item.GroupName"></nz-option>
+            </nz-option-group>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
+          <span>运维负责人：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedYunWei"
+            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event,1)" nzAllowClear
+            nzPlaceHolder="请选择运维负责人">
+            <ng-container *ngFor="let item of personTree1">
+              <nz-option *ngIf="!isPersonLoading" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
+            </ng-container>
+            <nz-option *ngIf="isPersonLoading" nzDisabled nzCustomContent>
+              <i class="anticon anticon-loading anticon-spin loading-icon"></i> Loading Data...
+            </nz-option>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
+          <span>&nbsp;&nbsp;&nbsp;支持人员：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedZhiChi"
+            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getPersonList($event,2)" nzAllowClear
+            nzPlaceHolder="请选择支持人员">
+            <ng-container *ngFor="let item of personTree2">
+              <nz-option *ngIf="!isPersonLoading" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
+            </ng-container>
+            <nz-option *ngIf="isPersonLoading" nzDisabled nzCustomContent>
+              <i class="anticon anticon-loading anticon-spin loading-icon"></i> Loading Data...
+            </nz-option>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
+          <span>应用子系统：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedSystem"
+            nzShowSearch [nzServerSearch]="true" (nzOnSearch)="getSystemList($event)" nzAllowClear
+            nzPlaceHolder="请选择应用子系统">
+            <ng-container *ngFor="let item of systemTree">
+              <nz-option *ngIf="!isSystemLoading" [nzValue]="item.ID" [nzLabel]="item.Name"></nz-option>
+            </ng-container>
+            <nz-option *ngIf="isSystemLoading" nzDisabled nzCustomContent>
+              <i class="anticon anticon-loading anticon-spin loading-icon"></i> Loading Data...
+            </nz-option>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:30%;display: inline-block;">
+          <span>所属行政组：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedxz" nzAllowClear
+            nzPlaceHolder="请选择行政组">
+            <nz-option *ngFor="let item of maintainTree" [nzValue]="item.OrganizationID"
+              [nzLabel]="item.OrganizationName"></nz-option>
+          </nz-select>
+        </div>
+        <div *ngIf="repeatType == 2" style="margin-bottom: 6px;width:30%;display: inline-block;">
+          <span>&nbsp;&nbsp;&nbsp;主机状态：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" [(ngModel)]="selectedStatus" nzAllowClear
+            nzPlaceHolder="请选择主机状态">
+            <nz-option *ngFor="let item of statusOptionList" [nzValue]="item" [nzLabel]="item">
+            </nz-option>
+          </nz-select>
+        </div>
+        <div *ngIf="repeatType == 3||repeatType == 4" style="margin-bottom: 6px;width:30%;display: inline-block;">
+          <span>&nbsp;&nbsp;&nbsp;机房名称：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedMachineRoom"
+            nzAllowClear nzPlaceHolder="请选择机房">
+            <nz-option *ngFor="let item of machineRoomTree" [nzValue]="item.moduleInstanceID" [nzLabel]="item.name">
+            </nz-option>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width: 60px;float: right;">
+          <button nz-button style="float: right;" nzType="primary" (click)="searchRepeatHost(1)">搜索</button>
+        </div>
+      </div>
+      <div *ngIf="repeatType == 6" style="margin-bottom: 6px">
+        <span>模型：</span>
+        <nz-select style="min-width: 350px;max-width: 90%;" nzMode="multiple" [(ngModel)]="selectedModelType"
+          nzAllowClear nzPlaceHolder="请选择模型">
+          <nz-option *ngFor="let item of modelTypeList" [nzValue]="item" [nzLabel]="item"></nz-option>
+        </nz-select>
+        <div style="margin-bottom: 6px;float: right;">
+          <button nz-button nzType="primary" (click)="searchRepeatHost(1)">搜索</button>
+        </div>
+      </div>
+      <div *ngIf="repeatType == 11" style="margin-bottom: 6px">
+        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+          <span>所属维护组：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain12" nzAllowClear
+            nzPlaceHolder="请选择维护组">
+            <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
+              <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.GroupName"
+                [nzLabel]="item.GroupName"></nz-option>
+            </nz-option-group>
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:33%;display: inline-block;">
+          <span>所属行政组：</span>
+          <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedxz12" nzAllowClear
+            nzPlaceHolder="请选择行政组">
+            <nz-option *ngFor="let item of maintainTree" [nzValue]="item.OrganizationName"
+              [nzLabel]="item.OrganizationName"></nz-option>
+
+          </nz-select>
+        </div>
+        <div style="margin-bottom: 6px;width:100px;float: right;">
+          <button nz-button nzType="primary" style="float: right;" (click)="searchRepeatHost(1)">搜索</button>
+        </div>
+      </div>
+      <div>
+        <nz-table *ngIf="repeatType == 11|| repeatType == 12" [nzLoading]="loadingHostList" #basicTable1
+          [nzShowTotal]='totalTemplate' [nzData]="repeatHostlist" [nzFrontPagination]="false" nzShowSizeChanger
+          [(nzPageSize)]="currentPageSize" [nzTotal]="totaldata" [(nzPageIndex)]="currentPageIndex"
+          (nzPageIndexChange)="changePageIndex($event)" (nzPageSizeChange)="changePageIndex($event)"
+          [nzScroll]="{ x:'1200px',y:'600px'}">
+          <thead>
+            <tr>
+              <th style="background:rgba(240,243,245,1);" nzWidth="150px"
+                *ngFor="let item of allkeyList[currentTypeKey], let ins=index">
+                {{item.label}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item1 of basicTable1.data, let ins=index">
+              <td *ngFor="let item2 of allkeyList[currentTypeKey], let ins=index"
+                (click)="showHostDetail(item1[item2.value],item2.value,item1.GroupName)">
+                <span *ngIf="item2.type!='blueclick'">{{item1[item2.value]}}</span>
+                <span *ngIf="item2.type=='blueclick'&&item1[item2.value]"
+                  style="color:#3A88FF;cursor:pointer">{{item1[item2.value]}}</span>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+        <nz-table *ngIf="repeatType != 11&&repeatType != 12" [nzLoading]="loadingHostList" #basicTable2
+          [nzShowTotal]='totalTemplate' [nzData]="repeatHostlist" nzShowSizeChanger [(nzPageSize)]="currentPageSize"
+          [nzTotal]="totaldata" [(nzPageIndex)]="currentPageIndex"
+          [nzScroll]="{ x:repeatType != 6? '1300px':'700px',y: pageHeight - 100 + 'px'}">
+          <thead>
+            <tr>
+              <th style="background:rgba(240,243,245,1);" nzWidth="110px"
+                *ngFor="let item of allkeyList[currentTypeKey], let ins=index">
+                {{item.label}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item1 of basicTable2.data, let ins=index">
+              <td *ngFor="let item2 of allkeyList[currentTypeKey], let ins=index"
+                (click)="showLJDetail(item1[item2.value],item2.value,item1['bkBizName'])">
+                <span *ngIf="item2.type=='blueclick'&&item1[item2.value]"
+                  style="color:#3A88FF;cursor:pointer">{{item1[item2.value]}}</span>
+                <span *ngIf="item2.type=='state'&&item1[item2.value]"><i class="anticon anticon-exclamation-circle"
+                    [ngStyle]="{'color':item1[item2.value] === '运行中' ? '#87d068' :item1[item2.value] === '已关机' ? '#fadb14' : 'red' }"></i>
+                  {{item1[item2.value]}}</span>
+                <span *ngIf="item2.type!='state'&&item2.type!='blueclick'">{{item1[item2.value]}}</span>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+        <ng-template #totalTemplate>
+          {{'共'+totaldata+'条'}}
+        </ng-template>
+      </div>
+    </div>
+  </div>
+  <!-- 蓝鲸未入库cmdb机器详情  弹窗 -->
+  <nz-modal [(nzVisible)]="ljnohostdetail" [nzTitle]="ljnohostTitle" nzWidth="70%" [nzOkText]="null"
+    (nzOnCancel)="ljnohostdetail = false">
+    <ng-template #ljnohostTitle>
+      未入库机器详情
+    </ng-template>
+    <nz-table [nzLoading]="loadingljnohostList" #ljnohostTable [nzData]="LjnohostdetailList">
+      <thead>
+        <tr>
+          <th style="background:rgba(240,243,245,1);" nzWidth="120px"
+            *ngFor="let item of LjnohostdetailListKey, let ins=index">
+            {{item.label}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item1 of ljnohostTable.data, let ins=index">
+          <td *ngFor="let item2 of LjnohostdetailListKey, let ins=index">
+            &nbsp;{{item1[item2.value]}}
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-modal>
+  <!-- 未安装agent主机明细  弹窗 -->
+  <nz-modal [(nzVisible)]="ljnoagentdetail" [nzTitle]="ljnoagentTitle" nzWidth="70%" [nzOkText]="null"
+    (nzOnCancel)="ljnoagentdetail = false">
+    <ng-template #ljnoagentTitle>
+      未安装agent主机明细
+    </ng-template>
+    <div style="margin-bottom: 6px;width:40%;display: inline-block;">
+      <span>所属维护组：</span>
+      <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain2" nzAllowClear
+        (ngModelChange)="showHostDetail(true,'noAgentCount',selectedMaintain2)" nzPlaceHolder="请选择维护组">
+        <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
+          <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.GroupName"
+            [nzLabel]="item.GroupName"></nz-option>
+        </nz-option-group>
+      </nz-select>
+    </div>
+    <nz-table [nzLoading]="loadingljnoagentList" #ljnoagentTable [nzData]="LjnoagentdetailList"
+      [nzShowTotal]='totalTemplate2' [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize2"
+      [nzTotal]="totaldata2" [(nzPageIndex)]="currentPageIndex2" (nzPageIndexChange)="changePageIndex2($event)"
+      (nzPageSizeChange)="changePageIndex2($event)" [nzScroll]="{ x:'1200px',y:'450px'}">
+      <thead>
+        <tr>
+          <th style="background:rgba(240,243,245,1);" nzWidth="120px"
+            *ngFor="let item of LjnoAgentListKey, let ins=index">
+            {{item.label}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item1 of ljnoagentTable.data, let ins=index">
+          <td *ngFor="let item2 of LjnoAgentListKey, let ins=index">
+            <span *ngIf="item2.type!='state'">{{item1[item2.value]}}</span>
+            <span *ngIf="item2.type=='state'&&item1[item2.value]"><i class="anticon anticon-exclamation-circle"
+                [ngStyle]="{'color':item1[item2.value] === '运行中' ? '#87d068' :item1[item2.value] === '已关机' ? '#fadb14' : 'red' }"></i>
+              {{item1[item2.value]}}</span>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-modal>
+  <ng-template #totalTemplate2>
+    {{'共'+totaldata2+'条'}}
+  </ng-template>
+  <!-- 未实现自动发现的主机明细  弹窗 -->
+  <nz-modal [(nzVisible)]="ljnoautofinddetail" [nzTitle]="ljnoautofindTitle" nzWidth="70%" [nzOkText]="null"
+    (nzOnCancel)="ljnoautofinddetail = false">
+    <ng-template #ljnoautofindTitle>
+      未实现自动发现主机明细
+    </ng-template>
+    <div style="margin-bottom: 6px;width:40%;display: inline-block;">
+      <span>所属维护组：</span>
+      <nz-select style="min-width: 250px;max-width: 90%;" nzShowSearch [(ngModel)]="selectedMaintain2" nzAllowClear
+        (ngModelChange)="showHostDetail(true,'noAutoFindCount',selectedMaintain2)" nzPlaceHolder="请选择维护组">
+        <nz-option-group *ngFor="let parent of maintainTree" [nzLabel]="parent.OrganizationName">
+          <nz-option *ngFor="let item of parent.ChildrenMaintionGroup" [nzValue]="item.GroupName"
+            [nzLabel]="item.GroupName"></nz-option>
+        </nz-option-group>
+      </nz-select>
+    </div>
+    <nz-table [nzLoading]="loadingljnoautofindList" #ljnoautofindTable [nzData]="LjnoautofinddetailList"
+      [nzShowTotal]='totalTemplate2' [nzFrontPagination]="false" nzShowSizeChanger [(nzPageSize)]="currentPageSize2"
+      [nzTotal]="totaldata2" [(nzPageIndex)]="currentPageIndex2" (nzPageIndexChange)="changePageIndex3($event)"
+      (nzPageSizeChange)="changePageIndex3($event)" [nzScroll]="{ x:'1200px',y:'450px'}">
+      <thead>
+        <tr>
+          <th style="background:rgba(240,243,245,1);" nzWidth="120px"
+            *ngFor="let item of LjnoAgentListKey, let ins=index">
+            {{item.label}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item1 of ljnoautofindTable.data, let ins=index">
+          <td *ngFor="let item2 of LjnoAgentListKey, let ins=index">
+            <span *ngIf="item2.type!='state'">{{item1[item2.value]}}</span>
+            <span *ngIf="item2.type=='state'&&item1[item2.value]"><i class="anticon anticon-exclamation-circle"
+                [ngStyle]="{'color':item1[item2.value] === '运行中' ? '#87d068' :item1[item2.value] === '已关机' ? '#fadb14' : 'red' }"></i>
+              {{item1[item2.value]}}</span>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-modal>
+  <!-- 意见反馈列表 -->
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px; overflow-y: scroll;" *ngIf="type=='opinionList'">
+    <table *ngIf="opinionListkey.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th style="min-width: 100px;text-align: center;" *ngFor="let item of opinionListkey, let ins=index">
+            {{item.label}}</th>
+        </tr>
+      </thead>
+      <tbody style="height: 500px;overflow-y:auto;">
+        <tr *ngFor="let item1 of opinionList, let ins=index">
+          <td *ngFor="let item2 of opinionListkey, let ins=index" [title]="item1[item2.value]"
+            style="white-space:nowrap;height:29px;max-width: 150px;min-width: 100px;text-align: center;">
+            <a *ngIf="item2.value!='feedbackPicturePath'" href="javascript:;"
+              style="display:block;height:17px;line-height:17px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">&nbsp;{{item1[item2.value]}}</a>
+            <a *ngIf="item2.value=='feedbackPicturePath'" (click)="getTrueImageURL(item1[item2.value])"
+              href="javascript:;"
+              style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value]&&item1[item2.value].length >0?'点击查看图片':''}}</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- 错误反馈列表 -->
+  <nz-modal [nzVisible]="previewVisible" [nzContent]="modalContent" [nzFooter]="null"
+    (nzOnCancel)="previewVisible=false">
+    <ng-template #modalContent>
+      <img [src]="previewImage" [ngStyle]="{ 'width': '100%' }" />
+    </ng-template>
+  </nz-modal>
+  <div class="col-md-12" style="margin-bottom:20px;height: 520px; overflow-y: scroll;" *ngIf="type=='errorList'">
+    <table *ngIf="errorListkey.length!=0" class="table table-striped easyui-datagrid">
+      <thead>
+        <tr>
+          <th style="min-width: 100px;text-align: center;" *ngFor="let item of errorListkey, let ins=index">
+            {{item.label}}</th>
+          <th>是否有效</th>
+          <th>是否已处理</th>
+        </tr>
+      </thead>
+      <tbody style="height: 500px;overflow-y:auto;">
+        <tr *ngFor="let item1 of errorList, let ins=index">
+          <td *ngFor="let item2 of errorListkey"
+            style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
+            <a href="javascript:;"
+              style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value])}}</a>
+          </td>
+          <td><input type="checkbox" [(ngModel)]="item1['valid']" style="margin-left: 18px;"
+              (change)="changeValid(ins)" /></td>
+          <td><input type="checkbox" [(ngModel)]="item1['handled']" style="margin-left: 18px;"
+              (change)="changeValid(ins)" /></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

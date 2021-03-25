@@ -384,11 +384,13 @@ export class PublicComponent implements OnInit {
   isFeedBack = false;
   attributeValueIncorrect = false;
   relationshipIncorrect = false;
+  remarks: string = ''
   feedbackip: any = "";
   feedbackinsid: any = "";
   errorFeedBack(ip: any, insid: any) {
     this.attributeValueIncorrect = false;
     this.relationshipIncorrect = false;
+    this.remarks = ''
     this.feedbackip = ip;
     this.feedbackinsid = insid;
     this.isFeedBack = true;
@@ -409,6 +411,7 @@ export class PublicComponent implements OnInit {
         hostIP: that.feedbackip,
         moduleID: that.tabInfos,
         moduleInstanceID: that.feedbackinsid,
+        remarks: that.remarks
       },
       success: function (data: any) {
         if (data.code == "000000") {

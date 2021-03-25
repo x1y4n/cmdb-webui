@@ -1,7 +1,9 @@
-import { Component, OnInit, ɵConsole } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
+import { Component, OnInit,ViewChild } from '@angular/core';
+import { Observable } from "rxjs";
 import { CmdbService } from '../../../../core/service/cmdb-service.service';
 import { registerLocaleData } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ConfigService } from '../config.service'
 import zh from '@angular/common/locales/zh';
 registerLocaleData(zh);
 import {
@@ -11,7 +13,6 @@ import {
   FormGroup,
   Validators
 } from '@angular/forms';
-
 
 declare var $: any;
 declare var config: any;
@@ -24,8 +25,11 @@ declare var layer: any;
   styleUrls: ['base-style.css', './style.css']
 })
 export class ConfigmodifyMainComponent implements OnInit {
-  constructor(private fb: FormBuilder, private CmdbService: CmdbService) { }
-  isAutoDiscover: boolean = true;
+  @ViewChild('configmodifyReport') configmodifyReport: any
+  constructor(private fb: FormBuilder, private CmdbService: CmdbService, 
+    private route: ActivatedRoute, private router: Router, private configService: ConfigService ) { 
+    }
+  isAutoDiscover: number = 1;
   validateForm: FormGroup;
   validateForm1: FormGroup;
   controlArray: any = [
@@ -136,12 +140,18 @@ export class ConfigmodifyMainComponent implements OnInit {
       })
     })
   }
-  toggleMenu(val: boolean) {
+  toggleMenu(val: number) {
     this.isAutoDiscover = val
-    if (!val) {
-      this.getNoticeSetting()
-    } else {
+    this.configService.setListInfo(true)
+    // this.configService.changemessage('Message from child 1.');
+    if (1 === val) {
       this.initAutoForm()
+    } else if(2 === val){
+      this.getNoticeSetting()
+    } else if (3 === val) {
+      setTimeout(() => {
+        this.configmodifyReport.queryReportPushJobList()
+      }, 200);
     }
   }
   // 初始化自动发现界面

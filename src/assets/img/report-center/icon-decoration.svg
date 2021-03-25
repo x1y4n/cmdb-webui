@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="80px" height="181px" viewBox="0 0 80 181" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>修饰元素/圆</title>
+    <g id="统计报表" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="报表中心" transform="translate(-664.000000, -170.000000)">
+            <g id="编组-6" transform="translate(444.000000, 170.000000)">
+                <g id="修饰元素/圆" transform="translate(220.000000, 0.000000)">
+                    <rect id="矩形" x="0" y="0" width="80" height="180"></rect>
+                    <circle id="椭圆形" fill="#FFFFFF" opacity="0.300463722" cx="41" cy="22" r="10"></circle>
+                    <circle id="椭圆形备份" fill="#FFFFFF" opacity="0.300463722" cx="55" cy="22" r="10"></circle>
+                    <path d="M79.9885901,172.029943 C79.9328313,133.152936 79.9033693,113.727873 79.900204,113.754754 C79.7111353,113.483124 79.3836542,113.333017 79.1074207,113.145889 C71.5166253,108.003694 62.3590878,105 52.5,105 C26.2664744,105 5,126.266474 5,152.5 C5,162.818563 8.29018711,172.368661 13.8786796,180.158413 C20.1487953,180.244273 39.53222,180.20524 72.0289537,180.041315 L72.0289537,180.041314 C76.4359007,180.019084 79.9949108,176.436942 79.9885901,172.029943 Z" id="椭圆形" fill="#FFFFFF" opacity="0.0900181362"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

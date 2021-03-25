@@ -32,6 +32,10 @@ export const pageMainRoutes: Route[] = [
         loadChildren: "./apparch/app-arch.module#AppArchModule",
       },
       {
+        path: "report-center",
+        loadChildren: "./reportcenter/report-center.module#ReportCenterModule",
+      },
+      {
         path: "rela-main",
         loadChildren: "./relamain/rela-main.module#RelaMainModule",
       },

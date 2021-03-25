@@ -122,6 +122,11 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             show: true,
           },
           {
+            name: "报表中心",
+            link: "report-center",
+            show: true,
+          },
+          {
             name: "基础资源维护",
             // icon:'fa fa-area-chart',
             link: "hostserver-main",
