@@ -102,7 +102,7 @@ export class ReportCenterComponent implements OnInit {
     // 页面监听
     Observable.fromEvent(window, "resize")
       .debounceTime(100) // 以免频繁处理
-      .subscribe((event) => {
+      .subscribe((event: any) => {
         // 这里处理页面变化时的操作
         this.pageHeight = document.documentElement.clientHeight - 110;
         // console.log(this.pageHeight);
@@ -139,7 +139,7 @@ export class ReportCenterComponent implements OnInit {
    */
   queryInstance(): void {
     let url = `reportCenter/getMaintainOfManager.do`;
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+    this.CmdbService.getDataByFullUrl(url).subscribe((data: any) => {
       if (data.code == "000000") {
         this.adminGroupList = data.data;
       }
@@ -195,10 +195,8 @@ export class ReportCenterComponent implements OnInit {
           let pdf;
           if (width > height) {
             // 此可以根据打印的大小进行自动调节
-            // eslint-disable-next-line
             pdf = new jsPDF("l", "mm", [width * 0.505, height * 0.545]);
           } else {
-            // eslint-disable-next-line
             pdf = new jsPDF("p", "mm", [width * 0.505, height * 0.545]);
           }
           pdf.addImage(pageData, "jpeg", 0, 0, width * 0.505, height * 0.545);
