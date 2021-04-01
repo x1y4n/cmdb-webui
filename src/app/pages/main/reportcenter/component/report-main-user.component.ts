@@ -219,9 +219,9 @@ export class ReportMainUserComponent implements OnInit {
     this.echartsHostStatusRateData.series[0].data = [];
     if(currentMaintainGroup["主机状态占比"]) {
       this.echartsHostStatusRateData.series[0].data[0] =
-        currentMaintainGroup["主机状态占比"]["运行中"];
+        currentMaintainGroup["主机状态占比"]["运行中"] || 0;
       this.echartsHostStatusRateData.series[0].data[1] =
-        currentMaintainGroup["主机状态占比"]["已关机"];
+        currentMaintainGroup["主机状态占比"]["已关机"] || 0;
     }
     this.echartsHostStatusRateData = Object.assign(
       {},
@@ -252,7 +252,7 @@ export class ReportMainUserComponent implements OnInit {
       let linuxKey = Object.keys(currentMaintainGroup["主机OS版本统计Top5"]);
       this.echartsLinuxVersionData.yAxis.data = linuxKey;
       this.echartsLinuxVersionData.series[0].data = linuxKey.map((ele) => {
-        return +currentMaintainGroup["主机OS版本统计Top5"][ele];
+        return +currentMaintainGroup["主机OS版本统计Top5"][ele] || 0;
       });
       this.echartsLinuxVersionData = Object.assign(
         {},

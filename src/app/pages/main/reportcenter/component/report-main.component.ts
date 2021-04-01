@@ -95,18 +95,18 @@ export class ReportMainComponent implements OnInit {
         // 服务器状态统计
         this.echartsServerData.series[0].data = []
         this.echartsServerData.series[0].data[0] =
-          data.data["服务器状态统计"]["库房"];
+          data.data["服务器状态统计"]["库房"] || 0;
         this.echartsServerData.series[0].data[1] =
-          data.data["服务器状态统计"]["已上架"];
+          data.data["服务器状态统计"]["已上架"] || 0;
         this.echartsServerData = Object.assign({}, this.echartsServerData);
         // 各数据中心服务器状态统计
         let partsKey = Object.keys(data.data["各数据中心服务器状态统计"]);
         this.echartsAllServerData.xAxis.data = partsKey;
         this.echartsAllServerData.series[0].data = partsKey.map((ele) => {
-          return data.data["各数据中心服务器状态统计"][ele]["库房"];
+          return data.data["各数据中心服务器状态统计"][ele]["库房"] || 0;
         });
         this.echartsAllServerData.series[1].data = partsKey.map((ele) => {
-          return data.data["各数据中心服务器状态统计"][ele]["已上架"];
+          return data.data["各数据中心服务器状态统计"][ele]["已上架"] || 0;
         });
         this.echartsAllServerData = Object.assign(
           {},
@@ -115,41 +115,41 @@ export class ReportMainComponent implements OnInit {
         // 主机状态统计
         this.echartsHostData.series[0].data = []
         this.echartsHostData.series[0].data[0] =
-          data.data["主机状态"]["运行中"];
+          data.data["主机状态"]["运行中"] || 0;
         this.echartsHostData.series[0].data[1] =
-          data.data["主机状态"]["已关机"];
+          data.data["主机状态"]["已关机"] || 0;
         this.echartsHostData = Object.assign({}, this.echartsHostData);
         // 各数据中心主机状态统计
         let partsKeyHost = Object.keys(data.data["各数据中心主机状态统计"]);
         this.echartsAllHostData.xAxis.data = partsKeyHost;
         this.echartsAllHostData.series[0].data = partsKeyHost.map((ele) => {
-          return data.data["各数据中心主机状态统计"][ele]["运行中"];
+          return data.data["各数据中心主机状态统计"][ele]["运行中"] || 0;
         });
         this.echartsAllHostData.series[1].data = partsKeyHost.map((ele) => {
-          return data.data["各数据中心主机状态统计"][ele]["已关机"];
+          return data.data["各数据中心主机状态统计"][ele]["已关机"] || 0;
         });
         this.echartsAllHostData = Object.assign({}, this.echartsAllHostData);
         // 主机类型占比
         this.echartsHostTypeData.series[0].data[0].value =
-          data.data["主机类型占比"]["物理机"];
+          data.data["主机类型占比"]["物理机"] || 0;
         this.echartsHostTypeData.series[0].data[1].value =
-          data.data["主机类型占比"]["虚拟机"];
+          data.data["主机类型占比"]["虚拟机"] || 0;
         this.echartsHostTypeData = Object.assign({}, this.echartsHostTypeData);
         // 主机部署环境占比
         this.echartsHostEnvData.series[0].data[0].value =
-          data.data["主机部署环境分布占比"]["生产"];
+          data.data["主机部署环境分布占比"]["生产"] || 0;
         this.echartsHostEnvData.series[0].data[1].value =
-          data.data["主机部署环境分布占比"]["灾备"];
+          data.data["主机部署环境分布占比"]["灾备"] || 0;
         this.echartsHostEnvData.series[0].data[2].value =
-          data.data["主机部署环境分布占比"]["测试"];
+          data.data["主机部署环境分布占比"]["测试"] || 0;
         this.echartsHostEnvData.series[0].data[3].value =
-          data.data["主机部署环境分布占比"]["仿真"];
+          data.data["主机部署环境分布占比"]["仿真"] || 0;
         this.echartsHostEnvData = Object.assign({}, this.echartsHostEnvData);
         // 主机OS版本统计Top5-Linux
         let linuxKey = Object.keys(data.data["主机OS版本统计Top5-Linux"]);
         this.echartsLinuxVersionData.yAxis.data = linuxKey;
         this.echartsLinuxVersionData.series[0].data = linuxKey.map((ele) => {
-          return data.data["主机OS版本统计Top5-Linux"][ele];
+          return data.data["主机OS版本统计Top5-Linux"][ele] || 0;
         });
         this.echartsLinuxVersionData = Object.assign(
           {},
@@ -160,7 +160,7 @@ export class ReportMainComponent implements OnInit {
         this.echartsWindowsVersionData.yAxis.data = windowsKey;
         this.echartsWindowsVersionData.series[0].data = windowsKey.map(
           (ele) => {
-            return data.data["主机OS版本统计Top5-windows"][ele];
+            return data.data["主机OS版本统计Top5-windows"][ele] || 0;
           }
         );
         this.echartsWindowsVersionData = Object.assign(
