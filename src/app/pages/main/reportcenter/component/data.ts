@@ -470,6 +470,12 @@ export const echartsLinuxVersionData = {
     axisTick: {
       alignWithLabel: true,
     },
+    axisLabel: {
+      interval: 0,//横轴信息全部显示
+      formatter: function(val: any) { //文本标签格式化
+        return val.length > 10 ? `${val.substring(0,10)}...` : val
+      }
+    },
   },
   series: [
     {
@@ -530,6 +536,12 @@ export const echartsWindowsVersionData = {
     },
     axisTick: {
       alignWithLabel: true,
+    },
+    axisLabel: {
+      interval: 0,//横轴信息全部显示
+      formatter: function(val: any) { //文本标签格式化
+        return val.length > 10 ? `${val.substring(0,10)}...` : val
+      }
     },
   },
   series: [

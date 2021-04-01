@@ -1,8 +1,8 @@
 
 
 var config = {
-    webServer: 'http://192.168.1.245:8080/webserver/',
-    webSocketServer: 'ws://192.168.1.245:8080/webserver/',
+    webServer: 'http://192.168.50.119:8080/webserver/',
+    webSocketServer: 'ws://192.168.50.119:8080/webserver/',
     topoUrl: 'http://localhost/my-g6/#/',
     // webServer: 'http://10.240.1.155/webserver/',
     // webSocketServer: 'ws://10.240.1.155/webserver/',

@@ -15,8 +15,23 @@ declare var cookie: any;
 export class ReportCenterComponent implements OnInit {
   @ViewChild("reportMain") reportMain: any;
   @ViewChild("reportMainUser") reportMainUser: any;
+  @ViewChild("reportMainGroup") reportMainGroup: any;
   pageHeight: number;
   ReportViewData: Array<any> = [];
+  adminUserData: Array<any> = [
+    { name: "服务器主机统计(全部)", type: "serverHostAll" },
+    { name: "服务器主机统计(各行政组)", type: "serverHostGroup" },
+    { name: "服务器主机统计", type: "serverHostUser" },
+    { name: "综合查询", type: "comprehensiveSerach" },
+    { name: "数据审计", type: "repeatHost" },
+    { name: "设备出入库", type: "Device_in_and_out" },
+    { name: "空白率查询", type: "blankRateSerach" },
+    { name: "登录查询", type: "loginSearch" },
+    { name: "认领率", type: "claimRate" },
+    { name: "待下架主机清单", type: "removedMachine" },
+    { name: "意见反馈列表", type: "opinionList" },
+    { name: "错误反馈列表", type: "errorList" },
+  ];
   adminData: Array<any> = [
     { name: "服务器主机统计(全部)", type: "serverHostAll" },
     { name: "服务器主机统计(各行政组)", type: "serverHostGroup" },
@@ -35,7 +50,7 @@ export class ReportCenterComponent implements OnInit {
     { name: "服务器主机统计(各行政组)", type: "serverHostGroup" },
   ];
   userData: Array<any> = [
-    { name: "服务器主机统计(全部)", type: "serverHostUser" },
+    { name: "服务器主机统计", type: "serverHostUser" },
   ];
   activeGroupIndex: number = 0;
   updateTime: string = "";
@@ -47,13 +62,18 @@ export class ReportCenterComponent implements OnInit {
   reportDetail: string = "";
   adminGroupName = ""; // 行政组名
   adminGroupList: Array<any> = [];
-  adminTrueNameList: Array<any> = [
-    "配置管理员",
-    "姜婷婷",
+  // 管理员、普通用户双重身份
+  adminAndUserTrueNameList: Array<any> = [
     "王厦",
     "黄豁",
+    "配置管理员",
+  ];
+  // 管理员用户
+  adminTrueNameList: Array<any> = [
+    "姜婷婷",
     "刘钊",
   ];
+  // 领导用户
   leaderTrueNameList: Array<any> = [
     "曾宏祥",
     "毛梦非",
@@ -72,29 +92,29 @@ export class ReportCenterComponent implements OnInit {
   ) {}
   ngOnInit() {
     this.trueName = new cookie().getCookieValue("trueName");
-    this.isadmin =
-      this.adminTrueNameList.indexOf(this.trueName) !== -1
+    this.isadmin = this.adminAndUserTrueNameList.indexOf(this.trueName) !== -1 
+        ? 'adminAndUser' : this.adminTrueNameList.indexOf(this.trueName)  !== -1
         ? "admin"
         : this.leaderTrueNameList.indexOf(this.trueName) !== -1
         ? "leader"
         : "";
-    if (this.isadmin == "admin") {
+    if(this.isadmin === 'adminAndUser') {
+      this.ReportViewData = this.adminUserData
+    } else if (this.isadmin == "admin") {
       this.ReportViewData = this.adminData;
-      this.queryInstance();
-      setTimeout(() => {
-        this.reportMain.getServerAndHostReportAll();
-      }, 300);
     } else if (this.isadmin === "leader") {
       this.ReportViewData = this.leaderData;
+    } else {
+      this.ReportViewData = this.userData;
+    }
+    if(this.isadmin) {
       this.queryInstance();
       setTimeout(() => {
         this.reportMain.getServerAndHostReportAll();
       }, 300);
     } else {
-      this.ReportViewData = this.userData;
       setTimeout(() => {
         this.reportMainUser.getReportByGeneralUser();
-        console.log(this.reportMainUser.updateTime);
       }, 300);
     }
     this.reportType = this.ReportViewData[0].type;
@@ -126,7 +146,12 @@ export class ReportCenterComponent implements OnInit {
     if (data.type === "serverHostGroup") {
       this.adminGroupName = this.adminGroupList[0];
       setTimeout(() => {
-        this.reportMain.getServerAndHostByGroup();
+        this.reportMainGroup.getServerAndHostByGroup();
+      }, 200);
+    }
+    if (data.type === "serverHostUser") {
+      setTimeout(() => {
+        this.reportMainUser.getReportByGeneralUser();
       }, 200);
     }
   }
@@ -150,7 +175,7 @@ export class ReportCenterComponent implements OnInit {
    */
   adminGroupChange() {
     setTimeout(() => {
-      this.reportMain.getServerAndHostByGroup();
+      this.reportMainGroup.getServerAndHostByGroup();
     }, 200);
   }
   // 获取行政组下主机统计信息

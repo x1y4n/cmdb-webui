@@ -1,9 +1,16 @@
-<nz-spin nzTip='数据加载中' class="report-main-conatiner" [nzSpinning]="pageLoading">
+<nz-spin
+  nzTip="数据加载中"
+  class="report-main-conatiner"
+  [nzSpinning]="pageLoading"
+>
   <div class="main-container">
     <div class="report-main">
       <div class="content-title overview">总览</div>
       <div class="overview-card">
-        <div class="overview-card-item" *ngFor="let overviewItem of overviewList">
+        <div
+          class="overview-card-item"
+          *ngFor="let overviewItem of overviewList"
+        >
           <img
             class="overview-decoration"
             src="../../../../../assets/img/report-center/icon-decoration.svg"
@@ -35,13 +42,15 @@
       </div>
       <div class="overview-echarts">
         <div>
-          <div class="echarts-container">
-            <div class="content-title">服务器状态统计</div>
+          <div class="echarts-container" *ngIf="serverNum!=0">
+            <div class="content-title">服务器状态统计{{serverNum}}</div>
             <report-echarts [echartData]="echartsServerData"></report-echarts>
           </div>
-          <div class="echarts-container">
+          <div class="echarts-container" *ngIf="serverNum!=0">
             <div class="content-title">各数据中心服务器状态统计</div>
-            <report-echarts [echartData]="echartsAllServerData"></report-echarts>
+            <report-echarts
+              [echartData]="echartsAllServerData"
+            ></report-echarts>
           </div>
           <div class="echarts-container">
             <div class="content-title">主机状态统计</div>
@@ -61,7 +70,9 @@
           </div>
           <div class="echarts-container">
             <div class="content-title">主机OS版本统计Top5-Linux</div>
-            <report-echarts [echartData]="echartsLinuxVersionData"></report-echarts>
+            <report-echarts
+              [echartData]="echartsLinuxVersionData"
+            ></report-echarts>
           </div>
           <div class="echarts-container">
             <div class="content-title">主机OS版本统计Top5-Windows</div>
@@ -71,14 +82,16 @@
           </div>
         </div>
       </div>
-      <div class="content-title overview clearfix">各行政组统计</div>
+      <div class="content-title overview clearfix">
+        {{ "各行政组统计" }}
+      </div>
       <div class="group-table">
         <nz-table
           #nzTable
-          [nzScroll]="{ x: '980px'}"
+          [nzScroll]="{ x: '980px' }"
           [nzData]="displayData"
           [(nzShowSizeChanger)]="isShowSizeChanger"
-          [(nzPageSize)]='pageSize'
+          [(nzPageSize)]="pageSize"
           [(nzPageIndex)]="pageIndex"
           [nzShowTotal]="totalTemplate"
           [nzTotal]="totalNum"
@@ -95,38 +108,109 @@
                 [nzFilters]="filterGroupArray"
                 (nzFilterChange)="filterGroupChange($event)"
                 id=""
+                style="text-align: left"
               >
                 行政组
               </th>
-              <th nzShowSort nzWidth="120px" nzSortKey="serverNum" id="">服务器总数</th>
-              <th nzShowSort nzWidth="100px" nzSortKey="hostNum" id="">主机总数</th>
-              <th nzShowSort nzWidth="100px" nzSortKey="virturalRate" id="">云化比率</th>
-              <th nzShowSort nzWidth="145px" nzSortKey="autoFindRate" id="">
+              <th
+                nzShowSort
+                nzWidth="120px"
+                nzSortKey="serverNum"
+                id=""
+                style="text-align: right"
+              >
+                服务器总数
+              </th>
+              <th
+                nzShowSort
+                nzWidth="100px"
+                nzSortKey="hostNum"
+                id=""
+                style="text-align: right"
+              >
+                主机总数
+              </th>
+              <th
+                nzShowSort
+                nzWidth="100px"
+                nzSortKey="virturalRate"
+                id=""
+                style="text-align: right"
+              >
+                云化比率
+              </th>
+              <th
+                nzShowSort
+                nzWidth="145px"
+                nzSortKey="autoFindRate"
+                id=""
+                style="text-align: right"
+              >
                 自动发现覆盖率
               </th>
-              <th nzShowSort nzWidth="135px" nzSortKey="blankInfoRate" id="">
+              <th
+                nzShowSort
+                nzWidth="135px"
+                nzSortKey="blankInfoRate"
+                id=""
+                style="text-align: right"
+              >
                 信息空白率
                 <nz-tooltip [nzTitle]="infoEmptyRateTip">
-                  <i nz-tooltip class="anticon anticon-question-circle-o" id=""></i>
+                  <i
+                    nz-tooltip
+                    class="anticon anticon-question-circle-o"
+                    id=""
+                  ></i>
                 </nz-tooltip>
               </th>
-              <th nzShowSort nzWidth="180px" nzSortKey="offButNotOutNum" id="">
+              <th
+                nzShowSort
+                nzWidth="180px"
+                nzSortKey="offButNotOutNum"
+                id=""
+                style="text-align: right"
+              >
                 已关机未下架服务器
                 <nz-tooltip [nzTitle]="poweroffUnremovedServerTips">
-                  <i nz-tooltip class="anticon anticon-question-circle-o" id=""></i>
+                  <i
+                    nz-tooltip
+                    class="anticon anticon-question-circle-o"
+                    id=""
+                  ></i>
                 </nz-tooltip>
               </th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let data of nzTable.data">
-              <td [title]="data.maintainName">{{ data.maintainName }}</td>
-              <td [title]="data.serverNum">{{ data.serverNum }}</td>
-              <td [title]="data.hostNum">{{ data.hostNum }}</td>
-              <td [title]="data.virturalRate">{{ data.virturalRate }}</td>
-              <td [title]="data.autoFindRate">{{ data.autoFindRate }}</td>
-              <td [title]="data.blankInfoRate">{{ data.blankInfoRate }}</td>
-              <td [title]="data.offButNotOutNum">{{ data.offButNotOutNum }}</td>
+              <td
+                [title]="data.maintainName"
+                style="text-align: left"
+              >
+                {{ data.maintainName }}
+              </td>
+              <td
+                [title]="data.serverNum"
+                style="text-align: right"
+              >
+                {{ data.serverNum }}
+              </td>
+              <td [title]="data.hostNum" style="text-align: right">
+                {{ data.hostNum }}
+              </td>
+              <td [title]="data.virturalRate" style="text-align: right">
+                {{ data.virturalRate }}
+              </td>
+              <td [title]="data.autoFindRate" style="text-align: right">
+                {{ data.autoFindRate }}
+              </td>
+              <td [title]="data.blankInfoRate" style="text-align: right">
+                {{ data.blankInfoRate }}
+              </td>
+              <td [title]="data.offButNotOutNum" style="text-align: right">
+                {{ data.offButNotOutNum }}
+              </td>
             </tr>
           </tbody>
         </nz-table>
