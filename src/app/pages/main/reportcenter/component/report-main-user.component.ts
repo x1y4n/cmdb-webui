@@ -228,31 +228,37 @@ export class ReportMainUserComponent implements OnInit {
       this.echartsHostStatusRateData
     );
     // 主机类型占比
-    this.echartsHostTypeData.series[0].data[0].value =
-      currentMaintainGroup["主机类型占比"]["物理机"] || 0;
-    this.echartsHostTypeData.series[0].data[1].value =
-      currentMaintainGroup["主机类型占比"]["虚拟机"] || 0;
+    if(currentMaintainGroup["主机类型占比"]) {
+      this.echartsHostTypeData.series[0].data[0].value =
+        currentMaintainGroup["主机类型占比"]["物理机"] || 0;
+      this.echartsHostTypeData.series[0].data[1].value =
+        currentMaintainGroup["主机类型占比"]["虚拟机"] || 0;
+    }
     this.echartsHostTypeData = Object.assign({}, this.echartsHostTypeData);
     // 主机部署环境占比
-    this.echartsHostEnvData.series[0].data[0].value =
-      currentMaintainGroup["主机部署环境分布占比"]["生产"] || 0;
-    this.echartsHostEnvData.series[0].data[1].value =
-      currentMaintainGroup["主机部署环境分布占比"]["灾备"] || 0;
-    this.echartsHostEnvData.series[0].data[2].value =
-      currentMaintainGroup["主机部署环境分布占比"]["测试"] || 0;
-    this.echartsHostEnvData.series[0].data[3].value =
-      currentMaintainGroup["主机部署环境分布占比"]["仿真"] || 0;
+    if(currentMaintainGroup["主机部署环境分布占比"]) {
+      this.echartsHostEnvData.series[0].data[0].value =
+        currentMaintainGroup["主机部署环境分布占比"]["生产"] || 0;
+      this.echartsHostEnvData.series[0].data[1].value =
+        currentMaintainGroup["主机部署环境分布占比"]["灾备"] || 0;
+      this.echartsHostEnvData.series[0].data[2].value =
+        currentMaintainGroup["主机部署环境分布占比"]["测试"] || 0;
+      this.echartsHostEnvData.series[0].data[3].value =
+        currentMaintainGroup["主机部署环境分布占比"]["仿真"] || 0;
+    }
     this.echartsHostEnvData = Object.assign({}, this.echartsHostEnvData);
     // 主机OS版本统计Top5-Linux
-    let linuxKey = Object.keys(currentMaintainGroup["主机OS版本统计Top5"]);
-    this.echartsLinuxVersionData.yAxis.data = linuxKey;
-    this.echartsLinuxVersionData.series[0].data = linuxKey.map((ele) => {
-      return +currentMaintainGroup["主机OS版本统计Top5"][ele];
-    });
-    this.echartsLinuxVersionData = Object.assign(
-      {},
-      this.echartsLinuxVersionData
-    );
+    if(currentMaintainGroup["主机OS版本统计Top5"]) {
+      let linuxKey = Object.keys(currentMaintainGroup["主机OS版本统计Top5"]);
+      this.echartsLinuxVersionData.yAxis.data = linuxKey;
+      this.echartsLinuxVersionData.series[0].data = linuxKey.map((ele) => {
+        return +currentMaintainGroup["主机OS版本统计Top5"][ele];
+      });
+      this.echartsLinuxVersionData = Object.assign(
+        {},
+        this.echartsLinuxVersionData
+      );
+    }
     return {
       groupName: groupName,
       echartsHostStatusRateData: JSON.parse(JSON.stringify(this.echartsHostStatusRateData)),

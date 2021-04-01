@@ -66,10 +66,10 @@ export class ReportCenterComponent implements OnInit {
   adminAndUserTrueNameList: Array<any> = [
     "王厦",
     "黄豁",
-    "配置管理员",
   ];
   // 管理员用户
   adminTrueNameList: Array<any> = [
+    "配置管理员",
     "姜婷婷",
     "刘钊",
   ];
@@ -142,7 +142,9 @@ export class ReportCenterComponent implements OnInit {
       this.reportDetail = "reportDetail";
     }
     if (data.type === "serverHostAll")
-      this.reportMain.getServerAndHostReportAll();
+      setTimeout(() => {
+        this.reportMain.getServerAndHostReportAll();
+      }, 200);
     if (data.type === "serverHostGroup") {
       this.adminGroupName = this.adminGroupList[0];
       setTimeout(() => {
@@ -184,8 +186,10 @@ export class ReportCenterComponent implements OnInit {
     this.pageSize = 1000
     this.isShowSizeChanger = false
     this.isDownload = true
-    if('serverHostAll' === this.reportType || 'serverHostGroup' === this.reportType) {
+    if('serverHostAll' === this.reportType) {
       this.reportMain.getGroupInfoByFilter(true)
+    } else if('serverHostGroup' === this.reportType){
+      this.reportMainGroup.getGroupInfoByFilter(true)
     } else {
       this.reportMainUser.getMaintainGroupByFilter(true)
       this.reportMainUser.getServerListByFilter(true)
@@ -229,8 +233,10 @@ export class ReportCenterComponent implements OnInit {
           that.pageSize = 10
           that.isShowSizeChanger = true
           that.isDownload = false
-          if('serverHostAll' === that.reportType || 'serverHostGroup' === that.reportType) {
+          if('serverHostAll' === that.reportType) {
             that.reportMain.getGroupInfoByFilter()
+          } else if('serverHostGroup' === that.reportType){
+            that.reportMainGroup.getGroupInfoByFilter()
           } else {
             that.reportMainUser.getMaintainGroupByFilter()
             that.reportMainUser.getServerListByFilter()
