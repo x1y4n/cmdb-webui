@@ -136,9 +136,10 @@ export class ReportMainUserComponent implements OnInit {
             this.allMaintainGroupDetailList.push(this.getGroupDetail(ele.value))
           })
           // 已关机未下架服务器
-          this.serverdatasAll = this.filterGroupArray.map((ele) => {
-            return data.data["已关机未下架服务器"][ele["value"]];
-          });
+          // this.serverdatasAll = this.filterGroupArray.map((ele) => {
+          //   return data.data["已关机未下架服务器"][ele["value"]];
+          // });
+          this.serverdatasAll =  data.data["已关机未下架服务器"]
           this.filterTagArray = []
           this.serverdatasAll.forEach((server) => {
             if (
