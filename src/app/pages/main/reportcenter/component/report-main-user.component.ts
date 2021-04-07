@@ -216,12 +216,19 @@ export class ReportMainUserComponent implements OnInit {
    */
    getGroupDetail(groupName: string) {
     let currentMaintainGroup: Object = this.reportData["维护组详情"][groupName];
+    let echartsLinux: any = JSON.parse(JSON.stringify(echartsLinuxVersionData))
+    echartsLinux.yAxis.axisLabel =  {
+      interval: 0,//横轴信息全部显示
+      formatter: function(val: any) { //文本标签格式化
+        console.log(val.length, val)
+        return val.length > 10 ? `${val.substring(0,10)}...` : val
+      }
+    }
     // 主机状态统计
-    this.echartsHostStatusRateData.series[0].data = [];
     if(currentMaintainGroup["主机状态占比"]) {
-      this.echartsHostStatusRateData.series[0].data[0] =
+      this.echartsHostStatusRateData.series[0].data[0].value =
         currentMaintainGroup["主机状态占比"]["运行中"] || 0;
-      this.echartsHostStatusRateData.series[0].data[1] =
+      this.echartsHostStatusRateData.series[0].data[1].value =
         currentMaintainGroup["主机状态占比"]["已关机"] || 0;
     }
     this.echartsHostStatusRateData = Object.assign(
@@ -251,13 +258,13 @@ export class ReportMainUserComponent implements OnInit {
     // 主机OS版本统计Top5-Linux
     if(currentMaintainGroup["主机OS版本统计Top5"]) {
       let linuxKey = Object.keys(currentMaintainGroup["主机OS版本统计Top5"]);
-      this.echartsLinuxVersionData.yAxis.data = linuxKey;
-      this.echartsLinuxVersionData.series[0].data = linuxKey.map((ele) => {
+      echartsLinux.yAxis.data = linuxKey;
+      echartsLinux.series[0].data = linuxKey.map((ele) => {
         return +currentMaintainGroup["主机OS版本统计Top5"][ele] || 0;
       });
-      this.echartsLinuxVersionData = Object.assign(
+      echartsLinux = Object.assign(
         {},
-        this.echartsLinuxVersionData
+        echartsLinux
       );
     }
     return {
@@ -265,7 +272,7 @@ export class ReportMainUserComponent implements OnInit {
       echartsHostStatusRateData: JSON.parse(JSON.stringify(this.echartsHostStatusRateData)),
       echartsHostTypeData: JSON.parse(JSON.stringify(this.echartsHostTypeData)),
       echartsHostEnvData: JSON.parse(JSON.stringify(this.echartsHostEnvData)),
-      echartsLinuxVersionData: JSON.parse(JSON.stringify(this.echartsLinuxVersionData)),
+      echartsLinuxVersionData: echartsLinux,
     }
   }
   filterGroupChange(value: string[]): void {
