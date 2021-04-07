@@ -96,12 +96,27 @@ export class ReportMainGroupComponent implements OnInit {
     }
     // 排序
     if(this.sortValue === 'ascend') {
+      console.log(this.sortName)
       datasFilter.sort((a: any, b: any)=> {
-         return a[this.sortName] < b[this.sortName] ? -1 : 1
+        if(this.sortName === 'hostNum') {
+          return +a[this.sortName] < +b[this.sortName] ? -1 : 1;
+        } else if (this.sortName === 'virturalRate' || this.sortName === 'autoFindRate' ||
+        this.sortName === 'blankInfoRate' ) {
+          return +a[this.sortName].substring(0, a[this.sortName].length - 1) <  +b[this.sortName].substring(0, b[this.sortName].length - 1) ? -1 : 1;
+        } else {
+          return a[this.sortName] < b[this.sortName] ? -1 : 1;
+        }
       })
     } else if(this.sortValue === 'descend') {
       datasFilter.sort((a: any, b: any)=> {
-        return a[this.sortName] > b[this.sortName] ? -1 : 1
+        if(this.sortName === 'hostNum') {
+          return +a[this.sortName] > +b[this.sortName] ? -1 : 1;
+        } else if (this.sortName === 'virturalRate' || this.sortName === 'autoFindRate' ||
+        this.sortName === 'blankInfoRate' ) {
+          return +a[this.sortName].substring(0, a[this.sortName].length - 1) >  +b[this.sortName].substring(0, b[this.sortName].length - 1) ? -1 : 1;
+        } else {
+          return a[this.sortName] > b[this.sortName] ? -1 : 1;
+        }
      })
     }
      this.displayData = datasFilter

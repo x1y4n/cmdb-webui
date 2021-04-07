@@ -177,11 +177,25 @@ export class ReportMainUserComponent implements OnInit {
     // 排序
     if (this.sortGroupValue === "ascend") {
       datasFilter.sort((a: any, b: any) => {
-        return a[this.sortGroupName] < b[this.sortGroupName] ? -1 : 1;
+        if(this.sortGroupName === 'hostNum') {
+          return +a[this.sortGroupName] < +b[this.sortGroupName] ? -1 : 1;
+        } else if (this.sortGroupName === 'virturalRate' || this.sortGroupName === 'autoFindRate' ||
+        this.sortGroupName === 'blankInfoRate' ) {
+          return +a[this.sortGroupName].substring(0, a[this.sortGroupName].length - 1) <  +b[this.sortGroupName].substring(0, b[this.sortGroupName].length - 1) ? -1 : 1;
+        } else {
+          return a[this.sortGroupName] < b[this.sortGroupName] ? -1 : 1;
+        }
       });
     } else if (this.sortGroupValue === "descend") {
       datasFilter.sort((a: any, b: any) => {
-        return a[this.sortGroupName] > b[this.sortGroupName] ? -1 : 1;
+        if(this.sortGroupName === 'hostNum') {
+          return +a[this.sortGroupName] > +b[this.sortGroupName] ? -1 : 1;
+        } else if (this.sortGroupName === 'virturalRate' || this.sortGroupName === 'autoFindRate' ||
+        this.sortGroupName === 'blankInfoRate' ) {
+          return +a[this.sortGroupName].substring(0, a[this.sortGroupName].length - 1) >  +b[this.sortGroupName].substring(0, b[this.sortGroupName].length - 1) ? -1 : 1;
+        } else {
+          return a[this.sortGroupName] > b[this.sortGroupName] ? -1 : 1;
+        }
       });
     }
     this.maintainGroupData = datasFilter
