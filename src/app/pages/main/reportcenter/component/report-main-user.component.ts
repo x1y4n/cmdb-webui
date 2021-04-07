@@ -220,7 +220,6 @@ export class ReportMainUserComponent implements OnInit {
     echartsLinux.yAxis.axisLabel =  {
       interval: 0,//横轴信息全部显示
       formatter: function(val: any) { //文本标签格式化
-        console.log(val.length, val)
         return val.length > 10 ? `${val.substring(0,10)}...` : val
       }
     }

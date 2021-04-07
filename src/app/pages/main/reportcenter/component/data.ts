@@ -39,7 +39,6 @@ export const echartsServerData = {
   },
   series: [
     {
-      name: "库房",
       type: "bar",
       data: '',
       //设置柱子的宽度
@@ -480,7 +479,6 @@ export const echartsLinuxVersionData = {
     axisLabel: {
       interval: 0,//横轴信息全部显示
       formatter: function(val: any) { //文本标签格式化
-        console.log(val.length, val)
         return val.length > 10 ? `${val.substring(0,10)}...` : val
       }
     },
