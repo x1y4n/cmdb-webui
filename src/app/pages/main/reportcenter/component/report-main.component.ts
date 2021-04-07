@@ -202,22 +202,30 @@ export class ReportMainComponent implements OnInit {
     // 排序
     if(this.sortValue === 'ascend') {
       datasFilter.sort((a: any, b: any)=> {
-        if(this.sortName === 'hostNum' || this.sortName === 'serverNum') {
-          return +a[this.sortName] < +b[this.sortName] ? -1 : 1;
+        if(this.sortName === 'hostNum' || this.sortName === 'serverNum'|| this.sortName==='offButNotOutNum' ) {
+          a = a[this.sortName] === '/' ? 0 : +a[this.sortName]
+          b = b[this.sortName] === '/' ? 0 : +b[this.sortName]
+          return  a < b ? -1 : 1;
         } else if (this.sortName === 'virturalRate' || this.sortName === 'autoFindRate' ||
         this.sortName === 'blankInfoRate' ) {
-          return +a[this.sortName].substring(0, a[this.sortName].length - 1) <  +b[this.sortName].substring(0, b[this.sortName].length - 1) ? -1 : 1;
+          a = a[this.sortName] === '/' ? 0 : +a[this.sortName].substring(0, a[this.sortName].length - 1)
+          b = b[this.sortName] === '/' ? 0 : +b[this.sortName].substring(0, b[this.sortName].length - 1)
+          return a <  b ? -1 : 1;
         } else {
           return a[this.sortName] < b[this.sortName] ? -1 : 1;
         }
       })
     } else if(this.sortValue === 'descend') {
       datasFilter.sort((a: any, b: any)=> {
-        if(this.sortName === 'hostNum' || this.sortName === 'serverNum') {
-          return +a[this.sortName] > +b[this.sortName] ? -1 : 1;
+        if(this.sortName === 'hostNum' || this.sortName === 'serverNum'|| this.sortName==='offButNotOutNum' ) {
+          a = a[this.sortName] === '/' ? 0 : +a[this.sortName]
+          b = b[this.sortName] === '/' ? 0 : +b[this.sortName]
+          return  a > b ? -1 : 1;
         } else if (this.sortName === 'virturalRate' || this.sortName === 'autoFindRate' ||
         this.sortName === 'blankInfoRate' ) {
-          return +a[this.sortName].substring(0, a[this.sortName].length - 1) >  +b[this.sortName].substring(0, b[this.sortName].length - 1) ? -1 : 1;
+          a = a[this.sortName] === '/' ? 0 : +a[this.sortName].substring(0, a[this.sortName].length - 1)
+          b = b[this.sortName] === '/' ? 0 : +b[this.sortName].substring(0, b[this.sortName].length - 1)
+          return a >  b ? -1 : 1;
         } else {
           return a[this.sortName] > b[this.sortName] ? -1 : 1;
         }
