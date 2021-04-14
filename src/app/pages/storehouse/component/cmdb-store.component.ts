@@ -1097,5 +1097,52 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.RelaIndeterminate = true;
       }
     }
+
+    // 错误反馈
+    isFeedBack = false;
+    attributeValueIncorrect = false;
+    relationshipIncorrect = false;
+    remarks: string = ''
+    feedbackip: any = "";
+    feedbackinsid: any = "";
+    errorFeedBack(ip: any, insid: any, modal: any) {
+      this.attributeValueIncorrect = false;
+      this.relationshipIncorrect = false;
+      this.remarks = ''
+      this.feedbackip = ip;
+      this.feedbackinsid = insid;
+      this.isFeedBack = true;
+    }
+    feedBackCancel() {
+      this.isFeedBack = false;
+    }
+  
+    feedBackOk() {
+      let that = this;
+      $.ajax({
+        type: "POST",
+        xhrFields: { withCredentials: true },
+        url: config.webServer + "dataFeedback/add.do",
+        data: {
+          attributeValueIncorrect: that.attributeValueIncorrect,
+          relationshipIncorrect: that.relationshipIncorrect,
+          hostIP: that.feedbackip,
+          moduleID: that.tabInfos,
+          moduleInstanceID: that.feedbackinsid,
+          remarks: that.remarks
+        },
+        success: function (data: any) {
+          if (data.code == "000000") {
+            that.isFeedBack = false;
+            toastr.options.timeOut = "5000"
+            toastr["success"]("您的反馈已提交成功，预计将于3个工作日内处理完毕，谢谢！", "提示：");
+            toastr.options.timeOut = "2000"
+          } else {
+            toastr["warning"](data.message);
+          }
+        },
+        dataType: "json",
+      });
+    }
 }
 

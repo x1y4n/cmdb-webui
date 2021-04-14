@@ -99,9 +99,9 @@ export class reportTableView implements OnInit {
   // 错误反馈列表
   errorListkey = [
     { label: "反馈id", value: "id" },
-    { label: "主机名", value: "hostName" },
-    { label: "主机IP", value: "hostIP" },
-    { label: "实例ID", value: "moduleInstanceID" },
+    { label: "名称", value: "hostName" },
+    { label: "IP", value: "hostIP" },
+    { label: "来源", value: "moduleName" },
     { label: "属性错误", value: "attributeValueIncorrect" },
     { label: "关系错误", value: "relationshipIncorrect" },
     { label: "备注", value: "remarks" },
