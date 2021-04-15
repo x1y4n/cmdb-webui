@@ -115,7 +115,7 @@ export class MaintaingroupMainComponent implements OnInit {
    * @param keyword 
    */
   queryInstance(): void {
-    let url = `instance/queryInstance.do?moduleID=172&pageSize=30&pageNum=1`
+    let url = `instance/queryInstance.do?moduleID=172&pageSize=100&pageNum=1`
     this.CmdbService.getDataByFullUrl(url).subscribe(data => {
       if (data.code == '000000') {
         let listArr: Array<any> = []
