@@ -293,12 +293,14 @@
         <tbody>
           <tr *ngFor="let item of detailRelationListArrayShow, let ins=index">
             <td style="white-space:nowrap;height:29px">
-              <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.rownum}}</a>
+              <!-- <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.rownum}}</a> -->
+              &nbsp;{{item.rownum}}
             </td>
             <ng-container *ngFor="let info of relationshipModuleName, let i = index">
               <td *ngIf="fixedColumnIndex.includes(info.ralaModuleName)" style="white-space:nowrap;height:29px">
-                <a href="javascript:;"
-                  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a>
+                <!-- <a href="javascript:;"
+                  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a> -->
+                  &nbsp;{{item[info.ralaModuleName]}}
               </td>
             </ng-container>
           </tr>
@@ -328,14 +330,16 @@
           <tr *ngFor="let item of detailRelationListArrayShow, let ins=index">
             <ng-container *ngFor="let info of relationshipModuleName, let i = index">
               <td *ngIf="!fixedColumnIndex.includes(info.ralaModuleName)" style="white-space:nowrap;height:29px">
-                <a href="javascript:;"
-                  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a>
+                <!-- <a href="javascript:;"
+                  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a> -->
+                  &nbsp;{{item[info.ralaModuleName]}}
               </td>
             </ng-container>
             <ng-container *ngFor="let info of InstanceAttribute, let i = index">
               <td style="white-space:nowrap;height:29px" *ngIf="!isEn(info.attributesName)">
-                <a href="javascript:;"
-                  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.attributesName]}}</a>
+                <!-- <a href="javascript:;"
+                  style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.attributesName]}}</a> -->
+                  &nbsp;{{item[info.attributesName]}}
               </td>
             </ng-container>
           </tr>
@@ -359,14 +363,17 @@
       <tbody style="height: 500px;overflow-y:auto;">
         <tr *ngFor="let item of loginInfoList, let ins=index">
           <td style="white-space:nowrap;height:29px">
-            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.TrueName}}</a>
+            <!-- <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.TrueName}}</a> -->
+            &nbsp;{{item.TrueName}}
           </td>
           <td style="white-space:nowrap;height:29px">
-            <a href="javascript:;"
-              style="display:block;height:17px;line-height:17px">&nbsp;{{formatDuring(item.duration)}}</a>
+            <!-- <a href="javascript:;"
+              style="display:block;height:17px;line-height:17px">&nbsp;{{formatDuring(item.duration)}}</a> -->
+              &nbsp;{{formatDuring(item.duration)}}
           </td>
           <td style="white-space:nowrap;height:29px">
-            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.loginTimes}}</a>
+            <!-- <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.loginTimes}}</a> -->
+            &nbsp;{{item.loginTimes}}
           </td>
         </tr>
       </tbody>
@@ -386,16 +393,20 @@
       <tbody style="height: 500px;overflow-y:auto;">
         <tr *ngFor="let item of claimRateList, let ins=index">
           <td style="white-space:nowrap;height:29px">
-            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['应用子系统']}}</a>
+            <!-- <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['应用子系统']}}</a> -->
+            &nbsp;{{item['应用子系统']}}
           </td>
           <td style="white-space:nowrap;height:29px">
-            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['认领率']}}</a>
+            <!-- <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['认领率']}}</a> -->
+            &nbsp;{{item['认领率']}}
           </td>
           <td style="white-space:nowrap;height:29px">
-            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['全部']}}</a>
+            <!-- <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['全部']}}</a> -->
+            &nbsp;{{item['全部']}}
           </td>
           <td style="white-space:nowrap;height:29px">
-            <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['已认领']}}</a>
+            <!-- <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item['已认领']}}</a> -->
+            &nbsp;{{item['已认领']}}
           </td>
         </tr>
       </tbody>
@@ -414,8 +425,9 @@
         <tr *ngFor="let item1 of removedmachinelist, let ins=index">
           <td *ngFor="let item2 of removedmachinekey, let ins=index"
             style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
-            <a href="javascript:;"
-              style="display:block;height:17px;line-height:17px">&nbsp;{{item2.attributesName=='IP'?item1['ip']:item1[item2.attributesName]}}</a>
+            <!-- <a href="javascript:;"
+              style="display:block;height:17px;line-height:17px">&nbsp;{{item2.attributesName=='IP'?item1['ip']:item1[item2.attributesName]}}</a> -->
+              &nbsp;{{item2.attributesName=='IP'?item1['ip']:item1[item2.attributesName]}}
           </td>
         </tr>
       </tbody>
@@ -745,8 +757,9 @@
         <tr *ngFor="let item1 of errorList, let ins=index">
           <td *ngFor="let item2 of errorListkey"
             style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
-            <a href="javascript:;"
-              style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value])}}</a>
+            <!-- <a href="javascript:;"
+              style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value])}}</a> -->
+              &nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value])}}
           </td>
           <td><input type="checkbox" [(ngModel)]="item1['valid']" style="margin-left: 18px;"
               (change)="changeValid(ins)" /></td>
