@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { ReportCenterComponent } from "./component/report-center.component";
 import { ReportCenterRoutingModule } from "./report-center-routing.module";
 import { ReportMainModule } from "./report-main.module";
+import { ReportMainGroupModule } from './report-main-group.module'
 import {ReportMainUserModule} from './report-main-user.module'
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NgZorroAntdModule } from "ng-zorro-antd"
@@ -16,6 +17,7 @@ import {ReportService} from './report-service'
     CommonModule,
     ReportCenterRoutingModule,
     ReportMainModule,
+    ReportMainGroupModule,
     FormsModule,
     ReactiveFormsModule,
     NgZorroAntdModule,

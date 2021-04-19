@@ -51,11 +51,22 @@
           [pageSize]="pageSize"
           [isShowSizeChanger]="isShowSizeChanger"
           *ngIf="
-            'serverHostAll' === reportType || 'serverHostGroup' === reportType
+            'serverHostAll' === reportType
           "
           [adminGroupName]="adminGroupName"
+          [reportType]="reportType"
           #reportMain
         ></report-main>
+        <report-main-group
+          [pageSize]="pageSize"
+          [isShowSizeChanger]="isShowSizeChanger"
+          *ngIf="
+            'serverHostGroup' === reportType
+          "
+          [adminGroupName]="adminGroupName"
+          [reportType]="reportType"
+          #reportMainGroup
+        ></report-main-group>
         <report-main-user
           [groupPageSize]="pageSize"
           [serverPageSize]="pageSize"

@@ -62,7 +62,9 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
             success: function (data: any) {
                 if (data.code == "000000") {
                     that.isFeedBack = false
-                    toastr["success"]("错误反馈成功", "提示：");
+                    toastr.options.timeOut = "5000"
+                    toastr["success"]("您的反馈已提交成功，预计将于3个工作日内处理完毕，谢谢！", "提示：");
+                    toastr.options.timeOut = "2000"
                 } else {
                     toastr["warning"](data.message);
                 }

@@ -103,7 +103,20 @@
   </div>
 </div>
 
-
+<nz-modal [nzTitle]="modalTitle" [nzContent]="modalContent" [(nzVisible)]="isFeedBack"
+(nzOnCancel)="feedBackCancel()" (nzOnOk)="feedBackOk()">
+  <ng-template #modalTitle>
+    错误反馈
+  </ng-template>
+  <ng-template #modalContent>
+    <label nz-checkbox [(ngModel)]="attributeValueIncorrect">属性错误</label>
+    <label nz-checkbox [(ngModel)]="relationshipIncorrect">关系错误</label>
+    <div style="line-height: 60px;">
+      <span>备注:</span>
+      <textarea style="width: calc(100% - 40px);" row="4" nz-input [(ngModel)]="remarks"></textarea>
+    </div>
+  </ng-template>
+</nz-modal>
 <!--弹框展示row细节-->
 <ng-container *ngFor="let modal of modalList">
   <div *ngIf='modal !== null' [id]="modal.modalId" style="overflow: hidden;height:100%">
@@ -117,6 +130,9 @@
             <span (click)='modal.newModInsFlag=1' [ngClass]="{'selRelaIns':modal.newModInsFlag==1}"
               style="font-size: 12px;cursor:pointer;font-weight: 600;display:inline-block;padding:8px;margin-right:10px;height: 35px;">
               基本属性 </span>
+            <button nz-button nzSize="small" nzType="primary"
+              style="float: right;margin-right: 16px;margin-top:5px;"
+              (click)="errorFeedBack(modal.selRow.ip,modal.selRow.ModuleInstanceID)">错误反馈</button>  
             <ng-container *ngFor='let relaTab of modal.allRelaGroup '>
               <span *ngIf='relaTab.ralationshipGroupName!="基础关系"'
                 (click)='modal.newModInsFlag=relaTab.ralationshipGroupID'

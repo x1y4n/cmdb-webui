@@ -15,6 +15,8 @@ import { debounceTime } from 'rxjs/operators/debounceTime';
 import { switchMap } from 'rxjs/operators/switchMap';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators/map';
+declare var cookie: any;
+declare var toastr: any;
 
 @Component({
   selector: "configmodify-report-edit",
@@ -36,6 +38,31 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     { label: "每月", value: 2 },
     { label: "每季度", value: 3 },
   ];
+  // 管理员、普通用户双重身份
+  adminAndUserTrueNameList: Array<any> = [
+    "王厦",
+    "黄豁",
+  ];
+  // 管理员用户
+  adminTrueNameList: Array<any> = [
+    "配置管理员",
+    "姜婷婷",
+    "刘钊",
+  ];
+  // 领导用户
+  leaderTrueNameList: Array<any> = [
+    "曾宏祥",
+    "毛梦非",
+    "高勋",
+    "姜婷婷",
+    "谭泽廷",
+    "邹建东",
+    "马辉",
+  ];
+  
+
+  trueName: any = ''
+  isadmin: string = ''
   searchChange$ = new BehaviorSubject('');
   randomUserUrl = 'https://api.randomuser.me/?results=5';
 
@@ -53,6 +80,13 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     });
   }
   ngOnInit() {
+    this.trueName = new cookie().getCookieValue("trueName");
+    this.isadmin = this.adminAndUserTrueNameList.indexOf(this.trueName) !== -1 
+        ? 'adminAndUser' : this.adminTrueNameList.indexOf(this.trueName)  !== -1
+        ? "admin"
+        : this.leaderTrueNameList.indexOf(this.trueName) !== -1
+        ? "leader"
+        : "";
     this.pageHeight = document.documentElement.clientHeight - 110;
 
     // 页面监听
@@ -63,7 +97,7 @@ export class ConfigmodifyReportEditComponent implements OnInit {
         this.pageHeight = document.documentElement.clientHeight - 110;
         // console.log(this.pageHeight);
       });
-    this.getPushReportType(1);
+    this.getPushReportType(this.isadmin === 'adminAndUser'? '1,2' : this.isadmin ? '1' : '2');
     this.getPushReportEmails();
     if (
       this.configService.getOperationType() === 1 ||
@@ -76,7 +110,7 @@ export class ConfigmodifyReportEditComponent implements OnInit {
    * 获取可选报表信息
    * roleId : 登录人员的角色（1 平台管理员和领导 0 普通用户）
    */
-  getPushReportType(roleId: number) {
+  getPushReportType(roleId: any) {
     let url = `noticeSetting/getPushReportType.do?roleId=${roleId}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
@@ -179,6 +213,8 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
         this.configService.setListInfo(true);
+      } else {
+        toastr["warning"](data.message);
       }
     });
   }
@@ -197,10 +233,12 @@ export class ConfigmodifyReportEditComponent implements OnInit {
       ","
     )}&noticeMails=${noticeMails.join(
       ","
-    )}&noticeFrequencyID=${noticeFrequencyID}&ID=${this.configService.getTaskId()}&taskState=${taskState}`;
+    )}&noticeFrequencyID=${noticeFrequencyID}&id=${this.configService.getTaskId()}&taskState=${taskState}`;
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
         this.configService.setListInfo(true);
+      } else {
+        toastr["warning"](data.message);
       }
     });
   }

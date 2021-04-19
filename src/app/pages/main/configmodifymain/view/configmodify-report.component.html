@@ -49,9 +49,7 @@
           <th nzShowSort id="" nzSortKey="CreateTime">创建时间</th>
           <th nzShowSort id="" nzSortKey="UpdateTime">最后更新时间</th>
           <th
-            nzShowSort
             id=""
-            nzSortKey="操作"
             nzWidth="150px"
             style="text-align: center"
           >
@@ -60,7 +58,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of nzTable.data">
+        <tr *ngFor="let data of nzTable.data" (dblclick)="addOrEditTask(data, 1)">
           <td>{{ data.TaskName }}</td>
           <td>
             <span *ngIf="data.TaskState === 1">

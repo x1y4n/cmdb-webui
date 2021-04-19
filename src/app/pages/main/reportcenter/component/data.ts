@@ -2,9 +2,15 @@ export const echartsServerData = {
   grid: {
     left: "16px",
     right: "3%",
-    top: "5%",
+    top: "45px",
     bottom: "3%",
     containLabel: true,
+  },
+  legend: {
+    x: "right",
+    y: "top",
+    data: ["库房", "已上架"],
+    itemGap: 5,
   },
   tooltip: {
     trigger: "axis",
@@ -186,7 +192,7 @@ export const echartsHostData = {
   grid: {
     left: "16px",
     right: "3%",
-    top: "5%",
+    top: "45px",
     bottom: "3%",
     containLabel: true,
   },
@@ -470,6 +476,12 @@ export const echartsLinuxVersionData = {
     axisTick: {
       alignWithLabel: true,
     },
+    axisLabel: {
+      interval: 0,//横轴信息全部显示
+      formatter: function(val: any) { //文本标签格式化
+        return val.length > 10 ? `${val.substring(0,10)}...` : val
+      }
+    },
   },
   series: [
     {
@@ -530,6 +542,12 @@ export const echartsWindowsVersionData = {
     },
     axisTick: {
       alignWithLabel: true,
+    },
+    axisLabel: {
+      interval: 0,//横轴信息全部显示
+      formatter: function(val: any) { //文本标签格式化
+        return val.length > 10 ? `${val.substring(0,10)}...` : val
+      }
     },
   },
   series: [

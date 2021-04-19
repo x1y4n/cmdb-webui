@@ -136,9 +136,10 @@ export class ReportMainUserComponent implements OnInit {
             this.allMaintainGroupDetailList.push(this.getGroupDetail(ele.value))
           })
           // 已关机未下架服务器
-          this.serverdatasAll = this.filterGroupArray.map((ele) => {
-            return data.data["已关机未下架服务器"][ele["value"]];
-          });
+          // this.serverdatasAll = this.filterGroupArray.map((ele) => {
+          //   return data.data["已关机未下架服务器"][ele["value"]];
+          // });
+          this.serverdatasAll =  data.data["已关机未下架服务器"]
           this.filterTagArray = []
           this.serverdatasAll.forEach((server) => {
             if (
@@ -176,11 +177,33 @@ export class ReportMainUserComponent implements OnInit {
     // 排序
     if (this.sortGroupValue === "ascend") {
       datasFilter.sort((a: any, b: any) => {
-        return a[this.sortGroupName] < b[this.sortGroupName] ? -1 : 1;
+        if(this.sortGroupName === 'hostNum' ) {
+          a = a[this.sortGroupName] === '/' ? 0 : +a[this.sortGroupName]
+          b = b[this.sortGroupName] === '/' ? 0 : +b[this.sortGroupName]
+          return  a < b ? -1 : 1;
+        } else if (this.sortGroupName === 'virturalRate' || this.sortGroupName === 'autoFindRate' ||
+        this.sortGroupName === 'blankInfoRate' ) {
+          a = a[this.sortGroupName] === '/' ? 0 : +a[this.sortGroupName].substring(0, a[this.sortGroupName].length - 1)
+          b = b[this.sortGroupName] === '/' ? 0 : +b[this.sortGroupName].substring(0, b[this.sortGroupName].length - 1)
+          return a <  b ? -1 : 1;
+        } else {
+          return a[this.sortGroupName] < b[this.sortGroupName] ? -1 : 1;
+        }
       });
     } else if (this.sortGroupValue === "descend") {
       datasFilter.sort((a: any, b: any) => {
-        return a[this.sortGroupName] > b[this.sortGroupName] ? -1 : 1;
+        if(this.sortGroupName === 'hostNum' ) {
+          a = a[this.sortGroupName] === '/' ? 0 : +a[this.sortGroupName]
+          b = b[this.sortGroupName] === '/' ? 0 : +b[this.sortGroupName]
+          return  a > b ? -1 : 1;
+        } else if (this.sortGroupName === 'virturalRate' || this.sortGroupName === 'autoFindRate' ||
+        this.sortGroupName === 'blankInfoRate' ) {
+          a = a[this.sortGroupName] === '/' ? 0 : +a[this.sortGroupName].substring(0, a[this.sortGroupName].length - 1)
+          b = b[this.sortGroupName] === '/' ? 0 : +b[this.sortGroupName].substring(0, b[this.sortGroupName].length - 1)
+          return a >  b ? -1 : 1;
+        } else {
+          return a[this.sortGroupName] > b[this.sortGroupName] ? -1 : 1;
+        }
       });
     }
     this.maintainGroupData = datasFilter
@@ -215,50 +238,65 @@ export class ReportMainUserComponent implements OnInit {
    */
    getGroupDetail(groupName: string) {
     let currentMaintainGroup: Object = this.reportData["维护组详情"][groupName];
+    let echartsLinux: any = JSON.parse(JSON.stringify(echartsLinuxVersionData))
+    echartsLinux.series[0].name = '主机OS版本统计Top5'
+    echartsLinux.yAxis.axisLabel =  {
+      interval: 0,//横轴信息全部显示
+      formatter: function(val: any) { //文本标签格式化
+        return val.length > 10 ? `${val.substring(0,10)}...` : val
+      }
+    }
     // 主机状态统计
-    this.echartsHostStatusRateData.series[0].data = [];
     if(currentMaintainGroup["主机状态占比"]) {
-      this.echartsHostStatusRateData.series[0].data[0] =
-        currentMaintainGroup["主机状态占比"]["运行中"];
-      this.echartsHostStatusRateData.series[0].data[1] =
-        currentMaintainGroup["主机状态占比"]["已关机"];
+      this.echartsHostStatusRateData.series[0].data[0].value =
+        currentMaintainGroup["主机状态占比"]["运行中"] || 0;
+      this.echartsHostStatusRateData.series[0].data[1].value =
+        currentMaintainGroup["主机状态占比"]["已关机"] || 0;
     }
     this.echartsHostStatusRateData = Object.assign(
       {},
       this.echartsHostStatusRateData
     );
     // 主机类型占比
-    this.echartsHostTypeData.series[0].data[0].value =
-      currentMaintainGroup["主机类型占比"]["物理机"] || 0;
-    this.echartsHostTypeData.series[0].data[1].value =
-      currentMaintainGroup["主机类型占比"]["虚拟机"] || 0;
+    if(currentMaintainGroup["主机类型占比"]) {
+      this.echartsHostTypeData.series[0].data[0].value =
+        currentMaintainGroup["主机类型占比"]["物理机"] || 0;
+      this.echartsHostTypeData.series[0].data[1].value =
+        currentMaintainGroup["主机类型占比"]["虚拟机"] || 0;
+    }
     this.echartsHostTypeData = Object.assign({}, this.echartsHostTypeData);
     // 主机部署环境占比
-    this.echartsHostEnvData.series[0].data[0].value =
-      currentMaintainGroup["主机部署环境分布占比"]["生产"] || 0;
-    this.echartsHostEnvData.series[0].data[1].value =
-      currentMaintainGroup["主机部署环境分布占比"]["灾备"] || 0;
-    this.echartsHostEnvData.series[0].data[2].value =
-      currentMaintainGroup["主机部署环境分布占比"]["测试"] || 0;
-    this.echartsHostEnvData.series[0].data[3].value =
-      currentMaintainGroup["主机部署环境分布占比"]["仿真"] || 0;
+    if(currentMaintainGroup["主机部署环境分布占比"]) {
+      this.echartsHostEnvData.series[0].data[0].value =
+        currentMaintainGroup["主机部署环境分布占比"]["生产"] || 0;
+      this.echartsHostEnvData.series[0].data[1].value =
+        currentMaintainGroup["主机部署环境分布占比"]["灾备"] || 0;
+      this.echartsHostEnvData.series[0].data[2].value =
+        currentMaintainGroup["主机部署环境分布占比"]["测试"] || 0;
+      this.echartsHostEnvData.series[0].data[3].value =
+        currentMaintainGroup["主机部署环境分布占比"]["仿真"] || 0;
+    }
     this.echartsHostEnvData = Object.assign({}, this.echartsHostEnvData);
-    // 主机OS版本统计Top5-Linux
-    let linuxKey = Object.keys(currentMaintainGroup["主机OS版本统计Top5"]);
-    this.echartsLinuxVersionData.yAxis.data = linuxKey;
-    this.echartsLinuxVersionData.series[0].data = linuxKey.map((ele) => {
-      return +currentMaintainGroup["主机OS版本统计Top5"][ele];
-    });
-    this.echartsLinuxVersionData = Object.assign(
-      {},
-      this.echartsLinuxVersionData
-    );
+    // 主机OS版本统计Top5
+    if(currentMaintainGroup["主机OS版本统计Top5"]) {
+      let linuxKey = Object.keys(currentMaintainGroup["主机OS版本统计Top5"]).sort((a,b)=>{
+        return currentMaintainGroup["主机OS版本统计Top5"][a] - currentMaintainGroup["主机OS版本统计Top5"][b]
+      })
+      echartsLinux.yAxis.data = linuxKey;
+      echartsLinux.series[0].data = linuxKey.map((ele) => {
+        return currentMaintainGroup["主机OS版本统计Top5"][ele] || 0;
+      });
+      echartsLinux = Object.assign(
+        {},
+        echartsLinux
+      );
+    }
     return {
       groupName: groupName,
       echartsHostStatusRateData: JSON.parse(JSON.stringify(this.echartsHostStatusRateData)),
       echartsHostTypeData: JSON.parse(JSON.stringify(this.echartsHostTypeData)),
       echartsHostEnvData: JSON.parse(JSON.stringify(this.echartsHostEnvData)),
-      echartsLinuxVersionData: JSON.parse(JSON.stringify(this.echartsLinuxVersionData)),
+      echartsLinuxVersionData: echartsLinux,
     }
   }
   filterGroupChange(value: string[]): void {
