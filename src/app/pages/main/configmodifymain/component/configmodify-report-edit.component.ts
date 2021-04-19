@@ -213,6 +213,7 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
         this.configService.setListInfo(true);
+        toastr["success"](data.message);
       } else {
         toastr["warning"](data.message);
       }
@@ -237,6 +238,7 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
         this.configService.setListInfo(true);
+        toastr["success"](data.message);
       } else {
         toastr["warning"](data.message);
       }
