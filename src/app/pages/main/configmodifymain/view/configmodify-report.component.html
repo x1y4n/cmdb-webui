@@ -58,7 +58,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of nzTable.data">
+        <tr *ngFor="let data of nzTable.data" (dblclick)="addOrEditTask(data, 1)">
           <td>{{ data.TaskName }}</td>
           <td>
             <span *ngIf="data.TaskState === 1">

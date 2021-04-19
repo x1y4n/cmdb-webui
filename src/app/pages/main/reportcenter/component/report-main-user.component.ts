@@ -239,6 +239,7 @@ export class ReportMainUserComponent implements OnInit {
    getGroupDetail(groupName: string) {
     let currentMaintainGroup: Object = this.reportData["维护组详情"][groupName];
     let echartsLinux: any = JSON.parse(JSON.stringify(echartsLinuxVersionData))
+    echartsLinux.series[0].name = '主机OS版本统计Top5'
     echartsLinux.yAxis.axisLabel =  {
       interval: 0,//横轴信息全部显示
       formatter: function(val: any) { //文本标签格式化
@@ -276,12 +277,14 @@ export class ReportMainUserComponent implements OnInit {
         currentMaintainGroup["主机部署环境分布占比"]["仿真"] || 0;
     }
     this.echartsHostEnvData = Object.assign({}, this.echartsHostEnvData);
-    // 主机OS版本统计Top5-Linux
+    // 主机OS版本统计Top5
     if(currentMaintainGroup["主机OS版本统计Top5"]) {
-      let linuxKey = Object.keys(currentMaintainGroup["主机OS版本统计Top5"]);
+      let linuxKey = Object.keys(currentMaintainGroup["主机OS版本统计Top5"]).sort((a,b)=>{
+        return currentMaintainGroup["主机OS版本统计Top5"][a] - currentMaintainGroup["主机OS版本统计Top5"][b]
+      })
       echartsLinux.yAxis.data = linuxKey;
       echartsLinux.series[0].data = linuxKey.map((ele) => {
-        return +currentMaintainGroup["主机OS版本统计Top5"][ele] || 0;
+        return currentMaintainGroup["主机OS版本统计Top5"][ele] || 0;
       });
       echartsLinux = Object.assign(
         {},

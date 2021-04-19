@@ -16,6 +16,7 @@ import { switchMap } from 'rxjs/operators/switchMap';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators/map';
 declare var cookie: any;
+declare var toastr: any;
 
 @Component({
   selector: "configmodify-report-edit",
@@ -212,6 +213,8 @@ export class ConfigmodifyReportEditComponent implements OnInit {
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
         this.configService.setListInfo(true);
+      } else {
+        toastr["warning"](data.message);
       }
     });
   }
@@ -230,10 +233,12 @@ export class ConfigmodifyReportEditComponent implements OnInit {
       ","
     )}&noticeMails=${noticeMails.join(
       ","
-    )}&noticeFrequencyID=${noticeFrequencyID}&ID=${this.configService.getTaskId()}&taskState=${taskState}`;
+    )}&noticeFrequencyID=${noticeFrequencyID}&id=${this.configService.getTaskId()}&taskState=${taskState}`;
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
         this.configService.setListInfo(true);
+      } else {
+        toastr["warning"](data.message);
       }
     });
   }

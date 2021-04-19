@@ -146,7 +146,9 @@ export class ReportMainComponent implements OnInit {
           data.data["主机部署环境分布占比"]["仿真"] || 0;
         this.echartsHostEnvData = Object.assign({}, this.echartsHostEnvData);
         // 主机OS版本统计Top5-Linux
-        let linuxKey = Object.keys(data.data["主机OS版本统计Top5-Linux"]);
+        let linuxKey = Object.keys(data.data["主机OS版本统计Top5-Linux"]).sort((a,b)=>{
+          return data.data["主机OS版本统计Top5-Linux"][a] - data.data["主机OS版本统计Top5-Linux"][b]
+        })
         this.echartsLinuxVersionData.yAxis.data = linuxKey;
         this.echartsLinuxVersionData.series[0].data = linuxKey.map((ele) => {
           return data.data["主机OS版本统计Top5-Linux"][ele] || 0;
@@ -156,7 +158,9 @@ export class ReportMainComponent implements OnInit {
           this.echartsLinuxVersionData
         );
         // 主机OS版本统计Top5-windows
-        let windowsKey = Object.keys(data.data["主机OS版本统计Top5-windows"]);
+        let windowsKey = Object.keys(data.data["主机OS版本统计Top5-windows"]).sort((a,b)=>{
+          return data.data["主机OS版本统计Top5-windows"][a] - data.data["主机OS版本统计Top5-windows"][b]
+        })
         this.echartsWindowsVersionData.yAxis.data = windowsKey;
         this.echartsWindowsVersionData.series[0].data = windowsKey.map(
           (ele) => {
