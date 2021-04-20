@@ -96,7 +96,6 @@ export class ReportMainGroupComponent implements OnInit {
     }
     // 排序
     if(this.sortValue === 'ascend') {
-      console.log(this.sortName)
       datasFilter.sort((a: any, b: any)=> {
         if(this.sortName === 'hostNum' || this.sortName==='offButNotOutNum' ) {
           a = a[this.sortName] === '/' ? 0 : +a[this.sortName]
