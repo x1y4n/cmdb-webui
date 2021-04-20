@@ -10,15 +10,37 @@ declare var config: any;
 declare var toastr: any;
 declare var layer: any;
 
+import {componentList} from './data'
 @Component({
   selector: 'component-instance',
   templateUrl: './../view/component-instance.component.html',
-  styleUrls: []
+  styleUrls: ['component-instance.css']
 })
-
 export class ComponentInstanceComponent implements OnInit {
   constructor( private CmdbService: CmdbService) {}
+  displayData: Array<any> =componentList.data
+  pageSize: number = 1
+  pageIndex: number = 1
+  totalNum: number = 0
+  sortName: string = ''
+  sortValue: string = ''
   ngOnInit(){
-    
+  }
+  initFilterData(){
+
+  }
+
+  sortChange(sorts: object): void {
+    this.sortName = sorts['key'];
+    this.sortValue = sorts['value'];
+    this.initFilterData()
+  }
+
+  pageSizeChange() {
+    this.pageIndex = 1
+    this.initFilterData()
+  }
+  pageIndexChange() {
+    this.initFilterData()
   }
 }

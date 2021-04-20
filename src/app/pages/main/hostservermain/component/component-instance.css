@@ -1,0 +1,26 @@
+th,
+td {
+  line-height: 38px;
+  /* height: 38px; */
+  font-size: 14px;
+  min-width: 50px;
+  max-width: 110px;
+  text-align: center;
+  padding: 0 8px !important;
+  /* word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden; */
+  /* text-overflow: ellipsis; */
+  font-size: 12px;
+}
+
+.th {
+  min-width: 50px;
+  max-width: 118px;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  padding: 0 !important;
+}

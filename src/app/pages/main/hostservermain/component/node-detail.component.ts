@@ -13,7 +13,7 @@ declare var layer: any;
 @Component({
   selector: 'node-detail',
   templateUrl: './../view/node-detail.component.html',
-  styleUrls: []
+  styleUrls: ['node-detail.css']
 })
 
 export class NodeDetailComponent implements OnInit {

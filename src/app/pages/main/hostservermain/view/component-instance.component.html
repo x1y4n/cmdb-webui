@@ -1,1 +1,81 @@
-<div>dd</div>
+<div>
+  <nz-table
+    #nzTable
+    [nzScroll]="{ x: '980px' }"
+    [nzData]="displayData"
+    nzShowSizeChanger
+    [(nzPageSize)]="pageSize"
+    [(nzPageIndex)]="pageIndex"
+    [nzShowTotal]="totalTemplate"
+    [nzTotal]="totalNum"
+    (nzPageIndexChangeClick)="pageIndexChange()"
+    (nzPageSizeChange)="pageSizeChange()"
+  >
+    <thead (nzSortChange)="sortChange($event)" nzSingleSort>
+      <tr>
+        <th
+          nzWidth="100px"
+          nzShowSort
+          nzSortKey="instanceName"
+          id=""
+          style="text-align: left"
+        >
+          组件实例名称
+        </th>
+        <th
+          nzWidth="100px"
+          nzSortKey="installPath"
+          id=""
+          style="text-align: left"
+        >
+          安装路径
+        </th>
+        <th
+          nzWidth="145px"
+          nzSortKey="processNum"
+          id=""
+          style="text-align: right"
+        >
+          进程数量
+        </th>
+        <th
+          nzWidth="145px"
+          nzSortKey="componentName"
+          id=""
+          style="text-align: left"
+        >
+          关联组件
+        </th>
+        <th
+          nzWidth="145px"
+          id=""
+          style="text-align: left"
+        >
+          关联的发现规则
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of nzTable.data">
+        <td [title]="data.instanceName" style="text-align: left">
+          {{ data.instanceName }}
+        </td>
+        <td [title]="data.installPath" style="text-align: left">
+          {{ data.installPath }}
+        </td>
+        <td [title]="data.processNum" style="text-align: right">
+          {{ data.processNum }}
+        </td>
+        <td [title]="data.componentName" style="text-align: left">
+          {{ data.componentName }}
+        </td>
+        <td style="text-align: left">
+         <span>kcbp进程发现</span>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <ng-template #totalTemplate>
+    {{ "共" + totalNum + "条" }}
+  </ng-template>
+</div>
