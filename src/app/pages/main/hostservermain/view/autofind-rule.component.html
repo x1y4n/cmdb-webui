@@ -1,3 +1,80 @@
-<div>
-  发现
+<div class="autofind-rule">
+  <div class="rule-tips" *ngIf="nodeType === 1">
+    <span>！非业务组件，无发现规则，请选择相应组件进行查看</span>
+  </div>
+  <nz-table
+    #nzTable
+    [nzScroll]="{ x: '980px' }"
+    [nzData]="displayData"
+    nzShowSizeChanger
+    [(nzPageSize)]="pageSize"
+    [(nzPageIndex)]="pageIndex"
+    [nzShowTotal]="totalTemplate"
+    [nzTotal]="totalNum"
+    (nzPageIndexChangeClick)="pageIndexChange()"
+    (nzPageSizeChange)="pageSizeChange()"
+  >
+    <thead (nzSortChange)="sortChange($event)" nzSingleSort>
+      <tr>
+          <th nzShowExpand  nzWidth="50px"></th>
+        <th
+          nzShowSort
+          nzSortKey="name"
+          id=""
+          style="text-align: center"
+        >
+          规则名称
+        </th>
+        <th
+          nzSortKey="comments"
+          id=""
+          style="text-align: center"
+        >
+          备注
+        </th>
+        <th
+          nzSortKey="componentInstancePrefixName"
+          id=""
+          style="text-align: center"
+        >
+          关联组件
+        </th>
+        <th
+          nzWidth="145px"
+          nzSortKey="componentName"
+          id=""
+          style="text-align: center"
+        >
+          操作
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-template ngFor let-data [ngForOf]="nzTable.data">
+        <tr>
+          <td nzShowExpand [(nzExpand)]="data.expand"></td>
+          <td [title]="data.name" style="text-align: center">
+            {{ data.name }}
+          </td>
+          <td [title]="data.comments" style="text-align: center">
+            {{ data.comments }}
+          </td>
+          <td [title]="data.componentInstancePrefixName" style="text-align: center">
+            {{ data.componentInstancePrefixName }}
+          </td>
+          <td style="text-align: center">
+            <a (click)="editRule(data)">编辑</a>
+            <a (click)="cloneRule(data)">克隆</a>
+            <a (click)="deleteRule(data)">删除</a>
+          </td>
+        </tr>
+        <tr [nzExpand]="data.expand">
+          <td colspan="4">{{data.description}}</td>
+        </tr>
+      </ng-template>
+    </tbody>
+  </nz-table>
+  <ng-template #totalTemplate>
+    {{ "共" + totalNum + "条" }}
+  </ng-template>
 </div>

@@ -16,3 +16,13 @@
   margin: 0 8px 0 0;
   line-height: 48px;
 }
+
+.gray-tips {
+  margin-left: 80px;
+  color: #ccc;
+}
+
+.node-detail {
+  width: 100%;
+  height: 100%;
+}

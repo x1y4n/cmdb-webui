@@ -27,6 +27,7 @@ declare var layer: any;
 export class HostListComponent implements OnChanges, OnInit {
   @Input() maintainGroupID: Number = 0;
   @Input() maintaingrouplist: Array<any> = [];
+  @Input() nodeInfo: Object = {};
   activehost: Boolean = true;
   hostServerKeyword: String = '';
   pageIndex: number = 1;
@@ -208,6 +209,7 @@ export class HostListComponent implements OnChanges, OnInit {
 
   ngOnChanges(changes: SimpleChanges) {
     let maintainGroupIDChange: SimpleChange = changes['maintainGroupID'];
+    let nodeInfoChange: SimpleChange = changes['nodeInfo']
     if(maintainGroupIDChange) {
       this.hostServerKeyword = '';
     this.allChecked1 = false;
@@ -228,6 +230,9 @@ export class HostListComponent implements OnChanges, OnInit {
     this.resetFilters()
     this.activehost ? this.getInstanceListByGroupID(83, true) : this.getInstanceListByGroupID(82)
     this.getWarehouseInstanceAttributes()
+    }
+    if(nodeInfoChange) {
+      console.log('nodechange')
     }
   }
 

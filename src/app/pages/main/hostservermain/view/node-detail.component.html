@@ -1,4 +1,30 @@
-<div>
+<div class="node-detail">
   <div class="base-info-title">基础信息</div>
-  
+  <!-- 系统层级展示信息 -->
+  <div class="biz-info">
+    <span> ！无节点详情数据，请选择其他节点进行查看 </span>
+  </div>
+  <!-- 未分派模块/组件信息 -->
+  <div class="not-assign-info">
+    <span>名称：</span>
+    <span class="gray-tips">默认存在，不可删除</span>
+  </div>
+  <!-- 其余模块/组件信息 -->
+  <div class="others-info">
+    <div>名称：</div>
+    <div>类型：</div>
+    <div>描述：</div>
+    <div>
+      <button nz-button nzType="primary" nzSize="small" (click)="editNode()">
+        编辑
+      </button>
+      <button nz-button nzType="default" nzSize="small" (click)="deleteNode()">
+        删除节点
+      </button>
+    </div>
+  </div>
+  <!-- 其余模块信息编辑 -->
+  <div class="others-module-edit"></div>
+  <!-- 其余组件信息编辑 -->
+  <div class="others-component-edit"></div>
 </div>

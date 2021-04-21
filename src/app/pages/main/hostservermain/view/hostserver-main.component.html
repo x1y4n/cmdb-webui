@@ -19,20 +19,67 @@
             [nzLabel]="group.groupName"
           ></nz-option>
         </nz-select>
+        <input
+          type="text"
+          style="margin: 16px 0"
+          nz-input
+          placeholder="请输入关键字查询"
+          [(ngModel)]="keyword"
+          (keyup.enter)="onSearchNode()"
+        />
+        <nz-tree
+          [(ngModel)]="nodes"
+          [nzDefaultExpandedKeys]="expandKeys"
+          [nzDefaultCheckedKeys]="checkedKeys"
+          [nzDefaultSelectedKeys]="selectedKeys"
+          [nzDefaultExpandAll]="false"
+          (nzClick)="mouseAction('click', $event)"
+          (nzDblClick)="mouseAction('dblclick', $event)"
+        >
+          <ng-template #nzTreeTemplate let-node>
+            <span
+              class="custom-node"
+              draggable="true"
+              aria-grabbed="true"
+              [class.active]="node.isSelected"
+            >
+              <span>
+                {{ node.title }}
+              </span>
+              <span class="fr">
+                <button
+                  nz-button
+                  nzType="primary"
+                  nzSize="small"
+                  (click)="addNode(node)"
+                >
+                  新建
+                </button>
+              </span>
+            </span>
+          </ng-template>
+        </nz-tree>
       </div>
       <div class="topo-content">
-        <nz-tabset>
+        <nz-tabset [(nzSelectedIndex)]="nzSelectedIndex">
           <nz-tab nzTitle="主机列表">
-            <host-list [maintainGroupID]="maintainGroupID" [maintaingrouplist]="maintaingrouplist"></host-list>
+            <host-list
+              [maintainGroupID]="maintainGroupID"
+              [maintaingrouplist]="maintaingrouplist"
+              [nodeInfo]="nodeInfo"
+            ></host-list>
           </nz-tab>
           <nz-tab nzTitle="节点详情">
-            <node-detail></node-detail>
+            <node-detail [nodeInfo]="nodeInfo"></node-detail>
           </nz-tab>
           <nz-tab nzTitle="组件实例">
-            <component-instance></component-instance>
+            <component-instance
+              [nodeInfo]="nodeInfo"
+              (nzSelectedIndexEvent)="nzSelectedIndexChange($event)"
+            ></component-instance>
           </nz-tab>
           <nz-tab nzTitle="发现规则">
-            <autofind-rule></autofind-rule>
+            <autofind-rule [nodeInfo]="nodeInfo"></autofind-rule>
           </nz-tab>
         </nz-tabset>
       </div>

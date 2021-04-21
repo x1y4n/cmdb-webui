@@ -6,16 +6,16 @@ export const componentList = {
       componentName: "",
       createTime: "2021-03-16 18:40:30",
       createUser: "AutoFind",
-      description: "",
+      description: "dnnnnmmm",
       hostId: 38249,
       id: 13353,
       installPath: "D:\\info2soft-i2distributor\\bin\\i2dist-client.exe",
-      instanceName:
-        "集中交易区-10.180.39.211-D:\\info2soft-i2distributor\\bin\\i2dist-client.exe",
+      instanceName: "集中交易区-10.180.39.211",
       lastModifyTime: 1,
       lastModifyUser: "",
       processNum: 0,
       softwareVersion: "None",
+      expand: false,
     },
     {
       componentId: 222,
@@ -32,6 +32,7 @@ export const componentList = {
       lastModifyUser: "",
       processNum: 0,
       softwareVersion: "None",
+      expand: false,
     },
     {
       componentId: 222,
@@ -48,6 +49,7 @@ export const componentList = {
       lastModifyUser: "",
       processNum: 0,
       softwareVersion: "None",
+      expand: false,
     },
     {
       componentId: 222,
@@ -63,11 +65,112 @@ export const componentList = {
       lastModifyUser: "",
       processNum: 0,
       softwareVersion: "None",
+      expand: false,
     },
   ],
   message: "",
 };
 
-export default {
-  componentList
-}
+export const ruleRes = {
+  code: "000000",
+  data: [
+    {
+      comments: "测试",
+      componentId: 222,
+      componentInstancePrefixName: "测试---",
+      createTime: "2021-04-13 15:07:37",
+      createUser: "cmdbadmin",
+      id: 5,
+      name: "测试添加发现规则",
+      expand: false,
+      ruleCharacteristics: [
+        {
+          autoFindRuleId: 5,
+          characteristicKey: "进程名称",
+          characteristicValue: "kcxp.exe",
+          comparator: "等于",
+          componentId: 222,
+          id: 16,
+        },
+        {
+          autoFindRuleId: 5,
+          characteristicKey: "端口",
+          characteristicValue: "27000",
+          comparator: "等于",
+          componentId: 222,
+          id: 17,
+        },
+        {
+          autoFindRuleId: 5,
+          characteristicKey: "可执行文件名",
+          characteristicValue: "",
+          comparator: "等于",
+          componentId: 222,
+          id: 18,
+        },
+      ],
+    },
+    {
+      comments: "测试22",
+      componentId: 222,
+      componentInstancePrefixName: "测试---2",
+      createTime: "2021-04-13 15:08:07",
+      createUser: "cmdbadmin",
+      id: 6,
+      name: "测试添加发现规则2",
+      expand: false,
+      ruleCharacteristics: [
+        {
+          autoFindRuleId: 6,
+          characteristicKey: "进程名称",
+          characteristicValue: "kcbp.exe",
+          comparator: "等于",
+          componentId: 222,
+          id: 19,
+        },
+        {
+          autoFindRuleId: 6,
+          characteristicKey: "端口",
+          characteristicValue: "3333",
+          comparator: "等于",
+          componentId: 222,
+          id: 20,
+        },
+        {
+          autoFindRuleId: 6,
+          characteristicKey: "可执行文件名",
+          characteristicValue: "",
+          comparator: "等于",
+          componentId: 222,
+          id: 21,
+        },
+      ],
+    },
+  ],
+  message: "",
+};
+
+export const clusterRes = {
+  code: "000000",
+  data: [
+    {
+      clusterName: "机器类型",
+      componentList: [
+        { componentId: 100, componentName: "核心KCXP" },
+        { componentId: 101, componentName: "业务KCBP" },
+        { componentId: 102, componentName: "空闲备机" },
+        { componentId: 103, componentName: "插件" },
+        { componentId: 104, componentName: "历史库" },
+        { componentId: 105, componentName: "当前库" },
+        { componentId: 106, componentName: "接入KCXP" },
+      ],
+      clusterId: 18,
+    },
+    {
+      clusterName: "空闲机池",
+      componentList: [{ componentId: 107, componentName: "空闲机" }],
+      clusterId: 19,
+    },
+  ],
+  message: "",
+};
