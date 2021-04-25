@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from "@angular/core";
+import { Component, OnInit, Input, OnChanges, SimpleChange, SimpleChanges } from "@angular/core";
 import { Observable } from "rxjs/Observable";
 import { registerLocaleData } from "@angular/common";
 import zh from "@angular/common/locales/zh";
@@ -15,10 +15,13 @@ declare var layer: any;
   templateUrl: "./../view/node-detail.component.html",
   styleUrls: ["node-detail.css"],
 })
-export class NodeDetailComponent implements OnInit {
+export class NodeDetailComponent implements OnChanges,OnInit {
   constructor(private CmdbService: CmdbService) {}
   @Input() nodeInfo: Object = {};
   ngOnInit() {}
+  ngOnChanges(changes: SimpleChanges) {
+    const nodeInfoChange: SimpleChange = changes["nodeInfo"];
+  }
 
   /**
    * 编辑节点

@@ -1,16 +1,16 @@
 <div class="node-detail">
   <div class="base-info-title">基础信息</div>
   <!-- 系统层级展示信息 -->
-  <div class="biz-info">
+  <div class="biz-info" *ngIf="nodeInfo.type === 'biz'">
     <span> ！无节点详情数据，请选择其他节点进行查看 </span>
   </div>
   <!-- 未分派模块/组件信息 -->
-  <div class="not-assign-info">
-    <span>名称：</span>
+  <div class="not-assign-info" *ngIf="!nodeInfo.id">
+    <span>名称：{{nodeInfo.title}}</span>
     <span class="gray-tips">默认存在，不可删除</span>
   </div>
   <!-- 其余模块/组件信息 -->
-  <div class="others-info">
+  <div class="others-info"  *ngIf="nodeInfo.id && nodeInfo.type !== 'biz'">
     <div>名称：</div>
     <div>类型：</div>
     <div>描述：</div>

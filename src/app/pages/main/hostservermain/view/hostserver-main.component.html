@@ -27,38 +27,42 @@
           [(ngModel)]="keyword"
           (keyup.enter)="onSearchNode()"
         />
-        <nz-tree
-          [(ngModel)]="nodes"
-          [nzDefaultExpandedKeys]="expandKeys"
-          [nzDefaultCheckedKeys]="checkedKeys"
-          [nzDefaultSelectedKeys]="selectedKeys"
-          [nzDefaultExpandAll]="false"
-          (nzClick)="mouseAction('click', $event)"
-          (nzDblClick)="mouseAction('dblclick', $event)"
-        >
-          <ng-template #nzTreeTemplate let-node>
-            <span
-              class="custom-node"
-              draggable="true"
-              aria-grabbed="true"
-              [class.active]="node.isSelected"
-            >
-              <span>
-                {{ node.title }}
+
+        <div class="tree-content">
+          <nz-tree
+            [(ngModel)]="nodes"
+            [nzDefaultExpandedKeys]="expandKeys"
+            [nzDefaultCheckedKeys]="checkedKeys"
+            [nzDefaultSelectedKeys]="selectedKeys"
+            [nzDefaultExpandAll]="false"
+            (nzClick)="mouseAction($event)"
+          >
+            <ng-template #nzTreeTemplate let-node>
+              <span
+                class="custom-node"
+                [class.active]="node.isSelected"
+                (mouseover)="showAddButton(true, node)"
+                (mouseleave)="showAddButton(false, node)"
+              >
+                <span class="node-title" [title]="node.origin.title">
+                  {{ node.origin.title }}
+                </span>
+                <span class="node-button">
+                  <button
+                    nz-button
+                    nzType="primary"
+                    nzSize="small"
+                    *ngIf="node.isShow && node.origin.type !== 'component' && node.origin.id"
+                    (click)="addNode(node); $event.stopPropagation()"
+                  >
+                    新建
+                  </button>
+                  <span>{{ node.origin.number }}</span>
+                </span>
               </span>
-              <span class="fr">
-                <button
-                  nz-button
-                  nzType="primary"
-                  nzSize="small"
-                  (click)="addNode(node)"
-                >
-                  新建
-                </button>
-              </span>
-            </span>
-          </ng-template>
-        </nz-tree>
+            </ng-template>
+          </nz-tree>
+        </div>
       </div>
       <div class="topo-content">
         <nz-tabset [(nzSelectedIndex)]="nzSelectedIndex">
@@ -85,4 +89,102 @@
       </div>
     </div>
   </div>
+  <!-- 新建模块 -->
+  <ng-container>
+    <div id="newModel">
+      <form
+        nz-form
+        [formGroup]="validateForm"
+        (ngSubmit)="submitForm($event, validateForm.value)"
+        style="width: 400px; margin-top: 16px"
+      >
+        <nz-form-item>
+          <nz-form-label [nzSpan]="7" nzRequired>名称</nz-form-label>
+          <nz-form-control [nzSpan]="12" nzHasFeedback>
+            <input nz-input formControlName="name" placeholder="请输入名称" />
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('name').hasError('expty') ||
+                validateForm.get('name').hasError('maxLength')
+              "
+            >
+              <ng-container *ngIf="validateForm.get('name').hasError('expty')">
+                请输入任务名称
+              </ng-container>
+              <ng-container
+                *ngIf="validateForm.get('name').hasError('maxLength')"
+              >
+                长度在1 到 256个字符
+              </ng-container>
+            </nz-form-explain>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="7">类型</nz-form-label>
+          <nz-form-control [nzSpan]="12" nzHasFeedback>
+            <nz-select
+              *ngIf="currentAddNode.type === 'biz'"
+              style="width: 100%"
+              formControlName="type"
+              nzPlaceHolder="请选择类型"
+            >
+              <nz-option
+                *ngFor="let option of clusterList"
+                [nzLabel]="option"
+                [nzValue]="option"
+              ></nz-option>
+            </nz-select>
+            <nz-select
+              *ngIf="currentAddNode.type === 'cluster'"
+              style="width: 100%"
+              formControlName="type"
+              nzPlaceHolder="请选择类型"
+            >
+              <nz-option
+                *ngFor="let option of componentList"
+                [nzLabel]="option"
+                [nzValue]="option"
+              ></nz-option>
+            </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('type').dirty &&
+                validateForm.get('type').hasError('required')
+              "
+              >请选择类型</nz-form-explain
+            >
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="7">描述</nz-form-label>
+          <nz-form-control [nzSpan]="12" nzHasFeedback>
+            <input nz-input formControlName="description" placeholder="请输入描述" />
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('description').hasError('maxLength')
+              "
+            >
+              <ng-container
+              >
+                长度在1 到 256个字符
+              </ng-container>
+            </nz-form-explain>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-control [nzOffset]="7" [nzSpan]="12">
+            <button nz-button (click)="resetForm($event)">取消</button>
+            <button
+              nz-button
+              nzType="primary"
+              [disabled]="!validateForm.valid"
+              (click)="submitForm($event)"
+            >
+              确认
+            </button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </div>
+  </ng-container>
 </div>

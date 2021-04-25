@@ -540,29 +540,6 @@
         </tr>
       </tbody>
     </nz-table>
-    <div
-      style="position: relative; top: -40px; width: 200px"
-      *ngIf="isBatchEdit"
-    >
-      <button
-        nz-button
-        nzType="primary"
-        nzValue="small"
-        *ngIf="activehost"
-        (click)="saveAttrInfo()"
-      >
-        保存
-      </button>
-      <button
-        nz-button
-        nzType="default"
-        nzValue="small"
-        *ngIf="activehost"
-        (click)="cancelBatchModify()"
-      >
-        取消
-      </button>
-    </div>
     <nz-table
       *ngIf="!activehost"
       #ajaxTable
@@ -633,18 +610,39 @@
         </tr>
       </tbody>
     </nz-table>
-    <button
-      nz-button
-      nzType="primary"
-      style="margin-top: -45px; float: left; height: 35px"
-      (click)="seleceAllPage()"
-      *ngIf="
-        (hostServerDataListAll.length > 0 && activehost) ||
-        (serverDataListAll.length > 0 && !activehost)
-      "
-    >
-      {{ isAll ? "取消全选" : "全选所有页" }}
-    </button>
+    <div style="position: relative; top: -40px; width: 280px">
+      <button
+        nz-button
+        nzType="primary"
+        (click)="seleceAllPage()"
+        *ngIf="
+          (hostServerDataListAll.length > 0 && activehost) ||
+          (serverDataListAll.length > 0 && !activehost)
+        "
+      >
+        {{ isAll ? "取消全选" : "全选所有页" }}
+      </button>
+      <span *ngIf="isBatchEdit">
+        <button
+          nz-button
+          nzType="primary"
+          nzValue="small"
+          *ngIf="activehost"
+          (click)="saveAttrInfo()"
+        >
+          保存
+        </button>
+        <button
+          nz-button
+          nzType="default"
+          nzValue="small"
+          *ngIf="activehost"
+          (click)="cancelBatchModify()"
+        >
+          取消
+        </button>
+      </span>
+    </div>
   </div>
   <ng-template #totalTemplate>
     {{ "共" + pageTotal + "条" }}
