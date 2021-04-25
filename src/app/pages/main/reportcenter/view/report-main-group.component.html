@@ -8,7 +8,7 @@
       <div class="content-title overview">总览</div>
       <div class="overview-card">
         <div
-          class="overview-card-item"
+          [class]="overviewList.length === 3 ? 'overview-card-item' : 'overview-card-item card-two'"
           *ngFor="let overviewItem of overviewList"
         >
           <img
