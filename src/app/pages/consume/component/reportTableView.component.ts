@@ -90,17 +90,18 @@ export class reportTableView implements OnInit {
     { label: "反馈id", value: "id" },
     { label: "反馈内容", value: "feedbackContent" },
     { label: "反馈人", value: "feedbackPerson" },
-    { label: "反馈截图地址", value: "feedbackPicturePath" },
+    { label: "附件", value: "feedbackAttachmentPath" },
     { label: "反馈类型", value: "feedbackType" },
     { label: "反馈时间", value: "feedbackTime" },
+    { label: "处理时间", value: "handleTime" },
   ];
   opinionList: Array<any> = [];
 
   // 错误反馈列表
   errorListkey = [
     { label: "反馈id", value: "id" },
-    { label: "名称", value: "hostName" },
-    { label: "IP", value: "hostIP" },
+    { label: "名称", value: "moduleInstanceName" },
+    { label: "IP", value: "ip" },
     { label: "来源", value: "moduleName" },
     { label: "属性错误", value: "attributeValueIncorrect" },
     { label: "关系错误", value: "relationshipIncorrect" },
@@ -683,11 +684,27 @@ export class reportTableView implements OnInit {
     });
   }
   // 预览图片
-  previewImage = "";
-  previewVisible = false;
   getTrueImageURL(url: any) {
-    this.previewImage = config.webServer + url;
-    this.previewVisible = true;
+    const url3 = config.webServer + url.substring(1, url.length)
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true,responseType: 'blob' },
+      url: url3,
+      contentType: 'application/x-www-form-urlencoded',
+      success: function (data: any) {
+        var blob = data;
+        var fileName =  url;
+        if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
+          navigator.msSaveBlob(blob, fileName);
+        } else {
+          var link = document.createElement("a");
+          link.href = window.URL.createObjectURL(blob);
+          link.download = fileName;
+          link.click();
+          window.URL.revokeObjectURL(link.href);
+        }
+      },
+    });
   }
   getOpinionList() {
     // 意见反馈
@@ -701,6 +718,91 @@ export class reportTableView implements OnInit {
         if (data.code == "000000") {
           self.opinionList = data.data;
         }
+      },
+      dataType: "json",
+    });
+  }
+  selUsageIndex: number = -1
+  changeUsageValid(index: number) {
+    let self = this;
+    this.selIndex = index
+    if(self.opinionList[index].valid) {
+      this.toUsageValidSave()
+    } else {
+      this.realState = self.opinionList[self.selIndex].realState
+      this.isUsageVisible = true
+    }
+    
+  }
+  isUsageVisible: boolean = false
+  saveUsageValid(){
+    this.toUsageValidSave()
+  }
+  cancelUsageSave() {
+    this.getOpinionList();
+    this.isUsageVisible = false
+  }
+  toUsageValidSave(){
+    let self = this;
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "usageFeedback/isValid.do",
+      data: {
+        id: self.opinionList[self.selIndex].id,
+        valid: self.opinionList[self.selIndex].valid,
+        realState: self.realState,
+      },
+      success: function (data: any) {
+        if (data.code == "000000") {
+          toastr["success"]("处理成功");
+          self.isUsageVisible = false
+        } else {
+          toastr["error"](data.message);
+        }
+        self.getOpinionList();
+      },
+      dataType: "json",
+    });
+  }
+ changeUsageHandled(index: number) {
+    let self = this;
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "usageFeedback/isHandled.do",
+      data: {
+        id: self.opinionList[index].id,
+        handled: self.opinionList[index].handled,
+      },
+      success: function (data: any) {
+        if (data.code == "000000") {
+          toastr["success"]("处理成功");
+        } else {
+          toastr["error"](data.message);
+        }
+        self.getOpinionList();
+      },
+      dataType: "json",
+    });
+  }
+  // 是否推送
+  changeUsageResend(index: number) {
+    let self = this;
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "usageFeedback/resend.do",
+      data: {
+        id: self.opinionList[index].id,
+      },
+      success: function (data: any) {
+        if (data.code == "000000") {
+          toastr["success"]("推送成功");
+        } else {
+          toastr["error"](data.message);
+        }
+        self.getOpinionList();
       },
       dataType: "json",
     });
@@ -857,22 +959,86 @@ export class reportTableView implements OnInit {
       dataType: "json",
     });
   }
+  realState: string = ''
+  selIndex: number = -1
   changeValid(index: number) {
+    let self = this;
+    this.selIndex = index
+    if(self.errorList[index].valid) {
+      this.toValidSave()
+    } else {
+      this.realState = self.errorList[self.selIndex].realState
+      this.isVisible = true
+    }
+    
+  }
+  isVisible: boolean = false
+  saveValid(){
+    this.toValidSave()
+  }
+  cancelSave() {
+    this.getErrorList();
+    this.isVisible = false
+  }
+  toValidSave(){
     let self = this;
     $.ajax({
       type: "POST",
       xhrFields: { withCredentials: true },
-      url: config.webServer + "dataFeedback/update.do",
+      url: config.webServer + "dataFeedback/isValid.do",
+      data: {
+        id: self.errorList[self.selIndex].id,
+        valid: self.errorList[self.selIndex].valid,
+        realState: self.realState,
+      },
+      success: function (data: any) {
+        if (data.code == "000000") {
+          toastr["success"]("处理成功");
+          self.isVisible = false
+        } else {
+          toastr["error"](data.message);
+        }
+        self.getErrorList();
+      },
+      dataType: "json",
+    });
+  }
+ changeHandled(index: number) {
+    let self = this;
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "dataFeedback/isHandled.do",
       data: {
         id: self.errorList[index].id,
-        valid: self.errorList[index].valid,
         handled: self.errorList[index].handled,
       },
       success: function (data: any) {
         if (data.code == "000000") {
           toastr["success"]("处理成功");
         } else {
-          toastr["error"]("处理失败");
+          toastr["error"](data.message);
+        }
+        self.getErrorList();
+      },
+      dataType: "json",
+    });
+  }
+  // 是否推送
+  changeResend(index: number) {
+    let self = this;
+    $.ajax({
+      type: "POST",
+      xhrFields: { withCredentials: true },
+      url: config.webServer + "dataFeedback/resend.do",
+      data: {
+        id: self.errorList[index].id,
+      },
+      success: function (data: any) {
+        if (data.code == "000000") {
+          toastr["success"]("推送成功");
+        } else {
+          toastr["error"](data.message);
         }
         self.getErrorList();
       },

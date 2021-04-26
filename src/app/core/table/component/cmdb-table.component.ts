@@ -451,6 +451,21 @@ export class CmdbTableComponent implements OnInit {
         })
     }
 
+    /**
+     * 批量错误反馈
+     */
+     // 批量选中数据传给父组件
+    @Output() checkedDataChange: EventEmitter<any> = new EventEmitter<any>()
+    checkedData: Array<any> = [];
+    batchErrorFeedBack() {
+      this.checkedData = []
+      this.data.forEach(ele => {
+        if(ele.select) this.checkedData.push(ele)
+      })
+      if(this.checkedData.length === 0) return toastr['warning']("请选择机器");
+      this.checkedDataChange.emit(this.checkedData)
+    }
+
     appSystemID: number;
     chooseMaintain(id: number, maintainID: string) {
         // alert(id)

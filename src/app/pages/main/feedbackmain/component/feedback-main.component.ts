@@ -39,14 +39,14 @@ export class FeedbackMainComponent implements OnInit {
             });
     }
     beforeUpload = (file: UploadFile) => {
-        const isImage = file.type.indexOf('image') >= 0;
-        if (!isImage) {
-          toastr["warning"]("请上传图片格式", "提示：");
+        let acceptType = ['application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/plain']
+        if (acceptType.indexOf(file.type) === -1) {
+          toastr["warning"]("请上传excel、csv、txt格式附件", "提示：");
           return false
         }
-        const isLt2M = file.size / 1024 / 1024 < 1;
+        const isLt2M = file.size / 1024 / 1024 / 10 < 1;
         if (!isLt2M) {
-          toastr["warning"]("图片过大，请限制在1M以内", "提示：");
+          toastr["warning"]("附件过大，请限制在10M以内", "提示：");
           return false;
         }
         this.fileList = []
@@ -62,7 +62,7 @@ export class FeedbackMainComponent implements OnInit {
         }
         const formData = new FormData();
         this.fileList.forEach((file: any) => {
-            formData.append('feedbackPicture', file);
+            formData.append('feedbackAttachment', file);
         });
         formData.append('feedbackContent', that.tip);
         formData.append('feedbackType', that.selectedType);

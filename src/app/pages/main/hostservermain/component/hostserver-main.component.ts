@@ -25,15 +25,16 @@ declare var layer: any;
 })
 
 export class HostserverMainComponent implements OnInit {
+  pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50]
   maintaingrouplist: Array<any> = [];
   maintainGroupID: Number = 0;
   activehost: Boolean = true;
   hostServerKeyword: String = '';
   pageIndex: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 15;
   total: Number = 0;
   serverpageIndex: number = 1;
-  serverpageSize: number = 10;
+  serverpageSize: number = 15;
   servertotal: Number = 0;
   hostServerDataListAll: Array<any> = [];
   hostServerDataList: Array<any> = [];

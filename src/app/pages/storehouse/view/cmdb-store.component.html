@@ -83,7 +83,7 @@
         [isUseable]="isUseable" (showDetail)='showDetail($event)' (maintChange)='maintChange($event)'
         (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)' (filterChange)='filterChange($event)'
         (anySelect)='anySelect=$event' (relationID)="relationID($event)" [allRow]='allRow' [data]='data'
-        [tabInfo]='tabInfos' (exportList)="exportList($event)"></cmdb-table>
+        [tabInfo]='tabInfos' (exportList)="exportList($event)" (checkedDataChange)="checkedDataChange($event)"></cmdb-table>
       <zork-paging #pages [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage'
         [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
     </div>
@@ -132,7 +132,7 @@
               基本属性 </span>
             <button nz-button nzSize="small" nzType="primary"
               style="float: right;margin-right: 16px;margin-top:5px;"
-              (click)="errorFeedBack(modal.selRow.ip,modal.selRow.ModuleInstanceID)">错误反馈</button>  
+              (click)="errorFeedBack(modal.selRow.ip,modal.selRow.ModuleInstanceID,modal.insAttrData['名称'])">错误反馈</button>  
             <ng-container *ngFor='let relaTab of modal.allRelaGroup '>
               <span *ngIf='relaTab.ralationshipGroupName!="基础关系"'
                 (click)='modal.newModInsFlag=relaTab.ralationshipGroupID'
