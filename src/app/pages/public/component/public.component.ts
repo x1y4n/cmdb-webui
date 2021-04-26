@@ -19,6 +19,7 @@ declare var config: any;
 })
 @Injectable()
 export class PublicComponent implements OnInit {
+  pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50]
   //页面的高度自适应
   pageHeight: number;
   tabHeight: number;
@@ -34,7 +35,7 @@ export class PublicComponent implements OnInit {
 
   // 分页
   total: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 15;
   selectPage: number = 1;
   bfselectPage: number = 1;
   attrList: any = [];

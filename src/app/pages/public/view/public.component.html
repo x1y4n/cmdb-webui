@@ -24,11 +24,11 @@
       <button *ngIf="showbackbtn" nz-button nzType="default" style="float: right;" (click)="this.moduleName = ''">返回</button> 
       <button nz-button nzType="primary" style="float: right;margin-right: 12px;" (click)="exportModule()">导出</button>
       <button nz-button nzType="primary" style="float: right;margin-right: 12px;" (click)="batchErrorFeedBack()">错误反馈</button></div>
-    <div class="tablepart" style="padding: 12px 24px;height: calc(100% - 44px);overflow-y: scroll;">
+    <div class="tablepart" style="padding: 12px 24px;">
       <nz-table #nzTable nzShowSizeChanger [nzFrontPagination]="false" [nzData]="dataSet" [nzShowTotal]='totalTemplate'
         [nzLoading]="loadingData" [nzTotal]="total" [(nzPageIndex)]="selectPage" [(nzPageSize)]="pageSize"
-        [nzScroll]="{x:150*attrList.length+250 +'px',y:'450px'}" (nzPageIndexChange)="initTableData()"
-        (nzPageSizeChange)="initTableData(true)">
+        [nzScroll]="{x:150*attrList.length+250 +'px', y:pageHeight - 220 + 'px'}" (nzPageIndexChange)="initTableData()"
+        (nzPageSizeChange)="initTableData(true)" [nzPageSizeOptions]="pageSizeOptions">
         <thead>
           <tr>
             <th nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="_allChecked"

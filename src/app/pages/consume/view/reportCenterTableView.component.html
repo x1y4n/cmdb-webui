@@ -757,7 +757,11 @@
               <button nz-button nzType="default" nzSize="small" (click)="changeUsageResend(ins)">重发</button>
             </span>
           </td>
-          <td>{{item1['realState'] || '--'}}</td>
+          <td>
+            <span [title]="item1['realState']" style="display: block;text-align: center;max-width:180px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+              {{item1['realState'] || '--'}}
+            </span>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -809,7 +813,7 @@
             </span>
           </td>
           <td>
-            <span  style="display: block;text-align: center;">
+            <span [title]="item1['realState']" style="display: block;text-align: center;max-width:180px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
               {{item1['realState'] || '--'}}
             </span>
           </td>
