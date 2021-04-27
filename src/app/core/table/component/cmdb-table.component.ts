@@ -152,7 +152,6 @@ export class CmdbTableComponent implements OnInit {
         for(let i of temp){
             r = r + i['名称'] + ','
         }
-        console.log('r',r)
         return r
     }
 

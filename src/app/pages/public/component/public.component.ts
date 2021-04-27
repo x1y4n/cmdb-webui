@@ -438,7 +438,7 @@ export class PublicComponent implements OnInit {
     let params: Object = {};
     if (this.isBatchErrorFeedBack) {
       const ipList = this.checkedData.map((ele) => {
-        return ele.ip;
+        return ele.IP;
       });
       const moduleInstanceNameList = this.checkedData.map((ele) => {
         return ele["名称"];
@@ -447,7 +447,7 @@ export class PublicComponent implements OnInit {
         attributeValueIncorrect: that.attributeValueIncorrect,
         relationshipIncorrect: that.relationshipIncorrect,
         ip: ipList.join(","),
-        moduleName: "主机",
+        moduleName: this.moduleName,
         moduleInstanceName: moduleInstanceNameList.join(","),
         remarks: that.remarks,
       };
@@ -456,7 +456,7 @@ export class PublicComponent implements OnInit {
         attributeValueIncorrect: that.attributeValueIncorrect,
         relationshipIncorrect: that.relationshipIncorrect,
         ip: that.feedbackip,
-        moduleName: "主机",
+        moduleName: this.moduleName,
         moduleInstanceName: that.moduleInstanceName,
         remarks: that.remarks,
       };
