@@ -49,3 +49,26 @@ td {
   margin-bottom: 16px;
   float: left;
 }
+
+.drawer-container {
+  padding:0 16px;
+}
+.base-info-title  {
+  font-size: 14px;
+  font-family: PingFang-SC-Bold, PingFang-SC;
+  font-weight: bold;
+  color: #666666;
+  height: 40px;
+  line-height: 40px;
+  margin: 0;
+}
+
+.base-info-title::before {
+  width: 2px;
+  height: 14px;
+  background: #3a88ff;
+  content: " ";
+  display: inline-block;
+  margin: 0 8px 0 0;
+  line-height: 48px;
+}

@@ -48,6 +48,8 @@ export class HostserverMainComponent implements OnInit {
 
   topoList: any = {};
 
+  bizList: any = [] // 业务组件信息
+  unDispatchList: any = []
   //页面的高度自适应
   pageHeight: number;
   pageWeight: Number;
@@ -130,6 +132,24 @@ export class HostserverMainComponent implements OnInit {
       key: UUID.UUID(),
       children: [],
     };
+    const undispatch = {
+      title: "未分派模块",
+      id: "",
+      objType: "cluster",
+      number: 0,
+      key: UUID.UUID(),
+      children: [
+        {
+          title: "未分派",
+          id: "",
+          objType: "component",
+          number: 0,
+          key: UUID.UUID(),
+        },
+      ],
+    }
+    this.unDispatchList = JSON.parse(JSON.stringify(this.topoList))
+    this.unDispatchList['children'].push(undispatch)
     this.expandKeys = [this.topoList.key];
     this.otherTotalNumber = 0;
     this.topoList["children"] = data.map((cluster) => {
@@ -168,23 +188,9 @@ export class HostserverMainComponent implements OnInit {
         },
       };
     });
+    this.bizList = JSON.parse(JSON.stringify(this.topoList))
     // 添加未分派模块和未分派组件信息
-    this.topoList["children"].unshift({
-      title: "未分派模块",
-      id: "",
-      objType: "cluster",
-      number: 0,
-      key: UUID.UUID(),
-      children: [
-        {
-          title: "未分派",
-          id: "",
-          objType: "component",
-          number: 0,
-          key: UUID.UUID(),
-        },
-      ],
-    });
+    this.topoList["children"].unshift(undispatch);
     this.nodes = [new NzTreeNode(this.topoList)];
     if(!this.nodeInfo['id']) this.nodeInfo = this.topoList;
   }
@@ -222,7 +228,7 @@ export class HostserverMainComponent implements OnInit {
         layer.setTop(layero);
       },
     });
-    this.showLayerRemove();
+    this.showLayer();
   }
   // 编辑节点
   editNode(nodeInfo: any) {
@@ -252,10 +258,10 @@ export class HostserverMainComponent implements OnInit {
         layer.setTop(layero);
       },
     });
-    this.showLayerRemove();
+    this.showLayer();
   }
   // 弹窗
-  showLayerRemove() {
+  showLayer() {
     const that = this;
     setTimeout(() => {
       this.layerIndex = layer.open({
