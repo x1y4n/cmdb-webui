@@ -1097,7 +1097,17 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
         this.RelaIndeterminate = true;
       }
     }
-
+    // 批量错误反馈
+    isBatchErrorFeedBack: boolean = false
+    checkedData: Array<any>= []
+    checkedDataChange(value: any) {
+      this.checkedData = value;
+      this.attributeValueIncorrect = false;
+      this.relationshipIncorrect = false;
+      this.remarks = "";
+      this.isFeedBack = true;
+      this.isBatchErrorFeedBack = true;
+    }
     // 错误反馈
     isFeedBack = false;
     attributeValueIncorrect = false;
@@ -1105,13 +1115,17 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     remarks: string = ''
     feedbackip: any = "";
     feedbackinsid: any = "";
-    errorFeedBack(ip: any, insid: any, modal: any) {
+    moduleInstanceName: string=''
+    errorFeedBack(ip: any, insid: any, moduleInstanceName: any) {
+      console.log(moduleInstanceName)
       this.attributeValueIncorrect = false;
       this.relationshipIncorrect = false;
       this.remarks = ''
       this.feedbackip = ip;
       this.feedbackinsid = insid;
+      this.moduleInstanceName = moduleInstanceName;
       this.isFeedBack = true;
+      this.isBatchErrorFeedBack = false;
     }
     feedBackCancel() {
       this.isFeedBack = false;
@@ -1119,18 +1133,37 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
   
     feedBackOk() {
       let that = this;
+      let params: Object = {};
+      if (this.isBatchErrorFeedBack) {
+        const ipList = this.checkedData.map((ele) => {
+          return ele['ip'];
+        });
+        const moduleInstanceNameList = this.checkedData.map((ele) => {
+          return ele["名称"];
+        });
+        params = {
+          attributeValueIncorrect: that.attributeValueIncorrect,
+          relationshipIncorrect: that.relationshipIncorrect,
+          ip: ipList.join(","),
+          moduleName: "主机",
+          moduleInstanceName: moduleInstanceNameList.join(","),
+          remarks: that.remarks,
+        };
+      } else {
+        params = {
+          attributeValueIncorrect: that.attributeValueIncorrect,
+          relationshipIncorrect: that.relationshipIncorrect,
+          ip: that.feedbackip,
+          moduleName: "主机",
+          moduleInstanceName: that.moduleInstanceName,
+          remarks: that.remarks,
+        }
+      }
       $.ajax({
         type: "POST",
         xhrFields: { withCredentials: true },
         url: config.webServer + "dataFeedback/add.do",
-        data: {
-          attributeValueIncorrect: that.attributeValueIncorrect,
-          relationshipIncorrect: that.relationshipIncorrect,
-          hostIP: that.feedbackip,
-          moduleID: that.tabInfos,
-          moduleInstanceID: that.feedbackinsid,
-          remarks: that.remarks
-        },
+        data: params,
         success: function (data: any) {
           if (data.code == "000000") {
             that.isFeedBack = false;

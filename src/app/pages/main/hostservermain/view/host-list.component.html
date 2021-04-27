@@ -95,6 +95,7 @@
       [(nzPageSize)]="pageSize"
       (nzPageIndexChange)="searchData()"
       (nzPageSizeChange)="searchData(true)"
+      [nzPageSizeOptions]="pageSizeOptions"
     >
       <thead (nzSortChange)="hostSort($event)" nzSingleSort>
         <tr>
@@ -559,6 +560,7 @@
       [(nzPageSize)]="serverpageSize"
       (nzPageIndexChange)="searchData()"
       (nzPageSizeChange)="searchData(true)"
+      [nzPageSizeOptions]="pageSizeOptions"
     >
       <thead (nzSortChange)="serversort($event)" nzSingleSort>
         <tr>

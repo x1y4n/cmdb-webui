@@ -31,13 +31,14 @@ export class HostListComponent implements OnChanges, OnInit {
   @Input() maintainGroupID: Number = 0;
   @Input() maintaingrouplist: Array<any> = [];
   @Input() nodeInfo: Object = {};
+  pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50]
   activehost: Boolean = true;
   hostServerKeyword: String = "";
   pageIndex: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 15;
   total: Number = 0;
   serverpageIndex: number = 1;
-  serverpageSize: number = 10;
+  serverpageSize: number = 15;
   servertotal: Number = 0;
   hostServerDataListAll: Array<any> = [];
   hostServerDataList: Array<any> = [];
