@@ -52,7 +52,11 @@
                     nz-button
                     nzType="primary"
                     nzSize="small"
-                    *ngIf="node.isShow && node.origin.type !== 'component' && node.origin.id"
+                    *ngIf="
+                      node.isShow &&
+                      node.origin.objType !== 'component' &&
+                      node.origin.id
+                    "
                     (click)="addNode(node); $event.stopPropagation()"
                   >
                     新建
@@ -74,7 +78,11 @@
             ></host-list>
           </nz-tab>
           <nz-tab nzTitle="节点详情">
-            <node-detail [nodeInfo]="nodeInfo"></node-detail>
+            <node-detail
+              [nodeInfo]="nodeInfo"
+              (getTopo)="getBusinessTopoBySystemID()"
+              (editNode)="editNode($event)"
+            ></node-detail>
           </nz-tab>
           <nz-tab nzTitle="组件实例">
             <component-instance
@@ -123,7 +131,10 @@
           <nz-form-label [nzSpan]="7">类型</nz-form-label>
           <nz-form-control [nzSpan]="12" nzHasFeedback>
             <nz-select
-              *ngIf="currentAddNode.type === 'biz'"
+              *ngIf="
+                (currentAddNode.objType === 'biz' && !isEdit) ||
+                (nodeInfo.objType === 'cluster' && isEdit)
+              "
               style="width: 100%"
               formControlName="type"
               nzPlaceHolder="请选择类型"
@@ -135,7 +146,10 @@
               ></nz-option>
             </nz-select>
             <nz-select
-              *ngIf="currentAddNode.type === 'cluster'"
+              *ngIf="
+                (currentAddNode.objType === 'cluster' && !isEdit) ||
+                (nodeInfo.objType === 'component' && isEdit)
+              "
               style="width: 100%"
               formControlName="type"
               nzPlaceHolder="请选择类型"
@@ -158,16 +172,15 @@
         <nz-form-item>
           <nz-form-label [nzSpan]="7">描述</nz-form-label>
           <nz-form-control [nzSpan]="12" nzHasFeedback>
-            <input nz-input formControlName="description" placeholder="请输入描述" />
+            <input
+              nz-input
+              formControlName="description"
+              placeholder="请输入描述"
+            />
             <nz-form-explain
-              *ngIf="
-                validateForm.get('description').hasError('maxLength')
-              "
+              *ngIf="validateForm.get('description').hasError('maxLength')"
             >
-              <ng-container
-              >
-                长度在1 到 256个字符
-              </ng-container>
+              <ng-container> 长度在1 到 256个字符 </ng-container>
             </nz-form-explain>
           </nz-form-control>
         </nz-form-item>

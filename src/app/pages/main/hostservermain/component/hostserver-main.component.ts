@@ -119,60 +119,74 @@ export class HostserverMainComponent implements OnInit {
   /**
    * 处理树状节点相关数据
    */
-  allTotalNumber : number= 0
-  otherTotalNumber: number = 0
+  allTotalNumber: number = 0;
+  otherTotalNumber: number = 0;
   dealTeeList(data: Array<any>) {
     this.topoList = {
       title: this.groupName,
       id: this.maintainGroupID,
-      type: "biz",
+      objType: "biz",
       number: 0,
       key: UUID.UUID(),
       children: [],
     };
     this.expandKeys = [this.topoList.key];
-    this.otherTotalNumber = 0
+    this.otherTotalNumber = 0;
     this.topoList["children"] = data.map((cluster) => {
       const componentList = cluster.componentAndCountHostList.map(
         (component: any) => {
           return {
-            title: component.componentName,
-            id: component.componentId,
-            type: "component",
+            title: component.name,
+            id: component.id,
+            objType: "component",
             number: component.hostNum,
             key: UUID.UUID(),
+            type: component.type,
+            description: component.description,
+            parent: {
+              title: cluster.name,
+              id: cluster.id,
+              objType: "cluster",
+            },
           };
         }
       );
-      this.otherTotalNumber = cluster.hostNum + this.otherTotalNumber
+      this.otherTotalNumber = cluster.hostNum + this.otherTotalNumber;
       return {
-        title: cluster.clusterName,
-        id: cluster.clusterId,
-        type: "cluster",
+        title: cluster.name,
+        id: cluster.id,
+        objType: "cluster",
         number: cluster.hostNum,
         key: UUID.UUID(),
         children: componentList,
+        type: cluster.type,
+        description: cluster.description,
+        parent: {
+          title: this.groupName,
+          id: this.maintainGroupID,
+          objType: "biz",
+        },
       };
     });
     // 添加未分派模块和未分派组件信息
     this.topoList["children"].unshift({
       title: "未分派模块",
       id: "",
-      type: "cluster",
+      objType: "cluster",
       number: 0,
       key: UUID.UUID(),
       children: [
         {
           title: "未分派",
           id: "",
-          type: "component",
+          objType: "component",
           number: 0,
           key: UUID.UUID(),
         },
       ],
     });
     this.nodes = [new NzTreeNode(this.topoList)];
-    this.nodeInfo = this.topoList;
+    if(!this.nodeInfo['id']) this.nodeInfo = this.topoList;
   }
   /**
    * 选中当前节点
@@ -188,8 +202,10 @@ export class HostserverMainComponent implements OnInit {
   wait: any;
   layerIndex: number = -1;
   title: string = "";
+  isEdit: boolean = false
   addNode(node: any) {
-    if (node.origin.type === "biz") {
+    this.isEdit = false
+    if (node.origin.objType === "biz") {
       this.title = "新建模块";
       this.validateForm.patchValue({ type: this.clusterList[0] });
     } else {
@@ -197,6 +213,36 @@ export class HostserverMainComponent implements OnInit {
       this.validateForm.patchValue({ type: this.componentList[0] });
     }
     this.currentAddNode = node.origin;
+    this.visible = true;
+    this.wait = layer.open({
+      type: 3,
+      time: 10000,
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        layer.setTop(layero);
+      },
+    });
+    this.showLayerRemove();
+  }
+  // 编辑节点
+  editNode(nodeInfo: any) {
+    this.isEdit = true
+    if (nodeInfo.objType === "cluster") {
+      this.title = "编辑模块";
+      this.validateForm.patchValue({
+        name: nodeInfo.title,
+        type: nodeInfo.type,
+        description: nodeInfo.description,
+      });
+    } else {
+      this.title = "编辑组件";
+      this.validateForm.patchValue({
+        name: nodeInfo.title,
+        type: nodeInfo.type,
+        description: nodeInfo.description,
+      });
+    }
+    this.nodeInfo = nodeInfo;
     this.visible = true;
     this.wait = layer.open({
       type: 3,
@@ -267,11 +313,11 @@ export class HostserverMainComponent implements OnInit {
    */
   clusterList: Array<any> = [];
   componentList: Array<any> = [];
-  getTypeList(type: string) {
-    let url = `businessTopo/getTypeList.do?type=${type}`;
+  getTypeList(objType: string) {
+    let url = `businessTopo/getTypeList.do?type=${objType}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        type === "cluster"
+        objType === "cluster"
           ? (this.clusterList = data.data)
           : (this.componentList = data.data);
       }
@@ -312,10 +358,18 @@ export class HostserverMainComponent implements OnInit {
       this.validateForm.controls[key].updateValueAndValidity();
     }
   }
-  // 新建表单
+  // 新建/编辑表单
   submitForm = ($event: any) => {
     $event.preventDefault();
-    this.currentAddNode['type'] === 'biz' ? this.addCluster() : this.addComponent()
+    if(this.isEdit) {
+      this.nodeInfo["objType"] === "cluster"
+        ? this.updateCluster()
+        : this.updateComponent();
+    } else {
+      this.currentAddNode["objType"] === "biz"
+        ? this.addCluster()
+        : this.addComponent();
+    }
     for (const key in this.validateForm.controls) {
       this.validateForm.controls[key].markAsDirty();
       this.validateForm.controls[key].updateValueAndValidity();
@@ -325,22 +379,55 @@ export class HostserverMainComponent implements OnInit {
    * 新建模块/组件
    */
   addCluster() {
-    const {value} = this.validateForm
+    const { value } = this.validateForm;
     let url = `businessTopo/addCluster.do?bizId=${this.maintainGroupID}&name=${value.name}&type=${value.type}&description=${value.description}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
-        this.getBusinessTopoBySystemID()
+        toastr['success']('新建成功')
+        this.getBusinessTopoBySystemID();
+      } else {
+        toastr['error'](data.message)
       }
     });
   }
   addComponent() {
-    const {value} = this.validateForm
-    let url = `businessTopo/addComponent.do?bizId=${this.maintainGroupID}&clusterId=${this.currentAddNode['id']}&name=${value.name}&type=${value.type}&description=${value.description}`;
+    const { value } = this.validateForm;
+    let url = `businessTopo/addComponent.do?bizId=${this.maintainGroupID}&clusterId=${this.currentAddNode["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
-        this.getBusinessTopoBySystemID()
+        toastr['success']('新建成功')
+        this.getBusinessTopoBySystemID();
+      } else {
+        toastr['error'](data.message)
+      }
+    });
+  }
+  // 编辑模块/组件
+  updateCluster() {
+    const { value } = this.validateForm;
+    let url = `businessTopo/updateCluster.do?bizId=${this.maintainGroupID}&id=${this.nodeInfo['id']}&name=${value.name}&type=${value.type}&description=${value.description}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        toastr['success']('编辑成功')
+        this.getBusinessTopoBySystemID();
+      } else {
+        toastr['error'](data.message)
+      }
+    });
+  }
+  updateComponent() {
+    const { value } = this.validateForm;
+    let url = `businessTopo/updateComponent.do?id=${this.nodeInfo['id']}&clusterId=${this.nodeInfo['parent']["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        toastr['success']('编辑成功')
+        this.getBusinessTopoBySystemID();
+      } else {
+        toastr['error'](data.message)
       }
     });
   }

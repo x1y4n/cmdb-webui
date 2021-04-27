@@ -1,93 +1,119 @@
 <div class="component-instance">
-  <div class="cluster-tips" *ngIf="nodeType === 1">
+  <div class="cluster-tips" *ngIf="nodeInfo['objType'] !== 'component'">
     <span>！非业务组件，无组件实例，请选择相应组件进行查看</span>
   </div>
-  <nz-table
-    #nzTable
-    [nzScroll]="{ x: '980px' }"
-    [nzData]="displayData"
-    nzShowSizeChanger
-    [(nzPageSize)]="pageSize"
-    [(nzPageIndex)]="pageIndex"
-    [nzShowTotal]="totalTemplate"
-    [nzTotal]="totalNum"
-    (nzPageIndexChangeClick)="pageIndexChange()"
-    (nzPageSizeChange)="pageSizeChange()"
-  >
-    <thead (nzSortChange)="sortChange($event)" nzSingleSort>
-      <tr>
-        <th id="" nzShowExpand nzWidth="50px"></th>
-        <th
-          nzShowSort
-          nzSortKey="instanceName"
-          id=""
-          style="text-align: center"
-        >
-          组件实例名称
-        </th>
-        <th nzSortKey="installPath" id="" style="text-align: center">
-          安装路径
-        </th>
-        <th
-          nzWidth="100px"
-          nzSortKey="processNum"
-          id=""
-          style="text-align: center"
-        >
-          进程数量
-        </th>
-        <th nzSortKey="componentName" id="" style="text-align: center">
-          关联组件
-        </th>
-        <th nzWidth="125px" id="" style="text-align: center">关联的发现规则</th>
-      </tr>
-    </thead>
-    <tbody>
-      <ng-template ngFor let-data [ngForOf]="nzTable.data">
-        <tr>
-          <td nzShowExpand [(nzExpand)]="data.expand"></td>
-          <td [title]="data.instanceName" style="text-align: center">
-            {{ data.instanceName }}
-          </td>
-          <td [title]="data.installPath" style="text-align: center">
-            {{ data.installPath }}
-          </td>
-          <td [title]="data.processNum" style="text-align: center">
-            {{ data.processNum }}
-          </td>
-          <td [title]="data.componentName" style="text-align: center">
-            {{ data.componentName }}
-          </td>
-          <td style="text-align: center">
-            <span class="autofind-process" (click)="goAutofindRule()"
-              >kcbp进程发现</span
-            >
-          </td>
-        </tr>
-        <tr [nzExpand]="data.expand">
-          dd
-          <!-- <td colspan="4">{{data.description}}</td> -->
-          <nz-table #basicTable [nzData]="data.ruleCharacteristics">
-            <thead>
-              <tr>
-                <th>特征字段</th>
-                <th>特征值</th>
-                <th>比较器</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let dataInner of basicTable.data">
-                <td>{{ dataInner.characteristicKey }}</td>
-                <td>{{ dataInner.characteristicValue }}</td>
-                <td>{{ dataInner.comparator }}</td>
-              </tr>
-            </tbody>
-          </nz-table>
-        </tr>
+  <div *ngIf="nodeInfo['objType'] === 'component'">
+    <div>
+      <nz-input-group [nzSuffix]="suffixTemplate" class="input-search">
+        <input
+          type="text"
+          nz-input
+          placeholder="请输入关键字查询"
+          [(ngModel)]="keyword"
+          (keyup.enter)="onSearch()"
+        />
+      </nz-input-group>
+      <ng-template #suffixTemplate>
+        <i
+          class="anticon anticon-close"
+          *ngIf="keyword.length !== 0"
+          (click)="clearKeyword()"
+        ></i>
+        <i class="anticon anticon-search" (click)="onSearch()"></i>
       </ng-template>
-    </tbody>
-  </nz-table>
-  <ng-template #totalTemplate>
-    {{ "共" + totalNum + "条" }}
-  </ng-template>
+    </div>
+    <nz-table
+      #nzTable
+      [nzScroll]="{ x: '980px' }"
+      [nzData]="displayData"
+      nzShowSizeChanger
+      [(nzPageSize)]="pageSize"
+      [(nzPageIndex)]="pageIndex"
+      [nzShowTotal]="totalTemplate"
+      [nzTotal]="totalNum"
+      (nzPageIndexChangeClick)="pageIndexChange()"
+      (nzPageSizeChange)="pageSizeChange()"
+    >
+      <thead (nzSortChange)="sortChange($event)" nzSingleSort>
+        <tr>
+          <th id="" nzShowExpand nzWidth="50px"></th>
+          <th
+            nzShowSort
+            nzSortKey="instanceName"
+            id=""
+            style="text-align: center"
+          >
+            组件实例名称
+          </th>
+          <th nzSortKey="installPath" id="" style="text-align: center">
+            安装路径
+          </th>
+          <th
+            nzWidth="100px"
+            nzSortKey="processNum"
+            id=""
+            style="text-align: center"
+          >
+            进程数量
+          </th>
+          <th nzSortKey="componentName" id="" style="text-align: center">
+            关联组件
+          </th>
+          <th nzWidth="125px" id="" style="text-align: center">关联的发现规则</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-template ngFor let-data [ngForOf]="nzTable.data">
+          <tr>
+            <td nzShowExpand [(nzExpand)]="data.expand"></td>
+            <td [title]="data.instanceName" style="text-align: center">
+              {{ data.instanceName }}
+            </td>
+            <td [title]="data.installPath" style="text-align: center">
+              {{ data.installPath }}
+            </td>
+            <td [title]="data.processNum" style="text-align: center">
+              {{ data.processNum }}
+            </td>
+            <td [title]="data.componentName" style="text-align: center">
+              {{ data.componentName }}
+            </td>
+            <td style="text-align: center">
+              <span class="autofind-process" (click)="goAutofindRule()"
+                >kcbp进程发现</span
+              >
+            </td>
+          </tr>
+          <tr [nzExpand]="data.expand">
+            <td></td>
+            <td colspan="7">
+              <nz-table #innerTable [nzData]="data.ruleCharacteristics">
+                <thead>
+                  <tr>
+                    <th>主机名称</th>
+                    <th>ip</th>
+                    <th>进程名称</th>
+                    <th>端口</th>
+                    <th>工作路径</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let dataInner of basicTable.data">
+                    <td>{{ dataInner.characteristicKey }}</td>
+                    <td>{{ dataInner.characteristicValue }}</td>
+                    <td>{{ dataInner.comparator }}</td>
+                    <td>{{ dataInner.comparator }}</td>
+                    <td>{{ dataInner.comparator }}</td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </td>
+          </tr>
+        </ng-template>
+      </tbody>
+    </nz-table>
+    <ng-template #totalTemplate>
+      {{ "共" + totalNum + "条" }}
+    </ng-template>
+  </div>
 </div>

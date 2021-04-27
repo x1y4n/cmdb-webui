@@ -21,24 +21,29 @@
         </ng-template>
       </div>
       <div>
-        <button
-          nz-button
-          nzType="default"
-          nzValue="small"
-          *ngIf="activehost"
-          (click)="toCopy()"
-        >
-          复制到
-        </button>
-        <button
-          nz-button
-          nzType="default"
-          nzValue="small"
-          *ngIf="activehost"
-          (click)="toTransfer()"
-        >
-          转移到
-        </button>
+        <nz-dropdown [nzTrigger]="'click'" [nzPlacement]="'bottomLeft'">
+          <button nz-dropdown nz-button nzType="default" nzValue="small">
+            复制到
+          </button>
+          <ul nz-menu nzSelectable style="width: 80px">
+            <li nz-menu-item>
+              <span (click)="toCopy()">业务组件</span>
+            </li>
+          </ul>
+        </nz-dropdown>
+        <nz-dropdown [nzTrigger]="'click'" [nzPlacement]="'bottomLeft'">
+          <button nz-dropdown nz-button nzType="default" nzValue="small">
+            转移到
+          </button>
+          <ul nz-menu nzSelectable style="width: 80px">
+            <li nz-menu-item>
+              <span (click)="toTransfer(0)">未分派</span>
+            </li>
+            <li nz-menu-item>
+              <span (click)="toTransfer(1)">业务组件</span>
+            </li>
+          </ul>
+        </nz-dropdown>
         <button
           nz-button
           nzType="default"
