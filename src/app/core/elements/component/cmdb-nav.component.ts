@@ -140,7 +140,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 show: true,
               },
               {
-                name: "配置变更",
+                name: "通知管理",
                 // icon:'fa fa-area-chart',
                 link: "configmodify-main",
                 show: true,

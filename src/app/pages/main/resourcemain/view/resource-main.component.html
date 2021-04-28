@@ -46,6 +46,9 @@
       <div
         style="height:630px;background-color:#ffffff;padding:12px 24px;margin-top: 12px;border-radius: 6px!important;overflow: hidden;">
         <div class="ser" style="text-align: right;">
+          <button nz-button nzType="primary" (click)="batchErrorFeedBack()">
+            错误反馈
+          </button>
           <button nz-button nzType="primary" (click)="exportFile()">
             导出
           </button>
@@ -168,7 +171,7 @@
 
                 <button nz-button nzSize="small" nzType="primary"
                   style="float: right;margin-right: 16px;margin-top:5px;"
-                  (click)="errorFeedBack(modal.title,modal.modalId)">错误反馈</button>
+                  (click)="errorFeedBack(modal.title,modal.modalId,modal.insAttrData['名称'])">错误反馈</button>
               </div>
               <!--基础属性-->
               <div *ngIf='modal.newModInsFlag==1' style=" height: 93%;overflow-y: auto;width: 100% ">

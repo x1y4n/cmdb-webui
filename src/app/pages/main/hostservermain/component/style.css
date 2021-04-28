@@ -201,3 +201,7 @@ td {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
+::ng-deep .newForm .ant-form-item{
+  margin-bottom: 0px;
+}

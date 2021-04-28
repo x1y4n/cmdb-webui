@@ -36,7 +36,8 @@
         <nz-table *ngIf="activehost" #ajaxTableHost nzShowSizeChanger [nzShowTotal]='totalTemplate'
           [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}" [nzFrontPagination]="false"
           [nzData]="hostServerDataList" [nzLoading]="loading" [nzTotal]="total" [(nzPageIndex)]="pageIndex"
-          [(nzPageSize)]="pageSize" (nzPageIndexChange)="searchData()" (nzPageSizeChange)="searchData(true)">
+          [(nzPageSize)]="pageSize" (nzPageIndexChange)="searchData()" (nzPageSizeChange)="searchData(true)"
+          [nzPageSizeOptions]="pageSizeOptions">
           <thead (nzSortChange)="hostSort($event)" nzSingleSort>
             <tr>
               <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked1"
@@ -224,7 +225,8 @@
         <nz-table *ngIf="!activehost" #ajaxTable nzShowSizeChanger [nzShowTotal]='totalTemplate'
           [nzScroll]="{ x: '2200px', y:pageHeight - 180 + 'px'}" [nzFrontPagination]="false" [nzData]="serverDataList"
           [nzLoading]="serverloading" [nzTotal]="servertotal" [(nzPageIndex)]="serverpageIndex"
-          [(nzPageSize)]="serverpageSize" (nzPageIndexChange)="searchData()" (nzPageSizeChange)="searchData(true)">
+          [(nzPageSize)]="serverpageSize" (nzPageIndexChange)="searchData()" (nzPageSizeChange)="searchData(true)"
+          [nzPageSizeOptions]="pageSizeOptions">
           <thead (nzSortChange)="serversort($event)" nzSingleSort>
             <tr>
               <th nzShowCheckbox nzWidth="60px" nzLeft="0px" [(nzChecked)]="allChecked2"
@@ -466,7 +468,7 @@
               <div [hidden]='newModInsFlag!=3'
                 style=" height: 93%;overflow-y: auto;width: 100%; padding: 12px;background: #fff ">
                 <form nz-form [formGroup]="validateFormServer" class="modified-record"
-                  style="background-color: #ffffff;border:0;padding-bottom: 12px">
+                  style="background-color: #ffffff;border:0;">
                   <div class="newForm">
                     <div nz-row>
                       <div nz-col [nzSpan]="12" *ngFor="let control of controlArrayServer let controlIndex=index">
@@ -498,8 +500,8 @@
                     </div>
                   </div>
                 </form>
-                <nz-table style="margin-top: 16px;" #ajaxTable1 nzShowSizeChanger
-                  [nzScroll]="{y:pageHeight - 300 + 'px'}" [nzFrontPagination]="false" [nzData]="modifiedList"
+                <nz-table #ajaxTable1 nzShowSizeChanger
+                  [nzScroll]="{y: '375px'}" [nzFrontPagination]="false" [nzData]="modifiedList"
                   [nzLoading]="modifiedloading" [nzTotal]="modifiedtotal" [(nzPageIndex)]="modifiedpageIndex"
                   [(nzPageSize)]="modifiedpageSize" (nzPageIndexChange)="initModifiedData()"
                   (nzPageSizeChange)="initModifiedData(true)">
@@ -516,13 +518,13 @@
                   </thead>
                   <tbody>
                     <tr *ngFor="let data of ajaxTable1.data">
-                      <td>{{data.changeFormNumber}}</td>
-                      <td>{{data.type}}</td>
-                      <td>{{data.oldData}}</td>
-                      <td>{{data.newData}}</td>
-                      <td>{{data.time}}</td>
-                      <td>{{data.user}}</td>
-                      <td>{{data.attr}}</td>
+                      <td [title]="data.changeFormNumber">{{data.changeFormNumber}}</td>
+                      <td [title]="data.type">{{data.type}}</td>
+                      <td [title]="data.oldData">{{data.oldData}}</td>
+                      <td [title]="data.newData">{{data.newData}}</td>
+                      <td [title]="data.time">{{data.time}}</td>
+                      <td [title]="data.user">{{data.user}}</td>
+                      <td [title]="data.attr">{{data.attr}}</td>
                     </tr>
                   </tbody>
                 </nz-table>

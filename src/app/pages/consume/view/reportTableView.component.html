@@ -720,17 +720,47 @@
         <tr>
           <th style="min-width: 100px;text-align: center;" *ngFor="let item of opinionListkey, let ins=index">
             {{item.label}}</th>
+          <th>是否有效</th>
+          <th>是否已处理</th>
+          <th>是否推送成功</th>
+          <th>实际情况</th>
         </tr>
       </thead>
       <tbody style="height: 500px;overflow-y:auto;">
         <tr *ngFor="let item1 of opinionList, let ins=index">
           <td *ngFor="let item2 of opinionListkey, let ins=index" [title]="item1[item2.value]"
-            style="white-space:nowrap;height:29px;max-width: 150px;min-width: 100px;text-align: center;">
-            <a *ngIf="item2.value!='feedbackPicturePath'" href="javascript:;"
-              style="display:block;height:17px;line-height:17px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">&nbsp;{{item1[item2.value]}}</a>
-            <a *ngIf="item2.value=='feedbackPicturePath'" (click)="getTrueImageURL(item1[item2.value])"
-              href="javascript:;"
-              style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value]&&item1[item2.value].length >0?'点击查看图片':''}}</a>
+            style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
+            <span *ngIf="item2.value!='feedbackAttachmentPath'" href="javascript:;"
+              style="display:block;height:17px;line-height:17px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">&nbsp;{{item1[item2.value]}}</span>
+            <span *ngIf="item2.value=='feedbackAttachmentPath'" (click)="getTrueImageURL(item1[item2.value])" href="javascript:;"
+              style="display:block;height:17px;line-height:17px;"
+              [title]="item1[item2.value]">
+              &nbsp;{{item1[item2.value]}}
+              <!-- &nbsp;{{item1[item2.value]&&item1[item2.value].length >0?'点击查看图片':''}} -->
+            </span>
+          </td>
+          <td>
+            <nz-select style="width: 80px;" [(ngModel)]="item1['valid']" (ngModelChange)="changeUsageValid(ins)">
+              <nz-option nzLabel="是" [nzValue]="true"></nz-option>
+              <nz-option nzLabel="否" [nzValue]="false"></nz-option>
+            </nz-select>
+          </td>
+          <td>
+            <span style="width: 80px;display: block;text-align: center;" >
+              <input type="checkbox" [(ngModel)]="item1['handled']" style="margin-left: 18px;"
+                (change)="changeUsageHandled(ins)" />
+            </span>
+          </td>
+          <td>
+            <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === true">是</span>
+            <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === false">
+              <button nz-button nzType="default" nzSize="small" (click)="changeUsageResend(ins)">重发</button>
+            </span>
+          </td>
+          <td>
+            <span [title]="item1['realState']" style="display: block;text-align: center;max-width:180px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+              {{item1['realState'] || '--'}}
+            </span>
           </td>
         </tr>
       </tbody>
@@ -751,22 +781,70 @@
             {{item.label}}</th>
           <th>是否有效</th>
           <th>是否已处理</th>
+          <th>是否推送成功</th>
+          <th>实际情况</th>
         </tr>
       </thead>
       <tbody style="height: 500px;overflow-y:auto;">
         <tr *ngFor="let item1 of errorList, let ins=index">
           <td *ngFor="let item2 of errorListkey"
-            style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
-            <!-- <a href="javascript:;"
-              style="display:block;height:17px;line-height:17px">&nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value])}}</a> -->
-              &nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value])}}
+            style="white-space:nowrap;height:29px;min-width: 100px;max-width: 250px;text-align: center;">
+            <span  (click)="getTrueImageURL(item1[item2.value])" [title]="item1[item2.value]"
+              style="display:block;height:17px;line-height:17px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+                &nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value] ? item1[item2.value] : '--')}}
+            </span>
           </td>
-          <td><input type="checkbox" [(ngModel)]="item1['valid']" style="margin-left: 18px;"
-              (change)="changeValid(ins)" /></td>
-          <td><input type="checkbox" [(ngModel)]="item1['handled']" style="margin-left: 18px;"
-              (change)="changeValid(ins)" /></td>
+          <td>
+            <nz-select style="width: 80px;" [(ngModel)]="item1['valid']" (ngModelChange)="changeValid(ins)">
+              <nz-option nzLabel="是" [nzValue]="true"></nz-option>
+              <nz-option nzLabel="否" [nzValue]="false"></nz-option>
+            </nz-select>
+          </td>
+          <td>
+            <span style="width: 80px;display: block;text-align: center;" >
+              <input type="checkbox" [(ngModel)]="item1['handled']" style="margin-left: 18px;"
+                (change)="changeHandled(ins)" />
+            </span>
+          </td>
+          <td>
+            <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === true">是</span>
+            <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === false">
+              <button nz-button nzType="default" nzSize="small" (click)="changeResend(ins)">重发</button>
+            </span>
+          </td>
+          <td>
+            <span [title]="item1['realState']" style="display: block;text-align: center;max-width:180px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+              {{item1['realState'] || '--'}}
+            </span>
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
+   <!-- 意见无效弹框 -->
+   <nz-modal [nzTitle]="modalUsageTitle" [nzContent]="modalUsageContent" [(nzVisible)]="isUsageVisible"
+   (nzOnCancel)="cancelUsageSave()" (nzOnOk)="saveUsageValid()">
+   <ng-template #modalUsageTitle>
+     无效详情
+   </ng-template>
+   <ng-template #modalUsageContent>
+     <div style="line-height: 60px;">
+       <span>详情:</span>
+       <textarea style="width: calc(100% - 40px);" row="4" nz-input [(ngModel)]="realState"></textarea>
+     </div>
+   </ng-template>
+ </nz-modal>
+  <!-- 错误无效弹框 -->
+  <nz-modal [nzTitle]="modalTitle" [nzContent]="modalContent" [(nzVisible)]="isVisible"
+      (nzOnCancel)="cancelSave()" (nzOnOk)="saveValid()">
+      <ng-template #modalTitle>
+        无效详情
+      </ng-template>
+      <ng-template #modalContent>
+        <div style="line-height: 60px;">
+          <span>详情:</span>
+          <textarea style="width: calc(100% - 40px);" row="4" nz-input [(ngModel)]="realState"></textarea>
+        </div>
+      </ng-template>
+    </nz-modal>
 </div>

@@ -37,7 +37,7 @@
           [nzPageIndex]="groupPageIndex"
           [nzShowTotal]="totalTemplate"
           [nzTotal]="totalGroupNum"
-          (nzPageIndexChange)="pageGroupIndexChange()"
+          (nzPageIndexChangeClick)="pageGroupIndexChange()"
           (nzPageSizeChange)="pageGroupSizeChange()"
           >
           <thead (nzSortChange)="sortGroupChange($event)" nzSingleSort>

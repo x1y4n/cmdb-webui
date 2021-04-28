@@ -78,7 +78,7 @@
         <button *ngIf="!(curModuleName=='机柜' || curModuleName=='服务器')" type="button" class="cancel-btn"
           style="cursor:not-allowed">
           打印预览</button>
-
+        <button  type="button"   class="new-btn" style="cursor: default;" (click)="batchErrorFeedBack()">错误反馈</button>
         <!--认领时选择所属维护圈-->
         <!-- <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;max-height:158px;overflow-y:auto;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
                     <ul style="padding:0px; margin-bottom: 0px" id="mainM">

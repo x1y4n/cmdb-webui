@@ -29,7 +29,7 @@ export class ConfigmodifyMainComponent implements OnInit {
   constructor(private fb: FormBuilder, private CmdbService: CmdbService, 
     private route: ActivatedRoute, private router: Router, private configService: ConfigService ) { 
     }
-  isAutoDiscover: number = 1;
+  isAutoDiscover: number = 2;
   validateForm: FormGroup;
   validateForm1: FormGroup;
   controlArray: any = [

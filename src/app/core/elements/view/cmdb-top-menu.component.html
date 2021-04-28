@@ -139,7 +139,7 @@
   [nzContent]="modalContent" [nzFooter]="modalFooter" (nzOnCancel)="handleTransferCancel()"
   [nzMaskClosable]="false">
   <ng-template #modalTitle>
-    待认领机器
+    通知
   </ng-template>
   <ng-template #modalFooter>
     <div *ngIf="selectModalType == 0">
@@ -265,7 +265,7 @@
         </tbody>
       </nz-table>
       </nz-tab>
-      <nz-tab nzTitle="主机配置变更">
+      <!-- <nz-tab nzTitle="主机配置变更">
         <nz-collapse style="height:500px;overflow-y: scroll;margin-bottom: 20px;">
           <nz-collapse-panel *ngFor="let panel of objectKeys(hostConfigList)" [nzHeader]="panel"
             [nzActive]="activePanelList[panel].active">
@@ -293,7 +293,7 @@
         </nz-collapse>
         <nz-pagination [(nzPageIndex)]="hostConfigPageNum" (nzPageIndexChange)="getHostChangeList()"
           [nzTotal]="hostTotal"></nz-pagination>
-      </nz-tab>
+      </nz-tab> -->
     </nz-tabset>
   </ng-template>
 </nz-modal>

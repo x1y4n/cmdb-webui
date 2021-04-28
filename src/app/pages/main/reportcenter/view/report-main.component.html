@@ -95,7 +95,7 @@
           [(nzPageIndex)]="pageIndex"
           [nzShowTotal]="totalTemplate"
           [nzTotal]="totalNum"
-          (nzPageIndexChange)="pageIndexChange()"
+          (nzPageIndexChangeClick)="pageIndexChange()"
           (nzPageSizeChange)="pageSizeChange()"
         >
           <thead (nzSortChange)="sortChange($event)" nzSingleSort>
