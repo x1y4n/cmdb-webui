@@ -19,6 +19,7 @@ declare var config: any;
 })
 @Injectable()
 export class PublicComponent implements OnInit {
+  pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50]
   //页面的高度自适应
   pageHeight: number;
   tabHeight: number;
@@ -34,17 +35,17 @@ export class PublicComponent implements OnInit {
 
   // 分页
   total: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 15;
   selectPage: number = 1;
   bfselectPage: number = 1;
   attrList: any = [];
   attrList2: any = [];
-  dataSetAll: any = []
+  dataSetAll: any = [];
   dataSet: any = [];
   loadingData = false;
   _allChecked = false;
   _indeterminate = false;
-  isAll = false
+  isAll = false;
   // 导出时关系多选
   allRelaChecked = false;
   RelaIndeterminate = false;
@@ -117,32 +118,42 @@ export class PublicComponent implements OnInit {
   }
   exportLoading: number = 0;
   exportModule() {
-     // 导出文件
-     let final: any = []
-     this.dataSetAll.forEach((item: any) => {
-        // this.attrList
-        if(!item.checked) return
-        let finalItem = {}
-        this.attrList.forEach((attr: any) => {
-          finalItem[attr] = item[attr]
-        });
-        final.push(finalItem)
-     })
-     if (final.length === 0) {
-         toastr["warning"]("请选择导出内容");
-         return
-     }
-     const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(final);
-     const workbook: XLSX.WorkBook = { Sheets: { 'data': worksheet }, SheetNames: ['data'] };
-     const excelBuffer: any = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
-     //这里类型如果不正确，下载出来的可能是类似xml文件的东西或者是类似二进制的东西等
-     this.saveAsExcelFile(excelBuffer, this.moduleName);
+    // 导出文件
+    let final: any = [];
+    this.dataSetAll.forEach((item: any) => {
+      // this.attrList
+      if (!item.checked) return;
+      let finalItem = {};
+      this.attrList.forEach((attr: any) => {
+        finalItem[attr] = item[attr];
+      });
+      final.push(finalItem);
+    });
+    if (final.length === 0) {
+      toastr["warning"]("请选择导出内容");
+      return;
+    }
+    const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(final);
+    const workbook: XLSX.WorkBook = {
+      Sheets: { data: worksheet },
+      SheetNames: ["data"],
+    };
+    const excelBuffer: any = XLSX.write(workbook, {
+      bookType: "xlsx",
+      type: "array",
+    });
+    //这里类型如果不正确，下载出来的可能是类似xml文件的东西或者是类似二进制的东西等
+    this.saveAsExcelFile(excelBuffer, this.moduleName);
   }
   saveAsExcelFile(buffer: any, fileName: string) {
     const data: Blob = new Blob([buffer], {
-        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8'
+      type:
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
     });
-    FileSaver.saveAs(data, fileName + '_export_' + new Date().getTime() + '.xls');
+    FileSaver.saveAs(
+      data,
+      fileName + "_export_" + new Date().getTime() + ".xls"
+    );
     this.queryES(this.moduleName);
     // 如果写成.xlsx,可能不能打开下载的文件，这可能与Excel版本有关
   }
@@ -298,20 +309,23 @@ export class PublicComponent implements OnInit {
 
   // 新全局查询部分
   refreshStatus(): void {
-    let allChecked = false
-    let allUnChecked = false
-    let hasChecked = false
-    allChecked = this.dataSetAll.length > 0 && this.dataSet.every((value: any) => value.checked === true);
+    let allChecked = false;
+    let allUnChecked = false;
+    let hasChecked = false;
+    allChecked =
+      this.dataSetAll.length > 0 &&
+      this.dataSet.every((value: any) => value.checked === true);
     allUnChecked = this.dataSet.every((value: any) => !value.checked);
-    hasChecked = this.dataSetAll.some((value: any) => value.checked === true)
+    hasChecked = this.dataSetAll.some((value: any) => value.checked === true);
     this._allChecked = allChecked;
-    this._indeterminate = (!allChecked) && (!allUnChecked) || (!allChecked) && hasChecked
+    this._indeterminate =
+      (!allChecked && !allUnChecked) || (!allChecked && hasChecked);
   }
   // 全选所有页
   seleceAllPage() {
-    this.isAll = !this.isAll
-    this.dataSetAll.forEach((data: any) => data.checked = this.isAll);
-    this.refreshStatus()
+    this.isAll = !this.isAll;
+    this.dataSetAll.forEach((data: any) => (data.checked = this.isAll));
+    this.refreshStatus();
   }
 
   _checkAll(value: boolean): void {
@@ -335,7 +349,7 @@ export class PublicComponent implements OnInit {
       isFade: true,
       isLoadingFinish: false,
     };
-    if(this.muduleName === '主机') temp.title = row.IP
+    if (this.muduleName === "主机") temp.title = row.IP;
     var mlength = that.modalList.length;
     that.ids.push(row.ID);
     that.modalList.push(temp);
@@ -380,19 +394,39 @@ export class PublicComponent implements OnInit {
     this.sortValue = "";
     this.queryES(name);
   }
+  /**
+   * 批量错误反馈
+   */
+  checkedData: Array<any> = [];
+  isBatchErrorFeedBack: boolean = false;
+  batchErrorFeedBack() {
+    this.checkedData = [];
+    this.dataSetAll.forEach((ele: any) => {
+      if (ele.checked) this.checkedData.push(ele);
+    });
+    if (this.dataSetAll.length === 0) return toastr["warning"]("请选择机器");
+    this.attributeValueIncorrect = false;
+    this.relationshipIncorrect = false;
+    this.remarks = "";
+    this.isFeedBack = true;
+    this.isBatchErrorFeedBack = true;
+  }
   // 错误反馈
   isFeedBack = false;
   attributeValueIncorrect = false;
   relationshipIncorrect = false;
-  remarks: string = ''
+  remarks: string = "";
   feedbackip: any = "";
   feedbackinsid: any = "";
-  errorFeedBack(ip: any, insid: any) {
+  moduleInstanceName: string = "";
+  errorFeedBack(ip: any, insid: any, moduleInstanceName: any) {
+    console.log(this.moduleInstanceName)
     this.attributeValueIncorrect = false;
     this.relationshipIncorrect = false;
-    this.remarks = ''
+    this.remarks = "";
     this.feedbackip = ip;
     this.feedbackinsid = insid;
+    this.moduleInstanceName = moduleInstanceName
     this.isFeedBack = true;
   }
   feedBackCancel() {
@@ -401,24 +435,46 @@ export class PublicComponent implements OnInit {
 
   feedBackOk() {
     let that = this;
+    let params: Object = {};
+    if (this.isBatchErrorFeedBack) {
+      const ipList = this.checkedData.map((ele) => {
+        return ele.IP;
+      });
+      const moduleInstanceNameList = this.checkedData.map((ele) => {
+        return ele["名称"];
+      });
+      params = {
+        attributeValueIncorrect: that.attributeValueIncorrect,
+        relationshipIncorrect: that.relationshipIncorrect,
+        ip: ipList.join(","),
+        moduleName: this.moduleName,
+        moduleInstanceName: moduleInstanceNameList.join(","),
+        remarks: that.remarks,
+      };
+    } else {
+      params = {
+        attributeValueIncorrect: that.attributeValueIncorrect,
+        relationshipIncorrect: that.relationshipIncorrect,
+        ip: that.feedbackip,
+        moduleName: this.moduleName,
+        moduleInstanceName: that.moduleInstanceName,
+        remarks: that.remarks,
+      };
+    }
     $.ajax({
       type: "POST",
       xhrFields: { withCredentials: true },
       url: config.webServer + "dataFeedback/add.do",
-      data: {
-        attributeValueIncorrect: that.attributeValueIncorrect,
-        relationshipIncorrect: that.relationshipIncorrect,
-        hostIP: that.feedbackip,
-        moduleID: that.tabInfos,
-        moduleInstanceID: that.feedbackinsid,
-        remarks: that.remarks
-      },
+      data: params,
       success: function (data: any) {
         if (data.code == "000000") {
           that.isFeedBack = false;
-          toastr.options.timeOut = "5000"
-          toastr["success"]("您的反馈已提交成功，预计将于3个工作日内处理完毕，谢谢！", "提示：");
-          toastr.options.timeOut = "2000"
+          toastr.options.timeOut = "5000";
+          toastr["success"](
+            "您的反馈已提交成功，预计将于3个工作日内处理完毕，谢谢！",
+            "提示："
+          );
+          toastr.options.timeOut = "2000";
         } else {
           toastr["warning"](data.message);
         }
@@ -432,7 +488,7 @@ export class PublicComponent implements OnInit {
     this._indeterminate = false;
     if (this.isReset) {
       this.selectPage = 1;
-      this.bfselectPage = 1
+      this.bfselectPage = 1;
     }
     this.loadingData = true;
     this.queryES(this.moduleName);
@@ -469,7 +525,7 @@ export class PublicComponent implements OnInit {
   ];
   sortkey1: any = "";
   sortkey: Array<any> = [];
-  muduleName: string = ''
+  muduleName: string = "";
   sort(attr: any, index: any, sort: any): void {
     this.sortkey = [];
     this.sortkey[index] = sort;
@@ -487,7 +543,7 @@ export class PublicComponent implements OnInit {
     this._allChecked = false;
     this._indeterminate = false;
     this.selectPage = 1;
-    this.bfselectPage = 1
+    this.bfselectPage = 1;
     this.loadingData = true;
 
     this.queryES(this.moduleName);
@@ -512,7 +568,7 @@ export class PublicComponent implements OnInit {
     this._allChecked = false;
     this._indeterminate = false;
     this.selectPage = 1;
-    this.bfselectPage = 1
+    this.bfselectPage = 1;
     this.loadingData = true;
     this.queryES(this.moduleName);
   }
@@ -541,7 +597,7 @@ export class PublicComponent implements OnInit {
     let fromn = this.pageSize * (this.selectPage - 1);
     this.shownodata = false;
     muduleName = muduleName || "";
-    this.muduleName = muduleName
+    this.muduleName = muduleName;
     let url = "es/globalSearch.do";
     let params =
       "keyword=" +
@@ -587,8 +643,8 @@ export class PublicComponent implements OnInit {
           }
         } else {
           this.dataSetAll = data.data.resultSet;
-          this.initTableData(true)
-          this.isAll = false
+          this.initTableData(true);
+          this.isAll = false;
           this.tabInfos = data.data.resultSet[0]
             ? data.data.resultSet[0].moduleID
             : "";
@@ -607,10 +663,12 @@ export class PublicComponent implements OnInit {
     if (reset) {
       this.selectPage = 1;
     }
-    this.dataSet = this.dataSetAll.slice(this.pageSize * (this.selectPage - 1), this.pageSize * this.selectPage)
-    this.refreshStatus()
+    this.dataSet = this.dataSetAll.slice(
+      this.pageSize * (this.selectPage - 1),
+      this.pageSize * this.selectPage
+    );
+    this.refreshStatus();
   }
-
 
   allCount: number = 0;
 

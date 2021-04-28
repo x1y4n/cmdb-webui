@@ -1,0 +1,177 @@
+<nz-spin nzTip='数据加载中' class="report-main-conatiner" [nzSpinning]="pageLoading">
+  <div class="main-container">
+    <div class="report-main">
+      <div class="content-title overview">总览</div>
+      <div class="overview-card">
+        <div class="overview-card-item" *ngFor="let overviewItem of overviewList">
+          <img
+            class="overview-decoration"
+            src="../../../../../assets/img/report-center/icon-decoration.svg"
+            alt=""
+          />
+          <img
+            class="overview-icon"
+            *ngIf="overviewItem.name === '系统总数'"
+            src="../../../../../assets/img/report-center/icon-report-system.svg"
+            alt=""
+          />
+          <img
+            class="overview-icon"
+            *ngIf="overviewItem.name === '主机总数'"
+            src="../../../../../assets/img/report-center/icon-report-host.svg"
+            alt=""
+          />
+          <div>
+            <p class="overview-name">{{ overviewItem.name }}</p>
+            <p class="overview-count">{{ overviewItem.count }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="content-title overview clearfix">各维护组统计</div>
+      <div class="group-table">
+        <nz-table
+          #nzTable
+          [nzData]="maintainGroupData"
+          [(nzShowSizeChanger)]="isShowSizeChanger"
+          [nzPageSize]="groupPageSize"
+          [nzPageIndex]="groupPageIndex"
+          [nzShowTotal]="totalTemplate"
+          [nzTotal]="totalGroupNum"
+          (nzPageIndexChangeClick)="pageGroupIndexChange()"
+          (nzPageSizeChange)="pageGroupSizeChange()"
+          >
+          <thead (nzSortChange)="sortGroupChange($event)" nzSingleSort>
+            <tr>
+              <th
+                nzShowSort
+                nzSortKey="maintainName"
+                nzShowFilter
+                [nzFilters]="filterGroupArray"
+                (nzFilterChange)="filterGroupChange($event)"
+                id=""
+                style="text-align: left"
+              >
+                维护组
+              </th>
+              <th nzShowSort nzSortKey="hostNum" id="" style="text-align: right">主机总数</th>
+              <th nzShowSort nzSortKey="virturalRate" id="" style="text-align: right">云化比率</th>
+              <th nzShowSort nzSortKey="autoFindRate" id="" style="text-align: right">自动发现覆盖率</th>
+              <th nzShowSort nzSortKey="blankInfoRate" id="" style="text-align: right">
+                信息空白率
+                <nz-tooltip [nzTitle]="infoEmptyRateTip">
+                  <i nz-tooltip class="anticon anticon-question-circle-o"></i>
+                </nz-tooltip>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of nzTable.data" (dblclick)="toGroupDetail(data)">
+              <td style="text-align: left">
+                <a
+                href="javascript:void(0)"
+                class="btn-primary-text"
+                (click)="toGroupDetail(data)"
+                >{{data.maintainName}}</a
+              >
+              </td>
+              <td style="text-align: right">{{ data.hostNum }}</td>
+              <td style="text-align: right">{{ data.virturalRate }}</td>
+              <td style="text-align: right">{{ data.autoFindRate }}</td>
+              <td style="text-align: right">{{ data.blankInfoRate }}</td>
+            </tr>
+          </tbody>
+        </nz-table>
+        <ng-template #totalTemplate>
+          {{ "共" + totalGroupNum + "条" }}
+        </ng-template>
+      </div>
+      <div *ngFor="let group of allMaintainGroupDetailList">
+        <div *ngIf="isDownload || !isDownload && currentGroupName === group.groupName">
+          <div class="content-title overview clearfix">
+            {{group.groupName}}详情
+          </div>
+          <div class="overview-echarts">
+            <div>
+              <div class="echarts-container">
+                <div class="content-title">主机状态占比</div>
+                <report-echarts
+                  [echartData]="group.echartsHostStatusRateData"
+                ></report-echarts>
+              </div>
+              <div class="echarts-container">
+                <div class="content-title">主机类型占比</div>
+                <report-echarts [echartData]="group.echartsHostTypeData"></report-echarts>
+              </div>
+              <div class="echarts-container">
+                <div class="content-title">主机部署环境分布占比</div>
+                <report-echarts [echartData]="group.echartsHostEnvData"></report-echarts>
+              </div>
+              <div class="echarts-container">
+                <div class="content-title">主机OS版本统计Top5</div>
+                <report-echarts  [echartData]="group.echartsLinuxVersionData"></report-echarts>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content-title overview clearfix">
+        已关机未下架服务器
+        <nz-tooltip [nzTitle]="poweroffUnremovedServerTips">
+          <i nz-tooltip class="anticon anticon-question-circle-o"></i>
+        </nz-tooltip>
+      </div>
+      <div class="group-table">
+        <nz-table
+          #nzTable1
+          [nzData]="serverListData"
+          [(nzShowSizeChanger)]="isShowSizeChanger"
+          [nzPageSize]="serverPageSize"
+          [nzPageIndex]="serverPageIndex"
+          [nzShowTotal]="totalTemplateServer"
+          [nzTotal]="totalServerNum"
+          (nzPageSizeChange)="pageServerSizeChange()"
+          (nzPageIndexChange)="pageServerIndexChange()"
+          >
+          <!-- 
+           -->
+          <thead (nzSortChange)="sortServerChange($event)" nzSingleSort>
+            <tr>
+              <th
+                nzShowSort
+                nzSortKey="tagName"
+                nzShowFilter
+                [nzFilters]="filterTagArray"
+                (nzFilterChange)="filterServerChange($event)"
+                id=""
+                style="text-align: left"
+              >
+                标签名称
+              </th>
+              <th nzShowSort nzSortKey="ip" id="" style="text-align: left">IP</th>
+              <th nzShowSort nzSortKey="serialNumber" id="" style="text-align: left">序列号</th>
+              <th id="">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of nzTable1.data">
+              <td style="text-align: left">{{ data.tagName }}</td>
+              <td style="text-align: left">{{ data.ip }}</td>
+              <td style="text-align: left">{{ data.serialNumber }}</td>
+              <td>
+                <a
+                  href="javascript:void(0)"
+                  class="btn-primary-text"
+                  (click)="removeServer(data)"
+                  >下架</a
+                >
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+        <ng-template #totalTemplateServer>
+          {{ "共" + totalServerNum + "条" }}
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</nz-spin>

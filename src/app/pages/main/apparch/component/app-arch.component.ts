@@ -27,6 +27,7 @@ export class AppArchComponent implements OnInit {
       });
   }
   trust(url: string) {
+    console.log(url)
     return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 }

@@ -1,0 +1,208 @@
+<nz-spin
+  nzTip="数据加载中"
+  class="report-main-conatiner"
+  [nzSpinning]="pageLoading"
+>
+  <div class="main-container">
+    <div class="report-main">
+      <div class="content-title overview">总览</div>
+      <div class="overview-card">
+        <div
+          [class]="overviewList.length === 3 ? 'overview-card-item' : 'overview-card-item card-two'"
+          *ngFor="let overviewItem of overviewList"
+        >
+          <img
+            class="overview-decoration"
+            src="../../../../../assets/img/report-center/icon-decoration.svg"
+            alt=""
+          />
+          <img
+            class="overview-icon"
+            *ngIf="overviewItem.name === '系统总数'"
+            src="../../../../../assets/img/report-center/icon-report-system.svg"
+            alt=""
+          />
+          <img
+            class="overview-icon"
+            *ngIf="overviewItem.name === '服务器总数'"
+            src="../../../../../assets/img/report-center/icon-report-server.svg"
+            alt=""
+          />
+          <img
+            class="overview-icon"
+            *ngIf="overviewItem.name === '主机总数'"
+            src="../../../../../assets/img/report-center/icon-report-host.svg"
+            alt=""
+          />
+          <div>
+            <p class="overview-name">{{ overviewItem.name }}</p>
+            <p class="overview-count">{{ overviewItem.count }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="overview-echarts">
+        <div>
+          <div class="echarts-container" *ngIf="serverNum!=0">
+            <div class="content-title">服务器状态统计</div>
+            <report-echarts [echartData]="echartsServerData"></report-echarts>
+          </div>
+          <div class="echarts-container" *ngIf="serverNum!=0">
+            <div class="content-title">各数据中心服务器状态统计</div>
+            <report-echarts
+              [echartData]="echartsAllServerData"
+            ></report-echarts>
+          </div>
+          <div class="echarts-container">
+            <div class="content-title">主机状态统计</div>
+            <report-echarts [echartData]="echartsHostData"></report-echarts>
+          </div>
+          <div class="echarts-container">
+            <div class="content-title">各数据中心主机状态统计</div>
+            <report-echarts [echartData]="echartsAllHostData"></report-echarts>
+          </div>
+          <div class="echarts-container">
+            <div class="content-title">主机类型占比</div>
+            <report-echarts [echartData]="echartsHostTypeData"></report-echarts>
+          </div>
+          <div class="echarts-container">
+            <div class="content-title">主机部署环境分布占比</div>
+            <report-echarts [echartData]="echartsHostEnvData"></report-echarts>
+          </div>
+          <div class="echarts-container">
+            <div class="content-title">主机OS版本统计Top5-Linux</div>
+            <report-echarts
+              [echartData]="echartsLinuxVersionData"
+            ></report-echarts>
+          </div>
+          <div class="echarts-container">
+            <div class="content-title">主机OS版本统计Top5-Windows</div>
+            <report-echarts
+              [echartData]="echartsWindowsVersionData"
+            ></report-echarts>
+          </div>
+        </div>
+      </div>
+      <div class="content-title overview clearfix">
+        {{"各系统统计"}}
+      </div>
+      <div class="group-table">
+        <nz-table
+          #nzTable
+          [nzScroll]="{ x: '980px' }"
+          [nzData]="displayData"
+          [(nzShowSizeChanger)]="isShowSizeChanger"
+          [(nzPageSize)]="pageSize"
+          [(nzPageIndex)]="pageIndex"
+          [nzShowTotal]="totalTemplate"
+          [nzTotal]="totalNum"
+          (nzPageIndexChangeClick)="pageIndexChange()"
+          (nzPageSizeChange)="pageSizeChange()"
+        >
+          <thead (nzSortChange)="sortChange($event)" nzSingleSort>
+            <tr>
+              <th
+                nzShowSort
+                nzSortKey="systemName"
+                nzShowFilter
+                nzWidth="120px"
+                [nzFilters]="filterGroupArray"
+                (nzFilterChange)="filterGroupChange($event)"
+                id=""
+                style="text-align: left"
+              >
+                系统
+              </th>
+              <th
+                nzShowSort
+                nzWidth="100px"
+                nzSortKey="hostNum"
+                id=""
+                style="text-align: right"
+              >
+                主机总数
+              </th>
+              <th
+                nzShowSort
+                nzWidth="100px"
+                nzSortKey="virturalRate"
+                id=""
+                style="text-align: right"
+              >
+                云化比率
+              </th>
+              <th
+                nzShowSort
+                nzWidth="145px"
+                nzSortKey="autoFindRate"
+                id=""
+                style="text-align: right"
+              >
+                自动发现覆盖率
+              </th>
+              <th
+                nzShowSort
+                nzWidth="135px"
+                nzSortKey="blankInfoRate"
+                id=""
+                style="text-align: right"
+              >
+                信息空白率
+                <nz-tooltip [nzTitle]="infoEmptyRateTip">
+                  <i
+                    nz-tooltip
+                    class="anticon anticon-question-circle-o"
+                    id=""
+                  ></i>
+                </nz-tooltip>
+              </th>
+              <th
+                nzShowSort
+                nzWidth="180px"
+                nzSortKey="offButNotOutNum"
+                id=""
+                style="text-align: right"
+              >
+                已关机未下架服务器
+                <nz-tooltip [nzTitle]="poweroffUnremovedServerTips">
+                  <i
+                    nz-tooltip
+                    class="anticon anticon-question-circle-o"
+                    id=""
+                  ></i>
+                </nz-tooltip>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of nzTable.data">
+              <td
+                [title]="data.systemName"
+                style="text-align: left"
+              >
+                {{ data.systemName }}
+              </td>
+              <td [title]="data.hostNum" style="text-align: right">
+                {{ data.hostNum }}
+              </td>
+              <td [title]="data.virturalRate" style="text-align: right">
+                {{ data.virturalRate }}
+              </td>
+              <td [title]="data.autoFindRate" style="text-align: right">
+                {{ data.autoFindRate }}
+              </td>
+              <td [title]="data.blankInfoRate" style="text-align: right">
+                {{ data.blankInfoRate }}
+              </td>
+              <td [title]="data.offButNotOutNum" style="text-align: right">
+                {{ data.offButNotOutNum }}
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+        <ng-template #totalTemplate>
+          {{ "共" + totalNum + "条" }}
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</nz-spin>

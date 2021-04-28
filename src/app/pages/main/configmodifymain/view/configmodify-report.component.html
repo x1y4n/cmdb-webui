@@ -1,0 +1,150 @@
+<div class="configmodify-report">
+  <div class="report-header">
+    <div>
+      <nz-input-group [nzSuffix]="suffixTemplate" style="width: 200px">
+        <input
+          type="text"
+          nz-input
+          placeholder="请输入任务名称搜索"
+          [(ngModel)]="taskKeyword"
+          (keyup.enter)="taskSearch()"
+        />
+      </nz-input-group>
+      <ng-template #suffixTemplate>
+        <i class="anticon anticon-search" (click)="taskSearch()"></i>
+      </ng-template>
+    </div>
+    <button nz-button nzType="primary" (click)="addOrEditTask(null, 0)">
+      <i class="anticon anticon-plus"></i>新建任务
+    </button>
+  </div>
+  <div class="report-table">
+    <nz-table
+      #nzTable
+      [nzData]="displayData"
+      nzShowSizeChanger
+      [nzShowTotal]="totalTemplate"
+      [(nzPageSize)]="pageSize"
+      [(nzPageIndex)]="pageIndex"
+      [nzFrontPagination]="false"
+      [(nzTotal)]="totalNum"
+      [nzLoading]="taskLoading"
+      (nzPageIndexChange)="pageIndexChange()"
+      (nzPageSizeChange)="pageSizeChange()"
+    >
+      <thead (nzSortChange)="sortChange($event)" nzSingleSort>
+        <tr>
+          <th nzShowSort nzSortKey="TaskName" id="">任务名称</th>
+          <th
+            nzShowSort
+            nzSortKey="TaskState"
+            nzShowFilter
+            [nzFilters]="filterGroupArray"
+            (nzFilterChange)="filterGroupChange($event)"
+            id=""
+          >
+            状态
+          </th>
+          <th nzShowSort id="" nzSortKey="CreateUser">创建人</th>
+          <th nzShowSort id="" nzSortKey="CreateTime">创建时间</th>
+          <th nzShowSort id="" nzSortKey="UpdateTime">最后更新时间</th>
+          <th
+            id=""
+            nzWidth="150px"
+            style="text-align: center"
+          >
+            操作
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of nzTable.data" (dblclick)="addOrEditTask(data, 1)">
+          <td>{{ data.TaskName }}</td>
+          <td>
+            <span *ngIf="data.TaskState === 1">
+              <em class="status-active"></em>
+              已生效</span
+            >
+            <span *ngIf="data.TaskState !== 1"
+              ><em class="status-unactive"></em>未生效</span
+            >
+          </td>
+          <td>{{ data.CreateUser }}</td>
+          <td>{{ data.CreateTime }}</td>
+          <td>{{ data.UpdateTime }}</td>
+          <td style="text-align: center" nzWidth="150px">
+            <nz-tooltip nzTitle="查看">
+              <img
+                nz-tooltip
+                class="btn-operat"
+                src="../../../../../assets/img/report-center/icon-view.png"
+                alt=""
+                (click)="addOrEditTask(data, 1)"
+              />
+            </nz-tooltip>
+            <nz-tooltip nzTitle="编辑">
+              <img
+                *ngIf="1 === data.TaskState"
+                nz-tooltip
+                class="btn-operat"
+                src="../../../../../assets/img/report-center/icon-prohibit-edit.png"
+                alt=""
+              />
+              <img
+                *ngIf="1 !== data.TaskState"
+                nz-tooltip
+                class="btn-operat"
+                src="../../../../../assets/img/report-center/icon-edit.png"
+                alt=""
+                (click)="addOrEditTask(data, 2)"
+              />
+            </nz-tooltip>
+            <nz-tooltip nzTitle="删除">
+              <img
+                *ngIf="1 === data.TaskState"
+                nz-tooltip
+                class="btn-operat"
+                src="../../../../../assets/img/report-center/icon-prohibit-delete.png"
+                alt=""
+              />
+              <nz-popconfirm
+                [nzTitle]="'是否确认删除?'"
+                (nzOnConfirm)="deleteTask(data.ID)"
+              >
+                <img
+                  *ngIf="1 !== data.TaskState"
+                  nz-tooltip
+                  nz-popconfirm
+                  class="btn-operat"
+                  src="../../../../../assets/img/report-center/icon-delete.png"
+                  alt=""
+                />
+              </nz-popconfirm>
+            </nz-tooltip>
+            <nz-tooltip [nzTitle]="1 !== data.TaskState ? '启动' : '停止'">
+              <img
+                *ngIf="1 === data.TaskState"
+                nz-tooltip
+                class="btn-operat"
+                src="../../../../../assets/img/report-center/icon-stop.png"
+                alt=""
+                (click)="stopTask(data.ID)"
+              />
+              <img
+                *ngIf="1 !== data.TaskState"
+                nz-tooltip
+                class="btn-operat"
+                src="../../../../../assets/img/report-center/icon-start.png"
+                alt=""
+                (click)="startTask(data.ID)"
+              />
+            </nz-tooltip>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <ng-template #totalTemplate>
+      {{ "共" + totalNum + "条" }}
+    </ng-template>
+  </div>
+</div>

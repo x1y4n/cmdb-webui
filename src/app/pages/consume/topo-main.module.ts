@@ -13,14 +13,16 @@ import { relationTree } from './component/relation-tree.component'
 import { reportTableView} from './component/reportTableView.component';
 import { CmdbChartModule } from '../../core/chart/cmdb-chart.module';
 import { NgZorroAntdModule } from 'ng-zorro-antd';
+// 新版报表中心内容
+import { reportCenterTableView } from './component/reportCenterTableView.component'
 
 // import { DragDirective } from './drag.directive';
 
 @NgModule({
     imports: [CommonModule, RouterModule, FormsModule, HttpModule, ZorkPagingModule, ZorkTopoModule,CmdbChartModule,NgZorroAntdModule],
-    exports: [TopoMainComponent, referRelationshipComponent, relationTree,reportTableView],
+    exports: [TopoMainComponent, referRelationshipComponent, relationTree,reportTableView, reportCenterTableView],
     // declarations: [TopoMainComponent, referRelationshipComponent, reModuleName, relationTree, DragDirective],
-    declarations: [TopoMainComponent, referRelationshipComponent, reModuleName, relationTree,reportTableView],
+    declarations: [TopoMainComponent, referRelationshipComponent, reModuleName, relationTree,reportTableView, reportCenterTableView],
     providers: []
 })
 export class CmdbConsumeModule { }

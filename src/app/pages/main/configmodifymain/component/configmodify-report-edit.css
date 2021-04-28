@@ -1,0 +1,9 @@
+[nz-form] {
+  max-width: 600px;
+}
+
+.report-select {
+  width: 100%;
+  max-height: 64px;
+  overflow: auto;
+}
