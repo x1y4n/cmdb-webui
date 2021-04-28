@@ -18,6 +18,7 @@ import {
   ValidationErrors,
   Validators,
 } from "@angular/forms";
+import { NzTreeNode } from "ng-zorro-antd";
 
 registerLocaleData(zh);
 declare var $: any;
@@ -56,17 +57,18 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   ruleCharacteristicList: Array<any> = [];
   characteristicKeyList: Array<any> = [
     "进程名称",
-    "进程命令行",
     "进程参数",
     "端口",
-    "工作路径",
     "安装路径",
-    "配置文件名",
     "可执行文件名",
-    "可执行二进制文件路径",
   ];
-  comparatorList: Array<any> = ["等于", "不等于", "包含", "正则匹配"];
+  comparatorList: Array<any> = ["等于",  "包含"];
   @Input() nodeInfo: Object = {};
+  @Input() dispatchBizList: any = []
+  dispatchBizNodes: any = []
+  searchValue: string = ''
+  expandKeys: Array<any> = [];
+  checkedKeys: Array<any> = [];
   //页面的高度自适应
   pageHeight: number;
   ngOnInit() {
@@ -82,16 +84,28 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     const nodeInfoChange: SimpleChange = changes["nodeInfo"];
-    if (nodeInfoChange && this.nodeInfo["objType"] === "component") {
+    const dispatchBizListChange: SimpleChange = changes['dispatchBizList']
+    if(nodeInfoChange) {this.resetForm()}
+    if (nodeInfoChange && this.nodeInfo["objType"] === "component" && this.nodeInfo["id"]) {
       this.getFindRuleByComponentID();
     }
+    if(dispatchBizListChange) {
+      
+    }
   }
+
+  mouseAction(name: string, e: any): void {
+  }
+  
   // 获取当前组件的组件实例
   getFindRuleByComponentID() {
     let url = `businessTopo/getFindRuleByComponentID.do?componentId=${this.nodeInfo["id"]}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.dataListAll = data.data;
+        this.dataListAll.forEach(ele => {
+          ele.componentName = this.nodeInfo['title']
+        })
         this.initFilterData();
       } else {
         toastr["error"](data.message);
@@ -119,10 +133,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       });
     }
     this.totalNum = filterData.length;
-    this.displayData = filterData.slice(
-      this.pageSize * (this.pageIndex - 1),
-      this.pageSize * this.pageIndex
-    );
+    this.displayData = filterData
   }
   onSearch() {
     this.initFilterData();
@@ -180,9 +191,9 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     this.operationType = 1;
     this.ruleCharacteristicList = [
       {
-        CharacteristicKey: this.characteristicKeyList[0],
-        CharacteristicValue: "",
-        Comparator: this.comparatorList[0],
+        characteristicKey: this.characteristicKeyList[0],
+        characteristicValue: "",
+        comparator: this.comparatorList[0],
       },
     ];
     this.showLayer();
@@ -201,13 +212,13 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       },
     });
     this.operationType = 2;
-    this.currentRow = row;
+    this.currentRow = JSON.parse(JSON.stringify(row))
     this.validateForm.patchValue({
-      name: row["name"],
-      componentInstancePrefixName: row["componentInstancePrefixName"],
-      comments: row["comments"],
+      name: this.currentRow["name"],
+      componentInstancePrefixName: this.currentRow["componentInstancePrefixName"],
+      comments: this.currentRow["comments"],
     });
-    this.ruleCharacteristicList = row["ruleCharacteristics"];
+    this.ruleCharacteristicList = this.currentRow["ruleCharacteristic"];
     this.showLayer();
   }
   /**
@@ -223,14 +234,28 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       },
     });
     this.operationType = 3;
-    this.ruleCharacteristicList = [
-      {
-        CharacteristicKey: this.characteristicKeyList[0],
-        CharacteristicValue: "",
-        Comparator: this.comparatorList[0],
-      },
-    ];
+    this.isNext = false
+    this.currentRow = JSON.parse(JSON.stringify(row))
+    this.validateForm.patchValue({
+      name: this.currentRow["name"],
+      componentInstancePrefixName: this.currentRow["componentInstancePrefixName"],
+      comments: this.currentRow["comments"],
+    });
+    this.ruleCharacteristicList = this.currentRow["ruleCharacteristic"];
+    this.searchValue = ''
+    this.expandKeys = [this.dispatchBizList.key];
+    this.dispatchBizList.children.forEach((ele: any) => {
+      this.expandKeys.push(ele.key)
+    });
+    this.checkedKeys = []
+    this.dispatchBizNodes = [new NzTreeNode(this.dispatchBizList)];
     this.showLayer();
+  }
+  selectedList: Array<any> = []
+  handleCheckBoxChange($event: any){
+    this.selectedList = $event.checkedKeys.map((ele: any) => {
+      return ele.origin
+    })
   }
   // 弹窗
   showLayer() {
@@ -243,7 +268,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
             ? "新建发现规则"
             : this.operationType === 2
             ? "编辑发现规则"
-            : "删除发现规则",
+            : "克隆发现规则",
           "text-align: left;font-size: 18px;font-weight: 600",
         ],
         content: $(`#drawer`),
@@ -304,15 +329,15 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     this.ruleCharacteristicList = [
       ...this.ruleCharacteristicList,
       {
-        CharacteristicKey: this.characteristicKeyList[0],
-        CharacteristicValue: "",
-        Comparator: this.comparatorList[0],
+        characteristicKey: this.characteristicKeyList[0],
+        characteristicValue: "",
+        comparator: this.comparatorList[0],
       },
     ];
-    console.log(this.ruleCharacteristicList);
   }
   // 删除表格行
   deleteRow(row: any, index: number) {
+    // if(this.ruleCharacteristicList.length === 1) return toastr['warning']('')
     this.ruleCharacteristicList = this.ruleCharacteristicList.filter(
       (ele, i) => {
         return index !== i;
@@ -339,14 +364,25 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       componentInstancePrefixName,
       comments,
     } = this.validateForm.value;
-    let url = `businessTopo/addFindRule.do?componentId=${
-      this.nodeInfo["id"]
-    }&name=${name}&componentInstancePrefixName=${componentInstancePrefixName}&comments=${comments}&ruleCharacteristic=${JSON.stringify(
-      this.ruleCharacteristicList
-    )}`;
+    let url = ''
+    if(this.operationType === 1) {
+      url = `businessTopo/addFindRule.do?componentId=${
+        this.nodeInfo["id"]
+      }&name=${name}&componentInstancePrefixName=${componentInstancePrefixName}&comments=${comments}&ruleCharacteristic=${JSON.stringify(
+        this.ruleCharacteristicList
+      )}`;
+    } else {
+      const componentId = this.selectedList[0].id
+       url = `businessTopo/addFindRule.do?componentId=${
+        componentId
+      }&name=${name}&componentInstancePrefixName=${componentInstancePrefixName}&comments=${comments}&ruleCharacteristic=${JSON.stringify(
+        this.ruleCharacteristicList
+      )}`;
+    }
+    
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        toastr["success"](`${this.operationType === 1 ? "新增" : "编辑"}成功`);
+        toastr["success"](`${this.operationType === 1 ? "新增" : "克隆"}成功`);
         this.resetForm();
         this.getFindRuleByComponentID();
       } else {
@@ -382,10 +418,25 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   }
 
   /**
+   * 克隆
+   */
+   isNext: boolean = false
+   nextStep() {
+     if(this.selectedList.length !== 1) {
+      return toastr['warning']('请勾选需要克隆的组件，仅支持选择一个')
+     }
+     this.isNext = true
+   }
+   cancelNext(){
+     this.isNext = false
+     this.resetForm()
+   }
+
+  /**
    * 移除规则
    */
-  deleteRule(row: object) {
-    let url = `businessTopo/deleteFindRule.do?id=${row["id"]}`;
+  deleteRule(ids: any) {
+    let url = `businessTopo/deleteFindRule.do?ids=${ids}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         toastr["success"]("删除成功");
@@ -399,5 +450,11 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   /**
    * 批量删除规则
    */
-  batchDeleteRule() {}
+  batchDeleteRule() {
+    let idList: Array<any> =  []
+    this.dataListAll.forEach(ele => {
+      if(ele.checked) idList.push(ele.id)
+    })
+    this.deleteRule(idList.join(','))
+  }
 }

@@ -1,8 +1,11 @@
 <div class="autofind-rule" [style.height.px]="pageHeight - 160">
-  <div class="rule-tips" *ngIf="nodeInfo['objType'] !== 'component'">
+  <div
+    class="rule-tips"
+    *ngIf="nodeInfo['objType'] !== 'component' || !nodeInfo['id']"
+  >
     <span>！非业务组件，无发现规则，请选择相应组件进行查看</span>
   </div>
-  <div *ngIf="nodeInfo['objType'] === 'component'">
+  <div *ngIf="nodeInfo['objType'] === 'component' && nodeInfo['id']">
     <div style="height: 50px">
       <nz-input-group [nzSuffix]="suffixTemplate" class="input-search">
         <input
@@ -30,14 +33,14 @@
         >
           新增
         </button>
-        <button
-          nz-button
-          nzType="default"
-          nzValue="small"
-          (click)="batchDeleteRule()"
+        <nz-popconfirm
+          nzTitle="是否确认删除当前选中规则"
+          (nzOnConfirm)="batchDeleteRule()"
         >
-          删除
-        </button>
+          <button nz-button nzType="default" nz-popconfirm nzValue="small">
+            删除
+          </button>
+        </nz-popconfirm>
       </div>
     </div>
     <nz-table
@@ -45,9 +48,9 @@
       [nzScroll]="{ x: '980px' }"
       [nzData]="displayData"
       nzShowSizeChanger
-      [(nzPageSize)]="pageSize"
-      [nzPageIndex]="pageIndex"
       [nzShowTotal]="totalTemplate"
+      [(nzPageSize)]="pageSize"
+      [(nzPageIndex)]="pageIndex"
       [nzTotal]="totalNum"
       (nzPageIndexChangeClick)="pageIndexChange()"
       (nzPageSizeChange)="pageSizeChange()"
@@ -63,13 +66,8 @@
           <th nzShowExpand nzWidth="50px"></th>
           <th nzWidth="300px" nzShowSort nzSortKey="name" id="">规则名称</th>
           <th nzWidth="300px" nzSortKey="comments" id="">备注</th>
-          <th nzSortKey="componentInstancePrefixName" id="">关联组件</th>
-          <th
-            nzWidth="145px"
-            nzSortKey="componentName"
-            id=""
-            style="text-align: center"
-          >
+          <th nzSortKey="componentName" id="">关联组件</th>
+          <th nzWidth="145px" nzSortKey="" id="" style="text-align: center">
             操作
           </th>
         </tr>
@@ -90,23 +88,29 @@
             <td [title]="data.comments" style="text-align: left">
               {{ data.comments }}
             </td>
-            <td
-              [title]="data.componentInstancePrefixName"
-              style="text-align: left"
-            >
-              {{ data.componentInstancePrefixName }}
+            <td [title]="data.componentName" style="text-align: left">
+              {{ data.componentName }}
             </td>
             <td style="text-align: center">
               <a (click)="editRule(data)">编辑</a>
               <a (click)="cloneRule(data)">克隆</a>
-              <a (click)="deleteRule(data)">删除</a>
+              <nz-popconfirm
+                nzTitle="是否确认删除当前规则"
+                (nzOnConfirm)="deleteRule(data.id)"
+              >
+                <a nz-popconfirm>删除</a>
+              </nz-popconfirm>
             </td>
           </tr>
           <tr [nzExpand]="data.expand">
             <td></td>
             <td></td>
             <td colspan="7">
-              <nz-table #innerTable [nzData]="data.ruleCharacteristics">
+              <nz-table
+                #innerTable
+                [nzShowPagination]="false"
+                [nzData]="data.ruleCharacteristic"
+              >
                 <thead>
                   <tr>
                     <th nzWidth="300px">特征字段</th>
@@ -137,9 +141,18 @@
   </div>
 </div>
 <ng-container>
-  <div id="drawer">
+  <div
+    id="drawer"
+    style="
+      font-size: 15px;
+      color: gray;
+      line-height: 30px;
+      display: none;
+      padding: 10px;
+    "
+  >
     <div class="drawer-container">
-      <div>
+      <div *ngIf="operationType !== 3 || isNext">
         <!-- 新建/编辑规则 -->
         <div>
           <p class="base-info-title">基础信息</p>
@@ -177,7 +190,9 @@
               </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-              <nz-form-label [nzSpan]="7" nzRequired>组件实例前缀</nz-form-label>
+              <nz-form-label [nzSpan]="7" nzRequired
+                >组件实例前缀</nz-form-label
+              >
               <nz-form-control [nzSpan]="12" nzHasFeedback>
                 <input
                   nz-input
@@ -233,7 +248,9 @@
             <nz-form-item>
               <nz-form-label [nzSpan]="7">关联组件</nz-form-label>
               <nz-form-control [nzSpan]="12" nzHasFeedback>
-                {{ nodeInfo.title }}
+                {{
+                  operationType === 3 ? selectedList[0].title : nodeInfo.title
+                }}
               </nz-form-control>
             </nz-form-item>
           </form>
@@ -259,7 +276,7 @@
                   <nz-select
                     style="width: 100%"
                     nzPlaceHolder="请选择特征字段"
-                    [(ngModel)]="data.CharacteristicKey"
+                    [(ngModel)]="data.characteristicKey"
                   >
                     <nz-option
                       *ngFor="let option of characteristicKeyList"
@@ -272,14 +289,14 @@
                   <input
                     nz-input
                     placeholder="请输入特征值"
-                    [(ngModel)]="data.CharacteristicValue"
+                    [(ngModel)]="data.characteristicValue"
                   />
                 </td>
                 <td>
                   <nz-select
                     style="width: 100%"
                     nzPlaceHolder="请选择比较器"
-                    [(ngModel)]="data.Comparator"
+                    [(ngModel)]="data.comparator"
                   >
                     <nz-option
                       *ngFor="let option of comparatorList"
@@ -317,7 +334,43 @@
         </div>
       </div>
       <!-- 克隆规则 -->
-      
+      <div *ngIf="operationType === 3 && !isNext">
+        <div style="line-height: 40px">
+          请勾选需要克隆的组件，仅支持选择一个
+        </div>
+        <nz-input-group [nzSuffix]="suffixIcon">
+          <input
+            type="text"
+            nz-input
+            placeholder="请输入关键词查询"
+            [(ngModel)]="searchValue"
+          />
+        </nz-input-group>
+        <ng-template #suffixIcon>
+          <i class="anticon anticon-search"></i>
+        </ng-template>
+        <nz-tree
+          [(ngModel)]="dispatchBizNodes"
+          [nzSearchValue]="searchValue"
+          [nzCheckable]="true"
+          [nzCheckStrictly]="true"
+          [nzMultiple]="false"
+          [nzDefaultExpandedKeys]="expandKeys"
+          [(nzDefaultCheckedKeys)]="checkedKeys"
+          (nzOnSearchNode)="mouseAction('search', $event)"
+          (nzCheckBoxChange)="handleCheckBoxChange($event)"
+          (nzClick)="mouseAction('click', $event)"
+          (nzExpandChange)="mouseAction('expand', $event)"
+          (nzDblClick)="mouseAction('dblclick', $event)"
+        >
+        </nz-tree>
+        <div style="margin-top: 16px">
+          <button nz-button nzType="primary" (click)="nextStep()">
+            下一步
+          </button>
+          <button nz-button (click)="cancelNext()">取消</button>
+        </div>
+      </div>
     </div>
   </div>
 </ng-container>

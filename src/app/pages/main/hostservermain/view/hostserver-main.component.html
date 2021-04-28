@@ -2,7 +2,7 @@
   <div
     class="module-main p-height"
     [style.height.px]="pageHeight + 27"
-    style="margin-left: 235px;overflow: hidden;"
+    style="margin-left: 235px; overflow: hidden"
   >
     <div class="topo-container">
       <div class="topo-aside">
@@ -19,23 +19,35 @@
             [nzLabel]="group.groupName"
           ></nz-option>
         </nz-select>
-        <input
+        <!-- <input
           type="text"
           style="margin: 16px 0"
           nz-input
           placeholder="请输入关键字查询"
           [(ngModel)]="keyword"
           (keyup.enter)="onSearchNode()"
-        />
-
+        /> -->
+        <nz-input-group  style="margin: 16px 0" [nzSuffix]="suffixIcon">
+          <input
+            type="text"
+            nz-input
+            placeholder="请输入关键字查询"
+            [(ngModel)]="keyword"
+          />
+        </nz-input-group>
+        <ng-template #suffixIcon>
+          <i class="anticon anticon-search"></i>
+        </ng-template>
         <div class="tree-content">
           <nz-tree
             [(ngModel)]="nodes"
+            [nzSearchValue]="keyword"
             [nzDefaultExpandedKeys]="expandKeys"
             [nzDefaultCheckedKeys]="checkedKeys"
             [nzDefaultSelectedKeys]="selectedKeys"
             [nzDefaultExpandAll]="false"
             (nzClick)="mouseAction($event)"
+            (nzOnSearchNode)="onSearchNode('search', $event)"
           >
             <ng-template #nzTreeTemplate let-node>
               <span
@@ -75,6 +87,10 @@
               [maintainGroupID]="maintainGroupID"
               [maintaingrouplist]="maintaingrouplist"
               [nodeInfo]="nodeInfo"
+              [unDispatchList]="unDispatchList"
+              [dispatchBizList]="dispatchBizList"
+              (allTotalNumberEvent)="allTotalNumberEvent($event)"
+              (getTopo)="getBusinessTopoBySystemID()"
             ></host-list>
           </nz-tab>
           <nz-tab nzTitle="节点详情">
@@ -91,7 +107,10 @@
             ></component-instance>
           </nz-tab>
           <nz-tab nzTitle="发现规则">
-            <autofind-rule [nodeInfo]="nodeInfo"></autofind-rule>
+            <autofind-rule
+              [nodeInfo]="nodeInfo"
+              [dispatchBizList]="dispatchBizList"
+            ></autofind-rule>
           </nz-tab>
         </nz-tabset>
       </div>
@@ -99,7 +118,16 @@
   </div>
   <!-- 新建模块 -->
   <ng-container>
-    <div id="newModel">
+    <div
+      id="newModel"
+      style="
+        font-size: 15px;
+        color: gray;
+        line-height: 30px;
+        display: none;
+        padding: 10px;
+      "
+    >
       <form
         nz-form
         [formGroup]="validateForm"

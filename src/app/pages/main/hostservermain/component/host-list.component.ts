@@ -13,9 +13,7 @@ import { CmdbService } from "../../../../core/service/cmdb-service.service";
 import { FormBuilder, FormGroup, FormControl } from "@angular/forms";
 import { registerLocaleData } from "@angular/common";
 import zh from "@angular/common/locales/zh";
-import { indexOf, values } from "lodash";
-import { fa_IR } from "ng-zorro-antd";
-import { async } from "@angular/core/testing";
+import { NzTreeNode } from "ng-zorro-antd";
 registerLocaleData(zh);
 declare var $: any;
 declare var config: any;
@@ -31,7 +29,13 @@ export class HostListComponent implements OnChanges, OnInit {
   @Input() maintainGroupID: Number = 0;
   @Input() maintaingrouplist: Array<any> = [];
   @Input() nodeInfo: Object = {};
-  pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50]
+  @Input() dispatchBizList: any = [];
+  allNodes: any = [];
+  searchValue: string = "";
+  expandKeys: Array<any> = [];
+  checkedKeys: Array<any> = [];
+  @Input() unDispatchList: any = [];
+  pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50];
   activehost: Boolean = true;
   hostServerKeyword: String = "";
   pageIndex: number = 1;
@@ -201,8 +205,8 @@ export class HostListComponent implements OnChanges, OnInit {
     { attributesName: "节点编号" },
     { attributesName: "信息状态" },
   ];
-  pageTotal: Number = 0;
-  @Output()  allTotalNumberEvent= new EventEmitter<number>();
+  pageTotal: number = 0;
+  @Output() allTotalNumberEvent = new EventEmitter<number>();
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {}
   //页面的高度自适应
   pageHeight: number;
@@ -545,14 +549,15 @@ export class HostListComponent implements OnChanges, OnInit {
         ``;
       this.serverloading = true;
     }
-    if (this.nodeInfo["type"] === "cluster")
+    if (this.nodeInfo["objType"] === "cluster")
       url = url + `&clusterId=${this.nodeInfo["id"]}`;
-    if (this.nodeInfo["type"] === "component")
+    if (this.nodeInfo["objType"] === "component")
       url = url + `&componentId=${this.nodeInfo["id"]}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.pageTotal = data.data.resultCount;
-        if(this.nodeInfo['type'] === 'biz') this.allTotalNumberEvent.emit()
+        if (this.nodeInfo["objType"] === "biz")
+          this.allTotalNumberEvent.emit(this.pageTotal);
         if (moduleID === 83) {
           this.hostServerDataListAll = data.data.resultSet;
           this.hostServerDataListAll.forEach((item) => {
@@ -1487,11 +1492,188 @@ export class HostListComponent implements OnChanges, OnInit {
   /**
    * 复制到
    */
-  toCopy() {}
+  transferTarget: number = 0; // 0 转移到未分派； 1 转移到业务组件; 2 复制到业务组件
+  showTree: boolean = false;
+  toCopy(target: number) {
+    if (this.selectedIDs.length === 0) {
+      return toastr["warning"]("请选择要复制的实例");
+    }
+    this.title = "复制主机到业务组件";
+    this.transferTarget = target;
+    let list: any = JSON.parse(JSON.stringify(this.dispatchBizList));
+    this.expandKeys = [list.key];
+    list.children.forEach((ele: any) => {
+      this.expandKeys.push(ele.key);
+    });
+    this.showLayerContainer();
+    this.allNodes = [new NzTreeNode(list)];
+  }
   /**
    * 转移到
    */
-  toTransfer() {}
+  toTransfer(target: number) {
+    if (this.selectedIDs.length === 0) {
+      return toastr["warning"]("请选择要转移的实例");
+    }
+    this.title = target === 1 ? "转移主机到业务组件" : "转移主机到未分派";
+    this.transferTarget = target;
+    let list: any = [];
+    if (target === 1) {
+      list = JSON.parse(JSON.stringify(this.dispatchBizList));
+    } else {
+      list = JSON.parse(JSON.stringify(this.unDispatchList));
+    }
+    this.expandKeys = [list.key];
+    list.children.forEach((ele: any) => {
+      this.expandKeys.push(ele.key);
+    });
+    this.allNodes = [new NzTreeNode(list)];
+    this.showLayerContainer();
+  }
+  selectedList: Array<any> = [];
+  /**
+   * 选中节点
+   * @param $event
+   */
+  handleCheckBoxChange($event: any) {
+    console.log($event);
+    this.selectedList = [];
+    $event.checkedKeys.forEach((ele: any) => {
+      console.log(ele);
+      // if (ele.is) {
+      this.selectedList.push(ele.origin);
+      // }
+    });
+    console.log(this.selectedList);
+  }
+  getCheckedNodeList(val: any) {
+    console.log(val);
+  }
+  /**
+   * 取消转移
+   */
+  cancelTransfer() {
+    layer.close(this.layerIndex);
+  }
+  /**
+   * 确认转移
+   */
+  toConfirmTransfer() {
+    console.log(this.selectedList);
+    if (this.selectedList.length !== 1 && this.transferTarget !== 2)
+      return toastr["warning"]("请勾选需要转移到的组件，仅支持选择一个");
+    if (this.selectedList.length !== 1 && this.transferTarget === 2)
+      return toastr["warning"]("请勾选需要复制到的组件，仅支持选择一个");
+    this.transferTarget === 2
+      ? this.assignHostAgain()
+      : this.transferTarget === 1
+      ? this.assignHost()
+      : this.notAssignHost();
+  }
+  @Output() private getTopo = new EventEmitter<string>();
+  /**
+   * 主机复制到具体组件
+   */
+  assignHostAgain() {
+    const cluster = this.selectedList[0]["parent"];
+    const biz = cluster["parent"];
+    console.log(this.selectedIDs);
+    let url = `businessTopo/assignHostAgain.do?bizId=${biz.id}&bizName=${
+      biz.title
+    }&clusterId=${cluster.id}&clusterName=${cluster.title}&componentId=${
+      this.selectedList[0]["id"]
+    }&componentName=${this.selectedList[0]["title"]}&hostIds=${JSON.stringify(
+      this.selectedIDs
+    )}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        this.showTree = false;
+        this.getTopo.emit();
+        toastr["success"]("复制成功");
+        this.activehost
+          ? this.getInstanceListByGroupID(83)
+          : this.getInstanceListByGroupID(82);
+      } else {
+        toastr["error"](data.message);
+      }
+    });
+  }
+  /**
+   * 主机转移到具体组件
+   */
+  assignHost() {
+    const cluster = this.selectedList[0]["parent"];
+    const biz = cluster["parent"];
+    let url = `businessTopo/assignHost.do?bizId=${biz.id}&bizName=${
+      biz.title
+    }&clusterId=${cluster.id}&clusterName=${cluster.title}&componentId=${
+      this.selectedList[0]["id"]
+    }&componentName=${this.selectedList[0]["title"]}&hostIds=${JSON.stringify(
+      this.selectedIDs
+    )}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        this.showTree = false;
+        this.getTopo.emit();
+        toastr["success"]("转移成功");
+        this.activehost
+          ? this.getInstanceListByGroupID(83)
+          : this.getInstanceListByGroupID(82);
+      } else {
+        toastr["error"](data.message);
+      }
+    });
+  }
+  /**
+   * 主机转移到未分派
+   */
+  notAssignHost() {
+    let url = `businessTopo/notAssignHost.do?hostIds=${JSON.stringify(
+      this.selectedIDs
+    )}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        this.showTree = false;
+        this.getTopo.emit();
+        toastr["success"]("转移成功");
+        this.activehost
+          ? this.getInstanceListByGroupID(83)
+          : this.getInstanceListByGroupID(82);
+      } else {
+        toastr["error"](data.message);
+      }
+    });
+  }
+  mouseAction() {}
+  showLayerContainer() {
+    this.showTree = true;
+    const that = this;
+    setTimeout(() => {
+      this.layerIndex = layer.open({
+        type: 1,
+        title: [
+          this.title,
+          "text-align: left;font-size: 18px;font-weight: 600",
+        ],
+        content: $(`#modalContainer`),
+        area: ["1150px", "650px"],
+        shade: 0,
+        maxmin: false,
+        moveOut: true,
+        offset: "auto",
+        zIndex: layer.zIndex,
+        success: function (layero: any) {
+          layer.setTop(layero);
+        },
+        end: function () {
+          //右上角关闭回调
+        },
+      });
+    }, 500);
+  }
   /**
    * 全选所有页
    */

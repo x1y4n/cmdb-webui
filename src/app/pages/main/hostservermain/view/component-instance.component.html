@@ -1,8 +1,11 @@
 <div class="component-instance">
-  <div class="cluster-tips" *ngIf="nodeInfo['objType'] !== 'component'">
+  <div
+    class="cluster-tips"
+    *ngIf="nodeInfo['objType'] !== 'component' || !nodeInfo['id']"
+  >
     <span>！非业务组件，无组件实例，请选择相应组件进行查看</span>
   </div>
-  <div *ngIf="nodeInfo['objType'] === 'component'">
+  <div *ngIf="nodeInfo['objType'] === 'component' && nodeInfo['id']">
     <div>
       <nz-input-group [nzSuffix]="suffixTemplate" class="input-search">
         <input
@@ -59,7 +62,9 @@
           <th nzSortKey="componentName" id="" style="text-align: center">
             关联组件
           </th>
-          <th nzWidth="125px" id="" style="text-align: center">关联的发现规则</th>
+          <th nzWidth="125px" id="" style="text-align: center">
+            关联的发现规则
+          </th>
         </tr>
       </thead>
       <tbody>

@@ -1,4 +1,4 @@
-<div>
+<div [style.height.px]="pageHeight">
   <div class="hostserver-main">
     <div class="hostserver-main-header">
       <div>
@@ -27,7 +27,7 @@
           </button>
           <ul nz-menu nzSelectable style="width: 80px">
             <li nz-menu-item>
-              <span (click)="toCopy()">业务组件</span>
+              <span style="display: block" (click)="toCopy(2)">业务组件</span>
             </li>
           </ul>
         </nz-dropdown>
@@ -37,10 +37,12 @@
           </button>
           <ul nz-menu nzSelectable style="width: 80px">
             <li nz-menu-item>
-              <span (click)="toTransfer(0)">未分派</span>
+              <span style="display: block" (click)="toTransfer(0)">未分派</span>
             </li>
             <li nz-menu-item>
-              <span (click)="toTransfer(1)">业务组件</span>
+              <span style="display: block" (click)="toTransfer(1)"
+                >业务组件</span
+              >
             </li>
           </ul>
         </nz-dropdown>
@@ -1307,6 +1309,64 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- 转移/复制到业务组件/未分派 -->
+  <ng-container>
+    <div
+      id="modalContainer"
+      style="
+        font-size: 15px;
+        color: gray;
+        line-height: 30px;
+        display: none;
+        padding: 10px;
+      "
+    >
+      <div style="padding: 0 16px">
+        <div class="transfer-container" *ngIf="showTree">
+          <div class="move-left">
+            <div style="line-height: 40px">
+              请勾选需要{{
+                transferTarget === 2 ? "复制到" : "转移到"
+              }}的组件，仅支持选择一个
+            </div>
+            <nz-input-group [nzSuffix]="suffixIcon" style="width: 300px">
+              <input
+                type="text"
+                nz-input
+                placeholder="请输入关键词查询"
+                [(ngModel)]="searchValue"
+              />
+            </nz-input-group>
+            <ng-template #suffixIcon>
+              <i class="anticon anticon-search"></i>
+            </ng-template>
+            <div class="tree-content">
+              <nz-tree
+                [(ngModel)]="allNodes"
+                [nzSearchValue]="searchValue"
+                [nzCheckable]="true"
+                [nzCheckStrictly]="true"
+                [nzMultiple]="false"
+                [nzDefaultExpandedKeys]="expandKeys"
+                [nzDefaultCheckedKeys]="checkedKeys"
+                (nzOnSearchNode)="mouseAction('search', $event)"
+                (nzCheckBoxChange)="handleCheckBoxChange($event)"
+              >
+              </nz-tree>
+            </div>
+          </div>
+          <div class="move-right">222</div>
+        </div>
+        <div style="margin-top: 16px; text-align: right">
+          <button nz-button (click)="cancelTransfer()">取消</button>
+          <button nz-button nzType="primary" (click)="toConfirmTransfer()">
+            确认
+          </button>
         </div>
       </div>
     </div>

@@ -39,7 +39,7 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
 
   ngOnChanges(changes: SimpleChanges) {
     const nodeInfoChange: SimpleChange = changes["nodeInfo"];
-    if (nodeInfoChange && this.nodeInfo["objType"] === "component") {
+    if (nodeInfoChange && this.nodeInfo["objType"] === "component" && this.nodeInfo["id"]) {
       this.getInsByComponentID();
     }
   }
@@ -56,10 +56,26 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
     });
   }
   initFilterData() {
-    this.displayData = this.dataListAll.slice(
-      this.pageSize * (this.pageIndex - 1),
-      this.pageSize * this.pageIndex
-    );
+    let filterData = [...this.dataListAll];
+    if (this.keyword) {
+      filterData = filterData.filter((ele) => {
+        return (
+          ele.name &&
+          ele.name.toLowerCase().indexOf(this.keyword.toLowerCase()) !== -1
+        );
+      });
+    }
+    if (this.sortValue === "ascend") {
+      filterData.sort((a: any, b: any) => {
+        return a[this.sortName] < b[this.sortName] ? -1 : 1;
+      });
+    } else if (this.sortValue === "descend") {
+      filterData.sort((a: any, b: any) => {
+        return a[this.sortName] > b[this.sortName] ? -1 : 1;
+      });
+    }
+    this.totalNum = filterData.length;
+    this.displayData = filterData
   }
 
   onSearch() {

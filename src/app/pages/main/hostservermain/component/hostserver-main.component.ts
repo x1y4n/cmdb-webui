@@ -41,18 +41,19 @@ export class HostserverMainComponent implements OnInit {
   currentAddNode: Object = {}; // 当前新建的节点
 
   keyword: string = "";
-  expandKeys = ["1001", "10001"];
-  checkedKeys = ["100011", "1002"];
-  selectedKeys = ["10001", "100011"];
+  expandKeys: Array<any> = [];
+  checkedKeys: Array<any> = [];
+  selectedKeys: Array<any> = [];
   nodes: any = [];
 
   topoList: any = {};
 
-  bizList: any = [] // 业务组件信息
+  dispatchBizList: any = [] // 业务组件信息
   unDispatchList: any = []
   //页面的高度自适应
   pageHeight: number;
   pageWeight: Number;
+  
   ngOnInit() {
     // 获取维护组数据
     this.pageHeight = document.documentElement.clientHeight - 110;
@@ -101,6 +102,7 @@ export class HostserverMainComponent implements OnInit {
       this.maintaingrouplist.find((ele) => {
         return ele.maintainGroupID === this.maintainGroupID;
       }) || {};
+    this.nodeInfo = {}
     this.groupName = currentgroup.groupName;
     this.getBusinessTopoBySystemID();
   }
@@ -118,6 +120,12 @@ export class HostserverMainComponent implements OnInit {
       }
     });
   }
+  allTotalNumberEvent($event: any) {
+    this.allTotalNumber = $event
+    this.topoList.number = $event
+    this.topoList.children[0].number = $event - this.otherTotalNumber || 0
+    this.nodes = [new NzTreeNode(this.topoList)];
+  }
   /**
    * 处理树状节点相关数据
    */
@@ -131,6 +139,7 @@ export class HostserverMainComponent implements OnInit {
       number: 0,
       key: UUID.UUID(),
       children: [],
+      disableCheckbox: true
     };
     const undispatch = {
       title: "未分派模块",
@@ -147,6 +156,7 @@ export class HostserverMainComponent implements OnInit {
           key: UUID.UUID(),
         },
       ],
+      disableCheckbox: true
     }
     this.unDispatchList = JSON.parse(JSON.stringify(this.topoList))
     this.unDispatchList['children'].push(undispatch)
@@ -167,6 +177,11 @@ export class HostserverMainComponent implements OnInit {
               title: cluster.name,
               id: cluster.id,
               objType: "cluster",
+              parent: {
+                title: this.groupName,
+                id: this.maintainGroupID,
+                objType: "biz",
+              }
             },
           };
         }
@@ -186,9 +201,10 @@ export class HostserverMainComponent implements OnInit {
           id: this.maintainGroupID,
           objType: "biz",
         },
+        disableCheckbox: true
       };
     });
-    this.bizList = JSON.parse(JSON.stringify(this.topoList))
+    this.dispatchBizList = JSON.parse(JSON.stringify(this.topoList))
     // 添加未分派模块和未分派组件信息
     this.topoList["children"].unshift(undispatch);
     this.nodes = [new NzTreeNode(this.topoList)];
@@ -291,7 +307,9 @@ export class HostserverMainComponent implements OnInit {
   /**
    * topo树关键词查询
    */
-  onSearchNode() {}
+  onSearchNode(name: string, e: any): void {
+    console.log(name, e);
+  }
   /**
    * 鼠标移入移出操作
    * @param isShow 是否展示新建按钮
@@ -355,9 +373,8 @@ export class HostserverMainComponent implements OnInit {
   /**
    * 重置新建表单
    */
-  resetForm($event: any): void {
+  resetForm(): void {
     layer.close(this.layerIndex);
-    $event.preventDefault();
     this.validateForm.reset();
     for (const key in this.validateForm.controls) {
       this.validateForm.controls[key].markAsPristine();
@@ -391,6 +408,7 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr['success']('新建成功')
+        this.resetForm()
         this.getBusinessTopoBySystemID();
       } else {
         toastr['error'](data.message)
@@ -404,6 +422,7 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr['success']('新建成功')
+        this.resetForm()
         this.getBusinessTopoBySystemID();
       } else {
         toastr['error'](data.message)
@@ -418,6 +437,7 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr['success']('编辑成功')
+        this.resetForm()
         this.getBusinessTopoBySystemID();
       } else {
         toastr['error'](data.message)
@@ -431,6 +451,7 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr['success']('编辑成功')
+        this.resetForm()
         this.getBusinessTopoBySystemID();
       } else {
         toastr['error'](data.message)
