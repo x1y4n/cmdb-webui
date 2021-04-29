@@ -46,13 +46,15 @@
     <nz-table
       #nzTable
       [nzScroll]="{ x: '980px' }"
+      [nzLoading]="tableLoading"
       [nzData]="displayData"
       nzShowSizeChanger
       [nzShowTotal]="totalTemplate"
+      [nzFrontPagination]="false"
       [(nzPageSize)]="pageSize"
       [(nzPageIndex)]="pageIndex"
       [nzTotal]="totalNum"
-      (nzPageIndexChangeClick)="pageIndexChange()"
+      (nzPageIndexChange)="pageIndexChange()"
       (nzPageSizeChange)="pageSizeChange()"
     >
       <thead (nzSortChange)="sortChange($event)" nzSingleSort>
@@ -352,17 +354,41 @@
         <nz-tree
           [(ngModel)]="dispatchBizNodes"
           [nzSearchValue]="searchValue"
-          [nzCheckable]="true"
           [nzCheckStrictly]="true"
           [nzMultiple]="false"
           [nzDefaultExpandedKeys]="expandKeys"
           [(nzDefaultCheckedKeys)]="checkedKeys"
           (nzOnSearchNode)="mouseAction('search', $event)"
           (nzCheckBoxChange)="handleCheckBoxChange($event)"
-          (nzClick)="mouseAction('click', $event)"
-          (nzExpandChange)="mouseAction('expand', $event)"
-          (nzDblClick)="mouseAction('dblclick', $event)"
         >
+          <ng-template #nzTreeTemplate let-node>
+            <span class="custom-node">
+              <label
+                nz-checkbox
+                *ngIf="node.origin.objType === 'component'"
+                [(ngModel)]="node.origin.checked"
+                (ngModelChange)="checkboxChange(node.origin, $event)"
+              >
+              </label>
+              <span
+                class="node-title"
+                [class]="node.isMatched ? 'high-light' : ''"
+                [title]="node.origin.title"
+              >
+                <i
+                  *ngIf="node.origin.objType === 'cluster'"
+                  class="topo-node-icon"
+                  >模</i
+                >
+                <i
+                  *ngIf="node.origin.objType === 'component'"
+                  class="topo-node-icon"
+                  >组</i
+                >
+                {{ node.origin.title }}
+              </span>
+            </span>
+          </ng-template>
         </nz-tree>
         <div style="margin-top: 16px">
           <button nz-button nzType="primary" (click)="nextStep()">

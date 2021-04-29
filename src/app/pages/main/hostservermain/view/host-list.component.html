@@ -21,7 +21,7 @@
         </ng-template>
       </div>
       <div>
-        <nz-dropdown [nzTrigger]="'click'" [nzPlacement]="'bottomLeft'">
+        <nz-dropdown [nzPlacement]="'bottomLeft'">
           <button nz-dropdown nz-button nzType="default" nzValue="small">
             复制到
           </button>
@@ -31,7 +31,7 @@
             </li>
           </ul>
         </nz-dropdown>
-        <nz-dropdown [nzTrigger]="'click'" [nzPlacement]="'bottomLeft'">
+        <nz-dropdown [nzPlacement]="'bottomLeft'">
           <button nz-dropdown nz-button nzType="default" nzValue="small">
             转移到
           </button>
@@ -1327,7 +1327,7 @@
       "
     >
       <div style="padding: 0 16px">
-        <div class="transfer-container" *ngIf="showTree">
+        <div class="transfer-container">
           <div class="move-left">
             <div style="line-height: 40px">
               请勾选需要{{
@@ -1349,18 +1349,76 @@
               <nz-tree
                 [(ngModel)]="allNodes"
                 [nzSearchValue]="searchValue"
-                [nzCheckable]="true"
                 [nzCheckStrictly]="true"
                 [nzMultiple]="false"
                 [nzDefaultExpandedKeys]="expandKeys"
                 [nzDefaultCheckedKeys]="checkedKeys"
                 (nzOnSearchNode)="mouseAction('search', $event)"
-                (nzCheckBoxChange)="handleCheckBoxChange($event)"
               >
+                <ng-template #nzTreeTemplate let-node>
+                  <span class="custom-node">
+                    <label
+                      nz-checkbox
+                      *ngIf="node.origin.objType === 'component'"
+                      [(ngModel)]="node.origin.checked"
+                      (ngModelChange)="checkboxChange(node.origin, $event)"
+                    >
+                    </label>
+                    <span
+                      class="node-title"
+                      [class]="node.isMatched ? 'high-light' : ''"
+                      [title]="node.origin.title"
+                    >
+                      <i
+                        *ngIf="node.origin.objType === 'cluster'"
+                        class="topo-node-icon"
+                        >模</i
+                      >
+                      <i
+                        *ngIf="node.origin.objType === 'component'"
+                        class="topo-node-icon"
+                        >组</i
+                      >
+                      {{ node.origin.title }}
+                    </span>
+                  </span>
+                </ng-template>
               </nz-tree>
             </div>
           </div>
-          <div class="move-right">222</div>
+          <div class="move-right">
+            <div class="right-header" style="padding: 0 16px">
+              <span>已选择{{ selectedList.length }}个组件</span>
+              <a style="float: right" (click)="removeAllSelect()">清空</a>
+            </div>
+            <div class="selected-list">
+              <ul style="list-style: none; padding: 16px">
+                <li
+                  *ngFor="let data of selectedList"
+                  style="
+                    line-height: 20px;
+                    list-style-type: none;
+                    padding: 4px 0;
+                  "
+                >
+                  <div>
+                    <i class="topo-node-icon">组</i>
+                    <span>{{ data.title }}</span>
+                  </div>
+                  <div>
+                    <span style="color: #ccc; margin-left: 20px">
+                      {{ data.parent.parent.title }}/{{ data.parent.title }}
+                    </span>
+                    <i
+                      class="anticon anticon-close"
+                      style="float: right"
+                      (click)="removeSelect(data)"
+                    ></i>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
         <div style="margin-top: 16px; text-align: right">
           <button nz-button (click)="cancelTransfer()">取消</button>

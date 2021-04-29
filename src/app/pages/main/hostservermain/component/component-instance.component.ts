@@ -30,11 +30,14 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
   pageSize: number = 10;
   pageIndex: number = 1;
   totalNum: number = 0;
+  allChecked = false;
+  indeterminate = false;
   sortName: string = "";
   sortValue: string = "";
   keyword: string = "";
   @Output() nzSelectedIndexEvent = new EventEmitter<number>();
   @Input() nodeInfo: Object = {};
+  tableLoading: boolean = false
   ngOnInit() {}
 
   ngOnChanges(changes: SimpleChanges) {
@@ -45,6 +48,8 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
   }
   // 获取当前组件的组件实例
   getInsByComponentID() {
+    this.tableLoading = true
+    this.displayData = []
     let url = `businessTopo/getInsByComponentID.do?componentId=${this.nodeInfo["id"]}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
@@ -53,33 +58,47 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
       } else {
         toastr["error"](data.message);
       }
+      this.tableLoading = false
     });
   }
+  filterData: Array<any> = []
   initFilterData() {
-    let filterData = [...this.dataListAll];
+    this.filterData = [...this.dataListAll];
     if (this.keyword) {
-      filterData = filterData.filter((ele) => {
+      this.filterData = this.filterData.filter((ele) => {
         return (
-          ele.name &&
-          ele.name.toLowerCase().indexOf(this.keyword.toLowerCase()) !== -1
+          ele.instanceName &&
+          ele.instanceName.toLowerCase().indexOf(this.keyword.toLowerCase()) !== -1
         );
       });
     }
     if (this.sortValue === "ascend") {
-      filterData.sort((a: any, b: any) => {
+      this.filterData.sort((a: any, b: any) => {
         return a[this.sortName] < b[this.sortName] ? -1 : 1;
       });
     } else if (this.sortValue === "descend") {
-      filterData.sort((a: any, b: any) => {
+      this.filterData.sort((a: any, b: any) => {
         return a[this.sortName] > b[this.sortName] ? -1 : 1;
       });
     }
-    this.totalNum = filterData.length;
-    this.displayData = filterData
+    this.totalNum = this.filterData.length;
+    this.displayData = this.filterData.slice(this.pageSize * (this.pageIndex - 1), this.pageSize * this.pageIndex)
+    this.refreshStatus()
   }
 
   onSearch() {
+    this.pageIndex = 1;
     this.initFilterData();
+  }
+  refreshStatus(): void {
+    const allChecked = this.displayData
+      .filter((value) => !value.disabled)
+      .every((value) => value.checked === true);
+    const allUnChecked = this.filterData
+      .filter((value) => !value.disabled)
+      .every((value) => !value.checked);
+    this.allChecked = allChecked;
+    this.indeterminate = !allChecked && !allUnChecked;
   }
 
   clearKeyword() {

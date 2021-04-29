@@ -41,12 +41,13 @@
         <div class="tree-content">
           <nz-tree
             [(ngModel)]="nodes"
+            [nzAsyncData]="treeLoading"
             [nzSearchValue]="keyword"
             [nzDefaultExpandedKeys]="expandKeys"
             [nzDefaultCheckedKeys]="checkedKeys"
             [nzDefaultSelectedKeys]="selectedKeys"
             [nzDefaultExpandAll]="false"
-            (nzClick)="mouseAction($event)"
+            (nzClick)="handleClick($event)"
             (nzOnSearchNode)="onSearchNode('search', $event)"
           >
             <ng-template #nzTreeTemplate let-node>
@@ -56,7 +57,9 @@
                 (mouseover)="showAddButton(true, node)"
                 (mouseleave)="showAddButton(false, node)"
               >
-                <span class="node-title" [title]="node.origin.title">
+                <span class="node-title" [class]="node.isMatched ? 'high-light': ''" [title]="node.origin.title">
+                  <i *ngIf="node.origin.objType === 'cluster'" class="topo-node-icon">模</i>
+                  <i *ngIf="node.origin.objType === 'component'" class="topo-node-icon">组</i>
                   {{ node.origin.title }}
                 </span>
                 <span class="node-button">

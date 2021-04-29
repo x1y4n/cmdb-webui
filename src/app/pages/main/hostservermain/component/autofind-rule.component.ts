@@ -62,13 +62,14 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     "安装路径",
     "可执行文件名",
   ];
-  comparatorList: Array<any> = ["等于",  "包含"];
+  comparatorList: Array<any> = ["等于", "包含"];
   @Input() nodeInfo: Object = {};
-  @Input() dispatchBizList: any = []
-  dispatchBizNodes: any = []
-  searchValue: string = ''
+  @Input() dispatchBizList: any = [];
+  dispatchBizNodes: any = [];
+  searchValue: string = "";
   expandKeys: Array<any> = [];
   checkedKeys: Array<any> = [];
+  tableLoading: boolean = false;
   //页面的高度自适应
   pageHeight: number;
   ngOnInit() {
@@ -84,39 +85,46 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     const nodeInfoChange: SimpleChange = changes["nodeInfo"];
-    const dispatchBizListChange: SimpleChange = changes['dispatchBizList']
-    if(nodeInfoChange) {this.resetForm()}
-    if (nodeInfoChange && this.nodeInfo["objType"] === "component" && this.nodeInfo["id"]) {
+    const dispatchBizListChange: SimpleChange = changes["dispatchBizList"];
+    if (nodeInfoChange) {
+      this.resetForm();
+    }
+    if (
+      nodeInfoChange &&
+      this.nodeInfo["objType"] === "component" &&
+      this.nodeInfo["id"]
+    ) {
       this.getFindRuleByComponentID();
     }
-    if(dispatchBizListChange) {
-      
+    if (dispatchBizListChange) {
     }
   }
 
-  mouseAction(name: string, e: any): void {
-  }
-  
+  mouseAction(name: string, e: any): void {}
+
   // 获取当前组件的组件实例
   getFindRuleByComponentID() {
+    this.tableLoading = true;
+    this.displayData = [];
     let url = `businessTopo/getFindRuleByComponentID.do?componentId=${this.nodeInfo["id"]}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.dataListAll = data.data;
-        this.dataListAll.forEach(ele => {
-          ele.componentName = this.nodeInfo['title']
-        })
+        this.dataListAll.forEach((ele) => {
+          ele.componentName = this.nodeInfo["title"];
+        });
         this.initFilterData();
       } else {
         toastr["error"](data.message);
       }
+      this.tableLoading = false;
     });
   }
-
+  filterData: Array<any> = []
   initFilterData() {
-    let filterData = [...this.dataListAll];
+    this.filterData = [...this.dataListAll]
     if (this.keyword) {
-      filterData = filterData.filter((ele) => {
+      this.filterData = this.filterData.filter((ele) => {
         return (
           ele.name &&
           ele.name.toLowerCase().indexOf(this.keyword.toLowerCase()) !== -1
@@ -124,18 +132,20 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       });
     }
     if (this.sortValue === "ascend") {
-      filterData.sort((a: any, b: any) => {
+      this.filterData.sort((a: any, b: any) => {
         return a[this.sortName] < b[this.sortName] ? -1 : 1;
       });
     } else if (this.sortValue === "descend") {
-      filterData.sort((a: any, b: any) => {
+      this.filterData.sort((a: any, b: any) => {
         return a[this.sortName] > b[this.sortName] ? -1 : 1;
       });
     }
-    this.totalNum = filterData.length;
-    this.displayData = filterData
+    this.totalNum = this.filterData.length;
+    this.displayData = this.filterData.slice(this.pageSize * (this.pageIndex - 1), this.pageSize * this.pageIndex)
+    this.refreshStatus();
   }
   onSearch() {
+    this.pageIndex = 1;
     this.initFilterData();
   }
 
@@ -143,7 +153,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     const allChecked = this.displayData
       .filter((value) => !value.disabled)
       .every((value) => value.checked === true);
-    const allUnChecked = this.displayData
+    const allUnChecked = this.filterData
       .filter((value) => !value.disabled)
       .every((value) => !value.checked);
     this.allChecked = allChecked;
@@ -173,7 +183,6 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     this.initFilterData();
   }
   visible: boolean = false;
-  close() {}
   /**
    * 新增规则
    */
@@ -212,10 +221,12 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       },
     });
     this.operationType = 2;
-    this.currentRow = JSON.parse(JSON.stringify(row))
+    this.currentRow = JSON.parse(JSON.stringify(row));
     this.validateForm.patchValue({
       name: this.currentRow["name"],
-      componentInstancePrefixName: this.currentRow["componentInstancePrefixName"],
+      componentInstancePrefixName: this.currentRow[
+        "componentInstancePrefixName"
+      ],
       comments: this.currentRow["comments"],
     });
     this.ruleCharacteristicList = this.currentRow["ruleCharacteristic"];
@@ -234,28 +245,38 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       },
     });
     this.operationType = 3;
-    this.isNext = false
-    this.currentRow = JSON.parse(JSON.stringify(row))
+    this.isNext = false;
+    this.currentRow = JSON.parse(JSON.stringify(row));
     this.validateForm.patchValue({
       name: this.currentRow["name"],
-      componentInstancePrefixName: this.currentRow["componentInstancePrefixName"],
+      componentInstancePrefixName: this.currentRow[
+        "componentInstancePrefixName"
+      ],
       comments: this.currentRow["comments"],
     });
     this.ruleCharacteristicList = this.currentRow["ruleCharacteristic"];
-    this.searchValue = ''
+    this.searchValue = "";
     this.expandKeys = [this.dispatchBizList.key];
     this.dispatchBizList.children.forEach((ele: any) => {
-      this.expandKeys.push(ele.key)
+      this.expandKeys.push(ele.key);
     });
-    this.checkedKeys = []
+    this.checkedKeys = [];
     this.dispatchBizNodes = [new NzTreeNode(this.dispatchBizList)];
     this.showLayer();
   }
-  selectedList: Array<any> = []
-  handleCheckBoxChange($event: any){
-    this.selectedList = $event.checkedKeys.map((ele: any) => {
-      return ele.origin
-    })
+  /**
+   * 选中节点
+   * @param $event
+   */
+  selectedList: Array<any> = [];
+  selectedNode: Object = {};
+  checkboxChange(origin: any, $event: any) {
+    this.selectedNode[origin.key] = origin;
+    this.selectedList = [];
+    Object.keys(this.selectedNode).forEach((ele) => {
+      if (this.selectedNode[ele].checked)
+        this.selectedList.push(this.selectedNode[ele]);
+    });
   }
   // 弹窗
   showLayer() {
@@ -364,22 +385,20 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       componentInstancePrefixName,
       comments,
     } = this.validateForm.value;
-    let url = ''
-    if(this.operationType === 1) {
+    let url = "";
+    if (this.operationType === 1) {
       url = `businessTopo/addFindRule.do?componentId=${
         this.nodeInfo["id"]
       }&name=${name}&componentInstancePrefixName=${componentInstancePrefixName}&comments=${comments}&ruleCharacteristic=${JSON.stringify(
         this.ruleCharacteristicList
       )}`;
     } else {
-      const componentId = this.selectedList[0].id
-       url = `businessTopo/addFindRule.do?componentId=${
-        componentId
-      }&name=${name}&componentInstancePrefixName=${componentInstancePrefixName}&comments=${comments}&ruleCharacteristic=${JSON.stringify(
+      const componentId = this.selectedList[0].id;
+      url = `businessTopo/addFindRule.do?componentId=${componentId}&name=${name}&componentInstancePrefixName=${componentInstancePrefixName}&comments=${comments}&ruleCharacteristic=${JSON.stringify(
         this.ruleCharacteristicList
       )}`;
     }
-    
+
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         toastr["success"](`${this.operationType === 1 ? "新增" : "克隆"}成功`);
@@ -420,17 +439,17 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   /**
    * 克隆
    */
-   isNext: boolean = false
-   nextStep() {
-     if(this.selectedList.length !== 1) {
-      return toastr['warning']('请勾选需要克隆的组件，仅支持选择一个')
-     }
-     this.isNext = true
-   }
-   cancelNext(){
-     this.isNext = false
-     this.resetForm()
-   }
+  isNext: boolean = false;
+  nextStep() {
+    if (this.selectedList.length !== 1) {
+      return toastr["warning"]("请勾选需要克隆的组件，仅支持选择一个");
+    }
+    this.isNext = true;
+  }
+  cancelNext() {
+    this.isNext = false;
+    this.resetForm();
+  }
 
   /**
    * 移除规则
@@ -451,10 +470,10 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
    * 批量删除规则
    */
   batchDeleteRule() {
-    let idList: Array<any> =  []
-    this.dataListAll.forEach(ele => {
-      if(ele.checked) idList.push(ele.id)
-    })
-    this.deleteRule(idList.join(','))
+    let idList: Array<any> = [];
+    this.dataListAll.forEach((ele) => {
+      if (ele.checked) idList.push(ele.id);
+    });
+    this.deleteRule(idList.join(","));
   }
 }

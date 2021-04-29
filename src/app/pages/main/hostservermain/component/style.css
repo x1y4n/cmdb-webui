@@ -49,3 +49,20 @@
   overflow-y: auto;
   width: 100%;
 }
+
+.topo-node-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+  font-size: 12px;
+  text-align: center;
+  color: #fff;
+  font-style: normal;
+  background: #c3cdd7;
+}
+.high-light {
+  background: #e2efff;
+  color: #498fe0;
+}

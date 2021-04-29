@@ -29,12 +29,14 @@
       #nzTable
       [nzScroll]="{ x: '980px' }"
       [nzData]="displayData"
+      [nzLoading]="tableLoading"
       nzShowSizeChanger
       [(nzPageSize)]="pageSize"
       [(nzPageIndex)]="pageIndex"
+      [nzFrontPagination]="false"
       [nzShowTotal]="totalTemplate"
       [nzTotal]="totalNum"
-      (nzPageIndexChangeClick)="pageIndexChange()"
+      (nzPageIndexChange)="pageIndexChange()"
       (nzPageSizeChange)="pageSizeChange()"
     >
       <thead (nzSortChange)="sortChange($event)" nzSingleSort>
@@ -92,7 +94,11 @@
           <tr [nzExpand]="data.expand">
             <td></td>
             <td colspan="7">
-              <nz-table #innerTable [nzData]="data.ruleCharacteristics">
+              <nz-table
+                #innerTable
+                [nzShowPagination]="false"
+                [nzData]="data.processPoList"
+              >
                 <thead>
                   <tr>
                     <th>主机名称</th>
@@ -103,12 +109,14 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let dataInner of basicTable.data">
-                    <td>{{ dataInner.characteristicKey }}</td>
-                    <td>{{ dataInner.characteristicValue }}</td>
-                    <td>{{ dataInner.comparator }}</td>
-                    <td>{{ dataInner.comparator }}</td>
-                    <td>{{ dataInner.comparator }}</td>
+                  <tr *ngFor="let dataInner of innerTable.data">
+                    <td style="text-align: left">
+                      {{ dataInner.componentInstanceName }}
+                    </td>
+                    <td style="text-align: left">{{ data.ip }}</td>
+                    <td style="text-align: left">{{ dataInner.name }}</td>
+                    <td style="text-align: left">{{ dataInner.port }}</td>
+                    <td style="text-align: left">{{ dataInner.workPath }}</td>
                   </tr>
                 </tbody>
               </nz-table>

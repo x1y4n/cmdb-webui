@@ -50,6 +50,7 @@ export class HostserverMainComponent implements OnInit {
 
   dispatchBizList: any = [] // 业务组件信息
   unDispatchList: any = []
+  treeLoading: boolean = false
   //页面的高度自适应
   pageHeight: number;
   pageWeight: Number;
@@ -104,6 +105,7 @@ export class HostserverMainComponent implements OnInit {
       }) || {};
     this.nodeInfo = {}
     this.groupName = currentgroup.groupName;
+    this.keyword = ''
     this.getBusinessTopoBySystemID();
   }
   nzSelectedIndexChange(index: number) {
@@ -113,11 +115,13 @@ export class HostserverMainComponent implements OnInit {
    * 获取当前系统的拓扑树结构
    */
   getBusinessTopoBySystemID() {
+    this.treeLoading = true
     let url = `businessTopo/getBusinessTopoBySystemID.do?bizId=${this.maintainGroupID}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.dealTeeList(data.data);
       }
+      this.treeLoading = false
     });
   }
   allTotalNumberEvent($event: any) {
@@ -139,7 +143,6 @@ export class HostserverMainComponent implements OnInit {
       number: 0,
       key: UUID.UUID(),
       children: [],
-      disableCheckbox: true
     };
     const undispatch = {
       title: "未分派模块",
@@ -154,9 +157,23 @@ export class HostserverMainComponent implements OnInit {
           objType: "component",
           number: 0,
           key: UUID.UUID(),
+          parent: {
+            title: "未分派模块",
+            id: "",
+            objType: "cluster",
+            parent: {
+              title: this.groupName,
+              id: this.maintainGroupID,
+              objType: "biz",
+            }
+          },
         },
       ],
-      disableCheckbox: true
+      parent: {
+        title: this.groupName,
+        id: this.maintainGroupID,
+        objType: "biz",
+      }
     }
     this.unDispatchList = JSON.parse(JSON.stringify(this.topoList))
     this.unDispatchList['children'].push(undispatch)
@@ -201,7 +218,6 @@ export class HostserverMainComponent implements OnInit {
           id: this.maintainGroupID,
           objType: "biz",
         },
-        disableCheckbox: true
       };
     });
     this.dispatchBizList = JSON.parse(JSON.stringify(this.topoList))
@@ -214,7 +230,7 @@ export class HostserverMainComponent implements OnInit {
    * 选中当前节点
    * @param event
    */
-  mouseAction(event: NzFormatEmitEvent): void {
+  handleClick(event: NzFormatEmitEvent): void {
     this.nodeInfo = event.node.origin;
   }
   /**
@@ -307,8 +323,9 @@ export class HostserverMainComponent implements OnInit {
   /**
    * topo树关键词查询
    */
+  matchedKeyList: Array<any> = []
   onSearchNode(name: string, e: any): void {
-    console.log(name, e);
+    console.log(name, e, this.nodes);
   }
   /**
    * 鼠标移入移出操作

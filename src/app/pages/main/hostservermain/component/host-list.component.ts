@@ -1046,7 +1046,7 @@ export class HostListComponent implements OnChanges, OnInit {
         moveOut: true,
         offset: "auto",
         zIndex: layer.zIndex,
-        btn: ["保存", "取消"],
+        btn: ["确认", "取消"],
         success: function (layero: any) {
           layer.setTop(layero);
           layer.close(that.wait);
@@ -1493,7 +1493,6 @@ export class HostListComponent implements OnChanges, OnInit {
    * 复制到
    */
   transferTarget: number = 0; // 0 转移到未分派； 1 转移到业务组件; 2 复制到业务组件
-  showTree: boolean = false;
   toCopy(target: number) {
     if (this.selectedIDs.length === 0) {
       return toastr["warning"]("请选择要复制的实例");
@@ -1530,24 +1529,18 @@ export class HostListComponent implements OnChanges, OnInit {
     this.allNodes = [new NzTreeNode(list)];
     this.showLayerContainer();
   }
-  selectedList: Array<any> = [];
   /**
    * 选中节点
    * @param $event
    */
-  handleCheckBoxChange($event: any) {
-    console.log($event);
-    this.selectedList = [];
-    $event.checkedKeys.forEach((ele: any) => {
-      console.log(ele);
-      // if (ele.is) {
-      this.selectedList.push(ele.origin);
-      // }
-    });
-    console.log(this.selectedList);
-  }
-  getCheckedNodeList(val: any) {
-    console.log(val);
+  selectedList: Array<any> = [];
+  selectedNode: Object= {}
+  checkboxChange(origin: any, $event: any) {
+    this.selectedNode[origin.key] = origin
+    this.selectedList = []
+    Object.keys(this.selectedNode).forEach(ele => {
+      if(this.selectedNode[ele].checked) this.selectedList.push(this.selectedNode[ele])
+    })
   }
   /**
    * 取消转移
@@ -1559,7 +1552,6 @@ export class HostListComponent implements OnChanges, OnInit {
    * 确认转移
    */
   toConfirmTransfer() {
-    console.log(this.selectedList);
     if (this.selectedList.length !== 1 && this.transferTarget !== 2)
       return toastr["warning"]("请勾选需要转移到的组件，仅支持选择一个");
     if (this.selectedList.length !== 1 && this.transferTarget === 2)
@@ -1588,7 +1580,6 @@ export class HostListComponent implements OnChanges, OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
-        this.showTree = false;
         this.getTopo.emit();
         toastr["success"]("复制成功");
         this.activehost
@@ -1615,7 +1606,6 @@ export class HostListComponent implements OnChanges, OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
-        this.showTree = false;
         this.getTopo.emit();
         toastr["success"]("转移成功");
         this.activehost
@@ -1636,7 +1626,6 @@ export class HostListComponent implements OnChanges, OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
-        this.showTree = false;
         this.getTopo.emit();
         toastr["success"]("转移成功");
         this.activehost
@@ -1649,7 +1638,9 @@ export class HostListComponent implements OnChanges, OnInit {
   }
   mouseAction() {}
   showLayerContainer() {
-    this.showTree = true;
+    this.searchValue = '';
+    this.selectedList = []
+    this.selectedNode = {}
     const that = this;
     setTimeout(() => {
       this.layerIndex = layer.open({
@@ -1673,6 +1664,37 @@ export class HostListComponent implements OnChanges, OnInit {
         },
       });
     }, 500);
+  }
+  /**
+   * 移除当前组件信息
+   */
+  removeSelect(row: any) {
+    this.selectedList = this.selectedList.filter(ele => {
+      return ele.key !== row.key
+    })
+    this.clearSelectedNodes()
+  } 
+  /**
+   * 移除所有已选中组件
+   */
+  removeAllSelect(){
+    this.selectedList = []
+    this.clearSelectedNodes()
+  }
+  /**
+   * 清除组件时，清除左侧树节点选中数据
+   */
+  clearSelectedNodes() {
+    this.allNodes.forEach((biz: any) => {
+      console.log(biz)
+      biz.children.forEach((cluster: any) => {
+        cluster.children.forEach((component: any) => {
+          component.origin.checked = this.selectedList.some((ele: any) =>{
+            return ele.key === component.key
+          })
+        });
+      });
+    });
   }
   /**
    * 全选所有页
