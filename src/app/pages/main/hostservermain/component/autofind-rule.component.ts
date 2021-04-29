@@ -87,7 +87,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     const nodeInfoChange: SimpleChange = changes["nodeInfo"];
     const dispatchBizListChange: SimpleChange = changes["dispatchBizList"];
     if (nodeInfoChange) {
-      this.resetForm();
+      this.resetForms();
     }
     if (
       nodeInfoChange &&
@@ -336,7 +336,8 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   /**
    * 重置新建表单
    */
-  resetForm(): void {
+  resetForm($event: any): void {
+    $event.preventDefault();
     layer.close(this.layerIndex);
     this.validateForm.reset();
     for (const key in this.validateForm.controls) {
@@ -344,7 +345,14 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       this.validateForm.controls[key].updateValueAndValidity();
     }
   }
-
+  resetForms() {
+    layer.close(this.layerIndex);
+    this.validateForm.reset();
+    for (const key in this.validateForm.controls) {
+      this.validateForm.controls[key].markAsPristine();
+      this.validateForm.controls[key].updateValueAndValidity();
+    }
+  }
   // 添加表格行
   addRow() {
     this.ruleCharacteristicList = [
@@ -402,7 +410,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         toastr["success"](`${this.operationType === 1 ? "新增" : "克隆"}成功`);
-        this.resetForm();
+        this.resetForms();
         this.getFindRuleByComponentID();
       } else {
         toastr["error"](data.message);
@@ -428,7 +436,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         toastr["success"]("编辑成功");
-        this.resetForm();
+        this.resetForms();
         this.getFindRuleByComponentID();
       } else {
         toastr["error"](data.message);
@@ -448,7 +456,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   }
   cancelNext() {
     this.isNext = false;
-    this.resetForm();
+    this.resetForms();
   }
 
   /**

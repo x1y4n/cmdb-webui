@@ -390,7 +390,16 @@ export class HostserverMainComponent implements OnInit {
   /**
    * 重置新建表单
    */
-  resetForm(): void {
+  resetForm($event: any): void {
+    $event.preventDefault();
+    layer.close(this.layerIndex);
+    this.validateForm.reset();
+    for (const key in this.validateForm.controls) {
+      this.validateForm.controls[key].markAsPristine();
+      this.validateForm.controls[key].updateValueAndValidity();
+    }
+  }
+  resetForms(): void {
     layer.close(this.layerIndex);
     this.validateForm.reset();
     for (const key in this.validateForm.controls) {
@@ -425,7 +434,7 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr['success']('新建成功')
-        this.resetForm()
+        this.resetForms()
         this.getBusinessTopoBySystemID();
       } else {
         toastr['error'](data.message)
@@ -439,7 +448,7 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr['success']('新建成功')
-        this.resetForm()
+        this.resetForms()
         this.getBusinessTopoBySystemID();
       } else {
         toastr['error'](data.message)
@@ -454,7 +463,7 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr['success']('编辑成功')
-        this.resetForm()
+        this.resetForms()
         this.getBusinessTopoBySystemID();
       } else {
         toastr['error'](data.message)
@@ -468,7 +477,7 @@ export class HostserverMainComponent implements OnInit {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr['success']('编辑成功')
-        this.resetForm()
+        this.resetForms()
         this.getBusinessTopoBySystemID();
       } else {
         toastr['error'](data.message)
