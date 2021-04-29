@@ -325,7 +325,6 @@ export class HostserverMainComponent implements OnInit {
    */
   matchedKeyList: Array<any> = []
   onSearchNode(name: string, e: any): void {
-    console.log(name, e, this.nodes);
   }
   /**
    * 鼠标移入移出操作

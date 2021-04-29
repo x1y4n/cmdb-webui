@@ -727,6 +727,7 @@ export class HostListComponent implements OnChanges, OnInit {
   /**
    * 获取主机关系信息
    */
+   currentRalationshipModuleIDList: Array<any> = []
   getRelationshipedInstance(model: Object, modelIndex: number) {
     return new Promise((resolve) => {
       let url =
@@ -736,7 +737,10 @@ export class HostListComponent implements OnChanges, OnInit {
         `&instanceID=${model["ModuleInstanceID"]}&isVirtual=${model["是否为虚拟机"]}`;
       this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
         if (data.code == "000000") {
-          this.modalList[modelIndex]["allRelaGroup"] = data.data;
+          this.modalList[modelIndex]["allRelaGroup"] = data.data.filter((ele: any) => {
+            return ele.instance.length !== 0
+          })
+          this.currentRalationshipModuleIDList = []
           const titleArr: Array<any> = [];
           data.data.forEach((ele: any) => {
             if (ele.ralationshipModule === "IP") {
@@ -1569,7 +1573,6 @@ export class HostListComponent implements OnChanges, OnInit {
   assignHostAgain() {
     const cluster = this.selectedList[0]["parent"];
     const biz = cluster["parent"];
-    console.log(this.selectedIDs);
     let url = `businessTopo/assignHostAgain.do?bizId=${biz.id}&bizName=${
       biz.title
     }&clusterId=${cluster.id}&clusterName=${cluster.title}&componentId=${
@@ -1686,7 +1689,6 @@ export class HostListComponent implements OnChanges, OnInit {
    */
   clearSelectedNodes() {
     this.allNodes.forEach((biz: any) => {
-      console.log(biz)
       biz.children.forEach((cluster: any) => {
         cluster.children.forEach((component: any) => {
           component.origin.checked = this.selectedList.some((ele: any) =>{

@@ -370,21 +370,23 @@
                 (ngModelChange)="checkboxChange(node.origin, $event)"
               >
               </label>
+              <img
+                *ngIf="node.origin.objType === 'cluster'"
+                style="width: 18px"
+                src="../../../../../assets/img/topo-cluster.png"
+                alt=""
+              />
+              <img
+                *ngIf="node.origin.objType === 'component'"
+                style="width: 18px"
+                src="../../../../../assets/img/topo-component.png"
+                alt=""
+              />
               <span
                 class="node-title"
                 [class]="node.isMatched ? 'high-light' : ''"
                 [title]="node.origin.title"
               >
-                <i
-                  *ngIf="node.origin.objType === 'cluster'"
-                  class="topo-node-icon"
-                  >模</i
-                >
-                <i
-                  *ngIf="node.origin.objType === 'component'"
-                  class="topo-node-icon"
-                  >组</i
-                >
                 {{ node.origin.title }}
               </span>
             </span>

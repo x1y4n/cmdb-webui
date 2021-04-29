@@ -27,7 +27,7 @@
           [(ngModel)]="keyword"
           (keyup.enter)="onSearchNode()"
         /> -->
-        <nz-input-group  style="margin: 16px 0" [nzSuffix]="suffixIcon">
+        <nz-input-group style="margin: 16px 0" [nzSuffix]="suffixIcon">
           <input
             type="text"
             nz-input
@@ -57,9 +57,23 @@
                 (mouseover)="showAddButton(true, node)"
                 (mouseleave)="showAddButton(false, node)"
               >
-                <span class="node-title" [class]="node.isMatched ? 'high-light': ''" [title]="node.origin.title">
-                  <i *ngIf="node.origin.objType === 'cluster'" class="topo-node-icon">模</i>
-                  <i *ngIf="node.origin.objType === 'component'" class="topo-node-icon">组</i>
+              <img
+                *ngIf="node.origin.objType === 'cluster'"
+                style="width: 18px"
+                src="../../../../../assets/img/topo-cluster.png"
+                alt=""
+              />
+              <img
+                *ngIf="node.origin.objType === 'component'"
+                style="width: 18px"
+                src="../../../../../assets/img/topo-component.png"
+                alt=""
+              />
+                <span
+                  class="node-title"
+                  [class]="node.isMatched ? 'high-light' : ''"
+                  [title]="node.origin.title"
+                >
                   {{ node.origin.title }}
                 </span>
                 <span class="node-button">

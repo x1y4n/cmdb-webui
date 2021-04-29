@@ -102,7 +102,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             name: "消费管理",
             // icon:'fa fa-area-chart',
             link: "consume",
-            show: true,
+            show: this.getIsAdmin === "30",
           },
           {
             name: "资源管理",
