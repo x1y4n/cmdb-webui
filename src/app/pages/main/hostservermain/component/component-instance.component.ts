@@ -37,19 +37,23 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
   keyword: string = "";
   @Output() nzSelectedIndexEvent = new EventEmitter<number>();
   @Input() nodeInfo: Object = {};
-  tableLoading: boolean = false
+  tableLoading: boolean = false;
   ngOnInit() {}
 
   ngOnChanges(changes: SimpleChanges) {
     const nodeInfoChange: SimpleChange = changes["nodeInfo"];
-    if (nodeInfoChange && this.nodeInfo["objType"] === "component" && this.nodeInfo["id"]) {
+    if (
+      nodeInfoChange &&
+      this.nodeInfo["objType"] === "component" &&
+      this.nodeInfo["id"]
+    ) {
       this.getInsByComponentID();
     }
   }
   // 获取当前组件的组件实例
   getInsByComponentID() {
-    this.tableLoading = true
-    this.displayData = []
+    this.tableLoading = true;
+    this.displayData = [];
     let url = `businessTopo/getInsByComponentID.do?componentId=${this.nodeInfo["id"]}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
@@ -58,17 +62,18 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
       } else {
         toastr["error"](data.message);
       }
-      this.tableLoading = false
+      this.tableLoading = false;
     });
   }
-  filterData: Array<any> = []
+  filterData: Array<any> = [];
   initFilterData() {
     this.filterData = [...this.dataListAll];
     if (this.keyword) {
       this.filterData = this.filterData.filter((ele) => {
         return (
           ele.instanceName &&
-          ele.instanceName.toLowerCase().indexOf(this.keyword.toLowerCase()) !== -1
+          ele.instanceName.toLowerCase().indexOf(this.keyword.toLowerCase()) !==
+            -1
         );
       });
     }
@@ -82,8 +87,11 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
       });
     }
     this.totalNum = this.filterData.length;
-    this.displayData = this.filterData.slice(this.pageSize * (this.pageIndex - 1), this.pageSize * this.pageIndex)
-    this.refreshStatus()
+    this.displayData = this.filterData.slice(
+      this.pageSize * (this.pageIndex - 1),
+      this.pageSize * this.pageIndex
+    );
+    this.refreshStatus();
   }
 
   onSearch() {
@@ -91,9 +99,11 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
     this.initFilterData();
   }
   refreshStatus(): void {
-    const allChecked = this.displayData
-      .filter((value) => !value.disabled)
-      .every((value) => value.checked === true);
+    const allChecked =
+      this.displayData
+        .filter((value) => !value.disabled)
+        .every((value) => value.checked === true) &&
+      this.displayData.length !== 0;
     const allUnChecked = this.filterData
       .filter((value) => !value.disabled)
       .every((value) => !value.checked);

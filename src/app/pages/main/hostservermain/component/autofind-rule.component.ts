@@ -120,9 +120,9 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       this.tableLoading = false;
     });
   }
-  filterData: Array<any> = []
+  filterData: Array<any> = [];
   initFilterData() {
-    this.filterData = [...this.dataListAll]
+    this.filterData = [...this.dataListAll];
     if (this.keyword) {
       this.filterData = this.filterData.filter((ele) => {
         return (
@@ -141,7 +141,10 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       });
     }
     this.totalNum = this.filterData.length;
-    this.displayData = this.filterData.slice(this.pageSize * (this.pageIndex - 1), this.pageSize * this.pageIndex)
+    this.displayData = this.filterData.slice(
+      this.pageSize * (this.pageIndex - 1),
+      this.pageSize * this.pageIndex
+    );
     this.refreshStatus();
   }
   onSearch() {
@@ -150,9 +153,11 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   }
 
   refreshStatus(): void {
-    const allChecked = this.displayData
-      .filter((value) => !value.disabled)
-      .every((value) => value.checked === true);
+    const allChecked =
+      this.displayData
+        .filter((value) => !value.disabled)
+        .every((value) => value.checked === true) &&
+      this.displayData.length !== 0;
     const allUnChecked = this.filterData
       .filter((value) => !value.disabled)
       .every((value) => !value.checked);

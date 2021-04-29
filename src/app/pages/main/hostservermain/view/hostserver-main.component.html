@@ -70,8 +70,7 @@
                 alt=""
               />
                 <span
-                  class="node-title"
-                  [class]="node.isMatched ? 'high-light' : ''"
+                  [class]="node.isMatched ? 'node-title high-light' : 'node-title'"
                   [title]="node.origin.title"
                 >
                   {{ node.origin.title }}
