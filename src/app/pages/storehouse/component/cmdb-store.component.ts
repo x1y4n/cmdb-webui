@@ -562,7 +562,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             ind: 0,
             isLoadingFinish: false,
         });
-        console.log(that.modalList);
         setTimeout(() => {
             layer.open({
                 type: 1,
@@ -661,7 +660,6 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
             ind: 1,
             isLoadingFinish: false,
         });
-        console.log(that.modalList);
         setTimeout(() => {
             layer.open({
                 type: 1,
@@ -1116,12 +1114,17 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     feedbackip: any = "";
     feedbackinsid: any = "";
     moduleInstanceName: string=''
-    errorFeedBack(ip: any, insid: any, moduleInstanceName: any) {
-      console.log(moduleInstanceName)
+    errorFeedBack(ip: any, insid: any, moduleInstanceName: any, modal: any) {
       this.attributeValueIncorrect = false;
       this.relationshipIncorrect = false;
       this.remarks = ''
-      this.feedbackip = ip;
+      this.feedbackip = ''
+      if(ip) {
+        const feedbackipList = ip.map((ele: any) => {
+          return ele['名称']
+        })
+        this.feedbackip = feedbackipList.join(',')
+      }
       this.feedbackinsid = insid;
       this.moduleInstanceName = moduleInstanceName;
       this.isFeedBack = true;
@@ -1135,8 +1138,11 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
       let that = this;
       let params: Object = {};
       if (this.isBatchErrorFeedBack) {
-        const ipList = this.checkedData.map((ele) => {
-          return ele['ip'];
+        let ipList: Array<any> = []
+        if(this.checkedData) this.checkedData.forEach((ele) => {
+          if(ele['IP']) ele['IP'].forEach((item: any) => {
+            ipList.push(item['名称'])
+          });
         });
         const moduleInstanceNameList = this.checkedData.map((ele) => {
           return ele["名称"];
@@ -1145,7 +1151,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
           attributeValueIncorrect: that.attributeValueIncorrect,
           relationshipIncorrect: that.relationshipIncorrect,
           ip: ipList.join(","),
-          moduleName: "主机",
+          moduleName:  that.curModuleName,
           moduleInstanceName: moduleInstanceNameList.join(","),
           remarks: that.remarks,
         };
@@ -1154,7 +1160,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
           attributeValueIncorrect: that.attributeValueIncorrect,
           relationshipIncorrect: that.relationshipIncorrect,
           ip: that.feedbackip,
-          moduleName: "主机",
+          moduleName: that.curModuleName,
           moduleInstanceName: that.moduleInstanceName,
           remarks: that.remarks,
         }
