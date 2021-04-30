@@ -128,6 +128,7 @@ export class HostserverMainComponent implements OnInit {
     this.allTotalNumber = $event
     this.topoList.number = $event
     this.topoList.children[0].number = $event - this.otherTotalNumber || 0
+    this.topoList.children[0].children[0].number =  $event - this.otherTotalNumber || 0
     this.nodes = [new NzTreeNode(this.topoList)];
   }
   /**
