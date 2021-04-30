@@ -144,6 +144,7 @@ export class HostserverMainComponent implements OnInit {
       number: 0,
       key: UUID.UUID(),
       children: [],
+      selected: true
     };
     const undispatch = {
       title: "未分派模块",

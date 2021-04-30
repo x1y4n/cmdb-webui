@@ -45,15 +45,13 @@
             [nzSearchValue]="keyword"
             [nzDefaultExpandedKeys]="expandKeys"
             [nzDefaultCheckedKeys]="checkedKeys"
-            [nzDefaultSelectedKeys]="selectedKeys"
             [nzDefaultExpandAll]="false"
             (nzClick)="handleClick($event)"
             (nzOnSearchNode)="onSearchNode('search', $event)"
           >
             <ng-template #nzTreeTemplate let-node>
               <span
-                class="custom-node"
-                [class.active]="node.isSelected"
+                [class]="node.isSelected ? 'custom-node highlight-sel' : 'custom-node'"
                 (mouseover)="showAddButton(true, node)"
                 (mouseleave)="showAddButton(false, node)"
               >
