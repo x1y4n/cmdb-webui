@@ -206,7 +206,6 @@ export class HostListComponent implements OnChanges, OnInit {
     { attributesName: "信息状态" },
   ];
   pageTotal: number = 0;
-  @Output() allTotalNumberEvent = new EventEmitter<number>();
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {}
   //页面的高度自适应
   pageHeight: number;
@@ -556,8 +555,6 @@ export class HostListComponent implements OnChanges, OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.pageTotal = data.data.resultCount;
-        if (this.nodeInfo["objType"] === "biz")
-          this.allTotalNumberEvent.emit(this.pageTotal);
         if (moduleID === 83) {
           this.hostServerDataListAll = data.data.resultSet;
           this.hostServerDataListAll.forEach((item) => {
