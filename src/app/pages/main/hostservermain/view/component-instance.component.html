@@ -1,4 +1,4 @@
-<div class="component-instance">
+<div class="component-instance" [style.height.px]="pageHeight - 160">
   <div
     class="cluster-tips"
     *ngIf="nodeInfo['objType'] !== 'component' || !nodeInfo['id']"
@@ -27,7 +27,7 @@
     </div>
     <nz-table
       #nzTable
-      [nzScroll]="{ x: '980px' }"
+      [nzScroll]="{ x: '980px', y: pageHeight - 300 + 'px' }"
       [nzData]="displayData"
       [nzLoading]="tableLoading"
       nzShowSizeChanger
