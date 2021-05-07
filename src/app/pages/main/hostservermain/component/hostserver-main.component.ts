@@ -227,7 +227,8 @@ export class HostserverMainComponent implements OnInit {
     // 添加未分派模块和未分派组件信息
     this.topoList["children"].unshift(undispatch);
     this.nodes = [new NzTreeNode(this.topoList)];
-    if (!this.nodeInfo["id"]) this.nodeInfo = this.topoList;
+    this.nodeInfo = this.topoList;
+    // if (!this.nodeInfo["id"]) this.nodeInfo = this.topoList;
   }
   /**
    * 查询未分派的主机数
