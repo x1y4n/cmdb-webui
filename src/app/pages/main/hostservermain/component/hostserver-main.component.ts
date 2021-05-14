@@ -120,8 +120,9 @@ export class HostserverMainComponent implements OnInit {
   /**
    * 获取当前系统的拓扑树结构
    */
-  getBusinessTopoBySystemID() {
+  getBusinessTopoBySystemID(isClearNodeInfo?:boolean) {
     this.treeLoading = true;
+    if(isClearNodeInfo) this.nodeInfo = {}
     let url = `businessTopo/getBusinessTopoBySystemID.do?bizId=${this.maintainGroupID}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
@@ -147,7 +148,7 @@ export class HostserverMainComponent implements OnInit {
       number: 0,
       key: UUID.UUID(),
       children: [],
-      selected: true,
+      selected: this.nodeInfo["id"] ? false : true,
     };
     const undispatch = {
       title: "未分派模块",
@@ -194,6 +195,7 @@ export class HostserverMainComponent implements OnInit {
             key: UUID.UUID(),
             type: component.type,
             description: component.description,
+            selected: this.nodeInfo["id"] ===  component.id,
             parent: {
               title: cluster.name,
               id: cluster.id,
@@ -216,6 +218,7 @@ export class HostserverMainComponent implements OnInit {
         children: componentList,
         type: cluster.type,
         description: cluster.description,
+        selected: this.nodeInfo["id"] ===  cluster.id,
         parent: {
           title: this.groupName,
           id: this.maintainGroupID,
@@ -223,12 +226,26 @@ export class HostserverMainComponent implements OnInit {
         },
       };
     });
+    this.nodes = [new NzTreeNode(this.topoList)];
+    let expandkey = ''
+    this.nodes[0]["children"].forEach((cluster: any) => {
+      if(this.nodeInfo["id"] === cluster.origin.id) {
+        expandkey = cluster.parentNode.key
+      }
+      cluster.children.forEach((component: any) => {
+        if(this.nodeInfo["id"] === component.origin.id) {
+          expandkey = component.parentNode.key
+        }
+      });
+    });
     this.dispatchBizList = JSON.parse(JSON.stringify(this.topoList));
     // 添加未分派模块和未分派组件信息
     this.topoList["children"].unshift(undispatch);
-    this.nodes = [new NzTreeNode(this.topoList)];
-    this.nodeInfo = this.topoList;
-    // if (!this.nodeInfo["id"]) this.nodeInfo = this.topoList;
+    if (this.nodeInfo["id"]){ 
+      this.expandKeys.push(expandkey)
+    } else {
+      this.nodeInfo = this.topoList
+    }
   }
   /**
    * 查询未分派的主机数

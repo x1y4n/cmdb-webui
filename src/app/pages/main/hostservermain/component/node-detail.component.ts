@@ -40,7 +40,7 @@ export class NodeDetailComponent implements OnChanges,OnInit {
      `businessTopo/deleteComponent.do?id=${this.nodeInfo['id']}&clusterId=${this.nodeInfo['parent'].id}`
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        this.getTopo.emit()
+        this.getTopo.emit(true)
       } else {
         toastr['error'](data.message)
       }
