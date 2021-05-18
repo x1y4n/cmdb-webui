@@ -368,6 +368,7 @@ export class HostserverMainComponent implements OnInit {
         },
         end: function () {
           //右上角关闭回调
+          that.resetForms()
           layer.close(that.wait);
         },
       });
@@ -480,6 +481,7 @@ export class HostserverMainComponent implements OnInit {
    */
   addCluster() {
     const { value } = this.validateForm;
+    if(value.name === '未分派模块') return  toastr["error"]('未分派模块 此模块名在当前系统中已存在，请检查！');
     let url = `businessTopo/addCluster.do?bizId=${this.maintainGroupID}&name=${value.name}&type=${value.type}&description=${value.description}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
@@ -509,6 +511,7 @@ export class HostserverMainComponent implements OnInit {
   // 编辑模块/组件
   updateCluster() {
     const { value } = this.validateForm;
+    if(value.name === '未分派模块') return  toastr["error"]('未分派模块 此模块名在当前系统中已存在，请检查！');
     let url = `businessTopo/updateCluster.do?bizId=${this.maintainGroupID}&id=${this.nodeInfo["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {

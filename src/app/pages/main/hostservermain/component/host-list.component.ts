@@ -529,6 +529,7 @@ export class HostListComponent implements OnChanges, OnInit {
     this.modalInstanceObj = {};
     this.isBatchEdit = false;
     this.modifiedList;
+    this.isAll = false
     if (moduleID === 83) {
       url =
         `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}` +

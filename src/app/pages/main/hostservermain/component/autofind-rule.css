@@ -89,3 +89,11 @@ td {
   background: #e2efff;
   color: #498fe0;
 }
+
+tr.ant-table-expanded-row, tr.ant-table-expanded-row:hover > td {
+  background-color: #fbfbfb;
+}
+.icon-required {
+  font-style: normal;
+  color: #f5222d;
+}

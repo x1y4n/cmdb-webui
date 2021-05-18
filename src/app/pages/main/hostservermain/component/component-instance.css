@@ -44,3 +44,6 @@ td {
   width: 300px;
   margin-bottom: 16px;
 }
+tr.ant-table-expanded-row, tr.ant-table-expanded-row:hover > td {
+  background-color: #fbfbfb;
+}

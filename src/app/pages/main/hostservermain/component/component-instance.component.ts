@@ -58,6 +58,7 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
       this.nodeInfo["objType"] === "component" &&
       this.nodeInfo["id"]
     ) {
+      this.keyword = ''
       this.getInsByComponentID();
     }
   }
