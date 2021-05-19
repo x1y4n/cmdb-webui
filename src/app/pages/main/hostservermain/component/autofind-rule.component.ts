@@ -427,19 +427,28 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     const { name, componentInstancePrefixName, comments } =
       this.validateForm.value;
     let url = "";
+    let params = {}
     if (this.operationType === 1) {
-      url = `businessTopo/addFindRule.do?componentId=${
-        this.nodeInfo["id"]
-      }&name=${name}&componentInstancePrefixName=${componentInstancePrefixName}&comments=${
-        comments || ""
-      }&ruleCharacteristic=${JSON.stringify(this.ruleCharacteristicList)}`;
+      params = {
+        componentId: this.nodeInfo["id"],
+        name: name,
+        componentInstancePrefixName: componentInstancePrefixName,
+        comments: comments || '',
+        ruleCharacteristic: this.ruleCharacteristicList
+      }
+      console.log(this.ruleCharacteristicList)
+      url = `businessTopo/addFindRule.do`
     } else {
-      const componentId = this.selectedList[0].id;
-      url = `businessTopo/addFindRule.do?componentId=${componentId}&name=${name}&componentInstancePrefixName=${componentInstancePrefixName}&comments=${comments}&ruleCharacteristic=${JSON.stringify(
-        this.ruleCharacteristicList
-      )}`;
+      params = {
+        componentId: this.selectedList[0].id,
+        name: name,
+        componentInstancePrefixName: componentInstancePrefixName,
+        comments: comments || '',
+        ruleCharacteristic: this.ruleCharacteristicList
+      }
+      url = `businessTopo/addFindRule.do`
     }
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data.code == "000000") {
         toastr["success"](`${this.operationType === 1 ? "新增" : "克隆"}成功`);
         this.resetForms();
@@ -455,14 +464,16 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   updateFindRule() {
     const { name, componentInstancePrefixName, comments } =
       this.validateForm.value;
-    let url = `businessTopo/updateFindRule.do?id=${
-      this.currentRow["id"]
-    }&componentId=${
-      this.nodeInfo["id"]
-    }&name=${name}&componentInstancePrefixName=${componentInstancePrefixName}&comments=${comments}&ruleCharacteristic=${JSON.stringify(
-      this.ruleCharacteristicList
-    )}`;
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+    let url = `businessTopo/updateFindRule.do`;
+    let params = {
+      id: this.currentRow["id"],
+      componentId: this.nodeInfo["id"],
+      name: name,
+      componentInstancePrefixName: componentInstancePrefixName,
+      comments: comments || '',
+      ruleCharacteristic: this.ruleCharacteristicList
+    }
+    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data.code == "000000") {
         toastr["success"]("编辑成功");
         this.resetForms();

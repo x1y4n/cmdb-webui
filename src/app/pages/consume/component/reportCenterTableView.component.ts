@@ -759,7 +759,7 @@ export class reportCenterTableView implements OnInit {
       data: {
         id: self.opinionList[self.selIndex].id,
         valid: self.opinionList[self.selIndex].valid,
-        realState: self.realState,
+        realState: self.opinionList[self.selIndex].valid ? '' : self.realState,
       },
       success: function (data: any) {
         if (data.code == "000000") {
@@ -998,7 +998,7 @@ export class reportCenterTableView implements OnInit {
       data: {
         id: self.errorList[self.selIndex].id,
         valid: self.errorList[self.selIndex].valid,
-        realState: self.realState,
+        realState: self.errorList[self.selIndex].valid ? '' : self.realState,
       },
       success: function (data: any) {
         if (data.code == "000000") {

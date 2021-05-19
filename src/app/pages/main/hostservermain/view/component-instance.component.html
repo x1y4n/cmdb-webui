@@ -46,11 +46,12 @@
             nzShowSort
             nzSortKey="instanceName"
             id=""
+            nzWidth="200px"
             style="text-align: center"
           >
             组件实例名称
           </th>
-          <th nzSortKey="installPath" id="" style="text-align: center">
+          <th nzSortKey="installPath" nzWidth="200px" id="" style="text-align: center">
             安装路径
           </th>
           <th
@@ -61,7 +62,7 @@
           >
             进程数量
           </th>
-          <th nzSortKey="componentName" id="" style="text-align: center">
+          <th nzSortKey="componentName" nzWidth="150px" id="" style="text-align: center">
             关联组件
           </th>
           <th nzWidth="125px" id="" style="text-align: center">
@@ -72,20 +73,20 @@
       <tbody>
         <ng-template ngFor let-data [ngForOf]="nzTable.data">
           <tr>
-            <td nzShowExpand [(nzExpand)]="data.expand"></td>
-            <td [title]="data.instanceName" style="text-align: center">
+            <td nzShowExpand [(nzExpand)]="data.expand"  nzWidth="50px"></td>
+            <td [title]="data.instanceName"  nzWidth="200px" style="text-align: center">
               {{ data.instanceName }}
             </td>
-            <td [title]="data.installPath" style="text-align: center">
+            <td [title]="data.installPath" nzWidth="200px" style="text-align: center">
               {{ data.installPath }}
             </td>
-            <td [title]="data.processNum" style="text-align: center">
+            <td [title]="data.processNum" nzWidth="100px" style="text-align: center">
               {{ data.processNum }}
             </td>
-            <td [title]="data.componentName" style="text-align: center">
+            <td [title]="data.componentName" nzWidth="150px" style="text-align: center">
               {{ data.componentName }}
             </td>
-            <td style="text-align: center">
+            <td style="text-align: center"  nzWidth="125px">
               <span class="autofind-process" (click)="goAutofindRule()"
                 >kcbp进程发现</span
               >
@@ -111,7 +112,7 @@
                 <tbody>
                   <tr *ngFor="let dataInner of innerTable.data">
                     <td style="text-align: left">
-                      {{ dataInner.componentInstanceName }}
+                      {{ data.hostName }}
                     </td>
                     <td style="text-align: left">{{ data.ip }}</td>
                     <td style="text-align: left">{{ dataInner.name }}</td>
