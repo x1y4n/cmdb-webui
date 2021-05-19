@@ -806,7 +806,7 @@ export class reportCenterTableView implements OnInit {
       },
       success: function (data: any) {
         if (data.code == "000000") {
-          toastr["success"]("推送成功");
+          toastr["success"]("重发成功");
         } else {
           toastr["error"](data.message);
         }
@@ -1045,7 +1045,7 @@ export class reportCenterTableView implements OnInit {
       },
       success: function (data: any) {
         if (data.code == "000000") {
-          toastr["success"]("推送成功");
+          toastr["success"]("重发成功");
         } else {
           toastr["error"](data.message);
         }
