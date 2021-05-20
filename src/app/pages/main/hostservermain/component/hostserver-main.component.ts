@@ -206,6 +206,7 @@ export class HostserverMainComponent implements OnInit {
                 objType: "biz",
               },
             },
+            isLeaf: true
           };
         }
       );
@@ -224,6 +225,7 @@ export class HostserverMainComponent implements OnInit {
           id: this.maintainGroupID,
           objType: "biz",
         },
+        isLeaf: componentList.length === 0
       };
     });
     this.nodes = [new NzTreeNode(this.topoList)];

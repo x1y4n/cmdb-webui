@@ -105,7 +105,6 @@ export class HostListComponent implements OnChanges, OnInit {
   modifiedpageIndex: number = 1;
   ModuleInstanceID: Number = 0;
   selectedIDs: Array<any> = [];
-  selectedDatas: Array<any> = [];
   serverColumn: Array<any> = [];
   hostIDs: Array<any> = []; // 非自动发现主机
 
@@ -293,7 +292,6 @@ export class HostListComponent implements OnChanges, OnInit {
       this.pageIndex = 1;
       this.serverpageIndex = 1;
       this.selectedIDs.splice(0);
-      this.selectedDatas.splice(0);
 
       this.isServerMaintainGroup = false;
       this.maintaingrouplist.forEach((item) => {
@@ -429,12 +427,9 @@ export class HostListComponent implements OnChanges, OnInit {
       this.allChecked1 = allChecked1;
       this.indeterminate1 =
         (!allChecked1 && !allUnChecked1) || (!allChecked1 && hasChecked1);
-      this.selectedDatas[this.pageIndex - 1] = [];
-      this.hostServerDataList.forEach((data) => {
-        if (data.checked) {
-          this.selectedDatas[this.pageIndex - 1].push(data);
-        }
-      });
+      this.modalList = this.hostServerDataListAll.filter(ele => {
+        return ele.checked
+      })
     } else {
       allChecked2 =
         this.serverDataListAll.length > 0 &&
@@ -446,18 +441,10 @@ export class HostListComponent implements OnChanges, OnInit {
       this.allChecked2 = allChecked2;
       this.indeterminate2 =
         (!allChecked2 && !allUnChecked2) || (!allChecked2 && hasChecked2);
-      this.selectedDatas[this.serverpageIndex - 1] = [];
-      this.serverDataList.forEach((data) => {
-        if (data.checked) {
-          this.selectedDatas[this.serverpageIndex - 1].push(data);
-        }
-      });
+      this.modalList = this.serverDataListAll.filter(ele => {
+        return ele.checked
+      })
     }
-
-    this.modalList.splice(0);
-    this.selectedDatas.forEach((arr) => {
-      this.modalList.push(...arr);
-    });
     this.selectedIDs.splice(0);
     this.modalInstanceObj = {};
     this.modalList.forEach((modal) => {
@@ -512,7 +499,6 @@ export class HostListComponent implements OnChanges, OnInit {
     this.pageIndex = 1;
     this.serverpageIndex = 1;
     this.selectedIDs.splice(0);
-    this.selectedDatas.splice(0);
     this.resetFilters();
     if (this.activehost) {
       this.getInstanceListByGroupID(83);
@@ -1150,9 +1136,7 @@ export class HostListComponent implements OnChanges, OnInit {
       dept: receiverObj["部门"],
     };
     let hosts: Array<any> = [];
-    this.selectedDatas.forEach((item) => {
-      hosts.push(...item);
-    });
+    hosts = this.modalList
     hosts = hosts.map((item: any) => {
       return {
         instanceID: item.InstanceID,
