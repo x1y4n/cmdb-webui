@@ -173,6 +173,7 @@ export class HostserverMainComponent implements OnInit {
               objType: "biz",
             },
           },
+          isLeaf: true
         },
       ],
       parent: {
