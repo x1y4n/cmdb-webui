@@ -234,10 +234,12 @@ export class HostserverMainComponent implements OnInit {
     this.nodes[0]["children"].forEach((cluster: any) => {
       if(this.nodeInfo["id"] === cluster.origin.id) {
         expandkey = cluster.parentNode.key
+        this.nodeInfo = cluster.origin
       }
       cluster.children.forEach((component: any) => {
         if(this.nodeInfo["id"] === component.origin.id) {
           expandkey = component.parentNode.key
+          this.nodeInfo = component.origin
         }
       });
     });
