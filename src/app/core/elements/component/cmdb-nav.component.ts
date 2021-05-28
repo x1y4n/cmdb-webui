@@ -55,7 +55,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     this.userName = this.CmdbService.getUserName();
     this.getIsAdmin = this.CmdbService.getIsAdmin();
     console.log("this.userNAm" + this.userName);
-
+    console.log(this.getIsAdmin)
     this.pageHeight = document.documentElement.clientHeight - 45;
 
     // 页面监听
@@ -95,10 +95,16 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
           {
             name: "资源维护",
             // icon:'fa fa-area-chart',
-            link: "hostserver-main",
+            link: "resource-c",
             show: true,
             isCollapse: true,
             children: [
+              {
+                name: "业务拓扑",
+                // icon:'fa fa-area-chart',
+                link: "hostserver-main",
+                show: true,
+              },
               {
                 name: "维护组管理",
                 // icon:'fa fa-area-chart',
@@ -117,7 +123,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             name: "资源管理",
             // icon:'fa fa-area-chart',
             link: "store-main",
-            show: this.getIsAdmin === "30",
+            show: this.isAdmin === "30",
           },
           {
             name: "模型管理",
@@ -139,13 +145,13 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             name: "维护管理",
             // icon:'fa fa-area-chart',
             link: "maintain",
-            show: this.getIsAdmin === "30",
+            show: this.isAdmin === "30",
           },
           {
             name: "消费管理",
             // icon:'fa fa-area-chart',
             link: "consume",
-            show: this.getIsAdmin === "30",
+            show: this.isAdmin === "30",
           },
         ];
         this.CmdbService.setMenu(this.tabs)
