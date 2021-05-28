@@ -93,41 +93,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             show: true,
           },
           {
-            name: "维护管理",
-            // icon:'fa fa-area-chart',
-            link: "maintain",
-            show: this.getIsAdmin === "30",
-          },
-          {
-            name: "消费管理",
-            // icon:'fa fa-area-chart',
-            link: "consume",
-            show: this.getIsAdmin === "30",
-          },
-          {
-            name: "资源管理",
-            // icon:'fa fa-area-chart',
-            link: "store-main",
-            show: true,
-          },
-          {
-            name: "模型管理",
-            // icon:'fa fa-area-chart',
-            link: "business",
-            show: this.isAdmin == "30" || this.isAdmin == "15" ? true : false,
-          },
-          {
-            name: "应用架构",
-            link: "app-arch",
-            show: true,
-          },
-          {
-            name: "报表中心",
-            link: "report-center",
-            show: true,
-          },
-          {
-            name: "基础资源维护",
+            name: "资源维护",
             // icon:'fa fa-area-chart',
             link: "hostserver-main",
             show: true,
@@ -146,6 +112,40 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 show: true,
               },
             ],
+          },
+          {
+            name: "资源管理",
+            // icon:'fa fa-area-chart',
+            link: "store-main",
+            show: this.getIsAdmin === "30",
+          },
+          {
+            name: "模型管理",
+            // icon:'fa fa-area-chart',
+            link: "business",
+            show: this.isAdmin == "30" || this.isAdmin == "15" ? true : false,
+          },
+          {
+            name: "应用架构",
+            link: "app-arch",
+            show: true,
+          },
+          {
+            name: "报表中心",
+            link: "report-center",
+            show: true,
+          },
+          {
+            name: "维护管理",
+            // icon:'fa fa-area-chart',
+            link: "maintain",
+            show: this.getIsAdmin === "30",
+          },
+          {
+            name: "消费管理",
+            // icon:'fa fa-area-chart',
+            link: "consume",
+            show: this.getIsAdmin === "30",
           },
         ];
         this.CmdbService.setMenu(this.tabs)
@@ -232,7 +232,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
 
   toggleMenuCollapse(tab: any) {
     this.tabs.forEach(ele => {
-      if(ele.name === '基础资源维护'){
+      if(ele.name === '资源维护'){
         ele.isCollapse = !ele.isCollapse
       }
     })

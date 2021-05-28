@@ -11,6 +11,7 @@
           [class]="
             index === activeGroupIndex ? 'report-list active' : 'report-list'
           "
+          [title]="reportItem.name"
           (click)="reportGroupChange(index, reportItem)"
         >
           {{ reportItem.name }}

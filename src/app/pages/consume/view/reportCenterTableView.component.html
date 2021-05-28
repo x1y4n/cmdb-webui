@@ -729,12 +729,12 @@
       <tbody style="height: 500px;overflow-y:auto;">
         <tr *ngFor="let item1 of opinionList, let ins=index">
           <td *ngFor="let item2 of opinionListkey, let ins=index" [title]="item1[item2.value]"
-            style="white-space:nowrap;height:29px;min-width: 100px;max-width: 250px;text-align: center;">
+            style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
             <span *ngIf="item2.value!='feedbackAttachmentPath' || !item1[item2.value]" href="javascript:;"
-              style="display:block;height:17px;line-height:17px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">&nbsp;{{item1[item2.value] || '--'}}</span>
+              style="display:block;height:17px;line-height:17px;">&nbsp;{{item1[item2.value] || '--'}}</span>
             <span *ngIf="item2.value=='feedbackAttachmentPath' && item1[item2.value]" (click)="getTrueImageURL(item1[item2.value])"
               href="javascript:;"
-              style="display:block;height:17px;line-height:17px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+              style="display:block;height:17px;line-height:17px;">
               &nbsp;{{item1[item2.value]}}
               <!-- &nbsp;{{item1[item2.value]&&item1[item2.value].length >0?'点击查看图片':''}} -->
             </span>
@@ -758,8 +758,8 @@
             </span>
             <span *ngIf="item1['pushState'] === null">--</span>
           </td>
-          <td>
-            <span [title]="item1['realState']" style="display: block;text-align: center;max-width:180px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+          <td style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
+            <span [title]="item1['realState']" >
               {{item1['realState'] || '--'}}
             </span>
           </td>
@@ -789,9 +789,9 @@
       <tbody style="height: 500px;overflow-y:auto;">
         <tr *ngFor="let item1 of errorList, let ins=index">
           <td *ngFor="let item2 of errorListkey"
-            style="white-space:nowrap;height:29px;min-width: 100px;max-width: 250px;text-align: center;">
+            style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
             <span  (click)="getTrueImageURL(item1[item2.value])" [title]="item1[item2.value]"
-              style="display:block;height:17px;line-height:17px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+              style="display:block;height:17px;line-height:17px;">
                 &nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value] ? item1[item2.value] : '--')}}
             </span>
           </td>
@@ -814,8 +814,8 @@
             </span>
             <span *ngIf="item1['pushState'] === null">--</span>
           </td>
-          <td>
-            <span [title]="item1['realState']" style="display: block;text-align: center;max-width:180px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+          <td style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
+            <span [title]="item1['realState']" >
               {{item1['realState'] || '--'}}
             </span>
           </td>

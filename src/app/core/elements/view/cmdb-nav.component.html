@@ -44,7 +44,7 @@
         style=" margin-bottom: -5px;">
         <a *ngIf="tab.children" [routerLink]="tab.link" class="nav-toggle" style="border:none;position:relative">
           <div class="smalller-font" style="color: white" [ngSwitch]="tab.name">
-            <img class=" icon-18 " *ngSwitchCase="'基础资源维护'" src="../../../../../src/assets/img/lm/resourcemaintain.png">
+            <img class=" icon-18 " *ngSwitchCase="'资源维护'" src="../../../../../src/assets/img/lm/resourcemaintain.png">
             <span *ngIf='showSpan'>{{tab.name}}</span>
           </div>
           <i [class]="tab.isCollapse ? 'anticon anticon-down menu-toggle-icon' : 'anticon anticon-up menu-toggle-icon'"

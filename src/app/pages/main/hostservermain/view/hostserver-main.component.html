@@ -55,7 +55,7 @@
                 (mouseover)="showAddButton(true, node)"
                 (mouseleave)="showAddButton(false, node)"
               >
-              <img
+              <!-- <img
                 *ngIf="node.origin.objType === 'cluster'"
                 style="width: 18px"
                 src="../../../../../assets/img/topo-cluster.png"
@@ -66,7 +66,15 @@
                 style="width: 18px"
                 src="../../../../../assets/img/topo-component.png"
                 alt=""
-              />
+              /> -->
+              <i
+                *ngIf="node.origin.objType === 'cluster'"
+                class="topo-node-icon"
+              >模</i>
+              <i
+                *ngIf="node.origin.objType === 'component'"
+                class="topo-node-icon"
+              >组</i>
                 <span
                   [class]="node.isMatched ? 'node-title high-light' : 'node-title'"
                   [title]="node.origin.title"
@@ -87,7 +95,7 @@
                   >
                     新建
                   </button>
-                  <span>{{ node.origin.number }}</span>
+                  <!-- <span>{{ node.origin.number }}</span> -->
                 </span>
               </span>
             </ng-template>

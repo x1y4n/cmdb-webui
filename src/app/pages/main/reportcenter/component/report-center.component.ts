@@ -22,6 +22,8 @@ export class ReportCenterComponent implements OnInit {
     { name: "服务器主机统计(全部)", type: "serverHostAll" },
     { name: "服务器主机统计(各行政组)", type: "serverHostGroup" },
     { name: "服务器主机统计", type: "serverHostUser" },
+    { name: "错误反馈列表", type: "errorList" },
+    { name: "意见反馈列表", type: "opinionList" },
     { name: "综合查询", type: "comprehensiveSerach" },
     { name: "数据审计", type: "repeatHost" },
     { name: "设备出入库", type: "Device_in_and_out" },
@@ -29,12 +31,12 @@ export class ReportCenterComponent implements OnInit {
     { name: "登录查询", type: "loginSearch" },
     { name: "认领率", type: "claimRate" },
     { name: "待下架主机清单", type: "removedMachine" },
-    { name: "意见反馈列表", type: "opinionList" },
-    { name: "错误反馈列表", type: "errorList" },
   ];
   adminData: Array<any> = [
     { name: "服务器主机统计(全部)", type: "serverHostAll" },
     { name: "服务器主机统计(各行政组)", type: "serverHostGroup" },
+    { name: "错误反馈列表", type: "errorList" },
+    { name: "意见反馈列表", type: "opinionList" },
     { name: "综合查询", type: "comprehensiveSerach" },
     { name: "数据审计", type: "repeatHost" },
     { name: "设备出入库", type: "Device_in_and_out" },
@@ -42,8 +44,6 @@ export class ReportCenterComponent implements OnInit {
     { name: "登录查询", type: "loginSearch" },
     { name: "认领率", type: "claimRate" },
     { name: "待下架主机清单", type: "removedMachine" },
-    { name: "意见反馈列表", type: "opinionList" },
-    { name: "错误反馈列表", type: "errorList" },
   ];
   leaderData: Array<any> = [
     { name: "服务器主机统计(全部)", type: "serverHostAll" },
@@ -132,6 +132,7 @@ export class ReportCenterComponent implements OnInit {
   reportGroupChange(index: number, data: any) {
     this.activeGroupIndex = index;
     this.reportType = data.type;
+    console.log(this.reportDetail, this.reportType)
     if (
       data.type === "serverHostAll" ||
       data.type === "serverHostGroup" ||
@@ -139,7 +140,10 @@ export class ReportCenterComponent implements OnInit {
     ) {
       this.reportDetail = "";
     } else {
-      this.reportDetail = "reportDetail";
+      this.reportDetail = "";
+      setTimeout(() => {
+        this.reportDetail = "reportDetail";
+      }, 2);
     }
     if (data.type === "serverHostAll")
       setTimeout(() => {
