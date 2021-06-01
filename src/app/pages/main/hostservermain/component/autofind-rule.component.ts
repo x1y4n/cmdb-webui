@@ -60,7 +60,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     "进程参数",
     "端口",
     "安装路径",
-    "可执行文件名",
+    "可执行程序名称",
   ];
   comparatorList: Array<any> = ["等于", "包含"];
   @Input() nodeInfo: Object = {};
