@@ -61,6 +61,7 @@
         <tr>
           <th
             nzShowCheckbox
+            nzWidth="50px"
             [(nzChecked)]="allChecked"
             [nzIndeterminate]="indeterminate"
             (nzCheckedChange)="checkAll($event)"
@@ -68,7 +69,7 @@
           <th nzShowExpand nzWidth="50px"></th>
           <th nzWidth="300px" nzShowSort nzSortKey="name" id="">规则名称</th>
           <th nzWidth="300px" nzSortKey="comments" id="">备注</th>
-          <th nzSortKey="componentName" id="">关联组件</th>
+          <th nzWidth="200px" nzSortKey="componentName" id="">关联组件</th>
           <th nzWidth="145px" nzSortKey="" id="" style="text-align: center">
             操作
           </th>
@@ -78,22 +79,23 @@
         <ng-template ngFor let-data [ngForOf]="nzTable.data">
           <tr>
             <td
+              nzWidth="50px"
               nzShowCheckbox
               [(nzChecked)]="data.checked"
               [nzDisabled]="data.disabled"
               (nzCheckedChange)="refreshStatus($event)"
             ></td>
-            <td nzShowExpand [(nzExpand)]="data.expand"></td>
-            <td [title]="data.name" style="text-align: left">
+            <td nzShowExpand nzWidth="50px" [(nzExpand)]="data.expand"></td>
+            <td nzWidth="300px" [title]="data.name" style="text-align: left">
               {{ data.name }}
             </td>
-            <td [title]="data.comments" style="text-align: left">
+            <td nzWidth="300px" [title]="data.comments" style="text-align: left">
               {{ data.comments }}
             </td>
-            <td [title]="data.componentName" style="text-align: left">
+            <td nzWidth="200px" [title]="data.componentName" style="text-align: left">
               {{ data.componentName }}
             </td>
-            <td style="text-align: center">
+            <td nzWidth="145px" style="text-align: center">
               <a (click)="editRule(data)">编辑</a>
               <a (click)="cloneRule(data)">克隆</a>
               <nz-popconfirm
@@ -115,8 +117,8 @@
               >
                 <thead>
                   <tr>
-                    <th nzWidth="300px">特征字段</th>
-                    <th nzWidth="300px">特征值</th>
+                    <th>特征字段</th>
+                    <th>特征值</th>
                     <th>比较器</th>
                   </tr>
                 </thead>
@@ -267,17 +269,19 @@
             <thead>
               <tr>
                 <th nzWidth="200px">特征字段</th>
+                <th nzWidth="200px">比较器</th>
                 <th nzWidth="200px">
                   <i class="icon-required">*</i>
                   特征值</th>
-                <th nzWidth="200px">比较器</th>
                 <th nzWidth="200px">操作</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let data of editRowTable.data; let index = index">
-                <td>
+                <td style="text-align: left;">
+                  <span *ngIf="index == 0">{{data.characteristicKey}}</span>
                   <nz-select
+                  *ngIf="index != 0"
                     style="width: 100%"
                     nzPlaceHolder="请选择特征字段"
                     [(ngModel)]="data.characteristicKey"
@@ -288,13 +292,6 @@
                       [nzValue]="option"
                     ></nz-option>
                   </nz-select>
-                </td>
-                <td>
-                  <input
-                    nz-input
-                    placeholder="请输入特征值"
-                    [(ngModel)]="data.characteristicValue"
-                  />
                 </td>
                 <td>
                   <nz-select
@@ -308,6 +305,13 @@
                       [nzValue]="option"
                     ></nz-option>
                   </nz-select>
+                </td>
+                <td>
+                  <input
+                    nz-input
+                    placeholder="请输入特征值"
+                    [(ngModel)]="data.characteristicValue"
+                  />
                 </td>
                 <td>
                   <button nz-button nzSize="small" (click)="addRow(data)">
