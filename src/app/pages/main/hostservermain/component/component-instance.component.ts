@@ -59,6 +59,7 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
       this.nodeInfo["id"]
     ) {
       this.keyword = ''
+      this.pageIndex = 1
       this.getInsByComponentID();
     }
   }

@@ -56,13 +56,12 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   indeterminate = false;
   ruleCharacteristicList: Array<any> = [];
   characteristicKeyList: Array<any> = [
-    "进程名称",
     "进程参数",
     "端口",
     "安装路径",
     "可执行程序名称",
   ];
-  comparatorList: Array<any> = ["等于", "包含"];
+  comparatorList: Array<any> = ["包含"];
   @Input() nodeInfo: Object = {};
   @Input() dispatchBizList: any = [];
   dispatchBizNodes: any = [];
@@ -93,8 +92,9 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       nodeInfoChange &&
       this.nodeInfo["objType"] === "component" &&
       this.nodeInfo["id"]
-    ) {
+      ) {
       this.keyword = "";
+      this.pageIndex = 1
       this.getFindRuleByComponentID();
     }
     if (dispatchBizListChange) {
@@ -206,7 +206,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     this.operationType = 1;
     this.ruleCharacteristicList = [
       {
-        characteristicKey: this.characteristicKeyList[0],
+        characteristicKey: '进程名称',
         characteristicValue: "",
         comparator: this.comparatorList[0],
       },
@@ -301,7 +301,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
           "text-align: left;font-size: 18px;font-weight: 600",
         ],
         content: $(`#drawer`),
-        area: ["650px", this.pageHeight + "px"],
+        area: ["900px", this.pageHeight + "px"],
         shade: 0,
         maxmin: false,
         moveOut: true,
