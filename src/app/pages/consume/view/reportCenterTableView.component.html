@@ -718,23 +718,24 @@
     <table *ngIf="opinionListkey.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
-          <th style="min-width: 100px;text-align: center;" *ngFor="let item of opinionListkey, let ins=index">
+          <th style="text-align: center;" [style.minWidth.px]="item.label==='反馈内容'?'300': '160'"
+           *ngFor="let item of opinionListkey, let ins=index">
             {{item.label}}</th>
-          <th>是否有效</th>
-          <th>是否已处理</th>
-          <th>是否推送成功</th>
-          <th>实际情况</th>
+          <th style="min-width: 100px;">是否有效</th>
+          <th style="min-width: 100px;">是否已处理</th>
+          <th style="min-width: 100px;">是否推送成功</th>
+          <th style="min-width: 300px">实际情况</th>
         </tr>
       </thead>
       <tbody style="height: 500px;overflow-y:auto;">
         <tr *ngFor="let item1 of opinionList, let ins=index">
           <td *ngFor="let item2 of opinionListkey, let ins=index" [title]="item1[item2.value]"
-            style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
-            <span *ngIf="item2.value!='feedbackAttachmentPath'" href="javascript:;"
-              style="display:block;height:17px;line-height:17px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">&nbsp;{{item1[item2.value]}}</span>
-            <span *ngIf="item2.value=='feedbackAttachmentPath'" (click)="getTrueImageURL(item1[item2.value])"
+          style="text-align: center;max-width: 250px">
+            <span *ngIf="item2.value!='feedbackAttachmentPath' || !item1[item2.value]" href="javascript:;"
+              style="display:block;text-align: center;word-wrap: break-word;">&nbsp;{{item1[item2.value] || '--'}}</span>
+            <span *ngIf="item2.value=='feedbackAttachmentPath' && item1[item2.value]" (click)="getTrueImageURL(item1[item2.value])"
               href="javascript:;"
-              style="display:block;height:17px;line-height:17px">
+              style="display:block;text-align: center;word-wrap: break-word;">
               &nbsp;{{item1[item2.value]}}
               <!-- &nbsp;{{item1[item2.value]&&item1[item2.value].length >0?'点击查看图片':''}} -->
             </span>
@@ -756,9 +757,10 @@
             <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === false">
               <button nz-button nzType="default" nzSize="small" (click)="changeUsageResend(ins)">重发</button>
             </span>
+            <span *ngIf="item1['pushState'] === null">--</span>
           </td>
-          <td>
-            <span [title]="item1['realState']" style="display: block;text-align: center;max-width:180px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+          <td  style="text-align: center;max-width: 300px">
+            <span [title]="item1['realState']" >
               {{item1['realState'] || '--'}}
             </span>
           </td>
@@ -777,20 +779,21 @@
     <table *ngIf="errorListkey.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
-          <th style="min-width: 100px;text-align: center;" *ngFor="let item of errorListkey, let ins=index">
+          <th style="text-align: center;" 
+          [style.minWidth.px]="item.label==='名称'?'300': item.label==='属性错误'||item.label==='关系错误' ? '80' : '160'"
+          *ngFor="let item of errorListkey, let ins=index">
             {{item.label}}</th>
-          <th>是否有效</th>
-          <th>是否已处理</th>
-          <th>是否推送成功</th>
-          <th>实际情况</th>
+          <th style="min-width: 100px;">是否有效</th>
+          <th style="min-width: 100px;">是否已处理</th>
+          <th style="min-width: 100px;">是否推送成功</th>
+          <th style="min-width: 260px">实际情况</th>
         </tr>
       </thead>
       <tbody style="height: 500px;overflow-y:auto;">
         <tr *ngFor="let item1 of errorList, let ins=index">
-          <td *ngFor="let item2 of errorListkey"
-            style="white-space:nowrap;height:29px;min-width: 100px;max-width: 250px;text-align: center;">
+          <td *ngFor="let item2 of errorListkey"  style="text-align: center;max-width: 250px">
             <span  (click)="getTrueImageURL(item1[item2.value])" [title]="item1[item2.value]"
-              style="display:block;height:17px;line-height:17px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+            style="display:block;text-align: center;word-wrap: break-word;">
                 &nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value] ? item1[item2.value] : '--')}}
             </span>
           </td>
@@ -811,9 +814,10 @@
             <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === false">
               <button nz-button nzType="default" nzSize="small" (click)="changeResend(ins)">重发</button>
             </span>
+            <span *ngIf="item1['pushState'] === null">--</span>
           </td>
-          <td>
-            <span [title]="item1['realState']" style="display: block;text-align: center;max-width:180px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+          <td style="min-width: 100px;text-align: center;">
+            <span [title]="item1['realState']"  style="display:block;text-align: center;word-wrap: break-word;">
               {{item1['realState'] || '--'}}
             </span>
           </td>

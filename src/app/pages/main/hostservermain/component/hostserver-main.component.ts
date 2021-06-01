@@ -1,16 +1,18 @@
-import { Component, OnInit, EventEmitter } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
-import { CmdbService } from '../../../../core/service/cmdb-service.service';
+import { Component, OnInit } from "@angular/core";
+import { Observable } from "rxjs/Observable";
+import { registerLocaleData } from "@angular/common";
+import zh from "@angular/common/locales/zh";
+import { CmdbService } from "../../../../core/service/cmdb-service.service";
+import { NzFormatEmitEvent, NzTreeNode } from "ng-zorro-antd";
+import { UUID } from "angular2-uuid";
+import { Observer } from "rxjs/Observer";
 import {
   FormBuilder,
+  FormControl,
   FormGroup,
-  FormControl
-} from '@angular/forms'
-import { registerLocaleData } from '@angular/common';
-import zh from '@angular/common/locales/zh';
-import { indexOf, values } from 'lodash';
-import { fa_IR } from 'ng-zorro-antd';
-import { async } from '@angular/core/testing';
+  ValidationErrors,
+  Validators,
+} from "@angular/forms";
 registerLocaleData(zh);
 declare var $: any;
 declare var config: any;
@@ -18,485 +20,296 @@ declare var toastr: any;
 declare var layer: any;
 
 @Component({
-
-  selector: 'hostserver-main',
-  templateUrl: './../view/hostserver-main.component.html',
-  styleUrls: ['./base-style.css', './style.css']
+  selector: "hostserver-main",
+  templateUrl: "./../view/hostserver-main.component.html",
+  styleUrls: ["./base-style.css", "./style.css"],
 })
-
 export class HostserverMainComponent implements OnInit {
-  pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50]
+  constructor(private CmdbService: CmdbService, private fb: FormBuilder) {
+    this.validateForm = this.fb.group({
+      name: ["", [Validators.required], [this.nameValidator]],
+      type: [null],
+      description: [""],
+    });
+  }
   maintaingrouplist: Array<any> = [];
-  maintainGroupID: Number = 0;
-  activehost: Boolean = true;
-  hostServerKeyword: String = '';
-  pageIndex: number = 1;
-  pageSize: number = 15;
-  total: Number = 0;
-  serverpageIndex: number = 1;
-  serverpageSize: number = 15;
-  servertotal: Number = 0;
-  hostServerDataListAll: Array<any> = [];
-  hostServerDataList: Array<any> = [];
-  serverDataListAll: Array<any> = [];
-  serverDataList: Array<any> = [];
-  loading: Boolean = false;
-  serverloading: Boolean = false
-  orderBy: String = '';
-  order: String = '';
-  serverorderBy: String = '';
-  serverorder: String = '';
-  filterGender: Array<any> = [
-    { text: 'male', value: 'male' },
-    { text: 'female', value: 'female' }
-  ];
-  searchGenderList: Array<any> = [];
+  maintainGroupID: number = 0;
+  groupName: string = "";
+  nzSelectedIndex: number = 0;
+  nodeInfo: Object = {}; // 当前选中的节点
 
-  allChecked1 = false;
-  indeterminate1 = false;
-  allChecked2 = false;
-  indeterminate2 = false;
-  advancedSearch: Object = {};
-  isBatchEdit: Boolean = false
+  currentAddNode: Object = {}; // 当前新建的节点
 
-  // 服务器详情
-  modalList: Array<any> = [];
-  modalInstanceObj: Object = {};
-  wait: any;
-  title: string = '';
-  newModInsFlag: Number = 1;
+  keyword: string = "";
+  expandKeys: Array<any> = [];
+  checkedKeys: Array<any> = [];
+  selectedKeys: Array<any> = [];
+  nodes: any = [];
 
-  modifiedloading: Boolean = false
-  // 基础属性
-  hasAutoFindHostField: Boolean = false
-  isEditAttrInfo: Boolean = false
+  topoList: any = {};
 
-  validateFormServer: FormGroup;
-  controlArrayServer: any = [
-    { name: '时间范围', key: 'dateTime' },
-    { name: '用户', key: 'username', lists: [] },
-    {
-      name: '类型', key: 'typeValue',
-      lists: [{ label: '新增', value: '新增' }, { label: '修改', value: '修改' }, { label: '删除', value: '删除' }]
-    },
-  ];
-  // 变更
-  username: String = '';
-  typeValue: String = '';
-  startTime: string = '';
-  endTime: string = '';
-  modifiedListAll: Array<any> = [];
-  modifiedList: Array<any> = [];
-  modifiedtotal: number = 0
-  modifiedpageSize: number = 10
-  modifiedpageIndex: number = 1
-  ModuleInstanceID: Number = 0
-  selectedIDs: Array<any> = []
-  selectedDatas: Array<any> = []
-  serverColumn: Array<any> = []
-  hostIDs: Array<any> = []  // 非自动发现主机
-
-  removeHostOrServer: Boolean = false
-  hostserverTitle: String = ''
-  removerUserList: Array<any> = []
-  removerUserListAll: Array<any> = []
-  removerUserId: number = 0
-  layerIndex: number = -1
-  // exportLoading: Boolean = false
-  exportLoading: number = 0;
-  // exlName: string
-  checkRela: any = [];  // 导出时多选关系
-  // 导出时关系多选
-  allRelaChecked = false;
-  RelaIndeterminate = false;
-  // CI搜索框
-  relationshipModuleList: any = [];
-  relashipModuleList: any = {}
-  relationshipModule: string = "999999"
-  ralationshipID: string = ''
-  relationID: EventEmitter<any> = new EventEmitter<any>()
-
-  // 主机筛选字段
-  filtersOfStatus: Array<any> = []
-  filtersOfVirtualMachine: Array<any> = [
-    { text: '是', value: '是' },
-    { text: '否', value: '否' },
-  ]
-  filtersOfDeployEnv: Array<any> = []
-  filterObject: Object = {
-    status: "'运行中'",
-    isVirtual: '',
-    depEnvironment: ''
-  }
-  statusSelect: Array<any> = [['运行中'], [], []]
-  filterDropdownVisible: Array<any> = [false, false, false]
-  hostFieldWithNotAutofind: Array<any> = []  // 主机非自动发现属性
-  //所有下拉菜单数据数组 最终数据
-  allOptionData: any = {}
-  //CI编辑模型
-  editModuleIns: Object = {}
-  //CI下拉菜单最终数据
-  selOptions: any = {}
-  //CI引用数据
-  insRefData: any = {}
-  //CI引用的最终数据
-  selRef: any = {}
-  testDate: Array<any> = []
-  //模型数据
-  data: Array<any> = [{
-    "attributesGroupID": 0,
-    "attributesGroupName": '',
-    "attributesID": 0,
-    "attributesName": '',
-    "attributesType": '',
-    "createTime": 0,
-    "createUser": '',
-    "instanceColumnName": '',
-    "isCode": false,
-    "isRequired": false,
-    "islabel": false,
-    "issable": true,
-    "length": '',
-    "level": '',
-    "moduleID": ''
-  }]
-  attrData: Array<any>
-  isServerMaintainGroup = false
-  // hostAttrData: Array<any> = ["状态", "是否为虚拟机", "所属应用系统", "是否开启超线程", "部署环境", "运维负责人", "操作系统类型", "操作系统版本", "操作系统位数", "CPU", "物理CPU个数", "总逻辑CPU核心数", "内存(GB)", "本地磁盘(GB)", "本地磁盘详细信息", "功能类型", "功能描述", "主机序列号", "计算机名称", "审计负责人", "审计状态", "最后审计时间", "维护公有云内容", "节点编号", "信息状态"]
-  hostAttrData: Array<any> = [{ attributesName: "状态" }, { attributesName: "是否为虚拟机" }, { attributesName: "所属应用系统" },
-  { attributesName: "是否开启超线程" }, { attributesName: "部署环境" }, { attributesName: "运维负责人" }, { attributesName: "操作系统类型" },
-  { attributesName: "操作系统版本" }, { attributesName: "操作系统位数" }, { attributesName: "物理CPU个数" }, { attributesName: "CPU" },
-  { attributesName: "总逻辑CPU核心数" }, { attributesName: "内存(GB)" }, { attributesName: "本地磁盘(GB)" }, { attributesName: "本地磁盘详细信息" },
-  { attributesName: "功能类型" }, { attributesName: "功能描述" }, { attributesName: "主机序列号" }, { attributesName: "计算机名称" },
-  { attributesName: "审计负责人" }, { attributesName: "审计状态" }, { attributesName: "最后审计时间" }, { attributesName: "维护公有云内容" },
-  { attributesName: "节点编号" }, { attributesName: "信息状态" }]
-  pageTotal: Number = 0
-
-  constructor(private fb: FormBuilder, private CmdbService: CmdbService) {
-  }
+  dispatchBizList: any = []; // 业务组件信息
+  unDispatchList: any = [];
+  treeLoading: boolean = false;
   //页面的高度自适应
-  pageHeight: number
-  pageWeight: Number
+  pageHeight: number;
+  pageWeight: Number;
+
   ngOnInit() {
     // 获取维护组数据
-    this.pageHeight = document.documentElement.clientHeight - 110
-    this.pageWeight = document.documentElement.clientWidth - 226
-    Observable.fromEvent(window, 'resize')
+    this.pageHeight = document.documentElement.clientHeight - 110;
+    this.pageWeight = document.documentElement.clientWidth - 226;
+    Observable.fromEvent(window, "resize")
       .debounceTime(100) // 以免频繁处理
       .subscribe((event) => {
         // 这里处理页面变化时的操作
-        this.pageHeight = document.documentElement.clientHeight - 110
-        this.pageWeight = document.documentElement.clientWidth - 226
+        this.pageHeight = document.documentElement.clientHeight - 110;
+        this.pageWeight = document.documentElement.clientWidth - 226;
       });
-    // 获取主机表头筛选字段(状态、是否为虚拟机)
-    // this.getAttributesOption(2553)
-    this.getAttributesOption(2630)
-    this.validateFormServer = this.fb.group({});
-    for (let i of this.controlArrayServer) {
-      this.validateFormServer.addControl(i.key, new FormControl());
-    }
-    // this.getWarehouseHost()
-    this.getMaintainGroupByUser()
-    this.serverColumn = ['健康状态', '标签名称', '品牌', '型号', '产品序列号', '机柜编号',
-      '所在机柜内部坐标', 'U数', '带外IP', '入库日期', '签收人', 'MA到期时间', '电源类型', '电源功率',
-      '电源数量', '采购申请人', '采购项目', '采购原因', '合同号或采购流水号', '购买日期', '价格', '供应商', '服务商', '送货人',
-      '入库人', '库存位置', '入库变更单号', '资产归属', '资产负责人', '资产编码', '财务编码', '财务条形码', '报废日期', '设备领用人',
-      '出库日期', '出库变更单号', '用途描述', '开启超线程', '位置状态', '设备级别', '下架变更单号', '下架原因', '审计负责人', '审计状态',
-      '最后审计时间']
-    this.getAllUser('')
-    // 获取当前维护组下相关属性信息
-    this.getWarehouseInstanceAttributes()
+    this.getMaintainGroupByUser();
+    // 获取模块或组件的type列表
+    this.getTypeList("cluster");
+    this.getTypeList("component");
   }
-
   /**
    * 获取当前用户的维护组
    */
   getMaintainGroupByUser() {
-    let url = 'maintainGroupMember/getMaintainGroupByUser.do'
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
+    let url = "maintainGroupMember/getMaintainGroupByUser.do";
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
         if (!data.data || data.data.length === 0) {
-          let userName = this.CmdbService.getUserName()
-          toastr['warning'](`${userName}名下在CMDB中未找到任何维护组，如需维护主机服务器信息，请联系CMDB管理员创建维护组`)
+          let userName = this.CmdbService.getUserName();
+          toastr["warning"](
+            `${userName}名下在CMDB中未找到任何维护组，如需维护主机服务器信息，请联系CMDB管理员创建维护组`
+          );
         }
-        this.maintaingrouplist = data.data
+        this.maintaingrouplist = data.data;
         if (data.data.length > 0) {
-          this.maintainGroupID = data.data[0].maintainGroupID
-          data.data[0].groupName === '服务器维护组' ? this.getInstanceListByGroupID(82) : this.getInstanceListByGroupID(83, true)
+          this.maintainGroupID = data.data[0].maintainGroupID;
+          this.groupName = data.data[0].groupName;
+          this.getBusinessTopoBySystemID();
+          this.isServerMaintainGroup = false;
+          this.maintaingrouplist.forEach((item) => {
+            if (item.maintainGroupID === this.maintainGroupID)
+              this.isServerMaintainGroup = item.groupName === "服务器维护组";
+          });
         }
       }
-    })
-  }
-  toggleMenu(val: Boolean) {
-    this.activehost = val
-    this.initData()
-    this.searchData(true)
-  }
-  clearKeyword() {
-    this.hostServerKeyword = ''
-  }
-  hostServerSearch() {
-    this.pageIndex = 0
-    this.serverpageIndex = 0
-    this.getInstanceListByGroupID(this.activehost ? 83 : 82)
-  }
-
-  hostSort(sort: { key: string, value: string }): void {
-    this.orderBy = sort.value ? sort.key : '';
-    this.order = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : '';
-    this.getInstanceListByGroupID(83)
-  }
-  serversort(sort: { key: string, value: string }): void {
-    this.serverorderBy = sort.value ? sort.key : '';
-    this.serverorder = sort.value === "descend" ? "desc" : sort.value === 'ascend' ? 'asc' : '';
-    this.getInstanceListByGroupID(82)
-  }
-  searchData(reset: boolean = false): void {
-    if (reset) {
-      this.pageIndex = 1;
-      this.serverpageIndex = 1;
-    }
-    if (this.activehost) {
-      this.hostServerDataList = this.hostServerDataListAll.slice(this.pageSize * (this.pageIndex - 1), this.pageSize * this.pageIndex)
-    } else {
-      this.serverDataList = this.serverDataListAll.slice(this.serverpageSize * (this.serverpageIndex - 1), this.serverpageSize * this.serverpageIndex)
-    }
-    this.refreshStatus()
-  }
-
-  updateFilter(value: string[]): void {
-    this.searchGenderList = value;
-    this.searchData(true);
-  }
-  changeDrownStatus(val: number) {
-    this.filterDropdownVisible[val] = !this.filterDropdownVisible[val]
-    if (!this.filterDropdownVisible[val]) this.getInstanceListByGroupID(83)
-  }
-
-  filterChange(select: Array<any>, searchAddress: any, val: number) {
-    this.filterDropdownVisible[val] = false
-    let arr: Array<any> = []
-    select.forEach(ele => {
-      arr.push("\'" + ele + "\'")
     });
-    this.filterObject[searchAddress] = arr.join(',')
-    this.getInstanceListByGroupID(83)
   }
-  // 自定义筛选功能
-  filterStatusChange(select: any, val: number) {
-    this.statusSelect[val] = select
-  }
-  resetStatus(column: string, val: number, groupChange?: Boolean) {
-    this.statusSelect[val] = []
-    let filters: Array<any>
-    if (val === 0) {
-      filters = [...this.filtersOfStatus]
-      filters.forEach(ele => {
-        ele.byDefault = false
-      })
-      this.filtersOfStatus = JSON.parse(JSON.stringify(filters))
-    } else if (val === 1) {
-      filters = [...this.filtersOfVirtualMachine]
-      filters.forEach(ele => {
-        ele.byDefault = false
-      })
-      this.filtersOfVirtualMachine = JSON.parse(JSON.stringify(filters))
-    } else if (val === 2) {
-      filters = [...this.filtersOfDeployEnv]
-      filters.forEach(ele => {
-        ele.byDefault = false
-      })
-      this.filtersOfDeployEnv = JSON.parse(JSON.stringify(filters))
-    }
-    if (!groupChange) this.filterChange(this.statusSelect[val], column, val)
-  }
-  checkAll(value: boolean): void {
-    if (this.activehost) {
-      this.hostServerDataList.forEach(data => data.checked = value);
-    } else {
-      this.serverDataList.forEach(data => data.checked = value);
-    }
-    this.refreshStatus();
-  }
-  refreshStatus(): void {
-    let allChecked1 = false
-    let allUnChecked1 = false
-    let hasChecked1 = false
-    let allChecked2 = false
-    let allUnChecked2 = false
-    let hasChecked2 = false
-    if (this.activehost) {
-      allChecked1 = this.hostServerDataListAll.length > 0 && this.hostServerDataList.every(value => value.checked === true);
-      allUnChecked1 = this.hostServerDataList.every(value => !value.checked);
-      hasChecked1 = this.hostServerDataListAll.some(value => value.checked === true)
-      this.allChecked1 = allChecked1;
-      this.indeterminate1 = (!allChecked1) && (!allUnChecked1) || (!allChecked1) && hasChecked1
-      this.selectedDatas[this.pageIndex - 1] = []
-      this.hostServerDataList.forEach(data => {
-        if (data.checked) {
-          this.selectedDatas[this.pageIndex - 1].push(data)
-        }
-      });
-    } else {
-      allChecked2 = this.serverDataListAll.length > 0 && this.serverDataList.every(value => value.checked === true);
-      allUnChecked2 = this.serverDataList.every(value => !value.checked);
-      hasChecked2 = this.serverDataListAll.some(value => value.checked === true)
-      this.allChecked2 = allChecked2;
-      this.indeterminate2 = (!allChecked2) && (!allUnChecked2) || (!allChecked2) && hasChecked2
-      this.selectedDatas[this.serverpageIndex - 1] = []
-      this.serverDataList.forEach(data => {
-        if (data.checked) {
-          this.selectedDatas[this.serverpageIndex - 1].push(data)
-        }
-      });
-    }
-   
-    this.modalList.splice(0)
-    this.selectedDatas.forEach(arr => {
-      this.modalList.push(...arr)
-    })
-    this.selectedIDs.splice(0)
-    this.modalInstanceObj = {}
-    this.modalList.forEach(modal => {
-      this.selectedIDs.push(modal['ModuleInstanceID'])
-      modal['editModuleIns'] = {}
-      for (let par of this.attrData) {
-        if (par.attributesType == 'REFERENCE' && this.disabledModifyAttr.indexOf(par['attributesName']) === -1) {
-          const moduleIns = this.insRefData[par.instanceColumnName].find((itemd: any) => {
-            return modal[par.attributesName] === itemd.Name
-          })
-          modal.editModuleIns[par.attributesName] = moduleIns ? moduleIns.ID : ''
-        } else {
-          modal.editModuleIns[par.attributesName] = modal[par.attributesName]
-        }
-      }
-      this.modalInstanceObj[modal.ModuleInstanceID] = JSON.parse(JSON.stringify(modal))
-    })
-  }
+  isServerMaintainGroup: Boolean = false;
+
+  /**
+   * 切换维护组
+   */
   maintainGroupChange() {
-    this.hostServerKeyword = '';
-    this.allChecked1 = false;
-    this.indeterminate1 = false;
-    this.allChecked2 = false;
-    this.indeterminate2 = false
-    this.pageIndex = 1;
-    this.serverpageIndex = 1;
-    this.selectedIDs.splice(0)
-    this.selectedDatas.splice(0)
-
-    this.isServerMaintainGroup = false
-    this.maintaingrouplist.forEach(item => {
-      if (item.maintainGroupID === this.maintainGroupID) this.isServerMaintainGroup = item.groupName === '服务器维护组'
-    })
-    this.activehost = !this.isServerMaintainGroup
-
-    this.resetFilters()
-    this.activehost ? this.getInstanceListByGroupID(83, true) : this.getInstanceListByGroupID(82)
-    this.getWarehouseInstanceAttributes()
+    const currentgroup =
+      this.maintaingrouplist.find((ele) => {
+        return ele.maintainGroupID === this.maintainGroupID;
+      }) || {};
+    this.isServerMaintainGroup = currentgroup.groupName === "服务器维护组";
+    this.nodeInfo = {};
+    this.groupName = currentgroup.groupName;
+    this.keyword = "";
+    this.getBusinessTopoBySystemID();
   }
-  // 重置筛选数据
-  resetFilters() {
-    this.resetStatus('isVirtual', 1, true)
-    this.resetStatus('depEnvironment', 2, true)
-    this.statusSelect[0] = ['运行中']
-    this.filterObject = {
-      status: "'运行中'",
-      isVirtual: '',
-      depEnvironment: ''
-    }
-    let filters: Array<any>
-    filters = [...this.filtersOfStatus]
-    filters.forEach(ele => {
-      ele.byDefault = ele.value === '运行中'
-    })
-    this.filtersOfStatus = JSON.parse(JSON.stringify(filters))
-  }
-  initData() {
-    this.hostServerKeyword = '';
-    this.allChecked1 = false;
-    this.indeterminate1 = false;
-    this.allChecked2 = false;
-    this.indeterminate2 = false
-    this.pageIndex = 1;
-    this.serverpageIndex = 1;
-    this.selectedIDs.splice(0)
-    this.selectedDatas.splice(0)
-    // this.filterObject = {
-    //   status: "'运行中'",
-    //   isVirtual: '',
-    //   depEnvironment: ''
-    // }
-    this.resetFilters()
-    if (this.activehost) {
-      this.getInstanceListByGroupID(83)
-    } else {
-      this.getInstanceListByGroupID(82)
-    }
+  nzSelectedIndexChange(index: number) {
+    this.nzSelectedIndex = index;
   }
   /**
-   * 根据模型id与维护组id获取实例
+   * 获取当前系统的拓扑树结构
    */
-  getInstanceListByGroupID(moduleID: number, resetStatus?: Boolean) {
-    // let regex = "((25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))\\.){3}(25[0-5]|2[0-4]\\d|((1\\d{2})|([1-9]?\\d)))"
-    let url = ''
-    this.modalInstanceObj = {}
-    this.isBatchEdit = false
-    this.modifiedList
-    if (moduleID === 83) {
-      url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
-        + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.order}&orderBy=${this.orderBy}`
-        + `&keyword=${this.hostServerKeyword}&advancedSearch=${JSON.stringify(this.advancedSearch)}`
-        + `&status=${this.filterObject['status']}&isVirtual=${this.filterObject['isVirtual']}&depEnvironment=${this.filterObject['depEnvironment']}`
-      this.loading = true;
-    } else {
-      url = `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}`
-        + `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=${this.serverorder}&orderBy=${this.serverorderBy}`
-        + `&keyword=${this.hostServerKeyword}&advancedSearch=${JSON.stringify(this.advancedSearch)}`
-        + ``
-      this.serverloading = true
-    }
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        this.pageTotal = data.data.resultCount
-        if (moduleID === 83) {
-          this.hostServerDataListAll = data.data.resultSet
-          this.hostServerDataListAll.forEach(item => {
-            item.checked = false
-          });
-          this.total = data.data.resultCount
-          // if (resetStatus) {
-          let statusArr = this.filterObject['status'].split(',')
-          let listArr: Array<any> = []
-          data.data.hostStatus.forEach((ele: string) => {
-            listArr.push({
-              text: ele[Object.keys(ele)[0]],
-              value: ele[Object.keys(ele)[0]],
-              byDefault: statusArr.indexOf(`'${ele[Object.keys(ele)[0]]}'`) !== -1
-            })
-          });
-          this.filtersOfStatus = listArr
-          // }
-        } else {
-          this.serverDataListAll = data.data.resultSet
-          this.serverDataListAll.forEach(item => {
-            item.checked = false
-          });
-          this.servertotal = data.data.resultCount
-        }
-        this.searchData(true)
-      } else {
-        toastr["warning"](data['message']);
+  getBusinessTopoBySystemID(isClearNodeInfo?:boolean) {
+    this.treeLoading = true;
+    if(isClearNodeInfo) this.nodeInfo = {}
+    let url = `businessTopo/getBusinessTopoBySystemID.do?bizId=${this.maintainGroupID}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        this.dealTeeList(data.data);
+        this.isServerMaintainGroup
+          ? this.getInstanceListByGroupID(82, true)
+          : this.getInstanceListByGroupID(83, true);
+        this.isServerMaintainGroup
+          ? this.getInstanceListByGroupID(82)
+          : this.getInstanceListByGroupID(83);
       }
-      moduleID === 83 ? this.loading = false : this.serverloading = false
-
-    })
+      this.treeLoading = false;
+    });
   }
   /**
-   * 双击查看主机详情信息
+   * 处理树状节点相关数据
    */
-  async showDetail(val: Object) {
-    this.newModInsFlag = 1
-    this.isBatchEdit = false
+  dealTeeList(data: Array<any>) {
+    this.topoList = {
+      title: this.groupName,
+      id: this.maintainGroupID,
+      objType: "biz",
+      number: 0,
+      key: UUID.UUID(),
+      children: [],
+      selected: this.nodeInfo["id"] ? false : true,
+    };
+    const undispatch = {
+      title: "未分派模块",
+      id: "",
+      objType: "cluster",
+      number: 0,
+      key: UUID.UUID(),
+      children: [
+        {
+          title: "未分派",
+          id: "",
+          objType: "component",
+          number: 0,
+          key: UUID.UUID(),
+          parent: {
+            title: "未分派模块",
+            id: "",
+            objType: "cluster",
+            parent: {
+              title: this.groupName,
+              id: this.maintainGroupID,
+              objType: "biz",
+            },
+          },
+          isLeaf: true
+        },
+      ],
+      parent: {
+        title: this.groupName,
+        id: this.maintainGroupID,
+        objType: "biz",
+      },
+    };
+    this.unDispatchList = JSON.parse(JSON.stringify(this.topoList));
+    this.unDispatchList["children"].push(undispatch);
+    this.expandKeys = [this.topoList.key];
+    this.topoList["children"] = data.map((cluster) => {
+      const componentList = cluster.componentAndCountHostList.map(
+        (component: any) => {
+          return {
+            title: component.name,
+            id: component.id,
+            objType: "component",
+            number: component.hostNum,
+            key: UUID.UUID(),
+            type: component.type,
+            description: component.description,
+            selected: this.nodeInfo["id"] ===  component.id,
+            parent: {
+              title: cluster.name,
+              id: cluster.id,
+              objType: "cluster",
+              parent: {
+                title: this.groupName,
+                id: this.maintainGroupID,
+                objType: "biz",
+              },
+            },
+            isLeaf: true
+          };
+        }
+      );
+      return {
+        title: cluster.name,
+        id: cluster.id,
+        objType: "cluster",
+        number: cluster.hostNum,
+        key: UUID.UUID(),
+        children: componentList,
+        type: cluster.type,
+        description: cluster.description,
+        selected: this.nodeInfo["id"] ===  cluster.id,
+        parent: {
+          title: this.groupName,
+          id: this.maintainGroupID,
+          objType: "biz",
+        },
+        isLeaf: componentList.length === 0
+      };
+    });
+    this.nodes = [new NzTreeNode(this.topoList)];
+    let expandkey = ''
+    this.nodes[0]["children"].forEach((cluster: any) => {
+      if(this.nodeInfo["id"] === cluster.origin.id) {
+        expandkey = cluster.parentNode.key
+        this.nodeInfo = cluster.origin
+      }
+      cluster.children.forEach((component: any) => {
+        if(this.nodeInfo["id"] === component.origin.id) {
+          expandkey = component.parentNode.key
+          this.nodeInfo = component.origin
+        }
+      });
+    });
+    this.dispatchBizList = JSON.parse(JSON.stringify(this.topoList));
+    // 添加未分派模块和未分派组件信息
+    this.topoList["children"].unshift(undispatch);
+    if (this.nodeInfo["id"]){ 
+      this.expandKeys.push(expandkey)
+    } else {
+      this.nodeInfo = this.topoList
+    }
+  }
+  /**
+   * 查询未分派的主机数
+   */
+  getInstanceListByGroupID(moduleID: number, isBiz?: boolean) {
+    let url = "";
+    if (moduleID === 83) {
+      url =
+        `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}` +
+        `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=&orderBy=` +
+        `&keyword=&advancedSearch={}` +
+        `&status=&isVirtual=&depEnvironment=`;
+    } else {
+      url =
+        `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}` +
+        `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=&orderBy=` +
+        `&keyword=&advancedSearch={}`;
+    }
+    if (!isBiz) url = url + `&clusterId=`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        if (isBiz) {
+          this.topoList.number = data.data.resultCount;
+        } else {
+          this.topoList.children[0].number = data.data.resultCount;
+          this.topoList.children[0].children[0].number = data.data.resultCount;
+        }
+        this.nodes = [new NzTreeNode(this.topoList)];
+      } else {
+        toastr["warning"](data["message"]);
+      }
+    });
+  }
+  /**
+   * 选中当前节点
+   * @param event
+   */
+  handleClick(event: NzFormatEmitEvent): void {
+    this.nodeInfo = event.node.origin;
+  }
+  /**
+   * 新建节点
+   * @param node
+   */
+  wait: any;
+  layerIndex: number = -1;
+  title: string = "";
+  isEdit: boolean = false;
+  addNode(node: any) {
+    this.isEdit = false;
+    if (node.origin.objType === "biz") {
+      this.title = "新建模块";
+      this.validateForm.patchValue({ type: this.clusterList[0] });
+    } else {
+      this.title = "新建组件";
+      this.validateForm.patchValue({ type: this.componentList[0] });
+    }
+    this.currentAddNode = node.origin;
+    this.visible = true;
     this.wait = layer.open({
       type: 3,
       time: 10000,
@@ -505,259 +318,54 @@ export class HostserverMainComponent implements OnInit {
         layer.setTop(layero);
       },
     });
-    this.activehost ? this.hostServerDataListAll.forEach(item => {
-      item.checked = false
-    }) : this.serverDataListAll.forEach(item => {
-      item.checked = false
-    })
-    this.refreshStatus()
-    this.removeHostOrServer = false
-    this.modalList.splice(0)
-    this.modalList.push(val)
-    this.ModuleInstanceID = val['ModuleInstanceID']
-    this.hostIDs = [val['ModuleInstanceID']]
-    // await this.getHostFieldWithNotAutofind()
-    // 获取基础属性
-    // this.getWarehouseInstanceAttributes()
-    this.modalList.forEach((modal) => {
-    modal['editModuleIns'] = {}
-    for (let par of this.attrData) {
-        if (par.attributesType == 'REFERENCE' && this.disabledModifyAttr.indexOf(par['attributesName']) === -1) {
-          const moduleIns = this.insRefData[par.instanceColumnName].find((itemd: any) => {
-            return modal[par.attributesName] === itemd.Name
-          })
-          modal.editModuleIns[par.attributesName] = moduleIns ? moduleIns.ID : ''
-        } else {
-          modal.editModuleIns[par.attributesName] = modal[par.attributesName]
-        }
-      }
-      this.modalInstanceObj[modal.ModuleInstanceID] = JSON.parse(JSON.stringify(modal))
-    })
-    this.activehost? this.modalList[0]['attrData'] = this.attrData.filter((ele: any) => {
-      return ele.attributesName !== '服务器类型' && ele.attributesName !== 'IP'
-    }): this.modalList[0]['attrData'] = this.attrData
-    setTimeout(() => {
-      this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
-    }, 200);
-    // this.getModelAttr()
-    // 获取关系信息
-    await this.getRelationshipedInstance(this.modalList[0], 0)
-    this.validateFormServer.patchValue({ 'dateTime': [new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()] })
-    this.onTimeChange([new Date(new Date().getTime() - 24 * 60 * 60 * 1000), new Date()])
-    this.getRecord()
-    this.isEditAttrInfo = false
-    this.showLayer(this.modalList);
+    this.showLayer();
   }
-  /**
-   * 获取主机、服务器基础属性
-   */
-  getWarehouseInstanceAttributes() {
-    let url = `warehouse/getWarehouseInstanceAttributes.do?moduleID=${this.activehost ? 83 : 82}`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        this.attrData = data.data
-        if (this.activehost) {
-          this.hostAttrData.forEach(item => {
-            const attr = data.data.find((ele: any) => {
-              return ele.attributesName === item.attributesName
-            })
-            item.attributesType = attr.attributesType
-            item.ralationshipID = attr.ralationshipID
-            item.instanceColumnName = attr.instanceColumnName
-            item.ralationshipID = attr.ralationshipID
-            item.attributesID = attr.attributesID
-          })
-        }
-        this.getOptionData()
-      }
-    });
-  }
-  /**
-   * 分配当前属性值
-   * @param model 
-   * @param modelIndex 
-   */
-  getModelAttr() {
-    // this.modalList.forEach((modal) => {
-    //   modal['editModuleIns'] = {}
-    //   for (let par of this.attrData) {
-    //     if (par.attributesType == 'REFERENCE' && this.disabledModifyAttr.indexOf(par['attributesName']) === -1) {
-    //       const moduleIns = this.insRefData[par.instanceColumnName].find((itemd: any) => {
-    //         return modal[par.attributesName] === itemd.Name
-    //       })
-    //       modal.editModuleIns[par.attributesName] = moduleIns ? moduleIns.ID : ''
-    //     } else {
-    //       modal.editModuleIns[par.attributesName] = modal[par.attributesName]
-    //     }
-    //   }
-    //   this.modalInstanceObj[modal.ModuleInstanceID] = JSON.parse(JSON.stringify(modal))
-    // })
-    // if (this.activehost) this.modalList[0]['attrData'] = this.attrData.filter((ele: any) => {
-    //   return ele.attributesName !== '服务器类型' && ele.attributesName !== 'IP'
-    // })
-    // setTimeout(() => {
-    //   this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
-    // }, 200);
-  }
-  /**
-   * 获取主机关系信息
-   */
-  getRelationshipedInstance(model: Object, modelIndex: number) {
-    return new Promise(resolve => {
-      let url = `instance/resourceGetRelationshipedInstance.do?moduleID=${this.activehost ? 83 : 82}` +
-        `&instanceID=${model['ModuleInstanceID']}&isVirtual=${model['是否为虚拟机']}`
-      this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-        if (data.code == '000000') {
-          this.modalList[modelIndex]['allRelaGroup'] = data.data
-          const titleArr: Array<any> = []
-          data.data.forEach((ele: any) => {
-            if (ele.ralationshipModule === 'IP') {
-              ele.instance.forEach((ins: any) => {
-                titleArr.push(ins['名称'])
-              });
-            }
-          });
-          this.title = this.activehost ? titleArr.join(',') : ''
-          // this.title = this.activehost ? '主机详情' + titleArr.join(',') : '服务器详情'
-        }
-        resolve(true)
+  // 编辑节点
+  editNode(nodeInfo: any) {
+    this.isEdit = true;
+    if (nodeInfo.objType === "cluster") {
+      this.title = "编辑模块";
+      this.validateForm.patchValue({
+        name: nodeInfo.title,
+        type: nodeInfo.type,
+        description: nodeInfo.description,
       });
-    })
-  }
-  disabledModifyAttr: Array<any> = ['运维负责人', 'IP', '所属应用系统', '主机序列号']
-  /**
-   * 获取所有下拉菜单数据数组 最终数据
-   */
-  getOptionData() {
-    this.editModuleIns = {}
-    for (let par of this.attrData) {
-      if (par.attributesType == 'OPTION') {
-        let url = 'moduleAttributes/getAttributesOption.do?attributesID=' + par.attributesID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-          if (data["code"] == "000000") {
-            let str = data['data'][0]['Value'];
-            let arr1 = str.split(',');
-            this.allOptionData[par.attributesName] = arr1
-            // if (!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
-          }
-        })
-      } else if (par.attributesType == 'REFERENCE') {
-        //实例取引用attrid发请求获取属性下引用模型中的实例                            
-        this.getInsRef(par)
-      }
-      if (par.attributesType !== 'OPTION' && par['attributesType'] !== 'REFERENCE' || this.disabledModifyAttr.indexOf(par['attributesName']) !== -1) {
-        // if (!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
-      }
+    } else {
+      this.title = "编辑组件";
+      this.validateForm.patchValue({
+        name: nodeInfo.title,
+        type: nodeInfo.type,
+        description: nodeInfo.description,
+      });
     }
-  }
-  getInsRef(attr: any) {
-    let url = 'moduleAttributes/getAttributesReference.do?attributesID=' + attr.attributesID
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data['code'] == '000000') {
-        let result = data.data;
-        if (result[0].hasOwnProperty("工号")) {
-          // 支持人员增加工号和部门
-          result = data.data.map((itemd: any) => {
-            return {
-              ID: itemd.ID,
-              Name: itemd.Name + '|' + itemd['工号'] + '|' + itemd['部门']
-            }
-          })
-        }
-        this.insRefData[attr.instanceColumnName] = result
-        this.selectOptionList[attr.attributesID] = result.slice(0, 20);
-        this.insRefData[attr.attributesName] = result
-      }
-    })
-  }
-  // getOptionData(model: Object) {
-  //   this.editModuleIns = {}
-  //   for (let par of this.modalList[0].attrData) {
-  //     if (par.attributesType == 'OPTION') {
-  //       let url = 'moduleAttributes/getAttributesOption.do?attributesID=' + par.attributesID
-  //       this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-  //         if (data["code"] == "000000") {
-  //           let str = data['data'][0]['Value'];
-  //           let arr1 = str.split(',');
-  //           this.allOptionData[par.attributesName] = arr1
-  //           if (!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
-  //         }
-  //       })
-  //     } else if (par.attributesType == 'REFERENCE') {
-  //       //实例取引用attrid发请求获取属性下引用模型中的实例                            
-  //       this.getInsRef(par, model)
-  //     }
-  //     if (par.attributesType !== 'OPTION' && par['attributesType'] !== 'REFERENCE' || this.disabledModifyAttr.indexOf(par['attributesName']) !== -1) {
-  //       if (!this.isBatchEdit) this.editModuleIns[par.attributesName] = model[par.attributesName]
-  //     }
-  //   }
-  // }
-  isSelectOptionLoading: boolean = false
-  selectOptionList: any = {}
-  //引用选项太多时取前100
-  onSearchOption(value: string, aid: number) {
-    this.isSelectOptionLoading = true
-    let url = 'moduleAttributes/getAttributesReference2.do?attributesID=' + aid + "&keyword=" + value
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data['code'] == '000000') {
-        this.selectOptionList[aid] = data.data
-        this.isSelectOptionLoading = false
-      }
-    })
-  }
-  /**
-   * 获取主机的非自动发现字段
-   */
-  getHostFieldWithNotAutofind() {
-    return new Promise(resolve => {
-      let url = `instance/getHostFieldWithNotAutofind.do?hostIDs=${this.hostIDs.join(',')}`
-      this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-        if (data.code == '000000') {
-          this.hasAutoFindHostField = false
-          this.hostFieldWithNotAutofind = data.data
-          if (this.isBatchEdit) this.hostFieldWithNotAutofind.splice(this.hostFieldWithNotAutofind.findIndex(item => item === "节点编号"), 1);
-          this.hasAutoFindHostField = data.data.length !== 0
-        }
-        resolve(true)
-      });
-    })
-  }
-  /**
-   * attributesID=204 主机品牌列表
-   * 
-   */
-  getAttributesOption(val: Number): void {
-    let url = `moduleAttributes/getAttributesOption.do?attributesID=${val}`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        let listArr: Array<any> = []
-        data.data[0].Value.split(',').forEach((ele: string) => {
-          listArr.push({
-            text: ele,
-            value: ele,
-            byDefault: ele === '运行中'
-          })
-        });
-        if (val === 2553) this.filtersOfStatus = listArr
-        if (val === 2630) this.filtersOfDeployEnv = listArr
-      }
+    this.nodeInfo = nodeInfo;
+    this.visible = true;
+    this.wait = layer.open({
+      type: 3,
+      time: 10000,
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        layer.setTop(layero);
+      },
     });
+    this.showLayer();
   }
-
   // 弹窗
-  showLayer(row: any) {
-    const that = this
+  showLayer() {
+    const that = this;
     setTimeout(() => {
-      const titleName = this.activehost ? this.title : that.title + row[0]['产品序列号']
       this.layerIndex = layer.open({
         type: 1,
-        title: [titleName, 'text-align: center;font-size: 18px;font-weight: 600'],
-        content: $(`#${row['名称']}`),
-        area: ['1150px', '650px'],
+        title: [
+          this.title,
+          "text-align: left;font-size: 18px;font-weight: 600",
+        ],
+        content: $(`#newModel`),
+        area: ["1150px", "650px"],
         shade: 0,
         maxmin: false,
         moveOut: true,
-        offset: 'auto',
+        offset: "auto",
         zIndex: layer.zIndex,
         success: function (layero: any) {
           layer.setTop(layero);
@@ -765,473 +373,174 @@ export class HostserverMainComponent implements OnInit {
         },
         end: function () {
           //右上角关闭回调
+          that.resetForms()
           layer.close(that.wait);
         },
       });
     }, 500);
   }
+  /**
+   * topo树关键词查询
+   */
+  matchedKeyList: Array<any> = [];
+  onSearchNode(name: string, e: any): void {}
+  /**
+   * 鼠标移入移出操作
+   * @param isShow 是否展示新建按钮
+   * @param node 当前节点
+   */
+  showAddButton(isShow: boolean, node: any) {
+    node.isShow = isShow;
+  }
 
-  editAttrInfo(): void {
-    this.isEditAttrInfo = true
+  visible = false;
+  isOkLoading = false;
+  handleOk(): void {
+    this.isOkLoading = true;
+    window.setTimeout(() => {
+      this.visible = false;
+      this.isOkLoading = false;
+    }, 3000);
   }
-  // 取消批量编辑
-  cancelBatchModify() {
-    this.isBatchEdit = false
+
+  handleCancel(): void {
+    this.visible = false;
   }
-  saveAttrInfo(): void {
-    let url = `instance/batchModifyHost.do`
-    let modifyInstances: Array<any> = []
-    if (this.isBatchEdit) {
-      Object.keys(this.modalInstanceObj).forEach((insId: any) => {
-        const moduleIns = { ...this.modalInstanceObj[insId].editModuleIns }
-        if (moduleIns) {
-          Object.keys(moduleIns).forEach(ele => {
-            if (this.disabledModifyAttr.indexOf(ele) !== -1) delete moduleIns[ele]
-          })
-        }
-        moduleIns['moduleInstanceID'] = insId
-        modifyInstances.push({ ...moduleIns })
-      })
+  /**
+   * 获取模块或组件的分类列表
+   */
+  clusterList: Array<any> = [];
+  componentList: Array<any> = [];
+  getTypeList(objType: string) {
+    let url = `businessTopo/getTypeList.do?type=${objType}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        objType === "cluster"
+          ? (this.clusterList = data.data)
+          : (this.componentList = data.data);
+      }
+    });
+  }
+
+  validateForm: FormGroup;
+  nameValidator = (control: FormControl) =>
+    Observable.create((observer: Observer<ValidationErrors>) => {
+      if (!control.value) {
+        observer.next({ expty: true });
+      } else if (control.value.length > 256) {
+        observer.next({ maxLength: true });
+      } else {
+        observer.next(null);
+      }
+      observer.complete();
+    });
+
+  descriptionValidator = (control: FormControl) =>
+    Observable.create((observer: Observer<ValidationErrors>) => {
+      if (control.value && control.value.length > 256) {
+        observer.next({ maxLength: true });
+      } else {
+        observer.next(null);
+      }
+      observer.complete();
+    });
+  /**
+   * 重置新建表单
+   */
+  resetForm($event: any): void {
+    $event.preventDefault();
+    layer.close(this.layerIndex);
+    this.validateForm.reset();
+    for (const key in this.validateForm.controls) {
+      this.validateForm.controls[key].markAsPristine();
+      this.validateForm.controls[key].updateValueAndValidity();
+    }
+  }
+  resetForms(): void {
+    layer.close(this.layerIndex);
+    this.validateForm.reset();
+    for (const key in this.validateForm.controls) {
+      this.validateForm.controls[key].markAsPristine();
+      this.validateForm.controls[key].updateValueAndValidity();
+    }
+  }
+  // 新建/编辑表单
+  submitForm = ($event: any) => {
+    $event.preventDefault();
+    if (this.isEdit) {
+      this.nodeInfo["objType"] === "cluster"
+        ? this.updateCluster()
+        : this.updateComponent();
     } else {
-      modifyInstances[0] = {}
-      Object.keys(this.modalList[0].editModuleIns).forEach(ele => {
-        if (this.disabledModifyAttr.indexOf(ele) === -1) modifyInstances[0][ele] = this.modalList[0].editModuleIns[ele]
-      })
-      modifyInstances[0]['moduleInstanceID'] = this.modalList[0]['ModuleInstanceID']
+      this.currentAddNode["objType"] === "biz"
+        ? this.addCluster()
+        : this.addComponent();
     }
-    let params = {
-      moduleID: this.activehost ? 83 : 82,
-      modifyInstances: modifyInstances
+    for (const key in this.validateForm.controls) {
+      this.validateForm.controls[key].markAsDirty();
+      this.validateForm.controls[key].updateValueAndValidity();
     }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
-      if (data["code"] == "000000") {
-        toastr["success"]("编辑成功", "提示：");
-        this.isEditAttrInfo = false
-        this.getInstanceListByGroupID(83)
+  };
+  /**
+   * 新建模块/组件
+   */
+  addCluster() {
+    const { value } = this.validateForm;
+    if(value.name === '未分派模块') return  toastr["error"]('未分派模块 此模块名在当前系统中已存在，请检查！');
+    let url = `businessTopo/addCluster.do?bizId=${this.maintainGroupID}&name=${value.name}&type=${value.type}&description=${value.description}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
         layer.close(this.layerIndex);
-        this.isBatchEdit = false
+        toastr["success"]("新建成功");
+        this.resetForms();
+        this.getBusinessTopoBySystemID();
       } else {
-        toastr["warning"](data['message']);
+        toastr["error"](data.message);
       }
     });
   }
-  cancelEditAttrInfo(): void {
-    this.isEditAttrInfo = false
-  }
-
-  onTimeChange(result: Array<any>): void {
-    if (!result || result.length === 0) {
-      this.startTime = ''
-      this.endTime = ''
-    } else {
-      this.startTime = this.formatDateTime(result[0])
-      this.endTime = this.formatDateTime(result[1])
-    }
-  }
-
-  onTimeOk(result: Date): void {
-  }
-  formatDateTime(date: any) {
-    var y = date.getFullYear();
-    var m = date.getMonth() + 1;
-    m = m < 10 ? ('0' + m) : m;
-    var d = date.getDate();
-    d = d < 10 ? ('0' + d) : d;
-    var h = date.getHours();
-    h = h < 10 ? ('0' + h) : h;
-    var minute = date.getMinutes();
-    minute = minute < 10 ? ('0' + minute) : minute;
-    var second = date.getSeconds();
-    second = second < 10 ? ('0' + second) : second;
-    return y + '-' + m + '-' + d + ' ' + h + ':' + minute + ':' + second;
-  }
-
-  /**
-   * 操作
-   */
-  async editDetail() {
-    if (this.selectedIDs.length === 0) {
-      return toastr["warning"](`请选择编辑的主机`);
-    }
-    this.isBatchEdit = true
-    // this.getModelAttr()
-    setTimeout(() => {
-      this.insRefData = JSON.parse(JSON.stringify(this.insRefData))
-    }, 200);
-    this.isEditAttrInfo = false
-    // this.modalInstanceObj = this.modalList
-    // this.showLayer(this.modalList)
-    this.removeHostOrServer = false
-    this.title = '批量编辑'
-  }
-  // 弹窗
-  showLayerRemove(row: any) {
-    const that = this
-    setTimeout(() => {
-      layer.open({
-        type: 1,
-        title: [that.title, 'text-align: left;font-size: 18px;font-weight: 600'],
-        content: $(`#${row['名称']}`),
-        area: ['1150px', '650px'],
-        shade: 0,
-        maxmin: false,
-        moveOut: true,
-        offset: 'auto',
-        zIndex: layer.zIndex,
-        btn: ['保存', '取消'],
-        success: function (layero: any) {
-          layer.setTop(layero);
-          layer.close(that.wait);
-        },
-        end: function () {
-          //右上角关闭回调
-          layer.close(that.wait);
-        },
-        yes: function (index: number, layero: any) {
-          that.toRemove(index)
-        },
-        btn2: function (index: number, layero: any) {
-          layer.close(index);
-          //return false 开启该代码可禁止点击该按钮关闭
-        },
-      });
-    }, 500);
-  }
-  // 获取移交维护组管理员
-  getAllUser(keyword: String): void {
-    let url = `moduleAttributes/getAttributesReference.do?attributesID=2572&keyword=${keyword}`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        data.data.forEach((item: Object) => {
-          item['label'] = `${item['Name']}|${item['工号']}|${item['部门']}`
-        });
-        this.removerUserListAll = data.data
-        this.initReceiverData(keyword)
-      }
-    });
-  }
-  // 只展示前二十条数据
-  initReceiverData(keyword: String) {
-    let filterData = [...this.removerUserListAll]
-    filterData = filterData.filter(item => {
-      return item.Name.indexOf(keyword) !== -1
-    })
-    this.removerUserList = filterData.slice(0, 20)
-  }
-  removerUserChange() {
-  }
-  /**
-   * 移交主机
-   */
-  transferHost(): void {
-    if (this.selectedIDs.length === 0) {
-      return toastr["warning"](`请选择移交的主机`);
-    }
-    this.wait = layer.open({
-      type: 3,
-      time: 10000,
-      zIndex: layer.zIndex,
-      success: function (layero: any) {
-        layer.setTop(layero);
-      },
-    });
-    this.removeHostOrServer = true
-    this.title = '移交'
-    this.hostserverTitle = '要移交的主机列表'
-    this.showLayerRemove(this.modalList);
-  }
-  /**
-   * 下架服务器
-   */
-  removeServer(): void {
-    if (this.selectedIDs.length === 0) {
-      return toastr["warning"](`请选择下架的服务器`);
-    }
-    this.wait = layer.open({
-      type: 3,
-      time: 10000,
-      zIndex: layer.zIndex,
-      success: function (layero: any) {
-        layer.setTop(layero);
-      },
-    });
-    this.removeHostOrServer = true
-    this.title = '下架'
-    this.hostserverTitle = '要下架的服务器列表'
-    this.showLayerRemove(this.modalList);
-
-  }
-  toRemove(closeIndex: number) {
-    if (this.title == '移交') {
-      this.toTransferHost(closeIndex)
-    } else {
-      this.toOffServerFromCabinet(closeIndex)
-    }
-  }
-  // 移交主机
-  toTransferHost(closeIndex: number) {
-    let url = `maintainGroup/transferHost.do`
-    let receiverObj = this.removerUserList.find(item => {
-      return item.ID === this.removerUserId
-    }) || {}
-    let receiver = {
-      id: receiverObj.ID,
-      gonghao: receiverObj['工号'],
-      name: receiverObj.Name,
-      dept: receiverObj['部门']
-    }
-    let hosts: Array<any> = []
-    this.selectedDatas.forEach(item => {
-      hosts.push(...item)
-    })
-    hosts = hosts.map((item: any) => {
-      return {
-        instanceID: item.InstanceID,
-        hostId: item.ModuleInstanceID,
-        hostName: item['名称'],
-        IP: item.ip,
-        yunweifuzeren: item['运维负责人']
-      }
-    })
-    let params = { receiver, hosts }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
-      if (data['code'] == "000000") {
-        toastr["success"]("移交已发起，等待接收人在OA-事务中心处理", "提示：");
-        layer.close(closeIndex);
-        this.getInstanceListByGroupID(83)
+  addComponent() {
+    const { value } = this.validateForm;
+    let url = `businessTopo/addComponent.do?bizId=${this.maintainGroupID}&clusterId=${this.currentAddNode["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        toastr["success"]("新建成功");
+        this.resetForms();
+        this.getBusinessTopoBySystemID();
       } else {
-        toastr["warning"](data['message']);
+        toastr["error"](data.message);
       }
     });
   }
-  // 下架服务器
-  toOffServerFromCabinet(closeIndex: number) {
-    let url = `maintainGroup/offServerFromCabinet.do`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        layer.close(closeIndex);
-      }
-    });
-  }
-
-  getModuleRalationshipList(moduleid: any, isIP: any = true) {
-    return new Promise((resolve) => {
-      this.checkRela = []
-      this.allRelaChecked = false
-      this.RelaIndeterminate = false
-      let url = "ralationship/getModuleRalationshipList.do?selectedModuleID=" + moduleid
-      this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-        if (data["code"] == "000000") {
-          this.relationshipModuleList = data.data;
-          this.relashipModuleList[moduleid] = data.data;
-          for (let temp of data.data) {
-            this.checkRela.push({ ralationshipModule: temp.ralationshipModule, ralationshipID: temp.ralationshipID, checked: false })
-            if (isIP && temp.ralationshipModule == "IP") {
-              this.relationshipModule = temp.ralationshipID
-              this.relationID.emit(temp.ralationshipID)
-              this.ralationshipID = temp.ralationshipID
-            }
-          }
-
-        }
-        resolve(true)
-      })
-    })
-  }
-  /**
-   * 导出服务器或主机
-   */
-  showExport(ind: number) {
-    var that = this
-    if (ind == 1) {
-      that.exportLoading = 1
-      that.exportHost("all", ind)
-      return;
-    }
-    that.checkRela.forEach((item: any) => item.checked = false);
-    that.allRelaChecked = false
-    that.RelaIndeterminate = false
-    if (this.activehost) {
-      this.getModuleRalationshipList(83, true)
-    } else {
-      this.getModuleRalationshipList(82, true)
-    }
-    layer.open({
-      type: 1,
-      title: '确认导出实例',
-      area: ['420px', '320px'],
-      shade: 0,
-      offset: 'auto',
-      content: $(`#checkcheck`),
-      btn: ['导出全部', '导出当前页', '导出所选'],
-      btnAlign: 'c',
-      yes: function () {
-        layer.closeAll();
-        that.exportLoading = 1
-        that.exportHost("all", ind)
-      },
-      btn2: function () {
-        layer.closeAll();
-        that.exportLoading = 1
-        that.exportHost("sec", ind)
-      },
-      btn3: function () {
-        layer.closeAll();
-        that.exportHost("select", ind)
-      },
-      end: function () {
-        $('#checkcheck').css({ display: 'none' })
-      },
-      zIndex: layer.zIndex,
-      success: function (layero: any) {
-        layer.setTop(layero);
-
-      }
-    });
-  }
-  updateAllRelaChecked(): void {
-    this.RelaIndeterminate = false;
-    if (this.allRelaChecked) {
-      this.checkRela.forEach((item: any) => item.checked = true);
-    } else {
-      this.checkRela.forEach((item: any) => item.checked = false);
-    }
-  }
-  updateSingleRelaChecked(list: string[]): void {
-    for (let ch of this.checkRela) {
-      if (list.indexOf(ch.ralationshipID) > -1) {
-        ch.checked = true
+  // 编辑模块/组件
+  updateCluster() {
+    const { value } = this.validateForm;
+    if(value.name === '未分派模块') return  toastr["error"]('未分派模块 此模块名在当前系统中已存在，请检查！');
+    let url = `businessTopo/updateCluster.do?bizId=${this.maintainGroupID}&id=${this.nodeInfo["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        toastr["success"]("编辑成功");
+        this.resetForms();
+        this.getBusinessTopoBySystemID();
       } else {
-        ch.checked = false
+        toastr["error"](data.message);
       }
-    }
-    if (this.checkRela.every((item: any) => item.checked === false)) {
-      this.allRelaChecked = false;
-      this.RelaIndeterminate = false;
-    } else if (this.checkRela.every((item: any) => item.checked === true)) {
-      this.allRelaChecked = true;
-      this.RelaIndeterminate = false;
-    } else {
-      this.RelaIndeterminate = true;
-    }
-  }
-
-  exportHost(allOrCurrent: string, ind: number): void {
-    let relationshipIDs: Array<any> = []
-    this.checkRela.forEach((rel: Object) => {
-      if (rel['checked']) relationshipIDs.push(rel['ralationshipID'])
-    })
-    const needRelationship = relationshipIDs.length > 0 ? true : ''
-    let moduleInstanceIDs: Array<any> = [];
-    if (allOrCurrent === 'all') {
-      moduleInstanceIDs = []
-    }
-    if (allOrCurrent === 'sec') {
-      if (this.activehost) {
-        moduleInstanceIDs = this.hostServerDataList.map(item => { return item.ModuleInstanceID })
-      } else {
-        moduleInstanceIDs = this.serverDataList.map(item => { return item.ModuleInstanceID })
-      }
-    }
-    if (allOrCurrent === 'select') {
-      if (this.activehost) {
-        this.hostServerDataListAll.forEach(item => {
-          if (item.checked) moduleInstanceIDs.push(item.ModuleInstanceID)
-        })
-      } else {
-        this.serverDataListAll.forEach(item => {
-          if (item.checked) moduleInstanceIDs.push(item.ModuleInstanceID)
-        })
-      }
-    }
-
-    this.exportLoading = 1
-    let url = `${config.webServer}instance/exportInstance.do`
-    let that = this
-    var xhr = new XMLHttpRequest();
-    xhr.open('post', url, true);
-    xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-    xhr.responseType = "blob"; // 返回类型blob
-    xhr.withCredentials = true;
-    xhr.send(`moduleID=${this.activehost ? 83 : 82}&maintainGroupID=${this.maintainGroupID}&needRelationship=${needRelationship}` +
-      `&relationshipIDs=${relationshipIDs.join(',')}&isResourceExport=true&moduleInstanceIDs=${moduleInstanceIDs.join(',')}`)
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState == 4 && xhr.status == 200) {
-        var blob = xhr.response;
-        var fileName = that.activehost ? '主机实例.xls' : '服务器实例.xls';
-        if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
-          navigator.msSaveBlob(blob, fileName);
-        } else {
-          var link = document.createElement("a");
-          link.href = window.URL.createObjectURL(blob);
-          link.download = fileName;
-          link.click();
-          window.URL.revokeObjectURL(link.href);
-        }
-        that.exportLoading = 0;
-      }
-    };
-
-  }
-
-  /**
-   * 变更记录
-   */
-  getRecord() {
-    this.modifiedpageIndex = 1;
-    let username = this.validateFormServer.value.username || ''
-    let typeValue = this.validateFormServer.value.typeValue || ''
-    this.modifiedloading = true
-    let url = `warehouse/getRecord.do?moduleID=${this.activehost ? 83 : 82}&instanceID=${this.ModuleInstanceID}&startTime=${this.startTime}&endTime=${this.endTime}&username=${username}&type=${typeValue}`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        this.modifiedListAll.splice(0)
-        data.data.forEach((item: any) => {
-          item['info'] = item['description'] && item['description'].match(/(?<=\[).*?(?=\])/g) || []
-          // 判断变更类型
-          const arr = ['新增', '修改', '删除']
-          arr.forEach(ele => {
-            if (item['content'].indexOf(ele) !== -1) {
-              item['attr'] = ele
-            }
-          })
-          if (item.description == null) {
-            const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.content.substring(item.content.indexOf(" "), item.content.length), 'time': item.time, 'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
-            this.modifiedListAll.push(T)
-          } else {
-            var fit = item.content.substring(item.content.indexOf(" "), item.content.indexOf("关")).trim()
-            if (fit == '删除' || fit == '新增' || fit == '新增-待审批') {
-              const L = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': ' ', 'oldData': item.content.substring(item.content.indexOf(" "), item.content.indexOf("系") + 1).trim(), 'newData': item.description.substring(item.description.indexOf("与"), item.description.indexOf("系") + 1), 'time': item.time, 'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
-              this.modifiedListAll.push(L)
-            } else {
-              if (item.description.indexOf('[') != -1) {
-                for (let temp of item.description.split('，')) {
-                  if (temp.length > 0) {
-                    temp = temp + '，'
-                    const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': temp.substring(temp.indexOf("[") + 1, temp.indexOf("]由")), 'oldData': temp.substring(temp.indexOf("由[") + 2, temp.indexOf("]改")), 'newData': temp.substring(temp.indexOf("为[") + 2, temp.indexOf("]，")), 'time': item.time, 'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
-                    this.modifiedListAll.push(T)
-                  }
-                }
-              } else {
-                const T = { 'user': item.content.substring(0, item.content.indexOf(" ")), 'type': '', 'oldData': '', 'newData': item.description, 'time': item.time, 'changeFormNumber': item.changeFormNumber, 'attr': item.attr }
-                this.modifiedListAll.push(T)
-              }
-            }
-          }
-        });
-        this.modifiedtotal = this.modifiedListAll.length
-        this.initModifiedData()
-      }
-      this.modifiedloading = false
     });
   }
-  initModifiedData() {
-    this.modifiedList = this.modifiedListAll.slice((this.modifiedpageIndex - 1) * this.modifiedpageSize, this.modifiedpageIndex * this.modifiedpageSize)
-  }
-  resetSearch() {
-    this.validateFormServer.reset()
-  }
-  queryModification() {
-    this.getRecord()
+  updateComponent() {
+    const { value } = this.validateForm;
+    let url = `businessTopo/updateComponent.do?id=${this.nodeInfo["id"]}&clusterId=${this.nodeInfo["parent"]["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        toastr["success"]("编辑成功");
+        this.resetForms();
+        this.getBusinessTopoBySystemID();
+      } else {
+        toastr["error"](data.message);
+      }
+    });
   }
 }

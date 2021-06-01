@@ -175,6 +175,10 @@ export class MaintaingroupMainComponent implements OnInit {
         this.allMaintainGroup = data.data
         this.controlArrayEdit[0].listsAll = listArr
         this.controlArrayEdit[0].lists = listArr
+        if(listArr.length > 0) { 
+          this.validateForm1.patchValue({maintainGroupID: listArr[0].value})
+          this.onNgModelChange(listArr[0].value, 0)
+        }
       }
     })
   }
