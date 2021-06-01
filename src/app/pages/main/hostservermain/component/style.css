@@ -32,12 +32,13 @@
   vertical-align: middle;
 }
 .node-title {
-  width: calc(100% - 40px);
+  /* width: calc(100% - 40px); */
   display: inline-block;
-  overflow: hidden;
+  overflow: auto;
   white-space: nowrap;
   text-overflow: ellipsis;
   vertical-align: middle;
+  margin-right: 16px;
 }
 .node-button {
   min-width: 40px;
