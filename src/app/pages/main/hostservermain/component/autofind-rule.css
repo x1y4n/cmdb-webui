@@ -96,6 +96,7 @@ tr.ant-table-expanded-row, tr.ant-table-expanded-row:hover > td {
 .icon-required {
   font-style: normal;
   color: #f5222d;
+  margin-right: 8px;
 }
 ::ng-deep ::-webkit-scrollbar {
   width: 6px;
