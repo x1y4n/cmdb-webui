@@ -273,7 +273,7 @@
                 <th nzWidth="200px">
                   <i class="icon-required">*</i>
                   特征值</th>
-                <th nzWidth="200px" style="text-align: center;">操作</th>
+                <th nzWidth="200px" style="text-align: left;">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -318,11 +318,12 @@
                     [(ngModel)]="data.characteristicValue"
                   />
                 </td>
-                <td>
+                <td style="text-align: left;">
                   <button nz-button nzSize="small" (click)="addRow(data)">
                     添加
                   </button>
                   <button
+                    *ngIf="index !== 0"
                     nz-button
                     nzSize="small"
                     (click)="deleteRow(data, index)"
