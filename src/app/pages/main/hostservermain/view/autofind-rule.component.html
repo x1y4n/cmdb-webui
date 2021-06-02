@@ -273,13 +273,15 @@
                 <th nzWidth="200px">
                   <i class="icon-required">*</i>
                   特征值</th>
-                <th nzWidth="200px">操作</th>
+                <th nzWidth="200px" style="text-align: center;">操作</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let data of editRowTable.data; let index = index">
                 <td style="text-align: left;">
-                  <span *ngIf="index == 0">{{data.characteristicKey}}</span>
+                  <span *ngIf="index == 0">
+                    <i class="icon-required">*</i>{{data.characteristicKey}}
+                  </span>
                   <nz-select
                   *ngIf="index != 0"
                     style="width: 100%"
@@ -293,8 +295,11 @@
                     ></nz-option>
                   </nz-select>
                 </td>
-                <td>
-                  <nz-select
+                <td style="text-align: left;">
+                  <span>
+                    {{data.comparator}}
+                  </span>
+                  <!-- <nz-select
                     style="width: 100%"
                     nzPlaceHolder="请选择比较器"
                     [(ngModel)]="data.comparator"
@@ -304,7 +309,7 @@
                       [nzLabel]="option"
                       [nzValue]="option"
                     ></nz-option>
-                  </nz-select>
+                  </nz-select> -->
                 </td>
                 <td>
                   <input
