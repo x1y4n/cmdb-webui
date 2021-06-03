@@ -974,7 +974,8 @@ export class CmdbTopMenuComponent implements OnInit {
           instanceID: item.InstanceID,
           hostId: item.moduleInstanceID,
           hostName: item['名称'],
-          IP: item.ip
+          IP: item.ip,
+          yunweifuzeren: item["运维负责人"],
         }
       })
       let hostsHasSystem: Array<any> = this.selectedList.filter((item: Object) => {
@@ -985,7 +986,8 @@ export class CmdbTopMenuComponent implements OnInit {
           instanceID: item.InstanceID,
           hostId: item.moduleInstanceID,
           hostName: item['名称'],
-          IP: item.ip
+          IP: item.ip,
+          yunweifuzeren: item["运维负责人"],
         }
       })
       let params = {
