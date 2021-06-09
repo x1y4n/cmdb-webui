@@ -12,7 +12,7 @@ import {
   echartsWindowsVersionData,
 } from "./data";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
-import {ReportService} from "../report-service"
+import { ReportService } from "../report-service";
 
 declare var $: any;
 declare var config: any;
@@ -27,10 +27,10 @@ export class ReportMainComponent implements OnInit {
   pageHeight: number;
   overviewList: Array<object> = [
     { name: "系统总数", count: 0 },
-    { name: "服务器总数", count: 0 },
+    { name: "在用服务器总数", count: 0 },
     { name: "主机总数", count: 0 },
   ];
-  serverNum: number=0
+  serverNum: number = 0;
   echartsServerData: any = echartsServerData;
   echartsAllServerData: any = echartsAllServerData;
   echartsHostData: any = echartsHostData;
@@ -40,7 +40,7 @@ export class ReportMainComponent implements OnInit {
   echartsLinuxVersionData: any = echartsLinuxVersionData;
   echartsWindowsVersionData: any = echartsWindowsVersionData;
   filterGroupArray: Array<Object> = [];
-  groupVaule: Array<any> = []
+  groupVaule: Array<any> = [];
   data: Array<any> = [];
   displayData = [...this.data];
   infoEmptyRateTip =
@@ -48,20 +48,20 @@ export class ReportMainComponent implements OnInit {
   poweroffUnremovedServerTips = "仅统计物理机";
   totalNum: number = 0;
   @Input() pageSize: number = 10;
-  pageIndex: number = 1
+  pageIndex: number = 1;
   @Input() adminGroupName: any;
-  @Input() isShowSizeChanger: boolean
+  @Input() isShowSizeChanger: boolean;
   @Input() reportType: string;
-  reportData: object
-  pageLoading: boolean = false
-  sortName: any
-  sortValue: any
+  reportData: object;
+  pageLoading: boolean = false;
+  sortName: any;
+  sortValue: any;
   @Input() isDownload: boolean;
 
   constructor(
     private sanitizer: DomSanitizer,
     private CmdbService: CmdbService,
-    private ReportService: ReportService,
+    private ReportService: ReportService
   ) {}
   ngOnInit() {
     this.pageHeight = document.documentElement.clientHeight - 110;
@@ -81,19 +81,19 @@ export class ReportMainComponent implements OnInit {
    */
   getServerAndHostReportAll() {
     let url = "reportCenter/getServerAndHostReportAll.do";
-    this.displayData = []
-    this.pageLoading = true
+    this.displayData = [];
+    this.pageLoading = true;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        this.reportData = data.data
+        this.reportData = data.data;
         // 总览信息
         this.overviewList.forEach((ele: any) => {
           ele.count = data.data[ele.name];
         });
-        this.serverNum = data.data['服务器总数']
-        this.ReportService.setUpdateTime(data.data['更新时间'])
+        this.serverNum = data.data["在用服务器总数"];
+        this.ReportService.setUpdateTime(data.data["更新时间"]);
         // 服务器状态统计
-        this.echartsServerData.series[0].data = []
+        this.echartsServerData.series[0].data = [];
         this.echartsServerData.series[0].data[0] =
           data.data["服务器状态统计"]["库房"] || 0;
         this.echartsServerData.series[0].data[1] =
@@ -113,7 +113,7 @@ export class ReportMainComponent implements OnInit {
           this.echartsAllServerData
         );
         // 主机状态统计
-        this.echartsHostData.series[0].data = []
+        this.echartsHostData.series[0].data = [];
         this.echartsHostData.series[0].data[0] =
           data.data["主机状态"]["运行中"] || 0;
         this.echartsHostData.series[0].data[1] =
@@ -146,9 +146,14 @@ export class ReportMainComponent implements OnInit {
           data.data["主机部署环境分布占比"]["仿真"] || 0;
         this.echartsHostEnvData = Object.assign({}, this.echartsHostEnvData);
         // 主机OS版本统计Top5-Linux
-        let linuxKey = Object.keys(data.data["主机OS版本统计Top5-Linux"]).sort((a,b)=>{
-          return data.data["主机OS版本统计Top5-Linux"][a] - data.data["主机OS版本统计Top5-Linux"][b]
-        })
+        let linuxKey = Object.keys(data.data["主机OS版本统计Top5-Linux"]).sort(
+          (a, b) => {
+            return (
+              data.data["主机OS版本统计Top5-Linux"][a] -
+              data.data["主机OS版本统计Top5-Linux"][b]
+            );
+          }
+        );
         this.echartsLinuxVersionData.yAxis.data = linuxKey;
         this.echartsLinuxVersionData.series[0].data = linuxKey.map((ele) => {
           return data.data["主机OS版本统计Top5-Linux"][ele] || 0;
@@ -158,9 +163,14 @@ export class ReportMainComponent implements OnInit {
           this.echartsLinuxVersionData
         );
         // 主机OS版本统计Top5-windows
-        let windowsKey = Object.keys(data.data["主机OS版本统计Top5-windows"]).sort((a,b)=>{
-          return data.data["主机OS版本统计Top5-windows"][a] - data.data["主机OS版本统计Top5-windows"][b]
-        })
+        let windowsKey = Object.keys(
+          data.data["主机OS版本统计Top5-windows"]
+        ).sort((a, b) => {
+          return (
+            data.data["主机OS版本统计Top5-windows"][a] -
+            data.data["主机OS版本统计Top5-windows"][b]
+          );
+        });
         this.echartsWindowsVersionData.yAxis.data = windowsKey;
         this.echartsWindowsVersionData.series[0].data = windowsKey.map(
           (ele) => {
@@ -180,81 +190,107 @@ export class ReportMainComponent implements OnInit {
             };
           }
         );
-        this.getGroupInfoByFilter()
+        this.getGroupInfoByFilter();
       }
-      this.pageLoading = false
+      this.pageLoading = false;
     });
   }
   /**
    * 筛选各行政组信息
    */
   getGroupInfoByFilter(isDownload?: boolean) {
-    if(!this.reportData) return
-    let datas = this.reportData['各行政组统计']
-    if(!datas) return this.totalNum = 0
-    this.totalNum =  Object.keys(datas).length
-    let datasFilter: Array<any> = []
-    if(this.groupVaule.length === 0 || isDownload) {
-      datasFilter = Object.keys(datas).map(ele => {
-        return datas[ele]
-      })
+    if (!this.reportData) return;
+    let datas = this.reportData["各行政组统计"];
+    if (!datas) return (this.totalNum = 0);
+    this.totalNum = Object.keys(datas).length;
+    let datasFilter: Array<any> = [];
+    if (this.groupVaule.length === 0 || isDownload) {
+      datasFilter = Object.keys(datas).map((ele) => {
+        return datas[ele];
+      });
     } else {
-      datasFilter = this.groupVaule.map(ele => {
-       return datas[ele]
-     })
+      datasFilter = this.groupVaule.map((ele) => {
+        return datas[ele];
+      });
     }
     // 排序
-    if(this.sortValue === 'ascend') {
-      datasFilter.sort((a: any, b: any)=> {
-        if(this.sortName === 'hostNum' || this.sortName === 'serverNum'|| this.sortName==='offButNotOutNum' ) {
-          a = a[this.sortName] === '/' ? 0 : +a[this.sortName]
-          b = b[this.sortName] === '/' ? 0 : +b[this.sortName]
-          return  a < b ? -1 : 1;
-        } else if (this.sortName === 'virturalRate' || this.sortName === 'autoFindRate' ||
-        this.sortName === 'blankInfoRate' ) {
-          a = a[this.sortName] === '/' ? 0 : +a[this.sortName].substring(0, a[this.sortName].length - 1)
-          b = b[this.sortName] === '/' ? 0 : +b[this.sortName].substring(0, b[this.sortName].length - 1)
-          return a <  b ? -1 : 1;
+    if (this.sortValue === "ascend") {
+      datasFilter.sort((a: any, b: any) => {
+        if (
+          this.sortName === "hostNum" ||
+          this.sortName === "serverNum" ||
+          this.sortName === "offButNotOutNum"
+        ) {
+          a = a[this.sortName] === "/" ? 0 : +a[this.sortName];
+          b = b[this.sortName] === "/" ? 0 : +b[this.sortName];
+          return a < b ? -1 : 1;
+        } else if (
+          this.sortName === "virturalRate" ||
+          this.sortName === "autoFindRate" ||
+          this.sortName === "blankInfoRate"
+        ) {
+          a =
+            a[this.sortName] === "/"
+              ? 0
+              : +a[this.sortName].substring(0, a[this.sortName].length - 1);
+          b =
+            b[this.sortName] === "/"
+              ? 0
+              : +b[this.sortName].substring(0, b[this.sortName].length - 1);
+          return a < b ? -1 : 1;
         } else {
           return a[this.sortName] < b[this.sortName] ? -1 : 1;
         }
-      })
-    } else if(this.sortValue === 'descend') {
-      datasFilter.sort((a: any, b: any)=> {
-        if(this.sortName === 'hostNum' || this.sortName === 'serverNum'|| this.sortName==='offButNotOutNum' ) {
-          a = a[this.sortName] === '/' ? 0 : +a[this.sortName]
-          b = b[this.sortName] === '/' ? 0 : +b[this.sortName]
-          return  a > b ? -1 : 1;
-        } else if (this.sortName === 'virturalRate' || this.sortName === 'autoFindRate' ||
-        this.sortName === 'blankInfoRate' ) {
-          a = a[this.sortName] === '/' ? 0 : +a[this.sortName].substring(0, a[this.sortName].length - 1)
-          b = b[this.sortName] === '/' ? 0 : +b[this.sortName].substring(0, b[this.sortName].length - 1)
-          return a >  b ? -1 : 1;
+      });
+    } else if (this.sortValue === "descend") {
+      datasFilter.sort((a: any, b: any) => {
+        if (
+          this.sortName === "hostNum" ||
+          this.sortName === "serverNum" ||
+          this.sortName === "offButNotOutNum"
+        ) {
+          a = a[this.sortName] === "/" ? 0 : +a[this.sortName];
+          b = b[this.sortName] === "/" ? 0 : +b[this.sortName];
+          return a > b ? -1 : 1;
+        } else if (
+          this.sortName === "virturalRate" ||
+          this.sortName === "autoFindRate" ||
+          this.sortName === "blankInfoRate"
+        ) {
+          a =
+            a[this.sortName] === "/"
+              ? 0
+              : +a[this.sortName].substring(0, a[this.sortName].length - 1);
+          b =
+            b[this.sortName] === "/"
+              ? 0
+              : +b[this.sortName].substring(0, b[this.sortName].length - 1);
+          return a > b ? -1 : 1;
         } else {
           return a[this.sortName] > b[this.sortName] ? -1 : 1;
         }
-     })
+      });
     }
-     this.displayData = datasFilter
+    this.displayData = datasFilter;
     // this.displayData = datasFilter.slice(this.pageSize * (this.pageIndex - 1), this.pageSize * this.pageIndex)
   }
-  
+
   filterGroupChange(value: string[]): void {
-    this.groupVaule = value
-    this.getGroupInfoByFilter()
+    this.groupVaule = value;
+    this.getGroupInfoByFilter();
   }
 
   sortChange(sorts: object): void {
-    this.sortName = sorts['key'];
-    this.sortValue = sorts['value'];
-    this.getGroupInfoByFilter()
+    this.sortName = sorts["key"];
+    this.sortValue = sorts["value"];
+    this.getGroupInfoByFilter();
   }
 
   pageSizeChange() {
-    this.pageIndex = 1
-    this.getGroupInfoByFilter()
+    this.pageIndex = 1;
+    this.getGroupInfoByFilter();
   }
   pageIndexChange() {
-    this.getGroupInfoByFilter()
+    this.getGroupInfoByFilter();
   }
 }

@@ -27,7 +27,7 @@ export class ReportMainGroupComponent implements OnInit {
   pageHeight: number;
   overviewList: Array<object> = [
     { name: "系统总数", count: 0 },
-    { name: "服务器总数", count: 0 },
+    { name: "在用服务器总数", count: 0 },
     { name: "主机总数", count: 0 },
   ];
   serverNum: number = 0;
@@ -168,14 +168,14 @@ export class ReportMainGroupComponent implements OnInit {
         // 总览信息
         let list = [
           { name: "系统总数", count: 0 },
-          { name: "服务器总数", count: 0 },
+          { name: "在用服务器总数", count: 0 },
           { name: "主机总数", count: 0 },
         ];
         this.overviewList = [];
         list.forEach((ele: any) => {
           if (
-            ele.name !== "服务器总数" ||
-            (ele.name === "服务器总数" && data.data[ele.name] != 0)
+            ele.name !== "在用服务器总数" ||
+            (ele.name === "在用服务器总数" && data.data[ele.name] != 0)
           ) {
             this.overviewList.push({
               name: ele.name,
@@ -184,7 +184,7 @@ export class ReportMainGroupComponent implements OnInit {
           }
         });
         console.log(this.overviewList);
-        this.serverNum = data.data["服务器总数"];
+        this.serverNum = data.data["在用服务器总数"];
         this.ReportService.setUpdateTime(data.data["更新时间"]);
         // 服务器状态统计
         this.echartsServerData.series[0].data = [];
