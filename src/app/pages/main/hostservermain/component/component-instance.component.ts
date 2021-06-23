@@ -12,6 +12,7 @@ import { Observable } from "rxjs/Observable";
 import { registerLocaleData } from "@angular/common";
 import zh from "@angular/common/locales/zh";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
+import { HostService } from "../host-service";
 
 registerLocaleData(zh);
 declare var $: any;
@@ -24,7 +25,7 @@ declare var layer: any;
   styleUrls: ["component-instance.css"],
 })
 export class ComponentInstanceComponent implements OnChanges, OnInit {
-  constructor(private CmdbService: CmdbService) {}
+  constructor(private CmdbService: CmdbService, private HostService: HostService) {}
   dataListAll: Array<any> = [];
   displayData: Array<any> = [];
   pageSize: number = 10;
@@ -60,7 +61,9 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
     ) {
       this.keyword = ''
       this.pageIndex = 1
-      this.getInsByComponentID();
+      setTimeout(() => {
+        this.getInsByComponentID();
+      }, 1000);
     }
   }
   // 获取当前组件的组件实例
@@ -70,7 +73,15 @@ export class ComponentInstanceComponent implements OnChanges, OnInit {
     let url = `businessTopo/getInsByComponentID.do?componentId=${this.nodeInfo["id"]}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        this.dataListAll = data.data;
+        const findRules: Array<object> =  this.HostService.getFindRules()
+        this.dataListAll = data.data.map((ele:Object) => {
+          let ruleInstance: object = {}
+          ruleInstance = findRules.find((rule: object) =>{
+            return rule['id'] === ele['ruleId']
+          })
+          ele['ruleName'] = ruleInstance['name']
+          return ele
+        })
         this.initFilterData();
       } else {
         toastr["error"](data.message);

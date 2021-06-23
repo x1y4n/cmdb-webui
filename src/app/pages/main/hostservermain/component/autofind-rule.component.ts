@@ -19,6 +19,7 @@ import {
   Validators,
 } from "@angular/forms";
 import { NzTreeNode } from "ng-zorro-antd";
+import { HostService } from "../host-service";
 
 registerLocaleData(zh);
 declare var $: any;
@@ -33,7 +34,7 @@ import { ruleRes } from "./data";
   styleUrls: ["autofind-rule.css"],
 })
 export class AutoFindRuleComponent implements OnInit, OnChanges {
-  constructor(private CmdbService: CmdbService, private fb: FormBuilder) {
+  constructor(private CmdbService: CmdbService, private fb: FormBuilder, private HostService: HostService) {
     this.validateForm = this.fb.group({
       name: ["", [Validators.required], [this.nameValidator]],
       componentInstancePrefixName: [
@@ -111,6 +112,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.dataListAll = data.data;
+        this.HostService.setFindRules(data.data);
         this.dataListAll.forEach((ele) => {
           ele.componentName = this.nodeInfo["title"];
         });
