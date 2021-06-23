@@ -24,7 +24,7 @@
           />
           <img
             class="overview-icon"
-            *ngIf="overviewItem.name === '服务器总数'"
+            *ngIf="overviewItem.name === '在用服务器总数'"
             src="../../../../../assets/img/report-center/icon-report-server.svg"
             alt=""
           />
@@ -42,11 +42,11 @@
       </div>
       <div class="overview-echarts">
         <div>
-          <div class="echarts-container" *ngIf="serverNum!=0">
+          <div class="echarts-container" *ngIf="serverNum != 0">
             <div class="content-title">服务器状态统计</div>
             <report-echarts [echartData]="echartsServerData"></report-echarts>
           </div>
-          <div class="echarts-container" *ngIf="serverNum!=0">
+          <div class="echarts-container" *ngIf="serverNum != 0">
             <div class="content-title">各数据中心服务器状态统计</div>
             <report-echarts
               [echartData]="echartsAllServerData"
@@ -119,7 +119,7 @@
                 id=""
                 style="text-align: right"
               >
-                服务器总数
+                在用服务器总数
               </th>
               <th
                 nzShowSort
@@ -171,7 +171,7 @@
                 id=""
                 style="text-align: right"
               >
-                已关机未下架服务器
+                全部系统已关机未下架主机
                 <nz-tooltip [nzTitle]="poweroffUnremovedServerTips">
                   <i
                     nz-tooltip
@@ -184,16 +184,10 @@
           </thead>
           <tbody>
             <tr *ngFor="let data of nzTable.data">
-              <td
-                [title]="data.maintainName"
-                style="text-align: left"
-              >
+              <td [title]="data.maintainName" style="text-align: left">
                 {{ data.maintainName }}
               </td>
-              <td
-                [title]="data.serverNum"
-                style="text-align: right"
-              >
+              <td [title]="data.serverNum" style="text-align: right">
                 {{ data.serverNum }}
               </td>
               <td [title]="data.hostNum" style="text-align: right">

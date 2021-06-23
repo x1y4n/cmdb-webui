@@ -40,7 +40,7 @@ export const echartsServerData = {
   series: [
     {
       type: "bar",
-      data: '',
+      data: "",
       //设置柱子的宽度
       barWidth: 30,
       z: 3,
@@ -98,7 +98,7 @@ export const echartsAllServerData = {
   },
   xAxis: {
     type: "category",
-    data: '',
+    data: "",
     axisTick: {
       alignWithLabel: true,
     },
@@ -163,7 +163,7 @@ export const echartsAllServerData = {
           },
         },
       },
-      data: '',
+      data: "",
     },
     {
       name: "已上架",
@@ -184,7 +184,7 @@ export const echartsAllServerData = {
           },
         },
       },
-      data: '',
+      data: "",
     },
   ],
 };
@@ -224,7 +224,7 @@ export const echartsHostData = {
   series: [
     {
       type: "bar",
-      data: '',
+      data: "",
       //设置柱子的宽度
       barWidth: 30,
       z: 3,
@@ -320,7 +320,7 @@ export const echartsAllHostData = {
           },
         },
       },
-      data: '',
+      data: "",
     },
     {
       name: "已关机",
@@ -341,7 +341,7 @@ export const echartsAllHostData = {
           },
         },
       },
-      data: '',
+      data: "",
     },
   ],
 };
@@ -469,7 +469,7 @@ export const echartsLinuxVersionData = {
   },
   yAxis: {
     type: "category",
-    data: '',
+    data: "",
     axisLine: {
       show: false,
     },
@@ -477,10 +477,10 @@ export const echartsLinuxVersionData = {
       alignWithLabel: true,
     },
     axisLabel: {
-      interval: 0,//横轴信息全部显示
-      formatter: function(val: any) { //文本标签格式化
-        return val.length > 10 ? `${val.substring(0,10)}...` : val
-      }
+      interval: 0, //横轴信息全部显示
+      // formatter: function(val: any) { //文本标签格式化
+      //   return val.length > 10 ? `${val.substring(0,10)}...` : val
+      // }
     },
   },
   series: [
@@ -495,7 +495,7 @@ export const echartsLinuxVersionData = {
             show: true, //开启显示
             position: "right", //在右方显示
             distance: 0,
-            offset: 'middle',
+            offset: "middle",
             textStyle: {
               //数值样式
               color: "#666",
@@ -504,7 +504,7 @@ export const echartsLinuxVersionData = {
           },
         },
       },
-      data: '',
+      data: "",
     },
   ],
 };
@@ -536,7 +536,7 @@ export const echartsWindowsVersionData = {
   },
   yAxis: {
     type: "category",
-    data: '',
+    data: "",
     axisLine: {
       show: false,
     },
@@ -544,10 +544,10 @@ export const echartsWindowsVersionData = {
       alignWithLabel: true,
     },
     axisLabel: {
-      interval: 0,//横轴信息全部显示
-      formatter: function(val: any) { //文本标签格式化
-        return val.length > 10 ? `${val.substring(0,10)}...` : val
-      }
+      interval: 0, //横轴信息全部显示
+      // formatter: function(val: any) { //文本标签格式化
+      //   return val.length > 10 ? `${val.substring(0,10)}...` : val
+      // }
     },
   },
   series: [
@@ -555,7 +555,7 @@ export const echartsWindowsVersionData = {
       name: "主机OS版本统计Top5-Windows",
       type: "bar",
       barWidth: "15px",
-      stack: 'chart',
+      stack: "chart",
       z: 3,
       itemStyle: {
         normal: {
@@ -572,7 +572,7 @@ export const echartsWindowsVersionData = {
           },
         },
       },
-      data: '',
+      data: "",
     },
   ],
 };

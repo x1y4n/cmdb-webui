@@ -1,207 +1,72 @@
-.cmdb-hostserver {
+.topo-container {
   height: 100%;
-  overflow-y: scroll;
-  padding-right: 12px;
+  overflow-y: auto;
   overflow-x: hidden;
+  padding-right: 12px;
   padding-bottom: 10px;
 }
-.hostserver-slider {
-  width: 200px;
+.topo-aside {
+  width: 216px;
   background-color: #fff;
   height: 100%;
   margin-right: 16px;
   float: left;
+  padding: 16px;
 }
-.hostserver-slider .hostserver-slider-select {
-  width: calc(100% - 32px);
-  margin: 16px;
+.hostserver-slider-select {
+  width: 100%;
 }
-.hostserver-main {
-  width: calc(100% - 216px);
+/* 主拓扑界面 */
+.topo-content {
+  width: calc(100% - 232px);
   height: 100%;
   float: left;
   background: #fff;
-  padding: 24px 16px;
-}
-.hostserver-slider-content > p {
-  background: #fff;
-  font-weight: bold;
-  line-height: 20px;
-  margin: 0;
-  padding: 10px 28px;
-}
-.hostserver-slider-content > p:hover {
-  cursor: pointer;
-}
-.hostserver-slider-content > p.active {
-  background: #3888ff;
-  color: #ffffff;
-}
-/* 主界面 */
-.hostserver-main-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-.hostserver-main-header button {
-  margin-left: 8px;
-}
-.hostserver-main thead tr th {
-  background: #f0f3f5;
-  border: 1px solid #e8e8e8;
-  font-size: 12px !important;
-}
-th,
-td {
-  padding: 0px !important;
-  /* line-height: 38px; */
-  height: 38px;
-  font-size: 14px;
-  text-align: center !important;
-  min-width: 150px;
-}
-.ant-modal-header {
-  background-color: #fff;
-}
-.hostserver-modal-header {
-  font-size: 12px;
-  cursor: pointer;
-  font-weight: 600;
-  display: inline-block;
-  padding: 8px;
-  height: 35px;
-  background: #fff;
-}
-.layui-layer-content {
-  background-color: #fff !important;
-}
-/* :host ::ng-deep .ant-calendar-picker {
-  margin: 0 8px 12px 0;
-} */
-.hostsever-modification > div > span {
-  width: 70px;
-  display: inline-block;
-  text-align: right;
-}
-.hostsever-modification > div > input {
-  width: calc(100% - 80px);
-}
-.hostsever-modification > div > .ant-select {
-  width: 200px;
-}
-.hostserver-dia {
-  border-bottom: 1px solid #e8e8e8;
-  height: 100%;
-  overflow: auto;
-}
-.dia-header {
-  font-size: 12px;
-  font-weight: bold;
-  color: #666666;
-  height: 40px;
-  line-height: 40px;
-  background: #f0f3f5;
-  border-bottom: 1px solid #e8e8e8;
-  padding: 0 24px;
-}
-.dia-content {
-  list-style: none;
-  padding: 0;
-}
-.dia-content li {
-  padding: 12px 24px;
-  color: #333333;
-}
-.tit {
-  width: 168px;
-  padding-top: 0px !important;
-}
-/deep/ .modified-record .ant-form-item-label {
-  width: 70px  !important;
-}
-/deep/ .base-info-form .ant-form-item-label {
-  width: 70px  !important;
-}
-.custom-filter-dropdown {
-  padding: 8px;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, .2);
-}
-.filter-btn {
-  border-top: 1px solid #e8e8e8;
-  padding: 10px;
-  margin: 12px 0;
-}
-.filter-checkbox {
-  padding: 4px;
-}
-.highLight-icon {
-  color: #1890ff !important;
-}
-.filterDropdown {
-  float: left;
-  left: 125px;
-}
-.attr-div {
-  margin-top: 8px;
-  display: inline-block;
-}
-
-
-.attr-span-left {
-  display: inline-block;
-  width: 150px;
-  text-align: right;
-  font-size: 12px
-}
-
-.attr-span-right {
-  display: inline-block; 
-  text-indent: 5px;
-  font-size: 12px;
+  padding: 0 16px 24px;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+}
+.custom-node {
+  width: calc(100% - 28px);
+  display: inline-block;
   position: relative;
-  top: 5px;
-}
-.single-search-host {
-  display: inline-block;
   vertical-align: middle;
-  width: 300px;
 }
-/deep/ .single-search-host > .single-search > div > div {
-  position: absolute;
-  left: 0px !important;
-}
-/deep/ .ant-calendar-picker {
-  width: 350px;
-}
-
-/* 调整表格中下拉框样式 */
-/* ::ng-deep .table-search .mr {
-  width: 168px !important;
-  margin-bottom: 0 !important;
-  left: 0 !important;
-}
-::ng-deep .table-search .mr .tit {
-  text-indent: 0 !important;
-} */
-
-/deep/ .ant-dropdown {
-  width: 168px !important;
-}
-/deep/ .ant-radio-inner {
-  border-radius: 50% !important;
-}
-
-.ellipsis {
-  overflow: hidden;
+.node-title {
+  /* width: calc(100% - 40px); */
+  display: inline-block;
+  overflow: auto;
   white-space: nowrap;
   text-overflow: ellipsis;
+  vertical-align: middle;
+  margin-right: 16px;
+}
+.node-button {
+  min-width: 40px;
+  position: absolute;
+  right: 0;
+  text-align: right;
+}
+.tree-content {
+  height: calc(100% - 96px);
+  overflow-y: auto;
+  width: 100%;
 }
 
-::ng-deep .newForm .ant-form-item{
-  margin-bottom: 0px;
+.topo-node-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+  font-size: 12px;
+  text-align: center;
+  color: #fff;
+  font-style: normal;
+  background: #c3cdd7;
+}
+.high-light {
+  background: #e2efff;
+  color: #498fe0;
+}
+.highlight-sel {
+  background: #beebff;
 }

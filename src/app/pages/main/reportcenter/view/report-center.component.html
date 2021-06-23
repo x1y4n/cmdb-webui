@@ -11,6 +11,7 @@
           [class]="
             index === activeGroupIndex ? 'report-list active' : 'report-list'
           "
+          [title]="reportItem.name"
           (click)="reportGroupChange(index, reportItem)"
         >
           {{ reportItem.name }}
@@ -19,7 +20,7 @@
     </div>
 
     <div class="module-layout" *ngIf="!reportDetail">
-      <div class="export-pdf-container"  id="exportPdf">
+      <div class="export-pdf-container" id="exportPdf">
         <div class="module-top">
           <div>
             <nz-select
@@ -27,7 +28,7 @@
               style="width: 200px"
               nzShowSearch
               nzAllowClear
-              nzPlaceHolder="Select a person"
+              nzPlaceHolder="请选择一个行政组"
               [(ngModel)]="adminGroupName"
               (ngModelChange)="adminGroupChange()"
             >
@@ -35,7 +36,8 @@
                 *ngFor="let groupItem of adminGroupList"
                 [nzLabel]="groupItem"
                 [nzValue]="groupItem"
-              ></nz-option>
+              >
+              </nz-option>
             </nz-select>
           </div>
           <div>
@@ -50,9 +52,7 @@
         <report-main
           [pageSize]="pageSize"
           [isShowSizeChanger]="isShowSizeChanger"
-          *ngIf="
-            'serverHostAll' === reportType
-          "
+          *ngIf="'serverHostAll' === reportType"
           [adminGroupName]="adminGroupName"
           [reportType]="reportType"
           #reportMain
@@ -60,9 +60,7 @@
         <report-main-group
           [pageSize]="pageSize"
           [isShowSizeChanger]="isShowSizeChanger"
-          *ngIf="
-            'serverHostGroup' === reportType
-          "
+          *ngIf="'serverHostGroup' === reportType"
           [adminGroupName]="adminGroupName"
           [reportType]="reportType"
           #reportMainGroup

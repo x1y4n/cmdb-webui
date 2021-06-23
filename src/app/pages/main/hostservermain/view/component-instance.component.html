@@ -1,0 +1,133 @@
+<div class="component-instance" [style.height.px]="pageHeight - 160">
+  <div
+    class="cluster-tips"
+    *ngIf="nodeInfo['objType'] !== 'component' || !nodeInfo['id']"
+  >
+    <span>！非业务组件，无组件实例，请选择相应组件进行查看</span>
+  </div>
+  <div *ngIf="nodeInfo['objType'] === 'component' && nodeInfo['id']">
+    <div>
+      <nz-input-group [nzSuffix]="suffixTemplate" class="input-search">
+        <input
+          type="text"
+          nz-input
+          placeholder="请输入关键字查询"
+          [(ngModel)]="keyword"
+          (keyup.enter)="onSearch()"
+        />
+      </nz-input-group>
+      <ng-template #suffixTemplate>
+        <i
+          class="anticon anticon-close"
+          *ngIf="keyword.length !== 0"
+          (click)="clearKeyword()"
+        ></i>
+        <i class="anticon anticon-search" (click)="onSearch()"></i>
+      </ng-template>
+    </div>
+    <nz-table
+      #nzTable
+      [nzScroll]="{ x: '980px', y: pageHeight - 300 + 'px' }"
+      [nzData]="displayData"
+      [nzLoading]="tableLoading"
+      nzShowSizeChanger
+      [(nzPageSize)]="pageSize"
+      [(nzPageIndex)]="pageIndex"
+      [nzFrontPagination]="false"
+      [nzShowTotal]="totalTemplate"
+      [nzTotal]="totalNum"
+      (nzPageIndexChange)="pageIndexChange()"
+      (nzPageSizeChange)="pageSizeChange()"
+    >
+      <thead (nzSortChange)="sortChange($event)" nzSingleSort>
+        <tr>
+          <th id="" nzShowExpand nzWidth="50px"></th>
+          <th
+            nzShowSort
+            nzSortKey="instanceName"
+            id=""
+            nzWidth="200px"
+            style="text-align: center"
+          >
+            组件实例名称
+          </th>
+          <th nzSortKey="installPath" nzWidth="200px" id="" style="text-align: center">
+            安装路径
+          </th>
+          <th
+            nzWidth="100px"
+            nzSortKey="processNum"
+            id=""
+            style="text-align: center"
+          >
+            进程数量
+          </th>
+          <th nzSortKey="componentName" nzWidth="150px" id="" style="text-align: center">
+            关联组件
+          </th>
+          <th nzWidth="125px" id="" style="text-align: center">
+            关联的发现规则
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-template ngFor let-data [ngForOf]="nzTable.data">
+          <tr>
+            <td nzShowExpand [(nzExpand)]="data.expand"  nzWidth="50px"></td>
+            <td [title]="data.instanceName"  nzWidth="200px" style="text-align: center">
+              {{ data.instanceName }}
+            </td>
+            <td [title]="data.installPath" nzWidth="200px" style="text-align: center">
+              {{ data.installPath }}
+            </td>
+            <td [title]="data.processNum" nzWidth="100px" style="text-align: center">
+              {{ data.processNum }}
+            </td>
+            <td [title]="data.componentName" nzWidth="150px" style="text-align: center">
+              {{ data.componentName }}
+            </td>
+            <td style="text-align: center"  nzWidth="125px">
+              <span class="autofind-process" (click)="goAutofindRule()"
+                >{{data.ruleName}}</span
+              >
+            </td>
+          </tr>
+          <tr [nzExpand]="data.expand">
+            <td></td>
+            <td colspan="7">
+              <nz-table
+                #innerTable
+                [nzShowPagination]="false"
+                [nzData]="data.processPoList"
+              >
+                <thead>
+                  <tr>
+                    <th>主机名称</th>
+                    <th>ip</th>
+                    <th>进程名称</th>
+                    <th>端口</th>
+                    <th>工作路径</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let dataInner of innerTable.data">
+                    <td style="text-align: left">
+                      {{ data.hostName }}
+                    </td>
+                    <td style="text-align: left">{{ data.ip }}</td>
+                    <td style="text-align: left">{{ dataInner.name }}</td>
+                    <td style="text-align: left">{{ dataInner.port }}</td>
+                    <td style="text-align: left">{{ dataInner.workPath }}</td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </td>
+          </tr>
+        </ng-template>
+      </tbody>
+    </nz-table>
+    <ng-template #totalTemplate>
+      {{ "共" + totalNum + "条" }}
+    </ng-template>
+  </div>
+</div>

@@ -123,8 +123,16 @@ export class CmdbTableComponent implements OnInit {
 
     }
 
-
+    //页面的高度自适应
+    pageHeight: number;
     ngOnInit() {
+      this.pageHeight = document.documentElement.clientHeight;
+      Observable.fromEvent(window, "resize")
+        .debounceTime(100) // 以免频繁处理
+        .subscribe((event) => {
+          // 这里处理页面变化时的操作
+          this.pageHeight = document.documentElement.clientHeight;
+        });
         // if(!this.showSel) {
         //     this.showSel = true;
         //     this.multiSelect()

@@ -216,6 +216,21 @@ td {
   text-align: center;
 }
 
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: #d0d0d0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 table thead tr th {
   font-size: 12px;
 }
