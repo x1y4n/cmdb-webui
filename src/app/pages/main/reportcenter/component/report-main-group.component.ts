@@ -195,13 +195,15 @@ export class ReportMainGroupComponent implements OnInit {
         this.echartsServerData = Object.assign({}, this.echartsServerData);
         // 各数据中心服务器状态统计
         let partsKey = Object.keys(data.data["各数据中心服务器状态统计"]);
-        this.echartsAllServerData.xAxis.data = partsKey;
         this.echartsAllServerData.series[0].data = partsKey.map((ele) => {
           return data.data["各数据中心服务器状态统计"][ele]["库房"] || 0;
         });
         this.echartsAllServerData.series[1].data = partsKey.map((ele) => {
           return data.data["各数据中心服务器状态统计"][ele]["已上架"] || 0;
         });
+        this.echartsAllServerData.xAxis.data = partsKey.map(ele => {
+          return ele === 'null' ? '其他' : ele
+        })
         this.echartsAllServerData = Object.assign(
           {},
           this.echartsAllServerData
@@ -215,13 +217,15 @@ export class ReportMainGroupComponent implements OnInit {
         this.echartsHostData = Object.assign({}, this.echartsHostData);
         // 各数据中心主机状态统计
         let partsKeyHost = Object.keys(data.data["各数据中心主机状态统计"]);
-        this.echartsAllHostData.xAxis.data = partsKeyHost;
         this.echartsAllHostData.series[0].data = partsKeyHost.map((ele) => {
           return data.data["各数据中心主机状态统计"][ele]["运行中"] || 0;
         });
         this.echartsAllHostData.series[1].data = partsKeyHost.map((ele) => {
           return data.data["各数据中心主机状态统计"][ele]["已关机"] || 0;
         });
+        this.echartsAllHostData.xAxis.data = partsKeyHost.map(ele => {
+          return ele === 'null' ? '其他' : ele
+        })
         this.echartsAllHostData = Object.assign({}, this.echartsAllHostData);
         // 主机类型占比
         this.echartsHostTypeData.series[0].data[0].value =
