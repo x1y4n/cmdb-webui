@@ -199,6 +199,25 @@ export class ReportCenterComponent implements OnInit {
       this.reportMainUser.getServerListByFilter(true)
     }
     let that = this
+    // 延长页面渲染时间
+    let time = 0
+    if(this.reportType !== 'serverHostUser') {
+       time = 500
+    } else if(this.reportMainUser.totalGroupNum.length < 5) {
+      time = 1500
+    } else if (this.reportMainUser.totalGroupNum.length < 10) {
+      time = 2000
+    } else if (this.reportMainUser.totalGroupNum.length < 15) {
+      time = 3000
+    } else if (this.reportMainUser.totalGroupNum.length < 20) {
+      time = 4000
+    } else if (this.reportMainUser.totalGroupNum.length < 25) {
+      time = 5000
+    } else if (this.reportMainUser.totalGroupNum.length < 30) {
+      time = 6000
+    } else {
+      time = 7000
+    }
     setTimeout(() => {
       const targetDom = document.getElementById("exportPdf");
       let reportName =
@@ -218,21 +237,20 @@ export class ReportCenterComponent implements OnInit {
         var img = new Image();
         const width = targetDom.clientWidth; // / 4
         const height = targetDom.clientHeight;
-        console.log(width, height);
         img.src = pageData;
         img.onload = function () {
           // 获取dom高度、宽度
-          img.width = img.width / 2;
-          img.height = img.height / 2;
-          img.style.transform = "scale(0.5)";
+          img.width = img.width / 10;
+          img.height = img.height / 10;
+          img.style.transform = "scale(0.1)";
           let pdf;
           if (width > height) {
             // 此可以根据打印的大小进行自动调节
-            pdf = new jsPDF("l", "mm", [width * 0.505, height * 0.545]);
+            pdf = new jsPDF("l", "mm", [width * 0.1, height * 0.1]);
           } else {
-            pdf = new jsPDF("p", "mm", [width * 0.505, height * 0.545]);
+            pdf = new jsPDF("p", "mm", [width * 0.1, height * 0.1]);
           }
-          pdf.addImage(pageData, "jpeg", 0, 0, width * 0.505, height * 0.545);
+          pdf.addImage(pageData, "jpeg", 0, 0, width * 0.1, height * 0.1);
           pdf.save(title + ".pdf");
           that.pageSize = 10
           that.isShowSizeChanger = true
@@ -247,7 +265,7 @@ export class ReportCenterComponent implements OnInit {
           }
         };
       });
-    }, 1400);
+    },  time);
   }
   formatTime(dateTime: any) {
     let currentDate = new Date(dateTime);
