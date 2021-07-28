@@ -17,9 +17,9 @@
                         <span class="title">{{icon.imageGroupName}} ({{icon.groupSize}}个)</span>
                     </a>
                     <img *ngIf='icon.imageGroupID!=0' style="margin-top: 15px;cursor:pointer;zoom: 55%;float:right;" (click)='delIconName(icon.imageGroupID)'
-                        src="../../../../../src/assets/img/lm/ic_delete_48px.png">
+                        src="../../../../../src/assets/img/lm/ic_delete_48px.png" alt="">
                     <img *ngIf='icon.imageGroupID!=0' style="margin-top: 20px;cursor:pointer;zoom: 40%;float:right" 
-                        (click)='editIconName(icon.imageGroupID,icon.imageGroupName)' src="../../../../../src/assets/img/lm/ic_create_48px.png">
+                        (click)='editIconName(icon.imageGroupID,icon.imageGroupName)' alt="" src="../../../../../src/assets/img/lm/ic_create_48px.png">
                     <!--<i *ngIf='icon.imageGroupID!=0' class="icon-note" style="color:#637185;cursor:pointer;display:inline-block" data-toggle="modal"
                     data-target="#editIconGounp" (click)='editIconName(icon.imageGroupID,icon.imageGroupName)'></i>
                 <i *ngIf='icon.imageGroupID!=0' class="icon-trash" style="color:#637185;cursor:pointer;display:inline-block" (click)='delIconName(icon.imageGroupID)'></i>-->

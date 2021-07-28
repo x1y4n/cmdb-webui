@@ -216,15 +216,17 @@ CodeMirror.defineMode("vb", function(conf, parserConf) {
             indent(stream, state );
         }
         if (indentInfo === 'dedent') {
-            if (dedent(stream, state)) {
-                return ERRORCLASS;
-            }
+          dedent(stream, state)
+            // if (dedent(stream, state)) {
+            //     return ERRORCLASS;
+            // }
         }
         delimiter_index = '])}'.indexOf(current);
         if (delimiter_index !== -1) {
-            if (dedent(stream, state)) {
-                return ERRORCLASS;
-            }
+          dedent(stream, state)
+            // if (dedent(stream, state)) {
+            //     return ERRORCLASS;
+            // }
         }
 
         return style;

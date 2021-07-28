@@ -174,7 +174,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + this.newOrEditData.imagePath + '" />'
             let file = document.getElementById("fileInput");
             if (file.outerHTML) {
-                file.outerHTML = file.outerHTML;
+                // file.outerHTML = file.outerHTML;
                 // var files = $('#fileInput')
                 $('#fileInput').on('change', function (files: any) {
                     console.log(files)
@@ -188,7 +188,6 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             document.getElementById('preview').innerHTML = '<img style="height:100px;width:100px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;" src="' + config.webServer + '' + data.imagePath + '" />'
             let file = document.getElementById("fileInput");
             if (file.outerHTML) {
-                file.outerHTML = file.outerHTML;
                 // var files = $('#fileInput')
                 $('#fileInput').on('change', function (files: any) {
                     console.log(files)
@@ -246,10 +245,8 @@ export class CmdbAuthoritySysComponent implements OnChanges {
     //保存用户
     saveUser() {
         //验证空
-        if (this.newOrEditData.username == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.newOrEditData.username))) {
-            toastr["warning"]('姓名必填且为中英文数字下划线', '提示：');
-            return
-        } else if (this.newOrEditData.loginname == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.newOrEditData.loginname))) {
+        if (this.newOrEditData.username == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.newOrEditData.username)) 
+          || this.newOrEditData.loginname == '' || !(/^[a-zA-Z0-9_\u4e00-\u9fa5]+$/.test(this.newOrEditData.loginname))) {
             toastr["warning"]('姓名必填且为中英文数字下划线', '提示：');
             return
         } else if (this.newOrEditData.password == '') {
@@ -274,9 +271,7 @@ export class CmdbAuthoritySysComponent implements OnChanges {
             this.newOrEditData.organizationID = this.selectOrgID
         }
         //验证密码是否改动 未改动不加密
-        if (this.newOrEditData.password == this.prePassword) {
-            this.newOrEditData.password
-        } else {
+        if (this.newOrEditData.password != this.prePassword) {
             //先验证长度
             if (this.newOrEditData.password.length < 6) {
                 toastr["warning"]("密码长度不能少于6位", "提示：");
@@ -341,13 +336,13 @@ export class CmdbAuthoritySysComponent implements OnChanges {
         })
     }
     cancel() {
-        this.newOrEditData == ''
+        this.newOrEditData = ''
         $('#newOrEditUser').modal('hide')
         let file = document.getElementById("fileInput");
         let preDiv = document.getElementById('preview')
         let imgs = $('#preview img')
         if (file.outerHTML) {
-            file.outerHTML = file.outerHTML;
+            // file.outerHTML = file.outerHTML;
             preDiv.removeChild(imgs[0])
         }
     }

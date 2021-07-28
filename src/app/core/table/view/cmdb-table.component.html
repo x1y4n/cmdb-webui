@@ -47,8 +47,8 @@
           <multi-select [allRow]='allRow' [ismaintain]='false' (selected)='getSelData($event)'></multi-select>
         </div>
 
-        <img style="zoom:58%" title="属性筛选" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
-        <img class="fileinput-new" (click)='upload()' title="上传" data-provides="fileinput"
+        <img style="zoom:58%" alt="" title="属性筛选" src="../../../../../src/assets/img/lm/ic_visibility_black_24px.png">
+        <img class="fileinput-new" alt="" (click)='upload()' title="上传" data-provides="fileinput"
           style="cursor:pointer;zoom:50%;border-left:1px solid #0077D2"
           src="../../../../../src/assets/img/lm/ic_file_upload_black_24px.png">
         <div *ngIf='uploadDiv'
@@ -62,7 +62,7 @@
           <!--<a href="javascript:;" class="close fileinput-exists" id="closeUpload" (click)='disUploadBtn(false)' data-dismiss="fileinput"> </a>-->
         </div>
 
-        <img style="cursor:pointer;zoom:50%" title="下载模板" (click)="downLoadSimple()"
+        <img style="cursor:pointer;zoom:50%" alt="" title="下载模板" (click)="downLoadSimple()"
           src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
         <!--<img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_delete_48px.png">-->
         <button class="export-btn" type="button" (click)="exportInstance()">导出</button>
@@ -165,7 +165,7 @@
         <div class="col-md-11 modal-text" style="font-size:16px; margin-left:3%; "><span style="line-height: 34px;">请选择维护组：</span>
           <input maxlength="14" [(ngModel)]='keyword' type="text" (keyup.enter)='setMaintainGroup()' name='search' class="form-control input-circle"
           style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 100%;" placeholder="请输入关键字搜索，回车查询"></div>
-        <ul style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:  0 auto;" id="mainM">
+        <ul style="padding:0px;overflow-y: auto;width: 95%;margin:  0 auto;" id="mainM">
           <li *ngFor='let groupInfo of mainMGroup'>
             <a href="javascript:;" [ngClass]="{'selMainLi':selMainID==groupInfo.maintainGroupID}"
               (click)='chooseGroup(groupInfo.maintainGroupID)'>
@@ -175,7 +175,7 @@
                   aria-hidden="true"></i></span>
             </a>
             <ul *ngIf="groupInfo.systemList.length!==0 && selMainID==groupInfo.maintainGroupID"
-              style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+              style="padding:0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
               <li *ngFor="let item of groupInfo.systemList">
                 <a href="javascript:;" [ngClass]="{'selMainLi':appSystemID==item.ID}"
                   (click)='chooseMaintain(item.ID, groupInfo.maintainGroupID)'>{{item.Name}}</a>

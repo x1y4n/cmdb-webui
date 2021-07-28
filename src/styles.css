@@ -58,7 +58,7 @@ html {
     scrollbar-face-color: #bfbfbf;
     /*滚动条颜色*/
     scrollbar-highlight-color: #000;
-    scrollbar-3dlight-color: #000;
+    /* scrollbar-3dlight-color: #000; */
     scrollbar-darkshadow-color: #000;
     scrollbar-Shadow-color: #adadad;
     /*滑块边色*/
@@ -83,7 +83,7 @@ html {
 } */
 
 body, div, input, label, select, option, textarea, button, fieldset, legend, span, td, li, h1, h2, h3, h4, h5, h6 {
-    font-family: '微软雅黑';
+    font-family: '微软雅黑', sans-serif;
     font-weight: 400
 }
 
@@ -93,7 +93,7 @@ thead {
 
 th {
     /* font-family: PingFangSC-Medium; */
-    font-family: '微软雅黑';
+    font-family: '微软雅黑', sans-serif;
     font-size: 18px;
     letter-spacing: 0.23px;
     text-align: center;
@@ -643,7 +643,6 @@ a.btn:hover {
       position: absolute;
       z-index: 100000009;
       background-color: #fff;
-      overflow: hidden;
   }
 
 .node-detail-info .tooltip-detail-property {

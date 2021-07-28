@@ -158,7 +158,6 @@ var CmdbRelaComponent = (function () {
                 _this.resultSet['link.des'] = rela['styleObject'] && rela['styleObject']['link.des'] || '';
                 _this.resultSet['link.type'] = rela['styleObject'] && rela['styleObject']['link.type'] || 'arc';
                 if (rela['styleObject'] && rela['styleObject']['link.pattern']) {
-                    _this.resultSet['link.pattern'] = [];
                     _this.resultSet['link.pattern'] = [rela['styleObject']['link.pattern'][0], rela['styleObject']['link.pattern'][1]];
                 }
                 else {

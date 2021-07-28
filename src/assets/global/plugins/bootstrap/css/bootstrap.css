@@ -245,7 +245,7 @@ th {
   position: relative;
   top: 1px;
   display: inline-block;
-  font-family: 'Glyphicons Halflings';
+  font-family: 'Glyphicons Halflings', sans-serif;
   font-style: normal;
   font-weight: normal;
   line-height: 1;
@@ -5629,7 +5629,7 @@ button.close {
   visibility: hidden; }
 
 .text-hide {
-  font: 0/0 a;
+  font: 0/0 a,sans-serif;
   color: transparent;
   text-shadow: none;
   background-color: transparent;

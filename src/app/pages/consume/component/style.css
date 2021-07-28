@@ -24,8 +24,8 @@ td {
   font-size: 12px;
   text-align: center !important;
 }
-.nav nav-tabs > li > a {
-  font-family: PingFangSC-Medium;
+.nav .nav-tabs > li > a {
+  font-family: PingFangSC-Medium, sans-serif;
   font-size: 24px;
   color: rgba(0, 0, 0, 0.5);
   letter-spacing: 0.34px;
@@ -45,7 +45,7 @@ p {
   display: block;
   margin-right: -10px;
   content: "*";
-  font-family: SimSun;
+  font-family: SimSun, sans-serif;
   font-size: 12px;
   color: #f50;
   float: right;
@@ -325,7 +325,7 @@ li.nav-bg a.active {
   margin: 5px;
   /* cursor:pointer; */
   /* padding-left:10px;  */
-  font-family: PingFangSC-Semibold;
+  font-family: PingFangSC-Semibold, sans-serif;
   font-size: 12px;
   color: rgba(0, 0, 0, 0.85);
 }
@@ -337,7 +337,7 @@ li.nav-bg a.active {
   line-height: 25px;
   text-align: center;
   margin-right: 2px;
-  font-family: PingFangSC-Semibold;
+  font-family: PingFangSC-Semibold, sans-serif;
   font-size: 12px;
   color: rgba(0, 0, 0, 0.85);
 }
@@ -383,12 +383,12 @@ li.nav-bg a.active {
   -o-border-radius: 5px !important ;
 }
 .machineBox .machineName {
-  font-family: PingFang-SC-Medium;
+  font-family: PingFang-SC-Medium, sans-serif;
   font-size: 14px;
   color: #000000;
 }
 .machineBox .machineNumber {
-  font-family: PingFang-SC-Regular;
+  font-family: PingFang-SC-Regular, sans-serif;
   font-size: 12px;
   color: #000000;
 }
@@ -519,10 +519,7 @@ li.nav-bg a.active {
 
   margin: 3px 0 0 0;
 
-  font-size: 12px;
-  color: #ffffff;
-  letter-spacing: 0.23px;
-  font-family: PingFangSC-Regular;
+  font-family: PingFangSC-Regular, sans-serif;
   font-size: 10px;
   color: #ffffff;
   letter-spacing: 0.14px;
@@ -533,7 +530,7 @@ li.nav-bg a.active {
   height: 22px;
   margin-bottom: 30px;
   border-left: 4px solid #3a88ff;
-  font-family: PingFangSC-Medium;
+  font-family: PingFangSC-Medium, sans-serif;
   font-size: 14px;
   color: rgba(0, 0, 0, 0.64);
   padding-left: 10px;

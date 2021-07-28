@@ -78,7 +78,6 @@ var $dp, WdatePicker;
 		autoPickDate : null,
 		qsEnabled : true,
 		autoShowQS : false,
-		opposite : false,
 		hmsMenuCfg : {
 			H : [1, 6],
 			m : [5, 6],

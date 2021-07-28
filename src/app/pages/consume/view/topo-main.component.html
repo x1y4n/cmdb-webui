@@ -66,7 +66,7 @@
             <input placeholder="请输入拓扑图名称、创建人关键字" (keyup.enter)="getConsumeGraphList()" [(ngModel)]="keywords"
               name="keywords"
               style="width: 91%; height: 89%; border:1px solid #ccc; padding:0 0 0 5px; margin:0; outline:none;    border-radius: 4px !IMPORTANT;" />
-            <span style="display:inline-block;height:100%"> <img
+            <span style="display:inline-block;height:100%"> <img alt=""
                 src="../../../../../src/assets/img/ic_search_black_24px.png" style="width:20px; border: none"
                 (click)="getConsumeGraphList()"></span>
           </div>
@@ -85,7 +85,7 @@
             <ng-container *ngIf="loadingList ">
               <div style="width:98%;background-color:#fff;margin-left:1%"
                 *ngIf="(maintainGroupList.resultSet==null || maintainGroupList.resultSet.length==0) && selected==2 && selectedtopoType !=2">
-                <img src="../../../../assets/img/timg.jpg" style="display:block;margin:0 auto" alt="">
+                <img src="../../../../assets/img/timg.jpg" alt="" style="display:block;margin:0 auto" alt="">
               </div>
               <ng-container *ngIf="selectedtopoType !=2">
                 <div class="col-md-3" *ngFor="let key of maintainGroupList.resultSet;let i = index;">
@@ -99,7 +99,7 @@
                       (click)="intoConumeList(key.maintainGroupID, key.topoConsumeGraphCount,key.cusConsumeGraphCount)">
                       <div class="col-md-12 group-pic-box" style="height:100%;">
                         <div class="group-pic-box" style="display: flex;justify-content: center;align-items: center;">
-                          <img src="../../../../assets/img/group_8.png">
+                          <img src="../../../../assets/img/group_8.png" alt="">
                         </div>
                       </div>
                     </div>
@@ -135,7 +135,7 @@
                                              justify-content: center;">
                             <div class="group-pic-box"
                               style="display: flex;justify-content: center;align-items: center;">
-                              <img src="../../../../assets/img/group_4.png">
+                              <img src="../../../../assets/img/group_4.png" alt="">
                             </div>
                           </div>
                         </div>
@@ -153,7 +153,7 @@
                     <div style="height:28%;background-color:#fff;overflow:hidden;">
                       <div style="height:20%; width: 100%; background-color:white;margin-top:10px;position: relative;">
                         <div
-                          style=" width: 100%;height:100%; text-align:center; font-family: PingFangSC-Medium; font-size: 12px; color: rgba(0,0,0);position: absolute;top:30%;transform: translateY(-50%);">
+                          style=" width: 100%;height:100%; text-align:center; font-family: PingFangSC-Medium, sans-serif; font-size: 12px; color: rgba(0,0,0);position: absolute;top:30%;transform: translateY(-50%);">
                           {{key.name}}
                         </div>
                       </div>
@@ -202,7 +202,7 @@
 
                             <div *ngIf="selectedtopoType ==1" class="group-pic-box"
                               style="display: flex;justify-content: center;align-items: center;">
-                              <img src="../../../../assets/img/group_8.png">
+                              <img src="../../../../assets/img/group_8.png" alt="">
                             </div>
 
                           </div>
@@ -210,9 +210,9 @@
                         </div>
 
                         <div class="deleteTopoDiv" style="text-align:center; display:none;">
-                          <span><img width="8%" src="../../../../../src/assets/img/ic_create_48px.png"
+                          <span><img width="8%" src="../../../../../src/assets/img/ic_create_48px.png" alt=""
                               (click)="resertAdding('2',topoGraph)" /></span>
-                          <span><img width="8%" src="../../../../../src/assets/img/ic_delete_48px.png"
+                          <span><img width="8%" src="../../../../../src/assets/img/ic_delete_48px.png" alt=""
                               (click)="deleteConsumeGraph(topoGraph.consumeGraphID)" /></span>
                         </div>
 
@@ -232,13 +232,13 @@
                     <div style="height:28%;background-color:#fff;overflow:hidden;">
                       <div style="height:20%; width: 100%; background-color:white;margin-top:10px;position: relative;">
                         <div
-                          style=" width: 100%;height:100%; text-align:center; font-family: PingFangSC-Medium; font-size: 12px; color: rgba(0,0,0);position: absolute;top:30%;transform: translateY(-50%);">
+                          style=" width: 100%;height:100%; text-align:center; font-family: PingFangSC-Medium, sans-serif; font-size: 12px; color: rgba(0,0,0);position: absolute;top:30%;transform: translateY(-50%);">
                           {{topoGraph.consumeGraphName}}
                         </div>
                       </div>
 
                       <div
-                        style="width:100%;margin-top:3%;text-align:center; font-family: PingFangSC-Medium; font-size: 10px; color: rgba(0,0,0,0.50);">
+                        style="width:100%;margin-top:3%;text-align:center; font-family: PingFangSC-Medium, sans-serif; font-size: 10px; color: rgba(0,0,0,0.50);">
                         管理员：{{topoGraph.modifyUser}}
                       </div>
                     </div>
@@ -256,7 +256,7 @@
                                                  justify-content: center;">
                             <div class="group-pic-box"
                               style="display: flex;justify-content: center;align-items: center;">
-                              <img src="../../../../assets/img/group_4.png">
+                              <img src="../../../../assets/img/group_4.png" alt="">
                             </div>
                           </div>
                         </div>
@@ -276,7 +276,7 @@
                     <div style="height:28%;background-color:#fff;overflow:hidden;">
                       <div style="height:20%; width: 100%; background-color:white;margin-top:10px;position: relative;">
                         <div
-                          style=" width: 100%;height:100%; text-align:center; font-family: PingFangSC-Medium; font-size: 12px; color: rgba(0,0,0);position: absolute;top:30%;transform: translateY(-50%);">
+                          style=" width: 100%;height:100%; text-align:center; font-family: PingFangSC-Medium, sans-serif; font-size: 12px; color: rgba(0,0,0);position: absolute;top:30%;transform: translateY(-50%);">
                           {{key.name}}
                         </div>
                       </div>
@@ -299,7 +299,7 @@
             <div class="col-md-3" *ngIf="selected==3 && selectedtopoType!= 2" style=""
               (click)="(createNewgraph(consumeGraphType))">
               <div class="TopologyBox" style="display: flex;justify-content: center;align-items: center;">
-                <div><img src="../../../../../src/assets/img/ic_add_black_24px.png" /></div>
+                <div><img src="../../../../../src/assets/img/ic_add_black_24px.png" alt=""/></div>
               </div>
             </div>
 
@@ -376,13 +376,13 @@
     <div class="col-md-10 consume-topo-list"
       style="height:90%;  padding:0; overflow-y: scroll;background: #ffffff;border-radius: 2px;">
       <div
-        style="font-family: PingFangSC-Medium; font-size: 16px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;"
+        style="font-family: PingFangSC-Medium, sans-serif; font-size: 16px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;"
         *ngIf="showContent=='cabinet'">
         <div style="display:inline-block;padding-left:20px;">
           <img src="../../../../assets/img/machineRoom.png" alt="">
         </div>
         <div
-          style="display:inline-block;padding-left:10px;font-family: PingFang-SC-Medium;font-size: 20px;color: #000000;">
+          style="display:inline-block;padding-left:10px;font-family: PingFang-SC-Medium, sans-serif;font-size: 20px;color: #000000;">
           当前机房：{{currentMachine}}</div>
         <div style="float:right;">
           <button type="button" class="template-btn"
@@ -425,7 +425,7 @@
         <ng-container>
           <div class="col-md-12" *ngFor="let canbinet of cabinetList,let j=index ">
             <div
-              style="padding-left: 10px;font-family: MicrosoftYaHei-Bold;font-size: 14px;color: #3A88FF;margin-top: 10px;border-left: 4px solid;margin-left: 6px;    cursor: pointer;"
+              style="padding-left: 10px;font-family: MicrosoftYaHei-Bold, sans-serif;font-size: 14px;color: #3A88FF;margin-top: 10px;border-left: 4px solid;margin-left: 6px;    cursor: pointer;"
               (click)="toggleShow(j,canbinet)">
               {{canbinet.id}}排
               <button class="layui-btn">{{!!cabinetDetailListTwoArray[j+1] ? '-' :'+'}}</button>
@@ -493,7 +493,7 @@
   <div *ngIf="consumeGraphType!==1" class="col-md-12"
     style="height:50px; width:99.2%; background-color:white; padding:0; margin:20px 10px 0;">
     <div
-      style="font-family: PingFangSC-Medium; font-size: 16px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;">
+      style="font-family: PingFangSC-Medium, sans-serif; font-size: 16px; color: #000000; letter-spacing: 0.41px; line-height: 33px; margin:10px 15px 0 0;">
       <div _ngcontent-c4="" style="float:left;height:33px; width:4px; margin:0 5px 0 10px; background:#007BD4;"></div>
       {{type=='view'?'显示视图':'编辑视图'}}:{{topoName}}
       <div *ngIf="type=='view'" style="float:right;">

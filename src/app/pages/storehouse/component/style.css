@@ -63,8 +63,8 @@ a:hover{
     margin-bottom: 18px;
 }
 
-.nav nav-tabs>li>a {
-    font-family: PingFangSC-Medium;
+.nav .nav-tabs>li>a {
+    font-family: PingFangSC-Medium, sans-serif;
 }
 
 .selIcon {
@@ -255,7 +255,6 @@ td {
     overflow-y: auto;
     width: 230px;
     position: absolute;
-    background-color: white;
     right: 8px;
     z-index: 9999;
     border: 1px solid #a5b6c8;

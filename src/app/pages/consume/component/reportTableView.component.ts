@@ -1280,11 +1280,11 @@ export class reportTableView implements OnInit {
             //先获取到结果的keys的集合
             let firstHeader = Object.keys(data.data);
             //对得到的对象第一个子对象进行表头的合并
-            Object.keys(data.data[firstHeader[0]]).map((item) => {
+            Object.keys(data.data[firstHeader[0]]).forEach((item) => {
               self.InstanceAttribute.push({ attributesName: item });
             });
             //对tbody的元素进行合并
-            firstHeader.map((item) => {
+            firstHeader.forEach((item) => {
               let newItem = {
                 设备类型: "",
               };
@@ -1334,7 +1334,7 @@ export class reportTableView implements OnInit {
                 //获取到模型管理的自定义的表头
                 //如果取到的结果集长度大于0
                 //取第一个元素的所有键值作为table的表头
-                Object.keys(data.data.resultSet[0]).map((item, index) => {
+                Object.keys(data.data.resultSet[0]).forEach((item, index) => {
                   //模型管理的表头是否包含
 
                   let flag = self.modueleListArray.filter((subItem) => {

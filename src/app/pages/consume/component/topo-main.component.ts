@@ -464,8 +464,6 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
             success: function (data: any) {
 
 
-                ngthis.machineInfoList = []
-
                 ngthis.machineInfoList = data.data;
                 if (ngthis.machineInfoList.length == 0) {
                     toastr["warning"]("搜索结果不存在", "消费管理-机柜视图");
@@ -608,7 +606,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             preList = [...preList, ...i.preAllocation]
                         }
                     }
-                    filterList.map(item => {
+                    filterList.forEach(item => {
 
                         if (!!item['所在机柜内部坐标'] && (item['所在机柜内部坐标'].indexOf("-")) != -1) {
                             let arr = []
@@ -641,7 +639,7 @@ export class TopoMainComponent implements OnInit, AfterViewInit {
                             self.cabinetDetailList[41 - (index - 1)].ushu = "1"
                         }
                     })
-                    preList.map(item => {
+                    preList.forEach(item => {
                         if (!!item['preU'] && (item['preU'].indexOf("-")) != -1) {
                             let arr = []
                             arr = item['preU'].substring(1).split("-")

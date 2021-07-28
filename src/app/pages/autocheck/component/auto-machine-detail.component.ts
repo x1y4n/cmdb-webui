@@ -93,7 +93,7 @@ export class AutoMachineDetailComponent implements OnInit {
         this.cmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 for (let datas of this.machineShell) {
-                    datas.stoped ? '是' : '否'
+                  datas.stoped = datas.stoped ? '是' : '否'
                 }
                 this.machineShell = data.data
             }

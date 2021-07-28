@@ -77,11 +77,7 @@ var CmdbTopMenuComponent = (function () {
     };
     CmdbTopMenuComponent.prototype.outlogin = function () {
         var url = "user/logout.do";
-        this.CmdbService.getData(url).subscribe(function (data) {
-            if (data["code"] == "000000") {
-            }
-            else {
-            }
+        this.CmdbService.getData(url).subscribe(function () {
         });
         new cookie().deleteCookie("userID", "/");
         new cookie().deleteCookie("userName", "/");

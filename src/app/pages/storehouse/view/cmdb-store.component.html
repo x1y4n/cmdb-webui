@@ -32,7 +32,7 @@
                   <a *ngIf="!hideZero(tab1.ParentCategoryName)" href="javascript:;" class="nav-link nav-toggle"
                     style="border-top:none" [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                     (click)='togglePar(tab1.ParentCategoryID)'>
-                    <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
+                    <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png" alt="">
                     <span class="title" style="font-size: 12px;">{{tab1.ParentCategoryName}}</span>
                     <!-- <span class="arrow"></span> -->
                     <i [class]="(selectParID == tab1.ParentCategoryID && ulShowF1==1)?'fa fa-angle-down':'fa fa-angle-right'"
@@ -46,7 +46,7 @@
                         style="text-decoration:none;color:#555;display:inline-block;width:100%"
                         [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                         (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
-                        <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
+                        <img src="../../../../../src/assets/img/lm/yijimokuai icon.png" alt="">
                         <span class="title" style="font-size: 12px;">{{tab2.CategoryName}}</span>
                         <!-- <span class="arrow"></span> -->
                         <i [class]="(selectCateID == tab2.CategoryID && ulShowF2==1)?'fa fa-angle-down':'fa fa-angle-right'"
@@ -59,7 +59,7 @@
                           [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
                           <a *ngIf="!hideZero(tab3.moduleName)" style="text-decoration:none;display:inline-block"
                             (click)='tabClick(tab3.moduleID,tab2.CategoryID, tab3.isUsable)'>
-                            <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
+                            <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png" alt="">
                             <span class="title" style="font-size: 12px; ">{{tab3.moduleName}}</span>
                           </a>
                         </li>
@@ -312,7 +312,7 @@
                                 <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
 
                             </ul> -->
-                <ul style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:  0 auto;">
+                <ul style="padding:0px;overflow-y: auto;width: 95%;margin:  0 auto;">
                   <li *ngFor='let groupInfo of modal.mainMGroup'>
                     <!-- <a href="javascript:;" (click)='chooseGroup(groupInfo.maintainGroupID, '',  groupInfo.systemList.length)' >
                                             {{groupInfo.groupName}}
@@ -329,7 +329,7 @@
                           aria-hidden="true"></i>
                       </span> </a>
                     <ul *ngIf="groupInfo.systemList.length!==0 && (modal.selMainID==groupInfo.maintainGroupID)"
-                      style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+                      style="padding:0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
                       <li *ngFor="let item of groupInfo.systemList">
                         <a href="javascript:;" href="javascript:;" style="width:100%;height:100%;display:block;"
                           (click)='chooseGroup(modal,groupInfo.maintainGroupID, item.ID, 0)'>{{item.Name}}</a>

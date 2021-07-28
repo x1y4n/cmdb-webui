@@ -176,7 +176,7 @@
   width: 100%;
   height: 100%; }
 
-@-webkit-keyframes cbp-rotation {
+/* @-webkit-keyframes cbp-rotation {
   0 {
     -webkit-transform: rotate(0deg); }
   100% {
@@ -186,7 +186,7 @@
   0 {
     transform: rotate(0deg); }
   100% {
-    transform: rotate(360deg); } }
+    transform: rotate(360deg); } } */
 
 .clearfix:after {
   content: " ";
@@ -2712,7 +2712,7 @@
   margin-top: 20px; }
 
 .cbp-l-member-img img {
-  border: 1px solid #e2e2e2;
+  /* border: 1px solid #e2e2e2; */
   width: auto;
   max-width: 100%;
   height: auto;
@@ -3582,7 +3582,7 @@
 
 .cbp-search-icon:after {
   content: '\f002';
-  font-family: 'FontAwesome';
+  font-family: 'FontAwesome', sans-serif;
   font-size: 14px;
   color: #797979;
   line-height: 36px;

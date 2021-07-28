@@ -102,17 +102,18 @@ CodeMirror.defineMode('tiki', function(config) {
     if (sol) {
       switch (ch) {
       case "!": //header at start of line
-        if (stream.match('!!!!!')) {
-          return chain(inLine("header string"));
-        } else if (stream.match('!!!!')) {
-          return chain(inLine("header string"));
-        } else if (stream.match('!!!')) {
-          return chain(inLine("header string"));
-        } else if (stream.match('!!')) {
-          return chain(inLine("header string"));
-        } else {
-          return chain(inLine("header string"));
-        }
+        // if (stream.match('!!!!!')) {
+        //   return chain(inLine("header string"));
+        // } else if (stream.match('!!!!')) {
+        //   return chain(inLine("header string"));
+        // } else if (stream.match('!!!')) {
+        //   return chain(inLine("header string"));
+        // } else if (stream.match('!!')) {
+        //   return chain(inLine("header string"));
+        // } else {
+        //   return chain(inLine("header string"));
+        // }
+        return chain(inLine("header string"))
         break;
       case "*": //unordered list line item, or <li /> at start of line
       case "#": //ordered list line item, or <li /> at start of line

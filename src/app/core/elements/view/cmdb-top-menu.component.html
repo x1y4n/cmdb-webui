@@ -23,7 +23,7 @@
     </ng-template>
   </div>
   <ul
-    style="float:right;font-family: PingFangSC-Regular;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;">
+    style="float:right;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;">
     <!-- 消息订阅 -->
     <!-- <li class="dropdown dropdown-extended dropdown-inbox open" id="header_inbox_bar"
       style="float:left;list-style: none;text-decoration: none;margin-right: 25px;margin-top: 2px;">
@@ -42,7 +42,7 @@
     <li (click)="changePass()" style="float:left;list-style: none;margin-right: 15px;">
       <img title="点击修改密码"
         style="cursor:pointer;height:40px;width:40px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;"
-        [src]="userImg" />
+        [src]="userImg" alt=""/>
     </li>
     <li style="float:left;list-style: none;">
       <span>{{ userName }}</span> |
@@ -80,7 +80,7 @@
             class="form-control input-circle"
             style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 80%;margin:0 10% 10px;"
             placeholder="请输入关键字搜索，回车查询" />
-          <ul style="padding:0px;margin-bottom: 0px;overflow-y: scroll;width: 95%;margin:  0 auto;height:250px"
+          <ul style="padding:0px;overflow-y: scroll;width: 95%;margin:  0 auto;height:250px"
             id="mainM">
             <li *ngFor="let groupInfo of searchMGroup">
               <a href="javascript:;" [ngClass]="{
@@ -98,7 +98,7 @@
                   groupInfo.systemList&&
                   groupInfo.systemList.length !== 0 &&
                   selMainID == groupInfo.maintainGroupID
-                " style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+                " style="padding:0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
                 <li *ngFor="let item of groupInfo.systemList">
                   <a href="javascript:;" [ngClass]="{ selMainLi: appSystemID == item.ID }"
                     (click)="chooseMaintain(item.ID, groupInfo.maintainGroupID)">{{ item.Name }}</a>
@@ -430,7 +430,7 @@
         class="form-control input-circle"
         style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 100%;margin-bottom:10px;"
         placeholder="请输入关键字搜索，回车查询" />
-      <ul style="padding:0px;margin-bottom: 0px;overflow-y: scroll;width: 95%;margin:  0 auto;height:150px" id="mainM">
+      <ul style="padding:0px;overflow-y: scroll;width: 95%;margin:  0 auto;height:150px" id="mainM">
         <li *ngFor="let groupInfo of searchMGroup">
           <a href="javascript:;" [ngClass]="{
               selMainLi: selMainID == groupInfo.maintainGroupID
@@ -447,7 +447,7 @@
              groupInfo.systemList&&
               groupInfo.systemList.length !== 0 &&
               selMainID == groupInfo.maintainGroupID
-            " style="padding:0px;margin-bottom: 0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+            " style="padding:0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
             <li *ngFor="let item of groupInfo.systemList">
               <a href="javascript:;" [ngClass]="{ selMainLi: appSystemID == item.ID }"
                 (click)="chooseMaintain(item.ID, groupInfo.maintainGroupID)">{{ item.Name }}</a>

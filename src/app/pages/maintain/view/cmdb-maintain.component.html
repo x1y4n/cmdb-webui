@@ -8,7 +8,7 @@
           name="keyword"
           style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px" />
         <span style="display:inline-block;height:100%; ">
-          <img src="../../../../../src/assets/img/ic_search_black_24px.png" style="width:20px;border: none"
+          <img src="../../../../../src/assets/img/ic_search_black_24px.png" alt="" style="width:20px;border: none"
             (click)="getMaintainGroupList()">
         </span>
       </div>
@@ -24,7 +24,7 @@
         <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword"
           style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px" />
         <span style="display:inline-block;height:100%; ">
-          <img src="../../../../../src/assets/img/ic_search_black_24px.png" style="width: 20px; border: none"
+          <img src="../../../../../src/assets/img/ic_search_black_24px.png" alt="" style="width: 20px; border: none"
             (click)="getMaintainGroupList()">
         </span>
       </div>
@@ -42,7 +42,7 @@
           <div
             style="float:left; background: #FFFFFF; border-radius: 2px !important; margin-left:-150px; margin-top:-10px; padding:20px; height: 200px; width: 300px;">
             <div style="float:left; width: 100%; padding: 10px 40% 10px 40%;">
-              <img style="zoom:100%;" src="../../../../../src/assets/img/lm/danger icon.png">
+              <img style="zoom:100%;" src="../../../../../src/assets/img/lm/danger icon.png" alt="">
             </div>
             <div
               style="float:left; margin:10px 0 20px 30px; height: 22px; line-height:22px; font-size: 12px; color: rgba(0,0,0,0.80); letter-spacing: 0.23px;">
@@ -63,7 +63,7 @@
         <input placeholder="请输入关键字搜索" [(ngModel)]="keyword" (keyup.enter)="getMaintainGroupList()" name="keyword"
           style="width: 91%; height: 89%; border: none; padding:0 0 0 5px; margin:0; outline:none; font-size: 12px" />
         <span style="display:inline-block;height:100%; ">
-          <img src="../../../../../src/assets/img/ic_search_black_24px.png" style="width:20px; border: none"
+          <img src="../../../../../src/assets/img/ic_search_black_24px.png" alt="" style="width:20px; border: none"
             (click)="getMaintainGroupList()">
         </span>
       </div>
@@ -72,13 +72,13 @@
       <ul class="nav nav-tabs">
         <li *ngFor="let navTab of navTabs, let i = index" [ngClass]="{'active':selected==i}" style="margin-right:6%;">
           <a href="#" [ngClass]="{'active':selected==i}" data-toggle="tab" (click)=showOrNot(i)
-            style="text-align:center; font-family: PingFangSC-Medium; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px; height:28px; margin:0; padding:0;">
+            style="text-align:center; font-family: PingFangSC-Medium, sans-serif; font-size: 16px; color: rgba(0,0,0,0.50); letter-spacing: 0.34px; height:28px; margin:0; padding:0;">
             {{ navTab }}
           </a>
         </li>
         <div *ngIf="(isAdmin || isMaintainGroupManager) && (isDetail && selected == 0)" (click)="resertAdding(2)"
           style="margin-left:85%; color:#2D7AFF; width: 100px; cursor:pointer;">
-          <img style="padding-right:10px;zoom:30%; " src="../../../../../src/assets/img/lm/weihuzuguanli.png"> 维护组管理
+          <img style="padding-right:10px;zoom:30%; " alt="" src="../../../../../src/assets/img/lm/weihuzuguanli.png"> 维护组管理
         </div>
       </ul>
     </div>
@@ -211,7 +211,7 @@
                 <a href="javascript:;" class="nav-link nav-toggle" style="border-top:none"
                   [ngClass]="{'selectLi':selectParID == tab1.ParentCategoryID}"
                   (click)='togglePar(tab1.ParentCategoryID)'>
-                  <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png">
+                  <img style="zoom:85%" src="../../../../../src/assets/img/lm/xitong icon.png" alt="">
                   <span class="title">{{tab1.ParentCategoryName}}</span>
                   <i [class]="(selectParID == tab1.ParentCategoryID && ulShowF1==1)?'fa fa-angle-down':'fa fa-angle-right'"
                     style="float:right;margin-right:0;font-size:16px;color:#a6adb6;" aria-hidden="true"></i>
@@ -223,7 +223,7 @@
                     <a style="text-decoration:none;display:inline-block;width:100%"
                       [ngClass]="{'selectLi':selectCateID == tab2.CategoryID}"
                       (click)='toggleTab(tab2.CategoryID,tab2.ParentCategoryID)'>
-                      <img src="../../../../../src/assets/img/lm/yijimokuai icon.png">
+                      <img src="../../../../../src/assets/img/lm/yijimokuai icon.png" alt="">
                       <span class="title">{{tab2.CategoryName}}</span>
                       <!-- <span class="arrow"></span> -->
                       <i [class]="(selectCateID == tab2.CategoryID && ulShowF2==1)?'fa fa-angle-down':'fa fa-angle-right'"
@@ -236,7 +236,7 @@
                         [ngClass]="{'selectLi':selectModelID == tab3.moduleID}">
                         <a style="text-decoration:none;display:inline-block"
                           (click)='tabClick(tab3.moduleID,tab2.CategoryID, tab3.isUsable)'>
-                          <img style="zoom:90%" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
+                          <img style="zoom:90%" alt="" src="../../../../../src/assets/img/lm/erjimokuai icon.png">
                           <span class="title">{{tab3.moduleName}}</span>
                         </a>
                       </li>

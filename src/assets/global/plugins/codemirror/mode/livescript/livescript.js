@@ -61,7 +61,9 @@
           indent: stream.indentation(),
           content: stream.current()
         };
-        return style.replace(/\./g, ' ');
+        if (style) {
+          return style.replace(/\./g, ' ');
+        }
       },
       indent: function(state){
         var indentation = state.lastToken.indent;
@@ -270,7 +272,7 @@
           Rules[idx][i].regex = new RegExp('^' + rr.regex);
         }
       }
-    } else if (typeof rr.regex === 'string') {
+    } else if (rr && typeof rr.regex === 'string') {
       Rules[idx].regex = new RegExp('^' + r.regex);
     }
   }

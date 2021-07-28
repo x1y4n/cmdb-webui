@@ -119,8 +119,8 @@ export class JstreeComponent implements OnChanges, AfterViewInit {
             node['organizationCode'] = value['OrganizationCode']
             node['comment'] = value['Comment']
             if (node["id"] == '#') {
-                node["state"] = '{ "opened" : true }';
-                node["state"] = '{ "selected" : true }';
+                // node["state"] = '{ "opened" : true }';
+                // node["state"] = '{ "selected" : true }';
                 node["state"] = '{ "disabled" : false }';
             }
             // if (node["sysType"] == 'agent') {

@@ -220,17 +220,9 @@ export class SingleSearchTwoComponent implements OnChanges, OnInit {
     }
 
     empty() {
-        if (this.param1 == '' && this.param2 == '') {
-            //不带参数的arr
-            this.title = this.tit
-            this.selectedDate = ''
-            this.dataSubmit.emit(this.selectedDate)
-        } else {
-            // 带参数的obj
-            this.title = this.tit
-            this.selectedDate = ''
-            this.dataSubmit.emit(this.selectedDate)
-        }
+      this.title = this.tit
+      this.selectedDate = ''
+      this.dataSubmit.emit(this.selectedDate)
     }
 
 

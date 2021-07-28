@@ -211,7 +211,7 @@ export class CmdbTableComponent implements OnInit {
         //写默认显示的表头 不可以移除名称 一定是第一个是名称
         if (event.indexOf('名称') == -1) {
             //不存在名称了
-            this.selName.concat('名称', ...event)
+            this.selName = this.selName.concat('名称', ...event)
         } else {
             //存在名称移到第一位
             let index = event.indexOf('名称')
@@ -589,12 +589,12 @@ export class CmdbTableComponent implements OnInit {
 
     getRelationship(moduleID: number, instanceID: number) {
         let url = "instance/getRelationshipedInstance.do?moduleID=" + moduleID + "&instanceID=" + instanceID
-        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-            if (data['code'] == '000000') {
-                // console.log(data.data)
-            } else {
+        this.CmdbService.getDataByFullUrl(url).subscribe(() => {
+            // if (data['code'] == '000000') {
+            //     // console.log(data.data)
+            // } else {
 
-            }
+            // }
         })
     }
 

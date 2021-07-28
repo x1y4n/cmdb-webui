@@ -31,7 +31,7 @@
             <div style="width:85%;display:inline-block">
                 <div *ngFor='let lineS of lineStyle' [ngClass]="{'selectDiv':lineS.value==resultSet['link.type'],'line-div':lineS.value!=resultSet['link.type']}"
                     (click)='selectLineStyle(lineS.value)'>
-                    <img style="height: 25px;" [src]='lineS.url' /> {{lineS.name}}
+                    <img style="height: 25px;" [src]='lineS.url' alt="" /> {{lineS.name}}
                 </div>
             </div>
         </div>
@@ -40,7 +40,7 @@
             <div style="width:85%;display:inline-block">
                 <div *ngFor='let lineS of linePattern' [ngClass]="{'selectDiv':lineS.value[0]==resultSet['link.pattern'][0]&&lineS.value[1]==resultSet['link.pattern'][1],'line-div':lineS.value[0]!=resultSet['link.pattern'][0]||lineS.value[1]!=resultSet['link.pattern'][1]}"
                     (click)='selectLinePattern(lineS.value)'style="font-size: 12px;">
-                    <img style="width:25px" [src]="lineS.url" /> {{lineS.name}}
+                    <img style="width:25px" [src]="lineS.url" alt=""/> {{lineS.name}}
                 </div>
             </div>
         </div>

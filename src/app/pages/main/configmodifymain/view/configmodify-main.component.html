@@ -76,7 +76,7 @@
         </div>
         <div *ngIf="2===isAutoDiscover" style="height: 100%">
           <span class="notify-label">是否发送通知：</span>
-          <nz-switch [(ngModel)]="isNoticed"></nz-switch>
+          <nz-switch [(ngModel)]="isNoticed" style="border-radius: 11px;overflow: hidden;"></nz-switch>
           <div class="notify-content">
             <div *ngIf="isNoticed">
               <nz-row>
