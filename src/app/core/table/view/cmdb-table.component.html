@@ -59,12 +59,10 @@
             (click)="uploadfile()">上传 </a>
           <a style="margin-top: 5px;float: right;margin-right: 5px;" class="btn cancel-btn" (click)="disUploadBtn()">取消
           </a>
-          <!--<a href="javascript:;" class="close fileinput-exists" id="closeUpload" (click)='disUploadBtn(false)' data-dismiss="fileinput"> </a>-->
         </div>
 
         <img style="cursor:pointer;zoom:50%" alt="" title="下载模板" (click)="downLoadSimple()"
           src="../../../../../src/assets/img/lm/ic_file_download_black_24px.png">
-        <!--<img style="zoom:50%;border-left:1px solid #0077D2" src="../../../../../src/assets/img/lm/ic_delete_48px.png">-->
         <button class="export-btn" type="button" (click)="exportInstance()">导出</button>
         <button type="button" class="push-btn" (click)='multiSelect()'> 高级搜索 </button>
 
@@ -80,11 +78,6 @@
           打印预览</button>
         <button  type="button"   class="new-btn" style="cursor: default;" (click)="batchErrorFeedBack()">错误反馈</button>
         <!--认领时选择所属维护圈-->
-        <!-- <div *ngIf='mainMDiv' style="box-shadow: 0px 0px 1px #0077D2;float:right;max-height:158px;overflow-y:auto;width: fit-content;position: absolute;border: 1px solid #ccc;background-color: white;right: 60px;">
-                    <ul style="padding:0px; margin-bottom: 0px" id="mainM">
-                        <li *ngFor='let groupInfo of mainMGroup' (click)='chooseGroup(groupInfo.maintainGroupID)'>{{groupInfo.groupName}}</li>
-                    </ul>
-                </div> -->
       </div>
       <div style="clear:both"></div>
     </div>
@@ -119,8 +112,6 @@
             <button type="button" class="new-btn" (click)='select()'> 查询 </button>
           </td>
           <td *ngFor='let name of selName' [ngStyle]="{'width':name=='更新时间'?'174px':'auto'}">
-            <!-- <input (keyup.enter)='select()' class="form-control search-input" [ngStyle]="{'width':name=='更新时间'?'150px':'fill-available'}"
-                            [type]="name=='更新时间'?'date':'text'" name="selData" [(ngModel)]='selData[name]' /> -->
             <input (keyup.enter)='select()' class="form-control search-input" style="width:fill-available"
               [type]="name=='更新时间'?'date':'text'" name="selData" [(ngModel)]='selData[name]' />
           </td>
@@ -129,7 +120,6 @@
           (dblclick)="showDetails(row, maintain)">
           <td style="position:relative;overflow:visible">
             <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
-              <!--<input [disabled]='row.MaintainGroupID!==null' type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select'/>                            -->
               <input type="checkbox" class="checkboxes" (change)='changeSel()' [(ngModel)]='row.select' />
               <span></span>
             </label>
@@ -201,11 +191,7 @@
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <!-- <div class="modal-body" style="height: 300px;width:98%;overflow-y: hidden;" [style.backgroudImage]="imageBase64">
-                <img style="width:100%;height:100%" [src]="imageBase64" alt=""/>
-            </div> -->
       <div class="modal-body" style="height: 300px;width:98%;overflow-y: hidden;" [innerHtml]="imageBase64">
-        <!-- <img style="width:100%;height:100%" [src]="imageBase64" alt=""/> -->
       </div>
       <div class="modal-footer">
         <button type="button" class="cancel-btn" data-dismiss="modal" (click)="imageBase64=''"> 关闭 </button>

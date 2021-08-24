@@ -17,16 +17,13 @@
             *ngFor="let group of maintaingrouplist"
             [nzValue]="group.maintainGroupID"
             [nzLabel]="group.groupName"
-          ></nz-option>
+            [nzCustomContent] = "true"
+          >
+          <nz-tooltip [nzTitle]="group.groupName"  [nzOverlayClassName] = "'sourceSelectTitip'">
+            <span nz-tooltip>{{group.groupName}}</span>
+          </nz-tooltip>
+        </nz-option>
         </nz-select>
-        <!-- <input
-          type="text"
-          style="margin: 16px 0"
-          nz-input
-          placeholder="请输入关键字查询"
-          [(ngModel)]="keyword"
-          (keyup.enter)="onSearchNode()"
-        /> -->
         <nz-input-group style="margin: 16px 0" [nzSuffix]="suffixIcon">
           <input
             type="text"
@@ -55,18 +52,6 @@
                 (mouseover)="showAddButton(true, node)"
                 (mouseleave)="showAddButton(false, node)"
               >
-              <!-- <img
-                *ngIf="node.origin.objType === 'cluster'"
-                style="width: 18px"
-                src="../../../../../assets/img/topo-cluster.png"
-                alt=""
-              />
-              <img
-                *ngIf="node.origin.objType === 'component'"
-                style="width: 18px"
-                src="../../../../../assets/img/topo-component.png"
-                alt=""
-              /> -->
               <i
                 *ngIf="node.origin.objType === 'cluster'"
                 class="topo-node-icon"
@@ -95,7 +80,6 @@
                   >
                     新建
                   </button>
-                  <!-- <span>{{ node.origin.number }}</span> -->
                 </span>
               </span>
             </ng-template>

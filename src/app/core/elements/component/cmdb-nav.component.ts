@@ -63,7 +63,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
       .debounceTime(100) // 以免频繁处理
       .subscribe((event) => {
         // 这里处理页面变化时的操作
-        // console.log('ddd' + document.documentElement.clientHeight );
         this.pageHeight = document.documentElement.clientHeight - 45;
       });
 
@@ -80,12 +79,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         this.tabs = menu
       } else {
         this.tabs = [
-          // {
-          //     name: '总览',
-          //     // icon:'fa fa-area-chart',
-          //     link: 'front-page',
-          //     show: true
-          // },
           {
             name: "资源查询",
             // icon:'fa fa-area-chart',
@@ -151,6 +144,12 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             name: "消费管理",
             // icon:'fa fa-area-chart',
             link: "consume",
+            show: this.isAdmin === "30",
+          },
+          {
+            name: "机柜管理",
+            // icon:'fa fa-area-chart',
+            link: "cabinet-manage",
             show: this.isAdmin === "30",
           },
         ];

@@ -120,7 +120,12 @@ export class CmdbTableComponent implements OnInit {
 
 
     constructor(private router: Router, private sanitizer: DomSanitizer, private route: ActivatedRoute, private CmdbService: CmdbService) {
-
+      console.log('----这里获取路由');
+      console.log(this.router.url);
+      // /main/cabinet-manage
+      
+      
+      
     }
 
     //页面的高度自适应
@@ -133,10 +138,6 @@ export class CmdbTableComponent implements OnInit {
           // 这里处理页面变化时的操作
           this.pageHeight = document.documentElement.clientHeight;
         });
-        // if(!this.showSel) {
-        //     this.showSel = true;
-        //     this.multiSelect()
-        // }
     }
 
     getStyle(name: string) {
@@ -231,17 +232,6 @@ export class CmdbTableComponent implements OnInit {
             event.splice(1, 0, '标签')
             this.selName = event
         }
-        // if (event.indexOf('CICode') == -1) {
-        //     //不存在标签了
-        //     event.splice(2, 0, 'CICode')
-        //     this.selName = event
-        // } else {
-        //     //存在标签移到第一位
-        //     let index = event.indexOf('CICode')
-        //     event.splice(index, 1)
-        //     event.splice(2, 0, 'CICode')
-        //     this.selName = event
-        // }
         //排序图标 asc ||desc
         let ruleName = []
         let iconObj = this.ruleIcon
@@ -256,11 +246,6 @@ export class CmdbTableComponent implements OnInit {
                 this.ruleIcon[name] = iconObj[name]
             }
         }
-        // let params = {
-        //     flag: 0,
-        //     datas: event
-        // }
-        // this.multiSelect()
         for (let name of this.selName) {
             this.selData[name] = ''
         }
@@ -375,9 +360,6 @@ export class CmdbTableComponent implements OnInit {
         }
         this.selmtID = arr
         let curThis = this
-        // document.addEventListener("click", function () {
-        //     $('#maintain').modal('hide')
-        // });
         if (this.selmtID.length == 0) {
             toastr["warning"]('请勾选需要认领的CI', '提示：');
             return
@@ -396,6 +378,15 @@ export class CmdbTableComponent implements OnInit {
 
     //点击打印
     printQRCode() {
+      // let currentUrl = this.router.url
+      // if(currentUrl === '/main/cabinet-manage') {
+      //   console.log('机柜管理打印接口处');
+        
+      //   return
+      // }else {
+      //   alert('旧打印接口处')
+      //   return
+      // }
         let params: Array<any> = []
         for (let datas of this.data) {
             if (datas.select) {
@@ -451,7 +442,6 @@ export class CmdbTableComponent implements OnInit {
                 $('#printOverview').modal('show')
                 console.info(this.sanitizer.bypassSecurityTrustUrl("data:image/png;base64," + data['data']))
                 this.imageBase64 = this.sanitizer.bypassSecurityTrustHtml('<img style="width:100%;height:100%" src="data:image/png;base64,' + data['data'] + '" alt=""/>')
-                // this.imageBase64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMAQAAAACGu3yTAAAA3UlEQVR42s2WMRLDIAwERaVn8FMwP+UJKVVxkUTixE4tTRjGw6wLC3F3hnAfD8pHi2x0qQdPW3E8Yv3wbFQHZgdWBprEhpY9qWUh3fZAKmqMn7rikDeaoUd77X0YcjE1q+OqrzC0XWIv+OqhMLRcuEWowzpeMhAV4CBD5QyFSAQhq0BIPaNrb3QsMjGJ+hMD8FxIQK4hDwWyGY5eYuLd5W99RaHTMJpELqx45KGgR6s7H1KRgT5R2y2PklBz26z3LzMBdVcwbnVFob2a26UrAW0xkV5EbNsd4egfrndPerWn/J+wYKkAAAAASUVORK5CYII='
             } else {
                 swal("预览失败", data.message, "error")
             }
@@ -475,7 +465,6 @@ export class CmdbTableComponent implements OnInit {
 
     appSystemID: number;
     chooseMaintain(id: number, maintainID: string) {
-        // alert(id)
         this.appSystemID = id
         this.selMainID = maintainID
     }
@@ -537,9 +526,6 @@ export class CmdbTableComponent implements OnInit {
     disUploadBtn() {
         this.upFile = false
         this.uploadDiv = false
-        // let filelist: Array<any> = this.fileList
-        // filelist.length = 0
-        // this.fileList.length = 0
     }
     //定义事件，上传文件     
     uploadfile() {
@@ -560,23 +546,12 @@ export class CmdbTableComponent implements OnInit {
                 this.uploadDiv = false
             } else {
                 swal("上传失败", data.message, "error");
-
-                // $('#closeUpload').click()
             }
         })
-
-
     }
-
-    // sechIns(event: any) {
-    //     if (event.keyCode == '8' && this.keywords == '') {
-    //         this.keyChange.emit(this.keywords)
-    //     }
-    // }
 
     rowInstanceID: number = -1000;
     showRelationAttr(info: any) {
-        // console.log(info.instanceID)
         this.rowInstanceID = info.InstanceID;
         if (info.ModuleID == 82 || info.ModuleID == 83) {
             this.getRelationship(info.ModuleID, info.ModuleInstanceID)
@@ -590,11 +565,6 @@ export class CmdbTableComponent implements OnInit {
     getRelationship(moduleID: number, instanceID: number) {
         let url = "instance/getRelationshipedInstance.do?moduleID=" + moduleID + "&instanceID=" + instanceID
         this.CmdbService.getDataByFullUrl(url).subscribe(() => {
-            // if (data['code'] == '000000') {
-            //     // console.log(data.data)
-            // } else {
-
-            // }
         })
     }
 
