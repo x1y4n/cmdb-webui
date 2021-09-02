@@ -26,6 +26,12 @@
     height: 30px;
 }
 
+.printCode {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+}
+
 #mainM li a{
     cursor: pointer;
     list-style: none;

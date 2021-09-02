@@ -179,6 +179,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
   checkRela: any = [];
   allRelaChecked = false;
   RelaIndeterminate = false;
+
   getModuleRalationshipList() {
     this.allRelaChecked = false;
     this.RelaIndeterminate = false;
@@ -288,7 +289,9 @@ export class CabinetManageComponent implements OnInit, OnChanges {
           "&orderBy=" +
           orderBy +
           "&order=" +
-          order;
+          order +
+          "&printType=" +
+          this.printType;
       } else {
         params =
           "relaKeyword=" +
@@ -302,9 +305,9 @@ export class CabinetManageComponent implements OnInit, OnChanges {
           "&ralationshipID=" +
           this.ralationshipID;
       }
+
       this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
         if (data["code"] == "000000") {
-          // this.keywords = ''
           if (data.data.resultSet.length == 0) {
             toastr["warning"]("无匹配CI信息", "提示：");
             this.totalPage = 1;
@@ -327,6 +330,16 @@ export class CabinetManageComponent implements OnInit, OnChanges {
         }
       });
     }
+  }
+
+  printType: string = '0'
+  // 子组件切换打印状态
+  printStatusChange(printStatus: string) {
+    this.printType = printStatus
+    this.selectPage = 1;
+    this.curPage = 1;
+    this.loadingList = 0;
+    this.getData();
   }
 
   //取得所有表头给子组件
@@ -388,9 +401,12 @@ export class CabinetManageComponent implements OnInit, OnChanges {
       } else {
       }
     });
+    // console.log(this.allRow);
+    
+    
   }
 
-  //第一层par收缩手撸方法 改变选中样式
+  //第一层tab收缩 改变选中样式
   togglePar(index: any) {
     if (index == this.selectParID && this.ulShowF1 == 1) {
       this.ulShowF1 = 0;
@@ -400,7 +416,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
     }
   }
 
-  //第二层tab收缩手撸方法 改变选中样式
+  //第二层tab收缩 改变选中样式
   toggleTab(id2: any, id1: any) {
     this.selectParID = id1;
     if (this.selectCateID == id2 && this.ulShowF2 == 1) {
@@ -450,6 +466,11 @@ export class CabinetManageComponent implements OnInit, OnChanges {
         }
       }
     }
+    alert(6)
+    console.log(6666);
+    console.log(this.allRow);
+    
+    
   }
 
   //搜索关键字
@@ -499,7 +520,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
     this.anySelect = false;
     this.getData();
   }
-  
+
   //第一次双击row子发送的id ModuleInstanceID ModuleName
   wait: any;
   ids: any[] = [];
@@ -567,8 +588,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
       }
     }, 1000);
   }
-
-  // 弹窗
+  
   showLayer(row: any) {
     let that = this;
     let mlength = that.modalList.length;
@@ -665,7 +685,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
       }
     }, 1000);
   }
-  // 弹窗
+  
   showLayer1(row: any) {
     let that = this;
     let mlength = that.modalList.length;
@@ -945,7 +965,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
 
   appSystemID: number;
 
-  //选择所属的维护圈子
+  //选择所属的维护圈
   chooseGroup(modal: any, id: string, appId: number, len: number) {
     modal.selMainID = id;
     this.appSystemID = appId;
@@ -1106,7 +1126,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
         } else {
           toastr["success"]("成功导出当页实例", "导出实例");
         }
-        
+
         let blob = xhr.response;
         let fileName = _this.curModuleName + "实例.xls";
         if (window.navigator.msSaveOrOpenBlob) {

@@ -5,7 +5,7 @@
       [isUseable]="isUseable" (showDetail)='showDetail($event)' (maintChange)='maintChange($event)'
       (keyChange)='keyChange($event)' (selTitChange)='selTitChange($event)' (filterChange)='filterChange($event)'
       (anySelect)='anySelect=$event' (relationID)="relationID($event)" [allRow]='allRow' [data]='data'
-      [tabInfo]='tabInfos' (exportList)="exportList($event)" (checkedDataChange)="checkedDataChange($event)"></cmdb-table>
+      [tabInfo]='tabInfos' (exportList)="exportList($event)" (checkedDataChange)="checkedDataChange($event)" (printStatusChange) = "printStatusChange($event)"></cmdb-table>
     <zork-paging #pages [end]='totalPage' [totalPage]='totalPage' [totalNumber]='totalNumber' [length]='totalPage'
       [currPage]='selectPage' (change)='pageChange($event)'></zork-paging>
   </div>

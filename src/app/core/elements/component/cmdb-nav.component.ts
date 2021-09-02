@@ -136,19 +136,16 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
           },
           {
             name: "维护管理",
-            // icon:'fa fa-area-chart',
             link: "maintain",
             show: this.isAdmin === "30",
           },
           {
             name: "消费管理",
-            // icon:'fa fa-area-chart',
             link: "consume",
             show: this.isAdmin === "30",
           },
           {
             name: "机柜管理",
-            // icon:'fa fa-area-chart',
             link: "cabinet-manage",
             show: this.isAdmin === "30",
           },
@@ -164,19 +161,16 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         // },
         {
           name: "关系类型管理",
-          // icon:'fa fa-tv',
           link: "rela-main",
           show: this.isAdmin == "30" ? true : false,
         },
         {
           name: "图标管理",
-          // icon:'fa fa-tv',
           link: "icon-main",
           show: this.isAdmin == "30" ? true : false,
         },
         {
           name: "权限管理",
-          // icon:'fa fa-tv',
           link: "authority-main",
           show: this.isAdmin == "30" ? true : false,
         },
@@ -187,8 +181,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         },
         {
           name: "帮助（版本V2.3.4）",
-          // icon:'fa fa-tv',
-          // link: '',
           show: true,
         },
       ];

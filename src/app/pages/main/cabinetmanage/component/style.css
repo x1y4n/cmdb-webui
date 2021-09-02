@@ -54,7 +54,7 @@ a:hover{
   margin-left: 235px;
   float: left;
   height: 100%;
-  width: 100%;
+  width: 80%;
   margin-top: 24px;
 }
 
@@ -67,8 +67,9 @@ a:hover{
   font-weight: 500;
   font-size: medium;
   padding-left: 8px;
-  margin-left: 10px;
-  margin-top: 16px;
+  margin-left: 16px;
+  margin-top: 20px;
+  margin-bottom: 5px;
 }
 .liPosition {
   position: relative;
