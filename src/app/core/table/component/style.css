@@ -32,6 +32,10 @@
   left: -9999px;
 }
 
+.code-padding {
+  padding-left: 10px;
+}
+
 #mainM li a{
     cursor: pointer;
     list-style: none;

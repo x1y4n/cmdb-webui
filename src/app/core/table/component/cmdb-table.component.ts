@@ -176,10 +176,6 @@ export class CmdbTableComponent implements OnInit {
       div {
         margin-top : 14px;
       }
-
-      img {
-        width: 100%;
-      }
      `;
   }
 
@@ -493,12 +489,12 @@ export class CmdbTableComponent implements OnInit {
       return;
     }
 
-    let url = "warehouse/batchPrintQRCodeByCabint.do?param=" + JSON.stringify(params);
+    let url = "warehouse/batchPrintQRCodeByCabinet.do?param=" + JSON.stringify(params);
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
-        swal("打印成功", data.message, "success");
+        console.log("打印成功", data.message, "success");
       } else {
-        swal("打印失败", data.message, "error");
+        console.log("打印失败", data.message, "error");
       }
     });
   }
@@ -536,7 +532,7 @@ export class CmdbTableComponent implements OnInit {
         // 获取当前要打印二维码的QRCode
         this.QRCode = data["data"];
         this.codePrint = this.sanitizer.bypassSecurityTrustHtml(
-          '<img style="width:100%;height:100%" src="data:image/png;base64,' +
+          '<img style=" width:100%; height:100%"  src="data:image/png;base64,' +
             data["data"] +
             '" alt=""/>'
         );
