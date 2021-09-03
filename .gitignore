@@ -27,3 +27,4 @@ src/app/**/*.metadata.json
 .gitignore
 cmdb-webui
 cmdb
+node_modules

@@ -20,7 +20,11 @@
     </div>
 
     <div class="module-layout" *ngIf="!reportDetail">
-      <div class="export-pdf-container" id="exportPdf">
+      <div
+        *ngIf="'checkResult' !== reportType"
+        class="export-pdf-container"
+        id="exportPdf"
+      >
         <div class="module-top">
           <div>
             <nz-select
@@ -74,6 +78,10 @@
           #reportMainUser
         ></report-main-user>
       </div>
+      <report-check-result
+        #reportCheckResult
+        *ngIf="'checkResult' === reportType"
+      ></report-check-result>
     </div>
     <div class="module-detail" *ngIf="reportDetail">
       <div style="overflow: hidden; height: 100%; background: #fff">

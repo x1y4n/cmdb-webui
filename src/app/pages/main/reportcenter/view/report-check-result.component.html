@@ -1,0 +1,84 @@
+<nz-spin
+  nzTip="数据加载中"
+  class="report-check-result"
+  [nzSpinning]="pageLoading"
+>
+  <div class="check-result-container">
+    日期范围：
+    <nz-range-picker
+      style="margin-right: 16px"
+      nzFormat="yyyy-MM-dd"
+      [nzPlaceHolder]="['开始时间', '结束时间']"
+      (ngModelChange)="onTimeChange($event)"
+    ></nz-range-picker>
+    状态：
+    <nz-select
+      style="width: 120px; margin-right: 16px"
+      [(ngModel)]="selectedState"
+      nzPlaceHolder="请选择状态"
+    >
+      <nz-option nzValue="全部" nzLabel="全部"></nz-option>
+      <nz-option nzValue="已巡检" nzLabel="已巡检"></nz-option>
+      <nz-option nzValue="未巡检" nzLabel="未巡检"></nz-option>
+    </nz-select>
+    场所：
+    <nz-select
+      style="width: 200px; margin-right: 16px"
+      [(ngModel)]="selectedSpace"
+      nzPlaceHolder="请选择场所"
+    >
+      <nz-option
+        *ngFor="let item of spaceList"
+        [nzValue]="item"
+        [nzLabel]="item"
+      >
+      </nz-option>
+    </nz-select>
+    机房：
+    <nz-select
+      style="width: 200px; margin-right: 16px"
+      [(ngModel)]="selectedRoom"
+      nzPlaceHolder="请选择机房"
+    >
+      <nz-option
+        *ngFor="let item of roomList"
+        [nzValue]="item"
+        [nzLabel]="item"
+      >
+      </nz-option>
+    </nz-select>
+    <button nz-button nzType="primary">查询</button>
+  </div>
+  <div>巡检率：{{ rate }}</div>
+  <nz-table
+    #nzTable
+    nzShowSizeChanger
+    [nzShowTotal]="totalTemplate"
+    [nzData]="listOfDisplayData"
+    [nzLoading]="loadingData"
+    [nzPageSize]="10"
+    [nzScroll]="{ y: '350px' }"
+    (nzCurrentPageDataChange)="currentPageDataChange($event)"
+  >
+    <thead>
+      <tr>
+        <th nzWidth="150px">订阅名称</th>
+        <th nzWidth="250px">系统名称</th>
+        <th nzWidth="150px">创建人</th>
+        <th nzWidth="150px">更新时间</th>
+        <th nzWidth="250px">推送情况</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of nzTable.data; let i = index">
+        <!-- <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus2($event)"></td> -->
+        <td>{{ data["name"] }}</td>
+        <td>{{ data["systemName"] }}</td>
+        <td>{{ data["createUser"] }}</td>
+        <td>{{ data["createTime"] }}</td>
+        <td>失败{{ data["fieldNum"] }}/总量{{ data["sum"] }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <ng-template #totalTemplate>共 {{ total }} 条</ng-template>
+</nz-spin>

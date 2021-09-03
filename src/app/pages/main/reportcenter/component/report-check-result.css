@@ -1,0 +1,11 @@
+.report-check-result {
+  width: 100%;
+  height: calc(100% - 32px);
+  margin: 16px 0;
+  overflow: hidden;
+  background-color: #fff;
+  padding: 0 16px;
+}
+.check-result-container {
+  padding: 16px 0;
+}

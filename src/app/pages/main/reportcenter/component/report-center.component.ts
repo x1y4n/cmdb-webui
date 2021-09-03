@@ -16,6 +16,7 @@ export class ReportCenterComponent implements OnInit {
   @ViewChild("reportMain") reportMain: any;
   @ViewChild("reportMainUser") reportMainUser: any;
   @ViewChild("reportMainGroup") reportMainGroup: any;
+  @ViewChild("reportCheckResult") reportCheckResult: any;
   pageHeight: number;
   ReportViewData: Array<any> = [];
   adminUserData: Array<any> = [
@@ -44,35 +45,28 @@ export class ReportCenterComponent implements OnInit {
     { name: "登录查询", type: "loginSearch" },
     { name: "认领率", type: "claimRate" },
     { name: "待下架主机清单", type: "removedMachine" },
+    { name: "巡检结果统计", type: "checkResult" },
   ];
   leaderData: Array<any> = [
     { name: "服务器主机统计(全部)", type: "serverHostAll" },
     { name: "服务器主机统计(各行政组)", type: "serverHostGroup" },
+    { name: "巡检结果统计", type: "checkResult" },
   ];
-  userData: Array<any> = [
-    { name: "服务器主机统计", type: "serverHostUser" },
-  ];
+  userData: Array<any> = [{ name: "服务器主机统计", type: "serverHostUser" }];
   activeGroupIndex: number = 0;
   updateTime: string = "";
   isadmin: any = "";
   trueName: any = "";
   pageSize: number = 10;
-  isShowSizeChanger: boolean = true
+  isShowSizeChanger: boolean = true;
   reportType: string = "";
   reportDetail: string = "";
   adminGroupName = ""; // 行政组名
   adminGroupList: Array<any> = [];
   // 管理员、普通用户双重身份
-  adminAndUserTrueNameList: Array<any> = [
-    "王厦",
-    "黄豁",
-  ];
+  adminAndUserTrueNameList: Array<any> = ["王厦", "黄豁"];
   // 管理员用户
-  adminTrueNameList: Array<any> = [
-    "配置管理员",
-    "姜婷婷",
-    "刘钊",
-  ];
+  adminTrueNameList: Array<any> = ["配置管理员", "姜婷婷", "刘钊"];
   // 领导用户
   leaderTrueNameList: Array<any> = [
     "曾宏祥",
@@ -83,7 +77,7 @@ export class ReportCenterComponent implements OnInit {
     "邹建东",
     "马辉",
   ];
-  isDownload: boolean=false
+  isDownload: boolean = false;
   constructor(
     private sanitizer: DomSanitizer,
     private CmdbService: CmdbService,
@@ -92,14 +86,16 @@ export class ReportCenterComponent implements OnInit {
   ) {}
   ngOnInit() {
     this.trueName = new cookie().getCookieValue("trueName");
-    this.isadmin = this.adminAndUserTrueNameList.indexOf(this.trueName) !== -1 
-        ? 'adminAndUser' : this.adminTrueNameList.indexOf(this.trueName)  !== -1
+    this.isadmin =
+      this.adminAndUserTrueNameList.indexOf(this.trueName) !== -1
+        ? "adminAndUser"
+        : this.adminTrueNameList.indexOf(this.trueName) !== -1
         ? "admin"
         : this.leaderTrueNameList.indexOf(this.trueName) !== -1
         ? "leader"
         : "";
-    if(this.isadmin === 'adminAndUser') {
-      this.ReportViewData = this.adminUserData
+    if (this.isadmin === "adminAndUser") {
+      this.ReportViewData = this.adminUserData;
     } else if (this.isadmin == "admin") {
       this.ReportViewData = this.adminData;
     } else if (this.isadmin === "leader") {
@@ -107,7 +103,7 @@ export class ReportCenterComponent implements OnInit {
     } else {
       this.ReportViewData = this.userData;
     }
-    if(this.isadmin) {
+    if (this.isadmin) {
       this.queryInstance();
       setTimeout(() => {
         this.reportMain.getServerAndHostReportAll();
@@ -132,11 +128,12 @@ export class ReportCenterComponent implements OnInit {
   reportGroupChange(index: number, data: any) {
     this.activeGroupIndex = index;
     this.reportType = data.type;
-    console.log(this.reportDetail, this.reportType)
+    console.log(this.reportDetail, this.reportType);
     if (
       data.type === "serverHostAll" ||
       data.type === "serverHostGroup" ||
-      data.type === "serverHostUser"
+      data.type === "serverHostUser" ||
+      data.type === "checkResult"
     ) {
       this.reportDetail = "";
     } else {
@@ -187,36 +184,36 @@ export class ReportCenterComponent implements OnInit {
   // 获取行政组下主机统计信息
 
   exportPdf() {
-    this.pageSize = 1000
-    this.isShowSizeChanger = false
-    this.isDownload = true
-    if('serverHostAll' === this.reportType) {
-      this.reportMain.getGroupInfoByFilter(true)
-    } else if('serverHostGroup' === this.reportType){
-      this.reportMainGroup.getGroupInfoByFilter(true)
+    this.pageSize = 1000;
+    this.isShowSizeChanger = false;
+    this.isDownload = true;
+    if ("serverHostAll" === this.reportType) {
+      this.reportMain.getGroupInfoByFilter(true);
+    } else if ("serverHostGroup" === this.reportType) {
+      this.reportMainGroup.getGroupInfoByFilter(true);
     } else {
-      this.reportMainUser.getMaintainGroupByFilter(true)
-      this.reportMainUser.getServerListByFilter(true)
+      this.reportMainUser.getMaintainGroupByFilter(true);
+      this.reportMainUser.getServerListByFilter(true);
     }
-    let that = this
+    let that = this;
     // 延长页面渲染时间
-    let time = 0
-    if(this.reportType !== 'serverHostUser') {
-       time = 500
-    } else if(this.reportMainUser.totalGroupNum.length < 5) {
-      time = 1500
+    let time = 0;
+    if (this.reportType !== "serverHostUser") {
+      time = 500;
+    } else if (this.reportMainUser.totalGroupNum.length < 5) {
+      time = 1500;
     } else if (this.reportMainUser.totalGroupNum.length < 10) {
-      time = 2000
+      time = 2000;
     } else if (this.reportMainUser.totalGroupNum.length < 15) {
-      time = 3000
+      time = 3000;
     } else if (this.reportMainUser.totalGroupNum.length < 20) {
-      time = 4000
+      time = 4000;
     } else if (this.reportMainUser.totalGroupNum.length < 25) {
-      time = 5000
+      time = 5000;
     } else if (this.reportMainUser.totalGroupNum.length < 30) {
-      time = 6000
+      time = 6000;
     } else {
-      time = 7000
+      time = 7000;
     }
     setTimeout(() => {
       const targetDom = document.getElementById("exportPdf");
@@ -252,20 +249,20 @@ export class ReportCenterComponent implements OnInit {
           }
           pdf.addImage(pageData, "jpeg", 0, 0, width * 0.1, height * 0.1);
           pdf.save(title + ".pdf");
-          that.pageSize = 10
-          that.isShowSizeChanger = true
-          that.isDownload = false
-          if('serverHostAll' === that.reportType) {
-            that.reportMain.getGroupInfoByFilter()
-          } else if('serverHostGroup' === that.reportType){
-            that.reportMainGroup.getGroupInfoByFilter()
+          that.pageSize = 10;
+          that.isShowSizeChanger = true;
+          that.isDownload = false;
+          if ("serverHostAll" === that.reportType) {
+            that.reportMain.getGroupInfoByFilter();
+          } else if ("serverHostGroup" === that.reportType) {
+            that.reportMainGroup.getGroupInfoByFilter();
           } else {
-            that.reportMainUser.getMaintainGroupByFilter()
-            that.reportMainUser.getServerListByFilter()
+            that.reportMainUser.getMaintainGroupByFilter();
+            that.reportMainUser.getServerListByFilter();
           }
         };
       });
-    },  time);
+    }, time);
   }
   formatTime(dateTime: any) {
     let currentDate = new Date(dateTime);
