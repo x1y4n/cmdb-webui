@@ -52,6 +52,10 @@ export const pageMainRoutes: Route[] = [
         path: "feedback-main",
         loadChildren: "./feedbackmain/feedback-main.module#FeedbackMainModule",
       },
+      {
+        path: "cabinet-manage",
+        loadChildren: "./cabinetmanage/cabinet-manage.module#CabinetManageModule",
+      },
       // {
       //     path: 'auto-main',
       //     component: AutoMainComponent,

@@ -269,15 +269,13 @@ export class CmdbMaintainTableComponent implements OnInit {
                 this.isGroupMember = true;
                 url = 'maintainGroup/getInstanceListByGroupMember.do?moduleID=' + this.tabInfo + '&pageNum=' + Number(this.selectPage) + '&orderBy=' + this.cursel + '&order=' + this.order;
             }
-            console.log("url:::: " + url)
+            
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data["code"] == "000000") {
-                    // layer.closeAll();
                     this.selectAll = false
                     this.selectedData = []
                     this.totalPage = data['data'].pageCount
                     this.curPage = data['data'].pageNum
-                    // this.selectPage = data['data'].pageNum
                     this.totalNumber = data['data'].resultCount
                     if (data.data.resultSet.length == 0) {
                         this.exlName = ""

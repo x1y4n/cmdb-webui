@@ -63,7 +63,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
       .debounceTime(100) // 以免频繁处理
       .subscribe((event) => {
         // 这里处理页面变化时的操作
-        // console.log('ddd' + document.documentElement.clientHeight );
         this.pageHeight = document.documentElement.clientHeight - 45;
       });
 
@@ -80,12 +79,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         this.tabs = menu
       } else {
         this.tabs = [
-          // {
-          //     name: '总览',
-          //     // icon:'fa fa-area-chart',
-          //     link: 'front-page',
-          //     show: true
-          // },
           {
             name: "资源查询",
             // icon:'fa fa-area-chart',
@@ -143,14 +136,17 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
           },
           {
             name: "维护管理",
-            // icon:'fa fa-area-chart',
             link: "maintain",
             show: this.isAdmin === "30",
           },
           {
             name: "消费管理",
-            // icon:'fa fa-area-chart',
             link: "consume",
+            show: this.isAdmin === "30",
+          },
+          {
+            name: "机柜管理",
+            link: "cabinet-manage",
             show: this.isAdmin === "30",
           },
         ];
@@ -165,19 +161,16 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         // },
         {
           name: "关系类型管理",
-          // icon:'fa fa-tv',
           link: "rela-main",
           show: this.isAdmin == "30" ? true : false,
         },
         {
           name: "图标管理",
-          // icon:'fa fa-tv',
           link: "icon-main",
           show: this.isAdmin == "30" ? true : false,
         },
         {
           name: "权限管理",
-          // icon:'fa fa-tv',
           link: "authority-main",
           show: this.isAdmin == "30" ? true : false,
         },
@@ -188,8 +181,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         },
         {
           name: "帮助（版本V2.3.4）",
-          // icon:'fa fa-tv',
-          // link: '',
           show: true,
         },
       ];

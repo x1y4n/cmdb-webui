@@ -1,20 +1,7 @@
 <!-- update height from 96% to 94% -->
 <div id="nav1" class="page-sidebar slide-nav"
   style="height: 94%;min-height: 500px;background-color: var(--bule-style);width: 226px;box-shadow: 2px 2px 4px 0 rgba(0, 0, 0, 0.10);">
-  <!-- <div id="nav1" class="page-sidebar slide-nav" style="   height: 96%;background-color: #183280;width: 226px;box-shadow: 2px 2px 4px 0 rgba(0, 0, 0, 0.10);"> -->
-  <!--<div *ngIf='navShowOrNot==true' class="page-sidebar" [style.height.px]='pageHeight' style="background-color:var(--bule-style);width:226px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">-->
   <ul class="page-sidebar-menu" data-keep-expanded="false" style="padding-top: 20px">
-    <!--<li>
-            <div style="margin:30px 0" class="profile-userpic">
-                <img style="width:100px;height:100px" src="../../../../../src/assets/img/lm/profile_user.jpg" class="img-responsive" alt="">                </div>
-            <div class="profile-usertitle" style="margin-top:50px">
-                <span class="user-name"> {{this.userName}} </span>
-                <span (click)='checkoutlog()'><a  class="user-logout"> 退出</a></span>
-            </div>
-            <div style="text-align: center">
-                <span (click)='navToggle(false)'> <img style="zoom: 45%;margin: 15px" src="../../../../../src/assets/img/lm/left btn.png"></span>
-            </div>
-        </li>-->
     <li style="margin-bottom: 8px;">
       <div style="text-align: center">
         <span style="cursor:pointer;display:inline-block;margin-top: 25px;margin-bottom: 10px;" id="navToggle"
@@ -35,6 +22,7 @@
             <img class=" icon-18 " alt="" *ngSwitchCase="'资源查询'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
             <img class=" icon-18 " alt="" *ngSwitchCase="'模型管理'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
             <img class=" icon-18 " alt="" *ngSwitchCase="'应用架构'" src="../../../../../src/assets/img/lm/moxingguanli icon.png">
+            <img class=" icon-18 " alt="" *ngSwitchCase="'机柜管理'" src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
             <img class=" icon-18 " alt="" *ngSwitchCase="'报表中心'" src="../../../../../src/assets/img/report-center/icon-report-menu.svg">
             <span *ngIf='showSpan'>{{tab.name}}</span>
           </div>
@@ -102,12 +90,9 @@
 <!--收缩后-->
 <div *ngIf='!navShowOrNot' class="page-sidebar" [style.height.px]='pageHeight'
   style="background-color:var(--bule-style);width:60px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);">
-  <!-- <div *ngIf='!navShowOrNot' class="page-sidebar" [style.height.px]='pageHeight' style="background-color:#183280;width:60px;box-shadow:2px 2px 4px 0 rgba(0,0,0,0.10);"> -->
   <ul class="page-sidebar-menu" data-keep-expanded="false" style="padding-top: 20px">
     <li>
       <!-- SIDEBAR USERPIC -->
-      <!--<div style="margin:30px 0" class="profile-userpic">-->
-      <!--<img style="width:40px;height:40px" src="../../../../../src/assets/img/lm/profile_user.jpg" class="img-responsive" alt="">                </div>-->
       <!-- END SIDEBAR USERPIC -->
       <!-- SIDEBAR USER TITLE -->
       <div class="profile-usertitle" style="margin-top:50px">
@@ -133,6 +118,8 @@
               src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
             <img class=" icon-18 " title='模型管理' *ngSwitchCase="'模型管理'" alt=""
               src="../../../../../src/assets/img/lm/moxingguanli icon.png">
+            <img class=" icon-18 " title='资源查询' *ngSwitchCase="'机柜管理'" alt=""
+              src="../../../../../src/assets/img/lm/ziyuanguani_icon.png">
           </div>
         </a>
       </li>
