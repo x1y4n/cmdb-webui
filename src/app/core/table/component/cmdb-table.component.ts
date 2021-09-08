@@ -267,7 +267,6 @@ export class CmdbTableComponent implements OnInit {
     if (event.indexOf("名称") == -1) {
       //不存在名称
       this.selName = this.selName.concat("名称", ...event);
-      
     } else {
       //存在名称移到第一位
       let index = event.indexOf("名称");
@@ -280,8 +279,6 @@ export class CmdbTableComponent implements OnInit {
       //不存在标签了
       event.splice(1, 0, "标签");
       this.selName = event;
-      
-      
     } else {
       //存在标签移到第一位
       let index = event.indexOf("标签");
@@ -489,7 +486,8 @@ export class CmdbTableComponent implements OnInit {
       return;
     }
 
-    let url = "warehouse/batchPrintQRCodeByCabinet.do?param=" + JSON.stringify(params);
+    let url =
+      "warehouse/batchPrintQRCodeByCabinet.do?param=" + JSON.stringify(params);
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
         console.log("打印成功", data.message, "success");
@@ -548,6 +546,8 @@ export class CmdbTableComponent implements OnInit {
     for (let datas of this.data) {
       if (datas.select) {
         let param: any = {};
+        this.cabinetNumber = datas["机柜编号"];
+        this.assetsNumber = datas["资产编号"];
         param["ciCode"] = datas.CICode;
         param["ModuleName"] = datas.ModuleName;
         param["名称"] = datas.名称;
@@ -569,6 +569,12 @@ export class CmdbTableComponent implements OnInit {
         $("#printOverview").modal("show");
         this.imageBase64 = this.sanitizer.bypassSecurityTrustHtml(
           '<img style="width:100%;height:100%" src="data:image/png;base64,' +
+            data["data"] +
+            '" alt=""/>'
+        );
+        this.QRCode = data["data"];
+        this.codePrint = this.sanitizer.bypassSecurityTrustHtml(
+          '<img style=" width:100%; height:100%"  src="data:image/png;base64,' +
             data["data"] +
             '" alt=""/>'
         );

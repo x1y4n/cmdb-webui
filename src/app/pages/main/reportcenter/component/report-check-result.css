@@ -2,7 +2,7 @@
   width: 100%;
   height: calc(100% - 32px);
   margin: 16px 0;
-  overflow: hidden;
+  overflow-y: scroll;
   background-color: #fff;
   padding: 0 16px;
 }

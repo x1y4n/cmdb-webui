@@ -6,7 +6,7 @@
   <div class="check-result-container">
     日期范围：
     <nz-range-picker
-      style="margin-right: 16px"
+      [(ngModel)]="dateRange"
       nzFormat="yyyy-MM-dd"
       [nzPlaceHolder]="['开始时间', '结束时间']"
       (ngModelChange)="onTimeChange($event)"
@@ -17,20 +17,21 @@
       [(ngModel)]="selectedState"
       nzPlaceHolder="请选择状态"
     >
-      <nz-option nzValue="全部" nzLabel="全部"></nz-option>
-      <nz-option nzValue="已巡检" nzLabel="已巡检"></nz-option>
-      <nz-option nzValue="未巡检" nzLabel="未巡检"></nz-option>
+      <nz-option nzValue="0" nzLabel="全部"></nz-option>
+      <nz-option nzValue="1" nzLabel="已巡检"></nz-option>
+      <nz-option nzValue="2" nzLabel="未巡检"></nz-option>
     </nz-select>
     场所：
     <nz-select
       style="width: 200px; margin-right: 16px"
       [(ngModel)]="selectedSpace"
-      nzPlaceHolder="请选择场所"
+      (ngModelChange)="queryRoom()"
     >
+      <nz-option [nzValue]="-1" [nzLabel]="'全部'"> </nz-option>
       <nz-option
         *ngFor="let item of spaceList"
-        [nzValue]="item"
-        [nzLabel]="item"
+        [nzValue]="item.id"
+        [nzLabel]="item.NAME"
       >
       </nz-option>
     </nz-select>
@@ -38,47 +39,55 @@
     <nz-select
       style="width: 200px; margin-right: 16px"
       [(ngModel)]="selectedRoom"
-      nzPlaceHolder="请选择机房"
     >
+      <nz-option [nzValue]="-1" [nzLabel]="'全部'"> </nz-option>
       <nz-option
         *ngFor="let item of roomList"
-        [nzValue]="item"
-        [nzLabel]="item"
+        [nzValue]="item.id"
+        [nzLabel]="item.NAME"
       >
       </nz-option>
     </nz-select>
-    <button nz-button nzType="primary">查询</button>
+    <button nz-button nzType="primary" (click)="searchData(true)">查询</button>
   </div>
   <div>巡检率：{{ rate }}</div>
   <nz-table
     #nzTable
     nzShowSizeChanger
-    [nzShowTotal]="totalTemplate"
+    [nzTotal]="total"
+    [nzFrontPagination]="false"
     [nzData]="listOfDisplayData"
     [nzLoading]="loadingData"
-    [nzPageSize]="10"
-    [nzScroll]="{ y: '350px' }"
-    (nzCurrentPageDataChange)="currentPageDataChange($event)"
+    [(nzPageIndex)]="_pageIndex"
+    [(nzPageSize)]="_pagesize"
+    [nzScroll]="{ y: '450px' }"
+    (nzPageIndexChange)="searchData()"
+    (nzPageSizeChange)="searchData(true)"
   >
     <thead>
       <tr>
-        <th nzWidth="150px">订阅名称</th>
-        <th nzWidth="250px">系统名称</th>
-        <th nzWidth="150px">创建人</th>
-        <th nzWidth="150px">更新时间</th>
-        <th nzWidth="250px">推送情况</th>
+        <th nzWidth="120px">序列号</th>
+        <th nzWidth="150px">服务器名称</th>
+        <th nzWidth="100px">场所</th>
+        <th nzWidth="150px">机房</th>
+        <th nzWidth="220px">机柜</th>
+        <th nzWidth="190px">所在机柜内部坐标</th>
+        <th nzWidth="200px">资产负责人</th>
+        <th>巡检时间</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let data of nzTable.data; let i = index">
         <!-- <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus2($event)"></td> -->
-        <td>{{ data["name"] }}</td>
-        <td>{{ data["systemName"] }}</td>
-        <td>{{ data["createUser"] }}</td>
-        <td>{{ data["createTime"] }}</td>
-        <td>失败{{ data["fieldNum"] }}/总量{{ data["sum"] }}</td>
+        <td>{{ data["序列号"] }}</td>
+        <td>{{ data["服务器名称"] }}</td>
+        <td>{{ data["场所"] }}</td>
+        <td>{{ data["机房"] }}</td>
+        <td>{{ data["机柜"] }}</td>
+        <td>{{ data["所在机柜内部坐标"] }}</td>
+        <td>{{ data["资产负责人"] }}</td>
+        <td>{{ data["巡检时间"] }}</td>
       </tr>
     </tbody>
   </nz-table>
-  <ng-template #totalTemplate>共 {{ total }} 条</ng-template>
 </nz-spin>

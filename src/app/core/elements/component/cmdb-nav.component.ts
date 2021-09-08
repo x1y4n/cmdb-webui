@@ -55,7 +55,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
     this.userName = this.CmdbService.getUserName();
     this.getIsAdmin = this.CmdbService.getIsAdmin();
     console.log("this.userNAm" + this.userName);
-    console.log(this.getIsAdmin)
+    console.log(this.getIsAdmin);
     this.pageHeight = document.documentElement.clientHeight - 45;
 
     // 页面监听
@@ -74,9 +74,9 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
           this.isAdmin = arr[1];
         }
       }
-      let menu = this.CmdbService.getMenu()
-      if(menu) {
-        this.tabs = menu
+      let menu = this.CmdbService.getMenu();
+      if (menu) {
+        this.tabs = menu;
       } else {
         this.tabs = [
           {
@@ -147,10 +147,10 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
           {
             name: "机柜管理",
             link: "cabinet-manage",
-            show: this.isAdmin === "30",
+            show: true,
           },
         ];
-        this.CmdbService.setMenu(this.tabs)
+        this.CmdbService.setMenu(this.tabs);
       }
       this.tabss = [
         //     {
@@ -228,12 +228,12 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
   }
 
   toggleMenuCollapse(tab: any) {
-    this.tabs.forEach(ele => {
-      if(ele.name === '资源维护'){
-        ele.isCollapse = !ele.isCollapse
+    this.tabs.forEach((ele) => {
+      if (ele.name === "资源维护") {
+        ele.isCollapse = !ele.isCollapse;
       }
-    })
-    this.CmdbService.setMenu(this.tabs)
+    });
+    this.CmdbService.setMenu(this.tabs);
   }
 
   //帮助
