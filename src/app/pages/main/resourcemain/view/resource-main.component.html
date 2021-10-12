@@ -63,6 +63,9 @@
                 <th nzWidth="60px" nzLeft="0px" nzShowCheckbox [(nzChecked)]="_allChecked"
                   [nzIndeterminate]="_indeterminate" (nzCheckedChange)="_checkAll($event)"></th>
                 <th nzWidth="150px" nzLeft="60px" nzShowSort nzSortKey="ip">IP</th>
+                <th nzWidth="150px" nzLeft="60px" nzShowSort nzSortKey=">所属维护组">所属维护组</th>
+                <th nzWidth="150px" nzLeft="60px" nzShowSort nzSortKey="维护组管理员">维护组管理员</th>
+                <th nzWidth="150px" nzLeft="60px" nzShowSort nzSortKey="维护组成员">维护组成员</th>
                 <th nzWidth="250px" nzLeft="210px" nzShowSort nzSortKey="主机名">主机名</th>
                 <th nzWidth="150px" nzShowFilter [nzFilters]="stateList" (nzFilterChange)="filterState($event)">状态</th>
                 <th nzWidth="200px" nzShowSort nzSortKey="产品序列号">产品序列号</th>
@@ -81,10 +84,13 @@
                 <td nzLeft="0px" nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)">
                 </td>
                 <td nzLeft="60px">{{ data.ip }}</td>
+                <td>{{ data['所属维护组'] }}</td>
+                <td>{{ data['维护组管理员'] }}</td>
+                <td>{{ data['维护组成员'] }}</td>  
                 <td nzLeft="210px">{{ data['主机名'] }}</td>
                 <td><span *ngIf="data['状态']"><i class="anticon anticon-exclamation-circle"
                       [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i>
-                    {{ data['状态'] }}</span></td>
+                    {{ data['状态'] }}</span></td>  
                 <td>{{ data['产品序列号'] }}</td>
                 <td>{{ data['机柜编号'] }}</td>
                 <td>{{ data['内部坐标'] }}</td>
