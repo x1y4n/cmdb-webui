@@ -1,5 +1,13 @@
 <div class="noagent-report">
   <div class="report-header">
+    <div>
+      <nz-input-group [nzSuffix]="suffixTemplate" style="width: 200px">
+        <input type="text" nz-input placeholder="请输入主机ip" [(ngModel)]="ipKeyword" (keyup.enter)="searchHostList()" />
+      </nz-input-group>
+      <ng-template #suffixTemplate>
+        <i class="anticon anticon-search" (click)="searchHostList()"></i>
+      </ng-template>
+    </div>
     <button nz-button nzType="primary" (click)="addOrEditTask(null, 0)">
       <i class="anticon anticon-plus"></i>新建
     </button>
@@ -13,9 +21,8 @@
           <th>主机ip</th>
           <th>主机操作系统类型</th>
           <th>代理机信息</th>
-          <th>远程调用端口</th>
+          <th>端口</th>
           <th>服务器账号</th>
-          <th>服务器密码</th>
           <th>创建人</th>
           <th id="" nzWidth="150px" style="text-align: center">
             操作
@@ -29,7 +36,6 @@
           <td>{{ data.proxyInfo }}</td>
           <td>{{ data.remotePort }}</td>
           <td>{{ data.serverAccount }}</td>
-          <td>{{ data.serverPassword }}</td>
           <td>{{ data.creator }}</td>
           <td style="text-align: center" nzWidth="150px">
             <nz-tooltip nzTitle="查看">

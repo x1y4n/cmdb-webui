@@ -12,7 +12,7 @@ declare var cookie: any;
 })
 export class NoagentReportComponent implements OnInit {
   pageHeight: number;
-
+  ipKeyword: string = "";
   pageSize: number = 10;
   pageIndex: number = 1;
   data: any = [];
@@ -42,7 +42,10 @@ export class NoagentReportComponent implements OnInit {
       });
     this.queryHostList();
   }
-
+  searchHostList() {
+    this.pageIndex = 1;
+    this.queryHostList();
+  }
   /**
    * 获取列表
    * @param value
@@ -54,12 +57,8 @@ export class NoagentReportComponent implements OnInit {
       pageNum: this.pageIndex,
       pageSize: this.pageSize,
       selective: {
-        bizName: "",
-        localHostname: "",
-        localIp: "",
-        osType: "",
-        proxyIp: "",
-        username: this.userName,
+        localIp: this.ipKeyword,
+        creator: this.userName,
       },
     };
     this.CmdbService.postDataByFullUrl(

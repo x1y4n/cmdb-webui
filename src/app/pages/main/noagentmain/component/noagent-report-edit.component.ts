@@ -27,6 +27,8 @@ export class NoagentReportEditComponent implements OnInit {
   pageHeight: number;
   validateForm: FormGroup;
 
+  passwordType: string = "password";
+  eyeType: string = "anticon anticon-eye";
   osTypeOption: Array<any> = [];
   proxyOption: Array<any> = [];
 
@@ -72,6 +74,15 @@ export class NoagentReportEditComponent implements OnInit {
       this.configService.getOperationType() === 2
     ) {
       this.getDetail(this.configService.getTaskId());
+    }
+  }
+  changeEyeType() {
+    if (this.passwordType == "password") {
+      this.passwordType = "text";
+      this.eyeType = "anticon anticon-eye-o";
+    } else {
+      this.passwordType = "password";
+      this.eyeType = "anticon anticon-eye";
     }
   }
   /**
@@ -146,6 +157,13 @@ export class NoagentReportEditComponent implements OnInit {
 
   toSave(event: any) {
     this.saveData();
+  }
+  setPort(val: any) {
+    console.log(val);
+    let temp_port = this.osTypeOption.filter((temp) => {
+      return temp.osType === val;
+    })[0].remotePort;
+    this.validateForm.patchValue({ remotePort: temp_port });
   }
   /**
    * 添加报表推送任务

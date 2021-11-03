@@ -20,7 +20,8 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>操作系统类型</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback>
-        <nz-select class="report-select" formControlName="osType" nzPlaceHolder="请选择主机操作系统类型">
+        <nz-select class="report-select" (ngModelChange)="setPort($event)" formControlName="osType"
+          nzPlaceHolder="请选择主机操作系统类型">
           <nz-option *ngFor="let option of osTypeOption" [nzLabel]="option.osType" [nzValue]="option.osType">
           </nz-option>
         </nz-select>
@@ -44,15 +45,15 @@
       </nz-form-control>
     </nz-form-item>
     <nz-form-item>
-      <nz-form-label [nzSpan]="7" nzRequired>远程调用端口</nz-form-label>
+      <nz-form-label [nzSpan]="7" nzRequired>端口</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback>
-        <input nz-input formControlName="remotePort" placeholder="请输入远程调用端口" />
+        <input nz-input formControlName="remotePort" placeholder="请输入端口" />
         <nz-form-explain *ngIf="
             validateForm.get('remotePort').hasError('expty') ||
             validateForm.get('remotePort').hasError('maxLength')
           ">
           <ng-container *ngIf="validateForm.get('remotePort').hasError('expty')">
-            请输入远程调用端口
+            请输入端口
           </ng-container>
           <ng-container *ngIf="validateForm.get('remotePort').hasError('maxLength')">
             长度在1 到 64个字符
@@ -80,7 +81,8 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>服务器密码</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback>
-        <input nz-input formControlName="serverPassword" placeholder="请输入服务器密码" />
+        <input [type]="passwordType" nz-input formControlName="serverPassword" placeholder="请输入服务器密码" />
+        <i [class]="eyeType" style="position: absolute;right: 28px;top: 1px;z-index: 20;" (click)="changeEyeType()"></i>
         <nz-form-explain *ngIf="
             validateForm.get('serverPassword').hasError('expty') ||
             validateForm.get('serverPassword').hasError('maxLength')
