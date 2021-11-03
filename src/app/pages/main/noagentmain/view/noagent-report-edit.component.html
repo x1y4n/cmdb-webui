@@ -1,0 +1,114 @@
+<div>
+  <form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm($event, validateForm.value)">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="7" nzRequired>主机ip</nz-form-label>
+      <nz-form-control [nzSpan]="12" nzHasFeedback>
+        <input nz-input formControlName="localIp" placeholder="请输入主机ip" />
+        <nz-form-explain *ngIf="
+            validateForm.get('localIp').hasError('expty') ||
+            validateForm.get('localIp').hasError('maxLength')
+          ">
+          <ng-container *ngIf="validateForm.get('localIp').hasError('expty')">
+            请输入主机ip
+          </ng-container>
+          <ng-container *ngIf="validateForm.get('localIp').hasError('maxLength')">
+            长度在1 到 64个字符
+          </ng-container>
+        </nz-form-explain>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="7" nzRequired>操作系统类型</nz-form-label>
+      <nz-form-control [nzSpan]="12" nzHasFeedback>
+        <nz-select class="report-select" formControlName="osType" nzPlaceHolder="请选择主机操作系统类型">
+          <nz-option *ngFor="let option of osTypeOption" [nzLabel]="option.osType" [nzValue]="option.osType">
+          </nz-option>
+        </nz-select>
+        <nz-form-explain *ngIf="
+            validateForm.get('osType').dirty &&
+            validateForm.get('osType').hasError('required')
+          ">请选择主机操作系统类型</nz-form-explain>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="7" nzRequired>代理机信息</nz-form-label>
+      <nz-form-control [nzSpan]="12" nzHasFeedback>
+        <nz-select class="report-select" formControlName="proxyInfo" nzPlaceHolder="请选择代理机信息">
+          <nz-option *ngFor="let option of proxyOption" [nzLabel]="option.proxyInfo" [nzValue]="option.proxyInfo">
+          </nz-option>
+        </nz-select>
+        <nz-form-explain *ngIf="
+            validateForm.get('proxyInfo').dirty &&
+            validateForm.get('proxyInfo').hasError('required')
+          ">请选择代理机信息</nz-form-explain>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="7" nzRequired>远程调用端口</nz-form-label>
+      <nz-form-control [nzSpan]="12" nzHasFeedback>
+        <input nz-input formControlName="remotePort" placeholder="请输入远程调用端口" />
+        <nz-form-explain *ngIf="
+            validateForm.get('remotePort').hasError('expty') ||
+            validateForm.get('remotePort').hasError('maxLength')
+          ">
+          <ng-container *ngIf="validateForm.get('remotePort').hasError('expty')">
+            请输入远程调用端口
+          </ng-container>
+          <ng-container *ngIf="validateForm.get('remotePort').hasError('maxLength')">
+            长度在1 到 64个字符
+          </ng-container>
+        </nz-form-explain>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="7" nzRequired>服务器账号</nz-form-label>
+      <nz-form-control [nzSpan]="12" nzHasFeedback>
+        <input nz-input formControlName="serverAccount" placeholder="请输入服务器账号" />
+        <nz-form-explain *ngIf="
+            validateForm.get('serverAccount').hasError('expty') ||
+            validateForm.get('serverAccount').hasError('maxLength')
+          ">
+          <ng-container *ngIf="validateForm.get('serverAccount').hasError('expty')">
+            请输入服务器账号
+          </ng-container>
+          <ng-container *ngIf="validateForm.get('serverAccount').hasError('maxLength')">
+            长度在1 到 64个字符
+          </ng-container>
+        </nz-form-explain>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="7" nzRequired>服务器密码</nz-form-label>
+      <nz-form-control [nzSpan]="12" nzHasFeedback>
+        <input nz-input formControlName="serverPassword" placeholder="请输入服务器密码" />
+        <nz-form-explain *ngIf="
+            validateForm.get('serverPassword').hasError('expty') ||
+            validateForm.get('serverPassword').hasError('maxLength')
+          ">
+          <ng-container *ngIf="validateForm.get('serverPassword').hasError('expty')">
+            请输入服务器密码
+          </ng-container>
+          <ng-container *ngIf="validateForm.get('serverPassword').hasError('maxLength')">
+            长度在1 到 64个字符
+          </ng-container>
+        </nz-form-explain>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzOffset]="7" [nzSpan]="12">
+        <button nz-button (click)="resetForm($event)">取消</button>
+        <button nz-button nzType="primary" *ngIf="configService.getOperationType() === 1" (click)="toEditForm($event)">
+          编辑
+        </button>
+        <span *ngIf="
+            configService.getOperationType() === 0 ||
+            configService.getOperationType() === 2
+          ">
+          <button nz-button nzType="primary" [disabled]="!validateForm.valid" (click)="toSave($event)">
+            保存
+          </button>
+        </span>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</div>

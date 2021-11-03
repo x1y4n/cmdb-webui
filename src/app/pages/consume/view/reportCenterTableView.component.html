@@ -1,7 +1,7 @@
 <div *ngIf="loadingList=='loading'" style="width:100%;height:100%;position:absolute;text-align:center;">
   <i class="fa fa-spinner fa-pulse fa-5x fa-fw" style="position:absolute;top:50%;color:#969696"></i>
 </div>
-<div>
+<div style="height: 100%;overflow-y: auto;">
   <!-- 综合查询 -->
   <div class="col-md-12" style="margin-bottom:20px;" *ngIf="type=='comprehensiveSerach'">
     <div class="col-md-5" style="margin-top:10px;display: flex;">
@@ -300,7 +300,7 @@
               <td *ngIf="fixedColumnIndex.includes(info.ralaModuleName)" style="white-space:nowrap;height:29px">
                 <!-- <a href="javascript:;"
                   style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a> -->
-                  &nbsp;{{item[info.ralaModuleName]}}
+                &nbsp;{{item[info.ralaModuleName]}}
               </td>
             </ng-container>
           </tr>
@@ -332,14 +332,14 @@
               <td *ngIf="!fixedColumnIndex.includes(info.ralaModuleName)" style="white-space:nowrap;height:29px">
                 <!-- <a href="javascript:;"
                   style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.ralaModuleName]}}</a> -->
-                  &nbsp;{{item[info.ralaModuleName]}}
+                &nbsp;{{item[info.ralaModuleName]}}
               </td>
             </ng-container>
             <ng-container *ngFor="let info of InstanceAttribute, let i = index">
               <td style="white-space:nowrap;height:29px" *ngIf="!isEn(info.attributesName)">
                 <!-- <a href="javascript:;"
                   style="display:block;height:17px;line-height:17px">&nbsp;{{item[info.attributesName]}}</a> -->
-                  &nbsp;{{item[info.attributesName]}}
+                &nbsp;{{item[info.attributesName]}}
               </td>
             </ng-container>
           </tr>
@@ -369,7 +369,7 @@
           <td style="white-space:nowrap;height:29px">
             <!-- <a href="javascript:;"
               style="display:block;height:17px;line-height:17px">&nbsp;{{formatDuring(item.duration)}}</a> -->
-              &nbsp;{{formatDuring(item.duration)}}
+            &nbsp;{{formatDuring(item.duration)}}
           </td>
           <td style="white-space:nowrap;height:29px">
             <!-- <a href="javascript:;" style="display:block;height:17px;line-height:17px">&nbsp;{{item.loginTimes}}</a> -->
@@ -427,15 +427,15 @@
             style="white-space:nowrap;height:29px;min-width: 100px;text-align: center;">
             <!-- <a href="javascript:;"
               style="display:block;height:17px;line-height:17px">&nbsp;{{item2.attributesName=='IP'?item1['ip']:item1[item2.attributesName]}}</a> -->
-              &nbsp;{{item2.attributesName=='IP'?item1['ip']:item1[item2.attributesName]}}
+            &nbsp;{{item2.attributesName=='IP'?item1['ip']:item1[item2.attributesName]}}
           </td>
         </tr>
       </tbody>
     </table>
   </div>
   <!-- 数据审计 -->
-  <div style="height: 100%;">
-    <div class="col-md-12" style="margin-bottom:20px;height: 100%;" *ngIf="type=='repeatHost'">
+  <div style="height: 100%;" *ngIf="type=='repeatHost'">
+    <div class="col-md-12" style="margin-bottom:20px;height: 100%;">
       <span>请选择类型：</span>
       <nz-select style="width: 500px;margin-bottom:12px;" nzPlaceHolder="请选择查询类型" [(ngModel)]="repeatType"
         (ngModelChange)="changerepeatType()">
@@ -714,12 +714,13 @@
     </nz-table>
   </nz-modal>
   <!-- 意见反馈列表 -->
-  <div class="col-md-12" style="margin-bottom:20px;height: 520px; overflow-y: scroll;" *ngIf="type=='opinionList'">
+  <div class="col-md-12" style="margin-bottom:20px;height: calc(100% - 85px); overflow-y: scroll;"
+    *ngIf="type=='opinionList'">
     <table *ngIf="opinionListkey.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
           <th style="text-align: center;" [style.minWidth.px]="item.label==='反馈内容'?'300': '160'"
-           *ngFor="let item of opinionListkey, let ins=index">
+            *ngFor="let item of opinionListkey, let ins=index">
             {{item.label}}</th>
           <th style="min-width: 100px;">是否有效</th>
           <th style="min-width: 100px;">是否已处理</th>
@@ -727,14 +728,15 @@
           <th style="min-width: 300px">实际情况</th>
         </tr>
       </thead>
-      <tbody style="height: 500px;overflow-y:auto;">
+      <tbody>
         <tr *ngFor="let item1 of opinionList, let ins=index">
           <td *ngFor="let item2 of opinionListkey, let ins=index" [title]="item1[item2.value]"
-          style="text-align: center;max-width: 250px">
+            style="text-align: center;max-width: 250px">
             <span *ngIf="item2.value!='feedbackAttachmentPath' || !item1[item2.value]" href="javascript:;"
-              style="display:block;text-align: center;word-wrap: break-word;">&nbsp;{{item1[item2.value] || '--'}}</span>
-            <span *ngIf="item2.value=='feedbackAttachmentPath' && item1[item2.value]" (click)="getTrueImageURL(item1[item2.value])"
-              href="javascript:;"
+              style="display:block;text-align: center;word-wrap: break-word;">&nbsp;{{item1[item2.value] ||
+              '--'}}</span>
+            <span *ngIf="item2.value=='feedbackAttachmentPath' && item1[item2.value]"
+              (click)="getTrueImageURL(item1[item2.value])" href="javascript:;"
               style="display:block;text-align: center;word-wrap: break-word;">
               &nbsp;{{item1[item2.value]}}
               <!-- &nbsp;{{item1[item2.value]&&item1[item2.value].length >0?'点击查看图片':''}} -->
@@ -747,20 +749,20 @@
             </nz-select>
           </td>
           <td>
-            <span style="width: 80px;display: block;text-align: center;" >
+            <span style="width: 80px;display: block;text-align: center;">
               <input type="checkbox" [(ngModel)]="item1['handled']" style="margin-left: 18px;"
                 (change)="changeUsageHandled(ins)" />
             </span>
           </td>
           <td>
-            <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === true">是</span>
-            <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === false">
+            <span style="width: 80px;display: block;text-align: center;" *ngIf="item1['pushState'] === true">是</span>
+            <span style="width: 80px;display: block;text-align: center;" *ngIf="item1['pushState'] === false">
               <button nz-button nzType="default" nzSize="small" (click)="changeUsageResend(ins)">重发</button>
             </span>
             <span *ngIf="item1['pushState'] === null">--</span>
           </td>
-          <td  style="text-align: center;max-width: 300px">
-            <span [title]="item1['realState']" >
+          <td style="text-align: center;max-width: 300px">
+            <span [title]="item1['realState']">
               {{item1['realState'] || '--'}}
             </span>
           </td>
@@ -768,20 +770,27 @@
       </tbody>
     </table>
   </div>
+  <nz-pagination style="float:right;margin-right:16px" *ngIf="type=='opinionList'" [(nzPageIndex)]="opinionListPageNum"
+    (nzPageIndexChange)="getOpinionList()" [nzShowTotal]="opinionTotalTemplate" [nzTotal]="opinionListTotal">
+  </nz-pagination>
+  <ng-template #opinionTotalTemplate let-total>
+    共 {{total}} 条
+  </ng-template>
   <!-- 错误反馈列表 -->
-  <nz-modal [nzVisible]="previewVisible" [nzContent]="modalContent" [nzFooter]="null"
+  <!-- <nz-modal [nzVisible]="previewVisible" [nzContent]="modalContent" [nzFooter]="null"
     (nzOnCancel)="previewVisible=false">
     <ng-template #modalContent>
       <img [src]="previewImage" [ngStyle]="{ 'width': '100%' }" />
     </ng-template>
-  </nz-modal>
-  <div class="col-md-12" style="margin-bottom:20px;height: 520px; overflow-y: scroll;" *ngIf="type=='errorList'">
+  </nz-modal> -->
+  <div class="col-md-12" style="margin-bottom:20px;height: calc(100% - 85px); overflow-y: scroll;"
+    *ngIf="type=='errorList'">
     <table *ngIf="errorListkey.length!=0" class="table table-striped easyui-datagrid">
       <thead>
         <tr>
-          <th style="text-align: center;" 
-          [style.minWidth.px]="item.label==='名称'?'300': item.label==='属性错误'||item.label==='关系错误' ? '80' : '160'"
-          *ngFor="let item of errorListkey, let ins=index">
+          <th style="text-align: center;"
+            [style.minWidth.px]="item.label==='名称'?'300': item.label==='属性错误'||item.label==='关系错误' ? '80' : '160'"
+            *ngFor="let item of errorListkey, let ins=index">
             {{item.label}}</th>
           <th style="min-width: 100px;">是否有效</th>
           <th style="min-width: 100px;">是否已处理</th>
@@ -789,12 +798,13 @@
           <th style="min-width: 260px">实际情况</th>
         </tr>
       </thead>
-      <tbody style="height: 500px;overflow-y:auto;">
+      <tbody>
         <tr *ngFor="let item1 of errorList, let ins=index">
-          <td *ngFor="let item2 of errorListkey"  style="text-align: center;max-width: 250px">
-            <span  (click)="getTrueImageURL(item1[item2.value])" [title]="item1[item2.value]"
-            style="display:block;text-align: center;word-wrap: break-word;">
-                &nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value] ? item1[item2.value] : '--')}}
+          <td *ngFor="let item2 of errorListkey" style="text-align: center;max-width: 250px">
+            <span (click)="getTrueImageURL(item1[item2.value])" [title]="item1[item2.value]"
+              style="display:block;text-align: center;word-wrap: break-word;">
+              &nbsp;{{item1[item2.value] === true ?'是':(item1[item2.value] === false?'否':item1[item2.value] ?
+              item1[item2.value] : '--')}}
             </span>
           </td>
           <td>
@@ -804,51 +814,58 @@
             </nz-select>
           </td>
           <td>
-            <span style="width: 80px;display: block;text-align: center;" >
+            <span style="width: 80px;display: block;text-align: center;">
               <input type="checkbox" [(ngModel)]="item1['handled']" style="margin-left: 18px;"
                 (change)="changeHandled(ins)" />
             </span>
           </td>
           <td>
-            <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === true">是</span>
-            <span  style="width: 80px;display: block;text-align: center;"  *ngIf="item1['pushState'] === false">
+            <span style="width: 80px;display: block;text-align: center;" *ngIf="item1['pushState'] === true">是</span>
+            <span style="width: 80px;display: block;text-align: center;" *ngIf="item1['pushState'] === false">
               <button nz-button nzType="default" nzSize="small" (click)="changeResend(ins)">重发</button>
             </span>
             <span *ngIf="item1['pushState'] === null">--</span>
           </td>
           <td style="min-width: 100px;text-align: center;">
-            <span [title]="item1['realState']"  style="display:block;text-align: center;word-wrap: break-word;">
+            <span [title]="item1['realState']" style="display:block;text-align: center;word-wrap: break-word;">
               {{item1['realState'] || '--'}}
             </span>
           </td>
         </tr>
       </tbody>
     </table>
+
   </div>
-     <!-- 意见无效弹框 -->
-     <nz-modal [nzTitle]="modalUsageTitle" [nzContent]="modalUsageContent" [(nzVisible)]="isUsageVisible"
-     (nzOnCancel)="cancelUsageSave()" (nzOnOk)="saveUsageValid()">
-     <ng-template #modalUsageTitle>
-       无效详情
-     </ng-template>
-     <ng-template #modalUsageContent>
-       <div style="line-height: 60px;">
-         <span>详情:</span>
-         <textarea style="width: calc(100% - 40px);" row="4" nz-input [(ngModel)]="realState"></textarea>
-       </div>
-     </ng-template>
-   </nz-modal>
-    <!-- 错误无效弹框 -->
-    <nz-modal [nzTitle]="modalTitle" [nzContent]="modalContent" [(nzVisible)]="isVisible"
-        (nzOnCancel)="cancelSave()" (nzOnOk)="saveValid()">
-        <ng-template #modalTitle>
-          无效详情
-        </ng-template>
-        <ng-template #modalContent>
-          <div style="line-height: 60px;">
-            <span>详情:</span>
-            <textarea style="width: calc(100% - 40px);" row="4" nz-input [(ngModel)]="realState"></textarea>
-          </div>
-        </ng-template>
-      </nz-modal>
+  <nz-pagination style="float:right;margin-right: 16px;" *ngIf="type=='errorList'" [(nzPageIndex)]="errorListPageNum"
+    (nzPageIndexChange)="getErrorList()" [nzShowTotal]="errorTotalTemplate" [nzTotal]="errorListTotal">
+  </nz-pagination>
+  <ng-template #errorTotalTemplate let-total>
+    共 {{total}} 条
+  </ng-template>
+  <!-- 意见无效弹框 -->
+  <nz-modal [nzTitle]="modalUsageTitle" [nzContent]="modalUsageContent" [(nzVisible)]="isUsageVisible"
+    (nzOnCancel)="cancelUsageSave()" (nzOnOk)="saveUsageValid()">
+    <ng-template #modalUsageTitle>
+      无效详情
+    </ng-template>
+    <ng-template #modalUsageContent>
+      <div style="line-height: 60px;">
+        <span>详情:</span>
+        <textarea style="width: calc(100% - 40px);" row="4" nz-input [(ngModel)]="realState"></textarea>
+      </div>
+    </ng-template>
+  </nz-modal>
+  <!-- 错误无效弹框 -->
+  <nz-modal [nzTitle]="modalTitle" [nzContent]="modalContent" [(nzVisible)]="isVisible" (nzOnCancel)="cancelSave()"
+    (nzOnOk)="saveValid()">
+    <ng-template #modalTitle>
+      无效详情
+    </ng-template>
+    <ng-template #modalContent>
+      <div style="line-height: 60px;">
+        <span>详情:</span>
+        <textarea style="width: calc(100% - 40px);" row="4" nz-input [(ngModel)]="realState"></textarea>
+      </div>
+    </ng-template>
+  </nz-modal>
 </div>

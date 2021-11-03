@@ -1,0 +1,14 @@
+<div class="page-content-wrapper" style="margin-top:30px">
+  <div class="module-main p-height" [style.height.px]="pageHeight + 27" style=" margin-left: 235px;">
+    <div class="cmdb-noagent">
+      <div class="noagent-main">
+
+        <!-- 报表推送主界面 -->
+        <noagent-report *ngIf="configService.getListInfo()" #noagentReport></noagent-report>
+        <!-- 报表推送编辑界面 -->
+        <noagent-report-edit *ngIf="!configService.getListInfo()" #noagentReportEdit>
+        </noagent-report-edit>
+      </div>
+    </div>
+  </div>
+</div>

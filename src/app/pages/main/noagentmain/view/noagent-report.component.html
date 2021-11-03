@@ -1,0 +1,61 @@
+<div class="noagent-report">
+  <div class="report-header">
+    <button nz-button nzType="primary" (click)="addOrEditTask(null, 0)">
+      <i class="anticon anticon-plus"></i>新建
+    </button>
+  </div>
+  <div class="report-table">
+    <nz-table #nzTable [nzData]="displayData" nzShowSizeChanger [nzShowTotal]="totalTemplate" [(nzPageSize)]="pageSize"
+      [(nzPageIndex)]="pageIndex" [nzFrontPagination]="false" [(nzTotal)]="totalNum" [nzLoading]="taskLoading"
+      (nzPageIndexChange)="pageIndexChange()" (nzPageSizeChange)="pageSizeChange()">
+      <thead>
+        <tr>
+          <th>主机ip</th>
+          <th>主机操作系统类型</th>
+          <th>代理机信息</th>
+          <th>远程调用端口</th>
+          <th>服务器账号</th>
+          <th>服务器密码</th>
+          <th>创建人</th>
+          <th id="" nzWidth="150px" style="text-align: center">
+            操作
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let data of nzTable.data" (dblclick)="addOrEditTask(data, 1)">
+          <td>{{ data.localIp }}</td>
+          <td>{{ data.osType }}</td>
+          <td>{{ data.proxyInfo }}</td>
+          <td>{{ data.remotePort }}</td>
+          <td>{{ data.serverAccount }}</td>
+          <td>{{ data.serverPassword }}</td>
+          <td>{{ data.creator }}</td>
+          <td style="text-align: center" nzWidth="150px">
+            <nz-tooltip nzTitle="查看">
+              <img nz-tooltip class="btn-operat" src="../../../../../assets/img/report-center/icon-view.png" alt=""
+                (click)="addOrEditTask(data, 1)" />
+            </nz-tooltip>
+            <nz-tooltip nzTitle="编辑">
+              <img *ngIf="1 === data.TaskState" nz-tooltip class="btn-operat"
+                src="../../../../../assets/img/report-center/icon-prohibit-edit.png" alt="" />
+              <img *ngIf="1 !== data.TaskState" nz-tooltip class="btn-operat"
+                src="../../../../../assets/img/report-center/icon-edit.png" alt="" (click)="addOrEditTask(data, 2)" />
+            </nz-tooltip>
+            <nz-tooltip nzTitle="删除">
+              <img *ngIf="1 === data.TaskState" nz-tooltip class="btn-operat"
+                src="../../../../../assets/img/report-center/icon-prohibit-delete.png" alt="" />
+              <nz-popconfirm [nzTitle]="'是否确认删除?'" (nzOnConfirm)="deleteTask(data.id)">
+                <img *ngIf="1 !== data.TaskState" nz-tooltip nz-popconfirm class="btn-operat"
+                  src="../../../../../assets/img/report-center/icon-delete.png" alt="" />
+              </nz-popconfirm>
+            </nz-tooltip>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <ng-template #totalTemplate>
+      {{ "共" + totalNum + "条" }}
+    </ng-template>
+  </div>
+</div>

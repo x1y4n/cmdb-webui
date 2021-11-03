@@ -110,6 +110,12 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 link: "configmodify-main",
                 show: true,
               },
+              {
+                name: "无agent采集",
+                // icon:'fa fa-area-chart',
+                link: "noagent-main",
+                show: true,
+              },
             ],
           },
           {

@@ -22,11 +22,13 @@
                     <nz-form-control>
                       <input *ngIf="control.name=='维护组名称'" style="font-size: 12px;width: 200px;" nz-input
                         [placeholder]="" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
-                      <nz-select *ngIf="control.name!='维护组名称'" style="font-size: 12px;width: 200px;max-height: 60px;overflow: auto;"
+                      <nz-select *ngIf="control.name!='维护组名称'"
+                        style="font-size: 12px;width: 200px;max-height: 60px;overflow: auto;"
                         [formControlName]="control.key" [attr.id]="control.key" nzShowSearch
-                         [nzMode]="control.nzMode || 'default'"
-                        (nzOnSearch)="onvalueSearch($event, controlIndex, 1)">
-                        <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label">
+                        [nzMode]="control.nzMode || 'default'" (nzOnSearch)="onvalueSearch($event, controlIndex, 1)">
+                        <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label"
+                          nzCustomContent>
+                          <div [title]="list.label">{{list.label}} </div>
                         </nz-option>
                       </nz-select>
                     </nz-form-control>
@@ -45,7 +47,8 @@
             style="background-color: #ffffff;border:0;padding-bottom: 12px;height: 100%">
             <div class="newForm">
               <div nz-row>
-                <div nz-col style="height: 50px;" [nzSpan]="8" *ngFor="let control of controlArrayEdit let controlIndex=index">
+                <div nz-col style="height: 50px;" [nzSpan]="8"
+                  *ngFor="let control of controlArrayEdit let controlIndex=index">
                   <nz-form-item nzFlex>
                     <nz-form-label [nzFor]="control.name" style="width: 160px">
                       {{control.name}}
@@ -55,10 +58,13 @@
                         nz-input [placeholder]="" [formControlName]="control.key" [attr.id]="control.key"
                         autocomplete="off">
                       <nz-select *ngIf="control.name!='所属应用系统'&&control.name!=='所属行政组'" [disabled]='true'
-                        style="font-size: 12px;width: 200px;max-height: 60px;overflow: auto;" [formControlName]="control.key" [attr.id]="control.key"
-                        nzShowSearch [nzMode]="control.nzMode || 'default'"
-                        (nzOnSearch)="onvalueSearch($event, controlIndex, 2)" (ngModelChange)="onNgModelChange($event,controlIndex)">
-                        <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label">
+                        style="font-size: 12px;width: 200px;max-height: 60px;overflow: auto;"
+                        [formControlName]="control.key" [attr.id]="control.key" nzShowSearch
+                        [nzMode]="control.nzMode || 'default'" (nzOnSearch)="onvalueSearch($event, controlIndex, 2)"
+                        (ngModelChange)="onNgModelChange($event,controlIndex)">
+                        <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label"
+                          nzCustomContent>
+                          <div [title]="list.label">{{list.label}} </div>
                         </nz-option>
                       </nz-select>
                     </nz-form-control>

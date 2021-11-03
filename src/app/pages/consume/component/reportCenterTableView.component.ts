@@ -159,13 +159,13 @@ export class reportCenterTableView implements OnInit {
     this.detailRelationListArray = [];
     this.loadingList = "loadingSuccess";
     this.pageHeight = document.documentElement.clientHeight - 280;
-     // 页面监听
+    // 页面监听
     Observable.fromEvent(window, "resize")
-     .debounceTime(100) // 以免频繁处理
-     .subscribe((event) => {
-       // 这里处理页面变化时的操作
-       this.pageHeight = document.documentElement.clientHeight - 280;
-     });
+      .debounceTime(100) // 以免频繁处理
+      .subscribe((event) => {
+        // 这里处理页面变化时的操作
+        this.pageHeight = document.documentElement.clientHeight - 280;
+      });
     this.detailRelationListArrayShow = [];
     this.getSubsysBlack();
     this.getAllModel();
@@ -176,7 +176,7 @@ export class reportCenterTableView implements OnInit {
     this.getOpinionList();
     this.getErrorList();
     this.getMaintainGroupList();
-    this.getPersonList("",0);
+    this.getPersonList("", 0);
     this.getSystemList("");
     this.getMachineRoomList();
   }
@@ -598,13 +598,13 @@ export class reportCenterTableView implements OnInit {
         value,
       success: function (data: any) {
         if (data.code == "000000") {
-          if(type == 0){
+          if (type == 0) {
             self.personTree = data.data;
             self.personTree1 = data.data;
             self.personTree2 = data.data;
-          }else if(type == 1){
+          } else if (type == 1) {
             self.personTree1 = data.data;
-          }else if(type == 2){
+          } else if (type == 2) {
             self.personTree2 = data.data;
           }
           self.isPersonLoading = false;
@@ -693,16 +693,17 @@ export class reportCenterTableView implements OnInit {
   }
   // 预览图片
   getTrueImageURL(url: any) {
-    const url3 = config.webServer + url.substring(1, url.length)
+    const url3 = config.webServer + url.substring(1, url.length);
     $.ajax({
       type: "POST",
-      xhrFields: { withCredentials: true,responseType: 'blob' },
+      xhrFields: { withCredentials: true, responseType: "blob" },
       url: url3,
-      contentType: 'application/x-www-form-urlencoded',
+      contentType: "application/x-www-form-urlencoded",
       success: function (data: any) {
         var blob = data;
-        var fileName =  url;
-        if (window.navigator.msSaveOrOpenBlob) {			// IE浏览器下
+        var fileName = url;
+        if (window.navigator.msSaveOrOpenBlob) {
+          // IE浏览器下
           navigator.msSaveBlob(blob, fileName);
         } else {
           var link = document.createElement("a");
@@ -714,6 +715,8 @@ export class reportCenterTableView implements OnInit {
       },
     });
   }
+  opinionListTotal: number = 0;
+  opinionListPageNum: number = 1;
   getOpinionList() {
     // 意见反馈
     let self = this;
@@ -721,36 +724,38 @@ export class reportCenterTableView implements OnInit {
     $.ajax({
       type: "POST",
       xhrFields: { withCredentials: true },
-      url: config.webServer + "usageFeedback/list.do?pageNum=1&&pageSize=99999",
+      url:
+        config.webServer +
+        `usageFeedback/list.do?pageNum=${self.opinionListPageNum}&&pageSize=10`,
       success: function (data: any) {
         if (data.code == "000000") {
-          self.opinionList = data.data;
+          self.opinionList = data.data.list;
+          self.opinionListTotal = data.data.total;
         }
       },
       dataType: "json",
     });
   }
-  selUsageIndex: number = -1
+  selUsageIndex: number = -1;
   changeUsageValid(index: number) {
     let self = this;
-    this.selIndex = index
-    if(self.opinionList[index].valid) {
-      this.toUsageValidSave()
+    this.selIndex = index;
+    if (self.opinionList[index].valid) {
+      this.toUsageValidSave();
     } else {
-      this.realState = self.opinionList[self.selIndex].realState
-      this.isUsageVisible = true
+      this.realState = self.opinionList[self.selIndex].realState;
+      this.isUsageVisible = true;
     }
-    
   }
-  isUsageVisible: boolean = false
-  saveUsageValid(){
-    this.toUsageValidSave()
+  isUsageVisible: boolean = false;
+  saveUsageValid() {
+    this.toUsageValidSave();
   }
   cancelUsageSave() {
     this.getOpinionList();
-    this.isUsageVisible = false
+    this.isUsageVisible = false;
   }
-  toUsageValidSave(){
+  toUsageValidSave() {
     let self = this;
     $.ajax({
       type: "POST",
@@ -759,12 +764,12 @@ export class reportCenterTableView implements OnInit {
       data: {
         id: self.opinionList[self.selIndex].id,
         valid: self.opinionList[self.selIndex].valid,
-        realState: self.opinionList[self.selIndex].valid ? '' : self.realState,
+        realState: self.opinionList[self.selIndex].valid ? "" : self.realState,
       },
       success: function (data: any) {
         if (data.code == "000000") {
           toastr["success"]("处理成功");
-          self.isUsageVisible = false
+          self.isUsageVisible = false;
         } else {
           toastr["error"](data.message);
         }
@@ -773,7 +778,7 @@ export class reportCenterTableView implements OnInit {
       dataType: "json",
     });
   }
- changeUsageHandled(index: number) {
+  changeUsageHandled(index: number) {
     let self = this;
     $.ajax({
       type: "POST",
@@ -952,6 +957,8 @@ export class reportCenterTableView implements OnInit {
       dataType: "json",
     });
   }
+  errorListTotal: number = 0;
+  errorListPageNum: number = 1;
   getErrorList() {
     // 错误反馈
     let self = this;
@@ -959,37 +966,39 @@ export class reportCenterTableView implements OnInit {
     $.ajax({
       type: "POST",
       xhrFields: { withCredentials: true },
-      url: config.webServer + "dataFeedback/list.do?pageNum=1&&pageSize=99999",
+      url:
+        config.webServer +
+        `dataFeedback/list.do?pageNum=${self.errorListPageNum}&&pageSize=10`,
       success: function (data: any) {
         if (data.code == "000000") {
-          self.errorList = data.data;
+          self.errorList = data.data.list;
+          self.errorListTotal = data.data.total;
         }
       },
       dataType: "json",
     });
   }
-  realState: string = ''
-  selIndex: number = -1
+  realState: string = "";
+  selIndex: number = -1;
   changeValid(index: number) {
     let self = this;
-    this.selIndex = index
-    if(self.errorList[index].valid) {
-      this.toValidSave()
+    this.selIndex = index;
+    if (self.errorList[index].valid) {
+      this.toValidSave();
     } else {
-      this.realState = self.errorList[self.selIndex].realState
-      this.isVisible = true
+      this.realState = self.errorList[self.selIndex].realState;
+      this.isVisible = true;
     }
-    
   }
-  isVisible: boolean = false
-  saveValid(){
-    this.toValidSave()
+  isVisible: boolean = false;
+  saveValid() {
+    this.toValidSave();
   }
   cancelSave() {
     this.getErrorList();
-    this.isVisible = false
+    this.isVisible = false;
   }
-  toValidSave(){
+  toValidSave() {
     let self = this;
     $.ajax({
       type: "POST",
@@ -998,12 +1007,12 @@ export class reportCenterTableView implements OnInit {
       data: {
         id: self.errorList[self.selIndex].id,
         valid: self.errorList[self.selIndex].valid,
-        realState: self.errorList[self.selIndex].valid ? '' : self.realState,
+        realState: self.errorList[self.selIndex].valid ? "" : self.realState,
       },
       success: function (data: any) {
         if (data.code == "000000") {
           toastr["success"]("处理成功");
-          self.isVisible = false
+          self.isVisible = false;
         } else {
           toastr["error"](data.message);
         }
@@ -1012,7 +1021,7 @@ export class reportCenterTableView implements OnInit {
       dataType: "json",
     });
   }
- changeHandled(index: number) {
+  changeHandled(index: number) {
     let self = this;
     $.ajax({
       type: "POST",
@@ -1303,10 +1312,8 @@ export class reportCenterTableView implements OnInit {
               self.detailRelationListArray.push(newItem);
             });
 
-            self.detailRelationListArrayShow = self.detailRelationListArray.slice(
-              0,
-              10
-            );
+            self.detailRelationListArrayShow =
+              self.detailRelationListArray.slice(0, 10);
             self.totalNumber = self.detailRelationListArray.length;
             self.totalPage = Math.ceil(self.totalNumber / self.pageSize);
             self.loadingList = "loadingSuccess";
@@ -1360,10 +1367,8 @@ export class reportCenterTableView implements OnInit {
             //保存原始取得数据源
             self.detailRelationListArray = data.data.resultSet;
             //进行首次分页切割
-            self.detailRelationListArrayShow = self.detailRelationListArray.slice(
-              0,
-              self.pageSize
-            );
+            self.detailRelationListArrayShow =
+              self.detailRelationListArray.slice(0, self.pageSize);
             //获取总条数
             self.totalNumber = self.detailRelationListArray.length;
             //获取总页数，向上进1，采用math.ceil

@@ -1,0 +1,68 @@
+.cmdb-noagent {
+  height: 100%;
+  overflow-y: scroll;
+  padding-right: 12px;
+  overflow-x: hidden;
+  padding-bottom: 10px;
+}
+.noagent-slider {
+  width: 200px;
+  background-color: #fff;
+  height: 100%;
+  margin-right: 16px;
+  padding-top: 24px;
+  float: left;
+}
+.noagent-slider .noagent-slider-select {
+  width: calc(100% - 32px);
+  margin: 16px;
+}
+.noagent-main {
+  width: 100%;
+  min-height: 100%;
+  float: left;
+  background: #fff;
+  padding: 24px 16px;
+}
+.noagent-slider-content > p {
+  background: #fff;
+  font-weight: bold;
+  line-height: 20px;
+  margin: 0;
+  padding: 10px 28px;
+}
+.noagent-slider-content > p:hover {
+  cursor: pointer;
+}
+.noagent-slider-content > p.active {
+  background: #3888ff;
+  color: #ffffff;
+}
+/* 主界面 */
+.noagent-main .newForm {
+  height: calc(100% - 24px);
+  border-bottom: 1px solid #f0f2f5;
+  min-width: 950px;
+}
+.noagent-main .notify-content {
+  margin: 16px 0;
+  border-top: 1px solid #f0f2f5;
+  border-bottom: 1px solid #f0f2f5;
+  padding: 8px 0;
+  height: calc(100% - 84px);
+}
+.notify-label {
+  display: inline-block;
+  width: 160px;
+  text-align: right;
+}
+.noagent-main .notify-content .ant-row {
+  padding: 8px 0;
+}
+/deep/ .ant-radio-inner {
+  overflow: hidden;
+  border-radius: 10px !important;
+}
+/deep/ .ant-form-item-label {
+  width: 125px !important;
+}

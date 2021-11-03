@@ -54,7 +54,8 @@ export const pageMainRoutes: Route[] = [
       },
       {
         path: "cabinet-manage",
-        loadChildren: "./cabinetmanage/cabinet-manage.module#CabinetManageModule",
+        loadChildren:
+          "./cabinetmanage/cabinet-manage.module#CabinetManageModule",
       },
       // {
       //     path: 'auto-main',
@@ -89,6 +90,10 @@ export const pageMainRoutes: Route[] = [
         path: "configmodify-main",
         loadChildren:
           "./configmodifymain/configmodify-main.module#ConfigmodifyMainModule",
+      },
+      {
+        path: "noagent-main",
+        loadChildren: "./noagentmain/noagent-main.module#NoagentMainModule",
       },
     ],
   },
