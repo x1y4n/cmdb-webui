@@ -695,7 +695,7 @@ export class reportCenterTableView implements OnInit {
   getTrueImageURL(url: any) {
     const url3 = config.webServer + url.substring(1, url.length);
     $.ajax({
-      type: "POST",
+      type: "GET",
       xhrFields: { withCredentials: true, responseType: "blob" },
       url: url3,
       contentType: "application/x-www-form-urlencoded",

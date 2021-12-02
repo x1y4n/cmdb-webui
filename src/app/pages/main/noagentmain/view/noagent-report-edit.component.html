@@ -3,7 +3,7 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>主机ip</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback>
-        <input nz-input formControlName="localIp" placeholder="请输入主机ip" />
+        <input nz-input style="width: 400px;" formControlName="localIp" placeholder="请输入主机ip" />
         <nz-form-explain *ngIf="
             validateForm.get('localIp').hasError('expty') ||
             validateForm.get('localIp').hasError('maxLength')
@@ -20,7 +20,7 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>操作系统类型</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback>
-        <nz-select class="report-select" (ngModelChange)="setPort($event)" formControlName="osType"
+        <nz-select style="width: 400px;" class="report-select" (ngModelChange)="setPort($event)" formControlName="osType"
           nzPlaceHolder="请选择主机操作系统类型">
           <nz-option *ngFor="let option of osTypeOption" [nzLabel]="option.osType" [nzValue]="option.osType">
           </nz-option>
@@ -34,7 +34,7 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>代理机信息</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback>
-        <nz-select class="report-select" formControlName="proxyInfo" nzPlaceHolder="请选择代理机信息">
+        <nz-select style="width: 400px;" class="report-select" formControlName="proxyInfo" nzPlaceHolder="请选择代理机信息">
           <nz-option *ngFor="let option of proxyOption" [nzLabel]="option.proxyInfo" [nzValue]="option.proxyInfo">
           </nz-option>
         </nz-select>
@@ -47,7 +47,7 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>端口</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback>
-        <input nz-input formControlName="remotePort" placeholder="请输入端口" />
+        <input style="width: 400px;" nz-input formControlName="remotePort" placeholder="请输入端口" />
         <nz-form-explain *ngIf="
             validateForm.get('remotePort').hasError('expty') ||
             validateForm.get('remotePort').hasError('maxLength')
@@ -64,7 +64,7 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>服务器账号</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback>
-        <input nz-input formControlName="serverAccount" placeholder="请输入服务器账号" />
+        <input style="width: 400px;" nz-input formControlName="serverAccount" placeholder="请输入服务器账号" />
         <nz-form-explain *ngIf="
             validateForm.get('serverAccount').hasError('expty') ||
             validateForm.get('serverAccount').hasError('maxLength')
@@ -81,7 +81,7 @@
     <nz-form-item>
       <nz-form-label [nzSpan]="7" nzRequired>服务器密码</nz-form-label>
       <nz-form-control [nzSpan]="12" nzHasFeedback>
-        <input [type]="passwordType" nz-input formControlName="serverPassword" placeholder="请输入服务器密码" />
+        <input style="width: 400px;" [type]="passwordType" nz-input formControlName="serverPassword" placeholder="请输入服务器密码" />
         <i [class]="eyeType" style="position: absolute;right: 28px;top: 1px;z-index: 20;" (click)="changeEyeType()"></i>
         <nz-form-explain *ngIf="
             validateForm.get('serverPassword').hasError('expty') ||
