@@ -6,6 +6,7 @@ import { ReportMainModule } from "./report-main.module";
 import { ReportMainGroupModule } from "./report-main-group.module";
 import { ReportMainUserModule } from "./report-main-user.module";
 import { ReportCheckResultModule } from "./report-check-result.module";
+import { ReportWarehouseModule } from "./report-warehouse.module";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NgZorroAntdModule } from "ng-zorro-antd";
 import { CmdbConsumeModule } from "../../consume/topo-main.module";
@@ -25,6 +26,7 @@ import { ReportService } from "./report-service";
     ReportMainUserModule,
     CmdbConsumeModule,
     ReportCheckResultModule,
+    ReportWarehouseModule,
   ],
   declarations: [ReportCenterComponent],
   providers: [ReportService],

@@ -46,11 +46,13 @@ export class ReportCenterComponent implements OnInit {
     { name: "认领率", type: "claimRate" },
     { name: "待下架主机清单", type: "removedMachine" },
     { name: "巡检结果统计", type: "checkResult" },
+    { name: "库房统计", type: "warehouseStatistics" },
   ];
   leaderData: Array<any> = [
     { name: "服务器主机统计(全部)", type: "serverHostAll" },
     { name: "服务器主机统计(各行政组)", type: "serverHostGroup" },
     { name: "巡检结果统计", type: "checkResult" },
+    { name: "库房统计", type: "warehouseStatistics" },
   ];
   userData: Array<any> = [{ name: "服务器主机统计", type: "serverHostUser" }];
   activeGroupIndex: number = 0;
@@ -133,7 +135,8 @@ export class ReportCenterComponent implements OnInit {
       data.type === "serverHostAll" ||
       data.type === "serverHostGroup" ||
       data.type === "serverHostUser" ||
-      data.type === "checkResult"
+      data.type === "checkResult" ||
+      data.type === "warehouseStatistics"
     ) {
       this.reportDetail = "";
     } else {
