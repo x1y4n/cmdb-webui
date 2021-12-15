@@ -4,13 +4,21 @@
       <nz-input-group [nzSuffix]="suffixTemplate" style="width: 200px">
         <input type="text" nz-input placeholder="请输入主机ip" [(ngModel)]="ipKeyword" (keyup.enter)="searchHostList()" />
       </nz-input-group>
+
       <ng-template #suffixTemplate>
         <i class="anticon anticon-search" (click)="searchHostList()"></i>
+        <i class="anticon anticon-close-circle" (click)="ipKeyword=null" *ngIf="ipKeyword"></i>
       </ng-template>
     </div>
-    <button nz-button nzType="primary" (click)="addOrEditTask(null, 0)">
-      <i class="anticon anticon-plus"></i>新建
-    </button>
+    <div>
+      <button nz-button nzType="primary" (click)="multipleAdd()">
+        <i class="anticon anticon-plus"></i>批量新建
+      </button>
+      <button nz-button nzType="primary" (click)="addOrEditTask(null, 0)">
+        <i class="anticon anticon-plus"></i>新建
+      </button>
+    </div>
+
   </div>
   <div class="report-table">
     <nz-table #nzTable [nzData]="displayData" nzShowSizeChanger [nzShowTotal]="totalTemplate" [(nzPageSize)]="pageSize"

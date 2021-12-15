@@ -4,10 +4,15 @@
       <div class="noagent-main">
 
         <!-- 报表推送主界面 -->
-        <noagent-report *ngIf="configService.getListInfo()" #noagentReport></noagent-report>
+        <noagent-report *ngIf="!configService.getIsMultiple()&&configService.getListInfo()" #noagentReport>
+        </noagent-report>
         <!-- 报表推送编辑界面 -->
-        <noagent-report-edit *ngIf="!configService.getListInfo()" #noagentReportEdit>
+        <noagent-report-edit *ngIf="!configService.getIsMultiple()&&!configService.getListInfo()" #noagentReportEdit>
         </noagent-report-edit>
+
+        <!-- 批量编辑界面 -->
+        <noagent-multiple-add *ngIf="configService.getIsMultiple()">
+        </noagent-multiple-add>
       </div>
     </div>
   </div>

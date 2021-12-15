@@ -18,6 +18,7 @@ export class ConfigService {
   isListSubject = new BehaviorSubject<boolean>(true);
   operationType: any = 0;
   taskState: any = 0;
+  isMultiple: any = false;
   constructor(
     private router: Router,
     private jsonp: Jsonp,
@@ -36,6 +37,12 @@ export class ConfigService {
   }
   setTaskState(data: any) {
     this.taskState = data;
+  }
+  setIsMultiple(data: any) {
+    this.isMultiple = data;
+  }
+  getIsMultiple() {
+    return this.isMultiple;
   }
   getTaskId() {
     return this.taskId;

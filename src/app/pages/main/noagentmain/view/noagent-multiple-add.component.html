@@ -1,0 +1,108 @@
+<form class="multiple-add-form" nz-form [formGroup]="validateForm">
+    <button nz-button nzType="dashed" class="add-button" (click)="addRow()">
+        <i nz-icon nzType="plus"></i>
+        添加
+    </button>&nbsp;&nbsp;
+    <button nz-button (click)="submitData()" nzType="primary">提交</button>&nbsp;&nbsp;
+    <button style="float:right" nz-button (click)="resetForm($event)">返回</button>
+    <br />
+    <br />
+    <nz-table [nzShowPagination]="false" nzNoResult=" " nzSize="middle" #editRowTable nzBordered [nzData]="listOfData">
+        <thead>
+            <tr>
+                <th>主机ip</th>
+                <th>操作系统类型</th>
+                <th>代理机信息</th>
+                <th>端口</th>
+                <th>服务器账号</th>
+                <th>服务器密码</th>
+                <th nzWidth="200px">操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container formArrayName="aliases">
+                <tr [formGroupName]="i" *ngFor="let data of aliases.controls;let i=index" class="editable-row">
+                    <!-- <ng-container *ngIf="editId != data.value.id; else editTemplate">
+                        <td>
+                            {{data.value.name}}
+                        </td>
+                        <td>
+                            {{data.value.mobile}}
+                        </td>
+                        <td>
+                            {{data.value.address}}
+                        </td>
+                        <td>
+                            <a (click)="deleteRow(i)">delete</a>&nbsp;&nbsp;
+                            <a (click)="startEdit(data.value)">edit</a>&nbsp;&nbsp;
+                        </td>
+
+                    </ng-container> -->
+                    <td>
+                        <nz-form-item>
+                            <nz-form-control>
+                                <input nz-input style="width: 200px;" formControlName="localIp" placeholder="请输入主机ip" />
+                            </nz-form-control>
+                        </nz-form-item>
+                    </td>
+                    <td>
+                        <nz-form-item>
+                            <nz-form-control>
+                                <nz-select style="width: 200px;" class="report-select" formControlName="osType"
+                                    nzPlaceHolder="请选择主机操作系统类型">
+                                    <nz-option *ngFor="let option of osTypeOption" [nzLabel]="option.osType"
+                                        [nzValue]="option.osType">
+                                    </nz-option>
+                                </nz-select>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </td>
+                    <td>
+                        <nz-form-item>
+                            <nz-form-control>
+                                <nz-select style="width: 200px;" class="report-select" formControlName="proxyInfo"
+                                    nzPlaceHolder="请选择代理机信息">
+                                    <nz-option *ngFor="let option of proxyOption" [nzLabel]="option.proxyInfo"
+                                        [nzValue]="option.proxyInfo">
+                                    </nz-option>
+                                </nz-select>
+
+                            </nz-form-control>
+                        </nz-form-item>
+                    </td>
+                    <td>
+                        <nz-form-item>
+                            <nz-form-control>
+                                <input style="width: 200px;" nz-input formControlName="remotePort"
+                                    placeholder="请输入端口" />
+
+                            </nz-form-control>
+                        </nz-form-item>
+                    </td>
+                    <td>
+                        <nz-form-item>
+                            <nz-form-control>
+                                <input style="width: 200px;" nz-input formControlName="serverAccount"
+                                    placeholder="请输入服务器账号" />
+
+                            </nz-form-control>
+                        </nz-form-item>
+                    </td>
+                    <td>
+                        <nz-form-item>
+                            <nz-form-control>
+                                <input style="width: 200px;" [type]="passwordType[i]" nz-input
+                                    formControlName="serverPassword" placeholder="请输入服务器密码" />
+                                <i [class]="eyeType[i]" style="position: absolute;right: 28px;top: 1px;z-index: 20;"
+                                    (click)="changeEyeType(i)"></i>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </td>
+                    <td>
+                        <a (click)="deleteRow(i)">删除</a>&nbsp;&nbsp;
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </nz-table>
+</form>

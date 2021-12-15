@@ -109,4 +109,8 @@ export class NoagentReportComponent implements OnInit {
       this.configService.setTaskId("");
     }
   }
+
+  multipleAdd() {
+    this.configService.setIsMultiple(true);
+  }
 }

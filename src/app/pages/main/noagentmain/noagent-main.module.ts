@@ -9,6 +9,7 @@ import { ConfigModifyMainRoutingModule } from "./noagent-routing.module";
 import { NgZorroAntdModule } from "ng-zorro-antd";
 import { NoagentReportModule } from "./noagent-report.module";
 import { NoagentReportEditModule } from "./noagent-report-edit.module";
+import { NoagentMultipleAddModule } from "./noagent-multiple-add.module";
 import { ConfigService } from "./config.service";
 
 @NgModule({
@@ -22,6 +23,7 @@ import { ConfigService } from "./config.service";
     HttpClientModule,
     NoagentReportModule,
     NoagentReportEditModule,
+    NoagentMultipleAddModule,
   ],
   declarations: [NoagentMainComponent],
   providers: [ConfigService],
