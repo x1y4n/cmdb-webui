@@ -1,6 +1,5 @@
 stages:
   - sonar_push
-  - sonar_scan
   - release_build
 
 before_script:
@@ -10,8 +9,8 @@ before_script:
   - 'echo "PROJECT URL : $CI_PROJECT_URL"'
   - 'echo "ENVIRONMENT URL : $CI_ENVIRONMENT_URL"'
   - 'echo "DOCKER REGISTRY URL : $DOCKER_REGISTRY_URL"'
-  - 'export COMMIT_ID_SHORT=${CI_COMMIT_SHA:0:8}'
-  - 'export PATH=$PATH:/usr/bin'
+  - "export COMMIT_ID_SHORT=${CI_COMMIT_SHA:0:8}"
+  - "export PATH=$PATH:/usr/bin"
 
 sonar_push:
   stage: sonar_push
@@ -21,21 +20,13 @@ sonar_push:
   script:
     - 'bash /cicd-script/sonar_push.sh "-Dsonar.sources=./src"'
 
-sonar_scan:
-  stage: sonar_scan
+release_build:
+  stage: release_build
+  only:
+    - tags
   when: always
-  image: hub.zorkdata.com/devops/sonar_runner:00be5a71
+  image: hub.zorkdata.com/devops/node12.14:a1ab8729
   allow_failure: false
   script:
-    - 'bash /cicd-script/sonar_review.sh "-Dsonar.sources=./src"'
-
-release_build:
-    stage: release_build
-    only:
-      - tags
-    when: always
-    image: hub.zorkdata.com/devops/node12.14:a1ab8729
-    allow_failure: false
-    script:
-      - 'bash /cicd-script/npm/yarn_build.sh cmdb'
-      - 'bash /cicd-script/npm/tag_release.sh cmdb'
+    - "bash /cicd-script/npm/yarn_build.sh cmdb"
+    - "bash /cicd-script/npm/tag_release.sh cmdb"
