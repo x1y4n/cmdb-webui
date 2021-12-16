@@ -159,7 +159,6 @@ export class NoagentReportEditComponent implements OnInit {
     this.saveData();
   }
   setPort(val: any) {
-    console.log(val);
     let temp_port = this.osTypeOption.filter((temp) => {
       return temp.osType === val;
     })[0].remotePort;

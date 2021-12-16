@@ -48,8 +48,8 @@
                     <td>
                         <nz-form-item>
                             <nz-form-control>
-                                <nz-select style="width: 200px;" class="report-select" formControlName="osType"
-                                    nzPlaceHolder="请选择主机操作系统类型">
+                                <nz-select style="width: 200px;" (ngModelChange)="setPort($event, i)"
+                                    class="report-select" formControlName="osType" nzPlaceHolder="请选择主机操作系统类型">
                                     <nz-option *ngFor="let option of osTypeOption" [nzLabel]="option.osType"
                                         [nzValue]="option.osType">
                                     </nz-option>
@@ -60,7 +60,7 @@
                     <td>
                         <nz-form-item>
                             <nz-form-control>
-                                <nz-select style="width: 200px;" class="report-select" formControlName="proxyInfo"
+                                <nz-select style="width: 400px;" class="report-select" formControlName="proxyInfo"
                                     nzPlaceHolder="请选择代理机信息">
                                     <nz-option *ngFor="let option of proxyOption" [nzLabel]="option.proxyInfo"
                                         [nzValue]="option.proxyInfo">
@@ -73,7 +73,7 @@
                     <td>
                         <nz-form-item>
                             <nz-form-control>
-                                <input style="width: 200px;" nz-input formControlName="remotePort"
+                                <input style="width: 100px;" nz-input formControlName="remotePort"
                                     placeholder="请输入端口" />
 
                             </nz-form-control>

@@ -99,7 +99,12 @@ export class NoagentMultipleAddComponent implements OnInit {
       });
     }
   }
-
+  setPort(val: any, i: any) {
+    let temp_port = this.osTypeOption.filter((temp) => {
+      return temp.osType === val;
+    })[0].remotePort;
+    this.aliases.controls[i].patchValue({ remotePort: temp_port });
+  }
   deleteRow(index: any): void {
     this.removeFormArrayItem(index);
     this.passwordType.splice(index, 1);
