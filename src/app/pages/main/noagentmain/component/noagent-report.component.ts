@@ -13,6 +13,7 @@ declare var cookie: any;
 export class NoagentReportComponent implements OnInit {
   pageHeight: number;
   ipKeyword: string = "";
+  osKeyword: any = null;
   pageSize: number = 10;
   pageIndex: number = 1;
   data: any = [];
@@ -21,6 +22,7 @@ export class NoagentReportComponent implements OnInit {
   totalNum: number = 100;
   taskLoading: boolean = false;
   userName: string = "";
+  osTypeOption: Array<any> = [];
   constructor(
     private sanitizer: DomSanitizer,
     private route: ActivatedRoute,
@@ -40,11 +42,31 @@ export class NoagentReportComponent implements OnInit {
         this.pageHeight = document.documentElement.clientHeight - 110;
         // console.log(this.pageHeight);
       });
+    this.getOsType();
     this.queryHostList();
+  }
+  gotoHelp() {
+    window.open("resource/helper/无agent采集帮助文档.pdf");
   }
   searchHostList() {
     this.pageIndex = 1;
     this.queryHostList();
+  }
+  searchHostListByOS(osval: any) {
+    this.osKeyword = osval;
+    this.pageIndex = 1;
+    this.queryHostList();
+  }
+  /**
+   * 获取可选操作类型
+   */
+  getOsType() {
+    let url = "no_agent/osType";
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        this.osTypeOption = data.data;
+      }
+    });
   }
   /**
    * 获取列表
@@ -59,6 +81,7 @@ export class NoagentReportComponent implements OnInit {
       selective: {
         localIp: this.ipKeyword,
         creator: this.userName,
+        osType: this.osKeyword,
       },
     };
     this.CmdbService.postDataByFullUrl(
