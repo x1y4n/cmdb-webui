@@ -35,6 +35,7 @@ export class MaintaingroupMainComponent implements OnInit {
     { name: '所属行政组', key: 'organizationID', lists: [] },
     { name: '管理员', key: 'groupManagerID', lists: [] },
     { name: '成员', key: 'groupMemberIDs', lists: [], nzMode: 'multiple' },
+    { name: '业务简称', key: 'systemCode' },
   ];
   validateForm1: FormGroup
   userName: String = this.CmdbService.getUserName()
@@ -44,6 +45,7 @@ export class MaintaingroupMainComponent implements OnInit {
     { name: '所属行政组', key: 'OrganizationName' },
     { name: '管理员', key: 'groupManagerID' },
     { name: '成员', key: 'groupMemberIDs', lists: [], nzMode: 'multiple' },
+    { name: '业务简称', key: 'systemCode' },
   ];
   allMaintainGroup: Array<any> = []
   //页面的高度自适应
@@ -222,7 +224,8 @@ export class MaintaingroupMainComponent implements OnInit {
           label: data.data.Label,
           groupManagerID: data.data.GroupManagerID,
           groupMemberIDs: ids,
-          OrganizationName: data.data.OrganizationName
+          OrganizationName: data.data.OrganizationName,
+          systemCode: data.data.SystemCode
         })
       } else {
         toastr["warning"](data.message);
@@ -243,11 +246,11 @@ export class MaintaingroupMainComponent implements OnInit {
   }
   saveValidateForm(): void {
     let url = `maintainGroup/newAddMaintainGroup.do`
-    const { groupName, label, groupManagerID, organizationID, groupMemberIDs } = this.validateForm.value
+    const { groupName, label, groupManagerID, organizationID, groupMemberIDs,systemCode } = this.validateForm.value
     if(!this.checkName(groupName)) return toastr["warning"]('维护组名称不支持输入特殊字符');
-    if (!groupName || !label || !groupManagerID || !organizationID || !groupManagerID) return toastr["warning"]('请输入完整信息');
+    if (!groupName || !label || !groupManagerID || !organizationID || !groupManagerID || !systemCode ) return toastr["warning"]('请输入完整信息');
     let groupMember = groupMemberIDs && groupMemberIDs.join(',')
-    let params = `groupName=${groupName}&label=${label}&groupManagerID=${groupManagerID}&organizationID=${organizationID}&groupMemberIDs=${groupMember}`
+    let params = `groupName=${groupName}&label=${label}&groupManagerID=${groupManagerID}&organizationID=${organizationID}&groupMemberIDs=${groupMember}&systemCode=${systemCode}`
     this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe(data => {
       if (data.code == "000000") {
         toastr["success"]("新建维护组成功", "提示：");
@@ -263,10 +266,10 @@ export class MaintaingroupMainComponent implements OnInit {
   saveValidateForm1(): void {
     // 修改维护组名称的时候 获取当前维护组详情 （所属应用系统id，名称  管理员id 名称）
     let url = `maintainGroup/newModifyMaintainGroup.do`
-    const { maintainGroupID, groupManagerID, groupMemberIDs } = this.validateForm1.value
+    const { maintainGroupID, groupManagerID, groupMemberIDs, systemCode } = this.validateForm1.value
     if(!maintainGroupID) return toastr["warning"]('请选择维护组');
     let groupMember = groupMemberIDs && groupMemberIDs.join(',')
-    let params = `maintainGroupID=${maintainGroupID}&groupManagerID=${groupManagerID}&groupMemberIDs=${groupMember}`
+    let params = `maintainGroupID=${maintainGroupID}&groupManagerID=${groupManagerID}&groupMemberIDs=${groupMember}&systemCode=${systemCode}`
     this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe(data => {
       if (data.code == "000000") {
         toastr["success"]("修改维护组成功", "提示：");
