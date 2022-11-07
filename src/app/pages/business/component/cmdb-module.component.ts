@@ -2634,14 +2634,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
 
-    exportModule(ind: number) {
+    async exportModule(ind: number) {
         var that = this
+        await this.getModuleName(this.tabInfos)
         if (ind == 1) {
             that.exportLoading = 1
             that.resposeExportInstance("all", ind)
             return;
         }
-        this.getModuleName(this.tabInfos)
         that.checkRela.forEach((item:any) => item.checked = false);
         that.allRelaChecked = false
         that.RelaIndeterminate = false
@@ -3445,16 +3445,18 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     }
 
     getModuleName(moduleID: string) {
-        let url1 = 'module/getModuleInfo.do?moduleID=' + moduleID
-        this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
-            if (data["code"] == "000000") {
-                this.exlName = data.data.moduleName
-                this.isDeletable = data.data.isDeletable
-            } else {
-                // toastr["error"](data['message'], '提示：');
-            }
-
-        });
+        return new Promise((resolve) => {
+            let url1 = 'module/getModuleInfo.do?moduleID=' + moduleID
+            this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
+                if (data["code"] == "000000") {
+                    this.exlName = data.data.moduleName
+                    this.isDeletable = data.data.isDeletable
+                } else {
+                    // toastr["error"](data['message'], '提示：');
+                }
+                resolve()
+            });
+        })
     }
     //获取点进去后模型下属性列表
     getNextAttrData(moduleID: string) {
