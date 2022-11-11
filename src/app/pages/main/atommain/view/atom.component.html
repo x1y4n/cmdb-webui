@@ -10,9 +10,9 @@
         <input
           type="text"
           nz-input
-          (blur)="searchInput()"
           placeholder="请输入关键字查询"
           [(ngModel)]="keyword"
+          (ngModelChange)="searchInput()"
         />
       </nz-input-group>
       <ng-template #suffixIcon>
@@ -27,6 +27,7 @@
                   type="text"
                   nz-input
                   autocomplete="off"
+                  class="inputTemplate"
                   (blur)="blurInputTemplate(item)"
                   placeholder="请输入"
                   [(ngModel)]="item.name"
@@ -58,27 +59,30 @@
             <div *ngFor="let obj of item.processTemplateList" class="objBox" (mouseover)="objBoxmouseover(obj)" (mouseleave)="objBoxmouseleave(obj)">
               <span class="sx"></span>
               <span class="hx"></span>
-              <span class="name">{{obj.name}}</span>
+              <div class="name" style="display: flex;align-items: center;">
+                <span style="max-width: 90px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;display: block;">{{obj.name}}</span>
+                <span *ngIf="item && item.isBuiltIn == 1" class='nz-tag'>内置</span>
+              </div>
               <div *ngIf="obj && obj.editbtn == true" style="display: flex;justify-content: center;align-items: center;">
+                <nz-tooltip nzTitle="编辑">
+                  <img (click)="editModule(obj, item)" class="edit" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFhSURBVHgBlZNRTsJAEIZnpiRCYoTeAG8AN4AbtJxATgBPxvpCeVDQF/AEnECsJ4AjcAO4QQFNrDHdcRYpqdaW8idt2t355t/dmUXYyxp8VCFNn8Hac811FOc5pVU0RfrVenjrEX4t0x4s0Swe1xpuJ1ECtFy/QkXDVxxeeo65SluEhgFUV4WqTUQjQefTm4s2WgO/Smgs5QczYWZXPldi1AQwGoQwUUFoFuCIDs6k6hhSV8xmgFABxX19LpQLRtX0rs0FG2osw1WBn6ZO2dUxhbyw9ejXiMWdua9he7idcRDahZPgmLMcWAPPi+VEAuvOr+kDU0rZ3u3/cFyJBGQYHWReEBkj634LxDBJg3fxv9ylpADceHbK9d0kwUsWnFiBlKjHzK/SaUuWmjOHbWmuOWTo7xauAHGucoCJBHr5Wd0Y189WpU7vwWYH2MPNGAE7cIr2/XBw1JcKzqRFcyq6eN9Z3tXjzLa6fwAAAABJRU5ErkJggg==">
+                </nz-tooltip>
                 <nz-tooltip nzTitle="模板范围选择">
                   <img (click)="selectModule(obj)" class="select"  nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAATCAYAAACdkl3yAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGGSURBVHgBpZTNVcJAEIBnNrwnJ346iB1ABdIBPxVABzmpeR6MB1/gphUYGgixAqAC6AA6CJED+pQZZwPRXIIJziGZTWa/3flFEOk4YQ0uyjUoIh/vm8Cpb5Il6kdv+LaSlwlFhWHg2xVPq6WOG5oa4t9WsAij50YOIF6J6um1yjLUB/RG23vIKSr7V8kEZqfrRos4hueDUkZlY3EMwfmgiV1tMvNcoTE9Bct1I4H1xc3xKVgukBbfrjoxTImbj2GDANeS/nlh0A+M+FkZxsJQipMaKgxKYMT7ATN56fIoDOq4OxOgPCOCrpS2lcBKvwbb1mlAaAZ2fa3wcxV/0H3AWmFHYvYat0V3GD2J0k5vJMYHhfCiW+dwKlu0219i2ZiglEMcr5Rg9g22LYU8lX6SbFGfGTaoYExES8ncxL+p1NP2f8dI2oQUdTWEGdvi3uzoaisfiL4Os0ZGRXBdX9KOPERo9EaRxcRrRGXlAgV3slntm0mt6CEmrTIWVWdpzooc+I9kTYJvRzS0UEaK6LcAAAAASUVORK5CYII=">
                 </nz-tooltip>
                 <nz-tooltip nzTitle="删除">
                   <img (click)="deleteModule(obj)" class="del" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAYAAAAmlE46AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAD4SURBVHgB1VPLbQIxEH1jbyRyClSAO0jSieMKkg6IlAu3PcVByiGpACpItgQ6IVSwH0ViowgPu8DCYi2/I+8yb0bveaxnmeBBh3FbtGS8Mwyu1NfL9bQ+IjRA21jV+6jf+fE1ZN6ySVEVzgEhCVw+v5ctOXTMU4b7OMmYI1nWB5uOjE3DY3r9mmkzSHslF42CIqANtzNVcUF8B6bbRmMZTD1VQf8T8z7r+rrGjafgoo1/yzcaVS0zf7rfPPVlgT+Iwk5pfKr67/5ND4c2MtDGETBtNcHqOi4SUg7NIOsWJyR7nQQNh+cVXUPb7FGAFQ7AwY2LnzIu+QJP8FEQtD9TbAAAAABJRU5ErkJggg==">
                 </nz-tooltip>
-                <nz-tooltip nzTitle="编辑">
-                  <img (click)="editModule(obj, item)" class="edit" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFhSURBVHgBlZNRTsJAEIZnpiRCYoTeAG8AN4AbtJxATgBPxvpCeVDQF/AEnECsJ4AjcAO4QQFNrDHdcRYpqdaW8idt2t355t/dmUXYyxp8VCFNn8Hac811FOc5pVU0RfrVenjrEX4t0x4s0Swe1xpuJ1ECtFy/QkXDVxxeeo65SluEhgFUV4WqTUQjQefTm4s2WgO/Smgs5QczYWZXPldi1AQwGoQwUUFoFuCIDs6k6hhSV8xmgFABxX19LpQLRtX0rs0FG2osw1WBn6ZO2dUxhbyw9ejXiMWdua9he7idcRDahZPgmLMcWAPPi+VEAuvOr+kDU0rZ3u3/cFyJBGQYHWReEBkj634LxDBJg3fxv9ylpADceHbK9d0kwUsWnFiBlKjHzK/SaUuWmjOHbWmuOWTo7xauAHGucoCJBHr5Wd0Y189WpU7vwWYH2MPNGAE7cIr2/XBw1JcKzqRFcyq6eN9Z3tXjzLa6fwAAAABJRU5ErkJggg==">
-                </nz-tooltip>
               </div>
-              <span *ngIf="obj && !obj.editbtn" class="num" style="color: #7D8096;font-size: 12px;">#{{obj.prefixName}}</span>
+              <span *ngIf="obj && !obj.editbtn" class="num" style="color: #7D8096;font-size: 12px;max-width: 70px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">#{{obj.prefixName}}</span>
             </div>
           </div>
         </div>
         
         <!-- 新增 -->
-        <div class="modulebox">
-          <div class="title">
-            <div class='title-left'>
+        <div class="modulebox" style="border-style: dashed;">
+          <div class="title" style="border-bottom-style: dashed;">
+            <div *ngIf="addCatlogbtn" class='title-left'>
               <input
                 type="text"
                 nz-input
@@ -86,18 +90,18 @@
                 [(ngModel)]="addTemplateName"
               />
             </div>
-            <div class="title-right">
+            <div *ngIf="addCatlogbtn" class="title-right">
               <nz-tooltip nzTitle="确定">
                 <span class="title-right-btn" nz-tooltip (click)="addTemplateOk()">确定</span>
               </nz-tooltip>
               <nz-tooltip nzTitle="取消">
-                <span class="title-right-btn" nz-tooltip (click)="addTemplateName = ''">取消</span>
+                <span class="title-right-btn" nz-tooltip (click)="addCatlogbtn = false;addTemplateName = ''">取消</span>
               </nz-tooltip>
             </div>
           </div>
           <div class="content" style="position: relative;">
-            <nz-tooltip nzTitle="新增">
-              <i nz-tooltip  class="anticon anticon-plus"></i>
+            <nz-tooltip nzTitle="新增" *ngIf="!addCatlogbtn">
+              <i nz-tooltip (click)="addCatlogbtn = true"  class="anticon anticon-plus"></i>
             </nz-tooltip>
           </div>
         </div>
@@ -142,6 +146,7 @@
               <nz-spin [nzSpinning]="moduleSelectModal.isSpinning">
                 <div style="min-height: 350px;max-height: 500px;overflow: auto;">
                     <nz-tree
+                      *ngIf="moduleSelectModal.nodes.length != 0"
                       [(ngModel)]="moduleSelectModal.nodes"
                       [nzCheckable]="true"
                       [nzMultiple]="true"
@@ -173,7 +178,7 @@
                       <img (click)='handleSelectModuleDel(obj)' class="del" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAJtJREFUOE+1k0ESwyAIRfM9Tndylkyvo7lOJ2fBXY8jHTo1YwxmEVO3fB/wAUyDD4P/px3Ae/9IKb3PoK1mA2jAOfcSkZWZowUhoghgzjk/S6JdBT9BEJGlhfRiBw8qYWTmRSshogAgWmDTxDqbAgBoVRuwbq87hQJRsZW5QP4D6LRwMPbbXjsuy+2z6dw3xlsWaWiVrx7V8DV+AGfqmBEfObJLAAAAAElFTkSuQmCC">
                     </nz-tooltip>
                   </p>
-                  <p>{{maintaingroupobject[maintainGroupId] || '空'}}-pass平台</p>
+                  <p>{{maintaingroupobject[maintainGroupId] || '空'}}-{{obj.parentNode.title}}</p>
                 </div>
               </div>
             </div>
@@ -198,6 +203,7 @@
         (nzOnCancel)="drawer.visible = false"
         (nzOnOk)="handleOk()"
         nzMask="false"
+        nzWidth="680"
         nzMaskClosable="false" 
         [nzOkLoading]="isOkLoading">
         <ng-template #modalTitle4>
@@ -215,7 +221,7 @@
                 <div nz-row>
                   <div nz-col [nzSpan]="24" *ngFor="let control of formdata">
                     <nz-form-item nzFlex>
-                      <nz-form-label nzRequired [nzFor]="control.name" style="width: 160px">
+                      <nz-form-label [nzRequired]="control.key != 'remark'" [nzFor]="control.name" style="width: 160px">
                         {{control.label}}
                       </nz-form-label>
                       <nz-form-control>
@@ -228,7 +234,7 @@
                         </nz-select>
                         <input *ngIf="control.type == 'input'" style="width: 240px;" nz-input
                           [placeholder]="control.placeholder" [(ngModel)]="control.value" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
-                        <nz-form-explain style="font-szie: 12px;" *ngIf="validateForm.get(control.key).dirty && validateForm.get(control.key).errors">{{control.placeholder}}</nz-form-explain>
+                        <nz-form-explain style="font-szie: 12px;" *ngIf="control.key != 'remark' && validateForm.get(control.key).dirty && validateForm.get(control.key).errors">{{control.placeholder}}</nz-form-explain>
                       </nz-form-control>
                     </nz-form-item>
                   </div>

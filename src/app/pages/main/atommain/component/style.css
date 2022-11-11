@@ -40,6 +40,9 @@
   padding: 0px 16px;
   border-bottom: 1px solid #E5E6E8;
 }
+.title-left{
+  flex:1;
+}
 .title-right, .title-left{
   display: flex;
   align-items: center;
@@ -57,7 +60,7 @@
   cursor: pointer;
   margin-left: 10px;
 }
-.title-left .nz-tag{
+#atom-component-main .nz-tag{
   background: #D5D5DE;
   padding: 0.5px 8px;
   font-size: 12px;

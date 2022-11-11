@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, OnInit, ViewChild, ElementRef} from "@angular/core";
 import { Observable } from "rxjs";
 import { registerLocaleData } from "@angular/common";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
@@ -22,7 +22,7 @@ import {
 })
 
 export class AtomComponent implements OnInit {
-  constructor(private fb: FormBuilder,private CmdbService: CmdbService,) {}
+  constructor(private elementRef: ElementRef,private fb: FormBuilder,private CmdbService: CmdbService,) {}
   // 模板范围选择
   moduleSelectModal: Object = {
     visible: false,
@@ -134,7 +134,7 @@ export class AtomComponent implements OnInit {
         name  : [ null, [ Validators.required ] ],
         catalogId: [ null, [ Validators.required ] ],
         prefixName: [ null, [ Validators.required ] ],
-        remark: [ null, [ Validators.required ] ]
+        remark: [ null ]
       });
       // for (let i of this.formdata) {
       //   this.validateForm.addControl(i.key, new FormControl());
@@ -208,6 +208,10 @@ export class AtomComponent implements OnInit {
   delAtom(e: Object) {
     // swal("删除成功", "", "success");
     // toastr["warning"]('删除成功');
+    if (e['isBuiltIn'] == 1) {
+      toastr["warning"]('内置的不允许删除');
+      return
+    }
     let url = "processTemplateCatalog/delete.do";
     let params = {
       id: e['id']
@@ -224,6 +228,7 @@ export class AtomComponent implements OnInit {
     })
   }
   // 新增的名称
+  addCatlogbtn: Boolean = false;
   addTemplateName: string = '';
   // 新增分类确定 按钮
   addTemplateOk() {
@@ -235,6 +240,7 @@ export class AtomComponent implements OnInit {
       if (data["code"] == "000000") {
         toastr["success"](data.message || '新增成功');
         this.addTemplateName = ''
+        this.addCatlogbtn = false
         this.getList()
       } else {
         toastr["error"](data.message || '新增失败');
@@ -245,6 +251,9 @@ export class AtomComponent implements OnInit {
     // 内置的不允许编辑
     if (e['isBuiltIn'] == 1) return
     this.currentModuleName = index
+    setTimeout(() => {
+      this.elementRef.nativeElement.querySelector('.inputTemplate').focus();
+    },100)
   }
   // 更新分类
   updateTemplateOk(e: Object) {
@@ -392,12 +401,18 @@ export class AtomComponent implements OnInit {
       this.moduleSelectModal['nodes'] = [
         ...this.moduleSelectModal['nodes']
       ]
+      console.log(this.moduleSelectModal['expandKeys'], this.moduleSelectModal['checkarr'], '切换业务')
     })
   }
   // 点击模板范围选择
-  selectModule(e: Object) {
+  async selectModule(e: Object) {
+    this.moduleSelectModal['checkarr'] = []
+    this.moduleSelectModal['checkedKeys'] = []
+    this.moduleSelectModal['expandKeys'] = []
+    this.moduleSelectModal['nodes'] = []
     this.moduleSelectModal['templateId'] = e['id']
     this.moduleSelectModal['visible'] = true
+    await this.getBusinessTopoBySystemID()
     this.getRelation(e['id'], (data: Array<any>) => {
       console.log(data)
       if (data.length<=0) {
@@ -470,6 +485,7 @@ export class AtomComponent implements OnInit {
         this.moduleSelectModal['checkarr'].push(item)
       }
     })
+    console.log(e['checkedKeys'], this.moduleSelectModal['checkarr'], '选择数')
     // 数据展示的状态
     this.moduleSelectModal['nodes'].map((item: Object) => {
       if (item['children'] && item['children'].length>0) {
@@ -577,6 +593,7 @@ export class AtomComponent implements OnInit {
     this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       this.moduleisOkLoading = false
       if (data["code"] == "000000") {
+        this.moduleSelectModal['visible'] = false
         toastr["success"](data.message || '更新模板作用范围成功');
       } else {
         toastr["error"](data.message || '更新模板作用范围失败');
@@ -660,6 +677,10 @@ export class AtomComponent implements OnInit {
   }
   // 删除模板
   deleteModule(e: Object) {
+    if (e['isBuiltIn'] == 1) {
+      toastr["warning"]('内置模板的不允许删除');
+      return
+    }
     let url = "processTemplate/delete.do";
     let params = {
       id: e['id']
