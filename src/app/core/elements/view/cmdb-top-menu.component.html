@@ -411,6 +411,7 @@
     认领机器
   </ng-template>
   <ng-template #modalFooter5>
+    <button nz-button nzType="primary" [nzLoading]="isSaving" (click)="handleResert(1, 'syncToBkCmdb')">确认并同步到蓝鲸</button>
     <button nz-button nzType="primary" [nzLoading]="isSaving" (click)="handleResert(1)">确认</button>
     <button nz-button nzType="default" (click)="handleResetCancel()">
       取消

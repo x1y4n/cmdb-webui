@@ -85,6 +85,9 @@ export class HostserverMainComponent implements OnInit {
             `${userName}名下在CMDB中未找到任何维护组，如需维护主机服务器信息，请联系CMDB管理员创建维护组`
           );
         }
+        data.data.map((obj: Object) => {
+          obj['groupName'] = '['+obj['maintainGroupID']+']' + obj['groupName'] 
+        })
         this.maintaingrouplist = data.data;
         if (data.data.length > 0) {
           this.maintainGroupID = data.data[0].maintainGroupID;

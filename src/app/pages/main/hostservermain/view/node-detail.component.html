@@ -12,6 +12,7 @@
     </div>
     <!-- 其余模块/组件信息 -->
     <div class="others-info" *ngIf="nodeInfo.id && nodeInfo.objType !== 'biz'">
+      <div>ID：{{ nodeInfo.id }}</div>
       <div>名称：{{ nodeInfo.title }}</div>
       <div>类型：{{ nodeInfo.type }}</div>
       <div>描述：{{ nodeInfo.description }}</div>

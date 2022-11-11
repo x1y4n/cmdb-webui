@@ -872,11 +872,14 @@ export class CmdbMaintainTableComponent implements OnInit {
         }
     }
     //确认移交
-    saveResertMaintainGroup() {
+    saveResertMaintainGroup(type: string) {
         // this.selectedmaintainGroupID = $('#select2-single').select2('data')[0].id;
         this.selectedmaintainGroupID = this.selMainID
         if (this.selectedmaintainGroupID) {
-            let url = 'maintainGroup/resertMaintainGroup.do?maintainGroupID=' + this.selectedmaintainGroupID + "&appSystemID=" + this.isOpenAppSys;
+            var url = 'maintainGroup/resertMaintainGroup.do?maintainGroupID=' + this.selectedmaintainGroupID + "&appSystemID=" + this.isOpenAppSys;
+            if (type && type == 'syncToBkCmdb') {
+                url += "&syncToBkCmdb=true";
+            }
             let params = 'instanceIDList=' + this.selmtID
             this.CmdbService.postDataByFullUrl(url, params).subscribe(data => {
                 if (data['code'] == '000000') {

@@ -517,7 +517,7 @@ export class CmdbTopMenuComponent implements OnInit {
       this.handleTransferHost(false)
     }
   }
-  handleTransferHost(confirm: Boolean) {
+  handleTransferHost(confirm: Boolean, type: string) {
     let url = `warehouse/handleTransferHost.do`
     let checkedId: Array<any> = []
     this.transferedListDataAll.forEach((item: any) => {
@@ -529,6 +529,10 @@ export class CmdbTopMenuComponent implements OnInit {
       confirm,
       maintainGroupID: this.selMainID,
       instanceID: checkedId.join(',')
+    }
+    // 同步到蓝鲸
+    if (type && type == 'syncToBkCmdb') {
+      params['syncToBkCmdb'] = true
     }
     this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data["code"] == "000000") {
@@ -947,7 +951,7 @@ export class CmdbTopMenuComponent implements OnInit {
   isResetVisible2 = false; //移交
   isNewsVisible = false; // 消息订阅
   //1认领2移交 移交待确认机器 index === 1 && selectModalType === 1
-  handleResert(index: any) {
+  handleResert(index: any, type: string) {
     let ids = [];
     for (let datas of this.selectedList) {
       ids.push(datas.moduleInstanceID);
@@ -1011,7 +1015,11 @@ export class CmdbTopMenuComponent implements OnInit {
       });
     } else if (index == 1 && this.selectModalType === 1 ) {
       // 移交待确认机器移交
-      this.handleTransferHost(true)
+      if (type && type == 'syncToBkCmdb') {
+        this.handleTransferHost(true, 'syncToBkCmdb')
+      } else {
+        this.handleTransferHost(true)
+      }
     }
   }
   handleTransferCancel(): void {
