@@ -82,6 +82,11 @@ export const pageMainRoutes: Route[] = [
           "./hostservermain/hostserver-main.module#HostserverMainModule",
       },
       {
+        path: "atom-main",
+        loadChildren:
+          "./atommain/atom.module#AtomModule",
+      },
+      {
         path: "maintaingroup-main",
         loadChildren:
           "./maintaingroup/maintaingroup-main.module#MaintaingroupMainModule",

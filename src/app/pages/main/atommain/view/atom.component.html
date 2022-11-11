@@ -1,0 +1,305 @@
+<div class="page-content-wrapper" style="margin-top: 30px">
+  <div
+    class="module-main p-height"
+    [style.height.px]="pageHeight + 27"
+    style="margin-left: 235px; overflow: hidden;position: relative;"
+    id="atom-component-main"
+  >
+    <div class="cmdb-maintaingroup">
+      <nz-input-group style="margin: 16px;width: 240px;" [nzSuffix]="suffixIcon">
+        <input
+          type="text"
+          nz-input
+          (blur)="searchInput()"
+          placeholder="请输入关键字查询"
+          [(ngModel)]="keyword"
+        />
+      </nz-input-group>
+      <ng-template #suffixIcon>
+        <i class="anticon anticon-search"></i>
+      </ng-template>
+      <div style="display: flex;justify-content: flex-start;flex-wrap: wrap;">
+        <div *ngFor="let item of atomData,let i=index" class="modulebox">
+          <div class="title" (mouseover)="objBoxmouseover(item)" (mouseleave)="objBoxmouseleave(item)">
+            <div class='title-left'>
+              <div *ngIf="item && i == currentModuleName">
+                <input
+                  type="text"
+                  nz-input
+                  autocomplete="off"
+                  (blur)="blurInputTemplate(item)"
+                  placeholder="请输入"
+                  [(ngModel)]="item.name"
+                />
+              </div>
+              <div *ngIf="!(item && i == currentModuleName)" (click)="editInputTemplate(item,i)" class="title-left-name">
+                <span style="font-size: 16px;color: #081729;cursor: pointer;">{{item.name}}</span>
+                <span *ngIf="item && item.isBuiltIn == 1" class='nz-tag'>内置</span>
+              </div>
+            </div>
+            <div class="title-right">
+              <div *ngIf="item && i == currentModuleName">
+                <nz-tooltip nzTitle="确定">
+                  <span class="title-right-btn" nz-tooltip (click)="updateTemplateOk(item)">确定</span>
+                </nz-tooltip>
+                <nz-tooltip nzTitle="取消">
+                  <span class="title-right-btn" nz-tooltip (click)="cancelUpdateTemplateOk(item)">取消</span>
+                </nz-tooltip>
+              </div>
+              <nz-tooltip nzTitle="新建">
+                <img *ngIf="!(item && i == currentModuleName) && item && item.editbtn == true" (click)="addAtom(item)" class="add" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAFdJREFUOE9jZKAQMOLTH9jxaT9Ifn0FnyMudaMGMDBQJwyCOj7v+M/wn53UGAXFDtgFge0flzEwMkqSbQAujaPpgIGB4jAI6vi0CRTA6yr4/MjKTMREKwBqwjoR0r8z6QAAAABJRU5ErkJggg==">
+              </nz-tooltip>
+              <nz-tooltip nzTitle="删除">
+                <img *ngIf="!(item && i == currentModuleName) && item && item.editbtn == true" (click)="delAtom(item)" class="del" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAYAAAAmlE46AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAD4SURBVHgB1VPLbQIxEH1jbyRyClSAO0jSieMKkg6IlAu3PcVByiGpACpItgQ6IVSwH0ViowgPu8DCYi2/I+8yb0bveaxnmeBBh3FbtGS8Mwyu1NfL9bQ+IjRA21jV+6jf+fE1ZN6ySVEVzgEhCVw+v5ctOXTMU4b7OMmYI1nWB5uOjE3DY3r9mmkzSHslF42CIqANtzNVcUF8B6bbRmMZTD1VQf8T8z7r+rrGjafgoo1/yzcaVS0zf7rfPPVlgT+Iwk5pfKr67/5ND4c2MtDGETBtNcHqOi4SUg7NIOsWJyR7nQQNh+cVXUPb7FGAFQ7AwY2LnzIu+QJP8FEQtD9TbAAAAABJRU5ErkJggg==">
+              </nz-tooltip>
+            </div>
+          </div>
+          <div class="content">
+            <div *ngFor="let obj of item.processTemplateList" class="objBox" (mouseover)="objBoxmouseover(obj)" (mouseleave)="objBoxmouseleave(obj)">
+              <span class="sx"></span>
+              <span class="hx"></span>
+              <span class="name">{{obj.name}}</span>
+              <div *ngIf="obj && obj.editbtn == true" style="display: flex;justify-content: center;align-items: center;">
+                <nz-tooltip nzTitle="模板范围选择">
+                  <img (click)="selectModule(obj)" class="select"  nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAATCAYAAACdkl3yAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGGSURBVHgBpZTNVcJAEIBnNrwnJ346iB1ABdIBPxVABzmpeR6MB1/gphUYGgixAqAC6AA6CJED+pQZZwPRXIIJziGZTWa/3flFEOk4YQ0uyjUoIh/vm8Cpb5Il6kdv+LaSlwlFhWHg2xVPq6WOG5oa4t9WsAij50YOIF6J6um1yjLUB/RG23vIKSr7V8kEZqfrRos4hueDUkZlY3EMwfmgiV1tMvNcoTE9Bct1I4H1xc3xKVgukBbfrjoxTImbj2GDANeS/nlh0A+M+FkZxsJQipMaKgxKYMT7ATN56fIoDOq4OxOgPCOCrpS2lcBKvwbb1mlAaAZ2fa3wcxV/0H3AWmFHYvYat0V3GD2J0k5vJMYHhfCiW+dwKlu0219i2ZiglEMcr5Rg9g22LYU8lX6SbFGfGTaoYExES8ncxL+p1NP2f8dI2oQUdTWEGdvi3uzoaisfiL4Os0ZGRXBdX9KOPERo9EaRxcRrRGXlAgV3slntm0mt6CEmrTIWVWdpzooc+I9kTYJvRzS0UEaK6LcAAAAASUVORK5CYII=">
+                </nz-tooltip>
+                <nz-tooltip nzTitle="删除">
+                  <img (click)="deleteModule(obj)" class="del" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAYAAAAmlE46AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAD4SURBVHgB1VPLbQIxEH1jbyRyClSAO0jSieMKkg6IlAu3PcVByiGpACpItgQ6IVSwH0ViowgPu8DCYi2/I+8yb0bveaxnmeBBh3FbtGS8Mwyu1NfL9bQ+IjRA21jV+6jf+fE1ZN6ySVEVzgEhCVw+v5ctOXTMU4b7OMmYI1nWB5uOjE3DY3r9mmkzSHslF42CIqANtzNVcUF8B6bbRmMZTD1VQf8T8z7r+rrGjafgoo1/yzcaVS0zf7rfPPVlgT+Iwk5pfKr67/5ND4c2MtDGETBtNcHqOi4SUg7NIOsWJyR7nQQNh+cVXUPb7FGAFQ7AwY2LnzIu+QJP8FEQtD9TbAAAAABJRU5ErkJggg==">
+                </nz-tooltip>
+                <nz-tooltip nzTitle="编辑">
+                  <img (click)="editModule(obj, item)" class="edit" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFhSURBVHgBlZNRTsJAEIZnpiRCYoTeAG8AN4AbtJxATgBPxvpCeVDQF/AEnECsJ4AjcAO4QQFNrDHdcRYpqdaW8idt2t355t/dmUXYyxp8VCFNn8Hac811FOc5pVU0RfrVenjrEX4t0x4s0Swe1xpuJ1ECtFy/QkXDVxxeeo65SluEhgFUV4WqTUQjQefTm4s2WgO/Smgs5QczYWZXPldi1AQwGoQwUUFoFuCIDs6k6hhSV8xmgFABxX19LpQLRtX0rs0FG2osw1WBn6ZO2dUxhbyw9ejXiMWdua9he7idcRDahZPgmLMcWAPPi+VEAuvOr+kDU0rZ3u3/cFyJBGQYHWReEBkj634LxDBJg3fxv9ylpADceHbK9d0kwUsWnFiBlKjHzK/SaUuWmjOHbWmuOWTo7xauAHGucoCJBHr5Wd0Y189WpU7vwWYH2MPNGAE7cIr2/XBw1JcKzqRFcyq6eN9Z3tXjzLa6fwAAAABJRU5ErkJggg==">
+                </nz-tooltip>
+              </div>
+              <span *ngIf="obj && !obj.editbtn" class="num" style="color: #7D8096;font-size: 12px;">#{{obj.prefixName}}</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 新增 -->
+        <div class="modulebox">
+          <div class="title">
+            <div class='title-left'>
+              <input
+                type="text"
+                nz-input
+                placeholder="请输入一级分类"
+                [(ngModel)]="addTemplateName"
+              />
+            </div>
+            <div class="title-right">
+              <nz-tooltip nzTitle="确定">
+                <span class="title-right-btn" nz-tooltip (click)="addTemplateOk()">确定</span>
+              </nz-tooltip>
+              <nz-tooltip nzTitle="取消">
+                <span class="title-right-btn" nz-tooltip (click)="addTemplateName = ''">取消</span>
+              </nz-tooltip>
+            </div>
+          </div>
+          <div class="content" style="position: relative;">
+            <nz-tooltip nzTitle="新增">
+              <i nz-tooltip  class="anticon anticon-plus"></i>
+            </nz-tooltip>
+          </div>
+        </div>
+
+      </div>
+      
+      <nz-modal class="atommodal"
+        [nzBodyStyle]="{ paddingTop: 0,paddingBottom: 0,paddingRight: 0}"
+        [(nzVisible)]="moduleSelectModal.visible"
+        nzWidth="680"
+        [nzTitle]="modalTitle4_1"
+        [nzContent]="modalContent4_1"
+        (nzOnCancel)="moduleSelectModal.visible = false"
+        (nzOnOk)="handleModuleOk()"
+        [nzOkLoading]="isOkLoading"
+        >
+        
+        <ng-template #modalTitle4_1>
+          模板应用范围
+        </ng-template>
+        <ng-template #modalContent4_1>
+          <div class="selectBox">
+            <div class="select-left">
+              <div style="display: flex;align-items: center;justify-content: flex-start;margin: 16px 0px;">
+                业务: <nz-select  style="width: 220px;margin-left: 10px;" [(ngModel)]="maintainGroupId" (ngModelChange)="maintainGroupChange()" nzPlaceHolder="请选择业务" nzAllowClear nzShowSearch>
+                <ng-container *ngFor="let option of maintaingrouplist">
+                  <nz-option [nzValue]="option.value" [nzLabel]="option.label"></nz-option>
+                </ng-container>
+              </nz-select></div>
+              <!-- 
+                <nz-tree
+                [(ngModel)]="moduleSelectModal.nodes"
+                [nzSearchValue]="searchValue"
+                [nzCheckStrictly]="true"
+                [nzMultiple]="false"
+                [nzDefaultExpandedKeys]="expandKeys"
+                [(nzDefaultCheckedKeys)]="checkedKeys"
+                (nzOnSearchNode)="mouseAction('search', $event)"
+                (nzCheckBoxChange)="handleCheckBoxChange($event)"
+              >
+              -->
+              <nz-spin [nzSpinning]="moduleSelectModal.isSpinning">
+                <div style="min-height: 350px;max-height: 500px;overflow: auto;">
+                    <nz-tree
+                      [(ngModel)]="moduleSelectModal.nodes"
+                      [nzCheckable]="true"
+                      [nzMultiple]="true"
+                      [nzDefaultExpandedKeys]="moduleSelectModal.expandKeys"
+                      [(nzDefaultCheckedKeys)]="moduleSelectModal.checkedKeys"
+                      (nzOnSearchNode)="mouseAction('search', $event)"
+                      (nzCheckBoxChange)="handleCheckBoxChange($event)"
+                    >
+                      <ng-template #nzTreeTemplate let-node>
+                        <span
+                          class="node-title"
+                          [class]="node.isMatched ? 'high-light' : ''"
+                          [title]="node.origin.title"
+                        >
+                          {{ node.origin.title }}
+                        </span>
+                      </ng-template>
+                    </nz-tree>
+                    <p *ngIf="moduleSelectModal.nodes.length == 0">暂无数据</p>
+                </div>
+              </nz-spin>
+            </div>
+            <div class="select-right">
+              <div class="select-right-title">已应用的组件</div>
+              <div class="checkboxlist">
+                <div style="width: 100%;margin-bottom: 10px;" *ngFor="let obj of moduleSelectModal.checkarr">
+                  <p class="p1">{{obj.title}}
+                    <nz-tooltip nzTitle="删除">
+                      <img (click)='handleSelectModuleDel(obj)' class="del" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAJtJREFUOE+1k0ESwyAIRfM9Tndylkyvo7lOJ2fBXY8jHTo1YwxmEVO3fB/wAUyDD4P/px3Ae/9IKb3PoK1mA2jAOfcSkZWZowUhoghgzjk/S6JdBT9BEJGlhfRiBw8qYWTmRSshogAgWmDTxDqbAgBoVRuwbq87hQJRsZW5QP4D6LRwMPbbXjsuy+2z6dw3xlsWaWiVrx7V8DV+AGfqmBEfObJLAAAAAElFTkSuQmCC">
+                    </nz-tooltip>
+                  </p>
+                  <p>{{maintaingroupobject[maintainGroupId] || '空'}}-pass平台</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </nz-modal>
+
+      <!-- 编辑和新增的弹窗 start -->
+      <!-- <nz-modal 
+        [(nzGetContainer)]="drawer.dom" 
+        [style.height.px]="pageHeight + 27"
+        [nzStyle]="{ position: 'absolute',top: '80px', right: '0px'}"
+        [nzBodyStyle]="{ paddingTop: 0,paddingBottom: 0,paddingRight: 0}"
+        nzMask="false" nzMaskClosable="false"
+        [(nzVisible)]="drawer.visible" [(nzTitle)]="drawer.title" (nzOnCancel)="drawer.visible = false" (nzOnOk)="handleOk()"> -->
+      <nz-modal class="atommodal atommodal2"
+        [(nzGetContainer)]="drawer.dom" 
+        [nzStyle]="{ padding: 0,position: 'absolute',top: '62px', right: '0px', height: pageHeight + 47 + 'px'}"
+        [(nzVisible)]="drawer.visible"
+        [nzTitle]="modalTitle4"
+        [nzContent]="modalContent4"
+        (nzOnCancel)="drawer.visible = false"
+        (nzOnOk)="handleOk()"
+        nzMask="false"
+        nzMaskClosable="false" 
+        [nzOkLoading]="isOkLoading">
+        <ng-template #modalTitle4>
+          {{drawer.title}}
+        </ng-template>
+        <ng-template #modalContent4>
+          <div class="baseinfo">
+            <div class="baseinfo-title">
+              <span></span>
+              基础信息
+            </div>
+            <form nz-form [formGroup]="validateForm"
+              style="background-color: #ffffff;border:0;font-size: 14px;">
+              <div class="newForm">
+                <div nz-row>
+                  <div nz-col [nzSpan]="24" *ngFor="let control of formdata">
+                    <nz-form-item nzFlex>
+                      <nz-form-label nzRequired [nzFor]="control.name" style="width: 160px">
+                        {{control.label}}
+                      </nz-form-label>
+                      <nz-form-control>
+                        <nz-select nzDisabled *ngIf="control.type=='select'" [(ngModel)]="control.value" style="width: 240px;"
+                          [nzPlaceHolder]="control.placeholder" [formControlName]="control.key" [attr.id]="control.key" nzShowSearch nzAllowClear
+                          >
+                          <!-- [nzServerSearch]='control.nzServerSearch' -->
+                          <nz-option *ngFor="let list of control.options" [nzValue]="list.value"
+                            [nzLabel]="list.label"> {{control.value}}</nz-option>
+                        </nz-select>
+                        <input *ngIf="control.type == 'input'" style="width: 240px;" nz-input
+                          [placeholder]="control.placeholder" [(ngModel)]="control.value" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
+                        <nz-form-explain style="font-szie: 12px;" *ngIf="validateForm.get(control.key).dirty && validateForm.get(control.key).errors">{{control.placeholder}}</nz-form-explain>
+                      </nz-form-control>
+                    </nz-form-item>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="tzinfo">
+            <div class="tzinfo-title">
+              <span></span>
+              特征信息
+              <nz-tooltip nzTitle="各项之间是&&的关系。">
+                <i style='margin-left: 8px;color: #000;' nz-tooltip class="anticon anticon-question-circle-o"></i>
+              </nz-tooltip>
+            </div>
+            <div class="tztable">
+              <nz-table nzPageSize="1000" #basicTable nzShowPagination="false" [nzData]="tztabledata">
+                <thead>
+                  <tr>
+                    <th nzWidth="35%">特征字段</th>
+                    <th nzWidth="10%">比较器</th>
+                    <th nzWidth="35%">特征值</th>
+                    <th nzWidth="20%">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of basicTable.data,let i=index">
+                    <td>
+                      <div *ngIf="data.characteristicKey != '进程名称'">
+                        <nz-select [(ngModel)]="data.characteristicKey" style="width: 100%;"
+                          nzPlaceHolder="请选择" [attr.id]="i" nzShowSearch nzAllowClear
+                        >
+                          <!-- [nzServerSearch]='control.nzServerSearch' -->
+                          <nz-option *ngFor="let list of txoptions" [nzValue]="list.value"
+                            [nzLabel]="list.label"> {{list.value}}</nz-option>
+                        </nz-select>
+                      </div>
+                      <div *ngIf="data.characteristicKey == '进程名称'">
+                        <span style="color: red;margin-right: 4px;">*</span>
+                        {{data.characteristicKey}}
+                        <nz-tooltip nzTitle="java/python类的组件，进程名称统一写java/python，可执行文件写具体的程序名">
+                          <i style='margin-left: 8px;color: #000;' nz-tooltip class="anticon anticon-question-circle-o"></i>
+                        </nz-tooltip>
+                      </div>
+                    </td>
+                    <td>{{data.comparator == 'and' ? '包含':'未知'}}</td>
+                    <td>
+                      <div>
+                        <input style="width: 100%;" nz-input
+                          placeholder="请输入" [(ngModel)]="data.characteristicValue" autocomplete="off">
+                      </div>
+                    </td>
+                    <td>
+                      <a (click)="tzadd(i, data)" style="color: #1890ff;margin-right: 8px;">添加</a>
+                      <a (click)="tzdel(i, data)" style="color: red;margin: 0px 8px;">删除</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </div>
+          </div>
+        </ng-template>
+      </nz-modal>
+
+      <nz-spin
+        nzTip="数据加载中"
+        class="atom-spin"
+        *ngIf="spinLoading"
+        [nzSpinning]="spinLoading"
+      >
+      </nz-spin>
+    </div>
+  </div>
+</div>

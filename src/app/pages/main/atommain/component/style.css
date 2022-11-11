@@ -1,0 +1,246 @@
+.cmdb-maintaingroup{
+  height: 100%;
+  overflow-y: scroll;
+  padding-right: 12px;
+  overflow-x: hidden;
+  padding-bottom: 10px;
+  background: #fff;
+}
+#atom-component-main .atom-spin {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0px;
+  display: block;
+  top: 0px;
+  z-index: 1;
+}
+/* ::ng-deep #atom-component-main .atom-spin .ant-spin-nested-loading{
+  height: 100% !important;
+  position: static;
+}*/
+::ng-deep #atom-component-main .atom-spin .ant-spin-spinning{
+  transform: translate(-50%, -50%);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.modulebox{
+  margin: 0px 8px 0px 16px;
+  width: 300px;
+  border: 1px solid #d9d9d9;
+  margin-bottom: 20px;
+}
+.title{
+  height: 63px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f0f5fa;
+  padding: 0px 16px;
+  border-bottom: 1px solid #E5E6E8;
+}
+.title-right, .title-left{
+  display: flex;
+  align-items: center;
+}
+.title-right img{
+  margin-left: 8px;
+  cursor: pointer;
+}
+.title-right .title-right-btn {
+  font-size: 16px;
+  line-height: 22px;
+  /* identical to box height, or 138% */
+  letter-spacing: -0.01px;
+  color: #4775EF;
+  cursor: pointer;
+  margin-left: 10px;
+}
+.title-left .nz-tag{
+  background: #D5D5DE;
+  padding: 0.5px 8px;
+  font-size: 12px;
+  color: #909399;
+  margin-left: 8px;
+}
+.title-left-name:hover{
+  background: #eee;
+  cursor: pointer;
+}
+.content{
+  overflow-y: auto;
+  height: 267px;
+}
+.content .anticon-plus{
+  font-size: 36px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #5288F2;
+  cursor: pointer;
+}
+.content .objBox{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin: 14px 0px;
+  padding-right: 20px;
+  padding-left: 24px;
+}
+.content .objBox:hover{
+  cursor: pointer;
+  background: #e4f2ff;
+}
+.content .objBox .name{
+  flex: 1;
+  color: #081729;;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.01px;
+}
+.content .objBox .sx{
+  height: 50px;
+  position: absolute;
+  width: 1px;
+  background: #d9d9d9;
+  left: 24px;
+  bottom: 50%;
+}
+.content .objBox .hx{
+  width: 32px;
+  height: 1px;
+  background: #d9d9d9;
+  margin-right: 6px;
+}
+.content .objBox img{
+  margin-left: 8px;
+}
+.selectBox{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.select-left{
+  border-right: 1px solid #d9d9d9;
+  padding-right: 16px;
+}
+.select-left, .select-right{
+  width: 50%;
+  height: 100%;
+  min-height: 400px;
+}
+.select-right-title{
+  padding: 16px;
+  height: 64px;
+  border-bottom: 1px solid #d9d9d9;
+  line-height: 32px;
+}
+.select-right .checkboxlist{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0px 20px;
+  padding-top: 20px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+.select-right .checkboxlist p{
+  margin: 0px;
+  color: #ccc;
+  font-size: 14px;
+}
+.select-right .checkboxlist .p1{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0px;
+  align-items: center;
+  font-weight: 550;
+  color: #333;
+}
+.select-right .checkboxlist .p1 img{
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+::ng-deep .atommodal .ant-modal-header {
+  background-color: #fff;
+}
+::ng-deep .atommodal2 .ant-modal-content {
+  height: 100%;
+}
+::ng-deep .atommodal2 .ant-modal-body{
+  height: calc(100% - 110px);
+  overflow: auto
+}
+::ng-deep .atommodal .ant-modal-title {
+  font-weight: 500;
+  color: rgba(0,0,0,.85);
+}
+::ng-deep .atommodal .ant-modal-close-x:before {
+  color: #000;
+}
+.baseinfo-title, .tzinfo-title{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+.baseinfo-title span, .tzinfo-title span{
+  display: block;
+  width: 4px;
+  height: 20px;
+  background: #2f54eb;
+  margin-right: 8px;
+}
+::ng-deep .atommodal .ant-table-thead > tr > th,
+::ng-deep .atommodal .ant-table-tbody > tr > td {
+  line-height: 38px;
+  /* height: 38px; */
+  font-size: 14px;
+  min-width: 50px;
+  max-width: 110px;
+  text-align: left;
+  padding: 0 8px !important;
+  /* word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden; */
+  /* text-overflow: ellipsis; */
+  font-size: 12px;
+}
+::ng-deep .atommodal .ant-table-tbody > tr > td {
+  line-height: normal;
+  padding: 3px 8px !important;
+}
+
+::ng-deep .atommodal .ant-table-thead > tr > th {
+  min-width: 50px;
+  max-width: 118px;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  padding: 0 8px!important;
+  background:#f3f6fc;
+  border-bottom: 1px solid #e8e8e8;
+  border-right: 1px solid #e8e8e8;
+  border-top: 1px solid #e8e8e8;
+}
+::ng-deep .atommodal .ant-table-thead > tr > th:first-child{
+  border-left: 1px solid #e8e8e8;
+  border-top-left-radius: 4px;
+}
+::ng-deep .atommodal .ant-form-item-label{
+}
+::ng-deep .atommodal .ant-table-fixed-header .ant-table-scroll .ant-table-header{
+  overflow-x: auto;
+}
+::ng-deep .atommodal .ant-table-fixed-header > .ant-table-content > .ant-table-scroll > .ant-table-body{
+  overflow-y: auto !important;
+}
