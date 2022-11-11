@@ -149,11 +149,11 @@ export class AtomComponent implements OnInit {
     var keyword = this.keyword
     function arrmap(data: Array<any>) {
       data.map((item: Object) => {
-        if (item['name'].indexOf(keyword.trim()) > -1) {
+        if (item['name'].toLowerCase().indexOf(keyword.trim().toLowerCase()) > -1) {
           brr.push(item)
         }
         (item['processTemplateList'] && item['processTemplateList'].length>0) && item['processTemplateList'].map((obj: Object) => {
-          if (obj['name'].indexOf(keyword.trim()) > -1) {
+          if (obj['name'].toLowerCase().indexOf(keyword.trim().toLowerCase()) > -1) {
             brr.push(item)
           }
         })
