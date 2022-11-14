@@ -59,9 +59,9 @@
             <div *ngFor="let obj of item.processTemplateList" class="objBox" (mouseover)="objBoxmouseover(obj)" (mouseleave)="objBoxmouseleave(obj)">
               <span class="sx"></span>
               <span class="hx"></span>
-              <div class="name" style="display: flex;align-items: center;">
-                <span style="max-width: 90px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;display: block;">{{obj.name}}</span>
-                <span *ngIf="item && item.isBuiltIn == 1" class='nz-tag'>内置</span>
+              <div class="name" style="display: flex;align-items: center;overflow: hidden;">
+                <span style="max-width: 180px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;display: block;">{{obj.name}}</span>
+                <span *ngIf="obj && obj.isBuiltIn == 1 && obj && obj.editbtn != true" class='nz-tag'>内置</span>
               </div>
               <div *ngIf="obj && obj.editbtn == true" style="display: flex;justify-content: center;align-items: center;">
                 <nz-tooltip nzTitle="编辑">
@@ -280,7 +280,7 @@
                         </nz-tooltip>
                       </div>
                     </td>
-                    <td>{{data.comparator == 'and' ? '包含':'未知'}}</td>
+                    <td>{{(data.comparator == '包含' || data.comparator == 'and') ? '包含':'未知'}}</td>
                     <td>
                       <div>
                         <input style="width: 100%;" nz-input

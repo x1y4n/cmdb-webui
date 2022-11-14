@@ -3,8 +3,7 @@ import { Observable } from "rxjs";
 import { registerLocaleData } from "@angular/common";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
 import zh from "@angular/common/locales/zh";
-import { NzTreeNode } from "ng-zorro-antd";
-import { UUID } from "angular2-uuid";
+import { NzTreeNode, NzModalService  } from "ng-zorro-antd";
 registerLocaleData(zh);
 declare var toastr: any;
 declare let swal: any;
@@ -22,7 +21,7 @@ import {
 })
 
 export class AtomComponent implements OnInit {
-  constructor(private elementRef: ElementRef,private fb: FormBuilder,private CmdbService: CmdbService,) {}
+  constructor(private elementRef: ElementRef,private fb: FormBuilder,private CmdbService: CmdbService,private modalService: NzModalService) {}
   // 模板范围选择
   moduleSelectModal: Object = {
     visible: false,
@@ -46,14 +45,14 @@ export class AtomComponent implements OnInit {
   formdata: Array<any> = [
     { 
       key: 'name',
-      label: '归属名称',
+      label: '模板名称',
       value: '',
       type: 'input',
       placeholder: '名称'
     },
     {
       key: 'catalogId',
-      label: '归属分类',
+      label: '模板分类',
       value: null,
       type: 'select',
       options: [
@@ -88,7 +87,7 @@ export class AtomComponent implements OnInit {
     {
       characteristicKey: '进程名称',
       characteristicValue: null, // 特征值
-      comparator: 'and', //比较器
+      comparator: '包含', //比较器
     }
   ];
   // 新增和编辑的特征信息的select
@@ -212,20 +211,38 @@ export class AtomComponent implements OnInit {
       toastr["warning"]('内置的不允许删除');
       return
     }
-    let url = "processTemplateCatalog/delete.do";
-    let params = {
-      id: e['id']
-    }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
-      if (data["code"] == "000000") {
-        // swal("删除成功", "", "success");
-        this.getList()
-        toastr["success"](data.message || '删除成功');
+    swal({
+      title: '删除分类',
+      text: `你确定要删除${e['name']}分类！`,
+      type: "warning",
+      showCancelButton: true,
+      confirmButtonClass: "btn-danger",
+      confirmButtonText: "确定",
+      cancelButtonText: "取消",
+      closeOnConfirm: false,
+      closeOnCancel: true
+  },
+    (isConfirm: any) => {
+      if (isConfirm) {
+        let url = "processTemplateCatalog/delete.do";
+        let params = {
+          id: e['id']
+        }
+        this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+          if (data["code"] == "000000") {
+            this.getList()
+            swal("删除成功", "", "success");
+            // toastr["success"](data.message || '删除成功');
+          } else {
+            // toastr["error"](data.message || '删除失败');
+            swal("删除失败", data.message, "error");
+          }
+        })
       } else {
-        toastr["error"](data.message || '删除失败');
-        // swal("删除失败", data.message, "error");
+          return
       }
-    })
+  });
+    
   }
   // 新增的名称
   addCatlogbtn: Boolean = false;
@@ -681,18 +698,45 @@ export class AtomComponent implements OnInit {
       toastr["warning"]('内置模板的不允许删除');
       return
     }
-    let url = "processTemplate/delete.do";
-    let params = {
-      id: e['id']
-    }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
-      if (data["code"] == "000000") {
-        this.getList()
-        toastr["success"](data.message || '删除成功');
-      } else {
-        toastr["error"](data.message || '删除失败');
-      }
-    })
+    // this.modalService.warning({
+    //   nzTitle: '删除模板',
+    //   nzContent: `你确定要删${e['name']}除模板`,
+    //   nzOnOk: () => console.log('Info OK')
+    // });
+    // this.modalService.confirm({
+    //   nzTitle: '<i>Do you Want to delete these items?</i>',
+    //   nzContent: '<b>Some descriptions</b>',
+    //   nzOnOk: () => console.log('OK')
+    // });
+    swal({
+      title: '删除模板',
+      text: `你确定要删${e['name']}除模板！`,
+      type: "warning",
+      showCancelButton: true,
+      confirmButtonClass: "btn-danger",
+      confirmButtonText: "确定",
+      cancelButtonText: "取消",
+      closeOnConfirm: false,
+      closeOnCancel: true
+  },
+    (isConfirm: any) => {
+          if (isConfirm) {
+            let url = "processTemplate/delete.do";
+            let params = {
+              id: e['id']
+            }
+            this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data: Object) => {
+              if (data["code"] == "000000") {
+                this.getList()
+                swal('删除成功', '', 'success');
+              } else {
+                swal('删除失败', data['message'], 'error');
+              }
+            })
+          } else {
+              return
+          }
+      });
   }
   // 保存按钮的状态
   isOkLoading: Boolean = false;
@@ -749,7 +793,7 @@ export class AtomComponent implements OnInit {
     arr.splice(i+1, 0, {
       characteristicKey: null,
       characteristicValue: null, // 特征值
-      comparator: 'and', //比较器
+      comparator: '包含', //比较器
     })
     this.tztabledata = [...arr]
     console.log(this.tztabledata)

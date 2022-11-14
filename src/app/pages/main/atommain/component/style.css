@@ -61,11 +61,12 @@
   margin-left: 10px;
 }
 #atom-component-main .nz-tag{
-  background: #D5D5DE;
+  background: #d3d5dd;
   padding: 0.5px 8px;
   font-size: 12px;
-  color: #909399;
+  color: #fff;
   margin-left: 8px;
+  width: 45px;
 }
 .title-left-name:hover{
   background: #eee;
