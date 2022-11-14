@@ -709,8 +709,7 @@ export class AtomComponent implements OnInit {
     //   nzOnOk: () => console.log('OK')
     // });
     swal({
-      title: '删除模板',
-      text: `你确定要删${e['name']}除模板！`,
+      title: '删除模板\n请注意该操作将删除绑定的发现规则！',
       type: "warning",
       showCancelButton: true,
       confirmButtonClass: "btn-danger",
