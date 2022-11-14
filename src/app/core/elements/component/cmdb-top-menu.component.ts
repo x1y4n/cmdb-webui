@@ -514,7 +514,7 @@ export class CmdbTopMenuComponent implements OnInit {
       this.onSearchOption("");
     } else if (index === 4) {
       // 移交待确认  拒绝
-      this.handleTransferHost(false)
+      this.handleTransferHost(false, '')
     }
   }
   handleTransferHost(confirm: Boolean, type: string) {
@@ -1018,7 +1018,7 @@ export class CmdbTopMenuComponent implements OnInit {
       if (type && type == 'syncToBkCmdb') {
         this.handleTransferHost(true, 'syncToBkCmdb')
       } else {
-        this.handleTransferHost(true)
+        this.handleTransferHost(true, '')
       }
     }
   }
