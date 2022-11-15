@@ -61,7 +61,7 @@
               <span class="hx"></span>
               <div class="name" style="display: flex;align-items: center;overflow: hidden;">
                 <span style="max-width: 180px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;display: block;">{{obj.name}}</span>
-                <span *ngIf="obj && obj.isBuiltIn == 1 && obj && obj.editbtn != true" class='nz-tag'>内置</span>
+                <span style="display: flex;align-items: center;justify-content: center;width: 40px;height: 17px;" *ngIf="obj && obj.isBuiltIn == 1 && obj && obj.editbtn != true" class='nz-tag'>内置</span>
               </div>
               <div *ngIf="obj && obj.editbtn == true" style="display: flex;justify-content: center;align-items: center;">
                 <nz-tooltip nzTitle="编辑">
@@ -74,7 +74,7 @@
                   <img (click)="deleteModule(obj)" class="del" nz-tooltip src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAQCAYAAAAmlE46AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAD4SURBVHgB1VPLbQIxEH1jbyRyClSAO0jSieMKkg6IlAu3PcVByiGpACpItgQ6IVSwH0ViowgPu8DCYi2/I+8yb0bveaxnmeBBh3FbtGS8Mwyu1NfL9bQ+IjRA21jV+6jf+fE1ZN6ySVEVzgEhCVw+v5ctOXTMU4b7OMmYI1nWB5uOjE3DY3r9mmkzSHslF42CIqANtzNVcUF8B6bbRmMZTD1VQf8T8z7r+rrGjafgoo1/yzcaVS0zf7rfPPVlgT+Iwk5pfKr67/5ND4c2MtDGETBtNcHqOi4SUg7NIOsWJyR7nQQNh+cVXUPb7FGAFQ7AwY2LnzIu+QJP8FEQtD9TbAAAAABJRU5ErkJggg==">
                 </nz-tooltip>
               </div>
-              <span *ngIf="obj && !obj.editbtn" class="num" style="color: #7D8096;font-size: 12px;max-width: 70px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">#{{obj.prefixName}}</span>
+              <span *ngIf="obj && !obj.editbtn" class="num" style="color: #7D8096;font-size: 12px;max-width: 70px;overflow: hidden;white-space: nowrap;text-overflow: ellipsis;">#{{obj.id}}</span>
             </div>
           </div>
         </div>
