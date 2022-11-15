@@ -143,7 +143,6 @@ export class AtomComponent implements OnInit {
   }
   // 搜索框失去焦点
   searchInput() {
-    console.log('时去焦点')
     var brr: Array<any> = [];
     var keyword = this.keyword
     function arrmap(data: Array<any>) {
@@ -329,10 +328,9 @@ export class AtomComponent implements OnInit {
             value: obj['maintainGroupID']
           })
         })
-        console.log(arr, arr[0]['value'], this.maintaingroupobject)
         this.maintaingrouplist = [...arr];
         this.maintainGroupId = arr[0]['value']
-        this.getBusinessTopoBySystemID()
+        // this.getBusinessTopoBySystemID()
       }
     });
   }
@@ -340,6 +338,7 @@ export class AtomComponent implements OnInit {
    * 获取当前系统的拓扑树结构
    */
   getBusinessTopoBySystemID() {
+    console.log(2)
     // this.treeLoading = true;
     this.moduleSelectModal['nodes'] = []
     this.moduleSelectModal['isSpinning'] = true
@@ -418,7 +417,6 @@ export class AtomComponent implements OnInit {
       this.moduleSelectModal['nodes'] = [
         ...this.moduleSelectModal['nodes']
       ]
-      console.log(this.moduleSelectModal['expandKeys'], this.moduleSelectModal['checkarr'], '切换业务')
     })
   }
   // 点击模板范围选择
@@ -429,9 +427,10 @@ export class AtomComponent implements OnInit {
     this.moduleSelectModal['nodes'] = []
     this.moduleSelectModal['templateId'] = e['id']
     this.moduleSelectModal['visible'] = true
+    console.log(1)
     await this.getBusinessTopoBySystemID()
+    console.log(3)
     this.getRelation(e['id'], (data: Array<any>) => {
-      console.log(data)
       if (data.length<=0) {
         return
       }
@@ -456,7 +455,6 @@ export class AtomComponent implements OnInit {
       this.moduleSelectModal['nodes'] = [
         ...this.moduleSelectModal['nodes']
       ]
-      console.log(this.moduleSelectModal['nodes'], this.moduleSelectModal['checkedKeys'], indexData)
     })
     // let obj = {
     //   title: '0-1',
@@ -502,7 +500,6 @@ export class AtomComponent implements OnInit {
         this.moduleSelectModal['checkarr'].push(item)
       }
     })
-    console.log(e['checkedKeys'], this.moduleSelectModal['checkarr'], '选择数')
     // 数据展示的状态
     this.moduleSelectModal['nodes'].map((item: Object) => {
       if (item['children'] && item['children'].length>0) {
@@ -668,7 +665,6 @@ export class AtomComponent implements OnInit {
   }
   // 编辑模板
   editModule(e: Object, parent: Object) {
-    console.log(e);
     this.resetFormTable()
     setTimeout(() => {
       
@@ -787,7 +783,6 @@ export class AtomComponent implements OnInit {
   }
   // 特征信息新增
   tzadd(i: number, e: Object) {
-    console.log(i, e)
     var arr = JSON.parse(JSON.stringify(this.tztabledata))
     arr.splice(i+1, 0, {
       characteristicKey: null,
@@ -795,11 +790,9 @@ export class AtomComponent implements OnInit {
       comparator: '包含', //比较器
     })
     this.tztabledata = [...arr]
-    console.log(this.tztabledata)
   }
   // 特征信息删除
   tzdel(i: number, e: Object) {
-    console.log(i, e)
     this.tztabledata = this.tztabledata.filter((d, n) => n != i)
   }
 }
