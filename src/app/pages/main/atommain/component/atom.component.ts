@@ -427,6 +427,7 @@ export class AtomComponent implements OnInit {
     this.moduleSelectModal['nodes'] = []
     this.moduleSelectModal['templateId'] = e['id']
     this.moduleSelectModal['visible'] = true
+    this.maintainGroupId = this.maintaingrouplist [0]['value']
     console.log(1)
     await this.getBusinessTopoBySystemID()
     console.log(3)
