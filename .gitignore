@@ -28,3 +28,4 @@ src/app/**/*.metadata.json
 cmdb-webui
 cmdb
 node_modules
+.DS_Store

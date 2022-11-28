@@ -528,7 +528,8 @@ export class CmdbTopMenuComponent implements OnInit {
     let params = {
       confirm,
       maintainGroupID: this.selMainID,
-      instanceID: checkedId.join(',')
+      instanceID: checkedId.join(','),
+      appSystemID: this.appSystemID
     }
     // 同步到蓝鲸
     if (type && type == 'syncToBkCmdb') {
