@@ -166,6 +166,8 @@
             (ngSubmit)="submitForm($event, validateForm.value)"
             style="width: 400px; margin-top: 16px"
           >
+            <!-- 规则来源：自定义/来自原子模板 -->
+
             <nz-form-item>
               <nz-form-label [nzSpan]="7" nzRequired>规则名称</nz-form-label>
               <nz-form-control [nzSpan]="12" nzHasFeedback>
@@ -195,13 +197,13 @@
             </nz-form-item>
             <nz-form-item>
               <nz-form-label [nzSpan]="7" nzRequired
-                >组件实例前缀</nz-form-label
+                >业务属性标签</nz-form-label
               >
               <nz-form-control [nzSpan]="12" nzHasFeedback>
                 <input
                   nz-input
                   formControlName="componentInstancePrefixName"
-                  placeholder="请输入组件实例前缀"
+                  placeholder="请输入业务属性标签"
                 />
                 <nz-form-explain
                   *ngIf="
@@ -220,7 +222,7 @@
                         .hasError('expty')
                     "
                   >
-                    请输入组件实例前缀
+                    请输入业务属性标签
                   </ng-container>
                   <ng-container
                     *ngIf="

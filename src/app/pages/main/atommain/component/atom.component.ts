@@ -72,7 +72,7 @@ export class AtomComponent implements OnInit {
       label: '业务属性标签',
       value: '',
       type: 'input',
-      placeholder: '节点'
+      placeholder: '请输入业务属性标签'
     },
     {
       key: 'remark',
@@ -132,7 +132,7 @@ export class AtomComponent implements OnInit {
       this.validateForm = this.fb.group({
         name  : [ null, [ Validators.required ] ],
         catalogId: [ null, [ Validators.required ] ],
-        prefixName: [ null, [ Validators.required ] ],
+        prefixName: [ null ],
         remark: [ null ]
       });
       // for (let i of this.formdata) {

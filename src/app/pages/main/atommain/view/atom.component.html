@@ -221,7 +221,7 @@
                 <div nz-row>
                   <div nz-col [nzSpan]="24" *ngFor="let control of formdata">
                     <nz-form-item nzFlex>
-                      <nz-form-label [nzRequired]="control.key != 'remark'" [nzFor]="control.name" style="width: 160px">
+                      <nz-form-label [nzRequired]="control.key != 'remark' && control.key != 'prefixName'" [nzFor]="control.name" style="width: 160px">
                         {{control.label}}
                       </nz-form-label>
                       <nz-form-control>

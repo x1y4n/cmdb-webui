@@ -1092,7 +1092,7 @@ export class HostListComponent implements OnChanges, OnInit {
     });
     this.removeHostOrServer = true;
     this.title = "移交";
-    this.hostserverTitle = "要移交的主机列表";
+    this.hostserverTitle = "要移交的主机列表(跨系统移交的主机,若对方同意并同步到蓝鲸,则主机在蓝鲸重的业务归属也会同步,请知悉)";
     this.showLayerRemove(this.modalList);
   }
   /**

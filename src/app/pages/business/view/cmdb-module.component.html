@@ -64,6 +64,8 @@
               <tr>
                 <th style="text-align:center"> 序号 </th>
                 <th style="text-align:center"> 属性名称 </th>
+                <th style="text-align:center"> 属性ID </th>
+                <th style="text-align:center"> 属性列名 </th>
                 <th style="text-align:center"> 属性类型 </th>
                 <th style="text-align:center"> 属性分组 </th>
 
@@ -81,6 +83,8 @@
               <tr *ngFor='let i=index;let row of datas'>
                 <td> {{i+1}} </td>
                 <td [title]='row.attributesName'> {{row.attributesName}} </td>
+                <td [title]='row.attributesName'> {{row.attributesID}} </td>
+                <td [title]='row.attributesName'> {{row.instanceColumnName}} </td>
                 <td>
                   {{row.attributesType=='STRING'?'短文本':row.attributesType=='LONGSTRING'?'长文本':row.attributesType=='INTEGER'?'整数':row.attributesType=='DECIMAL'?'小数':row.attributesType=='TEXT'?'文章':row.attributesType=='BOOLEAN'?'布尔':row.attributesType=='DATE'?'日期':row.attributesType=='OPTION'?'下拉菜单':row.attributesType=='REFERENCE'?'引用':''}}
                 </td>
@@ -147,6 +151,7 @@
             <thead>
               <tr>
                 <th style="text-align:center"> 关系排序 </th>
+                <th style="text-align:center"> 模型关系id </th>
                 <th style="text-align:center"> 源模型名称 </th>
                 <th style="text-align:center"> 目标模型名称 </th>
                 <!-- <th style="text-align:center"> 上下层关系 </th> -->
@@ -171,6 +176,7 @@
               <tr [draggable]="draggable" (drag)='dragRela(i)' (drop)='dropRela(i)' (dragover)='dragoverRela(i)'
                 style="cursor:move" *ngFor='let data of relaData;let i = index'>
                 <td> {{i+1}} </td>
+                <td> {{data.ralationshipID}} </td>
                 <td> {{data.ralationshipLevelName == '下层关系' ? data.selectedModule : data.ralationshipModule}} </td>
                 <td> {{data.ralationshipLevelName == '下层关系' ? data.ralationshipModule : data.selectedModule}} </td>
                 <!-- <td> {{data.ralationshipLevelName}} </td> -->
