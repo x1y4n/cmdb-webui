@@ -73,7 +73,7 @@ export class HostserverMainComponent implements OnInit {
     this.getTypeList("component");
   }
   /**
-   * 获取当前用户的维护组
+   * 获取当前用户的维护组,如果名下有维护组，则取第一个维护组的数据
    */
   getMaintainGroupByUser() {
     let url = "maintainGroupMember/getMaintainGroupByUser.do";
@@ -131,12 +131,8 @@ export class HostserverMainComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.dealTeeList(data.data);
-        this.isServerMaintainGroup
-          ? this.getInstanceListByGroupID(82, true)
-          : this.getInstanceListByGroupID(83, true);
-        this.isServerMaintainGroup
-          ? this.getInstanceListByGroupID(82)
-          : this.getInstanceListByGroupID(83);
+        this.isServerMaintainGroup ? this.getInstanceListByGroupID(82, true) : this.getInstanceListByGroupID(83, true);
+        // this.isServerMaintainGroup ? this.getInstanceListByGroupID(82) : this.getInstanceListByGroupID(83);
       }
       this.treeLoading = false;
     });
@@ -270,7 +266,7 @@ export class HostserverMainComponent implements OnInit {
     } else {
       url =
         `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}` +
-        `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=&orderBy=` +
+        `&maintainGroupID=${this.maintainGroupID}&pageSize=20000&pageNum=1&order=&orderBy=` +
         `&keyword=&advancedSearch={}`;
     }
     if (!isBiz) url = url + `&clusterId=`;

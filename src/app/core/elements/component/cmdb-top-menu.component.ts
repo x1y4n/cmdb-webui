@@ -219,20 +219,20 @@ export class CmdbTopMenuComponent implements OnInit {
     //   () => console.log("流已经结束")
     // );
 
-    if (this.webSocket) {
-      console.log("已经建立连接");
-      return;
-    } else {
-      this.webSocket = new WebSocket(
-        config.webSocketServer + this.url + this.userID
-      );
-    }
-    this.webSocket.onopen = function () {
-      console.log("打开连接");
-    };
-    this.webSocket.onclose = function () {
-      console.log("关闭连接");
-    };
+    // if (this.webSocket) {
+    //   console.log("已经建立连接");
+    //   return;
+    // } else {
+    //   this.webSocket = new WebSocket(
+    //     config.webSocketServer + this.url + this.userID
+    //   );
+    // }
+    // this.webSocket.onopen = function () {
+    //   console.log("打开连接");
+    // };
+    // this.webSocket.onclose = function () {
+    //   console.log("关闭连接");
+    // };
   }
 
   // 获取hash值参数

@@ -301,9 +301,7 @@ export class HostListComponent implements OnChanges, OnInit {
       this.activehost = !this.isServerMaintainGroup;
 
       this.resetFilters();
-      this.activehost
-        ? this.getInstanceListByGroupID(83)
-        : this.getInstanceListByGroupID(82);
+      this.activehost ? this.getInstanceListByGroupID(83) : this.getInstanceListByGroupID(82);
     }
     if (maintainGroupIDChange) {
       this.getWarehouseInstanceAttributes();
@@ -361,7 +359,9 @@ export class HostListComponent implements OnChanges, OnInit {
   }
   changeDrownStatus(val: number) {
     this.filterDropdownVisible[val] = !this.filterDropdownVisible[val];
-    if (!this.filterDropdownVisible[val]) this.getInstanceListByGroupID(83);
+    if (!this.filterDropdownVisible[val]) {
+      this.getInstanceListByGroupID(83);
+    }
   }
 
   filterChange(select: Array<any>, searchAddress: any, val: number) {
@@ -1092,7 +1092,7 @@ export class HostListComponent implements OnChanges, OnInit {
     });
     this.removeHostOrServer = true;
     this.title = "移交";
-    this.hostserverTitle = "要移交的主机列表(跨系统移交的主机,若对方同意并同步到蓝鲸,则主机在蓝鲸重的业务归属也会同步,请知悉)";
+    this.hostserverTitle = "要移交的主机列表(跨系统移交的主机,若对方同意并同步到蓝鲸,则主机在蓝鲸中的业务归属也会同步,请知悉)";
     this.showLayerRemove(this.modalList);
   }
   /**
@@ -1538,10 +1538,10 @@ export class HostListComponent implements OnChanges, OnInit {
    * 确认转移
    */
   toConfirmTransfer() {
-    if (this.selectedList.length !== 1 && this.transferTarget !== 2)
-      return toastr["warning"]("请勾选需要转移到的组件，仅支持选择一个");
-    if (this.selectedList.length !== 1 && this.transferTarget === 2)
-      return toastr["warning"]("请勾选需要复制到的组件，仅支持选择一个");
+    // if (this.selectedList.length !== 1 && this.transferTarget !== 2)
+    //   return toastr["warning"]("请勾选需要转移到的组件，仅支持选择一个");
+    // if (this.selectedList.length !== 1 && this.transferTarget === 2)
+    //   return toastr["warning"]("请勾选需要复制到的组件，仅支持选择一个");
     this.transferTarget === 2
       ? this.assignHostAgain()
       : this.transferTarget === 1
@@ -1553,15 +1553,13 @@ export class HostListComponent implements OnChanges, OnInit {
    * 主机复制到具体组件
    */
   assignHostAgain() {
-    const cluster = this.selectedList[0]["parent"];
-    const biz = cluster["parent"];
-    let url = `businessTopo/assignHostAgain.do?bizId=${biz.id}&bizName=${
-      biz.title
-    }&clusterId=${cluster.id}&clusterName=${cluster.title}&componentId=${
-      this.selectedList[0]["id"]
-    }&componentName=${this.selectedList[0]["title"]}&hostIds=${JSON.stringify(
-      this.selectedIDs
-    )}`;
+    // const cluster = this.selectedList[0]["parent"];
+    // const biz = cluster["parent"];
+    let arr: Array<any> = [];
+    this.selectedList.forEach((ele) => {
+      arr.push(ele.id);
+    })
+    let url = `businessTopo/assignHostAgain.do?hostIds=${JSON.stringify(this.selectedIDs)}&componentIds=${JSON.stringify(arr)}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
@@ -1579,15 +1577,13 @@ export class HostListComponent implements OnChanges, OnInit {
    * 主机转移到具体组件
    */
   assignHost() {
-    const cluster = this.selectedList[0]["parent"];
-    const biz = cluster["parent"];
-    let url = `businessTopo/assignHost.do?bizId=${biz.id}&bizName=${
-      biz.title
-    }&clusterId=${cluster.id}&clusterName=${cluster.title}&componentId=${
-      this.selectedList[0]["id"]
-    }&componentName=${this.selectedList[0]["title"]}&hostIds=${JSON.stringify(
-      this.selectedIDs
-    )}`;
+    // const cluster = this.selectedList[0]["parent"];
+    // const biz = cluster["parent"];
+    let arr: Array<any> = [];
+    this.selectedList.forEach((ele) => {
+      arr.push(ele.id);
+    })
+    let url = `businessTopo/assignHost.do?hostIds=${JSON.stringify(this.selectedIDs)}&componentIds=${JSON.stringify(arr)}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
