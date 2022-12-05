@@ -1297,7 +1297,7 @@
           >
             <div class="hostserver-dia" *ngIf="title === '移交'">
               <div style="border: 1px solid #e8e8e8; margin: 24px">
-                <div class="dia-header">{{ hostserverTitle }}</div>
+                <div class="dia-header"><p style="color: crimson;">{{ hostserverTitle }}</p> </div>
                 <ul class="dia-content">
                   <li *ngFor="let data of modalList">
                     <span>{{ data["名称"] }}</span
@@ -1361,7 +1361,7 @@
             <div style="line-height: 40px">
               请勾选需要{{
                 transferTarget === 2 ? "复制到" : "转移到"
-              }}的组件，仅支持选择一个
+              }}的组件，支持单选或多选
             </div>
             <nz-input-group [nzSuffix]="suffixIcon" style="width: 300px">
               <input
