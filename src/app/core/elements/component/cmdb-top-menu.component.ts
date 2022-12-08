@@ -763,7 +763,7 @@ export class CmdbTopMenuComponent implements OnInit {
     that.isNewsedit = false;
     that.loadingData2 = true;
     that.getMessageList();
-    let url2 = "module/getModuleLsit.do";
+    let url2 = "module/getModuleList.do";
     this.CmdbService.postDataByFullUrl(url2, "").subscribe((data) => {
       if (data["code"] == "000000") {
         tempOptions = data["data"];

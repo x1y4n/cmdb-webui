@@ -325,7 +325,7 @@ export class referRelationshipComponent implements OnInit, OnChanges {
     }
 
     getModuleData() {
-        return this.getData("module/getModuleLsit.do")
+        return this.getData("module/getModuleList.do")
     }
 
     relationTreeModule: Array<any> = []

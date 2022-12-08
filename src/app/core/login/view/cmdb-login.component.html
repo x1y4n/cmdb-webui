@@ -27,6 +27,7 @@
                         <span class="log-span">密码</span>
                         <input class="log-input log-border" (keyup)="checkPassword()" type="password" autocomplete="off" name="password" [(ngModel)]="password"
                             placeholder="请输入您的密码" onpaste="return false;" /> </div>
+                    <p style="color: crimson; text-indent: 16px;">请使用运维LDAP账号密码登录</p>
                     <div style="width: 100%;margin-top: 20px;">
                         <button class="log-border" style="background-image:url(resource/login/denglubtn.png);width: 100%;height: 60px;background-size: cover;background-color: white;border: none;"
                             type="button" (click)="validationlogin()"></button>

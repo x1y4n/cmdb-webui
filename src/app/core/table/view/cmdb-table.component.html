@@ -287,13 +287,14 @@
             <a href="javascript:;" [ngClass]="{ selMainLi: selMainID == groupInfo.maintainGroupID }"
               (click)="chooseGroup(groupInfo.maintainGroupID)">
               {{ groupInfo.groupName }}
-              <span style="float: right" *ngIf="groupInfo.systemList.length !== 0"><i class="fa fa-angle-right" [class]="
+              <span style="float: right" *ngIf="groupInfo.systemList && groupInfo.systemList.length !== 0"><i class="fa fa-angle-right" [class]="
                     selMainID == groupInfo.maintainGroupID
                       ? 'fa fa-angle-down'
                       : 'fa fa-angle-right'
                   " aria-hidden="true"></i></span>
             </a>
             <ul *ngIf="
+                groupInfo.systemList &&
                 groupInfo.systemList.length !== 0 &&
                 selMainID == groupInfo.maintainGroupID
               " style="

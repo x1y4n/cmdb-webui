@@ -369,7 +369,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
     keyword == "" || keyword == undefined
       ? (this.keyword = "")
       : (this.keyword = keyword);
-    let url = "module/getModuleLsit.do?keyword=" + this.keyword;
+    let url = "module/getModuleList.do?keyword=" + this.keyword;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
         this.tabs = data["data"];

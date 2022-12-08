@@ -2342,7 +2342,7 @@ twaver.Util.ext('TopologyEditor', Object, {
         $.ajax({
                 type: 'POST',
                 xhrFields:{withCredentials:true},
-                url: config.webServer+'module/getModuleLsit.do',
+                url: config.webServer+'module/getModuleList.do',
                 data: {"keyword":instanceKeyword},
                 async:false,
                 success: function (data) {

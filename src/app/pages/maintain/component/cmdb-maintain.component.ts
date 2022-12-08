@@ -808,7 +808,7 @@ export class CmdbMaintainComponent implements OnInit, OnChanges, AfterViewInit {
             maintainGrouoID = this.maintainGroupString;
         }
         let url =
-            "module/getModuleLsit.do?keyword=" +
+            "module/getModuleList.do?keyword=" +
             this.tabKeyword +
             "&maintainGroupID=" +
             maintainGrouoID;

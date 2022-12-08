@@ -127,7 +127,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     ngOnInit() {
 
         this.pageHeight = (document.documentElement.clientHeight - 70) + 'px'
-        // let url = 'module/getModuleLsit.do?keyword='
+        // let url = 'module/getModuleList.do?keyword='
         // this.CmdbService.getDataByFullUrl(url).subscribe(data => {
         //     if (data["code"] == "000000") {
         //         this.tabs = data["data"]
@@ -185,7 +185,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
             let selectCateID = this.selectCateID
             let selectParID = this.selectParID
             let selectModelID = this.tabInfos
-            let url = 'module/getModuleLsit.do?keyword=' + this.keyword
+            let url = 'module/getModuleList.do?keyword=' + this.keyword
             this.CmdbService.getDataByFullUrl(url).subscribe(data => {
                 if (data["code"] == "000000") {
                     this.tabs = data["data"];
@@ -224,7 +224,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
     //查询模型组列表/根据关键字搜索
     searchModel(keyword?: string) {
         (keyword == '' || keyword == undefined) ? this.keyword = '' : this.keyword = keyword;
-        let url = 'module/getModuleLsit.do?keyword=' + this.keyword
+        let url = 'module/getModuleList.do?keyword=' + this.keyword
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
@@ -504,7 +504,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.iconGroupID = '0'
                         this.iconName = '无'
                         this.ParentCategoryID = ''
-                        let url1 = 'module/getModuleLsit.do?keyword=' + ''
+                        let url1 = 'module/getModuleList.do?keyword=' + ''
                         this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
                             if (data["code"] == "000000") {
                                 this.tabs = data["data"];
@@ -539,7 +539,7 @@ export class CmdbModuleNavComponent implements OnChanges, OnInit {
                         this.iconGroupID = '0'
                         this.iconName = '无'
                         this.ParentCategoryID = ''
-                        let url1 = 'module/getModuleLsit.do?keyword=' + ''
+                        let url1 = 'module/getModuleList.do?keyword=' + ''
                         this.CmdbService.getDataByFullUrl(url1).subscribe(data => {
                             if (data["code"] == "000000") {
                                 this.tabs = data["data"];

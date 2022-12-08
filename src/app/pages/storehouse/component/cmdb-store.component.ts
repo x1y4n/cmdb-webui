@@ -331,7 +331,7 @@ export class CmdbStoreComponent implements OnInit, OnChanges {
     //获取模型组列表/根据关键字搜索    
     getTree(keyword?: string) {
         (keyword == '' || keyword == undefined) ? this.keyword = '' : this.keyword = keyword;
-        let url = 'module/getModuleLsit.do?keyword=' + this.keyword
+        let url = 'module/getModuleList.do?keyword=' + this.keyword
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data["code"] == "000000") {
                 this.tabs = data["data"];
