@@ -7,7 +7,7 @@ var config = {
 
     // webServer: 'http://10.240.1.155/webserver/',
     // webSocketServer: 'ws://10.240.1.155/webserver/',
-    // webServer: 'http://192.168.1.247:8080/webserver/',
+    // topoUrl: 'http://10.240.1.155/cmdb-topo/#/',
 
     // webServer: 'http://192.168.1.245:8080/webserver/',
 
