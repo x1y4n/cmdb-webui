@@ -3,7 +3,7 @@ import { Observable } from "rxjs/Observable";
 import { registerLocaleData } from "@angular/common";
 import zh from "@angular/common/locales/zh";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
-import { NzFormatEmitEvent, NzTreeNode} from "ng-zorro-antd";
+import { NzFormatEmitEvent, NzTreeNode } from "ng-zorro-antd";
 
 import { UUID } from "angular2-uuid";
 import { Observer } from "rxjs/Observer";
@@ -86,8 +86,9 @@ export class HostserverMainComponent implements OnInit {
           );
         }
         data.data.map((obj: Object) => {
-          obj['groupName'] = '['+obj['maintainGroupID']+']' + obj['groupName'] 
-        })
+          obj["groupName"] =
+            "[" + obj["maintainGroupID"] + "]" + obj["groupName"];
+        });
         this.maintaingrouplist = data.data;
         if (data.data.length > 0) {
           this.maintainGroupID = data.data[0].maintainGroupID;
@@ -124,14 +125,16 @@ export class HostserverMainComponent implements OnInit {
   /**
    * 获取当前系统的拓扑树结构
    */
-  getBusinessTopoBySystemID(isClearNodeInfo?:boolean) {
+  getBusinessTopoBySystemID(isClearNodeInfo?: boolean) {
     this.treeLoading = true;
-    if(isClearNodeInfo) this.nodeInfo = {}
+    if (isClearNodeInfo) this.nodeInfo = {};
     let url = `businessTopo/getBusinessTopoBySystemID.do?bizId=${this.maintainGroupID}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.dealTeeList(data.data);
-        this.isServerMaintainGroup ? this.getInstanceListByGroupID(82, true) : this.getInstanceListByGroupID(83, true);
+        this.isServerMaintainGroup
+          ? this.getInstanceListByGroupID(82, true)
+          : this.getInstanceListByGroupID(83, true);
         // this.isServerMaintainGroup ? this.getInstanceListByGroupID(82) : this.getInstanceListByGroupID(83);
       }
       this.treeLoading = false;
@@ -173,7 +176,7 @@ export class HostserverMainComponent implements OnInit {
               objType: "biz",
             },
           },
-          isLeaf: true
+          isLeaf: true,
         },
       ],
       parent: {
@@ -196,7 +199,7 @@ export class HostserverMainComponent implements OnInit {
             key: UUID.UUID(),
             type: component.type,
             description: component.description,
-            selected: this.nodeInfo["id"] ===  component.id,
+            selected: this.nodeInfo["id"] === component.id,
             parent: {
               title: cluster.name,
               id: cluster.id,
@@ -207,7 +210,7 @@ export class HostserverMainComponent implements OnInit {
                 objType: "biz",
               },
             },
-            isLeaf: true
+            isLeaf: true,
           };
         }
       );
@@ -220,36 +223,36 @@ export class HostserverMainComponent implements OnInit {
         children: componentList,
         type: cluster.type,
         description: cluster.description,
-        selected: this.nodeInfo["id"] ===  cluster.id,
+        selected: this.nodeInfo["id"] === cluster.id,
         parent: {
           title: this.groupName,
           id: this.maintainGroupID,
           objType: "biz",
         },
-        isLeaf: componentList.length === 0
+        isLeaf: componentList.length === 0,
       };
     });
     this.nodes = [new NzTreeNode(this.topoList)];
-    let expandkey = ''
+    let expandkey = "";
     this.nodes[0]["children"].forEach((cluster: any) => {
-      if(this.nodeInfo["id"] === cluster.origin.id) {
-        expandkey = cluster.parentNode.key
-        this.nodeInfo = cluster.origin
+      if (this.nodeInfo["id"] === cluster.origin.id) {
+        expandkey = cluster.parentNode.key;
+        this.nodeInfo = cluster.origin;
       }
       cluster.children.forEach((component: any) => {
-        if(this.nodeInfo["id"] === component.origin.id) {
-          expandkey = component.parentNode.key
-          this.nodeInfo = component.origin
+        if (this.nodeInfo["id"] === component.origin.id) {
+          expandkey = component.parentNode.key;
+          this.nodeInfo = component.origin;
         }
       });
     });
     this.dispatchBizList = JSON.parse(JSON.stringify(this.topoList));
     // 添加未分派模块和未分派组件信息
     this.topoList["children"].unshift(undispatch);
-    if (this.nodeInfo["id"]){ 
-      this.expandKeys.push(expandkey)
+    if (this.nodeInfo["id"]) {
+      this.expandKeys.push(expandkey);
     } else {
-      this.nodeInfo = this.topoList
+      this.nodeInfo = this.topoList;
     }
   }
   /**
@@ -373,7 +376,7 @@ export class HostserverMainComponent implements OnInit {
         },
         end: function () {
           //右上角关闭回调
-          that.resetForms()
+          that.resetForms();
           layer.close(that.wait);
         },
       });
@@ -486,7 +489,8 @@ export class HostserverMainComponent implements OnInit {
    */
   addCluster() {
     const { value } = this.validateForm;
-    if(value.name === '未分派模块') return  toastr["error"]('未分派模块 此模块名在当前系统中已存在，请检查！');
+    if (value.name === "未分派模块")
+      return toastr["error"]("未分派模块 此模块名在当前系统中已存在，请检查！");
     let url = `businessTopo/addCluster.do?bizId=${this.maintainGroupID}&name=${value.name}&type=${value.type}&description=${value.description}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
@@ -516,7 +520,8 @@ export class HostserverMainComponent implements OnInit {
   // 编辑模块/组件
   updateCluster() {
     const { value } = this.validateForm;
-    if(value.name === '未分派模块') return  toastr["error"]('未分派模块 此模块名在当前系统中已存在，请检查！');
+    if (value.name === "未分派模块")
+      return toastr["error"]("未分派模块 此模块名在当前系统中已存在，请检查！");
     let url = `businessTopo/updateCluster.do?bizId=${this.maintainGroupID}&id=${this.nodeInfo["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {

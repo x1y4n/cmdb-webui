@@ -19,7 +19,7 @@ declare var config: any;
 })
 @Injectable()
 export class PublicComponent implements OnInit {
-  pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50]
+  pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50];
   //页面的高度自适应
   pageHeight: number;
   tabHeight: number;
@@ -147,8 +147,7 @@ export class PublicComponent implements OnInit {
   }
   saveAsExcelFile(buffer: any, fileName: string) {
     const data: Blob = new Blob([buffer], {
-      type:
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
     });
     FileSaver.saveAs(
       data,
@@ -420,13 +419,13 @@ export class PublicComponent implements OnInit {
   feedbackinsid: any = "";
   moduleInstanceName: string = "";
   errorFeedBack(ip: any, insid: any, moduleInstanceName: any) {
-    console.log(this.moduleInstanceName)
+    console.log(this.moduleInstanceName);
     this.attributeValueIncorrect = false;
     this.relationshipIncorrect = false;
     this.remarks = "";
     this.feedbackip = ip;
     this.feedbackinsid = insid;
-    this.moduleInstanceName = moduleInstanceName
+    this.moduleInstanceName = moduleInstanceName;
     this.isFeedBack = true;
   }
   feedBackCancel() {
@@ -750,18 +749,11 @@ export class PublicComponent implements OnInit {
           //把结果保存
           that.saveAllResult[that.ind]["insAttrData"] = that.insAttrData;
           // that.saveAllResult[that.ind]["attrData"] = that.getAttrData(
-          that.getAttrData(
-            row.moduleID
-          );
+          that.getAttrData(row.moduleID);
           // that.saveAllResult[that.ind]["allRelaGroup"] = that.getAllRelaGroup(
-          that.getAllRelaGroup(
-            row.moduleID
-          );
+          that.getAllRelaGroup(row.moduleID);
           // that.saveAllResult[that.ind]["timelineData"] = that.getTimeLineData(
-          that.getTimeLineData(
-            row.moduleID,
-            row.ID
-          );
+          that.getTimeLineData(row.moduleID, row.ID);
           that.saveName.push(that.selRowName);
           // this.insDetail.dialog("open")
           setTimeout(() => {
