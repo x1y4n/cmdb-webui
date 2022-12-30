@@ -931,9 +931,8 @@
                                 "
                                 [param1]="''"
                                 (dataSubmit)="
-                                  modal.editModuleIns[
-                                    row.attributesName
-                                  ] = $event
+                                  modal.editModuleIns[row.attributesName] =
+                                    $event
                                 "
                               >
                               </single-search>
@@ -952,9 +951,8 @@
                                 "
                                 [param1]="'Name'"
                                 (dataSubmit)="
-                                  modal.editModuleIns[
-                                    row.attributesName
-                                  ] = $event
+                                  modal.editModuleIns[row.attributesName] =
+                                    $event
                                 "
                               >
                               </single-search>
@@ -1114,10 +1112,10 @@
                 background: #fff;
               "
             >
-              <div style="margin: 16px 16px 0;">
+              <div style="margin: 16px 16px 0">
                 <span class="float: left">选择查看</span>
                 <nz-select
-                  style="width: 600px;"
+                  style="width: 600px"
                   [(ngModel)]="currentRalationshipModuleIDList"
                   nzMode="multiple"
                 >
@@ -1297,7 +1295,9 @@
           >
             <div class="hostserver-dia" *ngIf="title === '移交'">
               <div style="border: 1px solid #e8e8e8; margin: 24px">
-                <div class="dia-header"><p style="color: crimson;">{{ hostserverTitle }}</p> </div>
+                <div class="dia-header">
+                  <p style="color: crimson">{{ hostserverTitle }}</p>
+                </div>
                 <ul class="dia-content">
                   <li *ngFor="let data of modalList">
                     <span>{{ data["名称"] }}</span
@@ -1408,11 +1408,13 @@
                     <i
                       *ngIf="node.origin.objType === 'cluster'"
                       class="topo-node-icon"
-                    >模</i>
+                      >模</i
+                    >
                     <i
                       *ngIf="node.origin.objType === 'component'"
                       class="topo-node-icon"
-                    >组</i>
+                      >组</i
+                    >
                     <span
                       class="node-title"
                       [class]="node.isMatched ? 'high-light' : ''"
@@ -1447,9 +1449,7 @@
                       src="../../../../../assets/img/topo-component.png"
                       alt=""
                     /> -->
-                    <i
-                      class="topo-node-icon"
-                    >组</i>
+                    <i class="topo-node-icon">组</i>
                     <span>{{ data.title }}</span>
                   </div>
                   <div>

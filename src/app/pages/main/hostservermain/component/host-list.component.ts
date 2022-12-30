@@ -179,6 +179,7 @@ export class HostListComponent implements OnChanges, OnInit {
   // hostAttrData: Array<any> = ["状态", "是否为虚拟机", "所属应用系统", "是否开启超线程", "部署环境", "运维负责人", "操作系统类型", "操作系统版本", "操作系统位数", "CPU", "物理CPU个数", "总逻辑CPU核心数", "内存(GB)", "本地磁盘(GB)", "本地磁盘详细信息", "功能类型", "功能描述", "主机序列号", "计算机名称", "审计负责人", "审计状态", "最后审计时间", "维护公有云内容", "节点编号", "信息状态"]
   hostAttrData: Array<any> = [
     { attributesName: "状态" },
+    { attributesName: "所属拓扑" },
     { attributesName: "是否为虚拟机" },
     { attributesName: "所属应用系统" },
     { attributesName: "是否开启超线程" },
@@ -301,7 +302,9 @@ export class HostListComponent implements OnChanges, OnInit {
       this.activehost = !this.isServerMaintainGroup;
 
       this.resetFilters();
-      this.activehost ? this.getInstanceListByGroupID(83) : this.getInstanceListByGroupID(82);
+      this.activehost
+        ? this.getInstanceListByGroupID(83)
+        : this.getInstanceListByGroupID(82);
     }
     if (maintainGroupIDChange) {
       this.getWarehouseInstanceAttributes();
@@ -427,9 +430,9 @@ export class HostListComponent implements OnChanges, OnInit {
       this.allChecked1 = allChecked1;
       this.indeterminate1 =
         (!allChecked1 && !allUnChecked1) || (!allChecked1 && hasChecked1);
-      this.modalList = this.hostServerDataListAll.filter(ele => {
-        return ele.checked
-      })
+      this.modalList = this.hostServerDataListAll.filter((ele) => {
+        return ele.checked;
+      });
     } else {
       allChecked2 =
         this.serverDataListAll.length > 0 &&
@@ -441,9 +444,9 @@ export class HostListComponent implements OnChanges, OnInit {
       this.allChecked2 = allChecked2;
       this.indeterminate2 =
         (!allChecked2 && !allUnChecked2) || (!allChecked2 && hasChecked2);
-      this.modalList = this.serverDataListAll.filter(ele => {
-        return ele.checked
-      })
+      this.modalList = this.serverDataListAll.filter((ele) => {
+        return ele.checked;
+      });
     }
     this.selectedIDs.splice(0);
     this.modalInstanceObj = {};
@@ -515,7 +518,7 @@ export class HostListComponent implements OnChanges, OnInit {
     this.modalInstanceObj = {};
     this.isBatchEdit = false;
     this.modifiedList;
-    this.isAll = false
+    this.isAll = false;
     if (moduleID === 83) {
       url =
         `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}` +
@@ -711,7 +714,7 @@ export class HostListComponent implements OnChanges, OnInit {
   /**
    * 获取主机关系信息
    */
-   currentRalationshipModuleIDList: Array<any> = []
+  currentRalationshipModuleIDList: Array<any> = [];
   getRelationshipedInstance(model: Object, modelIndex: number) {
     return new Promise((resolve) => {
       let url =
@@ -721,10 +724,12 @@ export class HostListComponent implements OnChanges, OnInit {
         `&instanceID=${model["ModuleInstanceID"]}&isVirtual=${model["是否为虚拟机"]}`;
       this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
         if (data.code == "000000") {
-          this.modalList[modelIndex]["allRelaGroup"] = data.data.filter((ele: any) => {
-            return ele.instance.length !== 0
-          })
-          this.currentRalationshipModuleIDList = []
+          this.modalList[modelIndex]["allRelaGroup"] = data.data.filter(
+            (ele: any) => {
+              return ele.instance.length !== 0;
+            }
+          );
+          this.currentRalationshipModuleIDList = [];
           const titleArr: Array<any> = [];
           data.data.forEach((ele: any) => {
             if (ele.ralationshipModule === "IP") {
@@ -945,9 +950,8 @@ export class HostListComponent implements OnChanges, OnInit {
         if (this.disabledModifyAttr.indexOf(ele) === -1)
           modifyInstances[0][ele] = this.modalList[0].editModuleIns[ele];
       });
-      modifyInstances[0]["moduleInstanceID"] = this.modalList[0][
-        "ModuleInstanceID"
-      ];
+      modifyInstances[0]["moduleInstanceID"] =
+        this.modalList[0]["ModuleInstanceID"];
     }
     let params = {
       moduleID: this.activehost ? 83 : 82,
@@ -1092,7 +1096,8 @@ export class HostListComponent implements OnChanges, OnInit {
     });
     this.removeHostOrServer = true;
     this.title = "移交";
-    this.hostserverTitle = "要移交的主机列表(跨系统移交的主机,若对方同意并同步到蓝鲸,则主机在蓝鲸中的业务归属也会同步,请知悉)";
+    this.hostserverTitle =
+      "要移交的主机列表(跨系统移交的主机,若对方同意并同步到蓝鲸,则主机在蓝鲸中的业务归属也会同步,请知悉)";
     this.showLayerRemove(this.modalList);
   }
   /**
@@ -1136,7 +1141,7 @@ export class HostListComponent implements OnChanges, OnInit {
       dept: receiverObj["部门"],
     };
     let hosts: Array<any> = [];
-    hosts = this.modalList
+    hosts = this.modalList;
     hosts = hosts.map((item: any) => {
       return {
         instanceID: item.InstanceID,
@@ -1520,13 +1525,14 @@ export class HostListComponent implements OnChanges, OnInit {
    * @param $event
    */
   selectedList: Array<any> = [];
-  selectedNode: Object= {}
+  selectedNode: Object = {};
   checkboxChange(origin: any, $event: any) {
-    this.selectedNode[origin.key] = origin
-    this.selectedList = []
-    Object.keys(this.selectedNode).forEach(ele => {
-      if(this.selectedNode[ele].checked) this.selectedList.push(this.selectedNode[ele])
-    })
+    this.selectedNode[origin.key] = origin;
+    this.selectedList = [];
+    Object.keys(this.selectedNode).forEach((ele) => {
+      if (this.selectedNode[ele].checked)
+        this.selectedList.push(this.selectedNode[ele]);
+    });
   }
   /**
    * 取消转移
@@ -1558,8 +1564,10 @@ export class HostListComponent implements OnChanges, OnInit {
     let arr: Array<any> = [];
     this.selectedList.forEach((ele) => {
       arr.push(ele.id);
-    })
-    let url = `businessTopo/assignHostAgain.do?hostIds=${JSON.stringify(this.selectedIDs)}&componentIds=${JSON.stringify(arr)}`;
+    });
+    let url = `businessTopo/assignHostAgain.do?hostIds=${JSON.stringify(
+      this.selectedIDs
+    )}&componentIds=${JSON.stringify(arr)}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
@@ -1582,8 +1590,10 @@ export class HostListComponent implements OnChanges, OnInit {
     let arr: Array<any> = [];
     this.selectedList.forEach((ele) => {
       arr.push(ele.id);
-    })
-    let url = `businessTopo/assignHost.do?hostIds=${JSON.stringify(this.selectedIDs)}&componentIds=${JSON.stringify(arr)}`;
+    });
+    let url = `businessTopo/assignHost.do?hostIds=${JSON.stringify(
+      this.selectedIDs
+    )}&componentIds=${JSON.stringify(arr)}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
@@ -1619,9 +1629,9 @@ export class HostListComponent implements OnChanges, OnInit {
   }
   mouseAction() {}
   showLayerContainer() {
-    this.searchValue = '';
-    this.selectedList = []
-    this.selectedNode = {}
+    this.searchValue = "";
+    this.selectedList = [];
+    this.selectedNode = {};
     const that = this;
     setTimeout(() => {
       this.layerIndex = layer.open({
@@ -1650,17 +1660,17 @@ export class HostListComponent implements OnChanges, OnInit {
    * 移除当前组件信息
    */
   removeSelect(row: any) {
-    this.selectedList = this.selectedList.filter(ele => {
-      return ele.key !== row.key
-    })
-    this.clearSelectedNodes()
-  } 
+    this.selectedList = this.selectedList.filter((ele) => {
+      return ele.key !== row.key;
+    });
+    this.clearSelectedNodes();
+  }
   /**
    * 移除所有已选中组件
    */
-  removeAllSelect(){
-    this.selectedList = []
-    this.clearSelectedNodes()
+  removeAllSelect() {
+    this.selectedList = [];
+    this.clearSelectedNodes();
   }
   /**
    * 清除组件时，清除左侧树节点选中数据
@@ -1669,9 +1679,9 @@ export class HostListComponent implements OnChanges, OnInit {
     this.allNodes.forEach((biz: any) => {
       biz.children.forEach((cluster: any) => {
         cluster.children.forEach((component: any) => {
-          component.origin.checked = this.selectedList.some((ele: any) =>{
-            return ele.key === component.key
-          })
+          component.origin.checked = this.selectedList.some((ele: any) => {
+            return ele.key === component.key;
+          });
         });
       });
     });
