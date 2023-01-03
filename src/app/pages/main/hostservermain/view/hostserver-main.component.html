@@ -17,12 +17,15 @@
             *ngFor="let group of maintaingrouplist"
             [nzValue]="group.maintainGroupID"
             [nzLabel]="group.groupName"
-            [nzCustomContent] = "true"
+            [nzCustomContent]="true"
           >
-          <nz-tooltip [nzTitle]="group.groupName"  [nzOverlayClassName] = "'sourceSelectTitip'">
-            <span nz-tooltip>{{group.groupName}}</span>
-          </nz-tooltip>
-        </nz-option>
+            <nz-tooltip
+              [nzTitle]="group.groupName"
+              [nzOverlayClassName]="'sourceSelectTitip'"
+            >
+              <span nz-tooltip>{{ group.groupName }}</span>
+            </nz-tooltip>
+          </nz-option>
         </nz-select>
         <nz-input-group style="margin: 16px 0" [nzSuffix]="suffixIcon">
           <input
@@ -48,24 +51,31 @@
           >
             <ng-template #nzTreeTemplate let-node>
               <span
-                [class]="node.isSelected ? 'custom-node highlight-sel' : 'custom-node'"
+                [class]="
+                  node.isSelected ? 'custom-node highlight-sel' : 'custom-node'
+                "
                 (mouseover)="showAddButton(true, node)"
                 (mouseleave)="showAddButton(false, node)"
               >
-              <i
-                *ngIf="node.origin.objType === 'cluster'"
-                class="topo-node-icon"
-              >模</i>
-              <i
-                *ngIf="node.origin.objType === 'component'"
-                class="topo-node-icon"
-              >组</i>
+                <i
+                  *ngIf="node.origin.objType === 'cluster'"
+                  class="topo-node-icon"
+                  >模</i
+                >
+                <i
+                  *ngIf="node.origin.objType === 'component'"
+                  class="topo-node-icon"
+                  >组</i
+                >
                 <span
-                  [class]="node.isMatched ? 'node-title high-light' : 'node-title'"
+                  [class]="
+                    node.isMatched ? 'node-title high-light' : 'node-title'
+                  "
                   [title]="node.origin.title"
                 >
                   {{ node.origin.title }}
                 </span>
+                <span class="host-num">{{ node.origin.number }}</span>
                 <span class="node-button">
                   <button
                     nz-button
