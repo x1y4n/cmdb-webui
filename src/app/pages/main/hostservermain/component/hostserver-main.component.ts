@@ -491,8 +491,14 @@ export class HostserverMainComponent implements OnInit {
     const { value } = this.validateForm;
     if (value.name === "未分派模块")
       return toastr["error"]("未分派模块 此模块名在当前系统中已存在，请检查！");
-    let url = `businessTopo/addCluster.do?bizId=${this.maintainGroupID}&name=${value.name}&type=${value.type}&description=${value.description}`;
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+    let url = `businessTopo/addCluster.do`;
+    let params = {
+      bizId: this.maintainGroupID,
+      name: value.name,
+      type: value.type,
+      description: value.description
+    }
+    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr["success"]("新建成功");
@@ -505,8 +511,15 @@ export class HostserverMainComponent implements OnInit {
   }
   addComponent() {
     const { value } = this.validateForm;
-    let url = `businessTopo/addComponent.do?bizId=${this.maintainGroupID}&clusterId=${this.currentAddNode["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+    let url = `businessTopo/addComponent.do`;
+    let params = {
+      bizId: this.maintainGroupID,
+      clusterId: this.currentAddNode["id"],
+      name: value.name,
+      type: value.type,
+      description: value.description
+    }
+    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr["success"]("新建成功");
@@ -522,8 +535,15 @@ export class HostserverMainComponent implements OnInit {
     const { value } = this.validateForm;
     if (value.name === "未分派模块")
       return toastr["error"]("未分派模块 此模块名在当前系统中已存在，请检查！");
-    let url = `businessTopo/updateCluster.do?bizId=${this.maintainGroupID}&id=${this.nodeInfo["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+    let url = `businessTopo/updateCluster.do`;
+    let params = {
+      bizId: this.maintainGroupID,
+      id: this.nodeInfo["id"],
+      name: value.name,
+      type: value.type,
+      description: value.description
+    }
+    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr["success"]("编辑成功");
@@ -536,8 +556,16 @@ export class HostserverMainComponent implements OnInit {
   }
   updateComponent() {
     const { value } = this.validateForm;
-    let url = `businessTopo/updateComponent.do?id=${this.nodeInfo["id"]}&clusterId=${this.nodeInfo["parent"]["id"]}&name=${value.name}&type=${value.type}&description=${value.description}`;
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+    let url = `businessTopo/updateComponent.do`;
+    let params = {
+      bizId: this.maintainGroupID,
+      id: this.nodeInfo["id"],
+      clusterId: this.currentAddNode["id"],
+      name: value.name,
+      type: value.type,
+      description: value.description
+    }
+    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr["success"]("编辑成功");
