@@ -180,6 +180,7 @@
               <nz-form-label [nzSpan]="7" nzRequired>规则来源</nz-form-label>
               <nz-form-control [nzSpan]="12" nzHasFeedback>
                 <nz-select
+                  [nzDisabled]="operationType === 2"
                   formControlName="isFromTemplate"
                   nzPlaceHolder="请选择规则来源"
                 >
@@ -204,6 +205,7 @@
               <nz-form-label [nzSpan]="7" nzRequired>模版分类</nz-form-label>
               <nz-form-control [nzSpan]="12" nzHasFeedback>
                 <nz-cascader
+                  [nzDisabled]="operationType === 2"
                   nzPlaceHolder="请选择模版分类"
                   [nzOptions]="templateList"
                   formControlName="FromTemplate"
