@@ -140,7 +140,7 @@ export class HostListComponent implements OnChanges, OnInit {
     isVirtual: "",
     depEnvironment: "",
   };
-  statusSelect: Array<any> = [["运行中"], [], []];
+  statusSelect: Array<any> = [[], [], []];
   filterDropdownVisible: Array<any> = [false, false, false];
   hostFieldWithNotAutofind: Array<any> = []; // 主机非自动发现属性
   //所有下拉菜单数据数组 最终数据
@@ -480,9 +480,9 @@ export class HostListComponent implements OnChanges, OnInit {
   resetFilters() {
     this.resetStatus("isVirtual", 1, true);
     this.resetStatus("depEnvironment", 2, true);
-    this.statusSelect[0] = ["运行中"];
+    // this.statusSelect[0] = ["运行中"];
     this.filterObject = {
-      status: "'运行中'",
+      status: "",
       isVirtual: "",
       depEnvironment: "",
     };

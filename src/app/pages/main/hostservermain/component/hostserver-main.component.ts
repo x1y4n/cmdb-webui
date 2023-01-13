@@ -272,6 +272,7 @@ export class HostserverMainComponent implements OnInit {
         `&maintainGroupID=${this.maintainGroupID}&pageSize=20000&pageNum=1&order=&orderBy=` +
         `&keyword=&advancedSearch={}`;
     }
+    if (isBiz) this.getInstanceListByGroupID(moduleID);
     if (!isBiz) url = url + `&clusterId=`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
