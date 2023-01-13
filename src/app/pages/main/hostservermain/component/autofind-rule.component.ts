@@ -34,7 +34,11 @@ import { ruleRes } from "./data";
   styleUrls: ["autofind-rule.css"],
 })
 export class AutoFindRuleComponent implements OnInit, OnChanges {
-  constructor(private CmdbService: CmdbService, private fb: FormBuilder, private HostService: HostService) {
+  constructor(
+    private CmdbService: CmdbService,
+    private fb: FormBuilder,
+    private HostService: HostService
+  ) {
     this.validateForm = this.fb.group({
       name: ["", [Validators.required], [this.nameValidator]],
       componentInstancePrefixName: [
@@ -43,8 +47,12 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
         [this.nameValidator],
       ],
       comments: [""],
+      isFromTemplate: [""],
+      FromTemplate: [""],
     });
   }
+  @Input() maintainGroupID: Number = 0;
+  templateList: Array<any> = [];
   dataListAll: Array<any> = [];
   displayData: Array<any> = [];
   pageSize: number = 10;
@@ -93,17 +101,47 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       nodeInfoChange &&
       this.nodeInfo["objType"] === "component" &&
       this.nodeInfo["id"]
-      ) {
+    ) {
       this.keyword = "";
-      this.pageIndex = 1
+      this.pageIndex = 1;
       this.getFindRuleByComponentID();
+      this.getTemplateList();
     }
     if (dispatchBizListChange) {
     }
   }
 
   mouseAction(name: string, e: any): void {}
-
+  /**
+   * 查询模版分类
+   */
+  getTemplateList() {
+    let url = "processTemplateCatalog/getList.do";
+    this.CmdbService.postDataByFullUrl(url, {}, "application/json").subscribe(
+      (data) => {
+        if (data["code"] == "000000") {
+          let list = data.data.map((res: any) => {
+            let params = {
+              label: res.name,
+              value: res.id,
+              children: res.processTemplateList.map((row: any) => {
+                return {
+                  label: row.name,
+                  value: row.id,
+                  isLeaf: true,
+                };
+              }),
+            };
+            return params;
+          });
+          this.templateList = list;
+        } else {
+          toastr["error"](data.message || "查询失败");
+          // swal("删除失败", data.message, "error");
+        }
+      }
+    );
+  }
   // 获取当前组件的组件实例
   getFindRuleByComponentID() {
     this.tableLoading = true;
@@ -206,9 +244,17 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       },
     });
     this.operationType = 1;
+    this.validateForm.patchValue({
+      name: "",
+      componentInstancePrefixName: "",
+      comments: "",
+      isFromTemplate: "",
+      maintainGroupId: "",
+      FromTemplate: [],
+    });
     this.ruleCharacteristicList = [
       {
-        characteristicKey: '进程名称',
+        characteristicKey: "进程名称",
         characteristicValue: "",
         comparator: this.comparatorList[0],
       },
@@ -235,6 +281,12 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       componentInstancePrefixName:
         this.currentRow["componentInstancePrefixName"],
       comments: this.currentRow["comments"],
+      isFromTemplate: this.currentRow["isFromTemplate"],
+      maintainGroupId: this.currentRow["maintainGroupId"],
+      FromTemplate: [
+        this.currentRow["templateCatalogId"],
+        this.currentRow["templateId"],
+      ],
     });
     this.ruleCharacteristicList = this.currentRow["ruleCharacteristic"];
     this.showLayer();
@@ -259,6 +311,12 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       componentInstancePrefixName:
         this.currentRow["componentInstancePrefixName"],
       comments: this.currentRow["comments"],
+      isFromTemplate: this.currentRow["isFromTemplate"],
+      maintainGroupId: this.currentRow["maintainGroupId"],
+      FromTemplate: [
+        this.currentRow["templateCatalogId"],
+        this.currentRow["templateId"],
+      ],
     });
     this.ruleCharacteristicList = this.currentRow["ruleCharacteristic"];
     this.searchValue = "";
@@ -324,7 +382,7 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   validateForm: FormGroup;
   nameValidator = (control: FormControl) =>
     Observable.create((observer: Observer<ValidationErrors>) => {
-      if (!control.value) {
+      if (!control.value || !control.value.trim()) {
         observer.next({ expty: true });
       } else if (control.value.length > 256) {
         observer.next({ maxLength: true });
@@ -392,7 +450,10 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
       return ele.characteristicValue;
     });
     if (!hasValue) return toastr["warning"]("请输入特征值");
-    if(this.validateRuleCharacteristic()) return toastr["warning"](`存在重复的${this.repeatRule['characteristicKey']}，请修改特征信息后再次保存`);
+    if (this.validateRuleCharacteristic())
+      return toastr["warning"](
+        `存在重复的${this.repeatRule["characteristicKey"]}，请修改特征信息后再次保存`
+      );
     this.operationType === 2 ? this.updateFindRule() : this.addFindRule();
     for (const key in this.validateForm.controls) {
       this.validateForm.controls[key].markAsDirty();
@@ -402,55 +463,61 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
   /**
    * 校验特征字段信息是否为空 是否重复
    */
-  repeatRule: Object = {}
+  repeatRule: Object = {};
   validateRuleCharacteristic() {
-    this.repeatRule = {}
-    let hasSame = false
+    this.repeatRule = {};
+    let hasSame = false;
     this.ruleCharacteristicList.forEach((ele, cIndex) => {
       const flag = this.ruleCharacteristicList.some((rule, index) => {
         return (
           rule.characteristicKey === ele.characteristicKey &&
           rule.characteristicValue === ele.characteristicValue &&
-          rule.comparator === ele.comparator && cIndex !== index
+          rule.comparator === ele.comparator &&
+          cIndex !== index
         );
       });
-      if(flag) {
-        hasSame = flag
-        this.repeatRule = JSON.parse(JSON.stringify(ele))
+      if (flag) {
+        hasSame = flag;
+        this.repeatRule = JSON.parse(JSON.stringify(ele));
       }
     });
-    return hasSame
+    return hasSame;
   }
   operationType: number = 1; // 1 新增； 2 编辑； 3 克隆
   /**
    * 新增
    */
   addFindRule() {
-    const { name, componentInstancePrefixName, comments } =
-      this.validateForm.value;
-    let url = "";
-    let params = {}
+    const {
+      name,
+      componentInstancePrefixName,
+      comments,
+      isFromTemplate,
+      FromTemplate,
+    } = this.validateForm.value;
+
+    let url = `businessTopo/addFindRule.do`;
+    let params = {
+      isFromTemplate,
+      templateId: FromTemplate[1],
+      templateCatalogId: FromTemplate[0],
+      maintainGroupId: this.maintainGroupID,
+      componentId: "",
+      name: name,
+      componentInstancePrefixName: componentInstancePrefixName,
+      comments: comments || "",
+      ruleCharacteristic: this.ruleCharacteristicList,
+    };
     if (this.operationType === 1) {
-      params = {
-        componentId: this.nodeInfo["id"],
-        name: name,
-        componentInstancePrefixName: componentInstancePrefixName,
-        comments: comments || '',
-        ruleCharacteristic: this.ruleCharacteristicList
-      }
-      console.log(this.ruleCharacteristicList)
-      url = `businessTopo/addFindRule.do`
+      params.componentId = this.nodeInfo["id"];
     } else {
-      params = {
-        componentId: this.selectedList[0].id,
-        name: name,
-        componentInstancePrefixName: componentInstancePrefixName,
-        comments: comments || '',
-        ruleCharacteristic: this.ruleCharacteristicList
-      }
-      url = `businessTopo/addFindRule.do`
+      params.componentId = this.selectedList[0].id;
     }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
       if (data.code == "000000") {
         toastr["success"](`${this.operationType === 1 ? "新增" : "克隆"}成功`);
         this.resetForms();
@@ -464,18 +531,31 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
    * 编辑规则
    */
   updateFindRule() {
-    const { name, componentInstancePrefixName, comments } =
-      this.validateForm.value;
+    const {
+      name,
+      componentInstancePrefixName,
+      comments,
+      isFromTemplate,
+      FromTemplate,
+    } = this.validateForm.value;
     let url = `businessTopo/updateFindRule.do`;
     let params = {
+      isFromTemplate,
+      templateId: FromTemplate[1],
+      templateCatalogId: FromTemplate[0],
+      maintainGroupId: this.maintainGroupID,
       id: this.currentRow["id"],
       componentId: this.nodeInfo["id"],
       name: name,
       componentInstancePrefixName: componentInstancePrefixName,
-      comments: comments || '',
-      ruleCharacteristic: this.ruleCharacteristicList
-    }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+      comments: comments || "",
+      ruleCharacteristic: this.ruleCharacteristicList,
+    };
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
       if (data.code == "000000") {
         toastr["success"]("编辑成功");
         this.resetForms();

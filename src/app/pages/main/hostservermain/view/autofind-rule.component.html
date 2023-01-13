@@ -89,10 +89,18 @@
             <td nzWidth="300px" [title]="data.name" style="text-align: left">
               {{ data.name }}
             </td>
-            <td nzWidth="300px" [title]="data.comments" style="text-align: left">
+            <td
+              nzWidth="300px"
+              [title]="data.comments"
+              style="text-align: left"
+            >
               {{ data.comments }}
             </td>
-            <td nzWidth="200px" [title]="data.componentName" style="text-align: left">
+            <td
+              nzWidth="200px"
+              [title]="data.componentName"
+              style="text-align: left"
+            >
               {{ data.componentName }}
             </td>
             <td nzWidth="145px" style="text-align: center">
@@ -167,7 +175,53 @@
             style="width: 400px; margin-top: 16px"
           >
             <!-- 规则来源：自定义/来自原子模板 -->
-
+            <!-- 0 自定义 1 发现模版 -->
+            <nz-form-item>
+              <nz-form-label [nzSpan]="7" nzRequired>规则来源</nz-form-label>
+              <nz-form-control [nzSpan]="12" nzHasFeedback>
+                <nz-select
+                  formControlName="isFromTemplate"
+                  nzPlaceHolder="请选择规则来源"
+                >
+                  <nz-option [nzValue]="0" nzLabel="自定义"></nz-option>
+                  <nz-option [nzValue]="1" nzLabel="来自原子模板"></nz-option>
+                </nz-select>
+                <nz-form-explain
+                  *ngIf="
+                    validateForm.get('isFromTemplate').hasError('expty') ||
+                    validateForm.get('isFromTemplate').hasError('maxLength')
+                  "
+                >
+                  <ng-container
+                    *ngIf="validateForm.get('isFromTemplate').hasError('expty')"
+                  >
+                    请选择规则来源
+                  </ng-container>
+                </nz-form-explain>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item *ngIf="validateForm.value.isFromTemplate">
+              <nz-form-label [nzSpan]="7" nzRequired>模版分类</nz-form-label>
+              <nz-form-control [nzSpan]="12" nzHasFeedback>
+                <nz-cascader
+                  nzPlaceHolder="请选择模版分类"
+                  [nzOptions]="templateList"
+                  formControlName="FromTemplate"
+                ></nz-cascader>
+                <nz-form-explain
+                  *ngIf="
+                    validateForm.get('FromTemplate').hasError('expty') ||
+                    validateForm.get('FromTemplate').hasError('maxLength')
+                  "
+                >
+                  <ng-container
+                    *ngIf="validateForm.get('FromTemplate').hasError('expty')"
+                  >
+                    请选择模版分类
+                  </ng-container>
+                </nz-form-explain>
+              </nz-form-control>
+            </nz-form-item>
             <nz-form-item>
               <nz-form-label [nzSpan]="7" nzRequired>规则名称</nz-form-label>
               <nz-form-control [nzSpan]="12" nzHasFeedback>
@@ -274,18 +328,19 @@
                 <th nzWidth="200px">比较器</th>
                 <th nzWidth="200px">
                   <i class="icon-required">*</i>
-                  特征值</th>
-                <th nzWidth="200px" style="text-align: left;">操作</th>
+                  特征值
+                </th>
+                <th nzWidth="200px" style="text-align: left">操作</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let data of editRowTable.data; let index = index">
-                <td style="text-align: left;">
+                <td style="text-align: left">
                   <span *ngIf="index == 0">
-                    <i class="icon-required">*</i>{{data.characteristicKey}}
+                    <i class="icon-required">*</i>{{ data.characteristicKey }}
                   </span>
                   <nz-select
-                  *ngIf="index != 0"
+                    *ngIf="index != 0"
                     style="width: 100%"
                     nzPlaceHolder="请选择特征字段"
                     [(ngModel)]="data.characteristicKey"
@@ -297,9 +352,9 @@
                     ></nz-option>
                   </nz-select>
                 </td>
-                <td style="text-align: left;">
+                <td style="text-align: left">
                   <span>
-                    {{data.comparator}}
+                    {{ data.comparator }}
                   </span>
                   <!-- <nz-select
                     style="width: 100%"
@@ -320,7 +375,7 @@
                     [(ngModel)]="data.characteristicValue"
                   />
                 </td>
-                <td style="text-align: left;">
+                <td style="text-align: left">
                   <button nz-button nzSize="small" (click)="addRow(data)">
                     添加
                   </button>
@@ -399,11 +454,13 @@
               <i
                 *ngIf="node.origin.objType === 'cluster'"
                 class="topo-node-icon"
-              >模</i>
+                >模</i
+              >
               <i
                 *ngIf="node.origin.objType === 'component'"
                 class="topo-node-icon"
-              >组</i>
+                >组</i
+              >
               <span
                 class="node-title"
                 [class]="node.isMatched ? 'high-light' : ''"
