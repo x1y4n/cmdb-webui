@@ -92,7 +92,7 @@
                     !(item && i == currentModuleName) &&
                     item &&
                     item.editbtn == true &&
-                    userName === 'cmdbadmin'
+                    (userName === 'cmdbadmin' || userName === item.createUser)
                   "
                   (click)="delAtom(item)"
                   class="del"
@@ -148,7 +148,7 @@
                   align-items: center;
                 "
               >
-                <nz-tooltip nzTitle="编辑" *ngIf="userName === 'cmdbadmin'">
+                <nz-tooltip nzTitle="编辑" *ngIf="userName === 'cmdbadmin' || userName === item.createUser ">
                   <img
                     (click)="editModule(obj, item)"
                     class="edit"
@@ -164,7 +164,7 @@
                     src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAATCAYAAACdkl3yAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGGSURBVHgBpZTNVcJAEIBnNrwnJ346iB1ABdIBPxVABzmpeR6MB1/gphUYGgixAqAC6AA6CJED+pQZZwPRXIIJziGZTWa/3flFEOk4YQ0uyjUoIh/vm8Cpb5Il6kdv+LaSlwlFhWHg2xVPq6WOG5oa4t9WsAij50YOIF6J6um1yjLUB/RG23vIKSr7V8kEZqfrRos4hueDUkZlY3EMwfmgiV1tMvNcoTE9Bct1I4H1xc3xKVgukBbfrjoxTImbj2GDANeS/nlh0A+M+FkZxsJQipMaKgxKYMT7ATN56fIoDOq4OxOgPCOCrpS2lcBKvwbb1mlAaAZ2fa3wcxV/0H3AWmFHYvYat0V3GD2J0k5vJMYHhfCiW+dwKlu0219i2ZiglEMcr5Rg9g22LYU8lX6SbFGfGTaoYExES8ncxL+p1NP2f8dI2oQUdTWEGdvi3uzoaisfiL4Os0ZGRXBdX9KOPERo9EaRxcRrRGXlAgV3slntm0mt6CEmrTIWVWdpzooc+I9kTYJvRzS0UEaK6LcAAAAASUVORK5CYII="
                   />
                 </nz-tooltip>
-                <nz-tooltip nzTitle="删除" *ngIf="userName === 'cmdbadmin'">
+                <nz-tooltip nzTitle="删除" *ngIf="userName === 'cmdbadmin' || userName === item.createUser ">
                   <img
                     (click)="deleteModule(obj)"
                     class="del"
