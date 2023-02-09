@@ -1,94 +1,52 @@
 <div class="page-content-wrapper" style="margin-top: 30px">
-  <div
-    class="module-main p-height"
-    [style.height.px]="pageHeight + 27"
-    style="margin-left: 235px; overflow: hidden"
-  >
+  <div class="module-main p-height" [style.height.px]="pageHeight + 27" style="margin-left: 235px; overflow: hidden">
     <div class="topo-container">
       <div class="topo-aside">
-        <nz-select
-          ngSize="small"
-          class="hostserver-slider-select"
-          nzShowSearch
-          [(ngModel)]="maintainGroupID"
-          (ngModelChange)="maintainGroupChange()"
-        >
-          <nz-option
-            *ngFor="let group of maintaingrouplist"
-            [nzValue]="group.maintainGroupID"
-            [nzLabel]="group.groupName"
-            [nzCustomContent]="true"
-          >
-            <nz-tooltip
-              [nzTitle]="group.groupName"
-              [nzOverlayClassName]="'sourceSelectTitip'"
-            >
+        <nz-select ngSize="small" class="hostserver-slider-select" nzShowSearch [(ngModel)]="maintainGroupID"
+          (ngModelChange)="maintainGroupChange()">
+          <nz-option *ngFor="let group of maintaingrouplist" [nzValue]="group.maintainGroupID"
+            [nzLabel]="group.groupName" [nzCustomContent]="true">
+            <nz-tooltip [nzTitle]="group.groupName" [nzOverlayClassName]="'sourceSelectTitip'">
               <span nz-tooltip>{{ group.groupName }}</span>
             </nz-tooltip>
           </nz-option>
         </nz-select>
         <nz-input-group style="margin: 16px 0" [nzSuffix]="suffixIcon">
-          <input
-            type="text"
-            nz-input
-            placeholder="请输入关键字查询"
-            [(ngModel)]="keyword"
-          />
+          <input type="text" nz-input placeholder="请输入关键字查询" [(ngModel)]="keyword" />
         </nz-input-group>
         <ng-template #suffixIcon>
           <i class="anticon anticon-search"></i>
         </ng-template>
         <div class="tree-content">
-          <nz-tree
-            [(ngModel)]="nodes"
-            [nzAsyncData]="treeLoading"
-            [nzSearchValue]="keyword"
-            [nzDefaultExpandedKeys]="expandKeys"
-            [nzDefaultCheckedKeys]="checkedKeys"
-            [nzDefaultExpandAll]="false"
-            (nzClick)="handleClick($event)"
-            (nzOnSearchNode)="onSearchNode('search', $event)"
-          >
+          <nz-tree [(ngModel)]="nodes" [nzAsyncData]="treeLoading" [nzSearchValue]="keyword"
+            [nzDefaultExpandedKeys]="expandKeys" [nzDefaultCheckedKeys]="checkedKeys" [nzDefaultExpandAll]="false"
+            (nzClick)="handleClick($event)" (nzOnSearchNode)="onSearchNode('search', $event)">
             <ng-template #nzTreeTemplate let-node>
-              <span
-                [class]="
+              <span [class]="
                   node.isSelected ? 'custom-node highlight-sel' : 'custom-node'
-                "
-                (mouseover)="showAddButton(true, node)"
-                (mouseleave)="showAddButton(false, node)"
-              >
-                <i
-                  *ngIf="node.origin.objType === 'cluster'"
-                  class="topo-node-icon"
-                  >模</i
-                >
-                <i
-                  *ngIf="node.origin.objType === 'component'"
-                  class="topo-node-icon"
-                  >组</i
-                >
-                <span
-                  [class]="
+                " (mouseover)="showAddButton(true, node)" (mouseleave)="showAddButton(false, node)">
+                <i *ngIf="node.origin.objType === 'cluster'" class="topo-node-icon">模</i>
+                <i *ngIf="node.origin.objType === 'component'" class="topo-node-icon">组</i>
+                <span [class]="
                     node.isMatched ? 'node-title high-light' : 'node-title'
-                  "
-                  [title]="node.origin.title"
-                >
+                  " [title]="node.origin.title">
                   {{ node.origin.title }}
                 </span>
                 <span class="host-num">{{ node.origin.number }}</span>
                 <span class="node-button">
-                  <button
-                    nz-button
-                    nzType="primary"
-                    nzSize="small"
-                    *ngIf="
+                  <button nz-button nzType="primary" nzSize="small" *ngIf="
                       node.isShow &&
                       node.origin.objType !== 'component' &&
                       node.origin.id
-                    "
-                    (click)="addNode(node); $event.stopPropagation()"
-                  >
+                    " (click)="addNode(node); $event.stopPropagation()">
                     新建
+                  </button>
+                  <button nz-button nzType="primary" nzSize="small" *ngIf="
+                    node.isShow &&
+                    node.origin.objType !== 'component' &&
+                    node.origin.id
+                  " (click)="copyNode(node); $event.stopPropagation()">
+                    复制
                   </button>
                 </span>
               </span>
@@ -99,34 +57,21 @@
       <div class="topo-content">
         <nz-tabset [(nzSelectedIndex)]="nzSelectedIndex">
           <nz-tab nzTitle="主机列表">
-            <host-list
-              [maintainGroupID]="maintainGroupID"
-              [maintaingrouplist]="maintaingrouplist"
-              [nodeInfo]="nodeInfo"
-              [unDispatchList]="unDispatchList"
-              [dispatchBizList]="dispatchBizList"
-              (getTopo)="getBusinessTopoBySystemID()"
-            ></host-list>
+            <host-list [maintainGroupID]="maintainGroupID" [maintaingrouplist]="maintaingrouplist" [nodeInfo]="nodeInfo"
+              [unDispatchList]="unDispatchList" [dispatchBizList]="dispatchBizList"
+              (getTopo)="getBusinessTopoBySystemID()"></host-list>
           </nz-tab>
           <nz-tab nzTitle="节点详情">
-            <node-detail
-              [nodeInfo]="nodeInfo"
-              (getTopo)="getBusinessTopoBySystemID($event)"
-              (editNode)="editNode($event)"
-            ></node-detail>
+            <node-detail [nodeInfo]="nodeInfo" (getTopo)="getBusinessTopoBySystemID($event)"
+              (editNode)="editNode($event)"></node-detail>
           </nz-tab>
           <nz-tab nzTitle="组件实例">
-            <component-instance
-              [nodeInfo]="nodeInfo"
-              (nzSelectedIndexEvent)="nzSelectedIndexChange($event)"
-            ></component-instance>
+            <component-instance [nodeInfo]="nodeInfo" (nzSelectedIndexEvent)="nzSelectedIndexChange($event)">
+            </component-instance>
           </nz-tab>
           <nz-tab nzTitle="发现规则">
-            <autofind-rule
-              [maintainGroupID]="maintainGroupID"
-              [nodeInfo]="nodeInfo"
-              [dispatchBizList]="dispatchBizList"
-            ></autofind-rule>
+            <autofind-rule [maintainGroupID]="maintainGroupID" [nodeInfo]="nodeInfo"
+              [dispatchBizList]="dispatchBizList"></autofind-rule>
           </nz-tab>
         </nz-tabset>
       </div>
@@ -134,38 +79,27 @@
   </div>
   <!-- 新建模块 -->
   <ng-container>
-    <div
-      id="newModel"
-      style="
+    <div id="newModel" style="
         font-size: 15px;
         color: gray;
         line-height: 30px;
         display: none;
         padding: 10px;
-      "
-    >
-      <form
-        nz-form
-        [formGroup]="validateForm"
-        (ngSubmit)="submitForm($event, validateForm.value)"
-        style="width: 400px; margin-top: 16px"
-      >
+      ">
+      <form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm($event, validateForm.value)"
+        style="width: 400px; margin-top: 16px">
         <nz-form-item>
           <nz-form-label [nzSpan]="7" nzRequired>名称</nz-form-label>
           <nz-form-control [nzSpan]="12" nzHasFeedback>
             <input nz-input formControlName="name" placeholder="请输入名称" />
-            <nz-form-explain
-              *ngIf="
+            <nz-form-explain *ngIf="
                 validateForm.get('name').hasError('expty') ||
                 validateForm.get('name').hasError('maxLength')
-              "
-            >
+              ">
               <ng-container *ngIf="validateForm.get('name').hasError('expty')">
                 请输入任务名称
               </ng-container>
-              <ng-container
-                *ngIf="validateForm.get('name').hasError('maxLength')"
-              >
+              <ng-container *ngIf="validateForm.get('name').hasError('maxLength')">
                 长度在1 到 256个字符
               </ng-container>
             </nz-form-explain>
@@ -174,56 +108,29 @@
         <nz-form-item>
           <nz-form-label [nzSpan]="7">类型</nz-form-label>
           <nz-form-control [nzSpan]="12" nzHasFeedback>
-            <nz-select
-              *ngIf="
+            <nz-select *ngIf="
                 (currentAddNode.objType === 'biz' && !isEdit) ||
                 (nodeInfo.objType === 'cluster' && isEdit)
-              "
-              style="width: 100%"
-              formControlName="type"
-              nzPlaceHolder="请选择类型"
-            >
-              <nz-option
-                *ngFor="let option of clusterList"
-                [nzLabel]="option"
-                [nzValue]="option"
-              ></nz-option>
+              " style="width: 100%" formControlName="type" nzPlaceHolder="请选择类型">
+              <nz-option *ngFor="let option of clusterList" [nzLabel]="option" [nzValue]="option"></nz-option>
             </nz-select>
-            <nz-select
-              *ngIf="
+            <nz-select *ngIf="
                 (currentAddNode.objType === 'cluster' && !isEdit) ||
                 (nodeInfo.objType === 'component' && isEdit)
-              "
-              style="width: 100%"
-              formControlName="type"
-              nzPlaceHolder="请选择类型"
-            >
-              <nz-option
-                *ngFor="let option of componentList"
-                [nzLabel]="option"
-                [nzValue]="option"
-              ></nz-option>
+              " style="width: 100%" formControlName="type" nzPlaceHolder="请选择类型">
+              <nz-option *ngFor="let option of componentList" [nzLabel]="option" [nzValue]="option"></nz-option>
             </nz-select>
-            <nz-form-explain
-              *ngIf="
+            <nz-form-explain *ngIf="
                 validateForm.get('type').dirty &&
                 validateForm.get('type').hasError('required')
-              "
-              >请选择类型</nz-form-explain
-            >
+              ">请选择类型</nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="7">描述</nz-form-label>
           <nz-form-control [nzSpan]="12" nzHasFeedback>
-            <input
-              nz-input
-              formControlName="description"
-              placeholder="请输入描述"
-            />
-            <nz-form-explain
-              *ngIf="validateForm.get('description').hasError('maxLength')"
-            >
+            <input nz-input formControlName="description" placeholder="请输入描述" />
+            <nz-form-explain *ngIf="validateForm.get('description').hasError('maxLength')">
               <ng-container> 长度在1 到 256个字符 </ng-container>
             </nz-form-explain>
           </nz-form-control>
@@ -231,12 +138,7 @@
         <nz-form-item>
           <nz-form-control [nzOffset]="7" [nzSpan]="12">
             <button nz-button (click)="resetForm($event)">取消</button>
-            <button
-              nz-button
-              nzType="primary"
-              [disabled]="!validateForm.valid"
-              (click)="submitForm($event)"
-            >
+            <button nz-button nzType="primary" [disabled]="!validateForm.valid" (click)="submitForm($event)">
               确认
             </button>
           </nz-form-control>

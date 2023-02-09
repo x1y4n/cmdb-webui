@@ -324,6 +324,29 @@ export class HostserverMainComponent implements OnInit {
     });
     this.showLayer();
   }
+  /**
+   * 复制节点
+   * @param node
+   */
+  copyNode(node: any) {
+    console.log("node",node)
+    let url = `businessTopo/copyCluster.do`;
+    let params = {
+      bizId: this.maintainGroupID,
+      clusterId: node.origin.id
+    }
+    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        toastr["success"]("复制成功");
+        this.resetForms();
+        this.getBusinessTopoBySystemID();
+      } else {
+        toastr["error"](data.message);
+      }
+    });
+  }
+
   // 编辑节点
   editNode(nodeInfo: any) {
     this.isEdit = true;

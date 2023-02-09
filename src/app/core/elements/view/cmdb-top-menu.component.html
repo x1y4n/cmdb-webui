@@ -165,8 +165,12 @@
   <ng-template #modalContent>
     <nz-tabset [nzType]="'card'" [(nzSelectedIndex)]="selectModalType">
       <nz-tab nzTitle="待认领机器">
+        <nz-input-group style="margin-bottom: 12px; width: 240px" [nzSuffix]="suffixIcon">
+          <input type="text" nz-input placeholder="请输入关键字查询" [(ngModel)]="keyword" (ngModelChange)="searchInput()"/>
+        </nz-input-group>
+        
         <nz-table #nzTable nzShowSizeChanger [nzTotal]="total" [nzFrontPagination]="false" [nzData]="displayData"
-          [nzLoading]="loadingData" [(nzPageIndex)]="_pageIndex" [(nzPageSize)]="_pagesize" [nzScroll]="{ y: '350px' }"
+          [nzLoading]="loadingData" [(nzPageIndex)]="_pageIndex" [(nzPageSize)]="_pagesize" [nzScroll]="{ y: '385px' }"
           (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="currentPageDataChange()"
           (nzPageSizeChange)="refreshStatus()">
           <thead (nzSortChange)="sort($event)" nzSingleSort>
@@ -216,8 +220,11 @@
         </nz-table>
       </nz-tab>
       <nz-tab nzTitle="移交待确认">
+        <nz-input-group style="margin-bottom: 12px; width: 240px" [nzSuffix]="suffixIcon">
+          <input type="text" nz-input placeholder="请输入关键字查询" [(ngModel)]="keyword1" (ngModelChange)="searchInput1()"/>
+        </nz-input-group>
         <nz-table #nzTable1 nzShowSizeChanger  [nzTotal]="total1" [nzFrontPagination]="false" [nzData]="transferedListData"
-        [nzLoading]="transferedLoading" [(nzPageIndex)]="transferedPageIndex" [(nzPageSize)]="transferedPagesize" [nzScroll]="{ y: '350px' }"
+        [nzLoading]="transferedLoading" [(nzPageIndex)]="transferedPageIndex" [(nzPageSize)]="transferedPagesize" [nzScroll]="{ y: '385px' }"
         (nzCurrentPageDataChange)="currentPageDataChange1($event)"  (nzPageIndexChange)="currentPageDataChange1()"
         (nzPageSizeChange)="refreshStatus()">
         <thead (nzSortChange)="sortConfirm($event)" nzSingleSort>

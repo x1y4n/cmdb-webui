@@ -146,16 +146,16 @@ export class CmdbTopMenuComponent implements OnInit {
     private CmdbService: CmdbService,
     private route: ActivatedRoute,
     private renderer: Renderer
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.init()
     // 获取url参数 todoFlag  tab 判断是否需要打开移交待确认弹框
-    let hashObj = new cookie().getCookieValue('hashObj') 
+    let hashObj = new cookie().getCookieValue('hashObj')
     hashObj = hashObj ? JSON.parse(hashObj) : ''
-    if(hashObj && hashObj['todoFlag']) {
+    if (hashObj && hashObj['todoFlag']) {
       // 跳转至移交待确认tab页
-      if(hashObj['tab'] === "confirmTransfer") this.selectModalType = 1
+      if (hashObj['tab'] === "confirmTransfer") this.selectModalType = 1
       // 自动弹出小铃铛弹框
       this.showModal()
       // 阻止路由跳转再次弹出小铃铛弹框
@@ -169,12 +169,12 @@ export class CmdbTopMenuComponent implements OnInit {
       this.keywords = item.keywords || "";
       this.moduletype = item.moduletype || "全部分类";
     });
-    if(localStorage.getItem('allmodule')){
+    if (localStorage.getItem('allmodule')) {
       this.moduletypelist = JSON.parse(localStorage.getItem('allmodule'))
-    }else{
+    } else {
       this.getAllModule();
     }
-    
+
     this.getTable();
     this.transferNotConfirm()
     // this.getPcTable()
@@ -238,7 +238,7 @@ export class CmdbTopMenuComponent implements OnInit {
   // 获取hash值参数
   getHashParameters() {
     let hashValue = (window.location.hash || '').split('?')[1]
-    if(hashValue) {
+    if (hashValue) {
       var arr = hashValue.split('&')
       var params = {}
       for (var i = 0; i < arr.length; i++) {
@@ -296,7 +296,7 @@ export class CmdbTopMenuComponent implements OnInit {
               item.moduleName != "云集群"
             );
           });
-          localStorage.setItem('allmodule', JSON.stringify(this.moduletypelist))
+        localStorage.setItem('allmodule', JSON.stringify(this.moduletypelist))
       } else {
         that.moduletypelist = [{ moduleName: "全部分类" }];
       }
@@ -334,7 +334,7 @@ export class CmdbTopMenuComponent implements OnInit {
       this.filtersOfStatus = []
       if (data["code"] == "000000") {
         data.data.hosts.forEach((item: any) => {
-          if(this.filtersOfStatus.findIndex(ele => {return ele.value === item.committer}) === -1) {
+          if (this.filtersOfStatus.findIndex(ele => { return ele.value === item.committer }) === -1) {
             this.filtersOfStatus.push({
               text: `${item.committer}移交`,
               value: item.committer,
@@ -352,9 +352,9 @@ export class CmdbTopMenuComponent implements OnInit {
       this.transferedLoading = false
       if (data["code"] == "000000") {
         data.data.hosts.forEach((item: Object) => {
-           item['名称'] = item['hostName']
+          item['名称'] = item['hostName']
         })
-        if(this.statusSelect.length === 0){
+        if (this.statusSelect.length === 0) {
           this.transferedListDataAll = data.data.hosts
         } else {
           this.transferedListDataAll = data.data.hosts.filter((item: any) => {
@@ -371,7 +371,7 @@ export class CmdbTopMenuComponent implements OnInit {
   }
   changeDrownStatus() {
     this.filterDropdownVisible = !this.filterDropdownVisible
-    if(!this.filterDropdownVisible) this.transferNotConfirm()
+    if (!this.filterDropdownVisible) this.transferNotConfirm()
   }
   filterChange(select: Array<any>, searchAddress: any) {
     this.filterDropdownVisible = false
@@ -409,7 +409,7 @@ export class CmdbTopMenuComponent implements OnInit {
 
     this.transferedAllChecked = allChecked;
     this.transferedIndeterminate = (!allChecked) && (!allUnChecked) || (!allChecked) && hasChecked
-   
+
     // 获取选中的主机/服务器信息
     this.selectedTransferedDatas[this.transferedPageIndex - 1] = []
     this.transferedListData.forEach(data => {
@@ -477,7 +477,7 @@ export class CmdbTopMenuComponent implements OnInit {
   //host点击认领
   setMaintainGroupHost(index: number) {
     let final: any = [];
-    if(index === 1 || index === 2) {
+    if (index === 1 || index === 2) {
       this.listOfDisplayData.forEach((item: any) => {
         if (item.checked) {
           final.push(item);
@@ -537,7 +537,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }
     this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
       if (data["code"] == "000000") {
-        if(confirm) {
+        if (confirm) {
           swal("认领成功", "", "success");
           this.selMainID = ''
           this.isResetVisible1 = false
@@ -717,7 +717,7 @@ export class CmdbTopMenuComponent implements OnInit {
     for (let tempi in this.currentList) {
       if (
         JSON.stringify(this.currentList[tempi].options) ==
-          JSON.stringify(values) &&
+        JSON.stringify(values) &&
         tempi != index
       ) {
         toastr["error"]("模型重复", "消息订阅：");
@@ -957,14 +957,14 @@ export class CmdbTopMenuComponent implements OnInit {
     for (let datas of this.selectedList) {
       ids.push(datas.moduleInstanceID);
     }
-    if (index == 1 && this.selectModalType === 0 ) {
+    if (index == 1 && this.selectModalType === 0) {
       // 待认领机器认领
       this.saveGroup();
-    } else if(index == 2){
+    } else if (index == 2) {
       // 移交
       let receiverObj = this.allPersonList.find((person: Object) => {
         return person['ID'] === this.selectedPerson
-      }) || {Name: ''}
+      }) || { Name: '' }
       let receiver = {
         id: receiverObj.ID,
         gonghao: receiverObj.Name.split('|')[1],
@@ -1014,7 +1014,7 @@ export class CmdbTopMenuComponent implements OnInit {
           swal("获取支持人员失败", data.message, "error");
         }
       });
-    } else if (index == 1 && this.selectModalType === 1 ) {
+    } else if (index == 1 && this.selectModalType === 1) {
       // 移交待确认机器移交
       if (type && type == 'syncToBkCmdb') {
         this.handleTransferHost(true, 'syncToBkCmdb')
@@ -1046,18 +1046,42 @@ export class CmdbTopMenuComponent implements OnInit {
     this.maintainKey = "";
   }
 
-  // 认领移交部分
+  keyword: string = '';
+  keywordList: any[] = []
+  searchInput() {
+    console.log("listOfDisplayData",this.listOfDisplayData)
+    this._pageIndex = 1
+    this.keywordList = this.listOfDisplayData.filter((data: any) => {
+      return data["ip"].includes(this.keyword);
+    });
+  }
+
+  // 待认领机器
   currentPageDataChange($event: Array<any>): void {
-    // this.displayData = $event;
-    this.displayData = this.listOfDisplayData.slice(this._pagesize * (this._pageIndex - 1), this._pagesize * this._pageIndex)
+    let tempList: any[] = []
+    tempList = this.keyword ? this.keywordList : this.listOfDisplayData
+    this.displayData = tempList.slice(this._pagesize * (this._pageIndex - 1), this._pagesize * this._pageIndex)
+    this.total = tempList.length
     this.refreshStatus()
   }
-   // 认领移交部分
+
+  keyword1: string = '';
+  keywordList1: any[] = []
+  searchInput1() {
+    this.transferedPageIndex = 1
+    this.keywordList1 = this.transferedListDataAll.filter((data: any) => {
+      return data["ip"].includes(this.keyword1);
+    });
+  }
+  // 移交待确认
   currentPageDataChange1($event: Array<any>): void {
-    // this.displayData = $event;
-    this.transferedListData = this.transferedListDataAll.slice(this.transferedPagesize * (this.transferedPageIndex - 1), this.transferedPagesize * this.transferedPageIndex)
+    let tempList1: any[] = []
+    tempList1 = this.keyword1 ? this.keywordList1 : this.transferedListDataAll
+    this.transferedListData = tempList1.slice(this.transferedPagesize * (this.transferedPageIndex - 1), this.transferedPagesize * this.transferedPageIndex)
+    this.total1 = tempList1.length
     this.transferedRefreshStatus()
   }
+
   refreshStatus(): void {
     if (this.listOfDisplayData.length === 0) {
       this._allChecked = false;
@@ -1095,8 +1119,8 @@ export class CmdbTopMenuComponent implements OnInit {
               ? 1
               : -1
             : b[that.sortName] > a[that.sortName]
-            ? 1
-            : -1
+              ? 1
+              : -1
         );
         that.listOfDisplayData = tempsortlist;
         that.loadingData = false;
@@ -1120,15 +1144,15 @@ export class CmdbTopMenuComponent implements OnInit {
     const that = this;
     setTimeout(() => {
       let dataList = that.transferedListDataAll
-      if(!that.sortConfirmValue) return that.transferedListData = dataList.slice(that.transferedPagesize * (that.transferedPageIndex - 1), that.transferedPagesize * that.transferedPageIndex)
+      if (!that.sortConfirmValue) return that.transferedListData = dataList.slice(that.transferedPagesize * (that.transferedPageIndex - 1), that.transferedPagesize * that.transferedPageIndex)
       dataList.sort((a: any, b: any) =>
         that.sortConfirmValue === "ascend"
           ? a[that.sortConfirmName] > b[that.sortConfirmName]
             ? 1
             : -1
           : b[that.sortConfirmName] > a[that.sortConfirmName]
-          ? 1
-          : -1
+            ? 1
+            : -1
       );
       that.transferedListData = dataList.slice(that.transferedPagesize * (that.transferedPageIndex - 1), that.transferedPagesize * that.transferedPageIndex)
     }, 10);
@@ -1181,8 +1205,8 @@ export class CmdbTopMenuComponent implements OnInit {
               ? 1
               : -1
             : b[that.sortName2] > a[that.sortName2]
-            ? 1
-            : -1
+              ? 1
+              : -1
         );
         that.listOfDisplayData2 = tempsortlist;
         that.loadingData2 = false;
