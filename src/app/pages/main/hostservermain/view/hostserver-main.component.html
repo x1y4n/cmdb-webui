@@ -44,6 +44,7 @@
                   <button nz-button nzType="primary" nzSize="small" *ngIf="
                     node.isShow &&
                     node.origin.objType !== 'component' &&
+                    node.origin.objType !== 'biz' &&
                     node.origin.id
                   " (click)="copyNode(node); $event.stopPropagation()">
                     复制

@@ -3,6 +3,7 @@ var config = {
   webSocketServer: "ws://192.168.1.245/webserver/",
   topoUrl: "http://192.168.1.245/cmdb-topo/#/",
 
+  webServer: "http://localhost/webserver/",
   // webServer: 'http://10.240.1.155/webserver/',
   // webSocketServer: 'ws://10.240.1.155/webserver/',
   // topoUrl: 'http://10.240.1.155/cmdb-topo/#/',
