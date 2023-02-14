@@ -326,7 +326,18 @@
           </form>
         </div>
         <div>
-          <p class="base-info-title">特征信息</p>
+          <!-- <p class="base-info-title">特征信息</p> -->
+          <div class="tzinfo-title">
+            <span></span>
+            特征信息
+            <nz-tooltip nzTitle="各项之间是&&的关系。">
+              <i
+                style="margin-left: 8px; color: #000"
+                nz-tooltip
+                class="anticon anticon-question-circle-o"
+              ></i>
+            </nz-tooltip>
+          </div>
           <nz-table
             #editRowTable
             [nzShowPagination]="false"
@@ -347,7 +358,20 @@
               <tr *ngFor="let data of editRowTable.data; let index = index">
                 <td style="text-align: left">
                   <span *ngIf="index == 0">
-                    <i class="icon-required">*</i>{{ data.characteristicKey }}
+                    <!-- <i class="icon-required">*</i>{{ data.characteristicKey }} -->
+                    <div *ngIf="data.characteristicKey == '进程名称'">
+                      <span style="color: red; margin-right: 4px">*</span>
+                      {{ data.characteristicKey }}
+                      <nz-tooltip
+                        nzTitle="java/python类的组件，进程名称统一写java/python，可执行文件写具体的程序名"
+                      >
+                        <i
+                          style="margin-left: 8px; color: #000"
+                          nz-tooltip
+                          class="anticon anticon-question-circle-o"
+                        ></i>
+                      </nz-tooltip>
+                    </div>
                   </span>
                   <nz-select
                     *ngIf="index != 0"

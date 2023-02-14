@@ -119,8 +119,12 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     let url = "processTemplateCatalog/getList.do";
     this.CmdbService.postDataByFullUrl(url, {}, "application/json").subscribe(
       (data) => {
+        console.log("data",data)
         if (data["code"] == "000000") {
-          let list = data.data.map((res: any) => {
+          let tempList = data.data.filter((item: any) => {
+              return item.processTemplateList != null
+          })
+          let list = tempList.map((res: any) => {
             let params = {
               label: res.name,
               value: res.id,
