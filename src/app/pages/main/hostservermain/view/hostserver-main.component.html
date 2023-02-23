@@ -37,6 +37,14 @@
                   <button nz-button nzType="primary" nzSize="small" *ngIf="
                       node.isShow &&
                       node.origin.objType !== 'component' &&
+                      node.origin.objType !== 'cluster' &&
+                      node.origin.id
+                    " (click)="syncTopo(node); $event.stopPropagation()">
+                    同步
+                  </button>
+                  <button nz-button nzType="primary" nzSize="small" *ngIf="
+                      node.isShow &&
+                      node.origin.objType !== 'component' &&
                       node.origin.id
                     " (click)="addNode(node); $event.stopPropagation()">
                     新建
@@ -80,7 +88,23 @@
   </div>
   <!-- 新建模块 -->
   <ng-container>
-    <div id="newModel" style="
+      <div id="newModel1" style="
+          font-size: 15px;
+          color: gray;
+          line-height: 30px;
+          display: none;
+          padding: 10px;
+        ">
+        <ul>注意：
+          <li>仅支持维护组管理员进行同步操作</li>
+          <li>仅支持在休市时间进行同步</li>
+          <li>同步的维护组必须有业务简称</li>
+          <li>业务简称需与蓝鲸业务的业务简称对应</li>
+          <li>蓝鲸业务下不能有自定义的集群模块</li>
+          <li>主机的差异不会同步</li>
+        </ul>  
+      </div>
+      <div id="newModel" style="
         font-size: 15px;
         color: gray;
         line-height: 30px;

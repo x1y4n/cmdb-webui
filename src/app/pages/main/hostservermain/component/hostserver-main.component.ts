@@ -295,6 +295,48 @@ export class HostserverMainComponent implements OnInit {
   handleClick(event: NzFormatEmitEvent): void {
     this.nodeInfo = event.node.origin;
   }
+
+  /**
+   * 同步
+   * @param node
+   */
+  syncTopo(node: any) {
+    const that = this;
+    this.layerIndex = layer.open({
+      type: 1,
+      title: [
+        "同步业务拓扑至蓝鲸",
+        "text-align: left;font-size: 18px;font-weight: 600",
+      ],
+      content: $(`#newModel1`),
+      btn: ['确定', '取消'],
+      area: ["600px", "400px"],
+      shade: 0,
+      maxmin: false,
+      moveOut: true,
+      offset: "auto",
+      zIndex: layer.zIndex,
+      yes: function(layero: any) {
+        let url = `businessTopo/bizTopoSyncToBk.do`;
+        let params = {
+          bizId: that.maintainGroupID
+        }
+        that.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data: any) => {
+          if (data.code == "000000") {
+            toastr["success"](data.message);
+            layer.close(layer.index);
+          } else {
+            toastr["error"](data.message);
+            layer.close(layer.index);
+          }
+        });
+      },
+      btn2: function(layero: any) {
+        layer.close(this.wait);
+      }
+    })
+  }
+
   /**
    * 新建节点
    * @param node
