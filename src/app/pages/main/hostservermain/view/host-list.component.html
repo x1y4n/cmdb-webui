@@ -114,6 +114,7 @@
             名称
           </th>
           <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">ip</th>
+          <th nzWidth="150px">所属拓扑</th>
           <th
             *ngFor="let column of hostAttrData"
             nzShowSort
@@ -332,6 +333,9 @@
           </td>
           <td nzWidth="150px" nzLeft="210px">
             <span [title]="data['ip']">{{ data["ip"] }}</span>
+          </td>
+          <td nzWidth="150px" nzLeft="210px">
+            <span [title]="data['所属拓扑']">{{ data["所属拓扑"] }}</span>
           </td>
           <td
             *ngFor="let column of hostAttrData"
