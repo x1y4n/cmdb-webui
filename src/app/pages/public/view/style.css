@@ -303,3 +303,34 @@ summary {
     padding: 0 24px;
     height:32px;
 }
+.header-content{
+    padding: 4px 16px;
+background: #fff;
+margin-bottom: 16px;
+}
+.header-detail{
+    width: 100%;
+    color: #999;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+}
+.header-detail > .link{
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* 超过容器宽度，自动出现省略号*/
+.ellipsis {
+    display: flex;
+      width: 100%;
+      max-height: 20px;
+      overflow: hidden;
+      transition: all 0.5s ease;
+}
+.show-all {
+    max-height: 100%;
+    transition: all 1s ease;
+  }
+  .icon{
+    color: #3a88ff;
+  }

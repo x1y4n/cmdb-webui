@@ -1,4 +1,10 @@
-import { Component, OnInit, Injectable } from "@angular/core";
+import {
+  ViewChild,
+  ElementRef,
+  Component,
+  OnInit,
+  Injectable,
+} from "@angular/core";
 import { CmdbService } from "../../../core/service/cmdb-service.service";
 import { Observable } from "rxjs/Observable";
 import { Router, ActivatedRoute } from "@angular/router";
@@ -11,6 +17,8 @@ declare var $: any;
 declare var swal: any;
 declare var layer: any;
 declare var config: any;
+declare var cookie: any;
+
 
 @Component({
   selector: "public",
@@ -19,6 +27,9 @@ declare var config: any;
 })
 @Injectable()
 export class PublicComponent implements OnInit {
+  @ViewChild("navigationElement") navigationElement: ElementRef;
+  showExpansionBtn: boolean = false;
+  showExpansion: boolean = false;
   pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50];
   //页面的高度自适应
   pageHeight: number;
@@ -27,7 +38,7 @@ export class PublicComponent implements OnInit {
   exlName: string;
   // 查询关键字
   keyword: string = "";
-  moduleName: string = "";
+  moduleName: string = ""; //当前tab
   showbackbtn: boolean = true;
   // 结果
   result: Array<any> = [];
@@ -86,7 +97,6 @@ export class PublicComponent implements OnInit {
         this.tabHeight = document.documentElement.clientHeight - 145;
 
         this.globalSearch = document.body.offsetWidth - 270;
-        // console.log(this.pageHeight);
       });
     toastr.options = {
       closeButton: true,
@@ -331,11 +341,15 @@ export class PublicComponent implements OnInit {
     this.dataSet.forEach((data: any) => (data.checked = value));
     this.refreshStatus();
   }
-
+  onResize() {
+    const navigationElement = this.navigationElement.nativeElement;
+    this.showExpansionBtn =
+      navigationElement.clientHeight < navigationElement.scrollHeight;
+  }
   showLayer(row: any) {
     var that = this;
     let temp = {
-      title: that.insAttrData["名称"],
+      title: that.insAttrData["名称"]+'详情页',
       Id: row.ID,
       newModInsFlag: 1,
       ip: that.moduleName == "主机" ? row.IP : "",
@@ -345,10 +359,14 @@ export class PublicComponent implements OnInit {
       insAttrData: that.insAttrData,
       InsRela: that.InsRela,
       timelineData: that.timelineData,
-      isFade: true,
+      // isFade: true,
       isLoadingFinish: false,
+      MaintainGroupID:row.MaintainGroupID,
+      所属维护组: row["所属维护组"],
+      维护组管理员: row["维护组管理员"],
+      维护组成员: row["维护组成员"],
     };
-    if (this.muduleName === "主机") temp.title = row.IP;
+    if (this.muduleName === "主机") temp.title = row.IP+'详情页';
     var mlength = that.modalList.length;
     that.ids.push(row.ID);
     that.modalList.push(temp);
@@ -367,6 +385,7 @@ export class PublicComponent implements OnInit {
         content: $(`#${row.ID}`),
         zIndex: layer.zIndex,
         success: function (layero: any) {
+          if (this.muduleName === "主机") that.onResize();
           layer.setTop(layero);
           layer.close(that.wait);
         },
@@ -419,7 +438,6 @@ export class PublicComponent implements OnInit {
   feedbackinsid: any = "";
   moduleInstanceName: string = "";
   errorFeedBack(ip: any, insid: any, moduleInstanceName: any) {
-    console.log(this.moduleInstanceName);
     this.attributeValueIncorrect = false;
     this.relationshipIncorrect = false;
     this.remarks = "";
@@ -591,6 +609,11 @@ export class PublicComponent implements OnInit {
         return [];
     }
   }
+  selectChange(nzSelectedIndex: any) {
+    this.dataSet = [];
+    this.attrList2 = [];
+    this.chooseModule(nzSelectedIndex.tab._title);
+  }
   // 全局搜索查询
   queryES(muduleName?: string) {
     let fromn = this.pageSize * (this.selectPage - 1);
@@ -630,7 +653,7 @@ export class PublicComponent implements OnInit {
           if (this.moduleNumber.length == 0) {
             this.shownodata = true;
           }
-          if (this.moduleNumber.length == 1) {
+          if (this.moduleNumber.length > 0) {
             this.showbackbtn = false;
             this.moduleName = this.moduleNumber[0].moduleName;
             this.loadingData = true;
@@ -899,9 +922,10 @@ export class PublicComponent implements OnInit {
   }
 
   //动态时间轴
-  fadeShow(modal: any) {
-    modal.isFade = !modal.isFade;
-  }
+  // fadeShow(modal: any) {
+  //   console.log(modal)
+  //   modal.isFade = !modal.isFade;
+  // }
 
   //所选择的维护圈
   selMainID: string = "";
@@ -961,7 +985,6 @@ export class PublicComponent implements OnInit {
             var fit = item.content
               .substring(item.content.indexOf(" "), item.content.indexOf("关"))
               .trim();
-            // console.log(fit)
             if (fit == "删除" || fit == "新增" || fit == "新增-待审批") {
               const L = {
                 user: item.content.substring(0, item.content.indexOf(" ")),
@@ -1049,5 +1072,24 @@ export class PublicComponent implements OnInit {
       }
     }
     return res;
+  }
+  // 当前登录用户是否属于维护组管理员或成员
+  toHostserverMain(modal: object) {
+    let username = new cookie().getCookieValue("userName")
+    let trueName = new cookie().getCookieValue("trueName")
+    if (
+      username === "cmdbadmin" ||
+      modal["维护组管理员"].indexOf(trueName) !== -1 ||
+      modal["维护组成员"].indexOf(trueName) !== -1
+    ) {
+      this.router.navigate(["/main/hostserver-main"], {
+        queryParams: { maintainGroupID: modal['MaintainGroupID'] },
+      });
+    } else {
+      toastr["warning"](
+        "您当前没有该维护组的权限，请联系维护组管理员授权~",
+        "提示："
+      );
+    }
   }
 }

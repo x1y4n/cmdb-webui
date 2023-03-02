@@ -54,8 +54,6 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.userName = this.CmdbService.getUserName();
     this.getIsAdmin = this.CmdbService.getIsAdmin();
-    console.log("this.userNAm" + this.userName);
-    console.log(this.getIsAdmin);
     this.pageHeight = document.documentElement.clientHeight - 45;
 
     // 页面监听
@@ -75,16 +73,23 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
         }
       }
       let menu = this.CmdbService.getMenu();
+
       if (menu) {
         this.tabs = menu;
       } else {
         this.tabs = [
           {
-            name: "资源查询",
+            name: "首页",
             // icon:'fa fa-area-chart',
-            link: "resource-main",
+            link: "home",
             show: true,
           },
+          // {
+          //   name: "资源查询",
+          //   // icon:'fa fa-area-chart',
+          //   link: "resource-main",
+          //   show: true,
+          // },
           {
             name: "资源维护",
             // icon:'fa fa-area-chart',

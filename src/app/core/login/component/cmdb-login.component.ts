@@ -165,7 +165,7 @@ export class CmdbLoginComponent implements OnInit {
                             let link = ['/norole'];
                             this.router.navigate(link);
                         }else{
-                            let link = ['/main/resource-main'];
+                            let link = ['/main/home'];
                             this.router.navigate(link);
                         }
                         console.log(data);

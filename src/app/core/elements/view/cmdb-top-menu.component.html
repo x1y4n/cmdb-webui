@@ -1,4 +1,4 @@
-<div style="padding-right:50px;height:62px;overflow: hidden;">
+<div style="padding-right: 50px; height: 62px; overflow: hidden">
   <!-- <div style="float:left">
     <img style="width: 24px;top: 18px;left: 32px;position:  relative;height:  24px;"
       src="../../../../../src/assets/img/lm/more.png" (click)="redirectAll()" />
@@ -7,7 +7,7 @@
     style="float:left;font-family: PingFangSC-Medium;font-size: 16px;color: rgba(0,0,0,0.70);letter-spacing: 0.23px;font-weight: 550;line-height:  62px;margin-left:  50px;">
     当前位置：{{ currentSite }}
   </div> -->
-  <div style="float: left;width: calc(100% - 380px);padding: 15px 0 0 9px;">
+  <!-- <div style="float: left;width: calc(100% - 380px);padding: 15px 0 0 9px;">
     <nz-input-group  [nzAddOnBefore]="addOnBeforeTemplate" [nzAddOnAfter]="suffixIconButton">
       <input type="text" nz-input [(ngModel)]="keywords" placeholder="请输入关键字，回车查询" (keyup.enter)="search()" readonly   
       onfocus="this.removeAttribute('readonly');">
@@ -21,9 +21,16 @@
     <ng-template #suffixIconButton>
       <i class="anticon anticon-search" style="cursor: pointer;" (click)="search()"></i>
     </ng-template>
-  </div>
+  </div> -->
   <ul
-    style="float:right;font-size: 16px;color: rgba(0,0,0,0.60);letter-spacing: 0.23px;line-height:  62px;">
+    style="
+      float: right;
+      font-size: 16px;
+      color: rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.23px;
+      line-height: 62px;
+    "
+  >
     <!-- 消息订阅 -->
     <!-- <li class="dropdown dropdown-extended dropdown-inbox open" id="header_inbox_bar"
       style="float:left;list-style: none;text-decoration: none;margin-right: 25px;margin-top: 2px;">
@@ -31,26 +38,65 @@
         <i style="font-size:22px;color:#79869a;" class="anticon anticon-notification"></i>
       </a>
     </li> -->
-    <li class="dropdown dropdown-extended dropdown-inbox open" id="header_inbox_bar"
-      style="float:left;list-style: none;text-decoration: none;margin-right: 25px;margin-top: 2px;">
-      <a (click)="showModal()" style="text-decoration: none;">
-        <span class="icon-bell" style="font-size:22px;color:#79869a;"></span>
-        <span class="badge badge-default"
-          style="background-color:#3598dc;color:#fff;font-weight:300;position: absolute;top:9px;right:60%;">{{ this.total + this.total1 == 0 ? '': this.total + this.total1}}</span>
+    <li
+      class="dropdown dropdown-extended dropdown-inbox open"
+      id="header_inbox_bar"
+      style="
+        float: left;
+        list-style: none;
+        text-decoration: none;
+        margin-right: 25px;
+        margin-top: 2px;
+      "
+    >
+      <a (click)="showModal()" style="text-decoration: none">
+        <span class="icon-bell" style="font-size: 22px; color: #79869a"></span>
+        <span
+          class="badge badge-default"
+          style="
+            background-color: #3598dc;
+            color: #fff;
+            font-weight: 300;
+            position: absolute;
+            top: 9px;
+            right: 60%;
+          "
+          >{{
+            this.total + this.total1 == 0 ? "" : this.total + this.total1
+          }}</span
+        >
       </a>
     </li>
-    <li (click)="changePass()" style="float:left;list-style: none;margin-right: 15px;">
-      <img title="点击修改密码"
-        style="cursor:pointer;height:40px;width:40px;   -webkit-border-radius: 50%!important;-moz-border-radius: 50%!important;border-radius: 50%!important;"
-        [src]="userImg" alt=""/>
+    <li
+      (click)="changePass()"
+      style="float: left; list-style: none; margin-right: 15px"
+    >
+      <img
+        title="点击修改密码"
+        style="
+          cursor: pointer;
+          height: 40px;
+          width: 40px;
+          -webkit-border-radius: 50% !important;
+          -moz-border-radius: 50% !important;
+          border-radius: 50% !important;
+        "
+        [src]="userImg"
+        alt=""
+      />
     </li>
-    <li style="float:left;list-style: none;">
+    <li style="float: left; list-style: none">
       <span>{{ userName }}</span> |
     </li>
-    <li style="float:left;list-style: none; text-decoration: none;color: #717b84;">
-      <a (click)="checkoutlog()">
-        退出
-      </a>
+    <li
+      style="
+        float: left;
+        list-style: none;
+        text-decoration: none;
+        color: #717b84;
+      "
+    >
+      <a (click)="checkoutlog()"> 退出 </a>
     </li>
   </ul>
   <!-- <div [style.width]="searchBoxWidth" style="float:left;height:62px;line-height:62px;padding-left:40px">
@@ -65,65 +111,171 @@
 </div>
 
 <!--更多待认领模态框-->
-<div class="modal fade" style="height:auto!important;z-index:9999;" id="shareModal" aria-hidden="true"
-  data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-  <div class="modal-dialog" id="modalDialog" role="document" style="height:80%; width:90%; margin:5%;padding:0;">
-    <div class="modal-content" style="height: 100%;">
-      <div *ngIf="showChangeLabelDiv == 1" id="showChangeLabe"
-        style="position:fixed;top:60px;left:550px;width:400px;height:400px;background: #FFFFFF;z-index:10005;box-shadow: 0 5px 15px rgba(0,0,0,.5);">
-        <div class="header" style="color:#ffffff;background-color:#0077D2;height:40px;"></div>
-        <div style="height: 300px;width:98%;overflow-y: hidden;">
-          <p style="margin-top:10px;margin-bottom:10px;font-size: 16px;text-align:  center;">
+<div
+  class="modal fade"
+  style="height: auto !important; z-index: 9999"
+  id="shareModal"
+  aria-hidden="true"
+  data-backdrop="static"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myModalLabel"
+>
+  <div
+    class="modal-dialog"
+    id="modalDialog"
+    role="document"
+    style="height: 80%; width: 90%; margin: 5%; padding: 0"
+  >
+    <div class="modal-content" style="height: 100%">
+      <div
+        *ngIf="showChangeLabelDiv == 1"
+        id="showChangeLabe"
+        style="
+          position: fixed;
+          top: 60px;
+          left: 550px;
+          width: 400px;
+          height: 400px;
+          background: #ffffff;
+          z-index: 10005;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        "
+      >
+        <div
+          class="header"
+          style="color: #ffffff; background-color: #0077d2; height: 40px"
+        ></div>
+        <div style="height: 300px; width: 98%; overflow-y: hidden">
+          <p
+            style="
+              margin-top: 10px;
+              margin-bottom: 10px;
+              font-size: 16px;
+              text-align: center;
+            "
+          >
             请选择维护组：
           </p>
-          <input maxlength="14" [(ngModel)]="maintainKey" type="text" (keyup.enter)="searchMaintainGroup()"
+          <input
+            maxlength="14"
+            [(ngModel)]="maintainKey"
+            type="text"
+            (keyup.enter)="searchMaintainGroup()"
             class="form-control input-circle"
-            style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 80%;margin:0 10% 10px;"
-            placeholder="请输入关键字搜索，回车查询" />
-          <ul style="padding:0px;overflow-y: scroll;width: 95%;margin:  0 auto;height:250px"
-            id="mainM">
+            style="
+              cursor: text;
+              background-color: #ffffff;
+              color: #a2a2a2;
+              width: 80%;
+              margin: 0 10% 10px;
+            "
+            placeholder="请输入关键字搜索，回车查询"
+          />
+          <ul
+            style="
+              padding: 0px;
+              overflow-y: scroll;
+              width: 95%;
+              margin: 0 auto;
+              height: 250px;
+            "
+            id="mainM"
+          >
             <li *ngFor="let groupInfo of searchMGroup">
-              <a href="javascript:;" [ngClass]="{
+              <a
+                href="javascript:;"
+                [ngClass]="{
                   selMainLi: selMainID == groupInfo.maintainGroupID
-                }" (click)="chooseGroup(groupInfo.maintainGroupID)">
+                }"
+                (click)="chooseGroup(groupInfo.maintainGroupID)"
+              >
                 {{ groupInfo.groupName }}
-                <span style="float:right" *ngIf="groupInfo.systemList&&groupInfo.systemList.length !== 0"><i
-                    class="fa fa-angle-right" [class]="
+                <span
+                  style="float: right"
+                  *ngIf="
+                    groupInfo.systemList && groupInfo.systemList.length !== 0
+                  "
+                  ><i
+                    class="fa fa-angle-right"
+                    [class]="
                       selMainID == groupInfo.maintainGroupID
                         ? 'fa fa-angle-down'
                         : 'fa fa-angle-right'
-                    " aria-hidden="true"></i></span>
+                    "
+                    aria-hidden="true"
+                  ></i
+                ></span>
               </a>
-              <ul *ngIf="
-                  groupInfo.systemList&&
+              <ul
+                *ngIf="
+                  groupInfo.systemList &&
                   groupInfo.systemList.length !== 0 &&
                   selMainID == groupInfo.maintainGroupID
-                " style="padding:0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+                "
+                style="
+                  padding: 0px;
+                  overflow-y: auto;
+                  width: 95%;
+                  margin: 0 auto;
+                  margin-right: 0;
+                "
+              >
                 <li *ngFor="let item of groupInfo.systemList">
-                  <a href="javascript:;" [ngClass]="{ selMainLi: appSystemID == item.ID }"
-                    (click)="chooseMaintain(item.ID, groupInfo.maintainGroupID)">{{ item.Name }}</a>
+                  <a
+                    href="javascript:;"
+                    [ngClass]="{ selMainLi: appSystemID == item.ID }"
+                    (click)="chooseMaintain(item.ID, groupInfo.maintainGroupID)"
+                    >{{ item.Name }}</a
+                  >
                 </li>
               </ul>
             </li>
           </ul>
         </div>
-        <div style="height:36px; width:100%;margin-left:180px;margin-top:15px;">
-          <button type="button" class="cancel-btn" data-dismiss="modal" (click)="cancelGroup()">
+        <div
+          style="
+            height: 36px;
+            width: 100%;
+            margin-left: 180px;
+            margin-top: 15px;
+          "
+        >
+          <button
+            type="button"
+            class="cancel-btn"
+            data-dismiss="modal"
+            (click)="cancelGroup()"
+          >
             取消
           </button>
-          <button type="submit" value="Submit" class="new-btn " [disabled]="isSaving" (click)="saveGroup()">
+          <button
+            type="submit"
+            value="Submit"
+            class="new-btn"
+            [disabled]="isSaving"
+            (click)="saveGroup()"
+          >
             保存
           </button>
         </div>
       </div>
-      <div class="modal-header" style="color:#ffffff;background-color:#0077D2; height: 50px;">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+      <div
+        class="modal-header"
+        style="color: #ffffff; background-color: #0077d2; height: 50px"
+      >
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
           <span aria-hidden="true">&times;</span>
         </button>
         <h4 class="modal-title" id="myModalLabel">待认领机器</h4>
       </div>
 
-      <div class="modal-footer" style="margin-top:-15px;">
+      <div class="modal-footer" style="margin-top: -15px">
         <button type="button" class="cancel-btn" data-dismiss="modal">
           取消
         </button>
@@ -135,15 +287,25 @@
 <ng-template #totalTemplate1>共 {{ total1 }} 条</ng-template> -->
 <ng-template #totalTemplate2>共 {{ total2 }} 条</ng-template>
 <!--更多待认领模态框-->
-<nz-modal [nzBodyStyle]="{ padding: 24 }" [(nzVisible)]="isTransferVisible" nzWidth="1300" [nzTitle]="modalTitle"
-  [nzContent]="modalContent" [nzFooter]="modalFooter" (nzOnCancel)="handleTransferCancel()"
-  [nzMaskClosable]="false">
-  <ng-template #modalTitle>
-    通知
-  </ng-template>
+<nz-modal
+  [nzBodyStyle]="{ padding: 24 }"
+  [(nzVisible)]="isTransferVisible"
+  nzWidth="1300"
+  [nzTitle]="modalTitle"
+  [nzContent]="modalContent"
+  [nzFooter]="modalFooter"
+  (nzOnCancel)="handleTransferCancel()"
+  [nzMaskClosable]="false"
+>
+  <ng-template #modalTitle> 通知 </ng-template>
   <ng-template #modalFooter>
     <div *ngIf="selectModalType == 0">
-      <button nz-button nzType="primary" style="float:left" (click)="setMaintainGroupHost(1)">
+      <button
+        nz-button
+        nzType="primary"
+        style="float: left"
+        (click)="setMaintainGroupHost(1)"
+      >
         认领
       </button>
       <button nz-button nzType="primary" (click)="setMaintainGroupHost(2)">
@@ -154,10 +316,20 @@
       </button>
     </div>
     <div *ngIf="selectModalType == 1" style="overflow: auto">
-      <button nz-button nzType="primary" style="float:left" (click)="setMaintainGroupHost(3)">
+      <button
+        nz-button
+        nzType="primary"
+        style="float: left"
+        (click)="setMaintainGroupHost(3)"
+      >
         认领
       </button>
-      <button nz-button nzType="default" style="float:left" (click)="setMaintainGroupHost(4)">
+      <button
+        nz-button
+        nzType="default"
+        style="float: left"
+        (click)="setMaintainGroupHost(4)"
+      >
         拒绝
       </button>
     </div>
@@ -165,25 +337,45 @@
   <ng-template #modalContent>
     <nz-tabset [nzType]="'card'" [(nzSelectedIndex)]="selectModalType">
       <nz-tab nzTitle="待认领机器">
-        <nz-input-group style="margin-bottom: 12px; width: 240px" [nzSuffix]="suffixIcon">
-          <input type="text" nz-input placeholder="请输入关键字查询" [(ngModel)]="keyword" (ngModelChange)="searchInput()"/>
+        <nz-input-group
+          style="margin-bottom: 12px; width: 240px"
+          [nzSuffix]="suffixIcon"
+        >
+          <input
+            type="text"
+            nz-input
+            placeholder="请输入关键字查询"
+            [(ngModel)]="keyword"
+            (ngModelChange)="searchInput()"
+          />
         </nz-input-group>
-        
-        <nz-table #nzTable nzShowSizeChanger [nzTotal]="total" [nzFrontPagination]="false" [nzData]="displayData"
-          [nzLoading]="loadingData" [(nzPageIndex)]="_pageIndex" [(nzPageSize)]="_pagesize" [nzScroll]="{ y: '385px' }"
-          (nzCurrentPageDataChange)="currentPageDataChange($event)" (nzPageIndexChange)="currentPageDataChange()"
-          (nzPageSizeChange)="refreshStatus()">
+
+        <nz-table
+          #nzTable
+          nzShowSizeChanger
+          [nzTotal]="total"
+          [nzFrontPagination]="false"
+          [nzData]="displayData"
+          [nzLoading]="loadingData"
+          [(nzPageIndex)]="_pageIndex"
+          [(nzPageSize)]="_pagesize"
+          [nzScroll]="{ y: '385px' }"
+          (nzCurrentPageDataChange)="currentPageDataChange($event)"
+          (nzPageIndexChange)="currentPageDataChange()"
+          (nzPageSizeChange)="refreshStatus()"
+        >
           <thead (nzSortChange)="sort($event)" nzSingleSort>
             <tr>
-              <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="_allChecked" [nzIndeterminate]="_indeterminate"
-                (nzCheckedChange)="_checkAll($event)"></th>
+              <th
+                nzWidth="60px"
+                nzShowCheckbox
+                [(nzChecked)]="_allChecked"
+                [nzIndeterminate]="_indeterminate"
+                (nzCheckedChange)="_checkAll($event)"
+              ></th>
               <th nzWidth="150px" nzShowSort nzSortKey="ip">ip</th>
-              <th nzWidth="250px" nzShowSort nzSortKey="名称">
-                主机名
-              </th> 
-              <th nzWidth="150px" nzShowSort nzSortKey="来源">
-                推送来源
-              </th> 
+              <th nzWidth="250px" nzShowSort nzSortKey="名称">主机名</th>
+              <th nzWidth="150px" nzShowSort nzSortKey="来源">推送来源</th>
               <!-- <th nzWidth="150px" nzShowSort nzSortKey="功能类型">功能类型</th>
               <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th> -->
               <!-- <th nzWidth="200px" nzShowSort nzSortKey="CPU">CPU</th> -->
@@ -198,7 +390,11 @@
           </thead>
           <tbody>
             <tr *ngFor="let data of nzTable.data">
-              <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus($event)"></td>
+              <td
+                nzShowCheckbox
+                [(nzChecked)]="data.checked"
+                (nzCheckedChange)="refreshStatus($event)"
+              ></td>
               <td>{{ data["ip"] }}</td>
               <td>{{ data["名称"] }}</td>
               <td>{{ data["来源"] }}</td>
@@ -220,57 +416,118 @@
         </nz-table>
       </nz-tab>
       <nz-tab nzTitle="移交待确认">
-        <nz-input-group style="margin-bottom: 12px; width: 240px" [nzSuffix]="suffixIcon">
-          <input type="text" nz-input placeholder="请输入关键字查询" [(ngModel)]="keyword1" (ngModelChange)="searchInput1()"/>
+        <nz-input-group
+          style="margin-bottom: 12px; width: 240px"
+          [nzSuffix]="suffixIcon"
+        >
+          <input
+            type="text"
+            nz-input
+            placeholder="请输入关键字查询"
+            [(ngModel)]="keyword1"
+            (ngModelChange)="searchInput1()"
+          />
         </nz-input-group>
-        <nz-table #nzTable1 nzShowSizeChanger  [nzTotal]="total1" [nzFrontPagination]="false" [nzData]="transferedListData"
-        [nzLoading]="transferedLoading" [(nzPageIndex)]="transferedPageIndex" [(nzPageSize)]="transferedPagesize" [nzScroll]="{ y: '385px' }"
-        (nzCurrentPageDataChange)="currentPageDataChange1($event)"  (nzPageIndexChange)="currentPageDataChange1()"
-        (nzPageSizeChange)="refreshStatus()">
-        <thead (nzSortChange)="sortConfirm($event)" nzSingleSort>
-          <tr>
-            <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="transferedAllChecked" [nzIndeterminate]="transferedIndeterminate"
-              (nzCheckedChange)="transferedCheckAll($event)"></th>
-            <th nzWidth="150px" nzShowSort nzSortKey="ip">ip</th>
-            <th nzWidth="250px" nzShowSort nzSortKey="hostName">
-              主机名
-            </th> 
-            <th nzWidth="150px" nzShowSort nzSortKey="committer">
-              推送来源
-              <nz-dropdown class="filterDropdown" nzTrigger="click" nzPlacement='bottomCenter' [nzClickHide]="false" 
-                [nzVisible]="filterDropdownVisible" (nzVisibleChange)="changeDrownStatus()">
-                <i [class]="statusSelect.length !== 0 ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger' : 'anticon anticon-filter ant-dropdown-trigger'"
-                   nz-dropdown></i>
-                <div class="custom-filter-dropdown" *ngIf='filtersOfStatus.length > 0'>
-                  <nz-checkbox-wrapper class="filter-checkbox" (nzOnChange)="filterStatusChange($event)">
-                    <div nz-row style="padding: 5px 0" *ngFor="let filterItem of filtersOfStatus">
-                      <div><label nz-checkbox [nzValue]="filterItem['value']" [ngModel]="filterItem['byDefault']">{{filterItem['text']}}</label></div>
+        <nz-table
+          #nzTable1
+          nzShowSizeChanger
+          [nzTotal]="total1"
+          [nzFrontPagination]="false"
+          [nzData]="transferedListData"
+          [nzLoading]="transferedLoading"
+          [(nzPageIndex)]="transferedPageIndex"
+          [(nzPageSize)]="transferedPagesize"
+          [nzScroll]="{ y: '385px' }"
+          (nzCurrentPageDataChange)="currentPageDataChange1($event)"
+          (nzPageIndexChange)="currentPageDataChange1()"
+          (nzPageSizeChange)="refreshStatus()"
+        >
+          <thead (nzSortChange)="sortConfirm($event)" nzSingleSort>
+            <tr>
+              <th
+                nzWidth="60px"
+                nzShowCheckbox
+                [(nzChecked)]="transferedAllChecked"
+                [nzIndeterminate]="transferedIndeterminate"
+                (nzCheckedChange)="transferedCheckAll($event)"
+              ></th>
+              <th nzWidth="150px" nzShowSort nzSortKey="ip">ip</th>
+              <th nzWidth="250px" nzShowSort nzSortKey="hostName">主机名</th>
+              <th nzWidth="150px" nzShowSort nzSortKey="committer">
+                推送来源
+                <nz-dropdown
+                  class="filterDropdown"
+                  nzTrigger="click"
+                  nzPlacement="bottomCenter"
+                  [nzClickHide]="false"
+                  [nzVisible]="filterDropdownVisible"
+                  (nzVisibleChange)="changeDrownStatus()"
+                >
+                  <i
+                    [class]="
+                      statusSelect.length !== 0
+                        ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger'
+                        : 'anticon anticon-filter ant-dropdown-trigger'
+                    "
+                    nz-dropdown
+                  ></i>
+                  <div
+                    class="custom-filter-dropdown"
+                    *ngIf="filtersOfStatus.length > 0"
+                  >
+                    <nz-checkbox-wrapper
+                      class="filter-checkbox"
+                      (nzOnChange)="filterStatusChange($event)"
+                    >
+                      <div
+                        nz-row
+                        style="padding: 5px 0"
+                        *ngFor="let filterItem of filtersOfStatus"
+                      >
+                        <div>
+                          <label
+                            nz-checkbox
+                            [nzValue]="filterItem['value']"
+                            [ngModel]="filterItem['byDefault']"
+                            >{{ filterItem["text"] }}</label
+                          >
+                        </div>
+                      </div>
+                    </nz-checkbox-wrapper>
+                    <div class="filter-btn">
+                      <a
+                        class="ant-table-filter-dropdown-link confirm"
+                        href="javascript:;"
+                        (click)="filterChange(statusSelect, 'status')"
+                      >
+                        <span>确定</span>
+                      </a>
+                      <a
+                        class="ant-table-filter-dropdown-link clear"
+                        href="javascript:;"
+                        (click)="resetStatus()"
+                      >
+                        <span>重置</span>
+                      </a>
                     </div>
-                  </nz-checkbox-wrapper>
-                  <div class="filter-btn">
-                    <a class="ant-table-filter-dropdown-link confirm" href="javascript:;"
-                      (click)="filterChange(statusSelect,'status')">
-                      <span>确定</span>
-                    </a>
-                    <a class="ant-table-filter-dropdown-link clear" href="javascript:;"
-                      (click)="resetStatus()">
-                      <span>重置</span>
-                    </a>
                   </div>
-                </div>
-              </nz-dropdown>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let data of nzTable1.data">
-            <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="transferedRefreshStatus($event)"></td>
-            <td>{{ data["ip"] }}</td>
-            <td>{{ data["hostName"]}}</td>
-            <td>{{ data["committer"]}}移交</td>
-          </tr>
-        </tbody>
-      </nz-table>
+                </nz-dropdown>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of nzTable1.data">
+              <td
+                nzShowCheckbox
+                [(nzChecked)]="data.checked"
+                (nzCheckedChange)="transferedRefreshStatus($event)"
+              ></td>
+              <td>{{ data["ip"] }}</td>
+              <td>{{ data["hostName"] }}</td>
+              <td>{{ data["committer"] }}移交</td>
+            </tr>
+          </tbody>
+        </nz-table>
       </nz-tab>
       <!-- <nz-tab nzTitle="主机配置变更">
         <nz-collapse style="height:500px;overflow-y: scroll;margin-bottom: 20px;">
@@ -305,43 +562,57 @@
   </ng-template>
 </nz-modal>
 
-<nz-modal [nzBodyStyle]="{ padding: 24 }" [(nzVisible)]="isNewsVisible" nzWidth="1300" [nzTitle]="modalTitle2"
-  [nzContent]="modalContent2" (nzOnCancel)="handleNewsCancel()" (nzOnOk)="handleNewsCancel()">
-  <ng-template #modalTitle2>
-    消息订阅
-  </ng-template>
+<nz-modal
+  [nzBodyStyle]="{ padding: 24 }"
+  [(nzVisible)]="isNewsVisible"
+  nzWidth="1300"
+  [nzTitle]="modalTitle2"
+  [nzContent]="modalContent2"
+  (nzOnCancel)="handleNewsCancel()"
+  (nzOnOk)="handleNewsCancel()"
+>
+  <ng-template #modalTitle2> 消息订阅 </ng-template>
   <ng-template #modalContent2>
-    <button nz-button nzType="primary" (click)="newNews()" style="margin-bottom:12px">
+    <button
+      nz-button
+      nzType="primary"
+      (click)="newNews()"
+      style="margin-bottom: 12px"
+    >
       新增
     </button>
-    <nz-table #nzTable nzShowSizeChanger [nzShowTotal]="totalTemplate2" [nzData]="listOfDisplayData2"
-      [nzLoading]="loadingData2" [nzPageSize]="10" [nzScroll]="{ y: '350px' }"
-      (nzCurrentPageDataChange)="currentPageDataChange2($event)" (nzPageIndexChange)="refreshStatus2()"
-      (nzPageSizeChange)="refreshStatus2()">
+    <nz-table
+      #nzTable
+      nzShowSizeChanger
+      [nzShowTotal]="totalTemplate2"
+      [nzData]="listOfDisplayData2"
+      [nzLoading]="loadingData2"
+      [nzPageSize]="10"
+      [nzScroll]="{ y: '350px' }"
+      (nzCurrentPageDataChange)="currentPageDataChange2($event)"
+      (nzPageIndexChange)="refreshStatus2()"
+      (nzPageSizeChange)="refreshStatus2()"
+    >
       <thead (nzSortChange)="sort2($event)" nzSingleSort>
         <tr>
           <!-- <th nzWidth="60px" nzShowCheckbox [(nzChecked)]="_allChecked2" [nzIndeterminate]="_indeterminate2"
             (nzCheckedChange)="_checkAll2($event)"></th> -->
-          <th nzWidth="150px" nzShowSort nzSortKey="name">
-            订阅名称
-          </th>
+          <th nzWidth="150px" nzShowSort nzSortKey="name">订阅名称</th>
           <th nzWidth="250px" nzShowSort nzSortKey="systemName">系统名称</th>
           <th nzWidth="150px" nzShowSort nzSortKey="createUser">创建人</th>
           <th nzWidth="150px" nzShowSort nzSortKey="createTime">更新时间</th>
-          <th nzWidth="250px">
-            推送情况
-          </th>
+          <th nzWidth="250px">推送情况</th>
           <th nzWidth="150px">配置</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let data of nzTable.data;let i =index">
+        <tr *ngFor="let data of nzTable.data; let i = index">
           <!-- <td nzShowCheckbox [(nzChecked)]="data.checked" (nzCheckedChange)="refreshStatus2($event)"></td> -->
           <td>{{ data["name"] }}</td>
           <td>{{ data["systemName"] }}</td>
           <td>{{ data["createUser"] }}</td>
           <td>{{ data["createTime"] }}</td>
-          <td>失败{{ data["fieldNum"] }}/总量{{data["sum"]}}</td>
+          <td>失败{{ data["fieldNum"] }}/总量{{ data["sum"] }}</td>
           <td>
             <a (click)="changeNews(data)">编辑</a>
             &nbsp;
@@ -352,39 +623,75 @@
     </nz-table>
   </ng-template>
 </nz-modal>
-<nz-modal [nzBodyStyle]="{ paddingTop: 24 }" [(nzVisible)]="newVisible" nzWidth="700" [nzTitle]="modalTitle3"
-  [nzContent]="modalContent3" [nzFooter]="modalFooter3" (nzOnCancel)="handleNewCancel()">
-  <ng-template #modalTitle3>
-    新增消息订阅
-  </ng-template>
+<nz-modal
+  [nzBodyStyle]="{ paddingTop: 24 }"
+  [(nzVisible)]="newVisible"
+  nzWidth="700"
+  [nzTitle]="modalTitle3"
+  [nzContent]="modalContent3"
+  [nzFooter]="modalFooter3"
+  (nzOnCancel)="handleNewCancel()"
+>
+  <ng-template #modalTitle3> 新增消息订阅 </ng-template>
   <ng-template #modalFooter3>
     <button nz-button nzType="primary" (click)="saveNews()">保存</button>
-    <button nz-button nzType="default" (click)="handleNewCancel()">
-      取消
-    </button>
+    <button nz-button nzType="default" (click)="handleNewCancel()">取消</button>
   </ng-template>
   <ng-template #modalContent3>
     <div>
-      订阅名称：<input [(ngModel)]="ordername" style="width:250px;margin-bottom: 12px;" nz-input autocomplete="off"><br />
-      系统名称：<input [(ngModel)]="sysname" style="width:250px" nz-input autocomplete="off">
-      <button nz-button nzType="primary" style="float:right" (click)="addModules()">添加</button>
+      订阅名称：<input
+        [(ngModel)]="ordername"
+        style="width: 250px; margin-bottom: 12px"
+        nz-input
+        autocomplete="off"
+      /><br />
+      系统名称：<input
+        [(ngModel)]="sysname"
+        style="width: 250px"
+        nz-input
+        autocomplete="off"
+      />
+      <button
+        nz-button
+        nzType="primary"
+        style="float: right"
+        (click)="addModules()"
+      >
+        添加
+      </button>
     </div>
-    <div *ngFor="let data of currentList;let i=index">
-      <nz-cascader [nzOptions]="treeOptions" [(ngModel)]="data.options" (ngModelChange)="onOptionsChanges($event,i)">
+    <div *ngFor="let data of currentList; let i = index">
+      <nz-cascader
+        [nzOptions]="treeOptions"
+        [(ngModel)]="data.options"
+        (ngModelChange)="onOptionsChanges($event, i)"
+      >
       </nz-cascader>
       <label nz-checkbox [(ngModel)]="data.isNew">新增</label>
       <label nz-checkbox [(ngModel)]="data.isChange">修改</label>
       <label nz-checkbox [(ngModel)]="data.isDel">删除</label>
-      <button nz-button nzType="primary" style="float:right;margin-top: 12px;" (click)="deleteRow(i)">删除</button>
+      <button
+        nz-button
+        nzType="primary"
+        style="float: right; margin-top: 12px"
+        (click)="deleteRow(i)"
+      >
+        删除
+      </button>
     </div>
   </ng-template>
 </nz-modal>
 
-<nz-modal [nzBodyStyle]="{ paddingTop: 0 }" [(nzVisible)]="isResetVisible2" nzWidth="500" [nzTitle]="modalTitle4"
-  [nzContent]="modalContent4" [nzFooter]="modalFooter4" (nzOnCancel)="handleResetCancel()">
-  <ng-template #modalTitle4>
-    移交机器
-  </ng-template>
+<nz-modal
+  [nzBodyStyle]="{ paddingTop: 0 }"
+  [(nzVisible)]="isResetVisible2"
+  nzWidth="500"
+  [nzTitle]="modalTitle4"
+  [nzContent]="modalContent4"
+  [nzFooter]="modalFooter4"
+  (nzOnCancel)="handleResetCancel()"
+>
+  <ng-template #modalTitle4> 移交机器 </ng-template>
   <ng-template #modalFooter4>
     <button nz-button nzType="primary" (click)="handleResert(2)">确认</button>
     <button nz-button nzType="default" (click)="handleResetCancel()">
@@ -392,73 +699,158 @@
     </button>
   </ng-template>
   <ng-template #modalContent4>
-    <p style="margin: 10px;">机器列表:</p>
-    <nz-list style="max-height: 200px;overflow-y: scroll;" [nzDataSource]="selectedList" nzBordered nzSize="small"
-      [nzRenderItem]="item">
+    <p style="margin: 10px">机器列表:</p>
+    <nz-list
+      style="max-height: 200px; overflow-y: scroll"
+      [nzDataSource]="selectedList"
+      nzBordered
+      nzSize="small"
+      [nzRenderItem]="item"
+    >
       <ng-template #item let-item>
         <nz-list-item [nzContent]="item['名称']"></nz-list-item>
       </ng-template>
     </nz-list>
     <p style="margin: 20px 10px 10px 10px">移交给:</p>
-    <nz-select style="width: 100%;" [(ngModel)]="selectedPerson" nzPlaceHolder="请选择支持人员" nzAllowClear nzShowSearch
-      [nzServerSearch]="true" (nzOnSearch)="onSearchOption($event)">
+    <nz-select
+      style="width: 100%"
+      [(ngModel)]="selectedPerson"
+      nzPlaceHolder="请选择支持人员"
+      nzAllowClear
+      nzShowSearch
+      [nzServerSearch]="true"
+      (nzOnSearch)="onSearchOption($event)"
+    >
       <ng-container *ngFor="let option of allPersonList">
-        <nz-option *ngIf="!isSelectOptionLoading" [nzValue]="option.ID" [nzLabel]="option.Name"></nz-option>
+        <nz-option
+          *ngIf="!isSelectOptionLoading"
+          [nzValue]="option.ID"
+          [nzLabel]="option.Name"
+        ></nz-option>
       </ng-container>
       <nz-option *ngIf="isSelectOptionLoading" nzDisabled nzCustomContent>
-        <i class="anticon anticon-loading anticon-spin loading-icon"></i> Loading Data...
+        <i class="anticon anticon-loading anticon-spin loading-icon"></i>
+        Loading Data...
       </nz-option>
     </nz-select>
   </ng-template>
 </nz-modal>
 
-<nz-modal [nzBodyStyle]="{ paddingTop: 0 }" [(nzVisible)]="isResetVisible1" nzWidth="500" [nzTitle]="modalTitle5"
-  [nzContent]="modalContent5" [nzFooter]="modalFooter5" (nzOnCancel)="handleResetCancel()">
-  <ng-template #modalTitle5>
-    认领机器
-  </ng-template>
+<nz-modal
+  [nzBodyStyle]="{ paddingTop: 0 }"
+  [(nzVisible)]="isResetVisible1"
+  nzWidth="500"
+  [nzTitle]="modalTitle5"
+  [nzContent]="modalContent5"
+  [nzFooter]="modalFooter5"
+  (nzOnCancel)="handleResetCancel()"
+>
+  <ng-template #modalTitle5> 认领机器 </ng-template>
   <ng-template #modalFooter5>
-    <button nz-button nzType="default" [nzLoading]="isSaving" (click)="handleResert(1, 'syncToBkCmdb')">确认并同步到蓝鲸</button>
-    <button nz-button nzType="primary" [nzLoading]="isSaving" (click)="handleResert(1)">确认</button>
+    <button
+      nz-button
+      nzType="default"
+      [nzLoading]="isSaving"
+      (click)="handleResert(1, 'syncToBkCmdb')"
+    >
+      确认并同步到蓝鲸
+    </button>
+    <button
+      nz-button
+      nzType="primary"
+      [nzLoading]="isSaving"
+      (click)="handleResert(1)"
+    >
+      确认
+    </button>
     <button nz-button nzType="default" (click)="handleResetCancel()">
       取消
     </button>
   </ng-template>
   <ng-template #modalContent5>
-    <p style="margin: 10px;">机器列表:</p>
-    <nz-list style="max-height: 100px;overflow-y: scroll;" [nzDataSource]="selectedList" nzBordered nzSize="small"
-      [nzRenderItem]="item">
+    <p style="margin: 10px">机器列表:</p>
+    <nz-list
+      style="max-height: 100px; overflow-y: scroll"
+      [nzDataSource]="selectedList"
+      nzBordered
+      nzSize="small"
+      [nzRenderItem]="item"
+    >
       <ng-template #item let-item>
         <nz-list-item [nzContent]="item['名称']"></nz-list-item>
       </ng-template>
     </nz-list>
     <p style="margin: 20px 10px 10px 10px">认领给:</p>
-    <div style="height: 200px;width:100%;overflow-y: hidden;">
-      <input maxlength="14" [(ngModel)]="maintainKey" type="text" (keyup.enter)="searchMaintainGroup()"
+    <div style="height: 200px; width: 100%; overflow-y: hidden">
+      <input
+        maxlength="14"
+        [(ngModel)]="maintainKey"
+        type="text"
+        (keyup.enter)="searchMaintainGroup()"
         class="form-control input-circle"
-        style="cursor:text;background-color:#ffffff;color:#a2a2a2;width: 100%;margin-bottom:10px;"
-        placeholder="请输入关键字搜索，回车查询" />
-      <ul style="padding:0px;overflow-y: scroll;width: 95%;margin:  0 auto;height:150px" id="mainM">
+        style="
+          cursor: text;
+          background-color: #ffffff;
+          color: #a2a2a2;
+          width: 100%;
+          margin-bottom: 10px;
+        "
+        placeholder="请输入关键字搜索，回车查询"
+      />
+      <ul
+        style="
+          padding: 0px;
+          overflow-y: scroll;
+          width: 95%;
+          margin: 0 auto;
+          height: 150px;
+        "
+        id="mainM"
+      >
         <li *ngFor="let groupInfo of searchMGroup">
-          <a href="javascript:;" [ngClass]="{
+          <a
+            href="javascript:;"
+            [ngClass]="{
               selMainLi: selMainID == groupInfo.maintainGroupID
-            }" (click)="chooseGroup(groupInfo.maintainGroupID)">
+            }"
+            (click)="chooseGroup(groupInfo.maintainGroupID)"
+          >
             {{ groupInfo.groupName }}
-            <span style="float:right" *ngIf="groupInfo.systemList&&groupInfo.systemList.length !== 0"><i
-                class="fa fa-angle-right" [class]="
+            <span
+              style="float: right"
+              *ngIf="groupInfo.systemList && groupInfo.systemList.length !== 0"
+              ><i
+                class="fa fa-angle-right"
+                [class]="
                   selMainID == groupInfo.maintainGroupID
                     ? 'fa fa-angle-down'
                     : 'fa fa-angle-right'
-                " aria-hidden="true"></i></span>
+                "
+                aria-hidden="true"
+              ></i
+            ></span>
           </a>
-          <ul *ngIf="
-             groupInfo.systemList&&
+          <ul
+            *ngIf="
+              groupInfo.systemList &&
               groupInfo.systemList.length !== 0 &&
               selMainID == groupInfo.maintainGroupID
-            " style="padding:0px;overflow-y: auto;width: 95%;margin:0 auto;margin-right:0">
+            "
+            style="
+              padding: 0px;
+              overflow-y: auto;
+              width: 95%;
+              margin: 0 auto;
+              margin-right: 0;
+            "
+          >
             <li *ngFor="let item of groupInfo.systemList">
-              <a href="javascript:;" [ngClass]="{ selMainLi: appSystemID == item.ID }"
-                (click)="chooseMaintain(item.ID, groupInfo.maintainGroupID)">{{ item.Name }}</a>
+              <a
+                href="javascript:;"
+                [ngClass]="{ selMainLi: appSystemID == item.ID }"
+                (click)="chooseMaintain(item.ID, groupInfo.maintainGroupID)"
+                >{{ item.Name }}</a
+              >
             </li>
           </ul>
         </li>
@@ -467,48 +859,98 @@
   </ng-template>
 </nz-modal>
 
-
 <!--修改密码模态框-->
-<div class="modal fade" id="responsive1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-  <div class="modal-dialog" style="width:500px;position:  relative;top: 100px;">
+<div
+  class="modal fade"
+  id="responsive1"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myModalLabel"
+>
+  <div
+    class="modal-dialog"
+    style="width: 500px; position: relative; top: 100px"
+  >
     <div class="modal-content">
-      <div class="modal-header" style="color:#ffffff;background-color:#0077D2">
-        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+      <div
+        class="modal-header"
+        style="color: #ffffff; background-color: #0077d2"
+      >
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-hidden="true"
+        >
           ×
         </button>
         <h4 class="modal-title">修改密码</h4>
       </div>
       <div class="modal-body">
-        <div class="alert alert-danger" style="display:none;">
-          <button type="button" class="close" data-close="alert" (click)="closeAlert()"></button>
+        <div class="alert alert-danger" style="display: none">
+          <button
+            type="button"
+            class="close"
+            data-close="alert"
+            (click)="closeAlert()"
+          ></button>
           <span> {{ error }}. </span>
         </div>
         <div class="row">
           <div class="col-md-1"></div>
           <div class="col-md-10">
             <p>
-              <span style="width:80px;font-size: 16px;display: inline-block">原密码：</span>
-              <input type="password" class="form-control input-inline" placeholder="请输入原始密码" [(ngModel)]="oldpassword"
-                name="oldpassword" />
+              <span style="width: 80px; font-size: 16px; display: inline-block"
+                >原密码：</span
+              >
+              <input
+                type="password"
+                class="form-control input-inline"
+                placeholder="请输入原始密码"
+                [(ngModel)]="oldpassword"
+                name="oldpassword"
+              />
             </p>
             <p>
-              <span style="width:80px;font-size: 16px;display: inline-block">新密码：</span>
-              <input type="password" class=" input-inline form-control" placeholder="长度不小于6位" [(ngModel)]="newpassword"
-                name="newpassword" />
+              <span style="width: 80px; font-size: 16px; display: inline-block"
+                >新密码：</span
+              >
+              <input
+                type="password"
+                class="input-inline form-control"
+                placeholder="长度不小于6位"
+                [(ngModel)]="newpassword"
+                name="newpassword"
+              />
             </p>
             <p>
-              <span style="width:80px;font-size: 16px;display: inline-block">确认密码：</span>
-              <input type="password" class=" input-inline form-control" placeholder="请再输入一次密码"
-                [(ngModel)]="new2password" name="new2password" />
+              <span style="width: 80px; font-size: 16px; display: inline-block"
+                >确认密码：</span
+              >
+              <input
+                type="password"
+                class="input-inline form-control"
+                placeholder="请再输入一次密码"
+                [(ngModel)]="new2password"
+                name="new2password"
+              />
             </p>
           </div>
           <div class="col-md-1"></div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="new-btn"
-          style=" padding: 2px 5px;background-color:#0077D2;color:#ffffff;border: 1px solid #0077D2"
-          (click)="modifypassword()">
+        <button
+          type="button"
+          class="new-btn"
+          style="
+            padding: 2px 5px;
+            background-color: #0077d2;
+            color: #ffffff;
+            border: 1px solid #0077d2;
+          "
+          (click)="modifypassword()"
+        >
           确认修改
         </button>
       </div>
