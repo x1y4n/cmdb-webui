@@ -1,0 +1,20 @@
+.module-main {
+  padding: 0px;
+  margin-right: 0px;
+}
+
+.p-height {
+  min-height: 0px !important;
+}
+
+.search-box {
+  display: flex;
+  margin-top: calc(15% - 40px);
+  padding: 0 48px;
+}
+.search-input {
+  flex: 1;
+}
+.anticon {
+  font-size: 24px !important;
+}

@@ -1,4 +1,5 @@
 import { Component, OnInit } from "@angular/core";
+import { ActivatedRoute } from "@angular/router";
 import { Observable } from "rxjs/Observable";
 import { registerLocaleData } from "@angular/common";
 import zh from "@angular/common/locales/zh";
@@ -26,7 +27,11 @@ declare var layer: any;
   styleUrls: ["./base-style.css", "./style.css"],
 })
 export class HostserverMainComponent implements OnInit {
-  constructor(private CmdbService: CmdbService, private fb: FormBuilder) {
+  constructor(
+    private CmdbService: CmdbService,
+    private fb: FormBuilder,
+    private route: ActivatedRoute
+  ) {
     this.validateForm = this.fb.group({
       name: ["", [Validators.required], [this.nameValidator]],
       type: [null],
@@ -67,7 +72,9 @@ export class HostserverMainComponent implements OnInit {
         this.pageHeight = document.documentElement.clientHeight - 110;
         this.pageWeight = document.documentElement.clientWidth - 226;
       });
-    this.getMaintainGroupByUser();
+    this.route.queryParams.subscribe((item: any) => {
+      this.getMaintainGroupByUser(+item.maintainGroupID);
+    });
     // 获取模块或组件的type列表
     this.getTypeList("cluster");
     this.getTypeList("component");
@@ -75,7 +82,7 @@ export class HostserverMainComponent implements OnInit {
   /**
    * 获取当前用户的维护组,如果名下有维护组，则取第一个维护组的数据
    */
-  getMaintainGroupByUser() {
+  getMaintainGroupByUser(maintainGroupID: number) {
     let url = "maintainGroupMember/getMaintainGroupByUser.do";
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
@@ -91,14 +98,19 @@ export class HostserverMainComponent implements OnInit {
         });
         this.maintaingrouplist = data.data;
         if (data.data.length > 0) {
-          this.maintainGroupID = data.data[0].maintainGroupID;
-          this.groupName = data.data[0].groupName;
-          this.getBusinessTopoBySystemID();
+          this.maintainGroupID = maintainGroupID
+            ? maintainGroupID
+            : data.data[0].maintainGroupID;
+          console.log(this.maintainGroupID);
           this.isServerMaintainGroup = false;
           this.maintaingrouplist.forEach((item) => {
-            if (item.maintainGroupID === this.maintainGroupID)
-              this.isServerMaintainGroup = item.groupName === "服务器维护组";
+            console.log(item);
+            if (item.maintainGroupID === this.maintainGroupID) this.groupName = item.groupName;
+              
+            this.isServerMaintainGroup = item.groupName === "服务器维护组";
           });
+          console.log(this.groupName,this.maintainGroupID)
+          this.getBusinessTopoBySystemID();
         }
       }
     });
@@ -309,19 +321,23 @@ export class HostserverMainComponent implements OnInit {
         "text-align: left;font-size: 18px;font-weight: 600",
       ],
       content: $(`#newModel1`),
-      btn: ['确定', '取消'],
+      btn: ["确定", "取消"],
       area: ["600px", "400px"],
       shade: 0,
       maxmin: false,
       moveOut: true,
       offset: "auto",
       zIndex: layer.zIndex,
-      yes: function(layero: any) {
+      yes: function (layero: any) {
         let url = `businessTopo/bizTopoSyncToBk.do`;
         let params = {
-          bizId: that.maintainGroupID
-        }
-        that.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data: any) => {
+          bizId: that.maintainGroupID,
+        };
+        that.CmdbService.postDataByFullUrl(
+          url,
+          params,
+          "application/json"
+        ).subscribe((data: any) => {
           if (data.code == "000000") {
             toastr["success"](data.message);
             layer.close(layer.index);
@@ -331,10 +347,10 @@ export class HostserverMainComponent implements OnInit {
           }
         });
       },
-      btn2: function(layero: any) {
+      btn2: function (layero: any) {
         layer.close(this.wait);
-      }
-    })
+      },
+    });
   }
 
   /**
@@ -371,13 +387,17 @@ export class HostserverMainComponent implements OnInit {
    * @param node
    */
   copyNode(node: any) {
-    console.log("node",node)
+    console.log("node", node);
     let url = `businessTopo/copyCluster.do`;
     let params = {
       bizId: this.maintainGroupID,
-      clusterId: node.origin.id
-    }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+      clusterId: node.origin.id,
+    };
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr["success"]("复制成功");
@@ -562,9 +582,13 @@ export class HostserverMainComponent implements OnInit {
       bizId: this.maintainGroupID,
       name: value.name,
       type: value.type,
-      description: value.description
-    }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+      description: value.description,
+    };
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr["success"]("新建成功");
@@ -583,9 +607,13 @@ export class HostserverMainComponent implements OnInit {
       clusterId: this.currentAddNode["id"],
       name: value.name,
       type: value.type,
-      description: value.description
-    }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+      description: value.description,
+    };
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr["success"]("新建成功");
@@ -607,9 +635,13 @@ export class HostserverMainComponent implements OnInit {
       id: this.nodeInfo["id"],
       name: value.name,
       type: value.type,
-      description: value.description
-    }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+      description: value.description,
+    };
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr["success"]("编辑成功");
@@ -629,9 +661,13 @@ export class HostserverMainComponent implements OnInit {
       clusterId: this.currentAddNode["id"],
       name: value.name,
       type: value.type,
-      description: value.description
-    }
-    this.CmdbService.postDataByFullUrl(url, params, "application/json").subscribe((data) => {
+      description: value.description,
+    };
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
       if (data.code == "000000") {
         layer.close(this.layerIndex);
         toastr["success"]("编辑成功");

@@ -14,9 +14,146 @@
     class="tabbable-line"
     style="margin-bottom: 0px; background-color: white"
   >
-    <div class="nav-top-font2">{{ keyword }} 在各类型下的匹配数量</div>
+    <div class="nav-top-font2">{{ keyword }} 搜索结果页</div>
   </div>
-  <div
+  <nz-tabset
+    [(nzSelectedIndex)]="selectedIndex"
+    (nzSelectChange)="selectChange($event)"
+  >
+    <nz-tab
+      *ngFor="let tab of moduleNumber"
+      [nzTitle]="tab.moduleName"
+      [nzDisabled]="loadingData"
+    >
+      <ng-template #totalTemplate>
+        {{ "共" + total + "条" }}
+      </ng-template>
+
+      <div
+        class="tab-content"
+        style="height: calc(100% - 55px)"
+        *ngIf="tab.moduleName === moduleName"
+      >
+        <div class="titlepart">
+          <!-- <span style="line-height: 32px">{{ moduleName }}</span> -->
+          <button
+            *ngIf="showbackbtn"
+            nz-button
+            nzType="default"
+            style="float: right"
+            (click)="this.moduleName = ''"
+          >
+            返回
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            style="float: right; margin-right: 12px"
+            (click)="exportModule()"
+          >
+            导出
+          </button>
+          <button
+            nz-button
+            nzType="primary"
+            style="float: right; margin-right: 12px"
+            (click)="batchErrorFeedBack()"
+          >
+            错误反馈
+          </button>
+        </div>
+        <div class="tablepart" style="padding: 12px 24px">
+          <nz-table
+            #nzTable
+            nzShowSizeChanger
+            [nzFrontPagination]="false"
+            [nzData]="dataSet"
+            [nzShowTotal]="totalTemplate"
+            [nzLoading]="loadingData"
+            [nzTotal]="total"
+            [(nzPageIndex)]="selectPage"
+            [(nzPageSize)]="pageSize"
+            [nzScroll]="{
+              x: 150 * attrList.length + 250 + 'px',
+              y: pageHeight - 220 + 'px'
+            }"
+            (nzPageIndexChange)="initTableData()"
+            (nzPageSizeChange)="initTableData(true)"
+            [nzPageSizeOptions]="pageSizeOptions"
+          >
+            <thead>
+              <tr>
+                <th
+                  nzWidth="60px"
+                  nzLeft="0px"
+                  nzShowCheckbox
+                  [(nzChecked)]="_allChecked"
+                  [nzIndeterminate]="_indeterminate"
+                  (nzCheckedChange)="_checkAll($event)"
+                ></th>
+                <th
+                  nzWidth="150px"
+                  nzLeft="60px"
+                  nzShowSort
+                  [(nzSort)]="sortkey1"
+                  (nzSortChange)="sort(attrList[0], -1, $event)"
+                >
+                  {{ attrList[0] }}
+                </th>
+                <th
+                  *ngFor="let attr of attrList2; let i = index"
+                  nzWidth="150px"
+                  nzShowSort
+                  [(nzSort)]="sortkey[i]"
+                  (nzSortChange)="sort(attr, i, $event)"
+                  [nzShowFilter]="showFilter(attr)"
+                  [nzFilters]="getFilterList(attr)"
+                  (nzFilterChange)="filter($event, attr)"
+                >
+                  {{ attr }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let data of nzTable.data"
+                (dblclick)="showDetail(data)"
+              >
+                <td
+                  nzLeft="0px"
+                  nzShowCheckbox
+                  [(nzChecked)]="data.checked"
+                  (nzCheckedChange)="refreshStatus($event)"
+                ></td>
+                <td nzWidth="150px" nzLeft="60px" [title]="data[attrList[0]]">
+                  <span
+                    [innerHTML]="data[attrList[0]] | highlight : keyword"
+                  ></span>
+                </td>
+                <td
+                  *ngFor="let key of attrList2; let i = index"
+                  nzWidth="150px"
+                  [title]="data[key]"
+                >
+                  <span [innerHTML]="data[key] | highlight : keyword"></span>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+          <button
+            nz-button
+            nzType="primary"
+            style="margin-top: -45px; float: left; height: 35px"
+            (click)="seleceAllPage()"
+            *ngIf="dataSet.length > 0"
+          >
+            {{ isAll ? "取消全选" : "全选所有页" }}
+          </button>
+        </div>
+      </div>
+    </nz-tab>
+  </nz-tabset>
+  <!-- <div
     class="module-nav"
     *ngIf="!moduleName && moduleNumber && moduleNumber.length > 0"
   >
@@ -29,132 +166,12 @@
       <div class="module-name">{{ item.moduleName }}</div>
       <div class="module-tip">{{ tipList[item.moduleName] }}</div>
     </div>
-  </div>
+  </div> -->
   <div
     *ngIf="shownodata"
     style="text-align: center; margin-top: 40px; color: #c1bbbb"
   >
-    暂无数据
-  </div>
-
-  <ng-template #totalTemplate>
-    {{ "共" + total + "条" }}
-  </ng-template>
-
-  <div class="tab-content" *ngIf="moduleName" style="height: calc(100% - 55px)">
-    <div class="titlepart">
-      <span style="line-height: 32px">{{ moduleName }}</span>
-      <button
-        *ngIf="showbackbtn"
-        nz-button
-        nzType="default"
-        style="float: right"
-        (click)="this.moduleName = ''"
-      >
-        返回
-      </button>
-      <button
-        nz-button
-        nzType="primary"
-        style="float: right; margin-right: 12px"
-        (click)="exportModule()"
-      >
-        导出
-      </button>
-      <button
-        nz-button
-        nzType="primary"
-        style="float: right; margin-right: 12px"
-        (click)="batchErrorFeedBack()"
-      >
-        错误反馈
-      </button>
-    </div>
-    <div class="tablepart" style="padding: 12px 24px">
-      <nz-table
-        #nzTable
-        nzShowSizeChanger
-        [nzFrontPagination]="false"
-        [nzData]="dataSet"
-        [nzShowTotal]="totalTemplate"
-        [nzLoading]="loadingData"
-        [nzTotal]="total"
-        [(nzPageIndex)]="selectPage"
-        [(nzPageSize)]="pageSize"
-        [nzScroll]="{
-          x: 150 * attrList.length + 250 + 'px',
-          y: pageHeight - 220 + 'px'
-        }"
-        (nzPageIndexChange)="initTableData()"
-        (nzPageSizeChange)="initTableData(true)"
-        [nzPageSizeOptions]="pageSizeOptions"
-      >
-        <thead>
-          <tr>
-            <th
-              nzWidth="60px"
-              nzLeft="0px"
-              nzShowCheckbox
-              [(nzChecked)]="_allChecked"
-              [nzIndeterminate]="_indeterminate"
-              (nzCheckedChange)="_checkAll($event)"
-            ></th>
-            <th
-              nzWidth="150px"
-              nzLeft="60px"
-              nzShowSort
-              [(nzSort)]="sortkey1"
-              (nzSortChange)="sort(attrList[0], -1, $event)"
-            >
-              {{ attrList[0] }}
-            </th>
-            <th
-              *ngFor="let attr of attrList2; let i = index"
-              nzWidth="150px"
-              nzShowSort
-              [(nzSort)]="sortkey[i]"
-              (nzSortChange)="sort(attr, i, $event)"
-              [nzShowFilter]="showFilter(attr)"
-              [nzFilters]="getFilterList(attr)"
-              (nzFilterChange)="filter($event, attr)"
-            >
-              {{ attr }}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let data of nzTable.data" (dblclick)="showDetail(data)">
-            <td
-              nzLeft="0px"
-              nzShowCheckbox
-              [(nzChecked)]="data.checked"
-              (nzCheckedChange)="refreshStatus($event)"
-            ></td>
-            <td nzWidth="150px" nzLeft="60px" [title]="data[attrList[0]]">
-              <span
-                [innerHTML]="data[attrList[0]] | highlight : keyword"
-              ></span>
-            </td>
-            <td
-              *ngFor="let key of attrList2; let i = index"
-              nzWidth="150px"
-              [title]="data[key]"
-            >
-              <span [innerHTML]="data[key] | highlight : keyword"></span>
-            </td>
-          </tr>
-        </tbody>
-      </nz-table>
-      <button
-        nz-button
-        nzType="primary"
-        style="margin-top: -45px; float: left; height: 35px"
-        (click)="seleceAllPage()"
-        *ngIf="dataSet.length > 0"
-      >
-        {{ isAll ? "取消全选" : "全选所有页" }}
-      </button>
-    </div>
+    未搜索到任何结果，试试其他条件吧～
   </div>
 </div>
 <ng-container>
@@ -278,7 +295,7 @@
                 background: #fff;
               "
             >
-              关系信息
+              变更记录
             </span>
 
             <button
@@ -298,6 +315,24 @@
             *ngIf="modal.newModInsFlag == 1"
             style="height: 93%; overflow-y: auto; width: 100%"
           >
+            <div class="header-content" *ngIf="moduleName==='主机'">
+              
+              <h4>{{ modal.ip }}</h4>
+              <div class="header-detail" >
+                <span class="link" (click)="toHostserverMain(modal)"
+                  >所属维护组：{{ modal["所属维护组"]||'该主机当前还未认领，需主机运维负责人认领到维护组后才可以编辑主机相关信息' }}</span
+                >
+                <span>维护组管理员：{{ modal["维护组管理员"] }}</span>
+                <!-- <div class="ellipsis" [split-text]=“文字”></div> -->
+                <div class="ellipsis" [ngClass]="{ 'show-all': showExpansion }">
+                  <span  [ngStyle]="{'width': 'calc(100% - 40px)'}" #navigationElement>
+                    维护组成员：{{ modal["维护组成员"] }}
+                  </span>
+                  <span *ngIf="showExpansionBtn" (click)="showExpansion = !showExpansion" class="icon anticon" [ngClass]="{'anticon-down':!showExpansion ,'anticon-up':showExpansion}"></span>
+                </div>
+              </div>
+            </div>
+
             <ng-container *ngFor="let group of modal.attrGroup">
               <details
                 *ngIf="group.attributesGroupName == '基础属性'"
@@ -359,6 +394,107 @@
                 </ng-container>
               </details>
             </ng-container>
+
+            <!--关系属性-->
+            <ng-container>
+              <details class="modal-div" open>
+                <summary
+                  style="
+                    padding-left: 10px;
+                    height: 38px;
+                    background-color: #fafafa;
+                  "
+                >
+                  <span style="line-height: 34px; font-size: 12px"
+                    >关系信息</span
+                  >
+                </summary>
+                <div
+                  style="
+                    width: 100%;
+                    overflow-y: auto;
+                    background-color: #fff;
+                    border: none;
+                  "
+                >
+                  <ng-container *ngFor="let relaTab of modal.allRelaGroup">
+                    <ng-container
+                      *ngIf="relaTab.ralationshipGroupName == '基础关系'"
+                    >
+                      <div class="rela-table">
+                        <ng-container *ngFor="let rela of modal.InsRela">
+                          <div
+                            style="border-bottom: 1px solid #ccc"
+                            *ngIf="rela.instance && rela.instance.length > 0"
+                          >
+                            <span class="rela-spans">
+                              {{ rela.ralationshipTypeName }}
+                              {{ rela.ralationshipModule }}:</span
+                            >
+                            <!--table-->
+                            <div
+                              class="scroll-style"
+                              style="
+                                width: 100%;
+                                overflow-x: auto;
+                                margin-bottom: 24px;
+                              "
+                            >
+                              <table
+                                class="table-hover"
+                                style="
+                                  border: 1px solid #ddd;
+                                  margin-left: 10px;
+                                  margin-top: 12px;
+                                  margin-bottom: 12px;
+                                "
+                              >
+                                <tbody>
+                                  <tr>
+                                    <th
+                                      style="
+                                        text-align: center;
+                                        background-color: #f3f3f3;
+                                        font-weight: 400;
+                                        font-size: 12px;
+                                        height: 26px;
+                                        border: 1px solid rgb(221, 221, 221);
+                                      "
+                                      *ngFor="let th of rela.thData"
+                                    >
+                                      {{ th.value }}
+                                    </th>
+                                  </tr>
+                                  <tr
+                                    style="cursor: pointer"
+                                    *ngFor="let ins of rela.instance"
+                                  >
+                                    <td
+                                      style="
+                                        font-size: 12px;
+                                        height: 26px;
+                                        border: 1px solid #ddd;
+                                        padding-left: 6px;
+                                        padding-right: 6px;
+                                      "
+                                      *ngFor="let th of rela.thData"
+                                      [title]="ins[th.value]"
+                                      [ngStyle]="getStyle(th.value)"
+                                    >
+                                      {{ ins[th.value] }}
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </ng-container>
+                      </div>
+                    </ng-container>
+                  </ng-container>
+                </div>
+              </details>
+            </ng-container>
             <!--其他属性-->
             <ng-container *ngFor="let group of modal.attrGroup">
               <details
@@ -397,95 +533,9 @@
               </details>
             </ng-container>
           </div>
-          <!--基础关系-->
-          <ng-container *ngIf="modal.newModInsFlag == 2">
-            <div
-              style="
-                width: 100%;
-                overflow-y: auto;
-                background-color: #fff;
-                border: none;
-                height: 88%;
-              "
-            >
-              <ng-container *ngFor="let relaTab of modal.allRelaGroup">
-                <ng-container
-                  *ngIf="relaTab.ralationshipGroupName == '基础关系'"
-                >
-                  <div class="rela-table">
-                    <ng-container *ngFor="let rela of modal.InsRela">
-                      <div
-                        style="border-bottom: 1px solid #ccc"
-                        *ngIf="rela.instance && rela.instance.length > 0"
-                      >
-                        <span class="rela-spans">
-                          {{ rela.ralationshipTypeName }}
-                          {{ rela.ralationshipModule }}:</span
-                        >
-                        <!--table-->
-                        <div
-                          class="scroll-style"
-                          style="
-                            width: 100%;
-                            overflow-x: auto;
-                            margin-bottom: 24px;
-                          "
-                        >
-                          <table
-                            class="table-hover"
-                            style="
-                              border: 1px solid #ddd;
-                              margin-left: 10px;
-                              margin-top: 12px;
-                              margin-bottom: 12px;
-                            "
-                          >
-                            <tbody>
-                              <tr>
-                                <th
-                                  style="
-                                    text-align: center;
-                                    background-color: #f3f3f3;
-                                    font-weight: 400;
-                                    font-size: 12px;
-                                    height: 26px;
-                                    border: 1px solid rgb(221, 221, 221);
-                                  "
-                                  *ngFor="let th of rela.thData"
-                                >
-                                  {{ th.value }}
-                                </th>
-                              </tr>
-                              <tr
-                                style="cursor: pointer"
-                                *ngFor="let ins of rela.instance"
-                              >
-                                <td
-                                  style="
-                                    font-size: 12px;
-                                    height: 26px;
-                                    border: 1px solid #ddd;
-                                    padding-left: 6px;
-                                    padding-right: 6px;
-                                  "
-                                  *ngFor="let th of rela.thData"
-                                  [title]="ins[th.value]"
-                                  [ngStyle]="getStyle(th.value)"
-                                >
-                                  {{ ins[th.value] }}
-                                </td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                    </ng-container>
-                  </div>
-                </ng-container>
-              </ng-container>
-            </div>
-          </ng-container>
-
+          <div>
+            <time-line [timelineData]="modal.timelineData"></time-line>
+          </div>
           <!--其他关系-->
           <!-- <ng-container *ngIf='modal.newModInsFlag!=1'>
             <div style="width:100%;overflow-y:auto;background-color:initial;border:none;height:88% ">
@@ -524,7 +574,7 @@
             </div>
           </ng-container> -->
         </div>
-        <div
+        <!-- <div
           [ngClass]="modal.isFade ? 'active-change-fade' : 'active-change'"
           style="transition: all 0.5s"
         >
@@ -563,7 +613,7 @@
               >态
             </span>
           </div>
-          <!--时间轴-->
+          时间轴
           <div
             [class]="
               modal.isFade
@@ -604,7 +654,7 @@
           >
             <time-line [timelineData]="modal.timelineData"></time-line>
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
   </div>

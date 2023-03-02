@@ -4,7 +4,7 @@ import { PublicComponent } from './component/public.component'
 
 
 const publicRoutes: Routes = [
-    { path: '', component: PublicComponent }
+    { path: '', component: PublicComponent },
 ];
 
 @NgModule({

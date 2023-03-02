@@ -28,6 +28,10 @@ export const pageMainRoutes: Route[] = [
         loadChildren: "./resourcemain/resource-main.module#ResourceMainModule",
       },
       {
+        path: "home",
+        loadChildren: "./home/home.module#HomeModule",
+      },
+      {
         path: "app-arch",
         loadChildren: "./apparch/app-arch.module#AppArchModule",
       },
@@ -83,8 +87,7 @@ export const pageMainRoutes: Route[] = [
       },
       {
         path: "atom-main",
-        loadChildren:
-          "./atommain/atom.module#AtomModule",
+        loadChildren: "./atommain/atom.module#AtomModule",
       },
       {
         path: "maintaingroup-main",
