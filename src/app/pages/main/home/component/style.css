@@ -9,8 +9,10 @@
 
 .search-box {
   display: flex;
-  margin-top: calc(15% - 40px);
   padding: 0 48px;
+  width: 90%;
+  margin: 0 auto;
+  margin-top: calc(15% - 40px);
 }
 .search-input {
   flex: 1;
