@@ -377,7 +377,7 @@ export class PublicComponent implements OnInit {
           temp.title,
           "text-align: center;font-size: 18px;font-weight: 600;",
         ],
-        area: ["1150px", "650px"],
+        area: ["1350px", "650px"],
         shade: 0,
         maxmin: true,
         moveOut: true,

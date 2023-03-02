@@ -75,7 +75,7 @@
             [(nzPageSize)]="pageSize"
             [nzScroll]="{
               x: 150 * attrList.length + 250 + 'px',
-              y: pageHeight - 220 + 'px'
+              y: pageHeight - 270 + 'px'
             }"
             (nzPageIndexChange)="initTableData()"
             (nzPageSizeChange)="initTableData(true)"
@@ -533,7 +533,7 @@
               </details>
             </ng-container>
           </div>
-          <div>
+          <div style="overflow: auto;">
             <time-line [timelineData]="modal.timelineData"></time-line>
           </div>
           <!--其他关系-->

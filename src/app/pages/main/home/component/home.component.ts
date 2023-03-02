@@ -18,6 +18,8 @@ declare var layer: any;
   styleUrls: ["./style.css"],
 })
 export class HomeComponent implements OnInit, AfterViewInit {
+  uploading = false;
+  fileList: UploadFile[] = [];
   // 全局搜索关键字
   keywords: string = "";
   moduletype: string = "全部分类";
@@ -111,6 +113,82 @@ export class HomeComponent implements OnInit, AfterViewInit {
         that.moduletypelist = [{ moduleName: "全部分类" }];
       }
     });
+  }
+   // 批量查询下载模板
+   downloadFile() {
+    const url ="instance/ipBulkQueryTemplateDownload.do"
+    const filename ="ip批量查询模板.xlsx"
+    var xhr = new XMLHttpRequest();
+    xhr.open("post", config.webServer + url, true);
+
+    xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xhr.responseType = "blob"; // 返回类型blob
+    xhr.withCredentials = true;
+    xhr.send("");
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState == 4 && xhr.status == 200) {
+        var blob = xhr.response;
+        var fileName = filename;
+        if (window.navigator.msSaveOrOpenBlob) {
+          // IE浏览器下
+          navigator.msSaveBlob(blob, fileName);
+        } else {
+          var link = document.createElement("a");
+          link.href = window.URL.createObjectURL(blob);
+          link.download = fileName;
+          link.click();
+          window.URL.revokeObjectURL(link.href);
+        }
+      }
+    };
+  }
+  beforeUpload = (file: UploadFile): any => {
+    this.fileList = [];
+    if (file.name.indexOf(".xlsx") > 0) {
+      this.fileList.push(file);
+      this.handleUpload();
+    } else {
+      toastr["warning"]("文件格式错误", "提示：");
+    }
+    return false;
+  };
+  fileName = "";
+  handleUpload(): void {
+    let that = this;
+    const formData = new FormData();
+    const result = this.fileList 
+    const url ="instance/ipBulkQuery.do"
+    result.forEach((file: any) => {
+      that.fileName = file.name;
+      formData.append("file", file);
+    });
+    this.uploading = true;
+    var xhr = new XMLHttpRequest();
+    xhr.open("post", config.webServer + url, true);
+
+    xhr.responseType = "blob"; // 返回类型blob
+    xhr.withCredentials = true;
+    xhr.send(formData);
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState == 4 && xhr.status == 200) {
+        that.uploading = false;
+        var blob = xhr.response;
+        var fileName = that.fileName;
+        that.fileList = [];
+        if (window.navigator.msSaveOrOpenBlob) {
+          // IE浏览器下
+          navigator.msSaveBlob(blob, fileName);
+        } else {
+          var link = document.createElement("a");
+          link.href = window.URL.createObjectURL(blob);
+          link.download = fileName;
+          link.click();
+          window.URL.revokeObjectURL(link.href);
+        }
+      }
+    };
   }
   ngAfterViewInit() {
     this.setScrollTop();
