@@ -99,7 +99,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 show: true,
               },
               {
-                name: "原子模板管理",
+                name: "应用模版",
                 // icon:'fa fa-area-chart',
                 link: "atom-main",
                 show: true,
