@@ -19,6 +19,10 @@
         />
       </nz-input-group>
       <ng-template #suffixIcon>
+        <i class="anticon anticon-close"
+            *ngIf="keyword.length !== 0"
+            (click)="clearKeyword()"
+          ></i>
         <i class="anticon anticon-search"></i>
       </ng-template>
       <div style="display: flex; justify-content: flex-start; flex-wrap: wrap">
