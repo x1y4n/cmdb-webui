@@ -149,35 +149,30 @@ export class AtomComponent implements OnInit {
   }
   // 搜索框失去焦点
   searchInput() {
+    this.atomData = [...JSON.parse(JSON.stringify(this.atomDataCopy))];
     var brr: Array<any> = [];
     var keyword = this.keyword;
-    function arrmap(data: Array<any>) {
-      data.map((item: Object) => {
-        if (
-          item["name"].toLowerCase().indexOf(keyword.trim().toLowerCase()) > -1
-        ) {
-          brr.push(item);
-        }
-        item["processTemplateList"] &&
-          item["processTemplateList"].length > 0 &&
-          item["processTemplateList"].map((obj: Object) => {
-            if (
-              obj["name"].toLowerCase().indexOf(keyword.trim().toLowerCase()) >
-              -1
-            ) {
-              brr.push(item);
-            }
-          });
-      });
-    }
-
     if (this.keyword.trim() != "") {
-      arrmap(this.atomData);
+      this.atomData.map((item: Object) => {
+        let tempItem = item;
+        if(item["processTemplateList"] && item["processTemplateList"].length > 0) {
+          let tempProcessList = item["processTemplateList"].filter((obj: Object) => {
+            return obj["name"].toLowerCase().indexOf(keyword.trim().toLowerCase()) > -1
+          });
+          tempItem["processTemplateList"] = tempProcessList
+          brr.push(tempItem)
+        }
+      });
       let crr: Set<any> = new Set(brr);
       this.atomData = [...Array.from(crr)];
     } else {
       this.atomData = [...JSON.parse(JSON.stringify(this.atomDataCopy))];
     }
+  }
+  // 清空搜索关键字
+  clearKeyword() {
+    this.keyword = "";
+    this.atomData = [...JSON.parse(JSON.stringify(this.atomDataCopy))];
   }
   // 分类和模板 鼠标移入、移出
   objBoxmouseover(e: Object) {

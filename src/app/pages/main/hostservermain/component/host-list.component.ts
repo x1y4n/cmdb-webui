@@ -181,7 +181,7 @@ export class HostListComponent implements OnChanges, OnInit {
     // { attributesName: "所属拓扑" },
     { attributesName: "是否为虚拟机" },
     { attributesName: "所属应用系统" },
-    { attributesName: "是否开启超线程" },
+    // { attributesName: "是否开启超线程" },
     { attributesName: "部署环境" },
     { attributesName: "运维负责人" },
     { attributesName: "操作系统类型" },
@@ -201,6 +201,8 @@ export class HostListComponent implements OnChanges, OnInit {
     { attributesName: "审计状态" },
     { attributesName: "最后审计时间" },
     { attributesName: "维护公有云内容" },
+    { attributesName: "主机类型" },
+    { attributesName: "主备类型" },
     { attributesName: "节点编号" },
     { attributesName: "信息状态" },
   ];
