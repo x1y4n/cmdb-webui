@@ -34,14 +34,14 @@
                 </span>
                 <span class="host-num">{{ node.origin.number }}</span>
                 <span class="node-button">
-                  <!-- <button nz-button nzType="primary" nzSize="small" *ngIf="
+                  <button nz-button nzType="primary" nzSize="small" *ngIf="
                       node.isShow &&
                       node.origin.objType !== 'component' &&
                       node.origin.objType !== 'cluster' &&
                       node.origin.id
                     " (click)="syncTopo(node); $event.stopPropagation()">
                     同步
-                  </button> -->
+                  </button>
                   <button nz-button nzType="primary" nzSize="small" *ngIf="
                       node.isShow &&
                       node.origin.objType !== 'component' &&
