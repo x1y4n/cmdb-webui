@@ -385,7 +385,7 @@ export class PublicComponent implements OnInit {
         content: $(`#${row.ID}`),
         zIndex: layer.zIndex,
         success: function (layero: any) {
-          if (this.muduleName === "主机") that.onResize();
+          if (that.muduleName === "主机") that.onResize();
           layer.setTop(layero);
           layer.close(that.wait);
         },
@@ -422,7 +422,7 @@ export class PublicComponent implements OnInit {
     this.dataSetAll.forEach((ele: any) => {
       if (ele.checked) this.checkedData.push(ele);
     });
-    if (this.dataSetAll.length === 0) return toastr["warning"]("请选择机器");
+    if (this.checkedData.length === 0) return toastr["warning"]("请选择要反馈的实例");
     this.attributeValueIncorrect = false;
     this.relationshipIncorrect = false;
     this.remarks = "";
