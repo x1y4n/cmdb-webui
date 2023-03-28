@@ -1077,7 +1077,12 @@ export class PublicComponent implements OnInit {
   toHostserverMain(modal: object) {
     let username = new cookie().getCookieValue("userName")
     let trueName = new cookie().getCookieValue("trueName")
-    if (
+    if (!modal['MaintainGroupID']){
+      toastr["warning"](
+        "该主机当前还未认领，需主机运维负责人认领到维护组后才可以编辑主机相关信息~",
+        "提示："
+      );
+    } else if ( 
       username === "cmdbadmin" ||
       modal["维护组管理员"].indexOf(trueName) !== -1 ||
       modal["维护组成员"].indexOf(trueName) !== -1
