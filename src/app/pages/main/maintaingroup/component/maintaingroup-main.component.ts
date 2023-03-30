@@ -77,6 +77,7 @@ export class MaintaingroupMainComponent implements OnInit {
     if (this.userName !== 'cmdbadmin') {
       this.toggleMenu(false)
       this.validateForm1.get('groupManagerID').disable()
+      this.validateForm1.get('systemCode').disable()
     }
     this.validateForm1.get('label').disable()
     this.validateForm1.get('OrganizationName').disable()
