@@ -250,6 +250,7 @@
     </div>
   </ng-template>
 </nz-modal>
+
 <ng-container *ngFor="let modal of modalList">
   <div
     *ngIf="modal !== null"
@@ -315,60 +316,238 @@
             *ngIf="modal.newModInsFlag == 1"
             style="height: 93%; overflow-y: auto; width: 100%"
           >
-            <div class="header-content" *ngIf="moduleName==='主机'">
-              
-              <h4>{{ modal.ip }}</h4>
-              <div class="header-detail" >
-                <span class="link" (click)="toHostserverMain(modal)"
-                  >所属维护组：{{ modal["所属维护组"]||'无' }}</span>
-
-                <span>维护组管理员：{{ modal["维护组管理员"] || '无' }}</span>
-                <!-- <div class="ellipsis" [split-text]=“文字”></div> -->
-                <div class="ellipsis" [ngClass]="{ 'show-all': showExpansion }">
-                  <span  [ngStyle]="{'width': 'calc(100% - 40px)'}" #navigationElement>
-                    维护组成员：{{ modal["维护组成员"] || '无' }}
-                  </span>
-                  <span *ngIf="showExpansionBtn" (click)="showExpansion = !showExpansion" class="icon anticon" [ngClass]="{'anticon-down':!showExpansion ,'anticon-up':showExpansion}"></span>
+            <!-- 锚点 -->
+            <div class="anchor-point">
+              <div *ngFor="let anchor of anchorPointList">
+                <span class="anchor-hover" (click)="testctrl(anchor.id)">{{
+                  anchor.name
+                }}</span>
+                <div *ngFor="let attr of anchor.children">
+                  <span class="anchor-hover" (click)="testctrl(attr.id)">
+                    {{ attr.name }}</span
+                  >
+                  <div *ngFor="let rela of attr.children">
+                    <span class="anchor-hover" (click)="testctrl(rela.id)">
+                      {{ rela.name }}</span
+                    >
+                  </div>
                 </div>
               </div>
             </div>
-
-            <ng-container *ngFor="let group of modal.attrGroup">
-              <details
-                *ngIf="group.attributesGroupName == '基础属性'"
-                class="modal-div"
-                open
-              >
-                <summary
-                  style="
-                    padding-left: 10px;
-                    height: 38px;
-                    background-color: #fafafa;
-                  "
+            <div class="header-content" *ngIf="moduleName === '主机'">
+              <h4>{{ modal.ip }}</h4>
+              <div class="header-detail">
+                <span class="link" (click)="toHostserverMain(modal)"
+                  >所属维护组：{{ modal["所属维护组"] || "无" }}</span
                 >
-                  <span style="line-height: 34px; font-size: 12px"
-                    >基础属性</span
-                  >
-                </summary>
-                <div class="attr-div">
-                  <span class="attr-span-left">名称 :</span>
+
+                <span>维护组管理员：{{ modal["维护组管理员"] || "无" }}</span>
+                <!-- <div class="ellipsis" [split-text]=“文字”></div> -->
+                <div class="ellipsis" [ngClass]="{ 'show-all': showExpansion }">
                   <span
-                    [title]="modal.insAttrData['CICode']"
-                    class="attr-span-right"
-                    >{{ modal.insAttrData["名称"] }}</span
+                    [ngStyle]="{ width: 'calc(100% - 40px)' }"
+                    #navigationElement
                   >
-                </div>
-                <div class="attr-div">
-                  <span class="attr-span-left">CICode :</span>
+                    维护组成员：{{ modal["维护组成员"] || "无" }}
+                  </span>
                   <span
-                    [title]="modal.insAttrData['CICode']"
-                    class="attr-span-right"
-                    >{{ modal.insAttrData["CICode"] }}</span
-                  >
+                    *ngIf="showExpansionBtn"
+                    (click)="showExpansion = !showExpansion"
+                    class="icon anticon"
+                    [ngClass]="{
+                      'anticon-down': !showExpansion,
+                      'anticon-up': showExpansion
+                    }"
+                  ></span>
                 </div>
-                <ng-container *ngFor="let row of modal.nextAttrData">
-                  <ng-container [ngSwitch]="row.attributesGroupName">
-                    <ng-container *ngIf="row.attributesName !== '名称'">
+              </div>
+            </div>
+            <div style="padding-right: 180px">
+              <ng-container *ngFor="let group of modal.attrGroup">
+                <details
+                  *ngIf="group.attributesGroupName == '基础属性'"
+                  class="modal-div"
+                  [id]="'attr_' + group.attributesGroupID"
+                  open
+                >
+                  <summary
+                    style="
+                      padding-left: 10px;
+                      height: 38px;
+                      background-color: #fafafa;
+                    "
+                  >
+                    <span style="line-height: 34px; font-size: 12px"
+                      >基础属性</span
+                    >
+                  </summary>
+                  <div class="attr-div">
+                    <span class="attr-span-left">名称 :</span>
+                    <span
+                      [title]="modal.insAttrData['CICode']"
+                      class="attr-span-right"
+                      >{{ modal.insAttrData["名称"] }}</span
+                    >
+                  </div>
+                  <div class="attr-div">
+                    <span class="attr-span-left">CICode :</span>
+                    <span
+                      [title]="modal.insAttrData['CICode']"
+                      class="attr-span-right"
+                      >{{ modal.insAttrData["CICode"] }}</span
+                    >
+                  </div>
+                  <ng-container *ngFor="let row of modal.nextAttrData">
+                    <ng-container [ngSwitch]="row.attributesGroupName">
+                      <ng-container *ngIf="row.attributesName !== '名称'">
+                        <div
+                          class="attr-div"
+                          *ngSwitchCase="group.attributesGroupName"
+                        >
+                          <span class="attr-span-left"
+                            >{{ row.attributesName }} :</span
+                          >
+                          <span
+                            [title]="modal.insAttrData[row.attributesName]"
+                            [ngClass]="{
+                              'attr-span-right-long':
+                                row.attributesType == 'LONGSTRING' ||
+                                row.attributesType == 'TEXT',
+                              'attr-span-right':
+                                row.attributesType != 'LONGSTRING' &&
+                                row.attributesType != 'TEXT'
+                            }"
+                            >{{ modal.insAttrData[row.attributesName] }}</span
+                          >
+                        </div>
+                      </ng-container>
+                    </ng-container>
+                  </ng-container>
+                </details>
+              </ng-container>
+
+              <!--关系属性-->
+              <ng-container>
+                <details class="modal-div" open id="attr" id="attr">
+                  <summary
+                    style="
+                      padding-left: 10px;
+                      height: 38px;
+                      background-color: #fafafa;
+                    "
+                  >
+                    <span style="line-height: 34px; font-size: 12px"
+                      >关系信息</span
+                    >
+                  </summary>
+                  <div
+                    style="
+                      width: 100%;
+                      overflow-y: auto;
+                      background-color: #fff;
+                      border: none;
+                    "
+                  >
+                    <ng-container *ngFor="let relaTab of modal.allRelaGroup">
+                      <ng-container
+                        *ngIf="relaTab.ralationshipGroupName == '基础关系'"
+                      >
+                        <div class="rela-table">
+                          <ng-container *ngFor="let rela of modal.InsRela">
+                            <div
+                              [id]="'rela_' + rela.ralationshipTypeID"
+                              style="border-bottom: 1px solid #ccc"
+                              *ngIf="rela.instance && rela.instance.length > 0"
+                            >
+                              <span class="rela-spans">
+                                {{ rela.ralationshipTypeName }}
+                                {{ rela.ralationshipModule }}:</span
+                              >
+                              <!--table-->
+                              <div
+                                class="scroll-style"
+                                style="
+                                  width: 100%;
+                                  overflow-x: auto;
+                                  margin-bottom: 24px;
+                                "
+                              >
+                                <table
+                                  class="table-hover"
+                                  style="
+                                    border: 1px solid #ddd;
+                                    margin-left: 10px;
+                                    margin-top: 12px;
+                                    margin-bottom: 12px;
+                                  "
+                                >
+                                  <tbody>
+                                    <tr>
+                                      <th
+                                        style="
+                                          text-align: center;
+                                          background-color: #f3f3f3;
+                                          font-weight: 400;
+                                          font-size: 12px;
+                                          height: 26px;
+                                          border: 1px solid rgb(221, 221, 221);
+                                        "
+                                        *ngFor="let th of rela.thData"
+                                      >
+                                        {{ th.value }}
+                                      </th>
+                                    </tr>
+                                    <tr
+                                      style="cursor: pointer"
+                                      *ngFor="let ins of rela.instance"
+                                    >
+                                      <td
+                                        style="
+                                          font-size: 12px;
+                                          height: 26px;
+                                          border: 1px solid #ddd;
+                                          padding-left: 6px;
+                                          padding-right: 6px;
+                                        "
+                                        *ngFor="let th of rela.thData"
+                                        [title]="ins[th.value]"
+                                        [ngStyle]="getStyle(th.value)"
+                                      >
+                                        {{ ins[th.value] }}
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </ng-container>
+                        </div>
+                      </ng-container>
+                    </ng-container>
+                  </div>
+                </details>
+              </ng-container>
+              <!--其他属性-->
+              <ng-container *ngFor="let group of modal.attrGroup">
+                <details
+                  *ngIf="group.attributesGroupName != '基础属性'"
+                  class="modal-div"
+                  [id]="'attr_' + group.attributesGroupID"
+                  open
+                >
+                  <summary
+                    style="
+                      padding-left: 10px;
+                      height: 38px;
+                      background-color: #fafafa;
+                    "
+                  >
+                    <span style="line-height: 34px; font-size: 12px">{{
+                      group.attributesGroupName
+                    }}</span>
+                  </summary>
+                  <ng-container *ngFor="let row of modal.nextAttrData">
+                    <ng-container [ngSwitch]="row.attributesGroupName">
                       <div
                         class="attr-div"
                         *ngSwitchCase="group.attributesGroupName"
@@ -378,162 +557,17 @@
                         >
                         <span
                           [title]="modal.insAttrData[row.attributesName]"
-                          [ngClass]="{
-                            'attr-span-right-long':
-                              row.attributesType == 'LONGSTRING' ||
-                              row.attributesType == 'TEXT',
-                            'attr-span-right':
-                              row.attributesType != 'LONGSTRING' &&
-                              row.attributesType != 'TEXT'
-                          }"
+                          class="attr-span-right"
                           >{{ modal.insAttrData[row.attributesName] }}</span
                         >
                       </div>
                     </ng-container>
                   </ng-container>
-                </ng-container>
-              </details>
-            </ng-container>
-
-            <!--关系属性-->
-            <ng-container>
-              <details class="modal-div" open>
-                <summary
-                  style="
-                    padding-left: 10px;
-                    height: 38px;
-                    background-color: #fafafa;
-                  "
-                >
-                  <span style="line-height: 34px; font-size: 12px"
-                    >关系信息</span
-                  >
-                </summary>
-                <div
-                  style="
-                    width: 100%;
-                    overflow-y: auto;
-                    background-color: #fff;
-                    border: none;
-                  "
-                >
-                  <ng-container *ngFor="let relaTab of modal.allRelaGroup">
-                    <ng-container
-                      *ngIf="relaTab.ralationshipGroupName == '基础关系'"
-                    >
-                      <div class="rela-table">
-                        <ng-container *ngFor="let rela of modal.InsRela">
-                          <div
-                            style="border-bottom: 1px solid #ccc"
-                            *ngIf="rela.instance && rela.instance.length > 0"
-                          >
-                            <span class="rela-spans">
-                              {{ rela.ralationshipTypeName }}
-                              {{ rela.ralationshipModule }}:</span
-                            >
-                            <!--table-->
-                            <div
-                              class="scroll-style"
-                              style="
-                                width: 100%;
-                                overflow-x: auto;
-                                margin-bottom: 24px;
-                              "
-                            >
-                              <table
-                                class="table-hover"
-                                style="
-                                  border: 1px solid #ddd;
-                                  margin-left: 10px;
-                                  margin-top: 12px;
-                                  margin-bottom: 12px;
-                                "
-                              >
-                                <tbody>
-                                  <tr>
-                                    <th
-                                      style="
-                                        text-align: center;
-                                        background-color: #f3f3f3;
-                                        font-weight: 400;
-                                        font-size: 12px;
-                                        height: 26px;
-                                        border: 1px solid rgb(221, 221, 221);
-                                      "
-                                      *ngFor="let th of rela.thData"
-                                    >
-                                      {{ th.value }}
-                                    </th>
-                                  </tr>
-                                  <tr
-                                    style="cursor: pointer"
-                                    *ngFor="let ins of rela.instance"
-                                  >
-                                    <td
-                                      style="
-                                        font-size: 12px;
-                                        height: 26px;
-                                        border: 1px solid #ddd;
-                                        padding-left: 6px;
-                                        padding-right: 6px;
-                                      "
-                                      *ngFor="let th of rela.thData"
-                                      [title]="ins[th.value]"
-                                      [ngStyle]="getStyle(th.value)"
-                                    >
-                                      {{ ins[th.value] }}
-                                    </td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                            </div>
-                          </div>
-                        </ng-container>
-                      </div>
-                    </ng-container>
-                  </ng-container>
-                </div>
-              </details>
-            </ng-container>
-            <!--其他属性-->
-            <ng-container *ngFor="let group of modal.attrGroup">
-              <details
-                *ngIf="group.attributesGroupName != '基础属性'"
-                class="modal-div"
-                open
-              >
-                <summary
-                  style="
-                    padding-left: 10px;
-                    height: 38px;
-                    background-color: #fafafa;
-                  "
-                >
-                  <span style="line-height: 34px; font-size: 12px">{{
-                    group.attributesGroupName
-                  }}</span>
-                </summary>
-                <ng-container *ngFor="let row of modal.nextAttrData">
-                  <ng-container [ngSwitch]="row.attributesGroupName">
-                    <div
-                      class="attr-div"
-                      *ngSwitchCase="group.attributesGroupName"
-                    >
-                      <span class="attr-span-left"
-                        >{{ row.attributesName }} :</span
-                      >
-                      <span
-                        [title]="modal.insAttrData[row.attributesName]"
-                        class="attr-span-right"
-                        >{{ modal.insAttrData[row.attributesName] }}</span
-                      >
-                    </div>
-                  </ng-container>
-                </ng-container>
-              </details>
-            </ng-container>
+                </details>
+              </ng-container>
+            </div>
           </div>
-          <div style="overflow: auto;">
+          <div style="overflow: auto">
             <time-line [timelineData]="modal.timelineData"></time-line>
           </div>
           <!--其他关系-->

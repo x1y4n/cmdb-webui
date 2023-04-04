@@ -19,7 +19,6 @@ declare var layer: any;
 declare var config: any;
 declare var cookie: any;
 
-
 @Component({
   selector: "public",
   templateUrl: "./../view/public.component.html",
@@ -70,6 +69,7 @@ export class PublicComponent implements OnInit {
   ids: any[] = [];
   wait: any;
   moduleNumber: any = [];
+  anchorPointList: any = []; //锚点列表
 
   globalSearch: any;
 
@@ -125,6 +125,41 @@ export class PublicComponent implements OnInit {
         this.queryES(item.moduletype);
       }
     });
+  }
+  formatterAnchor() {
+    console.log("this.modalList", this.modalList);
+    let list = this.modalList.map((res) => {
+      let anchor = [];
+      let alllist = [...res.allRelaGroup, ...res.attrGroup];
+      anchor = alllist.map((attr) => {
+        let params = { id: "", name: "", children: new Array() };
+        if (attr.attributesGroupName) {
+          params.name = attr.attributesGroupName;
+          params.id = `attr_${attr.attributesGroupID}`;
+        } else {
+          params.name = attr.ralationshipGroupName;
+          params.id = `attr`;
+          params.children = res.InsRela.filter(
+            (rela: any) => rela.instance && rela.instance.length > 0
+          ).map((last: any) => {
+            return {
+              name: `${last.ralationshipTypeName}${last.ralationshipModule}`,
+              id: `rela_${last.ralationshipTypeID}`,
+            };
+          });
+        }
+        return params;
+      });
+      return { children: anchor };
+    });
+    this.anchorPointList = list;
+  }
+  testctrl(id: string) {
+    console.log(id);
+    console.log(document.querySelector(`#${id}`));
+    if (document.querySelector(`#${id}`)) {
+      document.querySelector(`#${id}`).scrollIntoView(false);
+    }
   }
   exportLoading: number = 0;
   exportModule() {
@@ -349,7 +384,7 @@ export class PublicComponent implements OnInit {
   showLayer(row: any) {
     var that = this;
     let temp = {
-      title: that.insAttrData["名称"]+'详情页',
+      title: that.insAttrData["名称"] + "详情页",
       Id: row.ID,
       newModInsFlag: 1,
       ip: that.moduleName == "主机" ? row.IP : "",
@@ -361,12 +396,12 @@ export class PublicComponent implements OnInit {
       timelineData: that.timelineData,
       // isFade: true,
       isLoadingFinish: false,
-      MaintainGroupID:row.MaintainGroupID,
+      MaintainGroupID: row.MaintainGroupID,
       所属维护组: row["所属维护组"],
       维护组管理员: row["维护组管理员"],
       维护组成员: row["维护组成员"],
     };
-    if (this.muduleName === "主机") temp.title = row.IP+'详情页';
+    if (this.muduleName === "主机") temp.title = row.IP + "详情页";
     var mlength = that.modalList.length;
     that.ids.push(row.ID);
     that.modalList.push(temp);
@@ -422,7 +457,8 @@ export class PublicComponent implements OnInit {
     this.dataSetAll.forEach((ele: any) => {
       if (ele.checked) this.checkedData.push(ele);
     });
-    if (this.checkedData.length === 0) return toastr["warning"]("请选择要反馈的实例");
+    if (this.checkedData.length === 0)
+      return toastr["warning"]("请选择要反馈的实例");
     this.attributeValueIncorrect = false;
     this.relationshipIncorrect = false;
     this.remarks = "";
@@ -801,6 +837,8 @@ export class PublicComponent implements OnInit {
           temp["isLoadingFinish"] = true;
         }
       }
+
+      this.formatterAnchor();
     }, 1000);
   }
 
@@ -1075,20 +1113,20 @@ export class PublicComponent implements OnInit {
   }
   // 当前登录用户是否属于维护组管理员或成员
   toHostserverMain(modal: object) {
-    let username = new cookie().getCookieValue("userName")
-    let trueName = new cookie().getCookieValue("trueName")
-    if (!modal['MaintainGroupID']){
+    let username = new cookie().getCookieValue("userName");
+    let trueName = new cookie().getCookieValue("trueName");
+    if (!modal["MaintainGroupID"]) {
       toastr["warning"](
         "该主机当前还未认领，需主机运维负责人认领到维护组后才可以编辑主机相关信息~",
         "提示："
       );
-    } else if ( 
+    } else if (
       username === "cmdbadmin" ||
       modal["维护组管理员"].indexOf(trueName) !== -1 ||
       modal["维护组成员"].indexOf(trueName) !== -1
     ) {
       this.router.navigate(["/main/hostserver-main"], {
-        queryParams: { maintainGroupID: modal['MaintainGroupID'] },
+        queryParams: { maintainGroupID: modal["MaintainGroupID"] },
       });
     } else {
       toastr["warning"](
