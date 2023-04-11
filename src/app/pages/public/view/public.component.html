@@ -452,10 +452,10 @@
                       <ng-container
                         *ngIf="relaTab.ralationshipGroupName == '基础关系'"
                       >
-                        <div class="rela-table">
+                        <div class="rela-table" style="margin-right: 55px;">
                           <ng-container *ngFor="let rela of modal.InsRela">
                             <div
-                              [id]="'rela_' + rela.ralationshipTypeID"
+                              [id]="'rela_' + rela.ralationshipID"
                               style="border-bottom: 1px solid #ccc"
                               *ngIf="rela.instance && rela.instance.length > 0"
                             >

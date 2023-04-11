@@ -63,6 +63,7 @@ export class PublicComponent implements OnInit {
   //时间轴数据
   timelineData: Array<any> = [];
 
+
   // 当前实例
   curIns: string = "";
   modalList: any[] = [];
@@ -144,7 +145,7 @@ export class PublicComponent implements OnInit {
           ).map((last: any) => {
             return {
               name: `${last.ralationshipTypeName}${last.ralationshipModule}`,
-              id: `rela_${last.ralationshipTypeID}`,
+              id: `rela_${last.ralationshipID}`,
             };
           });
         }
