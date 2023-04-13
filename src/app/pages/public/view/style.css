@@ -7,13 +7,13 @@ td {
 }
 .rela-table th:first-child,
 .rela-table td:first-child {
-    position: sticky;
-    background-color: #fff;
-    left: 0;    
-    text-align: center;
-    right: 0px;
-    border-left: 1px solid #DDDDDD ;
-    width: 100px;
+  position: sticky;
+  background-color: #fff;
+  left: 0;
+  text-align: center;
+  right: 0px;
+  border-left: 1px solid #dddddd;
+  width: 100px;
 }
 .container {
   width: 100%;
@@ -356,4 +356,10 @@ summary {
 }
 .icon {
   color: #3a88ff;
+}
+::ng-deep .newForm .ant-form-item {
+  margin-bottom: 0px;
+}
+::ng-deep .ant-calendar-picker {
+  width: 350px;
 }
