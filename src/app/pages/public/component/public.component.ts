@@ -5,6 +5,7 @@ import {
   OnInit,
   Injectable,
 } from "@angular/core";
+import { FormBuilder, FormGroup, FormControl } from "@angular/forms";
 import { CmdbService } from "../../../core/service/cmdb-service.service";
 import { Observable } from "rxjs/Observable";
 import { Router, ActivatedRoute } from "@angular/router";
@@ -12,6 +13,9 @@ import { TimelineComponent } from "../../../core/timeline/component/timeline.com
 import * as XLSX from "xlsx";
 import * as FileSaver from "file-saver";
 import { type } from "os";
+import { registerLocaleData } from "@angular/common";
+import zh from "@angular/common/locales/zh";
+registerLocaleData(zh);
 declare var toastr: any;
 declare var $: any;
 declare var swal: any;
@@ -63,7 +67,6 @@ export class PublicComponent implements OnInit {
   //时间轴数据
   timelineData: Array<any> = [];
 
-
   // 当前实例
   curIns: string = "";
   modalList: any[] = [];
@@ -79,7 +82,31 @@ export class PublicComponent implements OnInit {
     服务器: "包含序列号、机柜、U数等信息",
   };
 
+  currentModuleID: string = "";
+  currentInstanceID: string = "";
+  modifiedtotal: number = 0;
+  modifiedpageSize: number = 10;
+  modifiedpageIndex: number = 1;
+  modifiedloading: Boolean = false; //变更记录表格loading
+  validateFormServer: FormGroup;
+
+  startTime: string = "";
+  endTime: string = "";
+  controlArrayServer: any = [
+    { name: "时间范围", key: "dateTime" },
+    { name: "用户", key: "username", lists: [] },
+    {
+      name: "类型",
+      key: "typeValue",
+      lists: [
+        { label: "新增", value: "新增" },
+        { label: "修改", value: "修改" },
+        { label: "删除", value: "删除" },
+      ],
+    },
+  ];
   constructor(
+    private fb: FormBuilder,
     private CmdbService: CmdbService,
     private router: Router,
     private route: ActivatedRoute
@@ -126,6 +153,12 @@ export class PublicComponent implements OnInit {
         this.queryES(item.moduletype);
       }
     });
+
+    this.validateFormServer = this.fb.group({});
+    console.log(this.validateFormServer);
+    for (let i of this.controlArrayServer) {
+      this.validateFormServer.addControl(i.key, new FormControl());
+    }
   }
   formatterAnchor() {
     console.log("this.modalList", this.modalList);
@@ -813,6 +846,9 @@ export class PublicComponent implements OnInit {
           // that.saveAllResult[that.ind]["allRelaGroup"] = that.getAllRelaGroup(
           that.getAllRelaGroup(row.moduleID);
           // that.saveAllResult[that.ind]["timelineData"] = that.getTimeLineData(
+          // 当前模块id 和id
+          that.currentModuleID = row.moduleID;
+          that.currentInstanceID = row.ID;
           that.getTimeLineData(row.moduleID, row.ID);
           that.saveName.push(that.selRowName);
           // this.insDetail.dialog("open")
@@ -987,17 +1023,49 @@ export class PublicComponent implements OnInit {
       }
     });
   }
-
+  onTimeChange(result: Array<any>): void {
+    if (!result || result.length === 0) {
+      this.startTime = "";
+      this.endTime = "";
+    } else {
+      this.startTime = this.formatDateTime(result[0]);
+      this.endTime = this.formatDateTime(result[1]);
+    }
+  }
+  onTimeOk(result: Date): void {}
+  formatDateTime(date: any) {
+    var y = date.getFullYear();
+    var m = date.getMonth() + 1;
+    m = m < 10 ? "0" + m : m;
+    var d = date.getDate();
+    d = d < 10 ? "0" + d : d;
+    var h = date.getHours();
+    h = h < 10 ? "0" + h : h;
+    var minute = date.getMinutes();
+    minute = minute < 10 ? "0" + minute : minute;
+    var second = date.getSeconds();
+    second = second < 10 ? "0" + second : second;
+    return y + "-" + m + "-" + d + " " + h + ":" + minute + ":" + second;
+  }
+  resetSearch() {
+    this.validateFormServer.reset();
+  }
+  queryModification() {
+    this.getTimeLineData();
+  }
   //获取时间轴数据
-  getTimeLineData(moduleID: string, instanceID: string) {
+  getTimeLineData(
+    moduleID: string = this.currentModuleID,
+    instanceID: string = this.currentInstanceID
+  ) {
+    let username = this.validateFormServer.value.username || "";
+    let typeValue = this.validateFormServer.value.typeValue || "";
     var curThis = this;
+    curThis.modifiedloading = true;
     let ind = curThis.ind;
     let arr = curThis.saveAllResult;
-    let url =
-      "warehouse/getRecord.do?moduleID=" +
-      moduleID +
-      "&instanceID=" +
-      instanceID;
+
+    let url = `warehouse/getRecord.do?moduleID=${moduleID}&instanceID=${instanceID} &startTime=${this.startTime}&endTime=${this.endTime}&username=${username}&type=${typeValue}`;
     curThis.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
         // curThis.timelineData = data.data
@@ -1084,11 +1152,14 @@ export class PublicComponent implements OnInit {
             }
           }
         });
-
+        console.log(curThis.timelineData, "---");
         arr[ind]["timelineData"] = curThis.timelineData;
         this.saveAllResult = arr;
         // return data.data
       }
+
+      this.modifiedtotal = this.timelineData.length;
+      curThis.modifiedloading = false;
     });
   }
 

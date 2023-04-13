@@ -452,7 +452,7 @@
                       <ng-container
                         *ngIf="relaTab.ralationshipGroupName == '基础关系'"
                       >
-                        <div class="rela-table" style="margin-right: 55px;">
+                        <div class="rela-table" style="margin-right: 55px">
                           <ng-container *ngFor="let rela of modal.InsRela">
                             <div
                               [id]="'rela_' + rela.ralationshipID"
@@ -567,8 +567,133 @@
               </ng-container>
             </div>
           </div>
-          <div style="overflow: auto">
-            <time-line [timelineData]="modal.timelineData"></time-line>
+          <div
+            style="
+              height: 94%;
+              overflow-y: auto;
+              width: 100%;
+              padding: 12px;
+              background: #fff;
+            "
+          >
+            <!-- <time-line [timelineData]="modal.timelineData"></time-line> -->
+            <form
+              nz-form
+              [formGroup]="validateFormServer"
+              style="background-color: #ffffff; border: 0; padding-bottom: 12px"
+            >
+              <div class="newForm">
+                <div nz-row>
+                  <div
+                    nz-col
+                    [nzSpan]="12"
+                    *ngFor="
+                      let control of controlArrayServer;
+                      let controlIndex = index
+                    "
+                  >
+                    <nz-form-item nzFlex>
+                      <nz-form-label [nzFor]="control.name" style="width: 70px">
+                        {{ control.name }}
+                      </nz-form-label>
+                      <nz-form-control>
+                        <nz-range-picker
+                          style="width: 350px"
+                          *ngIf="control.name == '时间范围'"
+                          [nzShowTime]="{ nzFormat: 'HH:mm' }"
+                          nzFormat="yyyy-MM-dd HH:mm"
+                          [nzPlaceHolder]="['开始时间', '结束时间']"
+                          (ngModelChange)="onTimeChange($event)"
+                          (nzOnOk)="onTimeOk($event)"
+                          [formControlName]="control.key"
+                          [attr.id]="control.key"
+                        ></nz-range-picker>
+                        <input
+                          *ngIf="control.name == '用户'"
+                          style="font-size: 12px; width: 350px"
+                          nz-input
+                          [placeholder]=""
+                          [formControlName]="control.key"
+                          [attr.id]="control.key"
+                          autocomplete="off"
+                        />
+                        <nz-select
+                          *ngIf="control.name == '类型'"
+                          style="font-size: 12px; width: 350px"
+                          [formControlName]="control.key"
+                          [attr.id]="control.key"
+                          nzShowSearch
+                          nzAllowClear
+                          [nzServerSearch]="control.nzServerSearch"
+                        >
+                          <nz-option
+                            *ngFor="let list of control.lists"
+                            [nzValue]="list.value"
+                            [nzLabel]="list.label"
+                          ></nz-option>
+                        </nz-select>
+                      </nz-form-control>
+                    </nz-form-item>
+                  </div>
+                  <div
+                    nz-col
+                    [nzSpan]="12"
+                    style="text-align: right; padding-right: 24px"
+                  >
+                    <button
+                      nz-button
+                      nzType="primary"
+                      (click)="queryModification()"
+                    >
+                      查询
+                    </button>
+                    <button nz-button nzType="default" (click)="resetSearch()">
+                      重置
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <nz-table
+              style="margin-top: 16px"
+              #ajaxTable1
+              nzShowSizeChanger
+              [nzScroll]="{ y: pageHeight - 300 + 'px' }"
+              [nzFrontPagination]="false"
+              [nzData]="
+                timelineData.slice(
+                  (this.modifiedpageIndex - 1) * this.modifiedpageSize,
+                  this.modifiedpageIndex * this.modifiedpageSize
+                )
+              "
+              [nzLoading]="modifiedloading"
+              [nzTotal]="modifiedtotal"
+              [(nzPageIndex)]="modifiedpageIndex"
+              [(nzPageSize)]="modifiedpageSize"
+            >
+              <thead nzSingleSort>
+                <tr>
+                  <th nzWidth="150px">变更单号</th>
+                  <th nzWidth="150px">变更项</th>
+                  <th nzWidth="150px">原值</th>
+                  <th nzWidth="150px">现值</th>
+                  <th nzWidth="150px">时间</th>
+                  <th nzWidth="150px">用户</th>
+                  <th nzWidth="150px">类型</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let data of ajaxTable1.data">
+                  <td>{{ data.changeFormNumber }}</td>
+                  <td>{{ data.type }}</td>
+                  <td>{{ data.oldData }}</td>
+                  <td>{{ data.newData }}</td>
+                  <td>{{ data.time }}</td>
+                  <td>{{ data.user }}</td>
+                  <td>{{ data.attr }}</td>
+                </tr>
+              </tbody>
+            </nz-table>
           </div>
           <!--其他关系-->
           <!-- <ng-container *ngIf='modal.newModInsFlag!=1'>
