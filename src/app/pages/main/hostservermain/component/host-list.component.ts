@@ -1463,6 +1463,7 @@ export class HostListComponent implements OnChanges, OnInit {
           }
         });
         this.modifiedtotal = this.modifiedListAll.length;
+        this.modifiedpageIndex = 1;
         this.initModifiedData();
       }
       this.modifiedloading = false;
@@ -1642,7 +1643,7 @@ export class HostListComponent implements OnChanges, OnInit {
           "text-align: left;font-size: 18px;font-weight: 600",
         ],
         content: $(`#modalContainer`),
-        area: ["1150px", "650px"],
+        area: ["1150px", "720px"],
         shade: 0,
         maxmin: false,
         moveOut: true,
@@ -1653,6 +1654,7 @@ export class HostListComponent implements OnChanges, OnInit {
         },
         end: function () {
           //右上角关闭回调
+          that.validateFormServer.reset();
         },
       });
     }, 500);

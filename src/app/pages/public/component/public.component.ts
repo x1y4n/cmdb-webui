@@ -446,7 +446,7 @@ export class PublicComponent implements OnInit {
           temp.title,
           "text-align: center;font-size: 18px;font-weight: 600;",
         ],
-        area: ["1350px", "650px"],
+        area: ["1350px", "720px"],
         shade: 0,
         maxmin: true,
         moveOut: true,
@@ -462,6 +462,7 @@ export class PublicComponent implements OnInit {
           //右上角关闭回调
           that.modalList.splice(mlength, 1);
           that.ids.splice(that.ids.indexOf(row.ID), 1);
+          that.validateFormServer.reset();
         },
       });
     }, 1);
@@ -1068,13 +1069,20 @@ export class PublicComponent implements OnInit {
     let url = `warehouse/getRecord.do?moduleID=${moduleID}&instanceID=${instanceID} &startTime=${this.startTime}&endTime=${this.endTime}&username=${username}&type=${typeValue}`;
     curThis.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
-        // curThis.timelineData = data.data
-        // arr[ind]['timelineData'] = this.timelineData
-        // this.saveAllResult = arr
-
         let timelineDatas = data.data;
         curThis.timelineData = [];
         timelineDatas.forEach((item: any) => {
+          item["info"] =
+            (item["description"] &&
+              item["description"].match(/(?<=\[).*?(?=\])/g)) ||
+            [];
+          // 判断变更类型
+          const arr = ["新增", "修改", "删除"];
+          arr.forEach((ele) => {
+            if (item["content"].indexOf(ele) !== -1) {
+              item["attr"] = ele;
+            }
+          });
           if (item.description == null) {
             const T = {
               user: item.content.substring(0, item.content.indexOf(" ")),
@@ -1086,6 +1094,7 @@ export class PublicComponent implements OnInit {
               ),
               time: item.time,
               changeFormNumber: item.changeFormNumber,
+              attr: item.attr,
             };
             curThis.timelineData.push(T);
           } else {
@@ -1108,6 +1117,7 @@ export class PublicComponent implements OnInit {
                 ),
                 time: item.time,
                 changeFormNumber: item.changeFormNumber,
+                attr: item.attr,
               };
               curThis.timelineData.push(L);
             } else {
@@ -1134,6 +1144,7 @@ export class PublicComponent implements OnInit {
                       ),
                       time: item.time,
                       changeFormNumber: item.changeFormNumber,
+                      attr: item.attr,
                     };
                     curThis.timelineData.push(T);
                   }
@@ -1146,19 +1157,18 @@ export class PublicComponent implements OnInit {
                   newData: item.description,
                   time: item.time,
                   changeFormNumber: item.changeFormNumber,
+                  attr: item.attr,
                 };
                 curThis.timelineData.push(T);
               }
             }
           }
         });
-        console.log(curThis.timelineData, "---");
         arr[ind]["timelineData"] = curThis.timelineData;
         this.saveAllResult = arr;
-        // return data.data
       }
-
       this.modifiedtotal = this.timelineData.length;
+      this.modifiedpageIndex = 1;
       curThis.modifiedloading = false;
     });
   }

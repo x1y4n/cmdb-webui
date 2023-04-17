@@ -1,6 +1,5 @@
 <div
   class="portlet-body"
-  [style.height.px]="pageHeight"
   style="
     float: left;
     margin-left: 236px;
@@ -8,6 +7,7 @@
     margin-top: 25px;
     background: white;
     width: calc(100% - 255px);
+    height: 100%;
   "
 >
   <div
@@ -668,6 +668,7 @@
               "
               [nzLoading]="modifiedloading"
               [nzTotal]="modifiedtotal"
+              [nzShowTotal]='totalTemplate2'
               [(nzPageIndex)]="modifiedpageIndex"
               [(nzPageSize)]="modifiedpageSize"
             >
@@ -694,6 +695,9 @@
                 </tr>
               </tbody>
             </nz-table>
+            <ng-template #totalTemplate2>
+              {{ "共" + modifiedtotal + "条" }}
+            </ng-template>
           </div>
           <!--其他关系-->
           <!-- <ng-container *ngIf='modal.newModInsFlag!=1'>

@@ -1257,6 +1257,7 @@
                 [nzData]="modifiedList"
                 [nzLoading]="modifiedloading"
                 [nzTotal]="modifiedtotal"
+                [nzShowTotal]='totalTemplate2'
                 [(nzPageIndex)]="modifiedpageIndex"
                 [(nzPageSize)]="modifiedpageSize"
                 (nzPageIndexChange)="initModifiedData()"
@@ -1285,6 +1286,9 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <ng-template #totalTemplate2>
+                {{ "共" + modifiedtotal + "条" }}
+              </ng-template>
             </div>
           </div>
           <!-- 主机移交 服务器下架 -->
