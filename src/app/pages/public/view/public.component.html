@@ -41,7 +41,7 @@
             nz-button
             nzType="default"
             style="float: right"
-            (click)="this.moduleName = ''"
+            (click)="goBack()"
           >
             返回
           </button>
@@ -171,7 +171,16 @@
     *ngIf="shownodata"
     style="text-align: center; margin-top: 40px; color: #c1bbbb"
   >
-    未搜索到任何结果，试试其他条件吧～
+  未搜索到任何结果，试试其他条件吧～
+    <button
+      *ngIf="showbackbtn"
+      nz-button
+      nzType="default"
+      style="margin-bottom: 20px;margin-right: 20px;"
+      (click)="goBack()"
+    >
+      返回
+    </button>
   </div>
 </div>
 <ng-container>

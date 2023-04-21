@@ -14,6 +14,7 @@ import * as XLSX from "xlsx";
 import * as FileSaver from "file-saver";
 import { type } from "os";
 import { registerLocaleData } from "@angular/common";
+import { Location } from "@angular/common";
 import zh from "@angular/common/locales/zh";
 registerLocaleData(zh);
 declare var toastr: any;
@@ -109,7 +110,8 @@ export class PublicComponent implements OnInit {
     private fb: FormBuilder,
     private CmdbService: CmdbService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private location: Location
   ) {}
 
   ngOnInit() {
@@ -147,7 +149,7 @@ export class PublicComponent implements OnInit {
         this.moduleName = "";
         this.queryES();
       } else {
-        this.showbackbtn = false;
+        this.showbackbtn = true;
         this.moduleName = item.moduletype;
         this.loadingData = true;
         this.queryES(item.moduletype);
@@ -196,6 +198,11 @@ export class PublicComponent implements OnInit {
     }
   }
   exportLoading: number = 0;
+
+  goBack(): void{
+    this.location.back();
+  }
+
   exportModule() {
     // 导出文件
     let final: any = [];
@@ -633,7 +640,6 @@ export class PublicComponent implements OnInit {
     this.selectPage = 1;
     this.bfselectPage = 1;
     this.loadingData = true;
-
     this.queryES(this.moduleName);
   }
 
@@ -722,10 +728,11 @@ export class PublicComponent implements OnInit {
         if (!muduleName) {
           this.moduleNumber = this.transformData(data.data);
           if (this.moduleNumber.length == 0) {
+            this.showbackbtn = true;
             this.shownodata = true;
           }
           if (this.moduleNumber.length > 0) {
-            this.showbackbtn = false;
+            this.showbackbtn = true;
             this.moduleName = this.moduleNumber[0].moduleName;
             this.loadingData = true;
             this.sortkey1 = "";
@@ -735,6 +742,14 @@ export class PublicComponent implements OnInit {
             this.queryES(this.moduleName);
           }
         } else {
+          if(!this.moduleNumber || this.moduleNumber.length == 0){
+            this.moduleNumber = [{"moduleName":muduleName,"moduleCount":data.data.resultCount}]
+            this.moduleName = muduleName;
+            this.sortkey1 = "";
+            this.sortkey = [];
+            this.sortName = "";
+            this.sortValue = "";
+          }
           this.dataSetAll = data.data.resultSet;
           this.initTableData(true);
           this.isAll = false;
