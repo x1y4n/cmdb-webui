@@ -43,6 +43,7 @@ export class PublicComponent implements OnInit {
   // 查询关键字
   keyword: string = "";
   moduleName: string = ""; //当前tab
+  moduleType: string = ""; //当前tab
   showbackbtn: boolean = true;
   // 结果
   result: Array<any> = [];
@@ -147,10 +148,12 @@ export class PublicComponent implements OnInit {
       this.keyword = item.keywords;
       if (item.moduletype == "全部分类") {
         this.moduleName = "";
+        this.moduleType = "全部分类";
         this.queryES();
       } else {
         this.showbackbtn = true;
         this.moduleName = item.moduletype;
+        this.moduleType = item.moduletype;
         this.loadingData = true;
         this.queryES(item.moduletype);
       }
@@ -200,7 +203,9 @@ export class PublicComponent implements OnInit {
   exportLoading: number = 0;
 
   goBack(): void{
-    this.location.back();
+    this.router.navigate(["/main/home"], {
+      queryParams: { keywords: this.keyword,moduletype: this.moduleType },
+    });
   }
 
   exportModule() {
