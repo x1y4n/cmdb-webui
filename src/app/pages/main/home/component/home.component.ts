@@ -105,7 +105,12 @@ export class HomeComponent implements OnInit, AfterViewInit {
               item.moduleName != "IP" &&
               item.moduleName != "云服务器" &&
               item.moduleName != "云资源池" &&
-              item.moduleName != "云集群"
+              item.moduleName != "云集群" &&
+              item.moduleName != "MAC地址" &&
+              item.moduleName != "以太网端口" &&
+              item.moduleName != "软件实例" &&
+              item.moduleName != "Pkg包实例" &&
+              item.moduleName != "Jar包实例" 
             );
           });
         localStorage.setItem("allmodule", JSON.stringify(this.moduletypelist));
