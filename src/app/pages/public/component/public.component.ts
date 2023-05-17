@@ -107,6 +107,9 @@ export class PublicComponent implements OnInit {
       ],
     },
   ];
+  secSearch: Object = {};
+  showSearch: boolean = false;
+  selectedIndex: any = "";
   constructor(
     private fb: FormBuilder,
     private CmdbService: CmdbService,
@@ -165,6 +168,7 @@ export class PublicComponent implements OnInit {
       this.validateFormServer.addControl(i.key, new FormControl());
     }
   }
+
   formatterAnchor() {
     console.log("this.modalList", this.modalList);
     let list = this.modalList.map((res) => {
@@ -202,9 +206,9 @@ export class PublicComponent implements OnInit {
   }
   exportLoading: number = 0;
 
-  goBack(): void{
+  goBack(): void {
     this.router.navigate(["/main/home"], {
-      queryParams: { keywords: this.keyword,moduletype: this.moduleType },
+      queryParams: { keywords: this.keyword, moduletype: this.moduleType },
     });
   }
 
@@ -691,9 +695,16 @@ export class PublicComponent implements OnInit {
         return [];
     }
   }
+  // 点击查询
+  changeSearch() {
+    let moduleName = this.moduleNumber[this.selectedIndex].moduleName;
+    this.chooseModule(moduleName);
+  }
+  // 切换tab
   selectChange(nzSelectedIndex: any) {
     this.dataSet = [];
     this.attrList2 = [];
+    this.secSearch = {};
     this.chooseModule(nzSelectedIndex.tab._title);
   }
   // 全局搜索查询
@@ -715,7 +726,9 @@ export class PublicComponent implements OnInit {
       "&sort=" +
       this.sortName +
       "&sortWay=" +
-      this.sortValue;
+      this.sortValue +
+      "&secSearch=" +
+      JSON.stringify(this.secSearch);
     if (this.status && this.status.length > 0) {
       params += "&status=" + this.status.toString();
     }
@@ -747,8 +760,10 @@ export class PublicComponent implements OnInit {
             this.queryES(this.moduleName);
           }
         } else {
-          if(!this.moduleNumber || this.moduleNumber.length == 0){
-            this.moduleNumber = [{"moduleName":muduleName,"moduleCount":data.data.resultCount}]
+          if (!this.moduleNumber || this.moduleNumber.length == 0) {
+            this.moduleNumber = [
+              { moduleName: muduleName, moduleCount: data.data.resultCount },
+            ];
             this.moduleName = muduleName;
             this.sortkey1 = "";
             this.sortkey = [];
@@ -763,6 +778,7 @@ export class PublicComponent implements OnInit {
             : "";
           this.attrList = data.data.attributes.split(",");
           this.attrList2 = this.attrList.slice(1);
+
           this.loadingData = false;
           this.total = data.data.resultCount;
         }

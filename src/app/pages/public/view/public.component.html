@@ -61,6 +61,14 @@
           >
             错误反馈
           </button>
+          <button
+            style="float: right; margin-right: 12px"
+            nz-button
+            nzType="primary"
+            (click)="showSearch = !showSearch"
+          >
+            高级搜索
+          </button>
         </div>
         <div class="tablepart" style="padding: 12px 24px">
           <nz-table
@@ -115,6 +123,25 @@
               </tr>
             </thead>
             <tbody>
+              <tr *ngIf="showSearch">
+                <td>
+                  <button
+                    nz-button
+                    nzType="primary"
+                    (click)="changeSearch(secSearch)"
+                  >
+                    查询
+                  </button>
+                </td>
+
+                <td *ngFor="let key of attrList; let i = index" nzWidth="150px">
+                  <input
+                    nz-input
+                    [placeholder]="'请输入' + key"
+                    [(ngModel)]="secSearch[key]"
+                  />
+                </td>
+              </tr>
               <tr
                 *ngFor="let data of nzTable.data"
                 (dblclick)="showDetail(data)"
@@ -171,12 +198,12 @@
     *ngIf="shownodata"
     style="text-align: center; margin-top: 40px; color: #c1bbbb"
   >
-  未搜索到任何结果，试试其他条件吧～
+    未搜索到任何结果，试试其他条件吧～
     <button
       *ngIf="showbackbtn"
       nz-button
       nzType="default"
-      style="margin-bottom: 20px;margin-right: 20px;"
+      style="margin-bottom: 20px; margin-right: 20px"
       (click)="goBack()"
     >
       返回
@@ -677,7 +704,7 @@
               "
               [nzLoading]="modifiedloading"
               [nzTotal]="modifiedtotal"
-              [nzShowTotal]='totalTemplate2'
+              [nzShowTotal]="totalTemplate2"
               [(nzPageIndex)]="modifiedpageIndex"
               [(nzPageSize)]="modifiedpageSize"
             >
