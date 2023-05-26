@@ -2,7 +2,13 @@
   padding: 0px;
   margin-right: 0px;
 }
-
+.top-search {
+  height: auto !important;
+  margin: 0 !important;
+}
+.top-search .search-box {
+  margin: 0;
+}
 .p-height {
   min-height: 0px !important;
 }

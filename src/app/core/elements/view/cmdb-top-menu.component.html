@@ -1,4 +1,9 @@
-<div style="padding-right: 50px; height: 62px; overflow: hidden">
+<div style="padding-right: 50px; height: 62px">
+  <home
+    *ngIf="currentUrl !== '/main/home'"
+    [isTop]="true"
+    style="width: calc(100% - 510px); margin-top: 10px; float: left"
+  ></home>
   <!-- <div style="float:left">
     <img style="width: 24px;top: 18px;left: 32px;position:  relative;height:  24px;"
       src="../../../../../src/assets/img/lm/more.png" (click)="redirectAll()" />

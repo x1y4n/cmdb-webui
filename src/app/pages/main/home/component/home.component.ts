@@ -1,11 +1,17 @@
-import { Component, OnInit, AfterViewInit } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  AfterViewInit,
+  EventEmitter,
+  Input,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
-import { HttpClient, HttpRequest, HttpResponse } from "@angular/common/http";
+// import { HttpClient, HttpRequest, HttpResponse } from "@angular/common/http";
 import { NzMessageService, UploadFile } from "ng-zorro-antd";
 import { Observable } from "rxjs/Observable";
-import * as FileSaver from "file-saver";
+// import * as FileSaver from "file-saver";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
-import * as XLSX from "xlsx";
+// import * as XLSX from "xlsx";
 import { FormBuilder, FormGroup, FormControl } from "@angular/forms";
 
 declare var $: any;
@@ -31,7 +37,10 @@ export class HomeComponent implements OnInit, AfterViewInit {
     private route: ActivatedRoute,
     private msg: NzMessageService
   ) {}
-
+  @Input()
+  isTop: Boolean = false;
+  // 是否在顶部
+  // isTop: EventEmitter<boolean> = new EventEmitter<boolean>();
   //页面的高度自适应
   pageHeight: number;
 
@@ -110,7 +119,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
               item.moduleName != "以太网端口" &&
               item.moduleName != "软件实例" &&
               item.moduleName != "Pkg包实例" &&
-              item.moduleName != "Jar包实例" 
+              item.moduleName != "Jar包实例"
             );
           });
         localStorage.setItem("allmodule", JSON.stringify(this.moduletypelist));
@@ -119,10 +128,10 @@ export class HomeComponent implements OnInit, AfterViewInit {
       }
     });
   }
-   // 批量查询下载模板
-   downloadFile() {
-    const url ="instance/ipBulkQueryTemplateDownload.do"
-    const filename ="ip批量查询模板.xlsx"
+  // 批量查询下载模板
+  downloadFile() {
+    const url = "instance/ipBulkQueryTemplateDownload.do";
+    const filename = "ip批量查询模板.xlsx";
     var xhr = new XMLHttpRequest();
     xhr.open("post", config.webServer + url, true);
 
@@ -162,8 +171,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
   handleUpload(): void {
     let that = this;
     const formData = new FormData();
-    const result = this.fileList 
-    const url ="instance/ipBulkQuery.do"
+    const result = this.fileList;
+    const url = "instance/ipBulkQuery.do";
     result.forEach((file: any) => {
       that.fileName = file.name;
       formData.append("file", file);
