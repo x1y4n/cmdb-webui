@@ -94,6 +94,7 @@ export class CmdbTopMenuComponent implements OnInit {
   mainMGroup: Array<any> = [];
   searchMGroup: Array<any> = [];
 
+  currentUrl: String = "";
   // 全局搜索关键字
   // keywords: string = "";
   // moduletype: string = "全部分类";
@@ -165,6 +166,7 @@ export class CmdbTopMenuComponent implements OnInit {
 
   // 初始化操作
   init() {
+    this.currentUrl = this.route.snapshot["_routerState"].url;
     // this.route.queryParams.subscribe((item: any) => {
     // this.keywords = item.keywords || "";
     // this.moduletype = item.moduletype || "全部分类";

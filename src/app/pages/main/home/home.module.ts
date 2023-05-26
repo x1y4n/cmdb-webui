@@ -19,6 +19,7 @@ import { NgZorroAntdModule } from "ng-zorro-antd";
     HttpClientModule,
     // BrowserAnimationsModule
   ],
+  exports: [HomeComponent],
   declarations: [HomeComponent],
 })
 export class HomeModule {}

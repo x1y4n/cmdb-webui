@@ -207,9 +207,11 @@ export class PublicComponent implements OnInit {
   exportLoading: number = 0;
 
   goBack(): void {
-    this.router.navigate(["/main/home"], {
-      queryParams: { keywords: this.keyword, moduletype: this.moduleType },
-    });
+    history.back();
+    // this.router.navigate("..");
+    // this.router.navigate(["/main/home"], {
+    //   queryParams: { keywords: this.keyword, moduletype: this.moduleType },
+    // });
   }
 
   exportModule() {
