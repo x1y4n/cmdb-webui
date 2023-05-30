@@ -8,6 +8,11 @@
 }
 .top-search .search-box {
   margin: 0;
+  /* width: 100%; */
+  padding: 0 8px;
+}
+.top-search .download {
+  display: none !important;
 }
 .p-height {
   min-height: 0px !important;
