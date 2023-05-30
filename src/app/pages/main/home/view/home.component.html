@@ -16,7 +16,11 @@
             type="text"
             nz-input
             [(ngModel)]="keywords"
-            placeholder="请输入IP或其他关键字查询，多IP请用英文逗号分隔，批量IP查询可以下载附件模板后上传查询"
+            [placeholder]="
+              isTop
+                ? '请输入IP或其他关键字查询，多IP请用英文逗号分隔'
+                : '请输入IP或其他关键字查询，多IP请用英文逗号分隔，批量IP查询可以下载附件模板后上传查询'
+            "
             (keyup.enter)="search()"
             readonly
             onfocus="this.removeAttribute('readonly');"
@@ -52,6 +56,7 @@
         </ng-template>
       </div>
       <div
+        class="download"
         style="
           margin: 5px 0 0 10px;
           font-size: 18px;
