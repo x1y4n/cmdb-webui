@@ -658,7 +658,7 @@ export class HostserverMainComponent implements OnInit {
     let params = {
       bizId: this.maintainGroupID,
       id: this.nodeInfo["id"],
-      clusterId: this.currentAddNode["id"],
+      clusterId: this.nodeInfo["parent"]["id"],
       name: value.name,
       type: value.type,
       description: value.description,

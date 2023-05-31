@@ -182,7 +182,7 @@
             (ngSubmit)="submitForm($event, validateForm.value)"
             style="width: 400px; margin-top: 16px"
           >
-            <!-- 规则来源：自定义/来自原子模板 -->
+            <!-- 规则来源：自定义/应用模板 -->
             <!-- 0 自定义 1 发现模版 -->
             <nz-form-item>
               <nz-form-label [nzSpan]="7" nzRequired>规则来源</nz-form-label>
@@ -193,7 +193,7 @@
                   nzPlaceHolder="请选择规则来源"
                 >
                   <nz-option [nzValue]="0" nzLabel="自定义"></nz-option>
-                  <nz-option [nzValue]="1" nzLabel="来自原子模板"></nz-option>
+                  <nz-option [nzValue]="1" nzLabel="来自应用模板"></nz-option>
                 </nz-select>
                 <nz-form-explain
                   *ngIf="
