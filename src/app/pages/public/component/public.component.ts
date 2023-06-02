@@ -716,6 +716,10 @@ export class PublicComponent implements OnInit {
     muduleName = muduleName || "";
     this.muduleName = muduleName;
     let url = "es/globalSearch.do";
+    // isSearch===true有搜索条件
+    let isSearch = Object.keys(this.secSearch).some(
+      (res: string) => this.secSearch[res] && this.secSearch[res] !== ""
+    );
     let params =
       "keyword=" +
       this.keyword +
@@ -731,7 +735,7 @@ export class PublicComponent implements OnInit {
       this.sortValue +
       "&secSearch=" +
       JSON.stringify(this.secSearch);
-    if (JSON.stringify(this.secSearch) == "{}") {
+    if (!isSearch) {
       params =
         "keyword=" +
         this.keyword +
