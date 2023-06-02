@@ -731,6 +731,22 @@ export class PublicComponent implements OnInit {
       this.sortValue +
       "&secSearch=" +
       JSON.stringify(this.secSearch);
+    if (JSON.stringify(this.secSearch) == "{}") {
+      params =
+        "keyword=" +
+        this.keyword +
+        // "&from=" +
+        // fromn +
+        // "&size=" +
+        // this.pageSize +
+        "&moduleName=" +
+        muduleName +
+        "&sort=" +
+        this.sortName +
+        "&sortWay=" +
+        this.sortValue;
+    }
+
     if (this.status && this.status.length > 0) {
       params += "&status=" + this.status.toString();
     }

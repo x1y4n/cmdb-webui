@@ -124,7 +124,7 @@
             </thead>
             <tbody>
               <tr *ngIf="showSearch">
-                <td>
+                <td nzLeft="0px">
                   <button
                     nz-button
                     nzType="primary"
@@ -133,8 +133,11 @@
                     查询
                   </button>
                 </td>
-
-                <td *ngFor="let key of attrList; let i = index" nzWidth="150px">
+                <td
+                  *ngFor="let key of attrList; let i = index"
+                  nzWidth="150px"
+                  [nzLeft]="i === 0 ? '70px' : null"
+                >
                   <input
                     nz-input
                     [placeholder]="'请输入' + key"
@@ -152,7 +155,7 @@
                   [(nzChecked)]="data.checked"
                   (nzCheckedChange)="refreshStatus($event)"
                 ></td>
-                <td nzWidth="150px" nzLeft="60px" [title]="data[attrList[0]]">
+                <td nzWidth="150px" nzLeft="70px" [title]="data[attrList[0]]">
                   <span
                     [innerHTML]="data[attrList[0]] | highlight : keyword"
                   ></span>
