@@ -1,4 +1,14 @@
-import { Component, OnInit, EventEmitter, Input, OnChanges, SimpleChange, SimpleChanges, Output } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  EventEmitter,
+  Input,
+  OnChanges,
+  SimpleChange,
+  SimpleChanges,
+  Output,
+} from "@angular/core";
+import { FormBuilder, FormGroup, FormControl } from "@angular/forms";
 import { Observable } from "rxjs/Observable";
 import { registerLocaleData } from "@angular/common";
 import zh from "@angular/common/locales/zh";
@@ -15,12 +25,35 @@ declare var layer: any;
   templateUrl: "./../view/node-detail.component.html",
   styleUrls: ["node-detail.css"],
 })
-export class NodeDetailComponent implements OnChanges,OnInit {
-  constructor(private CmdbService: CmdbService) {}
-  @Input() nodeInfo: Object = {};
-  @Output() getTopo = new EventEmitter() 
-  @Output() editNode = new EventEmitter()
-  ngOnInit() {}
+export class NodeDetailComponent implements OnChanges, OnInit {
+  constructor(private fb: FormBuilder, private CmdbService: CmdbService) {}
+
+  validateForm: FormGroup;
+  controlArrayEdit: any = [
+    { name: "维护组名称", key: "maintainGroupID", lists: [] },
+    { name: "所属应用系统", key: "label" },
+    { name: "所属行政组", key: "OrganizationName" },
+    { name: "管理员", key: "groupManagerID" },
+    { name: "成员", key: "groupMemberIDs", lists: [], nzMode: "multiple" },
+    { name: "业务简称", key: "systemCode" },
+  ];
+  @Input() nodeInfo: Object = {
+    Label: "",
+    GroupManagerID: "",
+    groupMemberIDs: "",
+    OrganizationName: "",
+    SystemCode: "",
+  };
+  @Output() getTopo = new EventEmitter();
+  @Output() editNode = new EventEmitter();
+  ngOnInit() {
+    this.validateForm = this.fb.group({});
+    for (let i of this.controlArrayEdit) {
+      this.validateForm.addControl(i.key, new FormControl());
+    }
+    this.validateForm.get("label").disable();
+    this.validateForm.get("OrganizationName").disable();
+  }
   ngOnChanges(changes: SimpleChanges) {
     const nodeInfoChange: SimpleChange = changes["nodeInfo"];
   }
@@ -29,20 +62,165 @@ export class NodeDetailComponent implements OnChanges,OnInit {
    * 编辑节点
    */
   toEditNode() {
-    this.editNode.emit(this.nodeInfo)
+    this.editNode.emit(this.nodeInfo);
+  }
+  // 获取所有用户  管理员 成员
+  getAllUser(keyword: String): void {
+    let url = `user/getAllUser.do?keyword=${keyword}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        let listArr: Array<any> = [];
+        data.data.forEach((ele: Object) => {
+          listArr.push({
+            label: `${ele["username"]}`,
+            value: ele["id"],
+          });
+        });
+        this.controlArrayEdit[3].listsAll = listArr;
+        this.controlArrayEdit[3].lists = listArr;
+        this.controlArrayEdit[4].listsAll = listArr;
+        this.controlArrayEdit[4].lists = listArr;
+      }
+    });
+  } // 获取当前用户维护组信息
+  getAllMaintainGroup(): void {
+    let url = `maintainGroupMember/getMaintainGroupByUser.do`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        let listArr: Array<any> = [];
+        data.data.forEach((ele: Object) => {
+          listArr.push({
+            label: `${ele["groupName"]}`,
+            value: ele["maintainGroupID"],
+          });
+        });
+        this.controlArrayEdit[0].listsAll = listArr;
+        this.controlArrayEdit[0].lists = listArr;
+        if (listArr.length > 0) {
+          this.validateForm.patchValue({ maintainGroupID: listArr[0].value });
+          this.onNgModelChange(listArr[0].value, 0);
+        }
+      }
+    });
+  }
+  /**
+   * 获取所有行政组
+   * @param keyword
+   */
+  queryInstance(): void {
+    let url = `instance/queryInstance.do?moduleID=172&pageSize=100&pageNum=1`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        let listArr: Array<any> = [];
+        data.data.resultSet.forEach((ele: Object) => {
+          listArr.push({
+            label: `${ele["名称"]}`,
+            value: ele["ID"],
+          });
+        });
+        this.controlArrayEdit[2].listsAll = listArr;
+        this.controlArrayEdit[2].lists = listArr;
+      }
+    });
+  }
+  /**
+   * 关键字查找
+   * @param val 关键词
+   * @param arrObj 源对象
+   */
+  onvalueSearch(val: string, index: Number, form: Number) {
+    if (index === 0) this.userSearch(val, this.controlArrayEdit[0]);
+    if (index === 3) this.userSearch(val, this.controlArrayEdit[3]);
+  }
+  userSearch(keyword: string, arrObj: Object) {
+    arrObj["lists"] = arrObj["listsAll"].filter((list: Object, i: number) => {
+      return (
+        list["label"] &&
+        list["label"]
+          .toLocaleLowerCase()
+          .indexOf(keyword.toLocaleLowerCase()) !== -1
+      );
+    });
+  }
+  onNgModelChange(val: Number, index: number): void {
+    if (index === 0 && val) {
+      this.getMaintainMember(val);
+    }
+  }
+  // 获取某个维护组详细信息
+  getMaintainMember(id: Number): void {
+    let url = `maintainGroupMember/getMaintainMember.do?maintainGroupID=${id}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        let arr: Array<any> = data.data.maintainGroupMemberID
+          ? data.data.maintainGroupMemberID.split(",")
+          : [];
+        let ids: Array<any> = [];
+        arr.forEach((ele) => {
+          ids.push(+ele);
+        });
+        this.validateForm.patchValue({
+          label: data.data.Label,
+          groupManagerID: data.data.GroupManagerID,
+          groupMemberIDs: ids,
+          OrganizationName: data.data.OrganizationName,
+          systemCode: data.data.SystemCode,
+        });
+      } else {
+        toastr["warning"](data.message);
+      }
+    });
+  }
+  /**
+   * 编辑系统topo
+   */
+  isShowEditSystemNode = false;
+  showEditSystemNode() {
+    this.isShowEditSystemNode = true;
+    this.getAllUser("");
+    this.getAllMaintainGroup();
+    this.queryInstance();
+  }
+  handleCancel() {
+    this.isShowEditSystemNode = false;
+  }
+  handleOk() {
+    this.saveValidateForm();
+  }
+  resetValidateForm(): void {
+    this.validateForm.reset();
+  }
+  saveValidateForm(): void {
+    // 修改维护组名称的时候 获取当前维护组详情 （所属应用系统id，名称  管理员id 名称）
+    let url = `maintainGroup/newModifyMaintainGroup.do`;
+    const { maintainGroupID, groupManagerID, groupMemberIDs, systemCode } =
+      this.validateForm.value;
+    if (!maintainGroupID) return toastr["warning"]("请选择维护组");
+    let groupMember = groupMemberIDs && groupMemberIDs.join(",");
+    let params = `maintainGroupID=${maintainGroupID}&groupManagerID=${groupManagerID}&groupMemberIDs=${groupMember}&systemCode=${systemCode}`;
+    this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe((data) => {
+      if (data.code == "000000") {
+        toastr["success"]("修改维护组成功", "提示：");
+        this.resetValidateForm();
+        this.isShowEditSystemNode = false;
+      } else {
+        toastr["warning"](data.message);
+      }
+    });
   }
   /**
    * 删除节点
    */
   deleteNode() {
-    let url = this.nodeInfo['objType'] === 'cluster' ? 
-     `businessTopo/deleteCluster.do?id=${this.nodeInfo['id']}&bizId=${this.nodeInfo['parent'].id}`:
-     `businessTopo/deleteComponent.do?id=${this.nodeInfo['id']}&clusterId=${this.nodeInfo['parent'].id}`
+    let url =
+      this.nodeInfo["objType"] === "cluster"
+        ? `businessTopo/deleteCluster.do?id=${this.nodeInfo["id"]}&bizId=${this.nodeInfo["parent"].id}`
+        : `businessTopo/deleteComponent.do?id=${this.nodeInfo["id"]}&clusterId=${this.nodeInfo["parent"].id}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        this.getTopo.emit(true)
+        this.getTopo.emit(true);
       } else {
-        toastr['error'](data.message)
+        toastr["error"](data.message);
       }
     });
   }

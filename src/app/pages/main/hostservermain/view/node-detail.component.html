@@ -3,7 +3,22 @@
   <div style="padding: 0 16px">
     <!-- 系统层级展示信息 -->
     <div class="biz-info" *ngIf="nodeInfo.objType === 'biz'">
-      <span> ！无节点详情数据，请选择其他节点进行查看 </span>
+      <!-- <span> ！无节点详情数据，请选择其他节点进行查看 </span> -->
+      <div>维护组名称：{{ nodeInfo.GroupName }}</div>
+      <div>所属应用系统：{{ nodeInfo.Label }}</div>
+      <div>所属行政组：{{ nodeInfo.OrganizationName }}</div>
+      <div>管理员：{{ nodeInfo.GroupManagerName }}</div>
+      <div>成员：{{ nodeInfo.maintainGroupMemberName }}</div>
+      <div>业务简称：{{ nodeInfo.SystemCode }}</div>
+
+      <button
+        nz-button
+        nzType="primary"
+        nzSize="small"
+        (click)="showEditSystemNode()"
+      >
+        编辑
+      </button>
     </div>
     <!-- 未分派模块/组件信息 -->
     <div class="not-assign-info" *ngIf="!nodeInfo.id">
@@ -17,7 +32,12 @@
       <div>类型：{{ nodeInfo.type }}</div>
       <div>描述：{{ nodeInfo.description }}</div>
       <div>
-        <button nz-button nzType="primary" nzSize="small" (click)="toEditNode()">
+        <button
+          nz-button
+          nzType="primary"
+          nzSize="small"
+          (click)="toEditNode()"
+        >
           编辑
         </button>
         <nz-popconfirm
@@ -34,6 +54,95 @@
         </nz-popconfirm>
       </div>
     </div>
+    <nz-modal
+      nzWidth="1150"
+      [(nzVisible)]="isShowEditSystemNode"
+      [nzTitle]="modalTitle"
+      (nzOnCancel)="isShowEditSystemNode = false"
+      (nzOnOk)="handleOk()"
+    >
+      <ng-template #modalTitle> 修改系统 </ng-template>
+      <form
+        nz-form
+        [formGroup]="validateForm"
+        class="ant-advanced-search-form"
+        style="
+          background-color: #ffffff;
+          border: 0;
+          padding-bottom: 12px;
+          height: 100%;
+        "
+      >
+        <div class="newForm">
+          <div nz-row>
+            <div
+              nz-col
+              style="height: 50px"
+              [nzSpan]="8"
+              *ngFor="let control of controlArrayEdit; let controlIndex = index"
+            >
+              <nz-form-item nzFlex>
+                <nz-form-label [nzFor]="control.name" style="width: 160px">
+                  {{ control.name }}
+                </nz-form-label>
+                <nz-form-control>
+                  <input
+                    *ngIf="
+                      control.name == '所属应用系统' ||
+                      control.name == '所属行政组' ||
+                      control.name == '业务简称'
+                    "
+                    style="font-size: 12px; width: 200px"
+                    nz-input
+                    [placeholder]=""
+                    [formControlName]="control.key"
+                    [attr.id]="control.key"
+                    autocomplete="off"
+                  />
+                  <nz-select
+                    *ngIf="
+                      control.name != '所属应用系统' &&
+                      control.name !== '所属行政组' &&
+                      control.name !== '业务简称'
+                    "
+                    [disabled]="true"
+                    style="
+                      font-size: 12px;
+                      width: 200px;
+                      max-height: 60px;
+                      overflow: auto;
+                    "
+                    [formControlName]="control.key"
+                    [attr.id]="control.key"
+                    nzShowSearch
+                    [nzMode]="control.nzMode || 'default'"
+                    (nzOnSearch)="onvalueSearch($event, controlIndex, 2)"
+                    (ngModelChange)="onNgModelChange($event, controlIndex)"
+                  >
+                    <nz-option
+                      *ngFor="let list of control.lists"
+                      [nzValue]="list.value"
+                      [nzLabel]="list.label"
+                      nzCustomContent
+                    >
+                      <div [title]="list.label">{{ list.label }}</div>
+                    </nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+        </div>
+        <!-- <div style="text-align: left; margin: 16px 24px">
+          <button nz-button nzType="primary" (click)="saveValidateForm1()">
+            保存
+          </button>
+          <button nz-button nzType="default" (click)="resetValidateForm1()">
+            取消
+          </button>
+        </div> -->
+      </form>
+    </nz-modal>
     <!-- 其余模块信息编辑 -->
     <div class="others-module-edit"></div>
     <!-- 其余组件信息编辑 -->

@@ -122,7 +122,22 @@
             nzLeft="360px"
             [nzSortKey]="column.attributesName"
           >
+            <nz-tooltip
+              [nzTitle]="'运维负责人或所属应用系统修改请通过移交发起修改'"
+              [nzPlacement]="'topLeft'"
+            >
+              <i
+                *ngIf="
+                  column.attributesName == '所属应用系统' ||
+                  column.attributesName == '运维负责人'
+                "
+                style="margin-left: 8px; color: #000"
+                nz-tooltip
+                class="anticon anticon-question-circle-o"
+              ></i>
+            </nz-tooltip>
             {{ column.attributesName }}
+
             <nz-dropdown
               *ngIf="column.attributesName === '状态'"
               class="filterDropdown"
@@ -819,14 +834,22 @@
                               >*</span
                             >
                             {{ row.attributesName }}:
-                            <i
-                              class="anticon anticon-info-circle"
-                              [title]="'人和系统修改请通过移交发起'"
-                              *ngIf="
-                                row.attributesName == '所属应用系统' ||
-                                row.attributesName == '运维负责人'
+                            <nz-tooltip
+                              [nzTitle]="
+                                '运维负责人或所属应用系统修改请通过移交发起修改'
                               "
-                            ></i>
+                              [nzPlacement]="'topLeft'"
+                            >
+                              <i
+                                *ngIf="
+                                  row.attributesName == '所属应用系统' ||
+                                  row.attributesName == '运维负责人'
+                                "
+                                style="margin-left: 8px; color: #000"
+                                nz-tooltip
+                                class="anticon anticon-question-circle-o"
+                              ></i>
+                            </nz-tooltip>
                           </span>
                           <!-- row.ralationshipID !==null || -->
                           <input
@@ -1257,7 +1280,7 @@
                 [nzData]="modifiedList"
                 [nzLoading]="modifiedloading"
                 [nzTotal]="modifiedtotal"
-                [nzShowTotal]='totalTemplate2'
+                [nzShowTotal]="totalTemplate2"
                 [(nzPageIndex)]="modifiedpageIndex"
                 [(nzPageSize)]="modifiedpageSize"
                 (nzPageIndexChange)="initModifiedData()"

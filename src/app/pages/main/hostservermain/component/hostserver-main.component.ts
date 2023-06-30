@@ -101,15 +101,13 @@ export class HostserverMainComponent implements OnInit {
           this.maintainGroupID = maintainGroupID
             ? maintainGroupID
             : data.data[0].maintainGroupID;
-          console.log(this.maintainGroupID);
           this.isServerMaintainGroup = false;
           this.maintaingrouplist.forEach((item) => {
-            console.log(item);
-            if (item.maintainGroupID === this.maintainGroupID) this.groupName = item.groupName;
-              
+            if (item.maintainGroupID === this.maintainGroupID)
+              this.groupName = item.groupName;
+
             this.isServerMaintainGroup = item.groupName === "服务器维护组";
           });
-          console.log(this.groupName,this.maintainGroupID)
           this.getBusinessTopoBySystemID();
         }
       }
@@ -285,6 +283,8 @@ export class HostserverMainComponent implements OnInit {
         `&keyword=&advancedSearch={}`;
     }
     if (isBiz) this.getInstanceListByGroupID(moduleID);
+    if (isBiz) this.getMaintainMember(this.nodeInfo);
+
     if (!isBiz) url = url + `&clusterId=`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
@@ -306,8 +306,34 @@ export class HostserverMainComponent implements OnInit {
    */
   handleClick(event: NzFormatEmitEvent): void {
     this.nodeInfo = event.node.origin;
+    if (event.node.origin.objType === "biz") {
+      this.getMaintainMember(event.node.origin);
+    } else {
+    }
   }
-
+  getMaintainMember(nodeinfo: object): void {
+    console.log(this.nodeInfo);
+    let that = this;
+    let url = `maintainGroupMember/getMaintainMember.do?maintainGroupID=${that.maintainGroupID}`;
+    that.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        let arr: Array<any> = data.data.maintainGroupMemberID
+          ? data.data.maintainGroupMemberID.split(",")
+          : [];
+        let ids: Array<any> = [];
+        arr.forEach((ele) => {
+          ids.push(+ele);
+        });
+        that.nodeInfo = {
+          ...nodeinfo,
+          ...data.data,
+          groupMemberIDs: ids,
+        };
+      } else {
+        toastr["warning"](data.message);
+      }
+    });
+  }
   /**
    * 同步
    * @param node
@@ -387,7 +413,6 @@ export class HostserverMainComponent implements OnInit {
    * @param node
    */
   copyNode(node: any) {
-    console.log("node", node);
     let url = `businessTopo/copyCluster.do`;
     let params = {
       bizId: this.maintainGroupID,

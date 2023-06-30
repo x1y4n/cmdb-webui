@@ -273,12 +273,17 @@
   [(nzVisible)]="isFeedBack"
   (nzOnCancel)="feedBackCancel()"
   (nzOnOk)="feedBackOk()"
+  [nzFooter]="modalFooter"
 >
   <ng-template #modalTitle> 错误反馈 </ng-template>
   <ng-template #modalContent>
-    <label nz-checkbox [(ngModel)]="attributeValueIncorrect">属性错误</label>
-    <label nz-checkbox [(ngModel)]="relationshipIncorrect">关系错误</label>
-    <div style="line-height: 60px">
+    <nz-radio-group [(ngModel)]="attributeValueIncorrect">
+      <label nz-radio nzValue="1">其他错误</label>
+      <label nz-radio nzValue="0">运维负责人或所属应用系统错误</label>
+    </nz-radio-group>
+    <!-- <label nz-checkbox [(ngModel)]="attributeValueIncorrect">属性错误</label>
+    <label nz-checkbox [(ngModel)]="relationshipIncorrect">关系错误</label> -->
+    <div style="line-height: 60px" *ngIf="attributeValueIncorrect === '1'">
       <span>备注:</span>
       <textarea
         style="width: calc(100% - 40px)"
@@ -287,6 +292,23 @@
         [(ngModel)]="remarks"
       ></textarea>
     </div>
+    <div
+      *ngIf="attributeValueIncorrect === '0'"
+      style="margin-top: 16px; color: red"
+    >
+      运维负责人或所属应用系统修改请在主机目前所属的维护组下通过移交发起修改，维护组在主机详情页上方，可点击跳转。
+    </div>
+  </ng-template>
+  <ng-template #modalFooter>
+    <button nz-button nzType="default" (click)="feedBackCancel()">取消</button>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="feedBackOk()"
+      [disabled]="attributeValueIncorrect === '0'"
+    >
+      确认
+    </button>
   </ng-template>
 </nz-modal>
 
