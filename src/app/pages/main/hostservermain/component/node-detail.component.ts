@@ -82,6 +82,8 @@ export class NodeDetailComponent implements OnChanges, OnInit {
         this.controlArrayEdit[3].lists = listArr;
         this.controlArrayEdit[4].listsAll = listArr;
         this.controlArrayEdit[4].lists = listArr;
+
+        this.getMaintainMember(this.nodeInfo["id"]);
       }
     });
   } // 获取当前用户维护组信息
@@ -140,11 +142,6 @@ export class NodeDetailComponent implements OnChanges, OnInit {
       );
     });
   }
-  onNgModelChange(val: Number, index: number): void {
-    if (index === 0 && val) {
-      this.getMaintainMember(val);
-    }
-  }
   // 获取某个维护组详细信息
   getMaintainMember(id: Number): void {
     let url = `maintainGroupMember/getMaintainMember.do?maintainGroupID=${id}`;
@@ -157,13 +154,14 @@ export class NodeDetailComponent implements OnChanges, OnInit {
         arr.forEach((ele) => {
           ids.push(+ele);
         });
+        console.log(ids, this.controlArrayEdit);
         this.validateForm.patchValue({
           maintainGroupID: this.nodeInfo["id"],
           label: data.data.Label,
           groupManagerID: data.data.GroupManagerID,
-          groupMemberIDs: ids,
           OrganizationName: data.data.OrganizationName,
           systemCode: data.data.SystemCode,
+          groupMemberIDs: ids,
         });
         this.isShowEditSystemNode = true;
       } else {
@@ -176,12 +174,12 @@ export class NodeDetailComponent implements OnChanges, OnInit {
    */
   isShowEditSystemNode = false;
   showEditSystemNode() {
-    this.onNgModelChange(this.nodeInfo["id"], 0);
     this.getAllUser("");
     this.getAllMaintainGroup();
     this.queryInstance();
   }
   handleCancel() {
+    this.resetValidateForm();
     this.isShowEditSystemNode = false;
   }
   handleOk() {
