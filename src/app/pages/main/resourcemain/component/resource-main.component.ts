@@ -41,8 +41,8 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
   ];
   searchState: Array<any> = [];
   isFeedBack = false;
-  attributeValueIncorrect = false;
-  relationshipIncorrect = false;
+  attributeValueIncorrect = "1";
+  // relationshipIncorrect = false;
   remarks: string = "";
   feedbackip: any = "";
   feedbackinsid: any = "";
@@ -62,8 +62,9 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
         return ele["主机名"];
       });
       params = {
-        attributeValueIncorrect: that.attributeValueIncorrect,
-        relationshipIncorrect: that.relationshipIncorrect,
+        attributeValueIncorrect:
+          that.attributeValueIncorrect === "1" ? true : false,
+        // relationshipIncorrect: that.relationshipIncorrect,
         ip: ipList.join(","),
         moduleName: "主机",
         moduleInstanceName: moduleInstanceNameList.join(","),
@@ -71,8 +72,9 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
       };
     } else {
       params = {
-        attributeValueIncorrect: that.attributeValueIncorrect,
-        relationshipIncorrect: that.relationshipIncorrect,
+        attributeValueIncorrect:
+          that.attributeValueIncorrect === "1" ? true : false,
+        // relationshipIncorrect: that.relationshipIncorrect,
         ip: that.feedbackip,
         moduleName: "主机",
         moduleInstanceName: that.moduleInstanceName,
@@ -111,16 +113,16 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
       if (ele.checked) this.checkedData.push(ele);
     });
     if (this.checkedData.length === 0) return toastr["warning"]("请选择机器");
-    this.attributeValueIncorrect = false;
-    this.relationshipIncorrect = false;
+    this.attributeValueIncorrect = "1";
+    // this.relationshipIncorrect = false;
     this.remarks = "";
     this.isFeedBack = true;
     this.isBatchErrorFeedBack = true;
   }
   moduleInstanceName: string = "";
   errorFeedBack(ip: any, insid: any, moduleInstanceName: any) {
-    this.attributeValueIncorrect = false;
-    this.relationshipIncorrect = false;
+    this.attributeValueIncorrect = "1";
+    // this.relationshipIncorrect = false;
     this.remarks = "";
     this.feedbackip = ip;
     this.feedbackinsid = insid;
@@ -265,8 +267,7 @@ export class ResourceMainComponent implements OnInit, AfterViewInit {
   }
   saveAsExcelFile(buffer: any, fileName: string) {
     const data: Blob = new Blob([buffer], {
-      type:
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
     });
     FileSaver.saveAs(
       data,

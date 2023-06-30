@@ -332,10 +332,10 @@ export class CabinetManageComponent implements OnInit, OnChanges {
     }
   }
 
-  printType: string = '0'
+  printType: string = "0";
   // 子组件切换打印状态
   printStatusChange(printStatus: string) {
-    this.printType = printStatus
+    this.printType = printStatus;
     this.selectPage = 1;
     this.curPage = 1;
     this.loadingList = 0;
@@ -402,8 +402,6 @@ export class CabinetManageComponent implements OnInit, OnChanges {
       }
     });
     // console.log(this.allRow);
-    
-    
   }
 
   //第一层tab收缩 改变选中样式
@@ -466,11 +464,9 @@ export class CabinetManageComponent implements OnInit, OnChanges {
         }
       }
     }
-    alert(6)
+    alert(6);
     console.log(6666);
     console.log(this.allRow);
-    
-    
   }
 
   //搜索关键字
@@ -588,7 +584,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
       }
     }, 1000);
   }
-  
+
   showLayer(row: any) {
     let that = this;
     let mlength = that.modalList.length;
@@ -685,7 +681,7 @@ export class CabinetManageComponent implements OnInit, OnChanges {
       }
     }, 1000);
   }
-  
+
   showLayer1(row: any) {
     let that = this;
     let mlength = that.modalList.length;
@@ -1182,8 +1178,8 @@ export class CabinetManageComponent implements OnInit, OnChanges {
   checkedData: Array<any> = [];
   checkedDataChange(value: any) {
     this.checkedData = value;
-    this.attributeValueIncorrect = false;
-    this.relationshipIncorrect = false;
+    this.attributeValueIncorrect = "1";
+    // this.relationshipIncorrect = false;
     this.remarks = "";
     this.isFeedBack = true;
     this.isBatchErrorFeedBack = true;
@@ -1191,16 +1187,16 @@ export class CabinetManageComponent implements OnInit, OnChanges {
 
   // 错误反馈
   isFeedBack = false;
-  attributeValueIncorrect = false;
-  relationshipIncorrect = false;
+  attributeValueIncorrect = "1";
+  // relationshipIncorrect = false;
   remarks: string = "";
   feedbackip: any = "";
   feedbackinsid: any = "";
   moduleInstanceName: string = "";
 
   errorFeedBack(ip: any, insid: any, moduleInstanceName: any, modal: any) {
-    this.attributeValueIncorrect = false;
-    this.relationshipIncorrect = false;
+    this.attributeValueIncorrect = "1";
+    // this.relationshipIncorrect = false;
     this.remarks = "";
     this.feedbackip = "";
     if (ip) {
@@ -1234,8 +1230,9 @@ export class CabinetManageComponent implements OnInit, OnChanges {
         return ele["名称"];
       });
       params = {
-        attributeValueIncorrect: that.attributeValueIncorrect,
-        relationshipIncorrect: that.relationshipIncorrect,
+        attributeValueIncorrect:
+          that.attributeValueIncorrect === "1" ? true : false,
+        // relationshipIncorrect: that.relationshipIncorrect,
         ip: ipList.join(","),
         moduleName: that.curModuleName,
         moduleInstanceName: moduleInstanceNameList.join(","),
@@ -1243,8 +1240,9 @@ export class CabinetManageComponent implements OnInit, OnChanges {
       };
     } else {
       params = {
-        attributeValueIncorrect: that.attributeValueIncorrect,
-        relationshipIncorrect: that.relationshipIncorrect,
+        attributeValueIncorrect:
+          that.attributeValueIncorrect === "1" ? true : false,
+        // relationshipIncorrect: that.relationshipIncorrect,
         ip: that.feedbackip,
         moduleName: that.curModuleName,
         moduleInstanceName: that.moduleInstanceName,
