@@ -308,7 +308,6 @@ export class HostserverMainComponent implements OnInit {
     this.nodeInfo = event.node.origin;
     if (event.node.origin.objType === "biz") {
       this.getMaintainMember(event.node.origin);
-    } else {
     }
   }
   getMaintainMember(nodeinfo: object): void {

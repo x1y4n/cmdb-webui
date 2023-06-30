@@ -47,6 +47,7 @@ export class NodeDetailComponent implements OnChanges, OnInit {
   };
   @Output() getTopo = new EventEmitter();
   @Output() editNode = new EventEmitter();
+  @Output() getMember = new EventEmitter();
   ngOnInit() {
     this.validateForm = this.fb.group({});
     for (let i of this.controlArrayEdit) {
@@ -156,8 +157,8 @@ export class NodeDetailComponent implements OnChanges, OnInit {
         arr.forEach((ele) => {
           ids.push(+ele);
         });
-        console.log(data.data);
         this.validateForm.patchValue({
+          maintainGroupID: this.nodeInfo["id"],
           label: data.data.Label,
           groupManagerID: data.data.GroupManagerID,
           groupMemberIDs: ids,
@@ -175,7 +176,7 @@ export class NodeDetailComponent implements OnChanges, OnInit {
    */
   isShowEditSystemNode = false;
   showEditSystemNode() {
-    this.validateForm.patchValue({ maintainGroupID: this.nodeInfo["id"] });
+    this.onNgModelChange(this.nodeInfo["id"], 0);
     this.getAllUser("");
     this.getAllMaintainGroup();
     this.queryInstance();
@@ -201,6 +202,8 @@ export class NodeDetailComponent implements OnChanges, OnInit {
       if (data.code == "000000") {
         toastr["success"]("修改维护组成功", "提示：");
         this.resetValidateForm();
+
+        this.getMember.emit(this.nodeInfo);
         this.isShowEditSystemNode = false;
       } else {
         toastr["warning"](data.message);
