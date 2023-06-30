@@ -105,7 +105,7 @@
                       control.name !== '所属行政组' &&
                       control.name !== '业务简称'
                     "
-                    [disabled]="true"
+                    [nzDisabled]="control.key == 'maintainGroupID'"
                     style="
                       font-size: 12px;
                       width: 200px;
@@ -117,7 +117,6 @@
                     nzShowSearch
                     [nzMode]="control.nzMode || 'default'"
                     (nzOnSearch)="onvalueSearch($event, controlIndex, 2)"
-                    (ngModelChange)="onNgModelChange($event, controlIndex)"
                   >
                     <nz-option
                       *ngFor="let list of control.lists"
