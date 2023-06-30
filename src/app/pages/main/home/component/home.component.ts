@@ -48,7 +48,6 @@ export class HomeComponent implements OnInit, AfterViewInit {
     this.init();
     this.pageHeight = document.documentElement.clientHeight - 110;
     this.route.queryParams.subscribe((item: any) => {
-      console.log(item);
       // this.keyword = item.keywords;
     });
 

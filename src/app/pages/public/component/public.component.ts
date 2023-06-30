@@ -512,23 +512,23 @@ export class PublicComponent implements OnInit {
     });
     if (this.checkedData.length === 0)
       return toastr["warning"]("请选择要反馈的实例");
-    this.attributeValueIncorrect = false;
-    this.relationshipIncorrect = false;
+    this.attributeValueIncorrect = "1";
+    // this.relationshipIncorrect = false;
     this.remarks = "";
     this.isFeedBack = true;
     this.isBatchErrorFeedBack = true;
   }
   // 错误反馈
   isFeedBack = false;
-  attributeValueIncorrect = false;
-  relationshipIncorrect = false;
+  attributeValueIncorrect = "1";
+  // relationshipIncorrect = false;
   remarks: string = "";
   feedbackip: any = "";
   feedbackinsid: any = "";
   moduleInstanceName: string = "";
   errorFeedBack(ip: any, insid: any, moduleInstanceName: any) {
-    this.attributeValueIncorrect = false;
-    this.relationshipIncorrect = false;
+    this.attributeValueIncorrect = "1";
+    // this.relationshipIncorrect = false;
     this.remarks = "";
     this.feedbackip = ip;
     this.feedbackinsid = insid;
@@ -550,8 +550,9 @@ export class PublicComponent implements OnInit {
         return ele["名称"];
       });
       params = {
-        attributeValueIncorrect: that.attributeValueIncorrect,
-        relationshipIncorrect: that.relationshipIncorrect,
+        attributeValueIncorrect:
+          that.attributeValueIncorrect === "1" ? true : false,
+        // relationshipIncorrect: that.relationshipIncorrect,
         ip: ipList.join(","),
         moduleName: this.moduleName,
         moduleInstanceName: moduleInstanceNameList.join(","),
@@ -559,8 +560,9 @@ export class PublicComponent implements OnInit {
       };
     } else {
       params = {
-        attributeValueIncorrect: that.attributeValueIncorrect,
-        relationshipIncorrect: that.relationshipIncorrect,
+        attributeValueIncorrect:
+          that.attributeValueIncorrect === "1" ? true : false,
+        // relationshipIncorrect: that.relationshipIncorrect,
         ip: that.feedbackip,
         moduleName: this.moduleName,
         moduleInstanceName: that.moduleInstanceName,
