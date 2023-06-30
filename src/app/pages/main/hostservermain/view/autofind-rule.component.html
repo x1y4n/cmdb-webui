@@ -95,7 +95,11 @@
               [title]="data.isFromTemplate"
               style="text-align: left"
             >
-              {{ data.isFromTemplate == 0 ? "自定义" : data.templateCatalogName + "/" + data.templateName }}
+              {{
+                data.isFromTemplate == 0
+                  ? "自定义"
+                  : data.templateCatalogName + "/" + data.templateName
+              }}
             </td>
             <td
               nzWidth="300px"
@@ -217,6 +221,7 @@
                   nzPlaceHolder="请选择模版分类"
                   [nzOptions]="templateList"
                   formControlName="FromTemplate"
+                  (ngModelChange)="changesFromTemplate($event)"
                 ></nz-cascader>
                 <nz-form-explain
                   *ngIf="

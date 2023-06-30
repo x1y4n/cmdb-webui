@@ -110,7 +110,30 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     if (dispatchBizListChange) {
     }
   }
-
+  changesFromTemplate(templateType: any) {
+    if (templateType[1]) {
+      this.getTzDetailInfo(templateType[1], (data: Object) => {
+        this.ruleCharacteristicList = data["characteristicList"];
+      });
+    }
+  } // 获取特征信息
+  getTzDetailInfo(id: string, callback: Function) {
+    let url = "processTemplate/detail.do";
+    let params = {
+      id: id,
+    };
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
+      if (data["code"] == "000000") {
+        callback && callback(data.data);
+      } else {
+        toastr["error"](data.message || "获取特征信息失败");
+      }
+    });
+  }
   mouseAction(name: string, e: any): void {}
   /**
    * 查询模版分类
@@ -119,11 +142,11 @@ export class AutoFindRuleComponent implements OnInit, OnChanges {
     let url = "processTemplateCatalog/getList.do";
     this.CmdbService.postDataByFullUrl(url, {}, "application/json").subscribe(
       (data) => {
-        console.log("data",data)
+        console.log("data", data);
         if (data["code"] == "000000") {
           let tempList = data.data.filter((item: any) => {
-              return item.processTemplateList != null
-          })
+            return item.processTemplateList != null;
+          });
           let list = tempList.map((res: any) => {
             let params = {
               label: res.name,
