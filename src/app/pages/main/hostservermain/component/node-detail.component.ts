@@ -13,6 +13,7 @@ import { Observable } from "rxjs/Observable";
 import { registerLocaleData } from "@angular/common";
 import zh from "@angular/common/locales/zh";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
+import { couldStartTrivia } from "typescript";
 
 registerLocaleData(zh);
 declare var $: any;
@@ -96,10 +97,6 @@ export class NodeDetailComponent implements OnChanges, OnInit {
         });
         this.controlArrayEdit[0].listsAll = listArr;
         this.controlArrayEdit[0].lists = listArr;
-        if (listArr.length > 0) {
-          this.validateForm.patchValue({ maintainGroupID: listArr[0].value });
-          this.onNgModelChange(listArr[0].value, 0);
-        }
       }
     });
   }
@@ -159,6 +156,7 @@ export class NodeDetailComponent implements OnChanges, OnInit {
         arr.forEach((ele) => {
           ids.push(+ele);
         });
+        console.log(data.data);
         this.validateForm.patchValue({
           label: data.data.Label,
           groupManagerID: data.data.GroupManagerID,
@@ -166,6 +164,7 @@ export class NodeDetailComponent implements OnChanges, OnInit {
           OrganizationName: data.data.OrganizationName,
           systemCode: data.data.SystemCode,
         });
+        this.isShowEditSystemNode = true;
       } else {
         toastr["warning"](data.message);
       }
@@ -176,7 +175,7 @@ export class NodeDetailComponent implements OnChanges, OnInit {
    */
   isShowEditSystemNode = false;
   showEditSystemNode() {
-    this.isShowEditSystemNode = true;
+    this.validateForm.patchValue({ maintainGroupID: this.nodeInfo["id"] });
     this.getAllUser("");
     this.getAllMaintainGroup();
     this.queryInstance();
