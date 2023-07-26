@@ -1075,7 +1075,10 @@ export class HostListComponent implements OnChanges, OnInit {
   initReceiverData(keyword: String) {
     let filterData = [...this.removerUserListAll];
     filterData = filterData.filter((item) => {
-      return item.Name.indexOf(keyword) !== -1;
+      return item.Name.indexOf(keyword) !== -1 
+            || item["OA账号"].indexOf(keyword) !== -1 
+            || item["工号"].indexOf(keyword) !== -1
+            ;
     });
     this.removerUserList = filterData.slice(0, 20);
   }
