@@ -94,8 +94,15 @@ export class HomeComponent implements OnInit, AfterViewInit {
   search() {
     let temp = this.keywords.replace(/^\s+|\s+$/gm, "");
     this.keywords = temp;
+    let goBackUrl = window.location.href.split("#")[1].split("?")[0];
+    let url = `${window.location.origin}#${goBackUrl}?keywords=${this.keywords}&moduletype=${this.moduletype}`;
+    //改变当前路由但不刷新页面 用来列表页返回保留keyword返回
+    history.replaceState("", "", url);
     this.router.navigate(["/main/global-search"], {
-      queryParams: { keywords: this.keywords, moduletype: this.moduletype },
+      queryParams: {
+        keywords: this.keywords,
+        moduletype: this.moduletype,
+      },
     });
     // this.router.navigate(["/main/resource-main"], {
     //   queryParams: { keywords: this.keywords },

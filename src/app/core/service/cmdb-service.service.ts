@@ -198,7 +198,7 @@ export class CmdbService {
   getloginInfo(url: string): Observable<any> {
     var headers = new Headers();
     return this.http
-      .get(config.webServer + url, { headers: headers, withCredentials: true })
+      .post(config.webServer + url, { headers: headers, withCredentials: true })
       .map((response) => this.loginError(response))
       .catch(this.handleError);
   }
