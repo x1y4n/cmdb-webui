@@ -37,6 +37,7 @@ export class CmdbTopMenuComponent implements OnInit {
   userPassword: string;
   userTrueName: string;
   userID: string;
+  hireID: string;
 
   webSocket: WebSocket;
 
@@ -203,6 +204,7 @@ export class CmdbTopMenuComponent implements OnInit {
     this.userImg = config.webServer + this.CmdbService.getUserImg();
     this.userTrueName = this.CmdbService.getUserTrueName(); //username
     this.userID = this.CmdbService.getUserID();
+    this.hireID = this.CmdbService.getHireId();
     this.CmdbService.getSize().subscribe((size) => {
       this.flag == 1 ? (this.flag = 2) : (this.flag = 1);
     });
@@ -1376,13 +1378,20 @@ export class CmdbTopMenuComponent implements OnInit {
         return false;
       }
     }
-    // let reg = /^(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{6,10}$/
-    if (this.newpassword.length < 6) {
-      this.error = "新密码长度不能少于6位";
+    let regex = /(?=.*[0-9])(?=.*[A-Z])(?=.*[a-z])(?=.*[\W_])(?=.*[\S]).{12,32}$/;
+    if(!regex.test(this.newpassword)){
+      this.error = "新密码长度需为12到32个字符/至少包含一个数字、大小写字母/至少包含一个特殊字符或下划线";
       this.openAlert();
       document.getElementsByName("newpassword")[0].focus();
       return false;
     }
+    // let reg = /^(?![0-9]+$)(?![a-zA-Z]+$)[0-9A-Za-z]{6,10}$/
+    // if (this.newpassword.length < 12) {
+    //   this.error = "新密码长度不能少于12位";
+    //   this.openAlert();
+    //   document.getElementsByName("newpassword")[0].focus();
+    //   return false;
+    // }
     if (this.newpassword != this.new2password) {
       this.error = "两次密码不一致";
       this.openAlert();
@@ -1401,6 +1410,7 @@ export class CmdbTopMenuComponent implements OnInit {
         username: this.userTrueName,
         password: newpass,
         id: this.userID,
+        hireID: this.hireID,
       };
       let url = "user/modifyUser.do?";
       let param = "userInfo=" + JSON.stringify(userInfo);
