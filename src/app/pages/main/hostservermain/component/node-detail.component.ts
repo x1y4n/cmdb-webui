@@ -30,6 +30,7 @@ export class NodeDetailComponent implements OnChanges, OnInit {
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {}
 
   validateForm: FormGroup;
+  userName: String = this.CmdbService.getUserName();
   controlArrayEdit: any = [
     { name: "维护组名称", key: "maintainGroupID", lists: [] },
     { name: "所属应用系统", key: "label" },
@@ -53,6 +54,11 @@ export class NodeDetailComponent implements OnChanges, OnInit {
     for (let i of this.controlArrayEdit) {
       this.validateForm.addControl(i.key, new FormControl());
     }
+    if (this.userName !== "cmdbadmin") {
+      this.validateForm.get("groupManagerID").disable();
+      this.validateForm.get("systemCode").disable();
+    }
+    this.validateForm.get("maintainGroupID").disable();
     this.validateForm.get("label").disable();
     this.validateForm.get("OrganizationName").disable();
   }
@@ -154,7 +160,6 @@ export class NodeDetailComponent implements OnChanges, OnInit {
         arr.forEach((ele) => {
           ids.push(+ele);
         });
-        console.log(ids, this.controlArrayEdit);
         this.validateForm.patchValue({
           maintainGroupID: this.nodeInfo["id"],
           label: data.data.Label,
