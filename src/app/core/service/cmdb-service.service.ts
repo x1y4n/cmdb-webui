@@ -195,10 +195,11 @@ export class CmdbService {
   }
 
   //登录方法
-  getloginInfo(url: string): Observable<any> {
-    var headers = new Headers();
+  getloginInfo(url: string,params: FormData): Observable<any> {
+    var headers = new Headers({'Content-Type': 'application/x-www-form-urlencoded'});
+    console.log('username',params.get("username"))
     return this.http
-      .post(config.webServer + url, { headers: headers, withCredentials: true })
+      .post(config.webServer + url, params,{ headers: headers, withCredentials: true })
       .map((response) => this.loginError(response))
       .catch(this.handleError);
   }

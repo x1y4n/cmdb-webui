@@ -112,8 +112,16 @@ export class CmdbLoginComponent implements OnInit {
         //     new cookie().deleteCookie("remember", "/");
         // }
         let url = "user/login.do";
-        url += "?username=" + this.username + "&password=" + new md5().hex_md5(this.password) + '&pwd=' + new Base64().encode(this.password)
-        this.service.getloginInfo(url).subscribe(data => {
+        let formData = new FormData();
+        formData.append("username",this.username);
+        formData.append("password",new md5().hex_md5(this.password));
+        formData.append("pwd",new Base64().encode(this.password));
+        let params = {
+            "username":this.username, 
+            "password":new md5().hex_md5(this.password), 
+            "pwd":new Base64().encode(this.password)
+        }
+        this.service.postDataByFullUrl(url,params,"application/json").subscribe(data => {
             if (data["code"] == "000000") {
                 this.data = data["data"];
                 // new cookie().setCookie("roles", this.data["roles"], 30, "/");

@@ -65,18 +65,21 @@ export class AppComponent implements OnInit {
       let url = "user/login.do";
       //   根据flag判断跳转到哪个页面
       if (hashObj["icubeFlag"]) {
-        url +=
-          "?username=xx&password=xx&pwd=xx&icubeFlag=" +
-          hashObj["icubeFlag"] +
-          "&hid=" +
-          hashObj["hid"];
-        params["maintainGroupID"] = hashObj["maintainGroupID"];
+        params = {
+          "username":"todotzflag",
+          "password":new md5().hex_md5("xx"),
+          "pwd":new Base64().encode("xx"),
+          "icubeFlag":true,
+          "hid":hashObj["hid"],
+        }
       } else {
-        url +=
-          "?username=xx&password=xx&pwd=xx&todoFlag=" +
-          hashObj["todoFlag"] +
-          "&hid=" +
-          hashObj["hid"];
+          params = {
+            "username":"icubetzflag",
+            "password":new md5().hex_md5("xx"),
+            "pwd":new Base64().encode("xx"),
+            "todoFlag":true,
+            "hid":hashObj["hid"],
+          }
       }
       this.setlogin(url, 2, params);
       // }
@@ -87,14 +90,12 @@ export class AppComponent implements OnInit {
       let pass = new cookie().getCookieValue("loginpass");
       if (user != "" && pass != "") {
         let url = "user/login.do";
-        url +=
-          "?username=" +
-          user +
-          "&password=" +
-          new md5().hex_md5(new Base64().decode(pass)) +
-          "&pwd=" +
-          pass;
-        this.setlogin(url, 1, {});
+        let params = {
+          "username":user, 
+            "password":new md5().hex_md5(pass), 
+            "pwd":pass
+        }
+        this.setlogin(url, 1, params);
       }
       // } else {
       //     this.router.navigate(['/login'])
@@ -120,7 +121,7 @@ export class AppComponent implements OnInit {
   }
 
   setlogin(url: any, type: any, params: any) {
-    this.service.getloginInfo(url).subscribe((data) => {
+    this.service.postDataByFullUrl(url,params,"application/json").subscribe((data) => {
       if (data["code"] == "000000") {
         let d = data["data"];
         new cookie().setCookie("userID", d["id"], 2 * 60, "/");

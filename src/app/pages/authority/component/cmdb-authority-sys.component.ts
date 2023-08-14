@@ -309,8 +309,12 @@ export class CmdbAuthoritySysComponent implements OnChanges {
                 if (curUserFlag && !passChangeFlag) {
                     //修改的是当前用户
                     let url = "user/login.do";
-                    url += "?username=" + this.newOrEditData.loginname + "&password=" + this.newOrEditData.password
-                    this.CmdbService.getloginInfo(url).subscribe(data => {
+                    // url += "?username=" + this.newOrEditData.loginname + "&password=" + this.newOrEditData.password
+                    let params = {
+                        "username":this.newOrEditData.loginname,
+                        "password":this.newOrEditData.password
+                    }
+                    this.CmdbService.postDataByFullUrl(url,params,"application/json").subscribe(data => {
                         if (data["code"] == "000000") {
                             new cookie().setCookie("userID", data.data["id"], 2*60, "/");
                             new cookie().setCookie("userName", data.data["loginname"], 2*60, "/");
