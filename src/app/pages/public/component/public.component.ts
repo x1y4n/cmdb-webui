@@ -56,6 +56,7 @@ export class PublicComponent implements OnInit {
   bfselectPage: number = 1;
   attrList: any = [];
   attrList2: any = [];
+  attrList3: any = [];
   dataSetAll: any = [];
   dataSet: any = [];
   loadingData = false;
@@ -708,6 +709,7 @@ export class PublicComponent implements OnInit {
   selectChange(nzSelectedIndex: any) {
     this.dataSet = [];
     this.attrList2 = [];
+    this.attrList3 = [];
     this.secSearch = {};
     this.chooseModule(nzSelectedIndex.tab._title);
   }
@@ -801,7 +803,12 @@ export class PublicComponent implements OnInit {
             ? data.data.resultSet[0].moduleID
             : "";
           this.attrList = data.data.attributes.split(",");
-          this.attrList2 = this.attrList.slice(1);
+          if (this.muduleName == '主机') {
+            this.attrList2 = this.attrList.slice(1,this.attrList.length - 3);
+            this.attrList3 = this.attrList.slice(this.attrList.length - 3);
+          }else{
+            this.attrList2 = this.attrList.slice(1);
+          }
 
           this.loadingData = false;
           this.total = data.data.resultCount;
