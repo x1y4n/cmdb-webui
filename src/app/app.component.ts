@@ -66,13 +66,14 @@ export class AppComponent implements OnInit {
       this.setlogin(url, 2, params);
     } else {
       let user = new cookie().getCookieValue("userName");
-      let pass = new cookie().getCookieValue("loginpass");
+      let pwd = new cookie().getCookieValue("loginpass");
+      let pass = new cookie().getCookieValue("password");
       if (user != "" && pass != "") {
         let url = "user/login.do";
         let params = {
           "username":user, 
-          "password":new md5().hex_md5(pass), 
-          "pwd":pass
+          "password":pass, 
+          "pwd":pwd
         }
         this.setlogin(url, 1, params);
       }
@@ -112,23 +113,13 @@ export class AppComponent implements OnInit {
             if (data.data["isAdmin"] == 30) {
               data.data["isAdmin"] = 30;
             }
-            new cookie().setCookie(
-              "isAdmin",
-              data.data["isAdmin"],
-              2 * 60,
-              "/"
-            );
+            new cookie().setCookie("isAdmin", data.data["isAdmin"] ,2 * 60 ,"/");
             //跳转 超级管理员到首页 其他人到维护 30 系统管理20 普通10 ECC15
             if (type == 1) {
               let link = window.location.href.split("#")[1];
-              this.router.navigate([link], {
-                queryParams: params,
-              });
+              this.router.navigate([link]);
             } else {
-              // if (data.data["isAdmin"] == '30') {
-              //     let link = ['/main/resource-main'];
-              //     this.router.navigate(link);
-              // } else
+              //第一次登录的，默认无权限白页面
               if (data.data["isAdmin"] == "5") {
                 new cookie().deleteCookie("userID", "/");
                 new cookie().deleteCookie("userName", "/");

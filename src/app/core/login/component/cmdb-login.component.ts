@@ -123,6 +123,7 @@ export class CmdbLoginComponent implements OnInit {
         }
         this.service.postDataByFullUrl(url,params,"application/json").subscribe(data => {
             if (data["code"] == "000000") {
+                console.log("cmdb-login data:",data)
                 this.data = data["data"];
                 // new cookie().setCookie("roles", this.data["roles"], 30, "/");
                 new cookie().setCookie("userID", this.data["id"], 2*60, "/");
