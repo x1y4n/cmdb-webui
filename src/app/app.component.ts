@@ -36,29 +36,11 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
-    // let user = new cookie().getCookieValue("userName");
-    // if (user != '') {
-    //     this.display = '';
-    //     this.showLogin = false;
-    // } else {
-    //     this.display = 'none';
-    //     this.showLogin = true;
     if (window.location.href.indexOf("login") > 0) {
       return;
     }
-    if (
-      window.location.href.indexOf("?") > 0 &&
-      window.location.href.indexOf("&") > 0
-    ) {
-      // let location: any = window.location.href.split('?')[1].split('&');
-      // this.userName = location[0].split("=")[1];
-      // this.flag = location[1].split("=")[1];
+    if (window.location.href.indexOf("?") > 0 && window.location.href.indexOf("&") > 0) {
       let hashObj = this.getHashParameters();
-      // this.userName = location[0].split("=")[1];
-      // this.flag = location[1].split("=")[1];
-      // if (!this.flag) {
-      //     this.router.navigate(['/login'])
-      // } else {
       new cookie().setCookie("hashObj", JSON.stringify(hashObj), 2 * 60, "/");
       new cookie().setCookie("hireID", hashObj["hid"], 2 * 60, "/");
       let params = {}; //页面参数参数
@@ -66,7 +48,7 @@ export class AppComponent implements OnInit {
       //   根据flag判断跳转到哪个页面
       if (hashObj["icubeFlag"]) {
         params = {
-          "username":"todotzflag",
+          "username":"icubetzflag",
           "password":new md5().hex_md5("xx"),
           "pwd":new Base64().encode("xx"),
           "icubeFlag":true,
@@ -74,7 +56,7 @@ export class AppComponent implements OnInit {
         }
       } else {
           params = {
-            "username":"icubetzflag",
+            "username":"todotzflag",
             "password":new md5().hex_md5("xx"),
             "pwd":new Base64().encode("xx"),
             "todoFlag":true,
@@ -82,24 +64,18 @@ export class AppComponent implements OnInit {
           }
       }
       this.setlogin(url, 2, params);
-      // }
     } else {
-      // let rem = new cookie().getCookieValue("remember");
-      // if (rem == true || rem == "true") {
       let user = new cookie().getCookieValue("userName");
       let pass = new cookie().getCookieValue("loginpass");
       if (user != "" && pass != "") {
         let url = "user/login.do";
         let params = {
           "username":user, 
-            "password":new md5().hex_md5(pass), 
-            "pwd":pass
+          "password":new md5().hex_md5(pass), 
+          "pwd":pass
         }
         this.setlogin(url, 1, params);
       }
-      // } else {
-      //     this.router.navigate(['/login'])
-      // }
     }
   }
   // 获取hash值参数
@@ -182,6 +158,8 @@ export class AppComponent implements OnInit {
             }
           }
         });
+      }else{
+        this.router.navigate(["/", "login"]);
       }
     });
   }
