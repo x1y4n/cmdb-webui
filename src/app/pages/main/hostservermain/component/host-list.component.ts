@@ -130,7 +130,12 @@ export class HostListComponent implements OnChanges, OnInit {
 
   // 主机筛选字段
   filtersOfStatus: Array<any> = [];
+  filtersOfBizStatus: Array<any> = [];
   filtersOfVirtualMachine: Array<any> = [
+    { text: "是", value: "是" },
+    { text: "否", value: "否" },
+  ];
+  filtersOfXinchuangOS: Array<any> = [
     { text: "是", value: "是" },
     { text: "否", value: "否" },
   ];
@@ -139,6 +144,8 @@ export class HostListComponent implements OnChanges, OnInit {
     status: "'运行中'",
     isVirtual: "",
     depEnvironment: "",
+    bizStatus: "",
+    xinchuangOS: "",
   };
   statusSelect: Array<any> = [[], [], []];
   filterDropdownVisible: Array<any> = [false, false, false];
@@ -205,6 +212,8 @@ export class HostListComponent implements OnChanges, OnInit {
     { attributesName: "主备类型" },
     { attributesName: "节点编号" },
     { attributesName: "信息状态" },
+    { attributesName: "业务状态" },
+    { attributesName: "是否信创操作系统" },
   ];
   pageTotal: number = 0;
   constructor(private fb: FormBuilder, private CmdbService: CmdbService) {}
@@ -225,6 +234,7 @@ export class HostListComponent implements OnChanges, OnInit {
     // 获取主机表头筛选字段(状态、是否为虚拟机)
     // this.getAttributesOption(2553)
     this.getAttributesOption(2630);
+    this.getAttributesOption(3295);
     this.validateFormServer = this.fb.group({});
     for (let i of this.controlArrayServer) {
       this.validateFormServer.addControl(i.key, new FormControl());
@@ -402,6 +412,18 @@ export class HostListComponent implements OnChanges, OnInit {
         ele.byDefault = false;
       });
       this.filtersOfDeployEnv = JSON.parse(JSON.stringify(filters));
+    } else if (val === 3) {
+      filters = [...this.filtersOfBizStatus];
+      filters.forEach((ele) => {
+        ele.byDefault = false;
+      });
+      this.filtersOfBizStatus = JSON.parse(JSON.stringify(filters));
+    } else if (val === 4) {
+      filters = [...this.filtersOfXinchuangOS];
+      filters.forEach((ele) => {
+        ele.byDefault = false;
+      });
+      this.filtersOfXinchuangOS = JSON.parse(JSON.stringify(filters));
     }
     if (!groupChange) this.filterChange(this.statusSelect[val], column, val);
   }
@@ -481,11 +503,15 @@ export class HostListComponent implements OnChanges, OnInit {
   resetFilters() {
     this.resetStatus("isVirtual", 1, true);
     this.resetStatus("depEnvironment", 2, true);
+    this.resetStatus("bizStatus", 3, true);
+    this.resetStatus("xinchuangOS", 4, true);
     // this.statusSelect[0] = ["运行中"];
     this.filterObject = {
       status: "",
       isVirtual: "",
       depEnvironment: "",
+      bizStatus: "",
+      xinchuangOS: "",
     };
     let filters: Array<any>;
     filters = [...this.filtersOfStatus];
@@ -527,7 +553,7 @@ export class HostListComponent implements OnChanges, OnInit {
         `&keyword=${this.hostServerKeyword}&advancedSearch=${JSON.stringify(
           this.advancedSearch
         )}` +
-        `&status=${this.filterObject["status"]}&isVirtual=${this.filterObject["isVirtual"]}&depEnvironment=${this.filterObject["depEnvironment"]}`;
+        `&status=${this.filterObject["status"]}&isVirtual=${this.filterObject["isVirtual"]}&depEnvironment=${this.filterObject["depEnvironment"]}&bizStatus=${this.filterObject["bizStatus"]}&xinchuangOS=${this.filterObject["xinchuangOS"]}`;
       this.loading = true;
     } else {
       url =
@@ -583,6 +609,7 @@ export class HostListComponent implements OnChanges, OnInit {
    * 双击查看主机详情信息
    */
   async showDetail(val: Object) {
+    console.log('showDetail',val)
     this.newModInsFlag = 1;
     this.isBatchEdit = false;
     this.wait = layer.open({
@@ -601,6 +628,7 @@ export class HostListComponent implements OnChanges, OnInit {
           item.checked = false;
         });
     this.refreshStatus();
+    console.log('refreshStatus')
     this.removeHostOrServer = false;
     this.modalList.splice(0);
     this.modalList.push(val);
@@ -887,6 +915,7 @@ export class HostListComponent implements OnChanges, OnInit {
         });
         if (val === 2553) this.filtersOfStatus = listArr;
         if (val === 2630) this.filtersOfDeployEnv = listArr;
+        if (val === 3295) this.filtersOfBizStatus = listArr;
       }
     });
   }

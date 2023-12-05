@@ -118,7 +118,7 @@
           <th
             *ngFor="let column of hostAttrData"
             nzShowSort
-            style="min-width: 168px"
+            style="min-width: 180px"
             nzLeft="360px"
             [nzSortKey]="column.attributesName"
           >
@@ -154,7 +154,7 @@
                     : 'anticon anticon-filter ant-dropdown-trigger'
                 "
                 nz-dropdown
-                style="right: 15px"
+                style="right: 5px;top: -3px"
               ></i>
               <div class="custom-filter-dropdown">
                 <nz-checkbox-wrapper
@@ -209,7 +209,7 @@
                     ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger'
                     : 'anticon anticon-filter ant-dropdown-trigger'
                 "
-                style="right: -15px"
+                style="right: -25px;top: -3px"
                 nz-dropdown
               ></i>
               <div class="custom-filter-dropdown">
@@ -266,6 +266,7 @@
                     ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger'
                     : 'anticon anticon-filter ant-dropdown-trigger'
                 "
+                style="right: -15px;top: -3px"
                 nz-dropdown
               ></i>
               <div class="custom-filter-dropdown">
@@ -301,6 +302,120 @@
                     class="ant-table-filter-dropdown-link clear"
                     href="javascript:;"
                     (click)="resetStatus('depEnvironment', 2)"
+                  >
+                    <span>重置</span>
+                  </a>
+                </div>
+              </div>
+            </nz-dropdown>
+            <nz-dropdown
+              *ngIf="column.attributesName === '业务状态'"
+              class="filterDropdown"
+              nzTrigger="click"
+              nzPlacement="bottomCenter"
+              [nzClickHide]="false"
+              [nzVisible]="filterDropdownVisible[3]"
+              (nzVisibleChange)="changeDrownStatus(3)"
+            >
+              <i
+                [class]="
+                  statusSelect[3].length !== 0
+                    ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger'
+                    : 'anticon anticon-filter ant-dropdown-trigger'
+                "
+                style="right: -15px;top: -3px"
+                nz-dropdown
+              ></i>
+              <div class="custom-filter-dropdown">
+                <nz-checkbox-wrapper
+                  class="filter-checkbox"
+                  (nzOnChange)="filterStatusChange($event, 3)"
+                >
+                  <div
+                    nz-row
+                    style="padding: 5px 0"
+                    *ngFor="let filterItem of filtersOfBizStatus"
+                  >
+                    <div>
+                      <label
+                        nz-checkbox
+                        [nzValue]="filterItem['value']"
+                        [ngModel]="filterItem['byDefault']"
+                        >{{ filterItem["text"] }}</label
+                      >
+                    </div>
+                  </div>
+                </nz-checkbox-wrapper>
+                <div class="filter-btn">
+                  <a
+                    class="ant-table-filter-dropdown-link confirm"
+                    style="margin-right: 16px"
+                    href="javascript:;"
+                    (click)="filterChange(statusSelect[3], 'bizStatus', 3)"
+                  >
+                    <span>确定</span>
+                  </a>
+                  <a
+                    class="ant-table-filter-dropdown-link clear"
+                    href="javascript:;"
+                    (click)="resetStatus('bizStatus', 3)"
+                  >
+                    <span>重置</span>
+                  </a>
+                </div>
+              </div>
+            </nz-dropdown>
+            <nz-dropdown
+              *ngIf="column.attributesName === '是否信创操作系统'"
+              class="filterDropdown"
+              nzTrigger="click"
+              nzPlacement="bottomCenter"
+              [nzClickHide]="false"
+              [nzVisible]="filterDropdownVisible[4]"
+              (nzVisibleChange)="changeDrownStatus(4)"
+            >
+              <i
+                [class]="
+                  statusSelect[4].length !== 0
+                    ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger'
+                    : 'anticon anticon-filter ant-dropdown-trigger'
+                "
+                style="right: -45px;top: -3px"
+                nz-dropdown
+              ></i>
+              <div class="custom-filter-dropdown">
+                <nz-checkbox-wrapper
+                  class="filter-checkbox"
+                  (nzOnChange)="filterStatusChange($event, 4)"
+                >
+                  <div
+                    nz-row
+                    style="padding: 5px 0"
+                    *ngFor="let filterItem of filtersOfXinchuangOS"
+                  >
+                    <div>
+                      <label
+                        nz-checkbox
+                        [nzValue]="filterItem['value']"
+                        [ngModel]="filterItem['byDefault']"
+                        >{{ filterItem["text"] }}</label
+                      >
+                    </div>
+                  </div>
+                </nz-checkbox-wrapper>
+                <div class="filter-btn">
+                  <a
+                    class="ant-table-filter-dropdown-link confirm"
+                    style="margin-right: 16px"
+                    href="javascript:;"
+                    (click)="filterChange(statusSelect[4], 'xinchuangOS', 4)"
+                  >
+                    <span>确定</span>
+                  </a>
+                  <a
+                    class="ant-table-filter-dropdown-link clear"
+                    href="javascript:;"
+                    (click)="resetStatus('xinchuangOS', 4)"
                   >
                     <span>重置</span>
                   </a>
@@ -354,7 +469,7 @@
           </td>
           <td
             *ngFor="let column of hostAttrData"
-            style="min-width: 168px"
+            style="min-width: 180px"
             nzLeft="360px"
           >
             <span
@@ -604,7 +719,7 @@
             *ngFor="let column of serverColumn"
             id=""
             nzShowSort
-            style="min-width: 168px"
+            style="min-width: 180px"
             nzLeft="360px"
             [nzSortKey]="column"
           >
@@ -629,7 +744,7 @@
           </td>
           <td
             *ngFor="let column of serverColumn"
-            style="min-width: 168px"
+            style="min-width: 180px"
             nzLeft="360px"
             [title]="data[column]"
           >

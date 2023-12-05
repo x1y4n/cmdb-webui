@@ -324,6 +324,12 @@ export class PublicComponent implements OnInit {
     if (this.positionStatus && this.positionStatus.length > 0) {
       data += "&positionStatus=" + this.positionStatus.toString();
     }
+    if (this.bizStatus && this.bizStatus.length > 0) {
+      data += "&=bizStatus" + this.bizStatus.toString();
+    }
+    if (this.xinchuangOS && this.xinchuangOS.length > 0) {
+      data += "&xinchuangOS=" + this.xinchuangOS.toString();
+    }
 
     var xhr = new XMLHttpRequest();
     xhr.open("post", url, true);
@@ -609,9 +615,11 @@ export class PublicComponent implements OnInit {
   isVirtual: any = "";
   status: any = "";
   deploy: any = "";
+  bizStatus: any = "";
+  xinchuangOS: any = "";
   positionStatus: any = "";
   searchvalue: any = "";
-  filterAttrList = ["状态", "部署环境", "是否为虚拟机"];
+  filterAttrList = ["状态", "部署环境", "是否为虚拟机", "业务状态", "是否信创操作系统"];
   filterList1: Array<any> = [
     { text: "运行中", value: "运行中" },
     { text: "已关机", value: "已关机" },
@@ -631,6 +639,15 @@ export class PublicComponent implements OnInit {
     { text: "库房", value: "库房" },
     { text: "机房", value: "机房" },
     { text: "在外", value: "在外" },
+  ];
+  filterList5: Array<any> = [
+    { text: "在线", value: "在线" },
+    { text: "停用", value: "下线" },
+    { text: "下线", value: "停用" },
+  ];
+  filterList6: Array<any> = [
+    { text: "是", value: "是" },
+    { text: "否", value: "否" },
   ];
   sortkey1: any = "";
   sortkey: Array<any> = [];
@@ -671,6 +688,12 @@ export class PublicComponent implements OnInit {
       case "位置状态":
         this.positionStatus = searchvalue;
         break;
+      case "业务状态":
+        this.bizStatus = searchvalue;
+        break;
+      case "是否信创操作系统":
+        this.xinchuangOS = searchvalue;
+        break;
       default:
     }
     this._allChecked = false;
@@ -696,6 +719,10 @@ export class PublicComponent implements OnInit {
         return this.filterList3;
       case "位置状态":
         return this.filterList4;
+      case "业务状态":
+        return this.filterList5;
+      case "是否信创操作系统":
+        return this.filterList6;
       default:
         return [];
     }
@@ -766,6 +793,12 @@ export class PublicComponent implements OnInit {
     }
     if (this.positionStatus && this.positionStatus.length > 0) {
       params += "&positionStatus=" + this.positionStatus.toString();
+    }
+    if (this.bizStatus && this.bizStatus.length > 0) {
+      params += "&bizStatus=" + this.bizStatus.toString();
+    }
+    if (this.xinchuangOS && this.xinchuangOS.length > 0) {
+      params += "&xinchuangOS=" + this.xinchuangOS.toString();
     }
     this.CmdbService.postDataByFullUrl(url, params).subscribe((data) => {
       if (data.code == "000000") {
