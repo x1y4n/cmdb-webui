@@ -994,7 +994,7 @@ export class CmdbTopMenuComponent implements OnInit {
         dept: receiverObj.Name.split("|")[2],
       };
       let hosts: Array<any> = this.selectedList.filter((item: Object) => {
-        return item["所属应用系统"];
+        return !item["所属应用系统"];
       });
       hosts = hosts.map((item: any) => {
         return {
@@ -1007,7 +1007,7 @@ export class CmdbTopMenuComponent implements OnInit {
       });
       let hostsHasSystem: Array<any> = this.selectedList.filter(
         (item: Object) => {
-          return !item["所属应用系统"];
+          return item["所属应用系统"];
         }
       );
       hostsHasSystem = hostsHasSystem.map((item: any) => {
