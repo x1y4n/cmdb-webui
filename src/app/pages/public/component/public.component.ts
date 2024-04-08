@@ -41,6 +41,7 @@ export class PublicComponent implements OnInit {
   tabInfos: number;
   exlName: string;
   // 查询关键字
+  todoFlag: boolean = false; //是否是从外部链接跳转
   keyword: string = "";
   moduleName: string = ""; //当前tab
   moduleType: string = ""; //当前tab
@@ -150,6 +151,7 @@ export class PublicComponent implements OnInit {
     this.showbackbtn = true;
     this.route.queryParams.subscribe((item: any) => {
       this.keyword = item.keywords;
+      this.todoFlag = item.todoFlag || false;
       if (item.moduletype == "全部分类") {
         this.moduleName = "";
         this.moduleType = "全部分类";
@@ -164,7 +166,6 @@ export class PublicComponent implements OnInit {
     });
 
     this.validateFormServer = this.fb.group({});
-    console.log(this.validateFormServer);
     for (let i of this.controlArrayServer) {
       this.validateFormServer.addControl(i.key, new FormControl());
     }
@@ -619,7 +620,13 @@ export class PublicComponent implements OnInit {
   xinchuangOS: any = "";
   positionStatus: any = "";
   searchvalue: any = "";
-  filterAttrList = ["状态", "部署环境", "是否为虚拟机", "业务状态", "是否信创操作系统"];
+  filterAttrList = [
+    "状态",
+    "部署环境",
+    "是否为虚拟机",
+    "业务状态",
+    "是否信创操作系统",
+  ];
   filterList1: Array<any> = [
     { text: "运行中", value: "运行中" },
     { text: "已关机", value: "已关机" },
@@ -836,15 +843,19 @@ export class PublicComponent implements OnInit {
             ? data.data.resultSet[0].moduleID
             : "";
           this.attrList = data.data.attributes.split(",");
-          if (this.muduleName == '主机') {
-            this.attrList2 = this.attrList.slice(1,this.attrList.length - 3);
+          if (this.muduleName == "主机") {
+            this.attrList2 = this.attrList.slice(1, this.attrList.length - 3);
             this.attrList3 = this.attrList.slice(this.attrList.length - 3);
-          }else{
+          } else {
             this.attrList2 = this.attrList.slice(1);
           }
 
           this.loadingData = false;
           this.total = data.data.resultCount;
+          if (this.todoFlag && this.dataSetAll[0]) {
+            this.todoFlag = false;
+            this.showDetail(this.dataSetAll[0]);
+          }
         }
       } else {
         this.loadingData = false;
