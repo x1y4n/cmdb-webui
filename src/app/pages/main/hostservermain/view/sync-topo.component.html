@@ -1,0 +1,294 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  [nzTitle]="modalTitle"
+  [nzFooter]="modalFooter"
+  [nzMaskClosable]="false"
+  [nzClosable]="false"
+  nzWidth="800"
+>
+  <ng-template #modalTitle> 同步架构拓扑 </ng-template>
+
+  <form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="5" nzFor="version" nzRequired
+        >选择版本</nz-form-label
+      >
+      <nz-form-control [nzSpan]="19">
+        <nz-select
+          nzShowSearch
+          id="version"
+          formControlName="version"
+          nzPlaceHolder="请选择版本"
+          [nzDisabled]="inSync"
+        >
+          <nz-option
+            *ngFor="let item of versionList"
+            [nzValue]="item"
+            [nzLabel]="item['SAVEDATE']"
+          ></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="5" nzFor="level" nzRequired>
+        同步方式
+      </nz-form-label>
+      <nz-form-control [nzSpan]="19">
+        <nz-radio-group id="level" formControlName="level" style="width: 100%">
+          <label
+            *ngIf="isSync5Level"
+            nz-radio
+            [ngStyle]="style"
+            nzValue="5"
+            [class.avtive]="validateForm.value.level === '5'"
+            [nzDisabled]="!isSync5Level || inSync"
+          >
+            同步完整 <span style="color: var(--bule-style)">5层</span> 数据
+            <br />
+            <span style="color: #00000058">
+              从统一架构同步完整系统-模块-节点-组件-IP数据，当前CMDB数据会被覆盖。
+            </span>
+          </label>
+          <label
+            nz-radio
+            [ngStyle]="style"
+            nzValue="4"
+            [class.avtive]="validateForm.value.level === '4'"
+            [nzDisabled]="inSync"
+          >
+            同步<span style="color: var(--bule-style)">前4层</span> 数据
+            <br />
+            <span style="color: #00000058">
+              从统一架构同步系统-模块-节点-组件数据，CMDB已分配的IP不会被覆盖。
+            </span>
+          </label>
+        </nz-radio-group>
+        <button
+          nz-button
+          nzGhost
+          [nzType]="'primary'"
+          [nzLoading]="inSyncLoading"
+          [disabled]="inSync"
+        >
+          开始同步<i class="anticon anticon-caret-right"></i>
+        </button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+  <!-- 同步结果 -->
+  <div *ngIf="resultStatus !== ''">
+    <!-- info 正在同步 蓝色 -->
+    <!-- success 成功 绿色 -->
+    <!-- error 失败 红色 -->
+    <!-- warning 警告 黄色 -->
+    <nz-progress
+      [nzPercent]="percent"
+      [nzStatus]="
+        resultStatus == 'info'
+          ? 'active'
+          : resultStatus == 'error'
+          ? 'exception'
+          : 'success'
+      "
+    ></nz-progress>
+    <nz-alert
+      style="margin-top: 8px"
+      [nzType]="resultStatus"
+      [nzMessage]="message"
+      [nzDescription]="description"
+      nzShowIcon
+    >
+      <ng-template #message>
+        <div *ngIf="resultStatus === 'info'">切勿关闭窗口，正在同步……</div>
+        <div *ngIf="resultStatus === 'error'">出错了！</div>
+        <div *ngIf="resultStatus === 'success'">同步成功！</div>
+        <div *ngIf="resultStatus === 'warning'">拓扑变更确认</div>
+      </ng-template>
+      <ng-template #description>
+        <div *ngIf="resultStatus === 'error'">
+          <span style="white-space: pre-wrap"> {{ syncMsg }}</span>
+          <div>
+            <span class="link" (click)="sync()"> 重新同步</span>
+          </div>
+        </div>
+        <div *ngIf="resultStatus === 'success'">
+          <span style="white-space: pre-wrap"> {{ syncMsg }}</span>
+          <span class="link" (click)="handleCancel()"> 查看拓扑</span>
+        </div>
+        <div *ngIf="resultStatus === 'warning'">
+          <ul>
+            <li>
+              目标版本和当前版本的拓扑结构
+              <span [ngStyle]="{ color: difference ? '#f5222d' : '#52c41a' }">{{
+                difference ? "存在" : "不存在"
+              }}</span>
+              差异
+            </li>
+            <li>
+              目标版本
+              <span [ngStyle]="{ color: completion ? '#f5222d' : '#52c41a' }">{{
+                completion ? "存在" : "不存在"
+              }}</span>
+              需要补全的拓扑
+            </li>
+          </ul>
+          <!-- tree -->
+          <header>
+            <div class="status">
+              <span
+                *ngFor="let option of difference ? statusList : [statusList[3]]"
+                [ngStyle]="{ color: option.color }"
+              >
+                <i class="anticon anticon-info-circle-o"></i>
+                {{ option.name }}
+              </span>
+            </div>
+            <label
+              nz-checkbox
+              [(ngModel)]="onlyViewDiff"
+              (ngModelChange)="diffChange($event)"
+            >
+              仅查看差异
+            </label>
+          </header>
+
+          <div class="treeBox">
+            <div
+              style="
+                width: 50%;
+                padding-right: 16px;
+                height: 300px;
+                overflow: auto;
+              "
+              *ngIf="difference"
+            >
+              <nz-divider
+                style="margin: 0"
+                nzText="当前版本"
+                nzOrientation="left"
+              ></nz-divider>
+              <nz-tree [(ngModel)]="nodes_left" [nzDefaultExpandAll]="true">
+                <ng-template #nzTreeTemplate let-node>
+                  <div class="node-item">
+                    <span>{{ node.title }}</span>
+                  </div>
+                </ng-template>
+              </nz-tree>
+            </div>
+            <div
+              [ngStyle]="{ width: difference ? '50%' : '100%' }"
+              style="height: 300px; overflow: auto"
+            >
+              <nz-divider
+                *ngIf="difference"
+                style="margin: 0"
+                nzText="目标版本"
+                nzOrientation="left"
+              ></nz-divider>
+              <nz-tree [(ngModel)]="nodes_right" [nzDefaultExpandAll]="true">
+                <ng-template #nzTreeTemplate let-node>
+                  <div
+                    class="node-item"
+                    [ngStyle]="{
+                      color: node.origin.changes
+                        ? statusColor[node.origin.changes].color
+                        : ''
+                    }"
+                  >
+                    <span *ngIf="!node.origin.edit" style="margin-right: 4px">{{
+                      node.origin.name || node.title || "--"
+                    }}</span>
+                    <div
+                      style="display: flex; align-items: center"
+                      *ngIf="node.origin.edit"
+                    >
+                      <input
+                        style="width: calc(100% - 32px); margin-right: 8px"
+                        nz-input
+                        nzSize="small"
+                        placeholder="请输入名称"
+                        [(ngModel)]="node.origin.name"
+                      />
+
+                      <button
+                        (click)="onInputBlur(node)"
+                        nzSize="small"
+                        nz-button
+                        nzType="default"
+                      >
+                        <i class="anticon anticon-save"></i>
+                      </button>
+                    </div>
+                    <img
+                      class="icon"
+                      *ngIf="
+                        node.origin.changes === 'occupied' && !node.origin.edit
+                      "
+                      src="./image/bianji1.svg"
+                      alt=""
+                      (click)="editTitle(node)"
+                    />
+                    <nz-popover
+                      [nzPlacement]="'right'"
+                      *ngIf="node.origin.changes === 'del'"
+                      [nzTrigger]="'click'"
+                    >
+                      <img
+                        nz-popover
+                        class="icon"
+                        src="./image/gaojing1.svg"
+                        alt=""
+                      />
+                      <ng-template #nzTemplate>
+                        <div class="popover-header">关联告警规则</div>
+                        <div class="popover-con">
+                          <div *ngFor="let option of []">
+                            ContentContentContentContentContentContentContentContent
+                          </div>
+                        </div>
+                      </ng-template>
+                    </nz-popover>
+                    <nz-popover
+                      [nzPlacement]="'right'"
+                      *ngIf="node.origin.changes === 'del'"
+                      [nzTrigger]="'click'"
+                    >
+                      <img
+                        nz-popover
+                        class="icon"
+                        src="./image/a-xianxingjieru.svg"
+                        alt=""
+                      />
+                      <ng-template #nzTemplate>
+                        <div class="popover-header">关联采集规则明细</div>
+                        <div class="popover-con">
+                          <div *ngFor="let option of []">
+                            ContentContentContentContentContentContentContentContent
+                          </div>
+                        </div>
+                      </ng-template>
+                    </nz-popover>
+                  </div>
+                </ng-template>
+              </nz-tree>
+            </div>
+          </div>
+
+          <div>
+            <span class="link" (click)="handleOk()"> 已确认，已补全</span>
+          </div>
+        </div>
+      </ng-template>
+    </nz-alert>
+  </div>
+  <ng-template #modalFooter>
+    <button
+      *ngIf="resultStatus !== 'info'"
+      nz-button
+      nzType="primary"
+      (click)="handleCancel()"
+    >
+      {{ resultStatus === "success" ? "关闭" : "取消同步" }}
+    </button>
+  </ng-template>
+</nz-modal>

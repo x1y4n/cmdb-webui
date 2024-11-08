@@ -21,7 +21,16 @@
         </ng-template>
       </div>
       <div>
-        <nz-dropdown [nzPlacement]="'bottomLeft'">
+        <button
+          nz-button
+          nzType="default"
+          nzValue="small"
+          (click)="toTransfer()"
+          [disabled]="nodeInfo.objType !== 'component' || !isSystemSome"
+        >
+          调整拓扑归属
+        </button>
+        <!-- <nz-dropdown [nzPlacement]="'bottomLeft'">
           <button nz-dropdown nz-button nzType="default" nzValue="small">
             复制到
           </button>
@@ -45,7 +54,7 @@
               >
             </li>
           </ul>
-        </nz-dropdown>
+        </nz-dropdown> -->
         <button
           nz-button
           nzType="default"
@@ -54,6 +63,15 @@
           (click)="editDetail()"
         >
           编辑
+        </button>
+        <button
+          nz-button
+          nzType="primary"
+          nzValue="small"
+          *ngIf="activehost"
+          (click)="changeEditSys()"
+        >
+          调整所属应用系统
         </button>
         <button
           nz-button
@@ -79,7 +97,7 @@
           nzValue="small"
           (click)="showExport()"
         >
-          导出
+          导出当前设备类型
         </button>
       </div>
     </div>
@@ -127,10 +145,7 @@
               [nzPlacement]="'topLeft'"
             >
               <i
-                *ngIf="
-                  column.attributesName == '所属应用系统' ||
-                  column.attributesName == '运维负责人'
-                "
+                *ngIf="column.attributesName == '运维负责人'"
                 style="color: #000"
                 nz-tooltip
                 class="anticon anticon-question-circle-o"
@@ -154,7 +169,7 @@
                     : 'anticon anticon-filter ant-dropdown-trigger'
                 "
                 nz-dropdown
-                style="right: 5px;top: -3px"
+                style="right: 5px; top: -3px"
               ></i>
               <div class="custom-filter-dropdown">
                 <nz-checkbox-wrapper
@@ -209,7 +224,7 @@
                     ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger'
                     : 'anticon anticon-filter ant-dropdown-trigger'
                 "
-                style="right: -25px;top: -3px"
+                style="right: -25px; top: -3px"
                 nz-dropdown
               ></i>
               <div class="custom-filter-dropdown">
@@ -266,7 +281,7 @@
                     ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger'
                     : 'anticon anticon-filter ant-dropdown-trigger'
                 "
-                style="right: -15px;top: -3px"
+                style="right: -15px; top: -3px"
                 nz-dropdown
               ></i>
               <div class="custom-filter-dropdown">
@@ -323,7 +338,7 @@
                     ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger'
                     : 'anticon anticon-filter ant-dropdown-trigger'
                 "
-                style="right: -15px;top: -3px"
+                style="right: -15px; top: -3px"
                 nz-dropdown
               ></i>
               <div class="custom-filter-dropdown">
@@ -380,7 +395,7 @@
                     ? 'highLight-icon anticon anticon-filter ant-dropdown-trigger'
                     : 'anticon anticon-filter ant-dropdown-trigger'
                 "
-                style="right: -45px;top: -3px"
+                style="right: -45px; top: -3px"
                 nz-dropdown
               ></i>
               <div class="custom-filter-dropdown">
@@ -498,12 +513,15 @@
               ></i>
               {{ data["状态"] }}</span
             >
+
             <span
               *ngIf="
                 isBatchEdit &&
                 modalInstanceObj[data.ModuleInstanceID] &&
                 (column.ralationshipID !== null ||
-                  disabledModifyAttr.indexOf(column['attributesName']) !== -1)
+                  disabledModifyAttr.indexOf(column['attributesName']) !==
+                    -1) &&
+                column.attributesName !== '所属应用系统'
               "
               style="text-align: center"
               [title]="
@@ -629,7 +647,10 @@
               </ng-container>
               <ng-container *ngSwitchCase="'REFERENCE'">
                 <single-select
-                  *ngIf="column.ralationshipID == null"
+                  *ngIf="
+                    column.ralationshipID == null &&
+                    column.attributesName !== '所属应用系统'
+                  "
                   [textPosition]="'0'"
                   [width]="'220px'"
                   [data]="insRefData[column.instanceColumnName]"
@@ -649,6 +670,55 @@
                   "
                 >
                 </single-select>
+
+                <nz-select
+                  *ngIf="column.attributesName == '所属应用系统'"
+                  style="width: 600px"
+                  [(ngModel)]="
+                    modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][
+                      column.attributesName
+                    ]
+                  "
+                  nzShowSearch
+                  nzAllowClear
+                  [compareWith]="compareFn"
+                >
+                  <nz-option-group [nzLabel]="label">
+                    <ng-template #label>
+                      <div
+                        style="display: flex; justify-content: space-between"
+                      >
+                        <span>应用系统名称</span>
+                        <span>[id] 所属维护组名称</span>
+                      </div>
+                    </ng-template>
+
+                    <nz-option
+                      *ngFor="let item of insRefData[column.instanceColumnName]"
+                      [nzValue]="item"
+                      [nzLabel]="item.appSystemName"
+                      nzCustomContent
+                      [nzDisabled]="!item.flag"
+                    >
+                      <div
+                        style="
+                          display: flex;
+                          justify-content: space-between;
+                          font-size: 12px;
+                        "
+                      >
+                        <span>{{ item.appSystemName }}</span>
+                        <span>
+                          <i
+                            class="anticon anticon-exclamation-circle"
+                            *ngIf="!item.flag"
+                          ></i>
+                          {{ item.groupName }}
+                        </span>
+                      </div>
+                    </nz-option>
+                  </nz-option-group>
+                </nz-select>
               </ng-container>
               <!-- 文章 -->
               <textarea
@@ -921,7 +991,8 @@
                       <span
                         [ngStyle]="{
                           width:
-                            row.attributesType === 'LONGSTRING'
+                            row.attributesType === 'LONGSTRING' ||
+                            row.attributesName == '所属应用系统'
                               ? '722px '
                               : row.attributesType === 'TEXT'
                               ? '722px'
@@ -956,10 +1027,7 @@
                               [nzPlacement]="'topLeft'"
                             >
                               <i
-                                *ngIf="
-                                  row.attributesName == '所属应用系统' ||
-                                  row.attributesName == '运维负责人'
-                                "
+                                *ngIf="row.attributesName == '运维负责人'"
                                 style="color: #000"
                                 nz-tooltip
                                 class="anticon anticon-question-circle-o"
@@ -969,10 +1037,11 @@
                           <!-- row.ralationshipID !==null || -->
                           <input
                             *ngIf="
-                              row.ralationshipID !== null ||
-                              disabledModifyAttr.indexOf(
-                                row['attributesName']
-                              ) !== -1
+                              (row.ralationshipID !== null ||
+                                disabledModifyAttr.indexOf(
+                                  row['attributesName']
+                                ) !== -1) &&
+                              row.attributesName !== '所属应用系统'
                             "
                             disabled
                             class="form-control input-inline input-ins-right"
@@ -1081,7 +1150,10 @@
                             </ng-container>
                             <ng-container *ngSwitchCase="'REFERENCE'">
                               <single-search
-                                *ngIf="row.ralationshipID == null"
+                                *ngIf="
+                                  row.ralationshipID == null &&
+                                  row.attributesName !== '所属应用系统'
+                                "
                                 [textPosition]="'-100px'"
                                 [width]="'220px'"
                                 [data]="insRefData[row.instanceColumnName]"
@@ -1098,6 +1170,59 @@
                                 "
                               >
                               </single-search>
+                              <nz-select
+                                *ngIf="row.attributesName == '所属应用系统'"
+                                style="width: 584px; margin-left: 7px"
+                                [(ngModel)]="
+                                  modal.editModuleIns[row.attributesName]
+                                "
+                                nzShowSearch
+                                nzAllowClear
+                                [compareWith]="compareFn"
+                              >
+                                <nz-option-group [nzLabel]="label">
+                                  <ng-template #label>
+                                    <div
+                                      style="
+                                        display: flex;
+                                        justify-content: space-between;
+                                      "
+                                    >
+                                      <span>应用系统名称</span>
+                                      <span>[id] 所属维护组名称</span>
+                                    </div>
+                                  </ng-template>
+
+                                  <nz-option
+                                    *ngFor="
+                                      let item of insRefData[
+                                        row.instanceColumnName
+                                      ]
+                                    "
+                                    [nzValue]="item"
+                                    [nzLabel]="item.appSystemName"
+                                    nzCustomContent
+                                    [nzDisabled]="!item.flag"
+                                  >
+                                    <div
+                                      style="
+                                        display: flex;
+                                        justify-content: space-between;
+                                        font-size: 12px;
+                                      "
+                                    >
+                                      <span>{{ item.appSystemName }}</span>
+                                      <span>
+                                        <i
+                                          class="anticon anticon-exclamation-circle"
+                                          *ngIf="!item.flag"
+                                        ></i>
+                                        {{ item.groupName }}
+                                      </span>
+                                    </div>
+                                  </nz-option>
+                                </nz-option-group>
+                              </nz-select>
                               <!-- <input *ngIf="row.ralationshipID !==null" disabled
                                 class="form-control input-inline input-ins-right"
                                 [(ngModel)]='editModuleIns[row.attributesName] ' maxlength="20" type='text'
@@ -1505,9 +1630,7 @@
         <div class="transfer-container">
           <div class="move-left">
             <div style="line-height: 40px">
-              请勾选需要{{
-                transferTarget === 2 ? "复制到" : "转移到"
-              }}的组件，支持单选或多选
+              请勾选需要调整到的组件，支持单选或多选
             </div>
             <nz-input-group [nzSuffix]="suffixIcon" style="width: 300px">
               <input
@@ -1526,8 +1649,7 @@
                 [nzSearchValue]="searchValue"
                 [nzCheckStrictly]="true"
                 [nzMultiple]="false"
-                [nzDefaultExpandedKeys]="expandKeys"
-                [nzDefaultCheckedKeys]="checkedKeys"
+                [nzDefaultExpandAll]="true"
                 (nzOnSearchNode)="mouseAction('search', $event)"
               >
                 <ng-template #nzTreeTemplate let-node>
@@ -1536,7 +1658,7 @@
                       nz-checkbox
                       *ngIf="node.origin.objType === 'component'"
                       [(ngModel)]="node.origin.checked"
-                      (ngModelChange)="checkboxChange(node.origin, $event)"
+                      (ngModelChange)="checkboxChange(node, $event)"
                     >
                     </label>
                     <!-- <img
@@ -1551,10 +1673,16 @@
                       src="../../../../../assets/img/topo-component.png"
                       alt=""
                     /> -->
+
                     <i
                       *ngIf="node.origin.objType === 'cluster'"
                       class="topo-node-icon"
                       >模</i
+                    >
+                    <i
+                      *ngIf="node.origin.objType === 'node'"
+                      class="topo-node-icon"
+                      >节</i
                     >
                     <i
                       *ngIf="node.origin.objType === 'component'"
@@ -1589,18 +1717,12 @@
                   "
                 >
                   <div>
-                    <!-- <i class="topo-node-icon">组</i> -->
-                    <!-- <img
-                      style="width: 18px"
-                      src="../../../../../assets/img/topo-component.png"
-                      alt=""
-                    /> -->
                     <i class="topo-node-icon">组</i>
                     <span>{{ data.title }}</span>
                   </div>
                   <div>
                     <span style="color: #999; margin-left: 20px">
-                      {{ data.parent.parent.title }}/{{ data.parent.title }}
+                      {{ data.parentTitle }}
                     </span>
                     <i
                       class="anticon anticon-close"
@@ -1615,11 +1737,80 @@
         </div>
         <div style="margin-top: 16px; text-align: right">
           <button nz-button (click)="cancelTransfer()">取消</button>
-          <button nz-button nzType="primary" (click)="toConfirmTransfer()">
+          <button nz-button nzType="primary" (click)="adjustHostAssignment()">
             确认
           </button>
         </div>
       </div>
     </div>
   </ng-container>
+  <!-- 批量调整所属应用系统  -->
+  <nz-modal
+    [(nzVisible)]="openEditSys"
+    [nzTitle]="modalTitle"
+    (nzOnCancel)="nzOnCancel()"
+    (nzOnOk)="handleOk()"
+    [nzWidth]="'800px'"
+  >
+    <ng-template #modalTitle> 调整所属应用系统 </ng-template>
+
+    <div style="border: 1px solid #e8e8e8">
+      <!-- <div class="dia-header">
+        <p style="color: crimson; margin: 0">
+          要移交的主机列表(跨系统移交的主机,若对方同意并同步到蓝鲸,则主机在蓝鲸中的业务归属也会同步,请知悉)
+        </p>
+      </div> -->
+      <ul class="dia-content">
+        <li *ngFor="let data of modalList">
+          <span>{{ data["名称"] }}</span
+          >, &nbsp;&nbsp;
+          <span>{{ data["ip"] }}</span>
+        </li>
+      </ul>
+    </div>
+    <nz-row style="margin-left: 24px; margin-top: 24px">
+      调整所属应用系统：
+      <nz-select
+        style="width: 590px"
+        [(ngModel)]="appSystemId"
+        nzShowSearch
+        nzAllowClear
+        [compareWith]="compareFn"
+      >
+        <nz-option-group [nzLabel]="label">
+          <ng-template #label>
+            <div style="display: flex; justify-content: space-between">
+              <span>应用系统名称</span>
+              <span>[id] 所属维护组名称</span>
+            </div>
+          </ng-template>
+
+          <nz-option
+            *ngFor="let item of insRefData['所属应用系统']"
+            [nzValue]="item"
+            [nzLabel]="item.appSystemName"
+            nzCustomContent
+            [nzDisabled]="!item.flag"
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 12px;
+              "
+            >
+              <span>{{ item.appSystemName }}</span>
+              <span>
+                <i
+                  class="anticon anticon-exclamation-circle"
+                  *ngIf="!item.flag"
+                ></i>
+                {{ item.groupName }}
+              </span>
+            </div>
+          </nz-option>
+        </nz-option-group>
+      </nz-select>
+    </nz-row>
+  </nz-modal>
 </div>

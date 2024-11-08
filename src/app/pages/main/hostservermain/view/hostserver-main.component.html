@@ -6,27 +6,58 @@
   >
     <div class="topo-container">
       <div class="topo-aside">
-        <nz-select
-          ngSize="small"
-          class="hostserver-slider-select"
-          nzShowSearch
-          [(ngModel)]="maintainGroupID"
-          (ngModelChange)="maintainGroupChange()"
-        >
-          <nz-option
-            *ngFor="let group of maintaingrouplist"
-            [nzValue]="group.maintainGroupID"
-            [nzLabel]="group.groupName"
-            [nzCustomContent]="true"
+        <div style="display: flex">
+          <nz-select
+            ngSize="small"
+            style="margin-right: 8px"
+            class="hostserver-slider-select"
+            nzShowSearch
+            [(ngModel)]="maintainGroupID"
+            (ngModelChange)="maintainGroupChange()"
           >
-            <nz-tooltip
-              [nzTitle]="group.groupName"
-              [nzOverlayClassName]="'sourceSelectTitip'"
+            <nz-option
+              *ngFor="let group of maintaingrouplist"
+              [nzValue]="group.maintainGroupID"
+              [nzLabel]="group.groupName"
+              [nzCustomContent]="true"
             >
-              <span nz-tooltip>{{ group.groupName }}</span>
-            </nz-tooltip>
-          </nz-option>
-        </nz-select>
+              <nz-tooltip
+                [nzTitle]="group.groupName"
+                [nzOverlayClassName]="'sourceSelectTitip'"
+              >
+                <span nz-tooltip>{{ group.groupName }}</span>
+              </nz-tooltip>
+            </nz-option>
+          </nz-select>
+          <nz-dropdown>
+            <button nz-button nz-dropdown>
+              <span>操作</span> <i class="anticon anticon-down"></i>
+            </button>
+            <ul nz-menu style="width: 120px">
+              <li nz-menu-item (click)="downLoad()">
+                <a style="width: 100%">导出维护组资源</a>
+              </li>
+              <li nz-menu-item>
+                <nz-upload
+                  [nzBeforeUpload]="beforeUpload"
+                  style="width: 100%; display: block"
+                >
+                  <a style="width: 100%; display: block">导入维护组资源</a>
+                </nz-upload>
+              </li>
+            </ul>
+          </nz-dropdown>
+        </div>
+        <button
+          nz-button
+          nzGhost
+          nzType="primary"
+          style="margin-top: 16px; width: 100%"
+          (click)="openSyncTopo()"
+          *ngIf="isShowSync"
+        >
+          从统一架构同步架构拓扑
+        </button>
         <nz-input-group style="margin: 16px 0" [nzSuffix]="suffixIcon">
           <input
             type="text"
@@ -38,8 +69,14 @@
         <ng-template #suffixIcon>
           <i class="anticon anticon-search"></i>
         </ng-template>
-        <div class="tree-content">
+        <div
+          class="tree-content"
+          [ngStyle]="{
+            height: isShowSync ? 'calc(100% - 135px)' : 'calc(100% - 96px)'
+          }"
+        >
           <nz-tree
+            #nzTree
             [(ngModel)]="nodes"
             [nzAsyncData]="treeLoading"
             [nzSearchValue]="keyword"
@@ -57,6 +94,9 @@
                 (mouseover)="showAddButton(true, node)"
                 (mouseleave)="showAddButton(false, node)"
               >
+                <i *ngIf="node.origin.objType === 'node'" class="topo-node-icon"
+                  >节</i
+                >
                 <i
                   *ngIf="node.origin.objType === 'cluster'"
                   class="topo-node-icon"
@@ -77,7 +117,17 @@
                 </span>
                 <span class="host-num">{{ node.origin.number }}</span>
                 <span class="node-button">
+                  <!-- $event.stopPropagation() -->
                   <button
+                    nz-button
+                    nzType="primary"
+                    nzSize="small"
+                    *ngIf="node.isShow && node.origin.objType === 'component'"
+                    (click)="divideResources(node)"
+                  >
+                    划分资源
+                  </button>
+                  <!-- <button
                     nz-button
                     nzType="primary"
                     nzSize="small"
@@ -117,7 +167,7 @@
                     (click)="copyNode(node); $event.stopPropagation()"
                   >
                     复制
-                  </button>
+                  </button> -->
                 </span>
               </span>
             </ng-template>
@@ -127,11 +177,11 @@
       <div class="topo-content">
         <nz-tabset [(nzSelectedIndex)]="nzSelectedIndex">
           <nz-tab nzTitle="主机列表">
+            <!-- [unDispatchList]="unDispatchList" -->
             <host-list
               [maintainGroupID]="maintainGroupID"
               [maintaingrouplist]="maintaingrouplist"
               [nodeInfo]="nodeInfo"
-              [unDispatchList]="unDispatchList"
               [dispatchBizList]="dispatchBizList"
               (getTopo)="getBusinessTopoBySystemID()"
             ></host-list>
@@ -162,9 +212,15 @@
       </div>
     </div>
   </div>
+
+  <!-- [maintainGroupID]="maintainGroupID" -->
+  <sync-topo
+    [groupName]="groupName"
+    [dispatchBizList]="dispatchBizList"
+  ></sync-topo>
   <!-- 新建模块 -->
   <ng-container>
-    <div
+    <!-- <div
       id="newModel1"
       style="
         font-size: 15px;
@@ -184,7 +240,7 @@
         <li>蓝鲸业务下不能有自定义的集群模块</li>
         <li>仅支持蓝鲸和应用CMDB都有的主机</li>
       </ul>
-    </div>
+    </div> -->
     <div
       id="newModel"
       style="
@@ -295,4 +351,280 @@
       </form>
     </div>
   </ng-container>
+  <nz-modal
+    [(nzVisible)]="divideResourcesVisible"
+    [nzWidth]="1150"
+    [nzTitle]="modalTitle"
+    [nzFooter]="modalFooter"
+    (nzOnCancel)="divideResourcesCancel()"
+  >
+    <ng-template #modalTitle>
+      {{ currentNode.title }}层级下划分资源
+    </ng-template>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-column-gap: 16px;
+      "
+    >
+      <div>
+        <div>请勾选需要调整的主机</div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 8px 0;
+          "
+        >
+          <nz-select
+            [(ngModel)]="filter.moduleID"
+            nzPlaceHolder="选择 设备类型"
+            (ngModelChange)="searchData(true)"
+          >
+            <nz-option
+              *ngFor="let item of typeList"
+              [nzValue]="item.moduleID"
+              [nzLabel]="item.moduleName"
+            ></nz-option>
+          </nz-select>
+          <input
+            nz-input
+            placeholder="输入 IP"
+            [(ngModel)]="filter.ipKeyword"
+            (keyup.enter)="searchData(true)"
+          />
+
+          <nz-select
+            [(ngModel)]="filter.status"
+            nzAllowClear
+            nzPlaceHolder="选择 状态"
+            (ngModelChange)="searchData(true)"
+          >
+            <nz-option
+              *ngFor="let item of filtersOfStatus"
+              [nzValue]="item.value"
+              [nzLabel]="item.ZHUANGTAI_2553"
+            ></nz-option>
+          </nz-select>
+
+          <input
+            nz-input
+            placeholder="输入 所属拓扑"
+            [(ngModel)]="filter.topoKeyword"
+            (keyup.enter)="searchData(true)"
+          />
+        </div>
+        <div>
+          <!-- (nzPageIndexChange)="changeIndex()"
+          (nzPageSizeChange)="changeIndex(true)" -->
+          <nz-table
+            #rowSelectionTable
+            [nzScroll]="{ y: '400px' }"
+            [nzData]="listData"
+            nzShowSizeChanger
+            [nzLoading]="loading"
+            [nzShowTotal]="totalTemplate"
+            [nzTotal]="servertotal"
+            [(nzPageIndex)]="serverpageIndex"
+            [(nzPageSize)]="serverpageSize"
+            [nzPageSizeOptions]="pageSizeOptions"
+          >
+            <thead (nzSortChange)="hostSort($event)" nzSingleSort>
+              <tr>
+                <th
+                  nzShowCheckbox
+                  [(nzChecked)]="allChecked"
+                  [nzIndeterminate]="indeterminate"
+                  (nzCheckedChange)="currentPageCheck($event)"
+                ></th>
+                <th
+                  style="min-width: 100px"
+                  *ngFor="let column of columnList"
+                  nzShowSort
+                  [nzSortKey]="column.prop"
+                >
+                  {{ column.prop }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of rowSelectionTable.data">
+                <td
+                  [nzDisabled]="data.disabled"
+                  nzShowCheckbox
+                  [(nzChecked)]="data.checked"
+                  (nzCheckedChange)="
+                    checkStatus($event, data); refreshStatus($event, data)
+                  "
+                ></td>
+                <td
+                  *ngFor="let column of columnList"
+                  [title]="data[column.prop]"
+                  style="min-width: 100px"
+                >
+                  <span *ngIf="column.prop === '状态'; else ngElse">
+                    <i
+                      class="anticon anticon-exclamation-circle"
+                      [ngStyle]="{
+                        color:
+                          data['状态'] === '运行中'
+                            ? '#87d068'
+                            : data['状态'] === '未运行'
+                            ? '#fadb14'
+                            : 'red'
+                      }"
+                    ></i>
+                    {{ data["状态"] }}</span
+                  >
+                  <ng-template #ngElse>
+                    <span>{{ data[column.prop] }}</span>
+                  </ng-template>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+          <ng-template #totalTemplate>
+            {{ "共" + listData.length + "条" }}
+          </ng-template>
+          <div style="position: relative; top: -46px; width: 110px">
+            <button
+              nz-button
+              nzType="primary"
+              (click)="seleceAllPage()"
+              *ngIf="listData.length > 0"
+            >
+              {{ isAll ? "取消全选" : "全选所有页" }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <div style="border-left: 1px solid #d5d5d5; padding-left: 16px">
+        <div style="display: flex; justify-content: space-between">
+          <!-- <span>已选择 8 台主机</span> -->
+          <a (click)="checkAll(false, null)">清空</a>
+        </div>
+        <div style="margin: 8px 0">
+          <nz-radio-group [(ngModel)]="radioValue">
+            <label
+              nz-radio-button
+              [nzValue]="item.moduleID"
+              *ngFor="let item of typeList"
+              >{{ item.moduleName }}
+              {{ this.selectedList[item.moduleID]?.length || 0 }}</label
+            >
+          </nz-radio-group>
+        </div>
+        <ul
+          style="
+            list-style: none;
+            padding: 16px 0 0 0;
+            height: 455px;
+            overflow: auto;
+          "
+        >
+          <li
+            *ngFor="let item of selectedList[radioValue]"
+            style="
+              display: flex;
+              justify-content: space-between;
+              padding-bottom: 24px;
+            "
+          >
+            <span>
+              {{ item.IP || item.ip }}
+              <i
+                class="anticon anticon-exclamation-circle"
+                [ngStyle]="{
+                  color:
+                    item['状态'] === '运行中'
+                      ? '#87d068'
+                      : item['状态'] === '未运行'
+                      ? '#fadb14'
+                      : 'red',
+                  fontSize: '12px'
+                }"
+              ></i
+            ></span>
+            <i
+              *ngIf="
+                !(
+                  currentNode.origin.id === '' &&
+                  currentNode.title === '未分派' &&
+                  !item['所属拓扑']
+                )
+              "
+              class="anticon anticon-close"
+              (click)="removeSelect(item)"
+            ></i>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <ng-template #modalFooter>
+      <button nz-button nzType="default" (click)="divideResourcesCancel()">
+        取消
+      </button>
+      <button
+        nz-button
+        nzType="primary"
+        (click)="assignHostByComponentId()"
+        [nzLoading]="isConfirmLoading"
+      >
+        确认
+      </button>
+    </ng-template>
+  </nz-modal>
+
+  <div class="alart" *ngIf="tipType !== ''">
+    <nz-alert
+      *ngIf="tipType === 'success'"
+      nzType="success"
+      nzMessage="导入成功"
+      nzShowIcon
+    ></nz-alert>
+    <nz-alert
+      *ngIf="tipType === 'error'"
+      nzType="error"
+      [nzMessage]="tipMsg"
+      nzShowIcon
+      nzCloseText="关闭"
+      (nzOnClose)="tipClose()"
+    ></nz-alert>
+    <nz-alert
+      *ngIf="tipType === 'warning'"
+      nzType="warning"
+      nzMessage="主机移除变更清单确认！"
+      [nzDescription]="description"
+      nzShowIcon
+    >
+      <ng-template #description>
+        <div style="background-color: #fff">
+          <nz-table #basicTable [nzShowPagination]="false" [nzData]="hostList">
+            <thead>
+              <tr>
+                <th>IP</th>
+                <th>名称</th>
+                <th>状态</th>
+                <th>所属拓扑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of basicTable.data">
+                <td>{{ data["IP"] }}</td>
+                <td>{{ data["名称"] }}</td>
+                <td>{{ data["状态"] }}</td>
+                <td>{{ data["所属拓扑"] }}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+        <div style="margin-top: 16px">
+          <a (click)="tipClose()">取消导入</a> ｜
+          <a (click)="handleUpload('continueImport')">继续导入</a>
+        </div>
+      </ng-template>
+    </nz-alert>
+  </div>
 </div>

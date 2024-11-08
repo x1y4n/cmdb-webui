@@ -1,0 +1,85 @@
+[nz-radio] {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #f1f1f1;
+  border-radius: 8px !important;
+  margin-bottom: 16px;
+}
+.avtive {
+  border-color: var(--bule-style);
+}
+.link {
+  color: var(--bule-style);
+  text-decoration: underline;
+  cursor: pointer;
+}
+/deep/ .ant-progress-bg {
+  border-radius: 100px !important;
+}
+/deep/ .ant-progress-inner {
+  border-radius: 100px !important;
+}
+
+.treeBox {
+  width: 100%;
+  display: flex;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(233, 233, 233, 1);
+  padding: 16px;
+}
+.treeBox > div {
+  flex: 1;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 8px;
+}
+.status {
+  display: flex;
+}
+.status > span {
+  margin: 0 8px;
+  font-size: 12px;
+}
+.node-item {
+  max-width: calc(100% - 24px);
+  display: inline-flex;
+  align-items: center;
+  word-break: break-all;
+}
+.node-item .icon {
+  width: 14px;
+  cursor: pointer;
+  margin: 0 1px;
+}
+.node-item > div,
+.node-item > span {
+  max-width: 100%;
+  overflow: hidden; /* 确保超出容器的内容被裁剪 */
+  white-space: nowrap; /* 确保文本在一行内显示 */
+  text-overflow: ellipsis; /* 超出部分显示省略号 */
+}
+/deep/.ant-popover-inner-content {
+  padding: 0;
+}
+.popover-header {
+  min-width: 177px;
+  margin: 0;
+  padding: 5px 16px 4px;
+  min-height: 32px;
+  border-bottom: 1px solid #e8e8e8;
+  color: rgba(0, 0, 0, 0.85);
+  font-weight: 500;
+}
+.popover-con {
+  max-height: 400px;
+  overflow-y: auto;
+}
+.popover-con > div {
+  max-width: 230px;
+  word-break: break-all;
+  padding: 5px 16px 4px;
+  border-bottom: 1px solid #e8e8e8bf;
+}

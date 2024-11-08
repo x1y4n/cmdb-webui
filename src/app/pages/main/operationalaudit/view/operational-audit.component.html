@@ -1,0 +1,267 @@
+<div class="page-content-wrapper" style="margin-top: 30px">
+  <div
+    class="module-main p-height"
+    [style.height.px]="pageHeight + 27"
+    style="margin-left: 235px; overflow: hidden; position: relative"
+  >
+    <div class="cmdb-main">
+      <header>
+        <div>
+          <label>时间范围：</label>
+
+          <!-- [(ngModel)]="filter.dateRange" -->
+          <nz-range-picker
+            [(ngModel)]="filter.dateRange"
+            nzFormat="yyyy-MM-dd HH:mm:ss"
+            [nzPlaceHolder]="['开始时间', '结束时间']"
+            (ngModelChange)="onTimeChange($event)"
+          ></nz-range-picker>
+        </div>
+        <div>
+          <label>操作用户：</label>
+          <nz-input-group [nzSuffix]="suffixTemplate">
+            <input
+              type="text"
+              nz-input
+              placeholder="请输入操作用户"
+              [(ngModel)]="filter.userName"
+              (keyup.enter)="searchData(true)"
+            />
+          </nz-input-group>
+          <ng-template #suffixTemplate>
+            <i
+              class="anticon anticon-close"
+              *ngIf="filter.userName.length !== 0"
+              (click)="clearKeyword('userName')"
+            ></i>
+            <i class="anticon anticon-search" (click)="searchData(true)"></i>
+          </ng-template>
+        </div>
+        <!-- <div>
+          <label>操作用户：</label>
+          <nz-select
+            [(ngModel)]="filter.userName"
+            nzAllowClear
+            nzPlaceHolder="请选择操作用户"
+            (ngModelChange)="searchData(true)"
+          >
+            <nz-option nzValue="jack" nzLabel="Jack"></nz-option>
+            <nz-option nzValue="lucy" nzLabel="Lucy"></nz-option>
+            <nz-option
+              nzValue="disabled"
+              nzLabel="Disabled"
+              nzDisabled
+            ></nz-option>
+          </nz-select>
+        </div> -->
+        <div>
+          <label>操作类型：</label>
+          <nz-select
+            [(ngModel)]="filter.type"
+            nzAllowClear
+            nzPlaceHolder="请选择操作类型"
+            (ngModelChange)="searchData(true)"
+          >
+            <nz-option
+              *ngFor="let option of typeList"
+              [nzValue]="option.Type"
+              [nzLabel]="option.Type"
+            ></nz-option>
+          </nz-select>
+        </div>
+        <div>
+          <nz-input-group [nzSuffix]="suffixTemplate">
+            <input
+              type="text"
+              nz-input
+              placeholder="请输入IP或其他关键字查询，多IP请用英文逗号分隔"
+              [(ngModel)]="filter.keyword"
+              (keyup.enter)="searchData(true)"
+            />
+          </nz-input-group>
+          <ng-template #suffixTemplate>
+            <i
+              class="anticon anticon-close"
+              *ngIf="filter.keyword.length !== 0"
+              (click)="clearKeyword('keyword')"
+            ></i>
+            <i class="anticon anticon-search" (click)="searchData(true)"></i>
+          </ng-template>
+        </div>
+      </header>
+      <nz-table
+        #ajaxTable
+        nzShowSizeChanger
+        [nzFrontPagination]="false"
+        [nzData]="dataList"
+        [nzLoading]="loading"
+        [nzTotal]="total"
+        [(nzPageIndex)]="pageIndex"
+        [(nzPageSize)]="pageSize"
+        (nzPageIndexChange)="searchData()"
+        (nzPageSizeChange)="searchData(true)"
+        [nzScroll]="{ y: pageHeight - 142 + 'px' }"
+      >
+        <thead (nzSortChange)="sort($event)" nzSingleSort>
+          <tr>
+            <th
+              [nzShowSort]="data.nzShowSort"
+              [nzSortKey]="data.prop"
+              *ngFor="let data of columnList"
+            >
+              <span>{{ data.name }}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of ajaxTable.data">
+            <td *ngFor="let column of columnList">
+              <div
+                *ngIf="
+                  column.prop === 'oldValue' || column.prop === 'newValue';
+                  else Block
+                "
+              >
+                <div [ngSwitch]="data.operationName">
+                  <span *ngSwitchCase="'划分资源'">
+                    <a (click)="getDetail(data)"> 查看详情</a>
+                  </span>
+                  <span *ngSwitchCase="'调整拓扑归属'">
+                    <a (click)="getDetail(data)"> 查看详情</a>
+                  </span>
+                  <span *ngSwitchCase="'从统一架构同步架构拓扑'">
+                    <a (click)="getDetail(data)"> 查看详情</a>
+                  </span>
+                  <span *ngSwitchCase="'导入维护组资源'">
+                    <a (click)="download(data)"> 查看附件</a>
+                  </span>
+                  <!-- <span *ngSwitchCase="'导出维护组资源'">
+                    <a (click)="download(data)"> 查看附件</a>
+                  </span> -->
+                  <span *ngSwitchDefault>
+                    {{ data[column.prop] || "--" }}
+                  </span>
+                </div>
+              </div>
+
+              <ng-template #Block>
+                {{ data[column.prop] || "--" }}
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+
+    <nz-modal
+      [(nzVisible)]="isVisible"
+      [nzWidth]="1000"
+      [nzTitle]="modalTitle"
+      [nzFooter]="null"
+      (nzOnCancel)="handleCancel()"
+    >
+      <ng-template #modalTitle> 操作详情 </ng-template>
+      <div class="detailHeader">
+        <div><label>操作时间：</label>{{ detailInfo.time }}</div>
+        <div><label>操作用户：</label>{{ detailInfo.userName }}</div>
+        <div><label>操作类型：</label>{{ detailInfo.type }}</div>
+        <div><label>操作对象：</label>{{ detailInfo.operationName }}</div>
+        <div style="grid-column: span 4" *ngIf="detailInfo.host">
+          <label>目标主机：</label>
+          <nz-tag [nzColor]="'blue'" *ngFor="let ip of detailInfo.host">
+            {{ ip }}
+          </nz-tag>
+        </div>
+        <div style="grid-column: span 4" *ngIf="detailInfo.component">
+          <label>所属组件：</label>{{ detailInfo.component }}
+        </div>
+      </div>
+      <div
+        class="detailContent"
+        *ngIf="
+          ['从统一架构同步架构拓扑', '调整拓扑归属'].includes(
+            detailInfo.operationName
+          )
+        "
+      >
+        <div>
+          <p>操作前</p>
+          <nz-tree
+            *ngIf="detailInfo.before.length"
+            [(ngModel)]="detailInfo.before"
+            [nzDefaultExpandAll]="true"
+          >
+            <ng-template #nzTreeTemplate let-node>
+              <span
+                class="node-item"
+                [ngStyle]="{
+                  color: node.origin.changes
+                    ? statusColor[node.origin.changes].color
+                    : ''
+                }"
+                >{{ node.title }}
+              </span>
+            </ng-template>
+          </nz-tree>
+          <div
+            *ngIf="!detailInfo.before.length"
+            style="text-align: center; padding-top: 48px; color: #999"
+          >
+            <i class="anticon anticon-file" style="font-size: 30px"></i>
+            <p>没有任何数据</p>
+          </div>
+        </div>
+        <div>
+          <p>操作后</p>
+          <nz-tree [(ngModel)]="detailInfo.after" [nzDefaultExpandAll]="true">
+            <ng-template #nzTreeTemplate let-node>
+              <span
+                class="node-item"
+                [ngStyle]="{
+                  color: node.origin.changes
+                    ? statusColor[node.origin.changes].color
+                    : ''
+                }"
+                >{{ node.title }}
+              </span>
+            </ng-template>
+          </nz-tree>
+        </div>
+      </div>
+      <div
+        class="detailContent"
+        *ngIf="['划分资源'].includes(detailInfo.operationName)"
+      >
+        <div>
+          <p>操作前</p>
+          <div *ngFor="let item of detailInfo.before" class="divide-resources">
+            <span>{{ item.name }} {{ item.data.length }}</span>
+            <div>
+              <nz-tag [nzColor]="'blue'" *ngFor="let ip of item.data">
+                {{ ip }}</nz-tag
+              >
+            </div>
+          </div>
+        </div>
+        <div>
+          <p>操作后</p>
+          <div *ngFor="let item of detailInfo.after" class="divide-resources">
+            <span>{{ item.name }} {{ item.data.length }}</span>
+            <div>
+              <nz-tag
+                [nzColor]="
+                  detailInfo.oldValue[item.name]?.includes(ip)
+                    ? 'blue'
+                    : 'green'
+                "
+                *ngFor="let ip of item.data"
+              >
+                {{ ip }}</nz-tag
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </nz-modal>
+  </div>
+</div>
