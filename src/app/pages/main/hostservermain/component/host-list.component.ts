@@ -32,9 +32,8 @@ export class HostListComponent implements OnChanges, OnInit {
   @Input() dispatchBizList: any = [];
   allNodes: any = [];
   searchValue: string = "";
-  expandKeys: Array<any> = [];
-  checkedKeys: Array<any> = [];
-  @Input() unDispatchList: any = [];
+  // expandKeys: Array<any> = [];
+  // @Input() unDispatchList: any = [];
   pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50];
   activehost: Boolean = true;
   hostServerKeyword: String = "";
@@ -435,6 +434,8 @@ export class HostListComponent implements OnChanges, OnInit {
     }
     this.refreshStatus();
   }
+  // 所选 所属应用系统是否一致
+  isSystemSome: boolean = true;
   refreshStatus(): void {
     let allChecked1 = false;
     let allUnChecked1 = false;
@@ -481,14 +482,24 @@ export class HostListComponent implements OnChanges, OnInit {
           par.attributesType == "REFERENCE" &&
           this.disabledModifyAttr.indexOf(par["attributesName"]) === -1
         ) {
-          const moduleIns = this.insRefData[par.instanceColumnName].find(
-            (itemd: any) => {
-              return modal[par.attributesName] === itemd.Name;
-            }
-          );
-          modal.editModuleIns[par.attributesName] = moduleIns
-            ? moduleIns.ID
-            : "";
+          let moduleIns = null;
+          if (par["attributesName"] === "所属应用系统") {
+            moduleIns = this.insRefData[par.instanceColumnName].find(
+              (itemd: any) => {
+                return modal["所属应用系统ID"] + "" === itemd.appSystemId;
+              }
+            );
+            modal.editModuleIns[par.attributesName] = moduleIns;
+          } else {
+            moduleIns = this.insRefData[par.instanceColumnName].find(
+              (itemd: any) => {
+                return modal[par.attributesName] === itemd.Name;
+              }
+            );
+            modal.editModuleIns[par.attributesName] = moduleIns
+              ? moduleIns.ID
+              : "";
+          }
         } else {
           modal.editModuleIns[par.attributesName] = modal[par.attributesName];
         }
@@ -497,6 +508,11 @@ export class HostListComponent implements OnChanges, OnInit {
         JSON.stringify(modal)
       );
     });
+    if (this.modalList.length) {
+      this.isSystemSome = this.modalList.every(
+        (res) => res["所属拓扑"] === this.modalList[0]["所属拓扑"]
+      );
+    }
   }
 
   // 重置筛选数据
@@ -569,6 +585,8 @@ export class HostListComponent implements OnChanges, OnInit {
       url = url + `&clusterId=${this.nodeInfo["id"]}`;
     if (this.nodeInfo["objType"] === "component")
       url = url + `&componentId=${this.nodeInfo["id"]}`;
+    if (this.nodeInfo["objType"] === "node")
+      url = url + `&vertexId=${this.nodeInfo["id"]}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.pageTotal = data.data.resultCount;
@@ -609,7 +627,6 @@ export class HostListComponent implements OnChanges, OnInit {
    * 双击查看主机详情信息
    */
   async showDetail(val: Object) {
-    console.log('showDetail',val)
     this.newModInsFlag = 1;
     this.isBatchEdit = false;
     this.wait = layer.open({
@@ -628,7 +645,6 @@ export class HostListComponent implements OnChanges, OnInit {
           item.checked = false;
         });
     this.refreshStatus();
-    console.log('refreshStatus')
     this.removeHostOrServer = false;
     this.modalList.splice(0);
     this.modalList.push(val);
@@ -644,14 +660,24 @@ export class HostListComponent implements OnChanges, OnInit {
           par.attributesType == "REFERENCE" &&
           this.disabledModifyAttr.indexOf(par["attributesName"]) === -1
         ) {
-          const moduleIns = this.insRefData[par.instanceColumnName].find(
-            (itemd: any) => {
-              return modal[par.attributesName] === itemd.Name;
-            }
-          );
-          modal.editModuleIns[par.attributesName] = moduleIns
-            ? moduleIns.ID
-            : "";
+          let moduleIns = null;
+          if (par["attributesName"] === "所属应用系统") {
+            moduleIns = this.insRefData[par.instanceColumnName].find(
+              (itemd: any) => {
+                return modal["所属应用系统ID"] + "" === itemd.appSystemId;
+              }
+            );
+            modal.editModuleIns[par.attributesName] = moduleIns;
+          } else {
+            moduleIns = this.insRefData[par.instanceColumnName].find(
+              (itemd: any) => {
+                return modal[par.attributesName] === itemd.Name;
+              }
+            );
+            modal.editModuleIns[par.attributesName] = moduleIns
+              ? moduleIns.ID
+              : "";
+          }
         } else {
           modal.editModuleIns[par.attributesName] = modal[par.attributesName];
         }
@@ -703,7 +729,6 @@ export class HostListComponent implements OnChanges, OnInit {
               return ele.attributesName === item.attributesName;
             });
             item.attributesType = attr.attributesType;
-            item.ralationshipID = attr.ralationshipID;
             item.instanceColumnName = attr.instanceColumnName;
             item.ralationshipID = attr.ralationshipID;
             item.attributesID = attr.attributesID;
@@ -777,7 +802,7 @@ export class HostListComponent implements OnChanges, OnInit {
   disabledModifyAttr: Array<any> = [
     "运维负责人",
     "IP",
-    "所属应用系统",
+    // "所属应用系统",
     "主机序列号",
   ];
   /**
@@ -815,6 +840,10 @@ export class HostListComponent implements OnChanges, OnInit {
     let url =
       "moduleAttributes/getAttributesReference.do?attributesID=" +
       attr.attributesID;
+    if (attr.attributesName === "所属应用系统") {
+      url = `/instance/getAppSystemAndMaintainGroupByUser.do`;
+    }
+
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
         let result = data.data;
@@ -827,6 +856,7 @@ export class HostListComponent implements OnChanges, OnInit {
             };
           });
         }
+
         this.insRefData[attr.instanceColumnName] = result;
         this.selectOptionList[attr.attributesID] = result.slice(0, 20);
         this.insRefData[attr.attributesName] = result;
@@ -974,6 +1004,15 @@ export class HostListComponent implements OnChanges, OnInit {
         moduleIns["moduleInstanceID"] = insId;
         modifyInstances.push({ ...moduleIns });
       });
+    } else if (this.openEditSys) {
+      // 批量调整所属拓扑
+      Object.keys(this.modalInstanceObj).forEach((insId: any) => {
+        const moduleIns = {
+          所属应用系统: this.appSystemId,
+          moduleInstanceID: insId,
+        };
+        modifyInstances.push({ ...moduleIns });
+      });
     } else {
       modifyInstances[0] = {};
       Object.keys(this.modalList[0].editModuleIns).forEach((ele) => {
@@ -998,6 +1037,7 @@ export class HostListComponent implements OnChanges, OnInit {
         this.getInstanceListByGroupID(83);
         layer.close(this.layerIndex);
         this.isBatchEdit = false;
+        this.nzOnCancel();
       } else {
         toastr["warning"](data["message"]);
       }
@@ -1104,10 +1144,11 @@ export class HostListComponent implements OnChanges, OnInit {
   initReceiverData(keyword: String) {
     let filterData = [...this.removerUserListAll];
     filterData = filterData.filter((item) => {
-      return item.Name.indexOf(keyword) !== -1 
-            || item["OA账号"].indexOf(keyword) !== -1 
-            || item["工号"].indexOf(keyword) !== -1
-            ;
+      return (
+        item.Name.indexOf(keyword) !== -1 ||
+        item["OA账号"].indexOf(keyword) !== -1 ||
+        item["工号"].indexOf(keyword) !== -1
+      );
     });
     this.removerUserList = filterData.slice(0, 20);
   }
@@ -1115,6 +1156,7 @@ export class HostListComponent implements OnChanges, OnInit {
   /**
    * 移交主机
    */
+  title1: string = "";
   transferHost(): void {
     if (this.selectedIDs.length === 0) {
       return toastr["warning"](`请选择移交的主机`);
@@ -1515,44 +1557,57 @@ export class HostListComponent implements OnChanges, OnInit {
   }
 
   /**
-   * 复制到
+   * 调整拓扑归属
    */
-  transferTarget: number = 0; // 0 转移到未分派； 1 转移到业务组件; 2 复制到业务组件
-  toCopy(target: number) {
-    if (this.selectedIDs.length === 0) {
-      return toastr["warning"]("请选择要复制的实例");
-    }
-    this.title = "复制主机到业务组件";
-    this.transferTarget = target;
-    let list: any = JSON.parse(JSON.stringify(this.dispatchBizList));
-    this.expandKeys = [list.key];
-    list.children.forEach((ele: any) => {
-      this.expandKeys.push(ele.key);
-    });
-    this.showLayerContainer();
-    this.allNodes = [new NzTreeNode(list)];
-  }
-  /**
-   * 转移到
-   */
-  toTransfer(target: number) {
+  // 操作前所属拓扑
+  topoSys: Array<any> = [];
+  toTransfer() {
     if (this.selectedIDs.length === 0) {
       return toastr["warning"]("请选择要转移的实例");
     }
-    this.title = target === 1 ? "转移主机到业务组件" : "转移主机到未分派";
-    this.transferTarget = target;
+    this.title = "调整拓扑归属";
     let list: any = [];
-    if (target === 1) {
-      list = JSON.parse(JSON.stringify(this.dispatchBizList));
-    } else {
-      list = JSON.parse(JSON.stringify(this.unDispatchList));
-    }
-    this.expandKeys = [list.key];
-    list.children.forEach((ele: any) => {
-      this.expandKeys.push(ele.key);
-    });
+    list = JSON.parse(JSON.stringify(this.dispatchBizList));
     this.allNodes = [new NzTreeNode(list)];
+
     this.showLayerContainer();
+    this.topoSys = this.modalList[0]["所属拓扑组件ID列表"];
+    this.getCheckedKey(this.allNodes, this.topoSys);
+  }
+
+  getCheckedKey(arr: any, topoSys: any, clear: boolean = false) {
+    arr.map(
+      (res: {
+        title: string;
+        origin: any;
+        checked: boolean;
+        id: any;
+        key: any;
+        children: string | any[];
+      }) => {
+        // 清除组件
+        if (clear) {
+          res.origin.checked = this.selectedList.some((ele: any) => {
+            return ele.key === res.key;
+          });
+        } else {
+          // 默认带出所属拓扑
+          // 未分派需要单独校验
+          if (
+            (topoSys && topoSys.includes(res.origin.id + "")) ||
+            (topoSys === null && res.origin.id === "" && res.title === "未分派")
+          ) {
+            res.origin.checked = true;
+            this.checkboxChange(res, true);
+          }
+        }
+        return {
+          res,
+          children:
+            res.children && this.getCheckedKey(res.children, topoSys, clear),
+        };
+      }
+    );
   }
   /**
    * 选中节点
@@ -1560,107 +1615,151 @@ export class HostListComponent implements OnChanges, OnInit {
    */
   selectedList: Array<any> = [];
   selectedNode: Object = {};
-  checkboxChange(origin: any, $event: any) {
-    this.selectedNode[origin.key] = origin;
+  chengeCheckbox(node: any) {
+    let origin = node.origin;
+    this.selectedNode[origin.key] = {
+      ...origin,
+      parentTitle: `${node.parentNode.parentNode.parentNode.title}/${node.parentNode.parentNode.title}/${node.parentNode.title}`,
+    };
     this.selectedList = [];
     Object.keys(this.selectedNode).forEach((ele) => {
-      if (this.selectedNode[ele].checked)
+      if (this.selectedNode[ele].checked) {
         this.selectedList.push(this.selectedNode[ele]);
+      }
     });
   }
+  checkboxChange(node: any, $event: any) {
+    let origin = node.origin;
+    // 如果当前已选择列表中有未分派 || 选择了未分派 清除当前所选
+    if (
+      (this.selectedList.length && this.selectedList[0].id === "") ||
+      (origin.id === "" && $event)
+    ) {
+      this.removeAllSelect();
+      origin.checked = $event;
+    }
+
+    this.chengeCheckbox(node);
+  }
+
   /**
    * 取消转移
    */
   cancelTransfer() {
     layer.close(this.layerIndex);
   }
+
+  @Output() private getTopo = new EventEmitter<string>();
+  // 调整拓扑归属
+  adjustHostAssignment() {
+    let arr: Array<any> = [];
+    this.selectedList.forEach((ele) => {
+      if (ele.id !== "") arr.push(ele.id);
+    });
+    let url = `businessTopo/adjustHostAssignment.do?maintainGroupID=${
+      this.maintainGroupID
+    }&hostIds=${JSON.stringify(this.selectedIDs)}
+    &afterComponentIds=${JSON.stringify(arr)}
+    &beforeComponentIds=${this.topoSys ? JSON.stringify(this.topoSys) : "[]"}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        this.getTopo.emit();
+        toastr["success"]("调整成功");
+        // this.activehost
+        //   ? this.getInstanceListByGroupID(83)
+        //   : this.getInstanceListByGroupID(82);
+      } else {
+        toastr["error"](data.message);
+      }
+    });
+  }
   /**
    * 确认转移
    */
-  toConfirmTransfer() {
-    // if (this.selectedList.length !== 1 && this.transferTarget !== 2)
-    //   return toastr["warning"]("请勾选需要转移到的组件，仅支持选择一个");
-    // if (this.selectedList.length !== 1 && this.transferTarget === 2)
-    //   return toastr["warning"]("请勾选需要复制到的组件，仅支持选择一个");
-    this.transferTarget === 2
-      ? this.assignHostAgain()
-      : this.transferTarget === 1
-      ? this.assignHost()
-      : this.notAssignHost();
-  }
-  @Output() private getTopo = new EventEmitter<string>();
+  // toConfirmTransfer() {
+  // if (this.selectedList.length !== 1 && this.transferTarget !== 2)
+  //   return toastr["warning"]("请勾选需要转移到的组件，仅支持选择一个");
+  // if (this.selectedList.length !== 1 && this.transferTarget === 2)
+  //   return toastr["warning"]("请勾选需要复制到的组件，仅支持选择一个");
+  // this.transferTarget === 2
+  //   ? this.assignHostAgain()
+  //   : this.transferTarget === 1
+  //   ? this.assignHost()
+  //   : this.notAssignHost();
+  // }
   /**
    * 主机复制到具体组件
    */
-  assignHostAgain() {
-    // const cluster = this.selectedList[0]["parent"];
-    // const biz = cluster["parent"];
-    let arr: Array<any> = [];
-    this.selectedList.forEach((ele) => {
-      arr.push(ele.id);
-    });
-    let url = `businessTopo/assignHostAgain.do?hostIds=${JSON.stringify(
-      this.selectedIDs
-    )}&componentIds=${JSON.stringify(arr)}`;
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
-      if (data.code == "000000") {
-        layer.close(this.layerIndex);
-        this.getTopo.emit();
-        toastr["success"]("复制成功");
-        this.activehost
-          ? this.getInstanceListByGroupID(83)
-          : this.getInstanceListByGroupID(82);
-      } else {
-        toastr["error"](data.message);
-      }
-    });
-  }
+  // assignHostAgain() {
+  //   // const cluster = this.selectedList[0]["parent"];
+  //   // const biz = cluster["parent"];
+  //   let arr: Array<any> = [];
+  //   this.selectedList.forEach((ele) => {
+  //     arr.push(ele.id);
+  //   });
+  //   let url = `businessTopo/assignHostAgain.do?hostIds=${JSON.stringify(
+  //     this.selectedIDs
+  //   )}&componentIds=${JSON.stringify(arr)}`;
+  //   this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+  //     if (data.code == "000000") {
+  //       layer.close(this.layerIndex);
+  //       this.getTopo.emit();
+  //       toastr["success"]("复制成功");
+  //       this.activehost
+  //         ? this.getInstanceListByGroupID(83)
+  //         : this.getInstanceListByGroupID(82);
+  //     } else {
+  //       toastr["error"](data.message);
+  //     }
+  //   });
+  // }
   /**
    * 主机转移到具体组件
    */
-  assignHost() {
-    // const cluster = this.selectedList[0]["parent"];
-    // const biz = cluster["parent"];
-    let arr: Array<any> = [];
-    this.selectedList.forEach((ele) => {
-      arr.push(ele.id);
-    });
-    let url = `businessTopo/assignHost.do?hostIds=${JSON.stringify(
-      this.selectedIDs
-    )}&componentIds=${JSON.stringify(arr)}`;
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
-      if (data.code == "000000") {
-        layer.close(this.layerIndex);
-        this.getTopo.emit();
-        toastr["success"]("转移成功");
-        this.activehost
-          ? this.getInstanceListByGroupID(83)
-          : this.getInstanceListByGroupID(82);
-      } else {
-        toastr["error"](data.message);
-      }
-    });
-  }
+  // assignHost() {
+  //   // const cluster = this.selectedList[0]["parent"];
+  //   // const biz = cluster["parent"];
+  //   let arr: Array<any> = [];
+  //   this.selectedList.forEach((ele) => {
+  //     arr.push(ele.id);
+  //   });
+  //   let url = `businessTopo/assignHost.do?hostIds=${JSON.stringify(
+  //     this.selectedIDs
+  //   )}&componentIds=${JSON.stringify(arr)}`;
+  //   this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+  //     if (data.code == "000000") {
+  //       layer.close(this.layerIndex);
+  //       this.getTopo.emit();
+  //       toastr["success"]("转移成功");
+  //       this.activehost
+  //         ? this.getInstanceListByGroupID(83)
+  //         : this.getInstanceListByGroupID(82);
+  //     } else {
+  //       toastr["error"](data.message);
+  //     }
+  //   });
+  // }
   /**
    * 主机转移到未分派
    */
-  notAssignHost() {
-    let url = `businessTopo/notAssignHost.do?hostIds=${JSON.stringify(
-      this.selectedIDs
-    )}`;
-    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
-      if (data.code == "000000") {
-        layer.close(this.layerIndex);
-        this.getTopo.emit();
-        toastr["success"]("转移成功");
-        this.activehost
-          ? this.getInstanceListByGroupID(83)
-          : this.getInstanceListByGroupID(82);
-      } else {
-        toastr["error"](data.message);
-      }
-    });
-  }
+  // notAssignHost() {
+  //   let url = `businessTopo/notAssignHost.do?hostIds=${JSON.stringify(
+  //     this.selectedIDs
+  //   )}`;
+  //   this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+  //     if (data.code == "000000") {
+  //       layer.close(this.layerIndex);
+  //       this.getTopo.emit();
+  //       toastr["success"]("转移成功");
+  //       this.activehost
+  //         ? this.getInstanceListByGroupID(83)
+  //         : this.getInstanceListByGroupID(82);
+  //     } else {
+  //       toastr["error"](data.message);
+  //     }
+  //   });
+  // }
   mouseAction() {}
   showLayerContainer() {
     this.searchValue = "";
@@ -1704,6 +1803,7 @@ export class HostListComponent implements OnChanges, OnInit {
    * 移除所有已选中组件
    */
   removeAllSelect() {
+    this.selectedNode = {};
     this.selectedList = [];
     this.clearSelectedNodes();
   }
@@ -1711,15 +1811,7 @@ export class HostListComponent implements OnChanges, OnInit {
    * 清除组件时，清除左侧树节点选中数据
    */
   clearSelectedNodes() {
-    this.allNodes.forEach((biz: any) => {
-      biz.children.forEach((cluster: any) => {
-        cluster.children.forEach((component: any) => {
-          component.origin.checked = this.selectedList.some((ele: any) => {
-            return ele.key === component.key;
-          });
-        });
-      });
-    });
+    this.getCheckedKey(this.allNodes, [], true);
   }
   /**
    * 全选所有页
@@ -1735,5 +1827,28 @@ export class HostListComponent implements OnChanges, OnInit {
       this.serverDataListAll.forEach((value) => (value.checked = this.isAll));
     }
     this.refreshStatus();
+  }
+
+  // 批量调整所属应用系统
+  openEditSys = false;
+  appSystemId: any = null;
+  compareFn = (o1: any, o2: any) => {
+    return o1 && o2 ? o1.maintainGroupId === o2.maintainGroupId : o1 === o2;
+  };
+  changeEditSys() {
+    if (this.selectedIDs.length === 0) {
+      return toastr["warning"](`请选择主机`);
+    }
+    this.appSystemId = null;
+    this.openEditSys = true;
+  }
+  handleOk() {
+    if (!this.appSystemId) {
+      return toastr["warning"]("请选择调整所属应用系统");
+    }
+    this.saveAttrInfo();
+  }
+  nzOnCancel() {
+    this.openEditSys = false;
   }
 }

@@ -13,6 +13,7 @@ import { HostListModule } from "./host-list.module";
 import { NodeDetailModule } from "./node-detail.module";
 import { ComponentInstanceModule } from "./component-instance.module";
 import { AutoFindRuleModule } from "./autofind-rule.module";
+import { SyncTopoModule } from "./sync-topo.module";
 
 @NgModule({
   imports: [
@@ -29,6 +30,7 @@ import { AutoFindRuleModule } from "./autofind-rule.module";
     NodeDetailModule,
     ComponentInstanceModule,
     AutoFindRuleModule,
+    SyncTopoModule,
     // BrowserAnimationsModule
   ],
   declarations: [HostserverMainComponent],

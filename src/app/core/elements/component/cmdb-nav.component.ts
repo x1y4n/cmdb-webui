@@ -98,7 +98,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             isCollapse: true,
             children: [
               {
-                name: "业务拓扑",
+                name: "我的资源",
                 // icon:'fa fa-area-chart',
                 link: "hostserver-main",
                 show: true,
@@ -125,6 +125,12 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 name: "无agent采集",
                 // icon:'fa fa-area-chart',
                 link: "noagent-main",
+                show: true,
+              },
+              {
+                name: "操作审计",
+                // icon:'fa fa-area-chart',
+                link: "operational-audit",
                 show: true,
               },
             ],

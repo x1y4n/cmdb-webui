@@ -103,6 +103,11 @@ export const pageMainRoutes: Route[] = [
         path: "noagent-main",
         loadChildren: "./noagentmain/noagent-main.module#NoagentMainModule",
       },
+      {
+        path: "operational-audit",
+        loadChildren:
+          "./operationalaudit/operational-audit.module#OperationalAuditModule",
+      },
     ],
   },
 ];
