@@ -108,6 +108,7 @@
               [nzShowSort]="data.nzShowSort"
               [nzSortKey]="data.prop"
               *ngFor="let data of columnList"
+              [nzWidth]="data.width || 'auto'"
             >
               <span>{{ data.name }}</span>
             </th>
@@ -138,9 +139,13 @@
                   <!-- <span *ngSwitchCase="'导出维护组资源'">
                     <a (click)="download(data)"> 查看附件</a>
                   </span> -->
-                  <span *ngSwitchDefault>
+                  <div
+                    *ngSwitchDefault
+                    class="ellipsis"
+                    [title]="data[column.prop] || '--'"
+                  >
                     {{ data[column.prop] || "--" }}
-                  </span>
+                  </div>
                 </div>
               </div>
 

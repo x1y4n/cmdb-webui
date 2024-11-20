@@ -86,6 +86,11 @@ export const pageMainRoutes: Route[] = [
           "./hostservermain/hostserver-main.module#HostserverMainModule",
       },
       {
+        path: "sync-topo",
+        loadChildren:
+          "./hostservermain/hostserver-main.module#HostserverMainModule",
+      },
+      {
         path: "atom-main",
         loadChildren: "./atommain/atom.module#AtomModule",
       },

@@ -856,10 +856,12 @@ export class HostListComponent implements OnChanges, OnInit {
             };
           });
         }
-
         this.insRefData[attr.instanceColumnName] = result;
         this.selectOptionList[attr.attributesID] = result.slice(0, 20);
         this.insRefData[attr.attributesName] = result;
+      } else {
+        this.insRefData[attr.instanceColumnName] = [];
+        this.insRefData[attr.attributesName] = [];
       }
     });
   }
@@ -1617,10 +1619,21 @@ export class HostListComponent implements OnChanges, OnInit {
   selectedNode: Object = {};
   chengeCheckbox(node: any) {
     let origin = node.origin;
-    this.selectedNode[origin.key] = {
-      ...origin,
-      parentTitle: `${node.parentNode.parentNode.parentNode.title}/${node.parentNode.parentNode.title}/${node.parentNode.title}`,
-    };
+
+    if (node.parentNode.parentNode.parentNode) {
+      // 四层
+      this.selectedNode[origin.key] = {
+        ...origin,
+        parentTitle: `${node.parentNode.parentNode.parentNode.title}/${node.parentNode.parentNode.title}/${node.parentNode.title}`,
+      };
+    } else {
+      // 三层
+      this.selectedNode[origin.key] = {
+        ...origin,
+        parentTitle: `${node.parentNode.parentNode.title}/${node.parentNode.title}`,
+      };
+    }
+
     this.selectedList = [];
     Object.keys(this.selectedNode).forEach((ele) => {
       if (this.selectedNode[ele].checked) {

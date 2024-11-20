@@ -107,11 +107,12 @@ export class HostserverMainComponent implements OnInit {
         this.pageWeight = document.documentElement.clientWidth - 226;
       });
     this.route.queryParams.subscribe((item: any) => {
-      if (item.isSync === "true") {
+      let url = this.route.snapshot["_routerState"].url;
+      if (url === "/main/sync-topo") {
         let id = localStorage.getItem("maintainGroupID");
         this.getMaintainGroupByUser(+id);
       } else {
-        // this.getMaintainGroupByUser(59);
+        // this.getMaintainGroupByUser(32);
         this.getMaintainGroupByUser(+item.maintainGroupID);
       }
     });
@@ -174,7 +175,7 @@ export class HostserverMainComponent implements OnInit {
   // 打开同步页面
   openSyncTopo() {
     localStorage.setItem("maintainGroupID", this.maintainGroupID + "");
-    window.open(`#/main/hostserver-main?isSync=true`, "_blank");
+    window.open(`#/main/sync-topo`, "_blank");
   }
   // 获取同步按钮是否显示
   getArchSyncSeeting() {
@@ -213,6 +214,7 @@ export class HostserverMainComponent implements OnInit {
 
             this.isServerMaintainGroup = item.groupName === "服务器维护组";
           });
+          this.isArch4LevelSync();
           this.getBusinessTopoBySystemID();
           this.getArchSyncSeeting();
           // 划分资源设备类型
@@ -235,12 +237,27 @@ export class HostserverMainComponent implements OnInit {
     this.nodeInfo = {};
     this.groupName = currentgroup.groupName;
     this.keyword = "";
+    this.isArch4LevelSync();
     this.getBusinessTopoBySystemID();
     this.getArchSyncSeeting();
   }
   nzSelectedIndexChange(index: number) {
     this.nzSelectedIndex = index;
   }
+  /**
+   * isArch4LevelSync.do 4层是true  3层是false
+   * 获取是否已同步4层拓扑接
+   */
+  isArch4Level = false;
+  isArch4LevelSync() {
+    let url = `businessTopo/isArch4LevelSync.do?bizId=${this.maintainGroupID}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        this.isArch4Level = data.data;
+      }
+    });
+  }
+
   /**
    * 获取当前系统的拓扑树结构
    */
@@ -280,14 +297,25 @@ export class HostserverMainComponent implements OnInit {
       number: 0,
       key: UUID.UUID(),
       children: [
-        {
-          title: "未分派节点",
-          id: "",
-          objType: "node",
-          number: 0,
-          key: UUID.UUID(),
-          children: [
-            {
+        this.isArch4Level
+          ? {
+              title: "未分派节点",
+              id: "",
+              objType: "node",
+              number: 0,
+              key: UUID.UUID(),
+              children: [
+                {
+                  title: "未分派",
+                  id: "",
+                  objType: "component",
+                  number: 0,
+                  key: UUID.UUID(),
+                  isLeaf: true,
+                },
+              ],
+            }
+          : {
               title: "未分派",
               id: "",
               objType: "component",
@@ -295,37 +323,12 @@ export class HostserverMainComponent implements OnInit {
               key: UUID.UUID(),
               isLeaf: true,
             },
-          ],
-        },
       ],
     };
     // this.unDispatchList = JSON.parse(JSON.stringify(this.topoList));
     // this.unDispatchList["children"].push(undispatch);
     this.expandKeys = [this.topoList.key];
-    this.topoList["children"] = data.map((cluster) => {
-      let childrenList = this.getChildren(
-        cluster.vertexAndCountHostList,
-        "node"
-      );
-      return {
-        title: cluster.name,
-        id: cluster.id,
-        objType: "cluster",
-        number: cluster.hostNum,
-        key: UUID.UUID(),
-        // key: cluster.id,
-        children: childrenList,
-        type: cluster.type,
-        description: cluster.description,
-        selected: this.nodeInfo["id"] === cluster.id,
-        parent: {
-          title: this.groupName,
-          id: this.maintainGroupID,
-          objType: "biz",
-        },
-        isLeaf: childrenList.length === 0,
-      };
-    });
+    this.topoList["children"] = this.getChildren(data);
     this.nodes = [new NzTreeNode(this.topoList)];
     let expandkey = "";
     this.nodes[0]["children"].forEach((cluster: any) => {
@@ -350,27 +353,40 @@ export class HostserverMainComponent implements OnInit {
     }
   }
   // 处理节点和组件层级
-  getChildren(list: any, objType: string) {
+  getChildren(list: any) {
     if (!list) return;
     return list.map(
       (res: {
-        name: any;
-        id: any;
+        description: any;
         hostNum: any;
         type: any;
-        description: any;
+        id: any;
+        vertexAndCountHostList: any;
+        name: any;
         componentAndCountHostList: any;
       }) => {
-        const children_list =
-          res.componentAndCountHostList &&
-          this.getChildren(res.componentAndCountHostList, "component");
+        let data = { objType: "" };
+        let children_list: string | any[] = [];
+        if (res.vertexAndCountHostList) {
+          data.objType = "cluster";
+          children_list = this.getChildren(res.vertexAndCountHostList);
+        } else if (res.componentAndCountHostList) {
+          if (!this.isArch4Level) {
+            data.objType = "cluster";
+          } else {
+            data.objType = "node";
+          }
+          children_list = this.getChildren(res.componentAndCountHostList);
+        } else {
+          data.objType = "component";
+        }
+
         return {
           ...res,
+          ...data,
           title: res.name,
           id: res.id,
-          objType,
           number: res.hostNum,
-          // key: res.id,
           key: UUID.UUID(),
           type: res.type,
           description: res.description,
@@ -408,9 +424,16 @@ export class HostserverMainComponent implements OnInit {
           this.topoList.number = data.data.resultCount;
         } else {
           this.topoList.children[0].number = data.data.resultCount;
-          this.topoList.children[0].children[0].number = data.data.resultCount;
-          this.topoList.children[0].children[0].children[0].number =
-            data.data.resultCount;
+          if (this.isArch4Level) {
+            this.topoList.children[0].children[0].number =
+              data.data.resultCount;
+            this.topoList.children[0].children[0].children[0].number =
+              data.data.resultCount;
+          } else {
+            this.topoList.children[0].number = data.data.resultCount;
+            this.topoList.children[0].children[0].number =
+              data.data.resultCount;
+          }
         }
         this.nodes = [new NzTreeNode(this.topoList)];
       } else {
@@ -815,19 +838,16 @@ export class HostserverMainComponent implements OnInit {
     this.isEdit = true;
     if (nodeInfo.objType === "cluster") {
       this.title = "编辑模块";
-      this.validateForm.patchValue({
-        name: nodeInfo.title,
-        type: nodeInfo.type,
-        description: nodeInfo.description,
-      });
+    } else if (nodeInfo.objType === "node") {
+      this.title = "编辑节点";
     } else {
       this.title = "编辑组件";
-      this.validateForm.patchValue({
-        name: nodeInfo.title,
-        type: nodeInfo.type,
-        description: nodeInfo.description,
-      });
     }
+    this.validateForm.patchValue({
+      name: nodeInfo.title,
+      type: nodeInfo.type,
+      description: nodeInfo.description,
+    });
     this.nodeInfo = nodeInfo;
     this.visible = true;
     this.wait = layer.open({
@@ -958,9 +978,16 @@ export class HostserverMainComponent implements OnInit {
   submitForm = ($event: any) => {
     $event.preventDefault();
     if (this.isEdit) {
-      this.nodeInfo["objType"] === "cluster"
-        ? this.updateCluster()
-        : this.updateComponent();
+      if (this.nodeInfo["objType"] === "cluster") {
+        // 模块
+        this.updateCluster();
+      } else if (this.nodeInfo["objType"] === "component") {
+        // 组件
+        this.updateComponent();
+      } else {
+        // 节点
+        this.updateNode();
+      }
     } else {
       this.currentAddNode["objType"] === "biz"
         ? this.addCluster()
@@ -1056,6 +1083,37 @@ export class HostserverMainComponent implements OnInit {
   updateComponent() {
     const { value } = this.validateForm;
     let url = `businessTopo/updateComponent.do`;
+    let params = {
+      bizId: this.maintainGroupID,
+      id: this.nodeInfo["id"],
+      // clusterId: this.nodeInfo["clusterId"],
+      // vertexId: this.nodeInfo["vertexId"],
+      vertexIdOrClusterId: this.nodeInfo["vertexId"]
+        ? this.nodeInfo["vertexId"]
+        : this.nodeInfo["clusterId"],
+      name: value.name,
+      type: value.type,
+      description: value.description,
+    };
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
+      if (data.code == "000000") {
+        layer.close(this.layerIndex);
+        toastr["success"]("编辑成功");
+        this.resetForms();
+        this.getBusinessTopoBySystemID();
+      } else {
+        toastr["error"](data.message);
+      }
+    });
+  }
+
+  updateNode() {
+    const { value } = this.validateForm;
+    let url = `businessTopo/updateVertex.do`;
     let params = {
       bizId: this.maintainGroupID,
       id: this.nodeInfo["id"],

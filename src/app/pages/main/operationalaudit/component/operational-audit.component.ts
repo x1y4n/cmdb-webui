@@ -46,11 +46,11 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
     keyword: "",
   };
   columnList: Array<any> = [
-    { prop: "operationID", name: "编号", nzShowSort: true },
-    { prop: "time", name: "操作时间", nzShowSort: true },
-    { prop: "userName", name: "操作用户", nzShowSort: true },
-    { prop: "type", name: "操作类型" },
-    { prop: "operationName", name: "操作对象" },
+    { prop: "operationID", name: "编号", nzShowSort: true, width: "80px" },
+    { prop: "time", name: "操作时间", nzShowSort: true, width: "150px" },
+    { prop: "userName", name: "操作用户", nzShowSort: true, width: "150px" },
+    { prop: "type", name: "操作类型", width: "150px" },
+    { prop: "operationName", name: "操作对象", width: "180px" },
     { prop: "oldValue", name: "原值" },
     { prop: "newValue", name: "现值" },
   ];
@@ -162,6 +162,7 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
     del: { name: "删除", color: "#D81E06" },
     modify: { name: "名称变更", color: "#0079FE" },
     occupied: { name: "待补全", color: "#F6B836" },
+    addoccupied: { name: "待补全", color: "#F6B836" },
   };
   getDetail(row: any) {
     // this.isVisible = true;

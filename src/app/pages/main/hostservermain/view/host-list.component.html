@@ -1541,8 +1541,8 @@
                   <tr *ngFor="let data of ajaxTable1.data">
                     <td>{{ data.changeFormNumber }}</td>
                     <td>{{ data.type }}</td>
-                    <td>{{ data.oldData }}</td>
-                    <td>{{ data.newData }}</td>
+                    <td [title]="data.oldData">{{ data.oldData }}</td>
+                    <td [title]="data.newData">{{ data.newData }}</td>
                     <td>{{ data.time }}</td>
                     <td>{{ data.user }}</td>
                     <td>{{ data.attr }}</td>

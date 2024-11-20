@@ -9,8 +9,10 @@
         <div style="display: flex">
           <nz-select
             ngSize="small"
-            style="margin-right: 8px"
-            class="hostserver-slider-select"
+            [ngStyle]="{
+              marginRight: isArch4Level ? '8px' : '0px',
+              width: isArch4Level ? '135px' : '100%'
+            }"
             nzShowSearch
             [(ngModel)]="maintainGroupID"
             (ngModelChange)="maintainGroupChange()"
@@ -29,7 +31,7 @@
               </nz-tooltip>
             </nz-option>
           </nz-select>
-          <nz-dropdown>
+          <nz-dropdown *ngIf="isArch4Level">
             <button nz-button nz-dropdown>
               <span>操作</span> <i class="anticon anticon-down"></i>
             </button>
@@ -118,29 +120,37 @@
                 <span class="host-num">{{ node.origin.number }}</span>
                 <span class="node-button">
                   <!-- $event.stopPropagation() -->
+
+                  <!-- 四层&&组件支持 -->
                   <button
-                    nz-button
-                    nzType="primary"
-                    nzSize="small"
-                    *ngIf="node.isShow && node.origin.objType === 'component'"
-                    (click)="divideResources(node)"
-                  >
-                    划分资源
-                  </button>
-                  <!-- <button
                     nz-button
                     nzType="primary"
                     nzSize="small"
                     *ngIf="
                       node.isShow &&
-                      node.origin.objType !== 'component' &&
-                      node.origin.objType !== 'cluster' &&
+                      node.origin.objType === 'component' &&
+                      isArch4Level
+                    "
+                    (click)="divideResources(node)"
+                  >
+                    划分资源
+                  </button>
+                  <!-- 系统节点支持同步 -->
+                  <button
+                    nz-button
+                    nzType="primary"
+                    nzSize="small"
+                    *ngIf="
+                      node.isShow &&
+                      node.origin.objType === 'biz' &&
                       node.origin.id
                     "
                     (click)="syncTopo(node); $event.stopPropagation()"
                   >
                     同步
                   </button>
+
+                  <!--三层&& 系统模块节点支持编辑 -->
                   <button
                     nz-button
                     nzType="primary"
@@ -148,12 +158,14 @@
                     *ngIf="
                       node.isShow &&
                       node.origin.objType !== 'component' &&
-                      node.origin.id
+                      node.origin.id &&
+                      isArch4Level === false
                     "
                     (click)="addNode(node); $event.stopPropagation()"
                   >
                     新建
                   </button>
+                  <!--三层&& 模块节点支持复制 -->
                   <button
                     nz-button
                     nzType="primary"
@@ -162,12 +174,13 @@
                       node.isShow &&
                       node.origin.objType !== 'component' &&
                       node.origin.objType !== 'biz' &&
-                      node.origin.id
+                      node.origin.id &&
+                      isArch4Level === false
                     "
                     (click)="copyNode(node); $event.stopPropagation()"
                   >
                     复制
-                  </button> -->
+                  </button>
                 </span>
               </span>
             </ng-template>
@@ -188,6 +201,7 @@
           </nz-tab>
           <nz-tab nzTitle="节点详情">
             <node-detail
+              [isArch4Level]="isArch4Level"
               [nodeInfo]="nodeInfo"
               (getTopo)="getBusinessTopoBySystemID($event)"
               (editNode)="editNode($event)"
@@ -220,7 +234,7 @@
   ></sync-topo>
   <!-- 新建模块 -->
   <ng-container>
-    <!-- <div
+    <div
       id="newModel1"
       style="
         font-size: 15px;
@@ -239,8 +253,9 @@
         <li>业务简称需与对应蓝鲸业务的业务简称一致</li>
         <li>蓝鲸业务下不能有自定义的集群模块</li>
         <li>仅支持蓝鲸和应用CMDB都有的主机</li>
+        <li>CMDB模块和节点会通过-合并拼接同步至蓝鲸集群层级</li>
       </ul>
-    </div> -->
+    </div>
     <div
       id="newModel"
       style="
@@ -278,7 +293,7 @@
             </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
-        <nz-form-item>
+        <nz-form-item *ngIf="nodeInfo.objType !== 'node'">
           <nz-form-label [nzSpan]="7">类型</nz-form-label>
           <nz-form-control [nzSpan]="12" nzHasFeedback>
             <nz-select
@@ -476,8 +491,8 @@
                             : 'red'
                       }"
                     ></i>
-                    {{ data["状态"] }}</span
-                  >
+                    {{ data["状态"] }}
+                  </span>
                   <ng-template #ngElse>
                     <span>{{ data[column.prop] }}</span>
                   </ng-template>
@@ -601,7 +616,7 @@
     >
       <ng-template #description>
         <div style="background-color: #fff">
-          <nz-table #basicTable [nzShowPagination]="false" [nzData]="hostList">
+          <nz-table #basicTable [nzData]="hostList" [nzScroll]="{ y: '300px' }">
             <thead>
               <tr>
                 <th>IP</th>
@@ -615,7 +630,7 @@
                 <td>{{ data["IP"] }}</td>
                 <td>{{ data["名称"] }}</td>
                 <td>{{ data["状态"] }}</td>
-                <td>{{ data["所属拓扑"] }}</td>
+                <td [title]="data['所属拓扑']">{{ data["所属拓扑"] }}</td>
               </tr>
             </tbody>
           </nz-table>

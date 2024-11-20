@@ -63,6 +63,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
     del: { name: "删除", color: "#D81E06" },
     modify: { name: "名称变更", color: "#0079FE" },
     occupied: { name: "待补全", color: "#F6B836" },
+    addoccupied: { name: "待补全", color: "#F6B836" },
   };
   onlyViewDiff: boolean = false; //仅查看差异
   nodeArr: any = {};
@@ -80,14 +81,17 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   }
   ngOnChanges(changes: SimpleChanges) {
     this.route.queryParams.subscribe((item: any) => {
-      if (item.isSync === "true" && this.maintainGroupID !== 0) {
+      let url = this.route.snapshot["_routerState"].url;
+      if (url === "/main/sync-topo") {
         this.isVisible = true;
+      }
+      if (this.maintainGroupID !== 0) {
         this.isArchSync5Level();
         this.getArchVersionList();
       }
     });
   }
-  init(): void {
+  save(): void {
     let add = "businessTopo/addArch4LevelTopo.do";
     let update = "businessTopo/updateArch4LevelTopo.do";
     let params: { [x: string]: number | any[]; bizId: any; level: number } = {
@@ -230,6 +234,22 @@ export class SyncTopoComponent implements OnChanges, OnInit {
       this.sync();
     }
   }
+  // 采集列表
+  getTopo4LevelBaetsList: any = {};
+  // 告警列表
+  getTopo4LevelAlarmList: any = {};
+  getBaetsList(type: any) {
+    let url = `businessTopo/${type}.do?bizId=${this.maintainGroupID}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000") {
+        data.data.forEach((element: { id: string | number; items: any }) => {
+          this[type][element.id] = element.items;
+        });
+      } else {
+        toastr["error"](data.message);
+      }
+    });
+  }
   // 同步
   syncMsg: string = "";
   sync() {
@@ -252,6 +272,8 @@ export class SyncTopoComponent implements OnChanges, OnInit {
             this.syncMsg = "当前拓扑结构与统一架构版本拓扑结构无差异!";
           }
         } else {
+          this.getBaetsList("getTopo4LevelBaetsList");
+          this.getBaetsList("getTopo4LevelAlarmList");
           this.resultStatus = "warning";
           this.difference = data.data[0].isdifference;
           this.completion = data.data[0].isplaceholder;
@@ -285,6 +307,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   dealTree(list: any) {
     return list.map(
       (res: {
+        vertexid: any;
         systemid: any;
         moduleid: any;
         componentid: any;
@@ -295,7 +318,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
         return {
           ...res,
           title: res.name,
-          key: res.componentid || res.moduleid || res.systemid,
+          key: res.componentid || res.moduleid || res.vertexid || res.systemid,
           children: this.dealTree(res.items || []),
           items: this.dealTree(res.items || []),
           isLeaf: !res.items || res.items.length === 0,
@@ -309,7 +332,10 @@ export class SyncTopoComponent implements OnChanges, OnInit {
     try {
       list.forEach((res) => {
         if (this.complete) {
-          if (res.changes === "occupied" && res.name === "") {
+          if (
+            (res.changes === "occupied" || res.changes === "addoccupied") &&
+            res.name === ""
+          ) {
             this.complete = false;
           }
           if (res.children.length) {
@@ -328,7 +354,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
     if (!this.complete) {
       return toastr["warning"](`请确认已补全`);
     }
-    this.init();
+    this.save();
     // this.isVisible = false;
   }
   goBack() {
