@@ -232,7 +232,9 @@
                     />
                     <nz-popover
                       [nzPlacement]="'right'"
-                      *ngIf="node.origin.changes === 'del'"
+                      *ngIf="
+                        node.origin.changes === 'del' && node.origin.componentid
+                      "
                       [nzTrigger]="'click'"
                     >
                       <img
@@ -264,7 +266,9 @@
                     </nz-popover>
                     <nz-popover
                       [nzPlacement]="'right'"
-                      *ngIf="node.origin.changes === 'del'"
+                      *ngIf="
+                        node.origin.changes === 'del' && node.origin.componentid
+                      "
                       [nzTrigger]="'click'"
                     >
                       <img

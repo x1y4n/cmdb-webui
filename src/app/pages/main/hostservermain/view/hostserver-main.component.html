@@ -616,7 +616,12 @@
     >
       <ng-template #description>
         <div style="background-color: #fff">
-          <nz-table #basicTable [nzData]="hostList" [nzScroll]="{ y: '300px' }">
+          <nz-table
+            [nzShowTotal]="totalTemplate"
+            #basicTable
+            [nzData]="hostList"
+            [nzScroll]="{ y: '300px' }"
+          >
             <thead>
               <tr>
                 <th>IP</th>
@@ -634,6 +639,10 @@
               </tr>
             </tbody>
           </nz-table>
+
+          <ng-template #totalTemplate>
+            {{ "共" + hostList.length + "条" }}
+          </ng-template>
         </div>
         <div style="margin-top: 16px">
           <a (click)="tipClose()">取消导入</a> ｜

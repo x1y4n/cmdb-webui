@@ -154,6 +154,7 @@ export class HostserverMainComponent implements OnInit {
       if (data["code"] == "000000") {
         if (data.data === "Success") {
           this.tipType = "success";
+          this.getBusinessTopoBySystemID();
         } else {
           this.tipType = "warning";
           this.hostList = data.data.resultSet;
