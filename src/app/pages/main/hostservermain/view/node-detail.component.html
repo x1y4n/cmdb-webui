@@ -29,7 +29,7 @@
     <div class="others-info" *ngIf="nodeInfo.id && nodeInfo.objType !== 'biz'">
       <div>ID：{{ nodeInfo.id }}</div>
       <div>名称：{{ nodeInfo.title }}</div>
-      <div>类型：{{ nodeInfo.type }}</div>
+      <div *ngIf="nodeInfo.objType !== 'node'">类型：{{ nodeInfo.type }}</div>
       <div>描述：{{ nodeInfo.description }}</div>
       <div>
         <button
@@ -40,7 +40,8 @@
         >
           编辑
         </button>
-        <!-- <nz-popconfirm
+        <nz-popconfirm
+          *ngIf="!isArch4Level"
           [nzTitle]="
             nodeInfo.objType === 'cluster'
               ? '是否确认删除当前模块'
@@ -51,7 +52,7 @@
           <button nz-popconfirm nz-button nzType="default" nzSize="small">
             删除节点
           </button>
-        </nz-popconfirm> -->
+        </nz-popconfirm>
       </div>
     </div>
     <nz-modal

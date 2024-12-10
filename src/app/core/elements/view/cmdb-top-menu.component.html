@@ -2,7 +2,7 @@
   <home
     *ngIf="currentUrl !== '/main/home'"
     [isTop]="true"
-    style="width: calc(100% - 510px); margin-top: 10px; float: left"
+    style="width: calc(100% - 540px); margin-top: 10px; float: left"
   ></home>
   <!-- <div style="float:left">
     <img style="width: 24px;top: 18px;left: 32px;position:  relative;height:  24px;"
@@ -365,7 +365,6 @@
           [(nzPageIndex)]="_pageIndex"
           [(nzPageSize)]="_pagesize"
           [nzScroll]="{ y: '385px' }"
-          (nzCurrentPageDataChange)="currentPageDataChange($event)"
           (nzPageIndexChange)="currentPageDataChange()"
           (nzPageSizeChange)="refreshStatus()"
         >
@@ -378,8 +377,9 @@
                 [nzIndeterminate]="_indeterminate"
                 (nzCheckedChange)="_checkAll($event)"
               ></th>
+              <th nzWidth="150px" nzShowSort nzSortKey="设备类型">设备类型</th>
               <th nzWidth="150px" nzShowSort nzSortKey="ip">ip</th>
-              <th nzWidth="250px" nzShowSort nzSortKey="名称">主机名</th>
+              <th nzWidth="250px" nzShowSort nzSortKey="名称">名称</th>
               <th nzWidth="150px" nzShowSort nzSortKey="来源">推送来源</th>
               <!-- <th nzWidth="150px" nzShowSort nzSortKey="功能类型">功能类型</th>
               <th nzWidth="150px" nzShowSort nzSortKey="状态">状态</th> -->
@@ -400,8 +400,19 @@
                 [(nzChecked)]="data.checked"
                 (nzCheckedChange)="refreshStatus($event)"
               ></td>
+              <td>{{ data["设备类型"] }}</td>
               <td>{{ data["ip"] }}</td>
-              <td>{{ data["名称"] }}</td>
+              <!-- 主机、pod和云数据库 -->
+              <td
+                *ngIf="!['主机', 'pod', '云数据库'].includes(data['设备类型'])"
+              >
+                {{ data["标签名称"] }}
+              </td>
+              <td
+                *ngIf="['主机', 'pod', '云数据库'].includes(data['设备类型'])"
+              >
+                {{ data["名称"] }}
+              </td>
               <td>{{ data["来源"] }}</td>
               <!-- <td><i class="anticon anticon-exclamation-circle" [ngStyle]="{'color':data['状态'] === '运行中' ? '#87d068' : data['状态'] === '已关机' ? '#fadb14' : 'red' }"></i> {{ data['状态'] }}</td> -->
               <!-- <td>{{ data["功能类型"] }}</td>
@@ -443,7 +454,6 @@
           [(nzPageIndex)]="transferedPageIndex"
           [(nzPageSize)]="transferedPagesize"
           [nzScroll]="{ y: '385px' }"
-          (nzCurrentPageDataChange)="currentPageDataChange1($event)"
           (nzPageIndexChange)="currentPageDataChange1()"
           (nzPageSizeChange)="refreshStatus()"
         >
@@ -456,6 +466,7 @@
                 [nzIndeterminate]="transferedIndeterminate"
                 (nzCheckedChange)="transferedCheckAll($event)"
               ></th>
+              <th nzWidth="150px" nzShowSort nzSortKey="type">设备类型</th>
               <th nzWidth="150px" nzShowSort nzSortKey="ip">ip</th>
               <th nzWidth="250px" nzShowSort nzSortKey="hostName">主机名</th>
               <th nzWidth="150px" nzShowSort nzSortKey="committer">
@@ -527,6 +538,7 @@
                 [(nzChecked)]="data.checked"
                 (nzCheckedChange)="transferedRefreshStatus($event)"
               ></td>
+              <td>{{ data["type"] }}</td>
               <td>{{ data["ip"] }}</td>
               <td>{{ data["hostName"] }}</td>
               <td>{{ data["committer"] }}移交</td>
@@ -750,7 +762,7 @@
   [nzFooter]="modalFooter5"
   (nzOnCancel)="handleResetCancel()"
 >
-  <ng-template #modalTitle5> 认领机器 </ng-template>
+  <ng-template #modalTitle5> 认领机器1 </ng-template>
   <ng-template #modalFooter5>
     <button
       nz-button
@@ -782,7 +794,9 @@
       [nzRenderItem]="item"
     >
       <ng-template #item let-item>
-        <nz-list-item [nzContent]="item['名称']"></nz-list-item>
+        <nz-list-item
+          [nzContent]="item['名称'] || item['hostName']"
+        ></nz-list-item>
       </ng-template>
     </nz-list>
     <p style="margin: 20px 10px 10px 10px">认领给:</p>

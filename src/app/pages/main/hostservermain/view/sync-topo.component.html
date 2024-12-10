@@ -45,7 +45,7 @@
           >
             同步完整 <span style="color: var(--bule-style)">5层</span> 数据
             <br />
-            <span style="color: #00000058">
+            <span style="color: #00000058; white-space: normal">
               从统一架构同步完整系统-模块-节点-组件-IP数据，当前CMDB数据会被覆盖。
             </span>
           </label>
@@ -58,8 +58,8 @@
           >
             同步<span style="color: var(--bule-style)">前4层</span> 数据
             <br />
-            <span style="color: #00000058">
-              从统一架构同步系统-模块-节点-组件数据，CMDB已分配的IP不会被覆盖。
+            <span style="color: #00000058; white-space: normal">
+              从统一架构同步系统-模块-节点-组件数据，首次同步CMDB数据会被覆盖，常态化同步CMDB已分配的IP不会被覆盖。
             </span>
           </label>
         </nz-radio-group>
@@ -195,9 +195,9 @@
                         : ''
                     }"
                   >
-                    <span *ngIf="!node.origin.edit" style="margin-right: 4px">{{
-                      node.origin.name || node.title || "--"
-                    }}</span>
+                    <span *ngIf="!node.origin.edit" style="margin-right: 4px">
+                      {{ node.origin.name || node.title || "--" }}
+                    </span>
                     <div
                       style="display: flex; align-items: center"
                       *ngIf="node.origin.edit"
@@ -222,7 +222,9 @@
                     <img
                       class="icon"
                       *ngIf="
-                        node.origin.changes === 'occupied' && !node.origin.edit
+                        (node.origin.changes === 'occupied' ||
+                          node.origin.changes === 'addoccupied') &&
+                        !node.origin.edit
                       "
                       src="./image/bianji1.svg"
                       alt=""
@@ -230,7 +232,9 @@
                     />
                     <nz-popover
                       [nzPlacement]="'right'"
-                      *ngIf="node.origin.changes === 'del'"
+                      *ngIf="
+                        node.origin.changes === 'del' && node.origin.componentid
+                      "
                       [nzTrigger]="'click'"
                     >
                       <img
@@ -240,17 +244,31 @@
                         alt=""
                       />
                       <ng-template #nzTemplate>
-                        <div class="popover-header">关联告警规则</div>
+                        <div class="popover-header">
+                          关联告警规则明细 ({{
+                            getTopo4LevelAlarmList[node.origin.id]
+                              ? getTopo4LevelAlarmList[node.origin.id].length
+                              : "0"
+                          }})
+                        </div>
                         <div class="popover-con">
-                          <div *ngFor="let option of []">
-                            ContentContentContentContentContentContentContentContent
+                          <div
+                            *ngFor="
+                              let option of getTopo4LevelAlarmList[
+                                node.origin.id
+                              ]
+                            "
+                          >
+                            {{ option }}
                           </div>
                         </div>
                       </ng-template>
                     </nz-popover>
                     <nz-popover
                       [nzPlacement]="'right'"
-                      *ngIf="node.origin.changes === 'del'"
+                      *ngIf="
+                        node.origin.changes === 'del' && node.origin.componentid
+                      "
                       [nzTrigger]="'click'"
                     >
                       <img
@@ -260,10 +278,22 @@
                         alt=""
                       />
                       <ng-template #nzTemplate>
-                        <div class="popover-header">关联采集规则明细</div>
+                        <div class="popover-header">
+                          关联采集规则明细 ({{
+                            getTopo4LevelBaetsList[node.origin.id]
+                              ? getTopo4LevelBaetsList[node.origin.id].length
+                              : "0"
+                          }})
+                        </div>
                         <div class="popover-con">
-                          <div *ngFor="let option of []">
-                            ContentContentContentContentContentContentContentContent
+                          <div
+                            *ngFor="
+                              let option of getTopo4LevelBaetsList[
+                                node.origin.id
+                              ]
+                            "
+                          >
+                            {{ option }}
                           </div>
                         </div>
                       </ng-template>

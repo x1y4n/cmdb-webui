@@ -19,48 +19,38 @@
         </div>
         <div>
           <label>操作用户：</label>
-          <nz-input-group [nzSuffix]="suffixTemplate">
+          <nz-input-group nzSuffixIcon="anticon anticon-search">
             <input
               type="text"
               nz-input
               placeholder="请输入操作用户"
               [(ngModel)]="filter.userName"
-              (keyup.enter)="searchData(true)"
             />
           </nz-input-group>
-          <ng-template #suffixTemplate>
-            <i
-              class="anticon anticon-close"
-              *ngIf="filter.userName.length !== 0"
-              (click)="clearKeyword('userName')"
-            ></i>
-            <i class="anticon anticon-search" (click)="searchData(true)"></i>
-          </ng-template>
         </div>
-        <!-- <div>
-          <label>操作用户：</label>
+        <div>
+          <label>操作维护组：</label>
           <nz-select
-            [(ngModel)]="filter.userName"
+            [(ngModel)]="filter.maintaingroupId"
             nzAllowClear
-            nzPlaceHolder="请选择操作用户"
-            (ngModelChange)="searchData(true)"
+            nzPlaceHolder="请选择操作维护组"
           >
-            <nz-option nzValue="jack" nzLabel="Jack"></nz-option>
-            <nz-option nzValue="lucy" nzLabel="Lucy"></nz-option>
             <nz-option
-              nzValue="disabled"
-              nzLabel="Disabled"
-              nzDisabled
-            ></nz-option>
+              *ngFor="let option of maintaingrouplist"
+              [nzValue]="option.maintainGroupID"
+              [nzLabel]="option.groupName"
+              nzCustomContent
+            >
+              [{{ option.maintainGroupID }}]{{ option.groupName }}</nz-option
+            >
           </nz-select>
-        </div> -->
+        </div>
         <div>
           <label>操作类型：</label>
           <nz-select
             [(ngModel)]="filter.type"
             nzAllowClear
             nzPlaceHolder="请选择操作类型"
-            (ngModelChange)="searchData(true)"
           >
             <nz-option
               *ngFor="let option of typeList"
@@ -69,26 +59,39 @@
             ></nz-option>
           </nz-select>
         </div>
-        <div>
-          <nz-input-group [nzSuffix]="suffixTemplate">
-            <input
-              type="text"
-              nz-input
-              placeholder="请输入IP或其他关键字查询，多IP请用英文逗号分隔"
-              [(ngModel)]="filter.keyword"
-              (keyup.enter)="searchData(true)"
-            />
-          </nz-input-group>
-          <ng-template #suffixTemplate>
-            <i
-              class="anticon anticon-close"
-              *ngIf="filter.keyword.length !== 0"
-              (click)="clearKeyword('keyword')"
-            ></i>
-            <i class="anticon anticon-search" (click)="searchData(true)"></i>
-          </ng-template>
+        <div class="btn-con">
+          <button
+            nz-button
+            nzType="primary"
+            style="margin-right: 8px"
+            (click)="searchData(true)"
+          >
+            查询
+          </button>
+          <button nz-button nzType="default" (click)="resetFilter()">
+            重置
+          </button>
         </div>
       </header>
+      <div style="width: 400px; margin-bottom: 24px">
+        <nz-input-group [nzSuffix]="suffixTemplate">
+          <input
+            type="text"
+            nz-input
+            placeholder="请输入IP或其他关键字查询，多IP请用英文逗号分隔"
+            [(ngModel)]="filter.keyword"
+            (keyup.enter)="searchData(true)"
+          />
+        </nz-input-group>
+        <ng-template #suffixTemplate>
+          <i
+            class="anticon anticon-close"
+            *ngIf="filter.keyword.length !== 0"
+            (click)="clearKeyword('keyword')"
+          ></i>
+          <i class="anticon anticon-search" (click)="searchData(true)"></i>
+        </ng-template>
+      </div>
       <nz-table
         #ajaxTable
         nzShowSizeChanger
@@ -100,7 +103,7 @@
         [(nzPageSize)]="pageSize"
         (nzPageIndexChange)="searchData()"
         (nzPageSizeChange)="searchData(true)"
-        [nzScroll]="{ y: pageHeight - 142 + 'px' }"
+        [nzScroll]="{ y: pageHeight - 235 + 'px' }"
       >
         <thead (nzSortChange)="sort($event)" nzSingleSort>
           <tr>
@@ -108,6 +111,7 @@
               [nzShowSort]="data.nzShowSort"
               [nzSortKey]="data.prop"
               *ngFor="let data of columnList"
+              [nzWidth]="data.width || 'auto'"
             >
               <span>{{ data.name }}</span>
             </th>
@@ -138,9 +142,13 @@
                   <!-- <span *ngSwitchCase="'导出维护组资源'">
                     <a (click)="download(data)"> 查看附件</a>
                   </span> -->
-                  <span *ngSwitchDefault>
+                  <div
+                    *ngSwitchDefault
+                    class="ellipsis"
+                    [title]="data[column.prop] || '--'"
+                  >
                     {{ data[column.prop] || "--" }}
-                  </span>
+                  </div>
                 </div>
               </div>
 

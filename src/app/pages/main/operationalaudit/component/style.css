@@ -23,28 +23,61 @@ td {
   height: 38px;
   font-size: 14px;
   text-align: center !important;
-  min-width: 150px;
+  /* min-width: 150px; */
 }
+.ellipsis {
+  /* display: inline-block;
+  max-width: 100%; */
+  /* max-width: 100%; */
+
+  /* overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; */
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+/* {
+  min-width: 50px;
+  max-width: 110px;
+  text-align: center;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+} */
 header {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  column-gap: 16px;
-  /* display: flex;
-  gap: 16; */
+  /* display: grid; */
+  /* grid-template-columns: repeat(4, 1fr); */
+  /* column-gap: 16px; */
+  background-color: #f0f3f5;
+  padding: 16px 0;
+  border-radius: 4px;
+  display: flex;
   margin-bottom: 16px;
 }
 header > div {
+  flex: 1;
   display: flex;
   align-items: center;
+  margin-left: 16px;
 }
 header > div > label {
   flex: 1;
-  min-width: 80px;
+  min-width: 90px;
 }
 header > div > .ant-select {
   width: 100%;
 }
-
+.btn-con {
+  max-width: 150px;
+  min-width: 150px;
+  flex: auto !important;
+}
 .detailHeader {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

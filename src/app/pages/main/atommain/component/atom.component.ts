@@ -155,12 +155,21 @@ export class AtomComponent implements OnInit {
     if (this.keyword.trim() != "") {
       this.atomData.map((item: Object) => {
         let tempItem = item;
-        if(item["processTemplateList"] && item["processTemplateList"].length > 0) {
-          let tempProcessList = item["processTemplateList"].filter((obj: Object) => {
-            return obj["name"].toLowerCase().indexOf(keyword.trim().toLowerCase()) > -1
-          });
-          tempItem["processTemplateList"] = tempProcessList
-          brr.push(tempItem)
+        if (
+          item["processTemplateList"] &&
+          item["processTemplateList"].length > 0
+        ) {
+          let tempProcessList = item["processTemplateList"].filter(
+            (obj: Object) => {
+              return (
+                obj["name"]
+                  .toLowerCase()
+                  .indexOf(keyword.trim().toLowerCase()) > -1
+              );
+            }
+          );
+          tempItem["processTemplateList"] = tempProcessList;
+          brr.push(tempItem);
         }
       });
       let crr: Set<any> = new Set(brr);
@@ -369,7 +378,7 @@ export class AtomComponent implements OnInit {
     this.moduleSelectModal["nodes"] = [];
     this.moduleSelectModal["isSpinning"] = true;
     return new Promise((resolve) => {
-      let url = `businessTopo/getBusinessTopoBySystemID.do?bizId=${this.maintainGroupId}`;
+      let url = `businessTopo/getBusinessTopoBySystemID.do?bizId=${this.maintainGroupId}&moduleId=83`;
       this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
         this.moduleSelectModal["isSpinning"] = false;
         if (data.code == "000000") {

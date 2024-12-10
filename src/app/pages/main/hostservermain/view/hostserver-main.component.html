@@ -9,11 +9,14 @@
         <div style="display: flex">
           <nz-select
             ngSize="small"
-            style="margin-right: 8px"
-            class="hostserver-slider-select"
+            [ngStyle]="{
+              marginRight: isArch4Level ? '8px' : '0px',
+              width: isArch4Level ? '135px' : '100%'
+            }"
             nzShowSearch
             [(ngModel)]="maintainGroupID"
             (ngModelChange)="maintainGroupChange()"
+            [nzDropdownMatchSelectWidth]="false"
           >
             <nz-option
               *ngFor="let group of maintaingrouplist"
@@ -29,7 +32,7 @@
               </nz-tooltip>
             </nz-option>
           </nz-select>
-          <nz-dropdown>
+          <nz-dropdown *ngIf="isArch4Level">
             <button nz-button nz-dropdown>
               <span>操作</span> <i class="anticon anticon-down"></i>
             </button>
@@ -118,29 +121,38 @@
                 <span class="host-num">{{ node.origin.number }}</span>
                 <span class="node-button">
                   <!-- $event.stopPropagation() -->
+
+                  <!-- 四层&&组件支持 -->
                   <button
-                    nz-button
-                    nzType="primary"
-                    nzSize="small"
-                    *ngIf="node.isShow && node.origin.objType === 'component'"
-                    (click)="divideResources(node)"
-                  >
-                    划分资源
-                  </button>
-                  <!-- <button
                     nz-button
                     nzType="primary"
                     nzSize="small"
                     *ngIf="
                       node.isShow &&
-                      node.origin.objType !== 'component' &&
-                      node.origin.objType !== 'cluster' &&
-                      node.origin.id
+                      node.origin.objType === 'component' &&
+                      isArch4Level
+                    "
+                    (click)="divideResources(node)"
+                  >
+                    划分资源
+                  </button>
+                  <!-- 系统节点支持同步 -->
+                  <button
+                    nz-button
+                    nzType="primary"
+                    nzSize="small"
+                    *ngIf="
+                      node.isShow &&
+                      node.origin.objType === 'biz' &&
+                      node.origin.id &&
+                      module_id === 83
                     "
                     (click)="syncTopo(node); $event.stopPropagation()"
                   >
                     同步
                   </button>
+
+                  <!--三层&& 系统模块节点支持编辑 -->
                   <button
                     nz-button
                     nzType="primary"
@@ -148,12 +160,14 @@
                     *ngIf="
                       node.isShow &&
                       node.origin.objType !== 'component' &&
-                      node.origin.id
+                      node.origin.id &&
+                      isArch4Level === false
                     "
                     (click)="addNode(node); $event.stopPropagation()"
                   >
                     新建
                   </button>
+                  <!--三层&& 模块节点支持复制 -->
                   <button
                     nz-button
                     nzType="primary"
@@ -162,12 +176,13 @@
                       node.isShow &&
                       node.origin.objType !== 'component' &&
                       node.origin.objType !== 'biz' &&
-                      node.origin.id
+                      node.origin.id &&
+                      isArch4Level === false
                     "
                     (click)="copyNode(node); $event.stopPropagation()"
                   >
                     复制
-                  </button> -->
+                  </button>
                 </span>
               </span>
             </ng-template>
@@ -175,39 +190,74 @@
         </div>
       </div>
       <div class="topo-content">
-        <nz-tabset [(nzSelectedIndex)]="nzSelectedIndex">
-          <nz-tab nzTitle="主机列表">
+        <nz-tabset
+          [(nzSelectedIndex)]="nzSelectedIndex"
+          (nzSelectedIndexChange)="selectChange($event)"
+        >
+          <nz-tab *ngFor="let tab of typeList" [nzTitle]="titleTemplate">
+            <ng-template #titleTemplate>
+              {{ tab.moduleName }}
+              {{ tab.type !== 1 ? "(" + "" + tab.instanceCount + ")" : "" }}
+            </ng-template>
+            <!-- [nzTitle]=""  -->
             <!-- [unDispatchList]="unDispatchList" -->
             <host-list
+              *ngIf="
+                typeList[nzSelectedIndex].moduleName == tab.moduleName &&
+                tab.type !== 1
+              "
+              [module_id]="tab.moduleID"
+              [tabName]="tab.moduleName"
               [maintainGroupID]="maintainGroupID"
               [maintaingrouplist]="maintaingrouplist"
               [nodeInfo]="nodeInfo"
               [dispatchBizList]="dispatchBizList"
               (getTopo)="getBusinessTopoBySystemID()"
             ></host-list>
-          </nz-tab>
-          <nz-tab nzTitle="节点详情">
             <node-detail
+              *ngIf="tab.moduleName === '节点详情'"
+              [isArch4Level]="isArch4Level"
               [nodeInfo]="nodeInfo"
               (getTopo)="getBusinessTopoBySystemID($event)"
               (editNode)="editNode($event)"
               (getMember)="getMaintainMember($event)"
             ></node-detail>
+            <component-instance
+              *ngIf="tab.moduleName === '组件实例'"
+              [nodeInfo]="nodeInfo"
+              (nzSelectedIndexEvent)="nzSelectedIndexChange($event)"
+            >
+            </component-instance>
+            <autofind-rule
+              *ngIf="tab.moduleName === '发现规则'"
+              [maintainGroupID]="maintainGroupID"
+              [nodeInfo]="nodeInfo"
+              [dispatchBizList]="dispatchBizList"
+            ></autofind-rule>
           </nz-tab>
-          <nz-tab nzTitle="组件实例">
+          <!-- <nz-tab nzTitle="节点详情" *ngIf="typeList.length">
+            <node-detail
+              [isArch4Level]="isArch4Level"
+              [nodeInfo]="nodeInfo"
+              (getTopo)="getBusinessTopoBySystemID($event)"
+              (editNode)="editNode($event)"
+              (getMember)="getMaintainMember($event)"
+            ></node-detail>
+          </nz-tab> -->
+          <!-- <nz-tab nzTitle="组件实例" *ngIf="typeList.length">
             <component-instance
               [nodeInfo]="nodeInfo"
               (nzSelectedIndexEvent)="nzSelectedIndexChange($event)"
             >
             </component-instance>
           </nz-tab>
-          <nz-tab nzTitle="发现规则">
+          <nz-tab nzTitle="发现规则" *ngIf="typeList.length">
             <autofind-rule
               [maintainGroupID]="maintainGroupID"
               [nodeInfo]="nodeInfo"
               [dispatchBizList]="dispatchBizList"
             ></autofind-rule>
-          </nz-tab>
+          </nz-tab> -->
         </nz-tabset>
       </div>
     </div>
@@ -220,7 +270,7 @@
   ></sync-topo>
   <!-- 新建模块 -->
   <ng-container>
-    <!-- <div
+    <div
       id="newModel1"
       style="
         font-size: 15px;
@@ -239,8 +289,9 @@
         <li>业务简称需与对应蓝鲸业务的业务简称一致</li>
         <li>蓝鲸业务下不能有自定义的集群模块</li>
         <li>仅支持蓝鲸和应用CMDB都有的主机</li>
+        <li>CMDB模块和节点会通过-合并拼接同步至蓝鲸集群层级</li>
       </ul>
-    </div> -->
+    </div>
     <div
       id="newModel"
       style="
@@ -278,7 +329,7 @@
             </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
-        <nz-form-item>
+        <nz-form-item *ngIf="nodeInfo.objType !== 'node'">
           <nz-form-label [nzSpan]="7">类型</nz-form-label>
           <nz-form-control [nzSpan]="12" nzHasFeedback>
             <nz-select
@@ -466,6 +517,7 @@
                 >
                   <span *ngIf="column.prop === '状态'; else ngElse">
                     <i
+                      *ngIf="data['状态']"
                       class="anticon anticon-exclamation-circle"
                       [ngStyle]="{
                         color:
@@ -476,8 +528,8 @@
                             : 'red'
                       }"
                     ></i>
-                    {{ data["状态"] }}</span
-                  >
+                    {{ data["状态"] }}
+                  </span>
                   <ng-template #ngElse>
                     <span>{{ data[column.prop] }}</span>
                   </ng-template>
@@ -507,13 +559,15 @@
         </div>
         <div style="margin: 8px 0">
           <nz-radio-group [(ngModel)]="radioValue">
-            <label
-              nz-radio-button
-              [nzValue]="item.moduleID"
-              *ngFor="let item of typeList"
-              >{{ item.moduleName }}
-              {{ this.selectedList[item.moduleID]?.length || 0 }}</label
-            >
+            <div *ngFor="let item of typeList" style="display: inline-block">
+              <label
+                nz-radio-button
+                [nzValue]="item.moduleID"
+                *ngIf="item.type !== 1"
+                >{{ item.moduleName }}
+                {{ this.selectedList[item.moduleID]?.length || 0 }}
+              </label>
+            </div>
           </nz-radio-group>
         </div>
         <ul
@@ -535,6 +589,7 @@
             <span>
               {{ item.IP || item.ip }}
               <i
+                *ngIf="item['状态']"
                 class="anticon anticon-exclamation-circle"
                 [ngStyle]="{
                   color:
@@ -601,7 +656,12 @@
     >
       <ng-template #description>
         <div style="background-color: #fff">
-          <nz-table #basicTable [nzShowPagination]="false" [nzData]="hostList">
+          <nz-table
+            [nzShowTotal]="totalTemplate"
+            #basicTable
+            [nzData]="hostList"
+            [nzScroll]="{ y: '300px' }"
+          >
             <thead>
               <tr>
                 <th>IP</th>
@@ -615,10 +675,14 @@
                 <td>{{ data["IP"] }}</td>
                 <td>{{ data["名称"] }}</td>
                 <td>{{ data["状态"] }}</td>
-                <td>{{ data["所属拓扑"] }}</td>
+                <td [title]="data['所属拓扑']">{{ data["所属拓扑"] }}</td>
               </tr>
             </tbody>
           </nz-table>
+
+          <ng-template #totalTemplate>
+            {{ "共" + hostList.length + "条" }}
+          </ng-template>
         </div>
         <div style="margin-top: 16px">
           <a (click)="tipClose()">取消导入</a> ｜

@@ -46,6 +46,8 @@ export class NodeDetailComponent implements OnChanges, OnInit {
     OrganizationName: "",
     SystemCode: "",
   };
+  // 是否是四层
+  @Input() isArch4Level: boolean = false;
   @Output() getTopo = new EventEmitter();
   @Output() editNode = new EventEmitter();
   @Output() getMember = new EventEmitter();
@@ -217,10 +219,11 @@ export class NodeDetailComponent implements OnChanges, OnInit {
    * 删除节点
    */
   deleteNode() {
+    console.log(this.nodeInfo);
     let url =
       this.nodeInfo["objType"] === "cluster"
-        ? `businessTopo/deleteCluster.do?id=${this.nodeInfo["id"]}&bizId=${this.nodeInfo["parent"].id}`
-        : `businessTopo/deleteComponent.do?id=${this.nodeInfo["id"]}&clusterId=${this.nodeInfo["parent"].id}`;
+        ? `businessTopo/deleteCluster.do?id=${this.nodeInfo["id"]}&bizId=${this.nodeInfo["bizId"]}`
+        : `businessTopo/deleteComponent.do?id=${this.nodeInfo["id"]}&clusterId=${this.nodeInfo["clusterId"]}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.getTopo.emit(true);

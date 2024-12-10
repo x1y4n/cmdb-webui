@@ -26,35 +26,11 @@
           nzType="default"
           nzValue="small"
           (click)="toTransfer()"
-          [disabled]="nodeInfo.objType !== 'component' || !isSystemSome"
+          [disabled]="!isSystemSome"
         >
           调整拓扑归属
         </button>
-        <!-- <nz-dropdown [nzPlacement]="'bottomLeft'">
-          <button nz-dropdown nz-button nzType="default" nzValue="small">
-            复制到
-          </button>
-          <ul nz-menu nzSelectable style="width: 80px">
-            <li nz-menu-item>
-              <span style="display: block" (click)="toCopy(2)">业务组件</span>
-            </li>
-          </ul>
-        </nz-dropdown>
-        <nz-dropdown [nzPlacement]="'bottomLeft'">
-          <button nz-dropdown nz-button nzType="default" nzValue="small">
-            转移到
-          </button>
-          <ul nz-menu nzSelectable style="width: 80px">
-            <li nz-menu-item>
-              <span style="display: block" (click)="toTransfer(0)">未分派</span>
-            </li>
-            <li nz-menu-item>
-              <span style="display: block" (click)="toTransfer(1)"
-                >业务组件</span
-              >
-            </li>
-          </ul>
-        </nz-dropdown> -->
+
         <button
           nz-button
           nzType="default"
@@ -77,20 +53,20 @@
           nz-button
           nzType="primary"
           nzValue="small"
-          *ngIf="activehost"
+          *ngIf="![183, 185].includes(module_id)"
           (click)="transferHost()"
         >
           移交
         </button>
-        <button
+        <!-- <button
           nz-button
           nzType="default"
           nzValue="small"
-          *ngIf="!activehost"
+          *ngIf="module_id === 82"
           (click)="removeServer()"
         >
           下架
-        </button>
+        </button> -->
         <button
           nz-button
           nzType="default"
@@ -102,7 +78,6 @@
       </div>
     </div>
     <nz-table
-      *ngIf="activehost"
       #ajaxTableHost
       nzShowSizeChanger
       [nzShowTotal]="totalTemplate"
@@ -117,7 +92,7 @@
       (nzPageSizeChange)="searchData(true)"
       [nzPageSizeOptions]="pageSizeOptions"
     >
-      <thead (nzSortChange)="hostSort($event)" nzSingleSort>
+      <thead>
         <tr>
           <th
             id=""
@@ -128,20 +103,36 @@
             [nzIndeterminate]="indeterminate1"
             (nzCheckedChange)="checkAll($event, 1)"
           ></th>
-          <th id="" nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">
+          <th
+            id=""
+            nzWidth="150px"
+            nzLeft="60px"
+            nzShowSort
+            [(nzSort)]="sortkey['名称']"
+            (nzSortChange)="hostSort('名称', $event)"
+          >
             名称
           </th>
-          <th nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">ip</th>
+          <th
+            nzWidth="150px"
+            nzLeft="210px"
+            nzShowSort
+            [(nzSort)]="sortkey['ip']"
+            (nzSortChange)="hostSort('ip', $event)"
+          >
+            ip
+          </th>
           <th nzWidth="150px">所属拓扑</th>
           <th
             *ngFor="let column of hostAttrData"
-            nzShowSort
             style="min-width: 180px"
             nzLeft="360px"
-            [nzSortKey]="column.attributesName"
+            nzShowSort
+            [(nzSort)]="sortkey[column.attributesName]"
+            (nzSortChange)="hostSort(column.attributesName, $event)"
           >
             <nz-tooltip
-              [nzTitle]="'运维负责人或所属应用系统修改请通过移交发起修改'"
+              [nzTitle]="'运维负责人修改请通过移交发起修改'"
               [nzPlacement]="'topLeft'"
             >
               <i
@@ -477,7 +468,7 @@
             </ng-template>
           </td>
           <td nzWidth="150px" nzLeft="210px">
-            <span [title]="data['ip']">{{ data["ip"] }}</span>
+            <span [title]="data['IP']">{{ data["IP"] }}</span>
           </td>
           <td nzWidth="150px">
             <span [title]="data['所属拓扑']">{{ data["所属拓扑"] }}</span>
@@ -500,7 +491,9 @@
                 (!isBatchEdit || !modalInstanceObj[data.ModuleInstanceID]) &&
                 column.attributesName === '状态'
               "
-              ><i
+            >
+              <i
+                *ngIf="activehost"
                 class="anticon anticon-exclamation-circle"
                 [ngStyle]="{
                   color:
@@ -673,7 +666,7 @@
 
                 <nz-select
                   *ngIf="column.attributesName == '所属应用系统'"
-                  style="width: 600px"
+                  style="width: 180px"
                   [(ngModel)]="
                     modalInstanceObj[data.ModuleInstanceID]['editModuleIns'][
                       column.attributesName
@@ -682,6 +675,7 @@
                   nzShowSearch
                   nzAllowClear
                   [compareWith]="compareFn"
+                  [nzDropdownMatchSelectWidth]="false"
                 >
                   <nz-option-group [nzLabel]="label">
                     <ng-template #label>
@@ -707,7 +701,9 @@
                           font-size: 12px;
                         "
                       >
-                        <span>{{ item.appSystemName }}</span>
+                        <span style="margin-right: 16px">{{
+                          item.appSystemName
+                        }}</span>
                         <span>
                           <i
                             class="anticon anticon-exclamation-circle"
@@ -752,95 +748,20 @@
         </tr>
       </tbody>
     </nz-table>
-    <nz-table
-      *ngIf="!activehost"
-      #ajaxTable
-      nzShowSizeChanger
-      [nzShowTotal]="totalTemplate"
-      [nzScroll]="{ x: '2200px', y: pageHeight - 200 + 'px' }"
-      [nzFrontPagination]="false"
-      [nzData]="serverDataList"
-      [nzLoading]="serverloading"
-      [nzTotal]="servertotal"
-      [(nzPageIndex)]="serverpageIndex"
-      [(nzPageSize)]="serverpageSize"
-      (nzPageIndexChange)="searchData()"
-      (nzPageSizeChange)="searchData(true)"
-      [nzPageSizeOptions]="pageSizeOptions"
-    >
-      <thead (nzSortChange)="serversort($event)" nzSingleSort>
-        <tr>
-          <th
-            id=""
-            nzShowCheckbox
-            nzWidth="60px"
-            nzLeft="0px"
-            [(nzChecked)]="allChecked2"
-            [nzIndeterminate]="indeterminate2"
-            (nzCheckedChange)="checkAll($event, 2)"
-          ></th>
-          <th id="" nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">
-            名称
-          </th>
-          <th id="" nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">
-            ip
-          </th>
-          <th
-            *ngFor="let column of serverColumn"
-            id=""
-            nzShowSort
-            style="min-width: 180px"
-            nzLeft="360px"
-            [nzSortKey]="column"
-          >
-            {{ column }}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let data of ajaxTable.data" (dblclick)="showDetail(data)">
-          <td
-            nzWidth="60px"
-            nzLeft="0px"
-            nzShowCheckbox
-            [(nzChecked)]="data.checked"
-            (nzCheckedChange)="refreshStatus($event)"
-          ></td>
-          <td nzShowSort nzWidth="150px" nzLeft="60px" nzSortKey="名称">
-            <span [title]="data['名称']">{{ data["名称"] }}</span>
-          </td>
-          <td nzShowSort nzWidth="150px" nzLeft="210px" nzSortKey="ip">
-            <span [title]="data['ip']">{{ data["ip"] }}</span>
-          </td>
-          <td
-            *ngFor="let column of serverColumn"
-            style="min-width: 180px"
-            nzLeft="360px"
-            [title]="data[column]"
-          >
-            {{ data[column] }}
-          </td>
-        </tr>
-      </tbody>
-    </nz-table>
     <div style="position: relative; top: -40px; width: 280px">
       <button
         nz-button
         nzType="primary"
         (click)="seleceAllPage()"
-        *ngIf="
-          (hostServerDataListAll.length > 0 && activehost) ||
-          (serverDataListAll.length > 0 && !activehost)
-        "
+        *ngIf="hostServerDataListAll.length > 0"
       >
         {{ isAll ? "取消全选" : "全选所有页" }}
       </button>
-      <span *ngIf="isBatchEdit">
+      <span *ngIf="isBatchEdit && activehost">
         <button
           nz-button
           nzType="primary"
           nzValue="small"
-          *ngIf="activehost"
           (click)="saveAttrInfo()"
         >
           保存
@@ -849,7 +770,6 @@
           nz-button
           nzType="default"
           nzValue="small"
-          *ngIf="activehost"
           (click)="cancelBatchModify()"
         >
           取消
@@ -1021,9 +941,7 @@
                             >
                             {{ row.attributesName }}:
                             <nz-tooltip
-                              [nzTitle]="
-                                '运维负责人或所属应用系统修改请通过移交发起修改'
-                              "
+                              [nzTitle]="'运维负责人修改请通过移交发起修改'"
                               [nzPlacement]="'topLeft'"
                             >
                               <i
@@ -1179,6 +1097,7 @@
                                 nzShowSearch
                                 nzAllowClear
                                 [compareWith]="compareFn"
+                                [nzDropdownMatchSelectWidth]="false"
                               >
                                 <nz-option-group [nzLabel]="label">
                                   <ng-template #label>
@@ -1211,7 +1130,9 @@
                                         font-size: 12px;
                                       "
                                     >
-                                      <span>{{ item.appSystemName }}</span>
+                                      <span style="margin-right: 16px">{{
+                                        item.appSystemName
+                                      }}</span>
                                       <span>
                                         <i
                                           class="anticon anticon-exclamation-circle"
@@ -1541,8 +1462,8 @@
                   <tr *ngFor="let data of ajaxTable1.data">
                     <td>{{ data.changeFormNumber }}</td>
                     <td>{{ data.type }}</td>
-                    <td>{{ data.oldData }}</td>
-                    <td>{{ data.newData }}</td>
+                    <td [title]="data.oldData">{{ data.oldData }}</td>
+                    <td [title]="data.newData">{{ data.newData }}</td>
                     <td>{{ data.time }}</td>
                     <td>{{ data.user }}</td>
                     <td>{{ data.attr }}</td>
@@ -1573,25 +1494,37 @@
                   <li *ngFor="let data of modalList">
                     <span>{{ data["名称"] }}</span
                     >, &nbsp;&nbsp;
-                    <span>{{ data["ip"] }}</span>
+                    <span>{{ data["IP"] }}</span>
                   </li>
                 </ul>
               </div>
               <nz-row style="margin-left: 24px">
-                移交给：<nz-select
+                移交给：
+                <nz-select
                   style="width: 200px"
-                  nzShowSearch
-                  nzServerSearch
-                  nzAllowClear
                   [(ngModel)]="removerUserId"
-                  (ngModelChange)="removerUserChange()"
-                  (nzOnSearch)="initReceiverData($event)"
+                  nzPlaceHolder="请选择人员"
+                  nzAllowClear
+                  nzShowSearch
+                  [nzServerSearch]="true"
+                  (nzOnSearch)="onSearchOption($event)"
                 >
+                  <ng-container *ngFor="let option of allPersonList">
+                    <nz-option
+                      *ngIf="!isSelectOptionLoading"
+                      [nzValue]="option.ID"
+                      [nzLabel]="option.Name"
+                    ></nz-option>
+                  </ng-container>
                   <nz-option
-                    *ngFor="let user of removerUserList"
-                    [nzValue]="user.ID"
-                    [nzLabel]="user.label"
+                    *ngIf="isSelectOptionLoading"
+                    nzDisabled
+                    nzCustomContent
                   >
+                    <i
+                      class="anticon anticon-loading anticon-spin loading-icon"
+                    ></i>
+                    Loading Data...
                   </nz-option>
                 </nz-select>
               </nz-row>
@@ -1650,7 +1583,6 @@
                 [nzCheckStrictly]="true"
                 [nzMultiple]="false"
                 [nzDefaultExpandAll]="true"
-                (nzOnSearchNode)="mouseAction('search', $event)"
               >
                 <ng-template #nzTreeTemplate let-node>
                   <span class="custom-node">
@@ -1661,18 +1593,6 @@
                       (ngModelChange)="checkboxChange(node, $event)"
                     >
                     </label>
-                    <!-- <img
-                      *ngIf="node.origin.objType === 'cluster'"
-                      style="width: 18px"
-                      src="../../../../../assets/img/topo-cluster.png"
-                      alt=""
-                    />
-                    <img
-                      *ngIf="node.origin.objType === 'component'"
-                      style="width: 18px"
-                      src="../../../../../assets/img/topo-component.png"
-                      alt=""
-                    /> -->
 
                     <i
                       *ngIf="node.origin.objType === 'cluster'"
@@ -1764,7 +1684,7 @@
         <li *ngFor="let data of modalList">
           <span>{{ data["名称"] }}</span
           >, &nbsp;&nbsp;
-          <span>{{ data["ip"] }}</span>
+          <span>{{ data["IP"] }}</span>
         </li>
       </ul>
     </div>
@@ -1776,6 +1696,7 @@
         nzShowSearch
         nzAllowClear
         [compareWith]="compareFn"
+        [nzDropdownMatchSelectWidth]="false"
       >
         <nz-option-group [nzLabel]="label">
           <ng-template #label>
@@ -1799,7 +1720,7 @@
                 font-size: 12px;
               "
             >
-              <span>{{ item.appSystemName }}</span>
+              <span style="margin-right: 16px">{{ item.appSystemName }}</span>
               <span>
                 <i
                   class="anticon anticon-exclamation-circle"

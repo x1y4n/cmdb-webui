@@ -14,6 +14,7 @@ import { NodeDetailModule } from "./node-detail.module";
 import { ComponentInstanceModule } from "./component-instance.module";
 import { AutoFindRuleModule } from "./autofind-rule.module";
 import { SyncTopoModule } from "./sync-topo.module";
+import { PageMainModule } from "../page-main.module";
 
 @NgModule({
   imports: [
@@ -31,7 +32,7 @@ import { SyncTopoModule } from "./sync-topo.module";
     ComponentInstanceModule,
     AutoFindRuleModule,
     SyncTopoModule,
-    // BrowserAnimationsModule
+    PageMainModule,
   ],
   declarations: [HostserverMainComponent],
 })
