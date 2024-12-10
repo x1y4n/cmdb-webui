@@ -50,6 +50,7 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
     { prop: "time", name: "操作时间", nzShowSort: true, width: "150px" },
     { prop: "userName", name: "操作用户", nzShowSort: true, width: "150px" },
     { prop: "type", name: "操作类型", width: "150px" },
+    { prop: "maintaingroupName", name: "操作维护组", width: "150px" },
     { prop: "operationName", name: "操作对象", width: "180px" },
     { prop: "oldValue", name: "原值" },
     { prop: "newValue", name: "现值" },
@@ -83,11 +84,13 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
   // 初始化操作
   init() {
     this.getOperationLogTypeList();
+    this.getMaintainGroupByUser();
     // this.searchData();
     this.onTimeChange([
       new Date(new Date().getTime() - 24 * 60 * 60 * 1000),
       new Date(),
     ]);
+    this.searchData(true);
     // this.getDetail({ operationID: 134 });
   }
   sort(sort: { key: string; value: string }): void {
@@ -104,7 +107,7 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
       this.filter.time = this.formatDateTime(result[0]);
       this.filter.endtime = this.formatDateTime(result[1]);
     }
-    this.searchData(true);
+    // this.searchData(true);
   }
   formatDateTime(date: any) {
     var y = date.getFullYear();
@@ -147,11 +150,21 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
       }
     });
   }
+  resetFilter() {
+    let date = [
+      new Date(new Date().getTime() - 24 * 60 * 60 * 1000),
+      new Date(),
+    ];
+    this.filter = {
+      dateRange: date,
+      userName: "",
+      maintaingroupId: null,
+      type: null,
+      keyword: this.filter.keyword,
+    };
+    this.onTimeChange(date);
+  }
   download(row: any) {
-    // console.log(row);
-    // this.CmdbService.getDataByFullUrl(
-    //   `instance/downloadFileSuccess2.do?filePath=${row.newValue}`
-    // ).subscribe((data) => {});
     let url = `instance/downloadFileSuccess2.do?filePath=${row.newValue}`;
     window.open(config.webServer + url);
   }
@@ -179,7 +192,6 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
         ) {
           let before = data.data.oldValue;
           let after = data.data.newValue;
-          console.log(before, after, this.getChildren(JSON.parse(before)));
           this.detailInfo.before =
             before !== "[]"
               ? [new NzTreeNode(this.getChildren(JSON.parse(before))[0])]
@@ -202,7 +214,6 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
           this.detailInfo.before = format(this.detailInfo.oldValue);
           this.detailInfo.after = format(this.detailInfo.newValue);
         }
-        console.log(this.detailInfo);
       } else {
         toastr["warning"](data["message"]);
       }
@@ -255,6 +266,16 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
         this.typeList = data.data;
       } else {
         toastr["warning"](data["message"]);
+      }
+    });
+  }
+  // 获取维护组列表
+  maintaingrouplist: any = [];
+  getMaintainGroupByUser() {
+    let url = "maintainGroupMember/getMaintainGroupByUser.do";
+    this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
+      if (data.code == "000000" && data.data) {
+        this.maintaingrouplist = data.data;
       }
     });
   }

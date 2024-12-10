@@ -55,8 +55,8 @@ export class HostserverMainComponent implements OnInit {
 
   keyword: string = "";
   expandKeys: Array<any> = [];
-  checkedKeys: Array<any> = [];
-  selectedKeys: Array<any> = [];
+  // checkedKeys: Array<any> = [];
+  // selectedKeys: Array<any> = [];
   nodes: any = [];
 
   topoList: any = {};
@@ -78,6 +78,7 @@ export class HostserverMainComponent implements OnInit {
   allChecked: boolean = false; //表格默认选中状态
   indeterminate: boolean = false; //表格默认选中状态
   columnList: Array<any> = [
+    //划分资源表头
     { prop: "IP" },
     { prop: "名称" },
     {
@@ -106,19 +107,21 @@ export class HostserverMainComponent implements OnInit {
         this.pageHeight = document.documentElement.clientHeight - 110;
         this.pageWeight = document.documentElement.clientWidth - 226;
       });
-    this.route.queryParams.subscribe((item: any) => {
-      let url = this.route.snapshot["_routerState"].url;
+    let that = this;
+    // 初次进入调用两次问题接口不能及时响应
+    that.route.queryParams.subscribe((item: any) => {
+      let url = that.route.snapshot["_routerState"].url;
       if (url === "/main/sync-topo") {
         let id = localStorage.getItem("maintainGroupID");
-        this.getMaintainGroupByUser(+id);
+        that.getMaintainGroupByUser(+id);
       } else {
-        // this.getMaintainGroupByUser(32);
-        this.getMaintainGroupByUser(+item.maintainGroupID);
+        // that.getMaintainGroupByUser(32);
+        that.getMaintainGroupByUser(+item.maintainGroupID);
       }
     });
     // 获取模块或组件的type列表
-    this.getTypeList("cluster");
-    this.getTypeList("component");
+    that.getTypeList("cluster");
+    that.getTypeList("component");
   }
   // 导出
   downLoad(): void {
@@ -186,6 +189,15 @@ export class HostserverMainComponent implements OnInit {
       this.isShowSync = data.data;
     });
   }
+  // 获取groupName
+  findGroupName() {
+    let group = this.maintaingrouplist.find(
+      (res) => res.maintainGroupID === this.maintainGroupID
+    );
+    if (group) {
+      this.groupName = group.groupName;
+    }
+  }
   /**
    * 获取当前用户的维护组,如果名下有维护组，则取第一个维护组的数据
    */
@@ -208,39 +220,30 @@ export class HostserverMainComponent implements OnInit {
           this.maintainGroupID = maintainGroupID
             ? maintainGroupID
             : data.data[0].maintainGroupID;
-          this.isServerMaintainGroup = false;
-          this.maintaingrouplist.forEach((item) => {
-            if (item.maintainGroupID === this.maintainGroupID)
-              this.groupName = item.groupName;
-
-            this.isServerMaintainGroup = item.groupName === "服务器维护组";
-          });
+          this.findGroupName();
+          // 获取设备类型
+          this.getModuleByGroupID();
           this.isArch4LevelSync();
           this.getBusinessTopoBySystemID();
           this.getArchSyncSeeting();
-          // 划分资源设备类型
-          this.getModuleByGroupID();
         }
       }
     });
   }
-  isServerMaintainGroup: Boolean = false;
+  // isServerMaintainGroup: Boolean = false;
 
   /**
    * 切换维护组
    */
   maintainGroupChange() {
-    const currentgroup =
-      this.maintaingrouplist.find((ele) => {
-        return ele.maintainGroupID === this.maintainGroupID;
-      }) || {};
-    this.isServerMaintainGroup = currentgroup.groupName === "服务器维护组";
     this.nodeInfo = {};
-    this.groupName = currentgroup.groupName;
+    this.findGroupName();
     this.keyword = "";
     this.isArch4LevelSync();
     this.getBusinessTopoBySystemID();
     this.getArchSyncSeeting();
+    // 获取设备类型
+    this.getModuleByGroupID();
   }
   nzSelectedIndexChange(index: number) {
     this.nzSelectedIndex = index;
@@ -258,6 +261,13 @@ export class HostserverMainComponent implements OnInit {
       }
     });
   }
+  module_id: any = 83;
+  selectChange(index: any) {
+    if (this.typeList[index].moduleID) {
+      this.module_id = this.typeList[index].moduleID;
+      this.getBusinessTopoBySystemID(true);
+    }
+  }
 
   /**
    * 获取当前系统的拓扑树结构
@@ -266,14 +276,12 @@ export class HostserverMainComponent implements OnInit {
     this.treeLoading = true;
     if (isClearNodeInfo) this.nodeInfo = {};
     // let url = `businessTopo/getBusinessTopoBySystemID.do?bizId=${this.maintainGroupID}`;
-    let url = `businessTopo/getBusiness4TopoBySystemID.do?bizId=${this.maintainGroupID}`;
+    let url = `businessTopo/getBusiness4TopoBySystemID.do?bizId=${this.maintainGroupID}&moduleId=${this.module_id}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
         this.dealTeeList(data.data);
-        this.isServerMaintainGroup
-          ? this.getInstanceListByGroupID(82, true)
-          : this.getInstanceListByGroupID(83, true);
-        // this.isServerMaintainGroup ? this.getInstanceListByGroupID(82) : this.getInstanceListByGroupID(83);
+        this.getMaintainMember(this.nodeInfo);
+        this.getInstanceListByGroupID();
       }
       this.treeLoading = false;
     });
@@ -326,26 +334,25 @@ export class HostserverMainComponent implements OnInit {
             },
       ],
     };
-    // this.unDispatchList = JSON.parse(JSON.stringify(this.topoList));
-    // this.unDispatchList["children"].push(undispatch);
+
     this.expandKeys = [this.topoList.key];
     this.topoList["children"] = this.getChildren(data);
-    this.nodes = [new NzTreeNode(this.topoList)];
-    let expandkey = "";
-    this.nodes[0]["children"].forEach((cluster: any) => {
-      if (this.nodeInfo["id"] === cluster.origin.id) {
-        expandkey = cluster.parentNode.key;
-        this.nodeInfo = cluster.origin;
-      }
-      cluster.children.forEach((component: any) => {
-        if (this.nodeInfo["id"] === component.origin.id) {
-          expandkey = component.parentNode.key;
-          this.nodeInfo = component.origin;
-        }
-      });
-    });
     // 添加未分派模块和未分派组件信息
     this.topoList["children"].unshift(undispatch);
+    this.nodes = [new NzTreeNode(this.topoList)];
+    let expandkey = "";
+    // this.nodes[0]["children"].forEach((cluster: any) => {
+    //   if (this.nodeInfo["id"] === cluster.origin.id) {
+    //     expandkey = cluster.parentNode.key;
+    //     this.nodeInfo = cluster.origin;
+    //   }
+    //   cluster.children.forEach((component: any) => {
+    //     if (this.nodeInfo["id"] === component.origin.id) {
+    //       expandkey = component.parentNode.key;
+    //       this.nodeInfo = component.origin;
+    //     }
+    //   });
+    // });
     this.dispatchBizList = JSON.parse(JSON.stringify(this.topoList));
     if (this.nodeInfo["id"]) {
       this.expandKeys.push(expandkey);
@@ -381,8 +388,7 @@ export class HostserverMainComponent implements OnInit {
         } else {
           data.objType = "component";
         }
-
-        return {
+        let node = {
           ...res,
           ...data,
           title: res.name,
@@ -395,47 +401,32 @@ export class HostserverMainComponent implements OnInit {
           children: children_list,
           isLeaf: !children_list || children_list.length === 0,
         };
+
+        return node;
       }
     );
   }
   /**
    * 查询未分派的主机数
    */
-  getInstanceListByGroupID(moduleID: number, isBiz?: boolean) {
-    let url = "";
-    if (moduleID === 83) {
-      url =
-        `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}` +
-        `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=&orderBy=` +
-        `&keyword=&advancedSearch={}` +
-        `&status=&isVirtual=&depEnvironment=`;
-    } else {
-      url =
-        `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}` +
-        `&maintainGroupID=${this.maintainGroupID}&pageSize=20000&pageNum=1&order=&orderBy=` +
-        `&keyword=&advancedSearch={}`;
-    }
-    if (isBiz) this.getInstanceListByGroupID(moduleID);
-    if (isBiz) this.getMaintainMember(this.nodeInfo);
-
-    if (!isBiz) url = url + `&clusterId=`;
+  getInstanceListByGroupID() {
+    let url =
+      `businessTopo/getSystemLevelNumByID.do?moduleId=${this.module_id}` +
+      `&bizId=${this.maintainGroupID}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        if (isBiz) {
-          this.topoList.number = data.data.resultCount;
+        this.topoList.number = data.data.systemNum;
+
+        this.topoList.children[0].number = data.data.wfpNum;
+        if (this.isArch4Level) {
+          this.topoList.children[0].children[0].number = data.data.wfpNum;
+          this.topoList.children[0].children[0].children[0].number =
+            data.data.wfpNum;
         } else {
-          this.topoList.children[0].number = data.data.resultCount;
-          if (this.isArch4Level) {
-            this.topoList.children[0].children[0].number =
-              data.data.resultCount;
-            this.topoList.children[0].children[0].children[0].number =
-              data.data.resultCount;
-          } else {
-            this.topoList.children[0].number = data.data.resultCount;
-            this.topoList.children[0].children[0].number =
-              data.data.resultCount;
-          }
+          this.topoList.children[0].number = data.data.wfpNum;
+          this.topoList.children[0].children[0].number = data.data.wfpNum;
         }
+
         this.nodes = [new NzTreeNode(this.topoList)];
       } else {
         toastr["warning"](data["message"]);
@@ -473,23 +464,27 @@ export class HostserverMainComponent implements OnInit {
         toastr["warning"](data.message);
       }
     });
-  }
-  /**
-   * 划分资源
-   */
-  // 获取设备类型
+  } // 获取设备类型
   typeList: Array<any> = [];
   getModuleByGroupID() {
-    let url = `/maintainGroup/getModuleByGroupID.do?maintainGroupID=${this.maintainGroupID}`;
-
+    let url = `module/getSupportedModuleList.do?maintainGroupID=${this.maintainGroupID}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        this.typeList = data.data;
+        this.typeList = [
+          ...data.data,
+          { moduleName: "节点详情", type: 1 },
+          { moduleName: "组件实例", type: 1 },
+          { moduleName: "发现规则", type: 1 },
+        ];
       } else {
         toastr["error"](data.message);
       }
     });
   }
+  /**
+   * 划分资源
+   */
+
   // 排序
   hostSort(sort: { key: string; value: string }): void {
     this.filter["orderBy"] = sort.value ? sort.key : "";
@@ -522,17 +517,22 @@ export class HostserverMainComponent implements OnInit {
       this.loading = false;
       if (data.code == "000000") {
         this.listData = data.data.resultSet;
-        this.filtersOfStatus = data.data.hostStatus.map(
-          (res: { ZHUANGTAI_2553: any }) => {
-            return { ...res, value: `'${res.ZHUANGTAI_2553}'` };
-          }
-        );
-        if (this.selectedList[this.radioValue]) {
+        if (data.data.hostStatus) {
+          this.filtersOfStatus = data.data.hostStatus.map(
+            (res: { ZHUANGTAI_2553: any }) => {
+              return { ...res, value: `'${res.ZHUANGTAI_2553}'` };
+            }
+          );
+        }
+
+        if (this.selectedList[this.filter["moduleID"]] && reset) {
           this.handleDefault();
         }
         if (callback) {
           callback();
         }
+      } else {
+        this.listData = [];
       }
     });
   }
@@ -551,7 +551,7 @@ export class HostserverMainComponent implements OnInit {
   handleDefault() {
     let disabled =
       this.currentNode.origin.id === "" && this.currentNode.title === "未分派";
-    let ids = this.selectedList[this.radioValue].map(
+    let ids = this.selectedList[this.filter["moduleID"]].map(
       (res: { ModuleInstanceID: any }) => res.ModuleInstanceID
     );
     this.listData = this.listData.map((res) => {
@@ -566,8 +566,14 @@ export class HostserverMainComponent implements OnInit {
   }
   // 获取当前设备类型下 ip
   getcurrentIPlist(moduleID: any = 83) {
-    let url =
-      `maintainGroup/getInstanceListByGroupID2.do?moduleID=${moduleID}` +
+    let url = "";
+    if (moduleID === 83) {
+      url = "maintainGroup/getInstanceListByGroupID2.do";
+    } else {
+      url = "maintainGroup/getModuleInstanceList.do";
+    }
+    url +=
+      `?moduleID=${moduleID}` +
       `&maintainGroupID=${this.maintainGroupID}&pageSize=10000&pageNum=1&order=&orderBy=` +
       `&keyword=&advancedSearch=` +
       `&status=&isVirtual=&depEnvironment=&bizStatus=&xinchuangOS=&componentId=${this.currentNode.origin.id}`;
@@ -584,8 +590,10 @@ export class HostserverMainComponent implements OnInit {
   modalInit() {
     this.searchData(false, () => {
       this.typeList.forEach((res: { moduleID: string | number }) => {
-        this.selectedList[res.moduleID] = [];
-        this.getcurrentIPlist(res.moduleID);
+        if (res.moduleID) {
+          this.selectedList[res.moduleID] = [];
+          this.getcurrentIPlist(res.moduleID);
+        }
       });
     });
   }
@@ -623,7 +631,11 @@ export class HostserverMainComponent implements OnInit {
   // 清除表格全选按钮
   checkAll(value: boolean, id: any): void {
     let key: any = this.radioValue;
-
+    // 左侧筛选的类型 和 右侧选中的类型 不一致时直接清空右侧
+    if (this.filter["moduleID"] !== key) {
+      this.selectedList[key] = [];
+      return;
+    }
     this.listData.forEach((data) => {
       // 单个取消
       if (id === data.ModuleInstanceID && !data.disabled) {
@@ -651,8 +663,8 @@ export class HostserverMainComponent implements OnInit {
   }
   // 单条选择
   checkStatus(value: boolean, row: any) {
-    let key: any = this.radioValue;
-    let list = this.selectedList[key];
+    let key: any = this.filter["moduleID"];
+    let list = this.selectedList[key] || [];
     let index = list.findIndex(
       (res: any) => res["ModuleInstanceID"] === row["ModuleInstanceID"]
     );
@@ -681,12 +693,11 @@ export class HostserverMainComponent implements OnInit {
   }
   getParamsIp(mapList: any) {
     let assign = {};
-    Object.keys(mapList).forEach(
-      (res) =>
-        (assign[res] = mapList[res].map(
-          (res: { ModuleInstanceID: any }) => res.ModuleInstanceID
-        ))
-    );
+    Object.keys(mapList).forEach((res) => {
+      assign[res] = mapList[res].map(
+        (res: { ModuleInstanceID: any }) => res.ModuleInstanceID
+      );
+    });
     return assign;
   }
   // setSelectAndNum(list: Array<any> = this.nodes) {

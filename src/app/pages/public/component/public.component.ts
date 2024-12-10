@@ -172,7 +172,6 @@ export class PublicComponent implements OnInit {
   }
 
   formatterAnchor() {
-    console.log("this.modalList", this.modalList);
     let list = this.modalList.map((res) => {
       let anchor = [];
       let alllist = [...res.allRelaGroup, ...res.attrGroup];

@@ -120,25 +120,25 @@
                 >
                   {{ attr }}
                 </th>
-                <th
-                  *ngIf="attrList3.length"
-                  nzWidth="150px"
-                  nzRight="300px"
-                >
+                <th *ngIf="attrList3.length" nzWidth="150px" nzRight="300px">
+                  <nz-tooltip
+                    [nzTitle]="
+                      '所属维护组为空的主机移交请在右上角小铃铛认领处操作'
+                    "
+                    [nzPlacement]="'topLeft'"
+                  >
+                    <i
+                      style="color: #000"
+                      nz-tooltip
+                      class="anticon anticon-question-circle-o"
+                    ></i>
+                  </nz-tooltip>
                   {{ attrList3[0] }}
                 </th>
-                <th
-                  *ngIf="attrList3.length"
-                  nzWidth="150px"
-                  nzRight="150px"
-                >
+                <th *ngIf="attrList3.length" nzWidth="150px" nzRight="150px">
                   {{ attrList3[1] }}
                 </th>
-                <th
-                  *ngIf="attrList3.length"
-                  nzWidth="150px"
-                  nzRight="0px"
-                >
+                <th *ngIf="attrList3.length" nzWidth="150px" nzRight="0px">
                   {{ attrList3[2] }}
                 </th>
               </tr>
@@ -194,7 +194,9 @@
                   nzRight="300px"
                   [title]="data[attrList3[0]]"
                 >
-                  <span [innerHTML]="data[attrList3[0]] | highlight : keyword"></span>
+                  <span
+                    [innerHTML]="data[attrList3[0]] | highlight : keyword"
+                  ></span>
                 </td>
                 <td
                   *ngIf="attrList3.length"
@@ -202,17 +204,20 @@
                   nzRight="150px"
                   [title]="data[attrList3[1]]"
                 >
-                <span [innerHTML]="data[attrList3[1]] | highlight : keyword"></span>
-              </td>
-              <td
+                  <span
+                    [innerHTML]="data[attrList3[1]] | highlight : keyword"
+                  ></span>
+                </td>
+                <td
                   *ngIf="attrList3.length"
                   nzWidth="150px"
                   nzRight="0px"
                   [title]="data[attrList3[2]]"
                 >
-              <span [innerHTML]="data[attrList3[2]] | highlight : keyword"></span>
-            </td>
-                
+                  <span
+                    [innerHTML]="data[attrList3[2]] | highlight : keyword"
+                  ></span>
+                </td>
               </tr>
             </tbody>
           </nz-table>

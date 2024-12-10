@@ -162,6 +162,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
       this.nodes_right = [new NzTreeNode(this.nodeArr)];
     }
   }
+  // 更新节点 名称 和 编辑状态
   editNodeArrTitle(node: any, list: any) {
     return list.map(
       (res: {
@@ -180,6 +181,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
         if (res.key === node.key) {
           data.title = node.origin.name;
           data.name = node.origin.name;
+          data["edit"] = node.origin.edit;
         }
         return data;
       }
@@ -210,6 +212,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   }
   editTitle(node: any): void {
     node.origin.edit = true;
+    this.nodeArr.children = this.editNodeArrTitle(node, this.nodeArr.children);
   }
   // 校验表单
   timer: any = null;
@@ -333,8 +336,9 @@ export class SyncTopoComponent implements OnChanges, OnInit {
       list.forEach((res) => {
         if (this.complete) {
           if (
-            (res.changes === "occupied" || res.changes === "addoccupied") &&
-            res.name === ""
+            ((res.changes === "occupied" || res.changes === "addoccupied") &&
+              res.title === "") ||
+            res.edit
           ) {
             this.complete = false;
           }
@@ -352,10 +356,9 @@ export class SyncTopoComponent implements OnChanges, OnInit {
     this.complete = true;
     this.checkTree(this.nodeArr.children);
     if (!this.complete) {
-      return toastr["warning"](`请确认已补全`);
+      return toastr["warning"](`请确认已补全并保存`);
     }
     this.save();
-    // this.isVisible = false;
   }
   goBack() {
     this.router.navigate(["/main/hostserver-main"], {

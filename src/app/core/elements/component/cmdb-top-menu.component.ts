@@ -313,17 +313,18 @@ export class CmdbTopMenuComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data["code"] == "000000") {
         let datas = data["data"];
-        that.total = datas.host.rowCount;
-        // if (that.isTransferVisible && that.total == 0) {
-        //   that.isTransferVisible = false;
-        // }
-        // if(data['data']['pc']){
-        //     this.pcDatas = data['data']['pc']['resultSet']
-        // }
-        // this.hostDatas = data['data']['host']['resultSet']
         this._pageIndex = 1;
-        that._dataSet = data["data"]["host"]["resultSet"];
-        that.listOfDisplayData = data["data"]["host"]["resultSet"];
+        let arr: any[] = [];
+        Object.keys(datas).forEach((res) => {
+          let list = datas[res]["resultSet"];
+          if (list.length) {
+            arr = [...arr, ...list];
+          }
+        });
+
+        that.total = arr.length;
+        that._dataSet = arr;
+        that.listOfDisplayData = arr;
         this.displayData = this.listOfDisplayData.slice(
           this._pagesize * (this._pageIndex - 1),
           this._pagesize * this._pageIndex
@@ -362,13 +363,18 @@ export class CmdbTopMenuComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       this.transferedLoading = false;
       if (data["code"] == "000000") {
-        data.data.hosts.forEach((item: Object) => {
-          item["名称"] = item["hostName"];
+        let datas = data["data"];
+        let arr: any[] = [];
+        Object.keys(datas).forEach((res) => {
+          let list = datas[res];
+          if (list.length) {
+            arr = [...arr, ...list];
+          }
         });
         if (this.statusSelect.length === 0) {
-          this.transferedListDataAll = data.data.hosts;
+          this.transferedListDataAll = arr;
         } else {
-          this.transferedListDataAll = data.data.hosts.filter((item: any) => {
+          this.transferedListDataAll = arr.filter((item: any) => {
             return this.statusSelect.indexOf(item.committer) !== -1;
           });
         }
@@ -527,8 +533,20 @@ export class CmdbTopMenuComponent implements OnInit {
         }
       });
     } else if (index == 2) {
+      let prohibitList: any = ["pod", "云数据库"];
+      let flag = this.selectedList.some((res: { [x: string]: any }) =>
+        prohibitList.includes(res["设备类型"])
+      );
+      if (flag) {
+        swal(
+          "提示",
+          "pod、云数据库等云原生对象移交请在容器云平台发起，具体请联系云技术中心同事",
+          "error"
+        );
+        return;
+      }
       this.isResetVisible2 = true;
-      // 移交
+      // // 移交
       this.onSearchOption("");
     } else if (index === 4) {
       // 移交待确认  拒绝
@@ -993,35 +1011,39 @@ export class CmdbTopMenuComponent implements OnInit {
         name: receiverObj.Name.split("|")[0],
         dept: receiverObj.Name.split("|")[2],
       };
-      let hosts: Array<any> = this.selectedList.filter((item: Object) => {
-        return !item["所属应用系统"];
-      });
-      hosts = hosts.map((item: any) => {
-        return {
-          instanceID: item.InstanceID,
-          hostId: item.moduleInstanceID,
-          hostName: item["名称"],
-          IP: item.ip,
-          yunweifuzeren: item["运维负责人"],
-        };
-      });
-      let hostsHasSystem: Array<any> = this.selectedList.filter(
-        (item: Object) => {
-          return item["所属应用系统"];
-        }
-      );
-      hostsHasSystem = hostsHasSystem.map((item: any) => {
-        return {
-          instanceID: item.InstanceID,
-          hostId: item.moduleInstanceID,
-          hostName: item["名称"],
-          IP: item.ip,
-          yunweifuzeren: item["运维负责人"],
-        };
-      });
+      let getList = (list: any) => {
+        return list.map((item: any) => {
+          let data = {
+            instanceID: item.InstanceID,
+            hostId: item.moduleInstanceID,
+            hostName: item["名称"],
+            IP: item.ip,
+            type: item["设备类型"],
+            moduleID: item["moduleID"],
+          };
+
+          if (item["设备类型"] === "主机") {
+            data["yunweifuzeren"] = item["运维负责人"];
+          } else {
+            data["yunweifuzeren"] = item["资产负责人"];
+          }
+          return data;
+        });
+      };
+      // let hosts: Array<any> = this.selectedList.filter((item: Object) => {
+      //   return !item["所属应用系统"];
+      // });
+      // hosts = getList(this.selectedList);
+      // let hostsHasSystem: Array<any> = this.selectedList.filter(
+      //   (item: Object) => {
+      //     return item["所属应用系统"];
+      //   }
+      // );
+      // hostsHasSystem = getList(hostsHasSystem);
+      let hostsHasSystem: any = [];
       let params = {
         receiver,
-        hosts,
+        hosts: getList(this.selectedList),
         hostsHasSystem,
       };
       let url = "warehouse/transfer.do";
@@ -1077,15 +1099,15 @@ export class CmdbTopMenuComponent implements OnInit {
   keyword: string = "";
   keywordList: any[] = [];
   searchInput() {
-    console.log("listOfDisplayData", this.listOfDisplayData);
     this._pageIndex = 1;
     this.keywordList = this.listOfDisplayData.filter((data: any) => {
       return data["ip"].includes(this.keyword);
     });
+    this.currentPageDataChange();
   }
 
   // 待认领机器
-  currentPageDataChange($event: Array<any>): void {
+  currentPageDataChange(): void {
     let tempList: any[] = [];
     tempList = this.keyword ? this.keywordList : this.listOfDisplayData;
     this.displayData = tempList.slice(
@@ -1103,9 +1125,10 @@ export class CmdbTopMenuComponent implements OnInit {
     this.keywordList1 = this.transferedListDataAll.filter((data: any) => {
       return data["ip"].includes(this.keyword1);
     });
+    this.currentPageDataChange1();
   }
   // 移交待确认
-  currentPageDataChange1($event: Array<any>): void {
+  currentPageDataChange1(): void {
     let tempList1: any[] = [];
     tempList1 = this.keyword1 ? this.keywordList1 : this.transferedListDataAll;
     this.transferedListData = tempList1.slice(
@@ -1168,6 +1191,7 @@ export class CmdbTopMenuComponent implements OnInit {
         that.loadingData = false;
       }, 10);
     }
+    this.currentPageDataChange();
   }
 
   sortConfirmName: string | null = null;
@@ -1200,6 +1224,7 @@ export class CmdbTopMenuComponent implements OnInit {
         that.transferedPagesize * that.transferedPageIndex
       );
     }, 10);
+    this.currentPageDataChange1();
   }
   _checkAll(value: boolean): void {
     this.displayData.forEach((data: any) => (data.checked = value));
@@ -1378,9 +1403,11 @@ export class CmdbTopMenuComponent implements OnInit {
         return false;
       }
     }
-    let regex = /(?=.*[0-9])(?=.*[A-Z])(?=.*[a-z])(?=.*[\W_])(?=.*[\S]).{12,32}$/;
-    if(!regex.test(this.newpassword)){
-      this.error = "新密码长度需为12到32个字符/至少包含一个数字、大小写字母/至少包含一个特殊字符或下划线";
+    let regex =
+      /(?=.*[0-9])(?=.*[A-Z])(?=.*[a-z])(?=.*[\W_])(?=.*[\S]).{12,32}$/;
+    if (!regex.test(this.newpassword)) {
+      this.error =
+        "新密码长度需为12到32个字符/至少包含一个数字、大小写字母/至少包含一个特殊字符或下划线";
       this.openAlert();
       document.getElementsByName("newpassword")[0].focus();
       return false;

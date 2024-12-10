@@ -16,6 +16,7 @@
             nzShowSearch
             [(ngModel)]="maintainGroupID"
             (ngModelChange)="maintainGroupChange()"
+            [nzDropdownMatchSelectWidth]="false"
           >
             <nz-option
               *ngFor="let group of maintaingrouplist"
@@ -143,7 +144,8 @@
                     *ngIf="
                       node.isShow &&
                       node.origin.objType === 'biz' &&
-                      node.origin.id
+                      node.origin.id &&
+                      module_id === 83
                     "
                     (click)="syncTopo(node); $event.stopPropagation()"
                   >
@@ -188,18 +190,52 @@
         </div>
       </div>
       <div class="topo-content">
-        <nz-tabset [(nzSelectedIndex)]="nzSelectedIndex">
-          <nz-tab nzTitle="主机列表">
+        <nz-tabset
+          [(nzSelectedIndex)]="nzSelectedIndex"
+          (nzSelectedIndexChange)="selectChange($event)"
+        >
+          <nz-tab *ngFor="let tab of typeList" [nzTitle]="titleTemplate">
+            <ng-template #titleTemplate>
+              {{ tab.moduleName }}
+              {{ tab.type !== 1 ? "(" + "" + tab.instanceCount + ")" : "" }}
+            </ng-template>
+            <!-- [nzTitle]=""  -->
             <!-- [unDispatchList]="unDispatchList" -->
             <host-list
+              *ngIf="
+                typeList[nzSelectedIndex].moduleName == tab.moduleName &&
+                tab.type !== 1
+              "
+              [module_id]="tab.moduleID"
+              [tabName]="tab.moduleName"
               [maintainGroupID]="maintainGroupID"
               [maintaingrouplist]="maintaingrouplist"
               [nodeInfo]="nodeInfo"
               [dispatchBizList]="dispatchBizList"
               (getTopo)="getBusinessTopoBySystemID()"
             ></host-list>
+            <node-detail
+              *ngIf="tab.moduleName === '节点详情'"
+              [isArch4Level]="isArch4Level"
+              [nodeInfo]="nodeInfo"
+              (getTopo)="getBusinessTopoBySystemID($event)"
+              (editNode)="editNode($event)"
+              (getMember)="getMaintainMember($event)"
+            ></node-detail>
+            <component-instance
+              *ngIf="tab.moduleName === '组件实例'"
+              [nodeInfo]="nodeInfo"
+              (nzSelectedIndexEvent)="nzSelectedIndexChange($event)"
+            >
+            </component-instance>
+            <autofind-rule
+              *ngIf="tab.moduleName === '发现规则'"
+              [maintainGroupID]="maintainGroupID"
+              [nodeInfo]="nodeInfo"
+              [dispatchBizList]="dispatchBizList"
+            ></autofind-rule>
           </nz-tab>
-          <nz-tab nzTitle="节点详情">
+          <!-- <nz-tab nzTitle="节点详情" *ngIf="typeList.length">
             <node-detail
               [isArch4Level]="isArch4Level"
               [nodeInfo]="nodeInfo"
@@ -207,21 +243,21 @@
               (editNode)="editNode($event)"
               (getMember)="getMaintainMember($event)"
             ></node-detail>
-          </nz-tab>
-          <nz-tab nzTitle="组件实例">
+          </nz-tab> -->
+          <!-- <nz-tab nzTitle="组件实例" *ngIf="typeList.length">
             <component-instance
               [nodeInfo]="nodeInfo"
               (nzSelectedIndexEvent)="nzSelectedIndexChange($event)"
             >
             </component-instance>
           </nz-tab>
-          <nz-tab nzTitle="发现规则">
+          <nz-tab nzTitle="发现规则" *ngIf="typeList.length">
             <autofind-rule
               [maintainGroupID]="maintainGroupID"
               [nodeInfo]="nodeInfo"
               [dispatchBizList]="dispatchBizList"
             ></autofind-rule>
-          </nz-tab>
+          </nz-tab> -->
         </nz-tabset>
       </div>
     </div>
@@ -481,6 +517,7 @@
                 >
                   <span *ngIf="column.prop === '状态'; else ngElse">
                     <i
+                      *ngIf="data['状态']"
                       class="anticon anticon-exclamation-circle"
                       [ngStyle]="{
                         color:
@@ -522,13 +559,15 @@
         </div>
         <div style="margin: 8px 0">
           <nz-radio-group [(ngModel)]="radioValue">
-            <label
-              nz-radio-button
-              [nzValue]="item.moduleID"
-              *ngFor="let item of typeList"
-              >{{ item.moduleName }}
-              {{ this.selectedList[item.moduleID]?.length || 0 }}</label
-            >
+            <div *ngFor="let item of typeList" style="display: inline-block">
+              <label
+                nz-radio-button
+                [nzValue]="item.moduleID"
+                *ngIf="item.type !== 1"
+                >{{ item.moduleName }}
+                {{ this.selectedList[item.moduleID]?.length || 0 }}
+              </label>
+            </div>
           </nz-radio-group>
         </div>
         <ul
@@ -550,6 +589,7 @@
             <span>
               {{ item.IP || item.ip }}
               <i
+                *ngIf="item['状态']"
                 class="anticon anticon-exclamation-circle"
                 [ngStyle]="{
                   color:
