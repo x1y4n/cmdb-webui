@@ -263,8 +263,9 @@ export class HostserverMainComponent implements OnInit {
   }
   module_id: any = 83;
   selectChange(index: any) {
-    if (this.typeList[index].moduleID) {
-      this.module_id = this.typeList[index].moduleID;
+    let moduleID = this.tabsTypes[index].moduleID;
+    if (moduleID) {
+      this.module_id = moduleID;
       this.getBusinessTopoBySystemID(true);
     }
   }
@@ -466,16 +467,18 @@ export class HostserverMainComponent implements OnInit {
     });
   } // 获取设备类型
   typeList: Array<any> = [];
+  tabsTypes: Array<any> = [];
   getModuleByGroupID() {
     let url = `module/getSupportedModuleList.do?maintainGroupID=${this.maintainGroupID}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        this.typeList = [
+        this.tabsTypes = [
           ...data.data,
           { moduleName: "节点详情", type: 1 },
           { moduleName: "组件实例", type: 1 },
           { moduleName: "发现规则", type: 1 },
         ];
+        this.typeList = data.data;
       } else {
         toastr["error"](data.message);
       }
@@ -551,18 +554,21 @@ export class HostserverMainComponent implements OnInit {
   handleDefault() {
     let disabled =
       this.currentNode.origin.id === "" && this.currentNode.title === "未分派";
-    let ids = this.selectedList[this.filter["moduleID"]].map(
-      (res: { ModuleInstanceID: any }) => res.ModuleInstanceID
-    );
-    this.listData = this.listData.map((res) => {
-      return {
-        ...res,
-        checked: ids.includes(res.ModuleInstanceID),
-        disabled: ids.includes(res.ModuleInstanceID) && disabled,
-      };
-    });
+    let list = this.selectedList[this.filter["moduleID"]];
+    if (list) {
+      let ids = list.map(
+        (res: { ModuleInstanceID: any }) => res.ModuleInstanceID
+      );
+      this.listData = this.listData.map((res) => {
+        return {
+          ...res,
+          checked: ids.includes(res.ModuleInstanceID),
+          disabled: ids.includes(res.ModuleInstanceID) && disabled,
+        };
+      });
 
-    this.refreshStatus();
+      this.refreshStatus();
+    }
   }
   // 获取当前设备类型下 ip
   getcurrentIPlist(moduleID: any = 83) {
@@ -579,6 +585,7 @@ export class HostserverMainComponent implements OnInit {
       `&status=&isVirtual=&depEnvironment=&bizStatus=&xinchuangOS=&componentId=${this.currentNode.origin.id}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
+        console.log(moduleID, data.data.resultSet);
         this.selectedList[moduleID] = data.data.resultSet;
         this.beforeAssign = JSON.parse(JSON.stringify(this.selectedList));
 
@@ -590,15 +597,15 @@ export class HostserverMainComponent implements OnInit {
   modalInit() {
     this.searchData(false, () => {
       this.typeList.forEach((res: { moduleID: string | number }) => {
-        if (res.moduleID) {
-          this.selectedList[res.moduleID] = [];
-          this.getcurrentIPlist(res.moduleID);
-        }
+        this.selectedList[res.moduleID] = [];
+        this.getcurrentIPlist(res.moduleID);
       });
     });
   }
   // 打开划分资源弹窗
   divideResources(node: any) {
+    this.filter["moduleID"] = this.module_id;
+    this.radioValue = this.module_id;
     this.currentNode = node;
     this.divideResourcesVisible = true;
     this.modalInit();
@@ -609,7 +616,7 @@ export class HostserverMainComponent implements OnInit {
     this.listData = [];
     this.selectedList = {};
     this.beforeAssign = {};
-    this.filter = { moduleID: 83 };
+    // this.filter = { moduleID: 83 };
   }
   // 单条取消
   removeSelect(row: any) {
