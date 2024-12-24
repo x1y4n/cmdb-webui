@@ -6,15 +6,9 @@ import {
   Input,
 } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
-// import { HttpClient, HttpRequest, HttpResponse } from "@angular/common/http";
 import { NzMessageService, NzTreeNode, UploadFile } from "ng-zorro-antd";
 import { Observable } from "rxjs/Observable";
-// import * as FileSaver from "file-saver";
 import { CmdbService } from "../../../../core/service/cmdb-service.service";
-// import * as XLSX from "xlsx";
-import { FormBuilder, FormGroup, FormControl } from "@angular/forms";
-import * as differenceInDays from "date-fns/difference_in_days";
-import * as setHours from "date-fns/set_hours";
 import { UUID } from "angular2-uuid";
 declare var $: any;
 declare var config: any;
@@ -29,7 +23,6 @@ declare var layer: any;
 export class OperationalAuditComponent implements OnInit, AfterViewInit {
   constructor(
     private router: Router,
-    private fb: FormBuilder,
     private CmdbService: CmdbService,
     private route: ActivatedRoute,
     private msg: NzMessageService
