@@ -105,7 +105,7 @@
         [(nzPageSize)]="pageSize"
         (nzPageIndexChange)="searchData()"
         (nzPageSizeChange)="searchData(true)"
-        [nzScroll]="{ y: pageHeight - 235 + 'px' }"
+        [nzScroll]="{ y: pageHeight - 235 + 'px', x: '1300px' }"
       >
         <thead (nzSortChange)="sort($event)" nzSingleSort>
           <tr>
