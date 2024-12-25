@@ -585,7 +585,6 @@ export class HostserverMainComponent implements OnInit {
       `&status=&isVirtual=&depEnvironment=&bizStatus=&xinchuangOS=&componentId=${this.currentNode.origin.id}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
       if (data.code == "000000") {
-        console.log(moduleID, data.data.resultSet);
         this.selectedList[moduleID] = data.data.resultSet;
         this.beforeAssign = JSON.parse(JSON.stringify(this.selectedList));
 
@@ -638,8 +637,17 @@ export class HostserverMainComponent implements OnInit {
   // 清除表格全选按钮
   checkAll(value: boolean, id: any): void {
     let key: any = this.radioValue;
-    // 左侧筛选的类型 和 右侧选中的类型 不一致时直接清空右侧
-    if (this.filter["moduleID"] !== key) {
+
+    let disabled =
+      this.currentNode.origin.id === "" && this.currentNode.title === "未分派";
+    if (this.filter["moduleID"] !== key && disabled) {
+      // 左侧筛选的类型 和 右侧选中的类型 不一致 并且当前选择层级为未分派 只清空有所属拓扑的机器
+      this.selectedList[key] = this.selectedList[key].filter(
+        (res: { [x: string]: any }) => !res["所属拓扑"]
+      );
+      return;
+    } else if (this.filter["moduleID"] !== key) {
+      // 左侧筛选的类型 和 右侧选中的类型 不一致时直接清空右侧
       this.selectedList[key] = [];
       return;
     }
