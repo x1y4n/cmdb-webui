@@ -45,8 +45,8 @@ export class OperationalAuditComponent implements OnInit, AfterViewInit {
     { prop: "type", name: "操作类型", width: "150px" },
     { prop: "maintaingroupName", name: "操作维护组", width: "150px" },
     { prop: "operationName", name: "操作对象", width: "180px" },
-    { prop: "oldValue", name: "原值" },
-    { prop: "newValue", name: "现值" },
+    { prop: "oldValue", name: "原值", width: "300px" },
+    { prop: "newValue", name: "现值", width: "300px" },
   ];
   pageIndex = 1;
   pageSize = 20;
