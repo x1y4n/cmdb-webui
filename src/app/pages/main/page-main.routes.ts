@@ -100,6 +100,11 @@ export const pageMainRoutes: Route[] = [
           "./maintaingroup/maintaingroup-main.module#MaintaingroupMainModule",
       },
       {
+        path: "maintaingroup-main-add",
+        loadChildren:
+          "./maintaingroup/maintaingroup-main-add.module#MaintaingroupMainAddModule",
+      },
+      {
         path: "configmodify-main",
         loadChildren:
           "./configmodifymain/configmodify-main.module#ConfigmodifyMainModule",

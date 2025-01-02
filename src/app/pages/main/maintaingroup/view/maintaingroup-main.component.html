@@ -1,86 +1,170 @@
-<div class="page-content-wrapper" style="margin-top:30px">
-  <div class="module-main p-height" [style.height.px]="pageHeight + 27" style=" margin-left: 235px;">
-    <div class="cmdb-maintaingroup">
-      <div class="maintaingroup-slider">
-        <div class="maintaingroup-slider-content">
-          <p *ngIf="userName === 'cmdbadmin'" [ngClass]="{'active': isNewMaintainer}" (click)="toggleMenu(true)">新建维护组
-          </p>
-          <p [ngClass]="{'active': !isNewMaintainer}" (click)="toggleMenu(false)">修改维护组</p>
+<div class="page-content-wrapper" style="margin-top: 30px">
+  <div
+    class="module-main p-height"
+    [style.height.px]="pageHeight + 27"
+    style="margin-left: 235px"
+  >
+    <header>
+      <div class="filter-con">
+        <div *ngFor="let i of filterList">
+          <label>{{ i.name }}：</label>
+          <nz-select
+            [(ngModel)]="filter[i.prop]"
+            nzAllowClear
+            [nzMode]="i.nzMode || 'default'"
+            [nzPlaceHolder]="'请选择' + i.name"
+            nzShowSearch
+          >
+            <nz-option
+              *ngFor="let option of i.dic || userList"
+              [nzValue]="i.props ? option[i.props.value] : option"
+              [nzLabel]="i.props ? option[i.props.label] : option"
+            ></nz-option>
+          </nz-select>
         </div>
       </div>
-      <div class="maintaingroup-main">
-        <div *ngIf="isNewMaintainer" style="height: 100%">
-          <form nz-form [formGroup]="validateForm" class="ant-advanced-search-form"
-            style="background-color: #ffffff;border:0;padding-bottom: 12px;height: 100%">
-            <div class="newForm">
-              <div nz-row>
-                <div nz-col [nzSpan]="8" *ngFor="let control of controlArray let controlIndex=index">
-                  <nz-form-item nzFlex>
-                    <nz-form-label [nzFor]="control.name" style="width: 160px">
-                      {{control.name}}
-                    </nz-form-label>
-                    <nz-form-control>
-                      <input *ngIf="control.name=='维护组名称'" style="font-size: 12px;width: 200px;" nz-input
-                        [placeholder]="" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">
-                      <input *ngIf="control.name=='业务简称'" style="font-size: 12px;width: 200px;" nz-input
-                        [placeholder]="" [formControlName]="control.key" [attr.id]="control.key" autocomplete="off">  
-                      <nz-select *ngIf="control.name!='维护组名称'&&control.name!='业务简称' "
-                        style="font-size: 12px;width: 200px;max-height: 60px;overflow: auto;"
-                        [formControlName]="control.key" [attr.id]="control.key" nzShowSearch
-                        [nzMode]="control.nzMode || 'default'" (nzOnSearch)="onvalueSearch($event, controlIndex, 1)">
-                        <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label"
-                          nzCustomContent>
-                          <div [title]="list.label">{{list.label}} </div>
-                        </nz-option>
-                      </nz-select>
-                    </nz-form-control>
-                  </nz-form-item>
+
+      <div class="btn-con">
+        <button
+          nz-button
+          nzType="primary"
+          style="margin-right: 8px"
+          (click)="searchData(true)"
+        >
+          查询
+        </button>
+        <button nz-button nzType="default" (click)="resetFilter()">重置</button>
+      </div>
+    </header>
+    <div class="keyword-con">
+      <nz-input-group [nzSuffix]="suffixTemplate" style="width: 400px">
+        <input
+          type="text"
+          nz-input
+          placeholder="请输入维护组名称关键词"
+          [(ngModel)]="filter.keyword"
+          (keyup.enter)="searchData(true)"
+        />
+      </nz-input-group>
+      <ng-template #suffixTemplate>
+        <i
+          class="anticon anticon-close"
+          *ngIf="filter.keyword.length !== 0"
+          (click)="filter.keyword = ''"
+        ></i>
+        <i class="anticon anticon-search" (click)="searchData(true)"></i>
+      </ng-template>
+      <div>
+        <button nz-button nzType="primary" (click)="addMaintenance()">
+          新增
+        </button>
+        <nz-popover [nzTrigger]="'click'">
+          <button nz-popover nz-button nzType="default">自定义表头</button>
+
+          <ng-template #nzTemplate>
+            <nz-checkbox-wrapper
+              style="width: 100%"
+              (nzOnChange)="changeChecked($event)"
+            >
+              <div nz-row style="width: 180px">
+                <div *ngFor="let option of columnList" nz-col nzSpan="24">
+                  <label
+                    nz-checkbox
+                    [nzValue]="option.prop"
+                    [ngModel]="checkedList.includes(option.prop)"
+                    >{{ option.name }}</label
+                  >
                 </div>
               </div>
-            </div>
-            <div style="text-align: left;margin: 16px 24px;">
-              <button nz-button nzType="primary" (click)="saveValidateForm()">保存</button>
-              <button nz-button nzType="default" (click)="resetValidateForm()">取消</button>
-            </div>
-          </form>
-        </div>
-        <div *ngIf="!isNewMaintainer" style="height: 100%">
-          <form nz-form [formGroup]="validateForm1" class="ant-advanced-search-form"
-            style="background-color: #ffffff;border:0;padding-bottom: 12px;height: 100%">
-            <div class="newForm">
+            </nz-checkbox-wrapper>
+
+            <!-- <nz-checkbox-wrapper style="width: 100%" (nzOnChange)="log($event)">
               <div nz-row>
-                <div nz-col style="height: 50px;" [nzSpan]="8"
-                  *ngFor="let control of controlArrayEdit let controlIndex=index">
-                  <nz-form-item nzFlex>
-                    <nz-form-label [nzFor]="control.name" style="width: 160px">
-                      {{control.name}}
-                    </nz-form-label>
-                    <nz-form-control>
-                      <input *ngIf="control.name=='所属应用系统'||control.name=='所属行政组'||control.name=='业务简称'" style="font-size: 12px;width: 200px;"
-                        nz-input [placeholder]="" [formControlName]="control.key" [attr.id]="control.key"
-                        autocomplete="off">
-                      <nz-select *ngIf="control.name!='所属应用系统'&&control.name!=='所属行政组'&&control.name!=='业务简称'" [disabled]='true'
-                        style="font-size: 12px;width: 200px;max-height: 60px;overflow: auto;"
-                        [formControlName]="control.key" [attr.id]="control.key" nzShowSearch
-                        [nzMode]="control.nzMode || 'default'" (nzOnSearch)="onvalueSearch($event, controlIndex, 2)"
-                        (ngModelChange)="onNgModelChange($event,controlIndex)">
-                        <nz-option *ngFor="let list of control.lists" [nzValue]="list.value" [nzLabel]="list.label"
-                          nzCustomContent>
-                          <div [title]="list.label">{{list.label}} </div>
-                        </nz-option>
-                      </nz-select>
-                    </nz-form-control>
-                  </nz-form-item>
+                <div nz-col nzSpan="12" *ngFor="let option of columnList">
+                  <label nz-checkbox [nzValue]="option.prop" [ngModel]="true">{{
+                    option.name
+                  }}</label>
                 </div>
               </div>
-            </div>
-            <div style="text-align: left;margin: 16px 24px;">
-              <button nz-button nzType="primary" (click)="saveValidateForm1()">保存</button>
-              <button nz-button nzType="default" (click)="resetValidateForm1()">取消</button>
-            </div>
-          </form>
-        </div>
+            </nz-checkbox-wrapper> -->
+          </ng-template>
+        </nz-popover>
       </div>
     </div>
+    <nz-table
+      #ajaxTable
+      [nzShowTotal]="totalTemplate"
+      nzShowSizeChanger
+      [nzFrontPagination]="false"
+      [nzData]="dataList"
+      [nzLoading]="loading"
+      [nzTotal]="total"
+      [(nzPageIndex)]="pageIndex"
+      [(nzPageSize)]="pageSize"
+      (nzPageIndexChange)="searchData()"
+      (nzPageSizeChange)="searchData(true)"
+      [nzScroll]="{ x: '1500px', y: pageHeight - 280 + 'px' }"
+      [nzSize]="'middle'"
+    >
+      <thead (nzSortChange)="sort($event)" nzSingleSort>
+        <tr>
+          <th
+            [nzShowSort]="data.nzShowSort"
+            [nzSortKey]="data.prop"
+            *ngFor="let data of newColumnList"
+            [nzWidth]="data.width || '180px'"
+            [nzLeft]="data.nzLeft || null"
+          >
+            <span>{{ data.name }}</span>
+          </th>
+          <th [nzWidth]="'150px'" nzRight="0px">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let data of ajaxTable.data"
+          [ngClass]="{ active: data['groupDescription'] }"
+        >
+          <td
+            *ngFor="let column of newColumnList"
+            [ngStyle]="{ 'max-width': column.width || '180px' }"
+            [title]="data[column.prop]"
+            [nzLeft]="column.nzLeft || null"
+          >
+            <div
+              *ngIf="column.formatter; else Block"
+              [innerHTML]="column.formatter(data[column.prop])"
+            ></div>
+            <ng-template #Block>
+              {{ data[column.prop] || "--" }}
+              <span
+                *ngIf="column.prop == 'groupName'"
+                [ngClass]="[data['groupDescription']]"
+              ></span>
+            </ng-template>
+          </td>
+
+          <td nzRight="0px">
+            <a (click)="viewResources(data)">查看资源</a>
+            <a (click)="addMaintenance(data.maintainGroupID)">编辑</a>
+            <a
+              *ngIf="
+                userName === 'cmdbadmin' && data.maintainState == '使用中';
+                else stateBlock
+              "
+              class="error"
+              (click)="offlineMaintainGroup(data)"
+              >下线
+            </a>
+            <ng-template #stateBlock>
+              <a disabled class="error">下线 </a>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <ng-template #totalTemplate>
+      {{ "共" + total + "条" }}
+    </ng-template>
   </div>
 </div>

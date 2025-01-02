@@ -143,6 +143,8 @@ export class CmdbTopMenuComponent implements OnInit {
   filtersOfStatus: Array<any> = [];
   filterDropdownVisible: Boolean = false;
 
+  totalAll = 0; //铃铛总数
+  total1All = 0; //铃铛总数
   constructor(
     private router: Router,
     private CmdbService: CmdbService,
@@ -306,7 +308,6 @@ export class CmdbTopMenuComponent implements OnInit {
   //     }
   //   });
   // }
-
   getTable() {
     const that = this;
     let url = "warehouse/oneShouldClaim.do?";
@@ -322,6 +323,7 @@ export class CmdbTopMenuComponent implements OnInit {
           }
         });
 
+        that.totalAll = arr.length;
         that.total = arr.length;
         that._dataSet = arr;
         that.listOfDisplayData = arr;
@@ -358,6 +360,7 @@ export class CmdbTopMenuComponent implements OnInit {
     });
   }
   transferNotConfirm() {
+    this.filtersOfStatus = [];
     this.transferedLoading = true;
     let url = `warehouse/transferNotConfirm.do?hid=${this.CmdbService.getHireId()}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
@@ -371,13 +374,27 @@ export class CmdbTopMenuComponent implements OnInit {
             arr = [...arr, ...list];
           }
         });
-        if (this.statusSelect.length === 0) {
-          this.transferedListDataAll = arr;
-        } else {
-          this.transferedListDataAll = arr.filter((item: any) => {
-            return this.statusSelect.indexOf(item.committer) !== -1;
-          });
-        }
+        // 获取推送来源过滤列表
+        let committerFilterLiat = arr.map((item) => item.committer);
+        this.filtersOfStatus = Array.from(new Set(committerFilterLiat)).map(
+          (item) => {
+            return {
+              text: `${item}移交`,
+              value: item,
+              byDefault: false,
+            };
+          }
+        );
+
+        this.transferedListDataAll = arr;
+        // if (this.statusSelect.length === 0) {
+        //   this.transferedListDataAll = arr;
+        // } else {
+        //   this.transferedListDataAll = arr.filter((item: any) => {
+        //     return this.statusSelect.indexOf(item.committer) !== -1;
+        //   });
+        // }
+        this.total1All = this.transferedListDataAll.length;
         this.total1 = this.transferedListDataAll.length;
         this.transferedPageIndex = 1;
         this.transferedListData = this.transferedListDataAll.slice(
@@ -391,15 +408,11 @@ export class CmdbTopMenuComponent implements OnInit {
   }
   changeDrownStatus() {
     this.filterDropdownVisible = !this.filterDropdownVisible;
-    if (!this.filterDropdownVisible) this.transferNotConfirm();
+    if (!this.filterDropdownVisible) this.searchInput1();
   }
-  filterChange(select: Array<any>, searchAddress: any) {
+  filterChange() {
     this.filterDropdownVisible = false;
-    let arr: Array<any> = [];
-    select.forEach((ele) => {
-      arr.push("'" + ele + "'");
-    });
-    this.transferNotConfirm();
+    this.searchInput1();
   }
   // 自定义筛选功能
   filterStatusChange(select: any) {
@@ -411,7 +424,7 @@ export class CmdbTopMenuComponent implements OnInit {
       item.byDefault = false;
     });
     this.filtersOfStatus = JSON.parse(JSON.stringify(this.filtersOfStatus));
-    this.filterChange(this.statusSelect, "status");
+    this.filterChange();
   }
   // 全选
   transferedCheckAll(value: Boolean) {
@@ -616,8 +629,8 @@ export class CmdbTopMenuComponent implements OnInit {
     // $('#shareModal').modal('show')
     this.isTransferVisible = true;
     this.transferNotConfirm();
-    this.getFilterSource();
-    this.getHostChangeList();
+    // this.getFilterSource();
+    // this.getHostChangeList();
   }
 
   //主机配置变更
@@ -1101,7 +1114,14 @@ export class CmdbTopMenuComponent implements OnInit {
   searchInput() {
     this._pageIndex = 1;
     this.keywordList = this.listOfDisplayData.filter((data: any) => {
-      return data["ip"].includes(this.keyword);
+      let flag = false;
+      let types: any = ["主机", "pod", "云数据库"];
+      if (!types.includes(data["设备类型"])) {
+        flag = data["标签名称"].includes(this.keyword);
+      } else {
+        flag = data["名称"].includes(this.keyword);
+      }
+      return flag || data["ip"].includes(this.keyword);
     });
     this.currentPageDataChange();
   }
@@ -1123,14 +1143,24 @@ export class CmdbTopMenuComponent implements OnInit {
   searchInput1() {
     this.transferedPageIndex = 1;
     this.keywordList1 = this.transferedListDataAll.filter((data: any) => {
-      return data["ip"].includes(this.keyword1);
+      let flag =
+        data["ip"].includes(this.keyword1) ||
+        data["hostName"].includes(this.keyword1);
+      if (this.statusSelect.length) {
+        return flag && this.statusSelect.indexOf(data.committer) !== -1;
+      } else {
+        return flag;
+      }
     });
     this.currentPageDataChange1();
   }
   // 移交待确认
   currentPageDataChange1(): void {
     let tempList1: any[] = [];
-    tempList1 = this.keyword1 ? this.keywordList1 : this.transferedListDataAll;
+    tempList1 =
+      this.keyword1 || this.statusSelect.length
+        ? this.keywordList1
+        : this.transferedListDataAll;
     this.transferedListData = tempList1.slice(
       this.transferedPagesize * (this.transferedPageIndex - 1),
       this.transferedPagesize * this.transferedPageIndex

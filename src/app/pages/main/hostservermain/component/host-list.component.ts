@@ -567,7 +567,7 @@ export class HostListComponent implements OnChanges, OnInit {
     this.showLayer(this.modalList);
   }
   /**
-   * 获取主机、服务器基础属性
+   * 获取主机、服务器基础属性 表头
    */
   getWarehouseInstanceAttributes() {
     let url = `warehouse/getWarehouseInstanceAttributes.do?moduleID=${this.module_id}`;
@@ -976,6 +976,8 @@ export class HostListComponent implements OnChanges, OnInit {
   allPersonList: any = [];
   //引用选项太多时取前100
   onSearchOption(value: string, aid: number = 2572) {
+    let modal_list: any = [183, 185];
+    if (modal_list.includes(this.module_id)) return;
     this.isSelectOptionLoading = true;
     let url =
       "moduleAttributes/getAttributesReference2.do?attributesID=" +

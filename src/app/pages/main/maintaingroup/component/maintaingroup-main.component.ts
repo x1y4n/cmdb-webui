@@ -1,284 +1,295 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { HttpClient, HttpRequest, HttpResponse } from '@angular/common/http';
-import { NzMessageService, UploadFile } from 'ng-zorro-antd';
-import { Observable } from 'rxjs/Observable';
-import * as FileSaver from 'file-saver';
-import { CmdbService } from '../../../../core/service/cmdb-service.service';
+import { Component, OnInit, AfterViewInit } from "@angular/core";
+import { ActivatedRoute, Router } from "@angular/router";
+import { HttpClient, HttpRequest, HttpResponse } from "@angular/common/http";
+import { NzMessageService, UploadFile } from "ng-zorro-antd";
+import { Observable } from "rxjs/Observable";
+import * as FileSaver from "file-saver";
+import { CmdbService } from "../../../../core/service/cmdb-service.service";
 
-import * as XLSX from 'xlsx';
-import {
-  FormBuilder,
-  FormGroup,
-  FormControl
-} from '@angular/forms'
-import { stringify } from 'querystring';
+import { DomSanitizer } from "@angular/platform-browser";
+
+import * as XLSX from "xlsx";
+import { FormBuilder, FormGroup, FormControl } from "@angular/forms";
 
 declare var $: any;
 declare var config: any;
 declare var toastr: any;
 declare var layer: any;
 @Component({
-
-  selector: 'maintaingroup-main',
-  templateUrl: './../view/maintaingroup-main.component.html',
-  styleUrls: ['base-style.css', './style.css']
+  selector: "maintaingroup-main",
+  templateUrl: "./../view/maintaingroup-main.component.html",
+  styleUrls: ["./style.css"],
 })
 export class MaintaingroupMainComponent implements OnInit {
-  constructor(private fb: FormBuilder, private CmdbService: CmdbService) { }
+  constructor(
+    private router: Router,
+    private fb: FormBuilder,
+    private CmdbService: CmdbService,
+    private sanitizer: DomSanitizer
+  ) {}
 
-  isNewMaintainer: Boolean = true;
-  validateForm: FormGroup;
-  controlArray: any = [
-    { name: '维护组名称', key: 'groupName' },
-    { name: '所属应用系统', key: 'label', lists: []},
-    { name: '所属行政组', key: 'organizationID', lists: [] },
-    { name: '管理员', key: 'groupManagerID', lists: [] },
-    { name: '成员', key: 'groupMemberIDs', lists: [], nzMode: 'multiple' },
-    { name: '业务简称', key: 'systemCode' },
-  ];
-  validateForm1: FormGroup
-  userName: String = this.CmdbService.getUserName()
-  controlArrayEdit: any = [
-    { name: '维护组名称', key: 'maintainGroupID', lists: [] },
-    { name: '所属应用系统', key: 'label' },
-    { name: '所属行政组', key: 'OrganizationName' },
-    { name: '管理员', key: 'groupManagerID' },
-    { name: '成员', key: 'groupMemberIDs', lists: [], nzMode: 'multiple' },
-    { name: '业务简称', key: 'systemCode' },
-  ];
-  allMaintainGroup: Array<any> = []
+  userName: String = this.CmdbService.getUserName();
   //页面的高度自适应
-  pageHeight: number
-  pageWeight: Number
+  pageHeight: number;
+  pageWeight: Number;
+
+  filter: any = {
+    keyword: "",
+    maintainState: "使用中",
+  };
+  filterList: Array<any> = [
+    {
+      prop: "appSystemIDList",
+      name: "所属应用系统",
+      type: "select",
+      url: "moduleAttributes/getAttributesReference.do?attributesID=3152",
+      dic: [],
+      props: { value: "ID", label: "Name" },
+      nzMode: "multiple",
+    },
+    {
+      prop: "groupManagerIDList",
+      name: "主岗维护人员",
+      type: "select",
+      props: { value: "id", label: "username" },
+      nzMode: "multiple",
+    },
+    {
+      prop: "groupMemberIDList",
+      name: "备岗维护人员",
+      type: "select",
+      props: { value: "id", label: "username" },
+      nzMode: "multiple",
+    },
+    {
+      prop: "appSystemLevel",
+      name: "系统级别",
+      type: "select",
+      dic: [],
+      url: "maintainGroup/getAppSystemLevel.do",
+    },
+    {
+      prop: "appSystemState",
+      name: "系统状态",
+      type: "select",
+      dic: [],
+      url: "maintainGroup/getAppSystemState.do",
+    },
+    {
+      prop: "maintainState",
+      name: "维护组状态",
+      type: "select",
+      dic: [],
+      url: "maintainGroup/getMaintainState.do",
+    },
+    {
+      prop: "reviewUserIDList",
+      name: "其他授权人员",
+      type: "select",
+      props: { value: "id", label: "username" },
+      nzMode: "multiple",
+    },
+    {
+      prop: "organizationID",
+      name: "所属行政组",
+      type: "select",
+      url: "instance/queryInstance.do?moduleID=172&pageSize=100&pageNum=1",
+      props: { value: "ID", label: "名称" },
+      dic: [],
+    },
+  ];
+  columnList: Array<any> = [
+    {
+      prop: "groupName",
+      name: "维护组名称",
+      nzShowSort: true,
+      width: "280px",
+      nzLeft: "0",
+    },
+    {
+      prop: "label",
+      name: "所属应用系统",
+      nzShowSort: true,
+      width: "150px",
+      nzLeft: "280px",
+    },
+    {
+      prop: "groupManagerTrueName",
+      name: "主岗维护人员",
+      width: "150px",
+    },
+    { prop: "maintainGroupMemberNames", name: "备岗维护人员", width: "150px" },
+    { prop: "appSystemLevel", name: "系统级别", width: "150px" },
+    {
+      prop: "appSystemState",
+      name: "系统状态",
+      width: "180px",
+      nzShowSort: true,
+    },
+    { prop: "reviewUserNames", name: "其他授权人员" },
+    { prop: "organizationName", name: "所属行政组", nzShowSort: true },
+    { prop: "lastModifyTime", name: "更新时间", nzShowSort: true },
+    {
+      prop: "maintainState",
+      name: "维护组状态",
+      formatter: (row: any) => {
+        let html = `<span class='status ${
+          row === "使用中" ? "status1" : "status2"
+        }'>${row}</span>`;
+        return this.sanitizer.bypassSecurityTrustHtml(html);
+      },
+    },
+  ];
+  pageIndex = 1;
+  pageSize = 20;
+  total = 1;
+  dataList: any = [];
+  loading = false;
+  sortValue: any = null;
+  sortName: any = null;
   ngOnInit() {
     // 获取维护组数据
-    this.pageHeight = document.documentElement.clientHeight - 110
-    this.pageWeight = document.documentElement.clientWidth - 226
-    Observable.fromEvent(window, 'resize')
+    this.pageHeight = document.documentElement.clientHeight - 110;
+    this.pageWeight = document.documentElement.clientWidth - 226;
+    Observable.fromEvent(window, "resize")
       .debounceTime(100) // 以免频繁处理
       .subscribe((event) => {
         // 这里处理页面变化时的操作
-        this.pageHeight = document.documentElement.clientHeight - 110
-        this.pageWeight = document.documentElement.clientWidth - 226
+        this.pageHeight = document.documentElement.clientHeight - 110;
+        this.pageWeight = document.documentElement.clientWidth - 226;
       });
-    this.validateForm = this.fb.group({});
-    for (let i of this.controlArray) {
-      this.validateForm.addControl(i.key, new FormControl());
-    }
-    this.validateForm1 = this.fb.group({});
-    for (let i of this.controlArrayEdit) {
-      // if(i.key === 'groupManagerID') {
-        this.validateForm1.addControl(i.key, new FormControl());
-      // } else {
-      //   this.validateForm1.addControl(i.key, new FormControl());
-      // }
-    }
-    if (this.userName !== 'cmdbadmin') {
-      this.toggleMenu(false)
-      this.validateForm1.get('groupManagerID').disable()
-      this.validateForm1.get('systemCode').disable()
-    }
-    this.validateForm1.get('label').disable()
-    this.validateForm1.get('OrganizationName').disable()
-    this.getAttributesReference(3152, '')
-    this.queryInstance()
-    this.getAllUser('')
+    this.getDIC();
+
+    this.getUser();
+    this.searchData(true);
   }
-  toggleMenu(val: Boolean) {
-    this.isNewMaintainer = val
-    if (!val) {
-      this.resetValidateForm1()
-      this.getAllMaintainGroup()
-    } else {
-      this.validateForm.reset()
-    }
-  }
-  // 获取所属应用系统
-  getAttributesReference(val: Number, keyword: String): void {
-    let url = `moduleAttributes/getAttributesReference.do?attributesID=${val}&keyword=${keyword}`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        let listArr: Array<any> = []
-        if (val === 3152) {
-          data.data.forEach((ele: Object) => {
-            listArr.push({
-              label: `${ele['Name']}`,
-              value: ele['Name']
-            })
-          });
-          this.controlArray[1].listsAll = listArr
-          this.controlArray[1].lists = listArr
-        }
+  // 获取搜索条件
+  getDIC() {
+    this.filterList.forEach((res) => {
+      if (res.url) {
+        this.CmdbService.getDataByFullUrl(res.url).subscribe(
+          ({ code, data }) => {
+            if (code === "000000") {
+              res.dic = data.resultSet || data;
+            }
+          }
+        );
       }
     });
   }
-  /**
-   * 获取所有行政组
-   * @param keyword 
-   */
-  queryInstance(): void {
-    let url = `instance/queryInstance.do?moduleID=172&pageSize=100&pageNum=1`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        let listArr: Array<any> = []
-        data.data.resultSet.forEach((ele: Object) => {
-          listArr.push({
-            label: `${ele['名称']}`,
-            value: ele['ID']
-          })
-        });
-        this.controlArray[2].listsAll = listArr
-        this.controlArray[2].lists = listArr
-      }
-    })
-  }
-  // 获取所有用户  管理员 成员
-  getAllUser(keyword: String): void {
-    let url = `user/getAllUser.do?keyword=${keyword}`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        let listArr: Array<any> = []
-        data.data.forEach((ele: Object) => {
-          listArr.push({
-            label: `${ele['username']}`,
-            value: ele['id']
-          })
-        });
-        this.controlArray[3].listsAll = listArr
-        this.controlArray[3].lists = listArr
-        this.controlArray[4].listsAll = listArr
-        this.controlArray[4].lists = listArr
-        this.controlArrayEdit[3].listsAll = listArr
-        this.controlArrayEdit[3].lists = listArr
-        this.controlArrayEdit[4].listsAll = listArr
-        this.controlArrayEdit[4].lists = listArr
+  // 获取人员
+  userList: any = [];
+  getUser() {
+    this.CmdbService.getDataByFullUrl(
+      "user/getAllUserBykey.do?keyword="
+    ).subscribe(({ code, data }) => {
+      if (code === "000000") {
+        this.userList = data;
       }
     });
-  }
-  getSelectValue(values: any, controlIndex: number) {
-    // if (controlIndex === 3) {
-    //   this.validateForm.value['运维负责人'] = values
-    // } else if (controlIndex === 4) {
-    //   this.validateForm.value['所属应用系统'] = values
-    // }
-  }
-  // 获取当前用户维护组信息
-  getAllMaintainGroup(): void {
-    let url = `maintainGroupMember/getMaintainGroupByUser.do`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == '000000') {
-        let listArr: Array<any> = []
-        data.data.forEach((ele: Object) => {
-          listArr.push({
-            label: `${ele['groupName']}`,
-            value: ele['maintainGroupID']
-          })
-        });
-        this.allMaintainGroup = data.data
-        this.controlArrayEdit[0].listsAll = listArr
-        this.controlArrayEdit[0].lists = listArr
-        if(listArr.length > 0) { 
-          this.validateForm1.patchValue({maintainGroupID: listArr[0].value})
-          this.onNgModelChange(listArr[0].value, 0)
-        }
-      }
-    })
-  }
-  /**
-   * 关键字查找
-   * @param val 关键词
-   * @param arrObj 源对象 
-   */
-  onvalueSearch(val: string, index: Number, form: Number) {
-    if (form === 1) {
-      if (index === 1) this.getAttributesReference(3152, val)
-      if (index === 3) this.userSearch(val, this.controlArray[3])
-      if (index === 4) this.userSearch(val, this.controlArray[4])
-    } else {
-      if (index === 0) this.userSearch(val, this.controlArrayEdit[0])
-      if (index === 3) this.userSearch(val, this.controlArrayEdit[3])
-    }
-  }
-  userSearch(keyword: string, arrObj: Object) {
-    arrObj['lists'] = arrObj['listsAll'].filter((list: Object, i: number) => {
-      return list['label'] && list['label'].toLocaleLowerCase().indexOf(keyword.toLocaleLowerCase()) !== -1
-    })
   }
 
-  onNgModelChange(val: Number, index: number): void {
-    if (index === 0 && val) {
-      this.getMaintainMember(val)
-    }
-  }
-  // 获取某个维护组详细信息
-  getMaintainMember(id: Number): void {
-    let url = `maintainGroupMember/getMaintainMember.do?maintainGroupID=${id}`
-    this.CmdbService.getDataByFullUrl(url).subscribe(data => {
-      if (data.code == "000000") {
-        let arr: Array<any> = data.data.maintainGroupMemberID ? data.data.maintainGroupMemberID.split(',') : []
-        let ids: Array<any> = []
-        arr.forEach(ele => {
-          ids.push(+ele)
-        });
-        this.validateForm1.patchValue({
-          label: data.data.Label,
-          groupManagerID: data.data.GroupManagerID,
-          groupMemberIDs: ids,
-          OrganizationName: data.data.OrganizationName,
-          systemCode: data.data.SystemCode
-        })
+  // 下线
+  offlineMaintainGroup(row: any) {
+    this.CmdbService.getDataByFullUrl(
+      `maintainGroup/offlineMaintainGroup.do?maintainGroupID=${row.maintainGroupID}`
+    ).subscribe(({ code, data, message }) => {
+      if (code === "000000") {
+        toastr["success"](message);
+        this.searchData();
       } else {
-        toastr["warning"](data.message);
+        toastr["error"](message);
       }
-    })
+    });
   }
-  resetValidateForm(): void {
-    this.validateForm.reset()
+  resetFilter() {
+    this.filter = {
+      keyword: this.filter.keyword,
+    };
   }
-  checkName(val: string){ 
-    var regEn = /[`~!@#$%^&*+<>?:"{},.\/;'[\]]/im,
-	  regCn = /[·！#￥：；“”‘、，|《。》？、【】[\]]/im;
-    if(regEn.test(val) || regCn.test(val)) {
-      return false;
+  addMaintenance(id: any) {
+    this.router.navigate(["/main/maintaingroup-main-add"], {
+      queryParams: { maintainGroupID: id || -1 },
+    });
+  }
+  // 查看资源
+  viewResources(row: { [x: string]: any }) {
+    if (row["groupDescription"]) {
+      this.CmdbService.getDataByFullUrl(
+        `maintainGroup/updateGroupDescription.do?maintainGroupID=${row.maintainGroupID}`
+      ).subscribe((data) => {
+        row["groupDescription"] = null;
+        window.open(
+          `#/main/hostserver-main?maintainGroupID=${row["maintainGroupID"]}`,
+          "_blank"
+        );
+      });
     } else {
-      return true
+      window.open(
+        `#/main/hostserver-main?maintainGroupID=${row["maintainGroupID"]}`,
+        "_blank"
+      );
     }
+
+    // this.router.navigate(["/main/hostserver-main"], {
+    //   queryParams: { maintainGroupID: row["maintainGroupID"] },
+    // });
   }
-  saveValidateForm(): void {
-    let url = `maintainGroup/newAddMaintainGroup.do`
-    const { groupName, label, groupManagerID, organizationID, groupMemberIDs,systemCode } = this.validateForm.value
-    if(!this.checkName(groupName)) return toastr["warning"]('维护组名称不支持输入特殊字符');
-    if (!groupName || !label || !groupManagerID || !organizationID || !groupManagerID || !systemCode ) return toastr["warning"]('请输入完整信息');
-    let groupMember = groupMemberIDs && groupMemberIDs.join(',')
-    let params = `groupName=${groupName}&label=${label}&groupManagerID=${groupManagerID}&organizationID=${organizationID}&groupMemberIDs=${groupMember}&systemCode=${systemCode}`
-    this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe(data => {
-      if (data.code == "000000") {
-        toastr["success"]("新建维护组成功", "提示：");
-        this.resetValidateForm()
+  sort(sort: { key: string; value: string }): void {
+    console.log(sort);
+    this.sortName = sort.key;
+    this.sortValue =
+      sort.value === "ascend"
+        ? "asc"
+        : sort.value === "descend"
+        ? "desc"
+        : null;
+    this.searchData();
+  }
+  // 获取列表
+  searchData(reset: boolean = false) {
+    this.loading = true;
+    if (reset) {
+      this.pageIndex = 1;
+    }
+    const that = this;
+
+    let url = "maintainGroup/getMaintainGroupByQuery.do";
+    let params = {
+      pageNum: this.pageIndex,
+      pageSize: this.pageSize,
+      selective: {
+        ...this.filter,
+        sortValue: this.sortValue,
+        sortName: this.sortName,
+      },
+    };
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
+      this.loading = false;
+      if (data["code"] == "000000") {
+        this.dataList = data.data.list;
+        this.total = data.data.total;
       } else {
-        toastr["warning"](data.message);
+        toastr["warning"](data["message"]);
       }
-    })
+    });
   }
-  resetValidateForm1(): void {
-    this.validateForm1.reset()
+
+  // 自定义表头
+  visible: boolean;
+  clickMe() {
+    this.visible = false;
   }
-  saveValidateForm1(): void {
-    // 修改维护组名称的时候 获取当前维护组详情 （所属应用系统id，名称  管理员id 名称）
-    let url = `maintainGroup/newModifyMaintainGroup.do`
-    const { maintainGroupID, groupManagerID, groupMemberIDs, systemCode } = this.validateForm1.value
-    if(!maintainGroupID) return toastr["warning"]('请选择维护组');
-    let groupMember = groupMemberIDs && groupMemberIDs.join(',')
-    let params = `maintainGroupID=${maintainGroupID}&groupManagerID=${groupManagerID}&groupMemberIDs=${groupMember}&systemCode=${systemCode}`
-    this.CmdbService.getDataByFullUrl(`${url}?${params}`).subscribe(data => {
-      if (data.code == "000000") {
-        toastr["success"]("修改维护组成功", "提示：");
-        this.resetValidateForm1()
-        this.getAllMaintainGroup()
-      } else {
-        toastr["warning"](data.message);
-      }
-    })
+  checkedList: any = this.columnList.map((res) => res.prop);
+  newColumnList = this.columnList;
+  changeChecked(value: any) {
+    this.checkedList = value;
+    this.newColumnList = this.columnList.filter((res) =>
+      value.includes(res.prop)
+    );
   }
 }

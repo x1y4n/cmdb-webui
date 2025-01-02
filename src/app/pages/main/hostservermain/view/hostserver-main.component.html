@@ -16,8 +16,8 @@
             nzShowSearch
             [(ngModel)]="maintainGroupID"
             (ngModelChange)="maintainGroupChange()"
-            [nzDropdownMatchSelectWidth]="false"
           >
+            <!-- [nzDropdownMatchSelectWidth]="false" -->
             <nz-option
               *ngFor="let group of maintaingrouplist"
               [nzValue]="group.maintainGroupID"
@@ -194,7 +194,7 @@
           [(nzSelectedIndex)]="nzSelectedIndex"
           (nzSelectedIndexChange)="selectChange($event)"
         >
-          <nz-tab *ngFor="let tab of typeList" [nzTitle]="titleTemplate">
+          <nz-tab *ngFor="let tab of tabsTypes" [nzTitle]="titleTemplate">
             <ng-template #titleTemplate>
               {{ tab.moduleName }}
               {{ tab.type !== 1 ? "(" + "" + tab.instanceCount + ")" : "" }}
@@ -203,7 +203,7 @@
             <!-- [unDispatchList]="unDispatchList" -->
             <host-list
               *ngIf="
-                typeList[nzSelectedIndex].moduleName == tab.moduleName &&
+                tabsTypes[nzSelectedIndex].moduleName == tab.moduleName &&
                 tab.type !== 1
               "
               [module_id]="tab.moduleID"
@@ -235,29 +235,6 @@
               [dispatchBizList]="dispatchBizList"
             ></autofind-rule>
           </nz-tab>
-          <!-- <nz-tab nzTitle="节点详情" *ngIf="typeList.length">
-            <node-detail
-              [isArch4Level]="isArch4Level"
-              [nodeInfo]="nodeInfo"
-              (getTopo)="getBusinessTopoBySystemID($event)"
-              (editNode)="editNode($event)"
-              (getMember)="getMaintainMember($event)"
-            ></node-detail>
-          </nz-tab> -->
-          <!-- <nz-tab nzTitle="组件实例" *ngIf="typeList.length">
-            <component-instance
-              [nodeInfo]="nodeInfo"
-              (nzSelectedIndexEvent)="nzSelectedIndexChange($event)"
-            >
-            </component-instance>
-          </nz-tab>
-          <nz-tab nzTitle="发现规则" *ngIf="typeList.length">
-            <autofind-rule
-              [maintainGroupID]="maintainGroupID"
-              [nodeInfo]="nodeInfo"
-              [dispatchBizList]="dispatchBizList"
-            ></autofind-rule>
-          </nz-tab> -->
         </nz-tabset>
       </div>
     </div>
@@ -560,10 +537,7 @@
         <div style="margin: 8px 0">
           <nz-radio-group [(ngModel)]="radioValue">
             <div *ngFor="let item of typeList" style="display: inline-block">
-              <label
-                nz-radio-button
-                [nzValue]="item.moduleID"
-                *ngIf="item.type !== 1"
+              <label nz-radio-button [nzValue]="item.moduleID"
                 >{{ item.moduleName }}
                 {{ this.selectedList[item.moduleID]?.length || 0 }}
               </label>
