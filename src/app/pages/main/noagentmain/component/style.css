@@ -63,6 +63,6 @@
   overflow: hidden;
   border-radius: 10px !important;
 }
-/deep/ .ant-form-item-label {
+/deep/.noagent-main .ant-form-item-label {
   width: 125px !important;
 }

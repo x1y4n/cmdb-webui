@@ -101,6 +101,7 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
                 name: "我的资源",
                 // icon:'fa fa-area-chart',
                 link: "hostserver-main",
+                params: -1,
                 show: true,
               },
               {

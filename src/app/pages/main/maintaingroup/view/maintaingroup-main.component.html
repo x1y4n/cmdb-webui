@@ -9,6 +9,7 @@
         <div *ngFor="let i of filterList">
           <label>{{ i.name }}：</label>
           <nz-select
+            *ngIf="i.prop != 'appSystemList'"
             [(ngModel)]="filter[i.prop]"
             nzAllowClear
             [nzMode]="i.nzMode || 'default'"
@@ -18,6 +19,20 @@
             <nz-option
               *ngFor="let option of i.dic || userList"
               [nzValue]="i.props ? option[i.props.value] : option"
+              [nzLabel]="i.props ? option[i.props.label] : option"
+            ></nz-option>
+          </nz-select>
+          <nz-select
+            *ngIf="i.prop == 'appSystemList'"
+            [(ngModel)]="filter[i.prop]"
+            nzAllowClear
+            [nzMode]="i.nzMode || 'default'"
+            [nzPlaceHolder]="'请选择' + i.name"
+            nzShowSearch
+          >
+            <nz-option
+              *ngFor="let option of i.dic || userList"
+              [nzValue]="option"
               [nzLabel]="i.props ? option[i.props.label] : option"
             ></nz-option>
           </nz-select>
@@ -55,7 +70,11 @@
         <i class="anticon anticon-search" (click)="searchData(true)"></i>
       </ng-template>
       <div>
-        <button nz-button nzType="primary" (click)="addMaintenance()">
+        <button
+          nz-button
+          nzType="primary"
+          (click)="addMaintenance($event, {}, 0)"
+        >
           新增
         </button>
         <nz-popover [nzTrigger]="'click'">
@@ -123,7 +142,8 @@
       <tbody>
         <tr
           *ngFor="let data of ajaxTable.data"
-          [ngClass]="{ active: data['groupDescription'] }"
+          [ngClass]="[data['groupDescription']]"
+          (click)="addMaintenance($event, data, 2)"
         >
           <td
             *ngFor="let column of newColumnList"
@@ -137,23 +157,20 @@
             ></div>
             <ng-template #Block>
               {{ data[column.prop] || "--" }}
-              <span
-                *ngIf="column.prop == 'groupName'"
-                [ngClass]="[data['groupDescription']]"
-              ></span>
+              <span class="tag" *ngIf="column.prop == 'groupName'"></span>
             </ng-template>
           </td>
 
           <td nzRight="0px">
-            <a (click)="viewResources(data)">查看资源</a>
-            <a (click)="addMaintenance(data.maintainGroupID)">编辑</a>
+            <a (click)="viewResources($event, data)">查看资源</a>
+            <a (click)="addMaintenance($event, data, 1)">编辑</a>
             <a
               *ngIf="
                 userName === 'cmdbadmin' && data.maintainState == '使用中';
                 else stateBlock
               "
               class="error"
-              (click)="offlineMaintainGroup(data)"
+              (click)="offlineMaintainGroup($event, data)"
               >下线
             </a>
             <ng-template #stateBlock>

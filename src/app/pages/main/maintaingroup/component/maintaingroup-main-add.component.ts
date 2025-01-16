@@ -8,9 +8,19 @@ import {
   FormGroup,
   FormControl,
   Validators,
+  AbstractControl,
 } from "@angular/forms";
 
 declare var toastr: any;
+function requiredWhenDisabled(
+  control: AbstractControl
+): { [key: string]: any } | null {
+  console.log(control);
+  const isDisabled = control.disabled;
+  const isEmpty = !control.value;
+
+  return isDisabled && isEmpty ? { required: true } : null;
+}
 @Component({
   selector: "maintaingroup-main-add",
   templateUrl: "./../view/maintaingroup-main-add.component.html",
@@ -19,6 +29,7 @@ declare var toastr: any;
 export class MaintaingroupMainAddComponent implements OnInit {
   validateForm: FormGroup;
   maintainGroupID: any;
+  type: any; //0 新增 1编辑 2查看
   constructor(
     private router: Router,
     private route: ActivatedRoute,
@@ -36,7 +47,7 @@ export class MaintaingroupMainAddComponent implements OnInit {
 
   options: any = {
     所属应用系统: {
-      url: "moduleAttributes/getAttributesReference.do?attributesID=3152",
+      url: "maintainGroup/getAllAppSystemBykey.do?keyword=",
       dic: [],
       props: { value: "ID", label: "Name" },
     },
@@ -80,37 +91,60 @@ export class MaintaingroupMainAddComponent implements OnInit {
         this.pageHeight = document.documentElement.clientHeight - 110;
         this.pageWeight = document.documentElement.clientWidth - 226;
       });
+
+    let routeParams = this.route.snapshot.params;
+    this.type = routeParams.type;
+    //0 新增 1编辑 2查看
     this.getOptions();
     this.validateForm = this.fb.group({
-      groupName: ["", [Validators.required]],
-      systemCode: ["", [Validators.required]],
-      organizationName: ["", [Validators.required]],
-      organizationID: [""],
-      maintainState: ["", [Validators.required]],
-      isDefault: [0, [Validators.required]],
-      groupManagerIDs: [[], [Validators.required]], //主岗
-      reviewer: [""],
-      appSystem: [""], // 前端用
-      appSystemID: [""],
-      label: [""],
-      appSystemLevel: [""],
-      appSystemState: [""],
-      groupMemberIDs: [[]], //备岗
-      maintainGroupMember: [""], // 备岗前端展示用
-      groupManagerPerson: [""], // 主岗前端展示用
-      groupManagerRole: [""],
-      isFormalEnv: [0],
-      competencyCenter: [""],
+      groupName: [
+        { value: null, disabled: this.type == 2 },
+        [Validators.required],
+      ],
+      systemCode: [
+        { value: null, disabled: this.type == 2 },
+        [Validators.required],
+      ],
+      organizationName: [
+        { value: null, disabled: this.type == 2 },
+        [Validators.required],
+      ],
+      organizationID: [{ value: null, disabled: this.type == 2 }],
+      maintainState: [
+        { value: "使用中", disabled: this.type == 2 },
+        [Validators.required],
+      ],
+      isDefault: [{ value: false, disabled: this.type == 2 }],
+      groupManagerIDs: [
+        { value: [], disabled: this.type == 2 },
+        [Validators.required],
+      ], //主岗
+      reviewer: [{ value: null, disabled: this.type == 2 }],
+      appSystem: [{ value: null, disabled: this.type == 2 }], // 前端用
+      appSystemID: [{ value: null, disabled: this.type == 2 }],
+      label: [{ value: null, disabled: this.type == 2 }],
+      appSystemLevel: [{ value: null, disabled: this.type == 2 }],
+      appSystemState: [{ value: null, disabled: this.type == 2 }],
+      groupMemberIDs: [{ value: [], disabled: this.type == 2 }], // 备岗
+      maintainGroupMember: [{ value: null, disabled: this.type == 2 }], // 备岗前端展示用
+      groupManagerPerson: [{ value: null, disabled: this.type == 2 }], // 主岗前端展示用
+      groupManagerRole: [{ value: null, disabled: this.type == 2 }],
+      isFormalEnv: [{ value: null, disabled: this.type == 2 }],
+      competencyCenter: [{ value: null, disabled: this.type == 2 }],
     });
-    this.route.queryParams.subscribe((item: any) => {
-      this.maintainGroupID = item.maintainGroupID;
-      if (item.maintainGroupID != -1) {
-        this.getMaintainGroupById(item.maintainGroupID);
-      } else {
-        this.firstRequest = false;
-        this.groupManage = false;
-      }
-    });
+    // console.log(this.validateForm.get("isFormalEnv").status=='DISABLED');
+    // this.validateForm.get("organizationName").disable();
+
+    if (this.userName == "cmdbadmin") {
+      this.validateForm.get("isDefault").disable();
+    }
+    this.maintainGroupID = routeParams.id;
+    if (routeParams.id != -1) {
+      this.getMaintainGroupById(routeParams.id);
+    } else {
+      this.firstRequest = false;
+      this.groupManage = false;
+    }
   }
   compareFn = (o1: any, o2: any) => (o1 && o2 ? o1.ID === o2.ID : o1 === o2);
   // 详情
@@ -120,14 +154,14 @@ export class MaintaingroupMainAddComponent implements OnInit {
     ).subscribe(({ code, data }) => {
       if (code === "000000") {
         // this.ModifyTime = new Date();
-        this.ModifyTime = data.createTime;
+        this.ModifyTime = data.lastModifyTime;
         this.validateForm.patchValue({
           groupName: data.groupName,
           systemCode: data.systemCode,
           organizationName: data.organizationName,
           organizationID: data.organizationID,
           maintainState: data.maintainState,
-          isDefault: data.isDefault,
+          isDefault: data.isDefault == 0 ? false : true,
           groupManagerIDs: data.groupManagerPerson
             ? data.groupManagerPerson.map((res: { id: any }) => res.id)
             : [],
@@ -136,7 +170,7 @@ export class MaintaingroupMainAddComponent implements OnInit {
             : [],
           appSystem: data.appSystemID
             ? { ID: data.appSystemID, Name: data.label }
-            : "",
+            : null,
           appSystemID: data.appSystemID,
           label: data.label,
           appSystemLevel: data.appSystemLevel,
@@ -152,56 +186,70 @@ export class MaintaingroupMainAddComponent implements OnInit {
             ? data.competencyCenter.split(",")
             : [],
         });
-        console.log(this.validateForm.value);
+
+        if (this.validateForm.get("appSystem").value) {
+          this.validateForm.get("appSystem").disable(); // 禁用输入框
+        }
+        // if (this.userName !== "cmdbadmin") {
+        //   this.validateForm.get("groupManagerRole").disable();
+        //   this.validateForm.get("systemCode").disable();
+        //   this.validateForm.get("maintainState").disable();
+        // }
       }
     });
   }
   // 自动带出维护组名称 编辑时不修改
-  setGroupName(organization: any, sys: any) {
-    if (this.maintainGroupID == -1) {
-      this.validateForm
-        .get("groupName")
-        .setValue(`${organization ? organization : ""}-${sys ? sys : ""}`);
-    }
-  }
+  // setGroupName(organization: any, sys: any) {
+  //   // 编辑
+  //   if (this.validateForm.get("groupManagerRole").value) {
+  //     this.validateForm
+  //       .get("groupName")
+  //       .setValue(`${organization ? organization : ""}${sys ? "-" + sys : ""}`);
+  //   }
+  // }
   //  根据主岗人员带出行政组
   groupManagerChange(value: any) {
     if (this.groupManage) {
       this.groupManage = false;
       return;
     }
-    this.validateForm.get("organizationName").setValue("");
-    this.validateForm.get("organizationID").setValue("");
-    this.setGroupName("", "");
+    this.validateForm.get("organizationName").setValue(null);
+    this.validateForm.get("organizationID").setValue(null);
     if (!value.length) return;
     this.CmdbService.getDataByFullUrl(
       `maintainGroup/getOrganizationByGroupManagerID.do?groupManagerID=${value[0]}`
     ).subscribe(({ code, data }) => {
       if (code === "000000" && data.length) {
-        this.setGroupName(data[0]["Name"], "");
         this.validateForm.get("organizationName").setValue(data[0]["Name"]);
         this.validateForm.get("organizationID").setValue(data[0]["ID"]);
+
+        // this.setGroupName(data[0]["Name"], null);
       }
     });
   }
+  clickSwitch() {
+    let data = this.validateForm.get("isDefault").value;
+    this.validateForm.get("isDefault").setValue(data == 0 ? 1 : 0);
+  }
   // 选中系统清空
   changeAppSystem(value: any) {
-    console.log(value);
     let list = [
       "appSystemLevel",
       "appSystemState",
-      "groupManagerRole",
+      // "groupManagerRole",
       "groupManagerPerson",
       "isFormalEnv",
-      "competencyCenter",
+      // "competencyCenter",
     ];
     if (value) {
+      // this.validateForm.get("groupName").disable();
       list.forEach((key) => {
-        this.validateForm.get(key).setValidators(Validators.required);
+        this.validateForm.get(key).setValidators([Validators.required]);
         this.validateForm.get(key).markAsDirty();
         this.validateForm.get(key).updateValueAndValidity();
       });
     } else {
+      // this.validateForm.get("groupName").enable();
       list.forEach((key) => {
         this.validateForm.get(key).clearValidators();
         this.validateForm.get(key).markAsPristine();
@@ -209,8 +257,6 @@ export class MaintaingroupMainAddComponent implements OnInit {
       });
     }
 
-    // this.validateForm.get("appSystemID").setValue(value ? value.ID : null);
-    // this.validateForm.get("label").setValue(value ? value.Name : null);
     this.getSystemInformation();
   }
   ModifyTime: any = "";
@@ -225,17 +271,17 @@ export class MaintaingroupMainAddComponent implements OnInit {
       let groupManagerRole = this.validateForm.get("groupManagerRole").value;
       if (!appSystem || !groupManagerRole) {
         this.validateForm.patchValue({
-          appSystemLevel: "",
-          appSystemState: "",
+          appSystemLevel: null,
+          appSystemState: null,
           // isFormalEnv: 0,
           groupManagerPerson: [],
           maintainGroupMember: [],
-          competencyCenter: "",
-          organizationName: "",
-          organizationID: "",
+          competencyCenter: null,
+          organizationName: null,
+          organizationID: null,
         });
 
-        this.setGroupName("", "");
+        // this.setGroupName(null, null);
         return;
       }
       this.CmdbService.getDataByFullUrl(
@@ -265,8 +311,7 @@ export class MaintaingroupMainAddComponent implements OnInit {
             organizationName: data.organizationName,
             organizationID: data.organizationID,
           });
-          this.setGroupName(data.organizationName, appSystem.Name);
-          console.log(this.validateForm);
+          // this.setGroupName(data.organizationName, appSystem.Name);
         }
       });
     }, 0);
@@ -291,23 +336,31 @@ export class MaintaingroupMainAddComponent implements OnInit {
   }
   save() {
     let params = JSON.parse(JSON.stringify(this.validateForm.value));
+    let appSystem = this.validateForm.get("appSystem").value;
+    let isDefault = this.validateForm.get("isDefault").value;
+
     params = {
       ...params,
-      appSystemID: params.appSystem ? params.appSystem.ID : "",
-      label: params.appSystem ? params.appSystem.Name : "",
+      appSystemID: appSystem ? appSystem.ID : null,
+      label: appSystem ? appSystem.Name : null,
       groupManagerIDs: params.groupManagerIDs
         ? params.groupManagerIDs.join()
-        : "",
+        : null,
       groupMemberIDs: params.groupMemberIDs ? params.groupMemberIDs.join() : "",
-      reviewer: params.reviewer ? params.reviewer.join() : "",
+      reviewer: params.reviewer ? params.reviewer.join() : null,
       competencyCenter: params.competencyCenter
         ? params.competencyCenter.join()
-        : "",
+        : null,
+      isDefault: isDefault ? 1 : 0,
+      organizationName: this.validateForm.get("organizationName").value,
+      groupName: this.validateForm.get("groupName").value,
+      groupManagerRole: this.validateForm.get("groupManagerRole").value,
+      systemCode: this.validateForm.get("systemCode").value,
+      maintainState: this.validateForm.get("maintainState").value,
     };
     delete params.appSystem;
     delete params.groupManagerPerson;
     delete params.maintainGroupMember;
-    console.log(this.validateForm.value, params);
     let paramsStr = "";
     Object.keys(params).forEach((res) => {
       if (!paramsStr) {
@@ -338,7 +391,6 @@ export class MaintaingroupMainAddComponent implements OnInit {
       this.validateForm.controls[i].markAsDirty();
       this.validateForm.controls[i].updateValueAndValidity();
     }
-    console.log(this.validateForm);
     if (this.validateForm.valid) {
       this.save();
     }

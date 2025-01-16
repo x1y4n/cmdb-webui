@@ -39,10 +39,10 @@ export class MaintaingroupMainComponent implements OnInit {
   };
   filterList: Array<any> = [
     {
-      prop: "appSystemIDList",
+      prop: "appSystemList",
       name: "所属应用系统",
       type: "select",
-      url: "moduleAttributes/getAttributesReference.do?attributesID=3152",
+      url: "maintainGroup/getAllAppSystemBykey.do?keyword=",
       dic: [],
       props: { value: "ID", label: "Name" },
       nzMode: "multiple",
@@ -103,7 +103,7 @@ export class MaintaingroupMainComponent implements OnInit {
       prop: "groupName",
       name: "维护组名称",
       nzShowSort: true,
-      width: "280px",
+      width: "300px",
       nzLeft: "0",
     },
     {
@@ -111,7 +111,7 @@ export class MaintaingroupMainComponent implements OnInit {
       name: "所属应用系统",
       nzShowSort: true,
       width: "150px",
-      nzLeft: "280px",
+      nzLeft: "300px",
     },
     {
       prop: "groupManagerTrueName",
@@ -119,7 +119,12 @@ export class MaintaingroupMainComponent implements OnInit {
       width: "150px",
     },
     { prop: "maintainGroupMemberNames", name: "备岗维护人员", width: "150px" },
-    { prop: "appSystemLevel", name: "系统级别", width: "150px" },
+    {
+      prop: "appSystemLevel",
+      name: "系统级别",
+      width: "150px",
+      nzShowSort: true,
+    },
     {
       prop: "appSystemState",
       name: "系统状态",
@@ -129,6 +134,15 @@ export class MaintaingroupMainComponent implements OnInit {
     { prop: "reviewUserNames", name: "其他授权人员" },
     { prop: "organizationName", name: "所属行政组", nzShowSort: true },
     { prop: "lastModifyTime", name: "更新时间", nzShowSort: true },
+    {
+      prop: "lastModifyUser",
+      name: "更新人",
+    },
+    {
+      prop: "createTime",
+      name: "创建时间",
+      nzShowSort: true,
+    },
     {
       prop: "maintainState",
       name: "维护组状态",
@@ -190,7 +204,8 @@ export class MaintaingroupMainComponent implements OnInit {
   }
 
   // 下线
-  offlineMaintainGroup(row: any) {
+  offlineMaintainGroup(e: any, row: any) {
+    e.stopPropagation();
     this.CmdbService.getDataByFullUrl(
       `maintainGroup/offlineMaintainGroup.do?maintainGroupID=${row.maintainGroupID}`
     ).subscribe(({ code, data, message }) => {
@@ -207,33 +222,42 @@ export class MaintaingroupMainComponent implements OnInit {
       keyword: this.filter.keyword,
     };
   }
-  addMaintenance(id: any) {
-    this.router.navigate(["/main/maintaingroup-main-add"], {
-      queryParams: { maintainGroupID: id || -1 },
-    });
+  addMaintenance(
+    e: any,
+    row: { [x: string]: null; maintainGroupID: any },
+    type: any
+  ) {
+    e.stopPropagation();
+    //0 新增 1编辑 2查看
+    if (type === 2) {
+      if (row["groupDescription"]) {
+        this.CmdbService.getDataByFullUrl(
+          `maintainGroup/updateGroupDescription.do?maintainGroupID=${row.maintainGroupID}`
+        ).subscribe((data) => {
+          row["groupDescription"] = null;
+
+          window.open(
+            `#/main/maintaingroup-main-add/${row.maintainGroupID || -1}/${type}`
+          );
+        });
+      } else {
+        window.open(
+          `#/main/maintaingroup-main-add/${row.maintainGroupID || -1}/${type}`
+        );
+      }
+    } else {
+      this.router.navigate([
+        "/main/maintaingroup-main-add",
+        row.maintainGroupID || -1,
+        type,
+      ]);
+    }
   }
   // 查看资源
-  viewResources(row: { [x: string]: any }) {
-    if (row["groupDescription"]) {
-      this.CmdbService.getDataByFullUrl(
-        `maintainGroup/updateGroupDescription.do?maintainGroupID=${row.maintainGroupID}`
-      ).subscribe((data) => {
-        row["groupDescription"] = null;
-        window.open(
-          `#/main/hostserver-main?maintainGroupID=${row["maintainGroupID"]}`,
-          "_blank"
-        );
-      });
-    } else {
-      window.open(
-        `#/main/hostserver-main?maintainGroupID=${row["maintainGroupID"]}`,
-        "_blank"
-      );
-    }
+  viewResources(e: any, row: { [x: string]: any }) {
+    e.stopPropagation();
 
-    // this.router.navigate(["/main/hostserver-main"], {
-    //   queryParams: { maintainGroupID: row["maintainGroupID"] },
-    // });
+    window.open(`#/main/hostserver-main/${row["maintainGroupID"]}`, "_blank");
   }
   sort(sort: { key: string; value: string }): void {
     console.log(sort);
@@ -260,10 +284,17 @@ export class MaintaingroupMainComponent implements OnInit {
       pageSize: this.pageSize,
       selective: {
         ...this.filter,
+        appSystemIDList: this.filter.appSystemList
+          ? this.filter.appSystemList.map((res: { ID: any }) => res.ID)
+          : [],
+        labelList: this.filter.appSystemList
+          ? this.filter.appSystemList.map((res: { Name: any }) => res.Name)
+          : [],
         sortValue: this.sortValue,
         sortName: this.sortName,
       },
     };
+    console.log(params);
     this.CmdbService.postDataByFullUrl(
       url,
       params,

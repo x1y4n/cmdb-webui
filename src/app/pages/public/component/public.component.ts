@@ -1317,9 +1317,7 @@ export class PublicComponent implements OnInit {
       modal["维护组管理员"].indexOf(trueName) !== -1 ||
       modal["维护组成员"].indexOf(trueName) !== -1
     ) {
-      this.router.navigate(["/main/hostserver-main"], {
-        queryParams: { maintainGroupID: modal["MaintainGroupID"] },
-      });
+      this.router.navigate(["/main/hostserver-main", modal["MaintainGroupID"]]);
     } else {
       toastr["warning"](
         "您当前没有该维护组的权限，请联系维护组管理员授权~",
