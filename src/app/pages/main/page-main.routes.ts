@@ -81,12 +81,12 @@ export const pageMainRoutes: Route[] = [
         loadChildren: "../public/public.module#PublicModule",
       },
       {
-        path: "hostserver-main",
+        path: "hostserver-main/:id",
         loadChildren:
           "./hostservermain/hostserver-main.module#HostserverMainModule",
       },
       {
-        path: "sync-topo",
+        path: "sync-topo/:id",
         loadChildren:
           "./hostservermain/hostserver-main.module#HostserverMainModule",
       },
@@ -100,7 +100,7 @@ export const pageMainRoutes: Route[] = [
           "./maintaingroup/maintaingroup-main.module#MaintaingroupMainModule",
       },
       {
-        path: "maintaingroup-main-add",
+        path: "maintaingroup-main-add/:id/:type",
         loadChildren:
           "./maintaingroup/maintaingroup-main-add.module#MaintaingroupMainAddModule",
       },

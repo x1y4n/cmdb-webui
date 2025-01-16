@@ -1,18 +1,50 @@
-<div class="page-content-wrapper" style="margin-top: 30px">
+<div
+  class="page-content-wrapper maintaingroup-main-add"
+  style="margin-top: 30px"
+>
   <div
     class="module-main p-height"
     [style.height.px]="pageHeight + 27"
     style="margin-left: 235px"
   >
     <form nz-form [formGroup]="validateForm">
-      <div>
+      <div style="display: flex; justify-content: space-between">
         <div class="title">基本信息</div>
+        <div>
+          <nz-form-item>
+            <nz-form-label style="width: 120px" nzFor="isDefault">
+              设为默认维护组
+            </nz-form-label>
+            <nz-form-control style="width: 50px">
+              <nz-switch
+                formControlName="isDefault"
+                nzCheckedChildren="是"
+                nzUnCheckedChildren="否"
+              ></nz-switch>
+              <!-- <nz-radio-group
+                id="isDefault"
+                formControlName="isDefault"
+                style="width: 100%"
+              >
+                <label nz-radio [nzValue]="1">是</label>
+                <label nz-radio [nzValue]="0">否</label>
+              </nz-radio-group> -->
+              <nz-form-explain
+                *ngIf="
+                  validateForm.get('isDefault').dirty &&
+                  validateForm.get('isDefault').errors
+                "
+                >请选择是否设为默认维护组
+              </nz-form-explain>
+            </nz-form-control>
+          </nz-form-item>
+        </div>
       </div>
       <div class="form-content">
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzRequired nzFor="groupName">
             维护组名称
-            <nz-tooltip
+            <!-- <nz-tooltip
               [nzTitle]="'行政组-系统名称方式命名'"
               [nzPlacement]="'topLeft'"
             >
@@ -21,9 +53,9 @@
                 nz-tooltip
                 class="anticon anticon-question-circle-o"
               ></i>
-            </nz-tooltip>
+            </nz-tooltip> -->
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <input
               id="groupName"
               type="text"
@@ -31,48 +63,73 @@
               formControlName="groupName"
               placeholder="请输入维护组名称"
             />
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('groupName').dirty &&
+                validateForm.get('groupName').errors
+              "
+              >请输入维护组名称</nz-form-explain
+            >
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzRequired nzFor="systemCode">
             业务简称
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <input
               id="systemCode"
               type="text"
               nz-input
               formControlName="systemCode"
               placeholder="请输入业务简称"
+              [disabled]="userName !== 'cmdbadmin' && type == 1"
+              [ngClass]="{ iptDisabled: userName !== 'cmdbadmin' && type == 1 }"
             />
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('systemCode').dirty &&
+                validateForm.get('systemCode').errors
+              "
+              >请输入业务简称
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzRequired nzFor="organizationName">
             所属行政组
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <input
               disabled
+              class="iptDisabled"
               id="organizationName"
               type="text"
               nz-input
               formControlName="organizationName"
               placeholder="根据主岗人员自动获取"
             />
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('organizationName').dirty &&
+                validateForm.get('organizationName').errors
+              "
+              >根据主岗人员自动获取
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="maintainState" nzRequired
             >维护组状态</nz-form-label
           >
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
               id="maintainState"
               formControlName="maintainState"
               nzPlaceHolder="请选择维护组状态"
+              [nzDisabled]="userName !== 'cmdbadmin' && type == 1"
             >
               <nz-option
                 *ngFor="let item of options['维护组状态']['dic']"
@@ -80,13 +137,20 @@
                 [nzLabel]="item"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('maintainState').dirty &&
+                validateForm.get('maintainState').errors
+              "
+              >请选择维护组状态
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
-        <nz-form-item>
+        <!-- <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="isDefault" nzRequired>
             是否设为默认维护组
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-radio-group
               id="isDefault"
               formControlName="isDefault"
@@ -95,13 +159,20 @@
               <label nz-radio [nzValue]="1">是</label>
               <label nz-radio [nzValue]="0">否</label>
             </nz-radio-group>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('isDefault').dirty &&
+                validateForm.get('isDefault').errors
+              "
+              >请选择是否设为默认维护组
+            </nz-form-explain>
           </nz-form-control>
-        </nz-form-item>
+        </nz-form-item> -->
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="reviewer">
             自定义授权人员
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -116,6 +187,13 @@
                 [nzLabel]="item[options['人员']['props']['label']]"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('reviewer').dirty &&
+                validateForm.get('reviewer').errors
+              "
+              >请选择自定义授权人员
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
       </div>
@@ -128,26 +206,31 @@
               选择所属应用系统将从统一架构获取以下相关信息
             </span>
           </div>
-          <div *ngIf="validateForm.value.appSystem">
+          <div *ngIf="validateForm.get('appSystem').value">
             <span style="font-size: 12px; color: #999; margin-right: 16px"
               >更新时间: {{ ModifyTime | date : "yyyy-MM-dd HH:mm:ss" }}</span
             >
             <button
+              *ngIf="type != 2"
+              [disabled]="
+                !validateForm.get('appSystem').value ||
+                !validateForm.get('groupManagerRole').value
+              "
               nz-button
               nzType="primary"
-              (click)="getSystemInformation(validateForm.value.appSystem)"
+              (click)="getSystemInformation()"
             >
               立即更新
             </button>
           </div>
         </div>
       </div>
-      <div class="form-content" *ngIf="!validateForm.value.appSystem">
+      <div class="form-content" *ngIf="!validateForm.get('appSystem').value">
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="appSystem">
             所属应用系统
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -163,13 +246,20 @@
                 [nzLabel]="item[options['所属应用系统']['props']['label']]"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('appSystem').dirty &&
+                validateForm.get('appSystem').errors
+              "
+              >请选择所属应用系统
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="appSystemLevel">
             级别
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -183,13 +273,20 @@
                 [nzLabel]="item"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('appSystemLevel').dirty &&
+                validateForm.get('appSystemLevel').errors
+              "
+              >请选择级别
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="appSystemState">
             系统状态
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -203,13 +300,20 @@
                 [nzLabel]="item"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('appSystemState').dirty &&
+                validateForm.get('appSystemState').errors
+              "
+              >请选择系统状态
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="groupManagerIDs" nzRequired>
             主岗维护人员
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -225,19 +329,27 @@
                 [nzLabel]="item[options['主岗']['props']['label']]"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('groupManagerIDs').dirty &&
+                validateForm.get('groupManagerIDs').errors
+              "
+              >请选择主岗维护人员
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="groupManagerRole">
             主岗维护人员对应角色
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
               id="groupManagerRole"
               formControlName="groupManagerRole"
               nzPlaceHolder="请选择主岗维护人员对应角色"
+              [nzDisabled]="userName !== 'cmdbadmin' && type == 1"
             >
               <nz-option
                 *ngFor="let item of options['角色']['dic']"
@@ -245,13 +357,20 @@
                 [nzLabel]="item"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('groupManagerRole').dirty &&
+                validateForm.get('groupManagerRole').errors
+              "
+              >请选择主岗维护人员对应角色
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="groupMemberIDs">
             备岗维护人员
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -266,28 +385,42 @@
                 [nzLabel]="item[options['人员']['props']['label']]"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('groupMemberIDs').dirty &&
+                validateForm.get('groupMemberIDs').errors
+              "
+              >请选择备岗维护人员
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="isFormalEnv">
             是否正式环境
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-radio-group
               id="isFormalEnv"
               formControlName="isFormalEnv"
               style="width: 100%"
             >
-              <label nz-radio [nzValue]="1">是</label>
-              <label nz-radio [nzValue]="0">否</label>
+              <label nz-radio [nzValue]="1" [nzDisabled]="type == 2">是</label>
+              <label nz-radio [nzValue]="0" [nzDisabled]="type == 2">否</label>
             </nz-radio-group>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('isFormalEnv').dirty &&
+                validateForm.get('isFormalEnv').errors
+              "
+              >请选择是否正式环境
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="competencyCenter">
             所属能力中心
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -302,16 +435,23 @@
                 [nzLabel]="item"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('competencyCenter').dirty &&
+                validateForm.get('competencyCenter').errors
+              "
+              >请选择所属能力中心
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
       </div>
       <!-- 已选所属应用系统 -->
-      <div class="form-content" *ngIf="validateForm.value.appSystem">
+      <div class="form-content" *ngIf="validateForm.get('appSystem').value">
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="appSystem">
             所属应用系统
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -327,14 +467,21 @@
                 [nzLabel]="item[options['所属应用系统']['props']['label']]"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('appSystem').dirty &&
+                validateForm.get('appSystem').errors
+              "
+              >请选择所属应用系统
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="appSystemLevel" nzRequired>
             级别
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
-            {{ validateForm.value.appSystemLevel }}
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
+            {{ validateForm.value.appSystemLevel || "--" }}
             <img
               *ngIf="validateForm.value.appSystemLevel === '金牌'"
               src="./images/金牌.svg"
@@ -355,35 +502,54 @@
               src="./images/重保.svg"
               alt=""
             />
+            <div class="has-error">
+              <nz-form-explain
+                *ngIf="
+                  validateForm.get('appSystemLevel').dirty &&
+                  validateForm.get('appSystemLevel').errors
+                "
+                >请选择级别
+              </nz-form-explain>
+            </div>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="appSystemState" nzRequired>
             系统状态
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <span
               [ngStyle]="{
                 color:
                   validateForm.value.appSystemState === '使用中' ? 'green' : ''
               }"
             >
-              {{ validateForm.value.appSystemState }}</span
+              {{ validateForm.value.appSystemState || "--" }}</span
             >
+            <div class="has-error">
+              <nz-form-explain
+                *ngIf="
+                  validateForm.get('appSystemState').dirty &&
+                  validateForm.get('appSystemState').errors
+                "
+                >请选择系统状态
+              </nz-form-explain>
+            </div>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item style="grid-column-start: span 3">
-          <nz-form-label [nzSpan]="3" nzFor="groupManagerRole" nzRequired>
+          <nz-form-label [nzSpan]="3" nzFor="groupManagerRole">
             主岗维护人员对应角色
           </nz-form-label>
-          <nz-form-control [nzSpan]="5">
+          <nz-form-control [nzSpan]="5" nzHasFeedback>
             <nz-select
               nzAllowClear
               nzShowSearch
               id="groupManagerRole"
               formControlName="groupManagerRole"
               nzPlaceHolder="请选择主岗维护人员对应角色"
-              (ngModelChange)="getSystemInformation($event)"
+              (ngModelChange)="getSystemInformation()"
+              [nzDisabled]="userName !== 'cmdbadmin' && type == 1"
             >
               <nz-option
                 *ngFor="let item of options['角色']['dic']"
@@ -391,19 +557,36 @@
                 [nzLabel]="item"
               ></nz-option>
             </nz-select>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('groupManagerRole').dirty &&
+                validateForm.get('groupManagerRole').errors
+              "
+              >请选择主岗维护人员对应角色
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item style="grid-column-start: span 3">
           <nz-form-label [nzSpan]="3" nzFor="groupManagerPerson" nzRequired>
             主岗维护人员
           </nz-form-label>
-          <nz-form-control [nzSpan]="21">
+          <nz-form-control [nzSpan]="21" nzHasFeedback>
+            <div *ngIf="!validateForm.value.groupManagerPerson.length">--</div>
             <nz-tag
               [nzColor]="'blue'"
               *ngFor="let i of validateForm.value.groupManagerPerson"
             >
               {{ i.username }} ||{{ i.loginname }}
             </nz-tag>
+            <div class="has-error">
+              <nz-form-explain
+                *ngIf="
+                  validateForm.get('groupManagerPerson').dirty &&
+                  validateForm.get('groupManagerPerson').errors
+                "
+                >请选择主岗维护人员
+              </nz-form-explain>
+            </div>
           </nz-form-control>
         </nz-form-item>
 
@@ -411,41 +594,65 @@
           <nz-form-label [nzSpan]="3" nzFor="maintainGroupMember">
             备岗维护人员
           </nz-form-label>
-          <nz-form-control [nzSpan]="21">
+          <nz-form-control [nzSpan]="21" nzHasFeedback>
+            <div *ngIf="!validateForm.value.maintainGroupMember.length">--</div>
             <nz-tag
               [nzColor]="'blue'"
               *ngFor="let i of validateForm.value.maintainGroupMember"
             >
               {{ i.username }} ||{{ i.loginname }}
             </nz-tag>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('maintainGroupMember').dirty &&
+                validateForm.get('maintainGroupMember').errors
+              "
+              >请选择备岗维护人员
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="isFormalEnv" nzRequired>
             是否正式环境
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
             <nz-radio-group
               id="isFormalEnv"
               formControlName="isFormalEnv"
               style="width: 100%"
               disabled
             >
-              <label nz-radio [nzValue]="1">是</label>
-              <label nz-radio [nzValue]="0">否</label>
+              <label nz-radio [nzValue]="1" [nzDisabled]="type == 2">是</label>
+              <label nz-radio [nzValue]="0" [nzDisabled]="type == 2">否</label>
             </nz-radio-group>
+            <nz-form-explain
+              *ngIf="
+                validateForm.get('isFormalEnv').dirty &&
+                validateForm.get('isFormalEnv').errors
+              "
+              >请选择是否正式环境
+            </nz-form-explain>
           </nz-form-control>
         </nz-form-item>
         <nz-form-item>
-          <nz-form-label [nzSpan]="9" nzFor="competencyCenter" nzRequired>
+          <nz-form-label [nzSpan]="9" nzFor="competencyCenter">
             所属能力中心
           </nz-form-label>
-          <nz-form-control [nzSpan]="15">
-            {{ validateForm.value.competencyCenter }}
+          <nz-form-control [nzSpan]="15" nzHasFeedback>
+            {{ validateForm.value.competencyCenter || "--" }}
+            <div class="has-error">
+              <nz-form-explain
+                *ngIf="
+                  validateForm.get('competencyCenter').dirty &&
+                  validateForm.get('competencyCenter').errors
+                "
+                >请选择所属能力中心
+              </nz-form-explain>
+            </div>
           </nz-form-control>
         </nz-form-item>
       </div>
-      <nz-form-item>
+      <nz-form-item *ngIf="type != 2">
         <nz-form-control [nzSpan]="12" [nzOffset]="2">
           <button nz-button nzType="default" (click)="close()">取消</button>
           <button nz-button nzType="primary" (click)="submitForm()">

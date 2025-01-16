@@ -72,7 +72,9 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   //   userName: String = this.CmdbService.getUserName();
 
   ngOnInit() {
-    this.maintainGroupID = +localStorage.getItem("maintainGroupID");
+    let routeParams = this.route.snapshot.params;
+    // this.maintainGroupID = +localStorage.getItem("maintainGroupID");
+    this.maintainGroupID = +routeParams.id;
     this.validateForm = this.fb.group({
       version: [null, [Validators.required]],
       level: ["4", [Validators.required]],
@@ -82,12 +84,12 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   ngOnChanges(changes: SimpleChanges) {
     this.route.queryParams.subscribe((item: any) => {
       let url = this.route.snapshot["_routerState"].url;
-      if (url === "/main/sync-topo") {
+      if (url.indexOf("/main/sync-topo") !== -1) {
         this.isVisible = true;
-      }
-      if (this.maintainGroupID !== 0) {
-        this.isArchSync5Level();
-        this.getArchVersionList();
+        if (this.maintainGroupID !== 0) {
+          this.isArchSync5Level();
+          this.getArchVersionList();
+        }
       }
     });
   }
@@ -105,9 +107,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
       "application/json"
     ).subscribe((data) => {
       if (data.code == "000000") {
-        this.router.navigate(["/main/hostserver-main"], {
-          queryParams: { maintainGroupID: this.maintainGroupID },
-        });
+        this.router.navigate(["/main/hostserver-main", this.maintainGroupID]);
       } else {
         toastr["error"](data.message);
       }
@@ -361,9 +361,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
     this.save();
   }
   goBack() {
-    this.router.navigate(["/main/hostserver-main"], {
-      queryParams: { maintainGroupID: this.maintainGroupID },
-    });
+    this.router.navigate(["/main/hostserver-main", this.maintainGroupID]);
   }
   handleCancel(): void {
     if (this.resultStatus !== "warning") {

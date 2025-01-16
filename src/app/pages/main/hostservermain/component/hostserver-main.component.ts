@@ -109,16 +109,23 @@ export class HostserverMainComponent implements OnInit {
       });
     let that = this;
     // 初次进入调用两次问题接口不能及时响应
-    that.route.queryParams.subscribe((item: any) => {
-      let url = that.route.snapshot["_routerState"].url;
-      if (url === "/main/sync-topo") {
-        let id = localStorage.getItem("maintainGroupID");
-        that.getMaintainGroupByUser(+id);
+
+    let routeParams = this.route.snapshot.params;
+    let url = that.route.snapshot["_routerState"].url;
+    if (url === "/main/sync-topo") {
+      let id = localStorage.getItem("maintainGroupID");
+      that.getMaintainGroupByUser(+id);
+    } else {
+      // that.getMaintainGroupByUser(32);
+      if (+routeParams.id !== -1) {
+        that.getMaintainGroupByUser(+routeParams.id);
       } else {
-        // that.getMaintainGroupByUser(32);
-        that.getMaintainGroupByUser(+item.maintainGroupID);
+        that.getMaintainGroupByUser(null);
       }
-    });
+    }
+    // that.route.queryParams.subscribe((item: any) => {
+
+    // });
     // 获取模块或组件的type列表
     that.getTypeList("cluster");
     that.getTypeList("component");
@@ -178,8 +185,8 @@ export class HostserverMainComponent implements OnInit {
   }
   // 打开同步页面
   openSyncTopo() {
-    localStorage.setItem("maintainGroupID", this.maintainGroupID + "");
-    window.open(`#/main/sync-topo`, "_blank");
+    // localStorage.setItem("maintainGroupID", this.maintainGroupID + "");
+    window.open(`#/main/sync-topo/${this.maintainGroupID}`, "_blank");
   }
   // 获取同步按钮是否显示
   getArchSyncSeeting() {
