@@ -1,0 +1,86 @@
+<div class="page-content-wrapper" style="margin-top: 30px">
+  <div
+    class="module-main p-height"
+    [style.height.px]="pageHeight + 27"
+    style="margin-left: 235px; overflow: hidden; position: relative"
+  >
+    <div class="cmdb-main">
+      <header>
+        <div *ngFor="let item of filterList">
+          <label>
+            <i
+              class="anticon anticon-question-circle-o"
+              [title]="item.pleaceHolder"
+            ></i>
+            {{ item.name }}：
+          </label>
+          <nz-input-group [nzSuffix]="suffixTemplate">
+            <input
+              type="text"
+              nz-input
+              [placeholder]="item.labelpleaceHolder"
+              [(ngModel)]="filter[item.prop]"
+              (keyup.enter)="searchData(true)"
+            />
+          </nz-input-group>
+          <ng-template #suffixTemplate>
+            <i
+              class="anticon anticon-close"
+              *ngIf="filter[item.prop] !== ''"
+              (click)="clearKeyword(item.prop)"
+            ></i>
+            <i class="anticon anticon-search" (click)="searchData(true)"></i>
+          </ng-template>
+        </div>
+
+        <div class="btn-con">
+          <button
+            nz-button
+            nzType="primary"
+            style="margin-right: 8px"
+            (click)="searchData(true)"
+          >
+            查询
+          </button>
+          <button nz-button nzType="default" (click)="resetFilter()">
+            重置
+          </button>
+        </div>
+      </header>
+      <nz-table
+        #ajaxTable
+        nzShowSizeChanger
+        [nzFrontPagination]="false"
+        [nzData]="dataList"
+        [nzLoading]="loading"
+        [nzTotal]="total"
+        [(nzPageIndex)]="pageIndex"
+        [(nzPageSize)]="pageSize"
+        (nzPageIndexChange)="searchData()"
+        (nzPageSizeChange)="searchData(true)"
+        [nzScroll]="{ y: pageHeight - 175 + 'px' }"
+      >
+        <!--  -->
+        <thead (nzSortChange)="sort($event)" nzSingleSort>
+          <tr>
+            <th
+              [nzShowSort]="data.nzShowSort"
+              [nzSortKey]="data.prop"
+              *ngFor="let data of columnList"
+              style="width: 25%"
+            >
+              {{ data.name }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of ajaxTable.data">
+            <td *ngFor="let column of columnList" style="width: 25%">
+              {{ data[column.prop] || "--" }}
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+</div>

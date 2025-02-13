@@ -118,6 +118,10 @@ export const pageMainRoutes: Route[] = [
         loadChildren:
           "./operationalaudit/operational-audit.module#OperationalAuditModule",
       },
+      {
+        path: "database",
+        loadChildren: "./database/database.module#DatabaseModule",
+      },
     ],
   },
 ];
