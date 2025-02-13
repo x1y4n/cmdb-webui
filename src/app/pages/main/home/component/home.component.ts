@@ -90,6 +90,9 @@ export class HomeComponent implements OnInit, AfterViewInit {
       };
     }, 10);
   }
+  toDatabase() {
+    this.router.navigate(["/main/database"]);
+  }
   // 全局搜索查询
   search() {
     let temp = this.keywords.replace(/^\s+|\s+$/gm, "");

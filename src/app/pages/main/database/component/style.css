@@ -1,0 +1,135 @@
+.module-main {
+  padding: 0px;
+  margin-right: 0px;
+}
+.cmdb-main {
+  height: 100%;
+  overflow-y: scroll;
+  padding-right: 12px;
+  overflow-x: hidden;
+  padding: 16px;
+  padding-bottom: 8px;
+  background: #fff;
+}
+.cmdb-main thead tr th {
+  background: #f0f3f5;
+  border: 1px solid #e8e8e8;
+  font-size: 12px !important;
+}
+/deep/ .ant-table-fixed-header .ant-table-scroll .ant-table-header {
+  overflow: scroll !important;
+  padding-bottom: 9px;
+  margin-bottom: -25px;
+}
+/deep/ .ant-table-td-left-sticky,
+.ant-table-td-right-sticky {
+  background-color: #fff;
+}
+th,
+td {
+  padding: 0px !important;
+  /* line-height: 38px; */
+  height: 38px;
+  font-size: 14px;
+  text-align: center !important;
+  border-bottom: 1px solid #e8e8e8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ellipsis {
+  /* display: inline-block;
+  max-width: 100%; */
+  /* max-width: 100%; */
+
+  /* overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; */
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+/* {
+  min-width: 50px;
+  max-width: 110px;
+  text-align: center;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+} */
+header {
+  /* display: grid; */
+  /* grid-template-columns: repeat(4, 1fr); */
+  /* column-gap: 16px; */
+  background-color: #f0f3f5;
+  padding: 16px 0;
+  border-radius: 4px;
+  display: flex;
+  margin-bottom: 16px;
+}
+header > div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin-left: 16px;
+}
+header > div > label {
+  flex: 1;
+  min-width: 150px;
+  text-align: right;
+  margin: 0;
+}
+header > div > .ant-select {
+  width: 100%;
+}
+.btn-con {
+  max-width: 150px;
+  min-width: 150px;
+  flex: auto !important;
+}
+.detailHeader {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 16px;
+}
+.detailContent {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 16px;
+  margin-top: 8px;
+}
+.detailContent > div {
+  background-color: #f0f3f5;
+  max-height: 500px;
+  overflow: auto;
+  position: relative;
+}
+.detailContent > div > p {
+  text-align: center;
+  margin: 8px 0;
+  position: sticky;
+  top: 8px;
+}
+.divide-resources {
+}
+.divide-resources > span {
+  padding: 4px;
+  padding-right: 10px;
+  background: rgba(145, 213, 255, 1);
+  border-top-right-radius: 35px !important;
+  border-bottom-right-radius: 35px !important;
+  color: #fff;
+}
+.divide-resources > div {
+  margin: 8px 0;
+  padding-left: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 8px;
+  row-gap: 8px;
+}
