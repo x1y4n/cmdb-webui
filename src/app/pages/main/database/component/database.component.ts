@@ -58,7 +58,7 @@ export class DatabaseComponent implements OnInit, AfterViewInit {
     extip: "",
   };
   columnList: Array<any> = [
-    { prop: "fileName", name: "网络设备名称", nzShowSort: true },
+    { prop: "natName", name: "名称", nzShowSort: true },
     { prop: "mappedip", name: "海通实际IP" },
     { prop: "extip", name: "海通对国君映射IP" },
     { prop: "type", name: "类型" },
