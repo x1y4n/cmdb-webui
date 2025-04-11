@@ -168,11 +168,9 @@ export class MaintaingroupMainAddComponent implements OnInit {
           reviewer: data.reviewUserID
             ? data.reviewUserID.split(",").map((res: string | number) => +res)
             : [],
-          appSystem: data.appSystemID
-            ? { ID: data.appSystemID, Name: data.label }
-            : null,
-          appSystemID: data.appSystemID,
-          label: data.label,
+          appSystem: data.appSystemID,
+          // appSystemID: data.appSystemID,
+          // label: data.label,
           appSystemLevel: data.appSystemLevel,
           appSystemState: data.appSystemState,
           groupMemberIDs: data.maintainGroupMember
@@ -285,7 +283,7 @@ export class MaintaingroupMainAddComponent implements OnInit {
         return;
       }
       this.CmdbService.getDataByFullUrl(
-        `maintainGroup/getArchSystemInfoByAppSystemId.do?appSystemId=${appSystem.ID}&groupManagerRole=${groupManagerRole}`
+        `maintainGroup/getArchSystemInfoByAppSystemId.do?appSystemId=${appSystem}&groupManagerRole=${groupManagerRole}`
       ).subscribe(({ code, data }) => {
         if (code === "000000") {
           this.ModifyTime = new Date();
@@ -338,11 +336,15 @@ export class MaintaingroupMainAddComponent implements OnInit {
     let params = JSON.parse(JSON.stringify(this.validateForm.value));
     let appSystem = this.validateForm.get("appSystem").value;
     let isDefault = this.validateForm.get("isDefault").value;
-
+    // find 找到系统最新名称
+    let sysColumn = this.options["所属应用系统"];
+    let system = appSystem
+      ? sysColumn.dic.find((res: any) => res.ID == appSystem)
+      : null;
     params = {
       ...params,
-      appSystemID: appSystem ? appSystem.ID : null,
-      label: appSystem ? appSystem.Name : null,
+      appSystemID: system ? system.ID : null,
+      label: system ? system.Name : null,
       groupManagerIDs: params.groupManagerIDs
         ? params.groupManagerIDs.join()
         : null,
