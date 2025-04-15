@@ -231,6 +231,8 @@
             所属应用系统
           </nz-form-label>
           <nz-form-control [nzSpan]="15" nzHasFeedback>
+
+            <!-- [compareWith]="compareFn" -->
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -238,11 +240,10 @@
               formControlName="appSystem"
               nzPlaceHolder="请选择所属应用系统"
               (ngModelChange)="changeAppSystem($event)"
-              [compareWith]="compareFn"
             >
               <nz-option
                 *ngFor="let item of options['所属应用系统']['dic']"
-                [nzValue]="item"
+                [nzValue]="item[options['所属应用系统']['props']['value']]"
                 [nzLabel]="item[options['所属应用系统']['props']['label']]"
               ></nz-option>
             </nz-select>
@@ -452,6 +453,7 @@
             所属应用系统
           </nz-form-label>
           <nz-form-control [nzSpan]="15" nzHasFeedback>
+            <!-- [compareWith]="compareFn" -->
             <nz-select
               nzAllowClear
               nzShowSearch
@@ -459,11 +461,10 @@
               formControlName="appSystem"
               nzPlaceHolder="请选择所属应用系统"
               (ngModelChange)="changeAppSystem($event)"
-              [compareWith]="compareFn"
             >
               <nz-option
                 *ngFor="let item of options['所属应用系统']['dic']"
-                [nzValue]="item"
+                [nzValue]="item[options['所属应用系统']['props']['value']]"
                 [nzLabel]="item[options['所属应用系统']['props']['label']]"
               ></nz-option>
             </nz-select>
