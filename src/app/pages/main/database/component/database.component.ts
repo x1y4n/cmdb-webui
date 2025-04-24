@@ -39,14 +39,14 @@ export class DatabaseComponent implements OnInit, AfterViewInit {
     },
     {
       prop: "mappedip",
-      name: "海通实际IP",
+      name: "北区实际IP",
       labelpleaceHolder: "多IP请用英文逗号分隔",
       // pleaceHolder: '多IP请用英文逗号分隔，若搜索IP范围："172.192.80.112-177"',
       pleaceHolder: "多IP请用英文逗号分隔",
     },
     {
       prop: "extip",
-      name: "海通对国君映射IP",
+      name: "北区对南区映射IP",
       labelpleaceHolder: "多IP请用英文逗号分隔",
       // pleaceHolder: '多IP请用英文逗号分隔，若搜索IP范围："10.48.0.8-16"',
       pleaceHolder: "多IP请用英文逗号分隔",
@@ -59,8 +59,8 @@ export class DatabaseComponent implements OnInit, AfterViewInit {
   };
   columnList: Array<any> = [
     { prop: "natName", name: "名称", nzShowSort: true },
-    { prop: "mappedip", name: "海通实际IP" },
-    { prop: "extip", name: "海通对国君映射IP" },
+    { prop: "mappedip", name: "北区实际IP" },
+    { prop: "extip", name: "北区对南区映射IP" },
     { prop: "type", name: "类型" },
   ];
   pageIndex = 1;
