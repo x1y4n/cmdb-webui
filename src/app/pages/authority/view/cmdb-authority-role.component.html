@@ -13,13 +13,50 @@
             <li [ngClass]="{'active':show==4}">
                 <a href="#" data-toggle="tab" [ngClass]="{'active':show==4}" (click)=showOrNot(4)> 关系组授权 </a>
             </li>
+            <li [ngClass]="{'active':show==5}">
+                <a href="#" data-toggle="tab" [ngClass]="{'active':show==5}" (click)=showOrNot(5)> 模型授权 </a>
+            </li>
         </ul>
     </div>
-    <div>
+    <div *ngIf="show!=5">
         <button type="button" (click)="btnFun1()" data-toggle="modal" class="pass-btn" style="margin-left:10px;margin-top:15px;margin-bottom:10px">
             {{btn1}}</button>
 
         <cmdb-authority-table [doShow]='doShow' [thData]='thData' [tableData]='tableData' (removeRowData)='getRemoveRow($event)'></cmdb-authority-table>
+    </div>
+    <div *ngIf="show==5">
+    
+        <div style="display: flex;justify-content: space-between;">
+            <div>
+                <nz-input-group [nzSuffix]="suffixIcon" (keyup.enter)="getTree()" >
+                    <input type="text" nz-input placeholder="请输入模型名称" [(ngModel)]="searchValue">
+                  </nz-input-group>
+                  <ng-template #suffixIcon>
+                    <i class="anticon anticon-search"></i>
+                  </ng-template>
+            </div>
+            <button nz-button nzType="primary" (click)="saveTree(tplTitle, tplContent)">确认授权</button>
+        </div>
+        <!-- [nzSearchValue]="searchValue" -->
+        <nz-tree
+             #nzTree
+            [(ngModel)]="nodes"
+            [nzCheckable]="true"
+            [nzMultiple]="true"
+            [nzDefaultCheckedKeys]="checkedKeys"
+            [nzDefaultExpandAll]="expandDefault"
+        >
+        <!-- <ng-template #nzTreeTemplate let-node>
+            
+            {{node.title }}{{node.isChecked}}
+          </ng-template> -->
+      </nz-tree>
+      <nz-modal [(nzVisible)]="isVisible" [nzTitle]="modalTitle" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()" [nzOkLoading]="isOkLoading">
+        <ng-template #modalTitle><i style="color: #FAAD14;" class="anticon anticon-exclamation-circle"></i> 授权模型</ng-template>
+       <div style="max-height: 400px; overflow-y: auto;">
+         <div  *ngFor="let module of checkList;">{{module.path}} </div>
+       </div>
+      </nz-modal>
     </div>
 </div>
 

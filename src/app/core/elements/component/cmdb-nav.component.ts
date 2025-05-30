@@ -172,6 +172,11 @@ export class CmdbNavComponent implements OnInit, AfterViewInit {
             name: "机柜管理",
             link: "cabinet-manage",
             show: true,
+          },    
+          {
+            name: "数据维护",
+            link: "data-maintenance",
+            show: true 
           },
         ];
         this.CmdbService.setMenu(this.tabs);
