@@ -1,9 +1,10 @@
-import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit, OnDestroy, OnChanges, Input, EventEmitter, Output ,ViewChild,TemplateRef} from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 import { Observable } from 'rxjs/Observable';
 import { CmdbService } from '../../../core/service/cmdb-service.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
+import { NzFormatEmitEvent, NzTreeNode,NzTreeComponent ,NzModalService} from 'ng-zorro-antd';
 declare let config: any;
 declare var toastr: any;
 declare var $: any
@@ -93,7 +94,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
 
     userName: string = '';
 
-    constructor(private CmdbService: CmdbService) { }
+    constructor(private CmdbService: CmdbService,private modalService: NzModalService) { }
 
     ngOnInit() {
         // 页面监听
@@ -140,7 +141,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
             this.tableData = this.attrData
         } else {
             this.tableData = this.relaData
-        }
+        } 
         this.showOrNot(Number(this.show))
         this.getAllUser()
 
@@ -311,6 +312,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                 name: '创建人',
                 value: 'createUser'
             }]
+        }else if (ind == 5 ){
+            this.searchRoleModel()
         }
     }
 
@@ -624,5 +627,105 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                     return
                 }
             });
+    }
+
+
+    // 模型授权
+    @ViewChild('nzTree') nzTree: NzTreeComponent;
+    searchValue: string = '';
+    // 模型树
+    checkedKeys:any = [];
+    expandDefault = true;
+    nodes:any = []
+ 
+    isVisible: boolean = false;
+    checkList:any=[]
+    saveTree(){
+        let checkedNodeList=this.nzTree.getCheckedNodeList()
+        console.log(checkedNodeList)
+        if (checkedNodeList.length === 0) {
+            return toastr["warning"](`请选择模型`);
+          }
+
+        this.checkList=[]
+          let getCheckeds=(list:any)=>{
+            list.forEach((item:any)=>{
+                if(item.isLeaf){
+                    this.checkList.push(item.origin)
+                }else{
+                    getCheckeds(item.children)
+                }
+            })
+          }
+          getCheckeds(checkedNodeList)
+          console.log(this.checkList)
+        this.isVisible = true;
+    }
+    getTree(){
+        let url = 'module/getModuleList.do?keyword=' + this.searchValue
+        this.CmdbService.getDataByFullUrl(url).subscribe(data => {
+            if (data.code == '000000') {
+                let getItems = (data:any,parentName:any)=>{
+                    let children = [];
+                    if(data.Children && data.Children.length ) {
+                        children=data.Children.map((item: any) => {
+                            let path=`${parentName}/${item.moduleName||item.CategoryName||item.ParentCategoryName}`
+                           return getItems(item,path.split('(')[0]);
+                       })
+                    }
+                    return {
+                        title: data.moduleName||data.CategoryName||data.ParentCategoryName,
+                        key: data.moduleID||data.CategoryID||data.ParentCategoryID,
+                        path: parentName,
+                        children: children,
+                        isLeaf: !data.Children,
+                        ...data,
+                    };
+                };
+                this.nodes = data.data.map((item: any) => {
+                    let parentName = item.moduleName||item.CategoryName||item.ParentCategoryName;
+                    return new NzTreeNode(getItems(item,parentName.split('(')[0]));
+                });
+            } else {
+                swal("获取模型树失败", data.message, "error")
+            }
+        })
+    }
+    
+    handleCancel(): void {
+        this.isVisible = false;
+    }
+    isOkLoading: boolean = false;
+    handleOk(){
+        this.isOkLoading= true;
+        this.role.roleID
+        let url = `authorityRole/saveRoleModel.do`
+        let formData = new FormData();
+        formData.append('roleId', this.role.roleID);
+        formData.append('moduleIDs', this.checkList.map((res:any)=>res.moduleID).join());
+
+        // let moduleIDs=this.checkList.map((res:any)=>res.moduleID)
+        // let params = {roleId:this.role.roleID,moduleIDs}
+        this.CmdbService.postFileByFullUrl(url, formData ).subscribe(data => {
+
+        this.isOkLoading= false
+        if (data.code == '000000') {
+            swal("保存成功", "", "success");
+            this.handleCancel()
+        } else {
+            swal("保存失败", data.message, "error")
+        }
+        })
+    }
+
+    modelList:any=[]
+    searchRoleModel(){
+        this.CmdbService.getDataByFullUrl(`authorityRole/searchRoleModel.do?roleId=${this.role.roleID}`, ).subscribe(data => {
+            if (data.code == '000000') {
+                this.modelList=data.data
+                this.checkedKeys = this.modelList.map((res:any)=>res.moduleId)
+                this.getTree()
+            }
+        })
     }
 }

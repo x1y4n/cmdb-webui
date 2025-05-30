@@ -122,6 +122,10 @@ export const pageMainRoutes: Route[] = [
         path: "database",
         loadChildren: "./database/database.module#DatabaseModule",
       },
+      {
+        path: "data-maintenance",
+        loadChildren: "./dataMaintenance/data-maintenance.module#DataMaintenanceModule",
+      },
     ],
   },
 ];
