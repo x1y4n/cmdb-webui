@@ -19,13 +19,14 @@
     </header>
     <div class="operate">
       <div>
+        
         <nz-input-group
           style="width: 400px"
           [nzAddOnBefore]="addOnBeforeTemplate"
           [nzAddOnAfter]="addOnAfterTemplate"
         >
           <input
-            placeholder="请输入服务器关键词"
+            placeholder="请输入关键字搜索"
             type="text"
             nz-input
             [(ngModel)]="filter.relaKeyword"

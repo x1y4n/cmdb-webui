@@ -186,3 +186,12 @@
     width: 100px;
     height: 100px;
 }
+
+
+.node-title {
+    padding: 3px 0;
+}
+.high-light {
+    background: #e2efff;
+    color: #498fe0;
+  }
