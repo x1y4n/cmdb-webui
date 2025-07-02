@@ -28,7 +28,7 @@
     
         <div style="display: flex;justify-content: space-between;">
             <div>
-                <nz-input-group [nzSuffix]="suffixIcon" (keyup.enter)="getTree()" >
+                <nz-input-group [nzSuffix]="suffixIcon">
                     <input type="text" nz-input placeholder="请输入模型名称" [(ngModel)]="searchValue">
                   </nz-input-group>
                   <ng-template #suffixIcon>
@@ -45,11 +45,20 @@
             [nzMultiple]="true"
             [nzDefaultCheckedKeys]="checkedKeys"
             [nzDefaultExpandAll]="expandDefault"
+            [nzSearchValue]="searchValue"
         >
-        <!-- <ng-template #nzTreeTemplate let-node>
+        <ng-template #nzTreeTemplate let-node>
             
-            {{node.title }}{{node.isChecked}}
-          </ng-template> -->
+            <!-- {{node.title }}{{node.isChecked}} -->
+            <span
+            [class]="
+              node.isMatched ? 'node-title high-light' : 'node-title'
+            "
+            [title]="node.title"
+          >
+            {{ node.title}}
+          </span>
+          </ng-template>
       </nz-tree>
       <nz-modal [(nzVisible)]="isVisible" [nzTitle]="modalTitle" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()" [nzOkLoading]="isOkLoading">
         <ng-template #modalTitle><i style="color: #FAAD14;" class="anticon anticon-exclamation-circle"></i> 授权模型</ng-template>

@@ -662,7 +662,8 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
         this.isVisible = true;
     }
     getTree(){
-        let url = 'module/getModuleList.do?keyword=' + this.searchValue
+        let url = 'module/getModuleList.do' 
+        // let url = 'module/getModuleList.do?keyword=' + this.searchValue
         this.CmdbService.getDataByFullUrl(url).subscribe(data => {
             if (data.code == '000000') {
                 let getItems = (data:any,parentName:any)=>{
@@ -673,14 +674,23 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
                            return getItems(item,path.split('(')[0]);
                        })
                     }
-                    return {
+                    let nodeData={
                         title: data.moduleName||data.CategoryName||data.ParentCategoryName,
                         key: data.moduleID||data.CategoryID||data.ParentCategoryID,
                         path: parentName,
                         children: children,
                         isLeaf: !data.Children,
                         ...data,
-                    };
+                    }
+                    // 解决树 id 重复问题
+                    if(data.CategoryID){
+                        nodeData.key=`CategoryID${data.CategoryID}`
+                    }else if(data.ParentCategoryID){
+                        nodeData.key=`ParentCategoryID-${data.ParentCategoryID}`
+                    }else{
+                        nodeData.key=data.moduleID
+                    }
+                    return nodeData
                 };
                 this.nodes = data.data.map((item: any) => {
                     let parentName = item.moduleName||item.CategoryName||item.ParentCategoryName;
@@ -722,6 +732,7 @@ export class CmdbAuthorityRoleComponent implements OnChanges {
     searchRoleModel(){
         this.CmdbService.getDataByFullUrl(`authorityRole/searchRoleModel.do?roleId=${this.role.roleID}`, ).subscribe(data => {
             if (data.code == '000000') {
+                console
                 this.modelList=data.data
                 this.checkedKeys = this.modelList.map((res:any)=>res.moduleId)
                 this.getTree()

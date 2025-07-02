@@ -118,14 +118,14 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
     this.CmdbService.getDataByFullUrl(url).subscribe((datas) => {
       if (datas["code"] == "000000") {
         this.columnList = datas["data"];
-        console.log(
-          this.columnList.map((item: any) => {
-            return {
-              attributesName: item.attributesName,
-              instanceColumnName: item.instanceColumnName,
-            };
-          })
-        );
+        // console.log(
+        //   this.columnList.map((item: any) => {
+        //     return {
+        //       attributesName: item.attributesName,
+        //       instanceColumnName: item.instanceColumnName,
+        //     };
+        //   })
+        // );
         this.getAlloptions();
       }
     });
@@ -135,8 +135,11 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
     this.getData();
   }
   chengePageIndex() {
-    if (this.formSearchType == 2 || this.formSearchType === 3) {
-    }
+    // console.log('123213',this.pageIndex)
+    // if (this.formSearchType == 2 || this.formSearchType === 3) {
+    // }
+
+    this.getData();
   }
   //   排序
   order: String = "";
@@ -165,9 +168,9 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
             (f: any) => f.Name === item[col.attributesName]
           );
 
-          if (index === 0) {
-            console.log(col.instanceColumnName, current);
-          }
+          // if (index === 0) {
+          //   console.log(col.instanceColumnName, current);
+          // }
           if (current) {
             temp[col.instanceColumnName] = current.ID;
           } else {
@@ -479,7 +482,7 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
         "&relaKeyword=" +
         this.filter.relaKeyword +
         "&ralationshipID=" +
-        this.moduleID;
+        this.filter.ralationshipID;
     }
     if (checkedrela.length > 0) {
       data =
@@ -487,7 +490,7 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
     } else {
       data = data + "&needRelationship=" + "&relationshipIDs=" + checkedrela;
     }
-    data += "&isDataMaintainExport=true"; //是否是数据维护的导出
+    data += `&isDataMaintainExport=true&order=${this.filter.order}&orderBy=${this.filter.orderBy}`; //是否是数据维护的导出
     var xhr = new XMLHttpRequest();
     xhr.open("post", url, true);
 
@@ -842,7 +845,7 @@ export class ModuleMainComponent implements OnInit, AfterViewInit {
     this.showNewOrEditModal = true;
 
     that.editModuleIns = JSON.parse(JSON.stringify(row));
-    console.log(row, that.editModuleIns);
+    // console.log(row, that.editModuleIns);
     that.editModuleIns.editType = "edit"; // 编辑类型
     that.getAllModuleInfo(row.ID);
     // loading 500
