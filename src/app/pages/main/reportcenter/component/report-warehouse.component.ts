@@ -31,14 +31,14 @@ export class ReportWarehouseComponent implements OnInit, AfterViewInit {
 
   columnList: any = [];
   defaultColumnList: any = [
-    // { name: "数据中心名称", key: "数据中心名称" ,width: "150px"},
-    // { name: "设备总数", key: "设备总数" ,width: "100px"},
-    // { name: "我司设备", key: "我司设备" ,width: "100px"},
-    // { name: "非我司设备", key: "非我司设备" ,width: "100px"},
-    // { name: "在架设备", key: "在架设备" ,width: "100px"},
-    // { name: "库存设备", key: "库存设备" ,width: "100px"},
-    // { name: "库存新设备", key: "库存新设备" ,width: "100px"},
-    // { name: "库存老设备", key: "库存老设备" ,width: "100px"},
+    {default:true, name: "数据中心名称", key: "数据中心名称" ,width: "150px"},
+    {default:true, name: "设备总数", key: "设备总数" ,width: "100px"},
+    {default:true, name: "我司设备", key: "我司设备" ,width: "100px"},
+    {default:true, name: "非我司设备", key: "非我司设备" ,width: "100px"},
+    {default:true, name: "在架设备", key: "在架设备" ,width: "100px"},
+    {default:true, name: "库存设备", key: "库存设备" ,width: "100px"},
+    {default:true, name: "库存新设备", key: "库存新设备" ,width: "100px"},
+    {default:true, name: "库存老设备", key: "库存老设备" ,width: "100px"},
   ];
   formatDateTime(date: any) {
     var y = date.getFullYear();
@@ -118,6 +118,7 @@ getParams(url:string):string{
     for (let i of this.controlArray) {
       this.validateForm.addControl(i.key, new FormControl());
     }
+    this.columnList = [...this.defaultColumnList];  
     this.validateForm.patchValue({ assetType:["服务器"] });
     this.listOfDisplayData = [];
     this.getEquipType();
@@ -155,9 +156,9 @@ getParams(url:string):string{
         if (data["code"] == "000000") {
           let {arr,resultList} = data.data;
           if(arr){
-            that.columnList =arr.split(",").map((item:any)=>{
+            that.columnList =[...that.defaultColumnList,...arr.split(",").map((item:any)=>{
               return {name: item, key: item ,width: "100px"}
-            })
+            })]
           }
           that.listOfDisplayData = resultList;
           that.loadingData = false;
