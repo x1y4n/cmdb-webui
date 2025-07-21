@@ -47,6 +47,7 @@ export class ReportCenterComponent implements OnInit {
     { name: "待下架主机清单", type: "removedMachine" },
     { name: "巡检结果统计", type: "checkResult" },
     { name: "库房统计", type: "warehouseStatistics" },
+    { name: "设备统计", type: "deviceStatistics" },
   ];
   leaderData: Array<any> = [
     { name: "服务器主机统计(全部)", type: "serverHostAll" },
@@ -136,7 +137,8 @@ export class ReportCenterComponent implements OnInit {
       data.type === "serverHostGroup" ||
       data.type === "serverHostUser" ||
       data.type === "checkResult" ||
-      data.type === "warehouseStatistics"
+      data.type === "warehouseStatistics"||
+      data.type === "deviceStatistics"
     ) {
       this.reportDetail = "";
     } else {

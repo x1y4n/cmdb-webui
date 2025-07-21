@@ -128,7 +128,7 @@ export class MaintaingroupMainAddComponent implements OnInit {
       groupMemberIDs: [{ value: [], disabled: this.type == 2 }], // 备岗
       maintainGroupMember: [{ value: null, disabled: this.type == 2 }], // 备岗前端展示用
       groupManagerPerson: [{ value: null, disabled: this.type == 2 }], // 主岗前端展示用
-      groupManagerRole: [{ value: null, disabled: this.type == 2 }],
+      groupManagerRole: [{ value: null, disabled: this.type == 2 },[Validators.required]],
       isFormalEnv: [{ value: null, disabled: this.type == 2 }],
       competencyCenter: [{ value: null, disabled: this.type == 2 }],
     });

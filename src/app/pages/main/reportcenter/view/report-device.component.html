@@ -1,0 +1,66 @@
+<div class="page-content-wrapper report-device" style="margin-top:30px">
+    <div class="module-main p-height" [style.height.px]="pageHeight ">
+        <div class="cmdb-resource" >
+
+            <form nz-form [formGroup]="validateForm" class="ant-advanced-search-form"
+                style="background-color: #ffffff;border:0;padding-bottom: 12px;">
+                <div id="scrollTop" style="width:100%;">
+                    <div nz-row style="border-bottom: 1px solid #f0f2f5;min-width: 950px;display: flex;">
+                        <div nz-col [nzSpan]="8" *ngFor="let control of controlArray">
+                            <nz-form-item nzFlex>
+                                <nz-form-label [nzFor]="control.name">
+                                    {{control.name}}
+                                </nz-form-label>
+                                <nz-form-control>
+                                    <nz-select *ngIf="control.type==='select'" 
+                                        [formControlName]="control.key" [attr.id]="control.key" nzMode="multiple">
+                                        <nz-option *ngFor="let option of stateList" [nzLabel]="option"
+                                            [nzValue]="option"></nz-option>
+                                    </nz-select>
+                                    <nz-date-picker *ngIf="control.type==='date'" [nzFormat]="'yyyy-MM-dd'"  [nzStyle]="{width:'100%'}"
+                                        [formControlName]="control.key" [attr.id]="control.key"></nz-date-picker>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>    
+                        <div nz-row style="padding-top: 4px;">
+                            <button nz-button nzType="primary" (click)="search()">查询</button>
+                            <!-- <button nz-button nzType="default" (click)="resetForm()">重置</button> -->
+                        </div>
+                        <div style="margin-left: auto;padding-top: 4px;">
+                            <button nz-button nzType="primary" (click)="exportFile()">
+                                导出
+                            </button>
+                        </div>
+                    </div>
+                </div>
+       
+            </form>
+            <div
+                style="background-color:#ffffff;padding:12px 24px;margin-top: 12px;border-radius: 6px!important;overflow: hidden;">
+            
+                <div class="tablepart" style="margin-top: 12px">
+                    <nz-table 
+                    #nzTable 
+                    [nzFrontPagination]="false" 
+                    [nzShowPagination]="false" 
+                    [nzData]="listOfDisplayData" 
+                    [nzLoading]="loadingData" 
+                    [nzScroll]="{x:'1000px',y:pageHeight - 180+'px'}"
+                    >
+                        <thead >
+                            <tr>
+                                <th  *ngFor="let column of columnList" [nzWidth]="column.width" [ngStyle]="{background:column.default?'#CDE0FE':'#fff'}">{{column.name}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of nzTable.data">
+                                <td *ngFor="let column of columnList">{{ data[column.key] }}</td>
+                            </tr>
+
+                        </tbody>
+                    </nz-table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

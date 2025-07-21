@@ -13,7 +13,7 @@
 
     <div class="module-layout" *ngIf="!reportDetail">
       
-      <div *ngIf="'checkResult' !== reportType&&'warehouseStatistics' !== reportType" class="export-pdf-container"
+      <div *ngIf="'checkResult' !== reportType&&'warehouseStatistics' !== reportType&&'deviceStatistics' !== reportType" class="export-pdf-container"
         id="exportPdf">
         <div class="module-top">
           <div>
@@ -39,6 +39,7 @@
       </div>
       <report-check-result #reportCheckResult *ngIf="'checkResult' === reportType"></report-check-result>
       <report-warehouse *ngIf="'warehouseStatistics' === reportType"></report-warehouse>
+      <report-device *ngIf="'deviceStatistics' === reportType"></report-device>
     </div>
     <div class="module-detail" *ngIf="reportDetail">
       <div style="overflow: hidden; height: 100%; background: #fff">
