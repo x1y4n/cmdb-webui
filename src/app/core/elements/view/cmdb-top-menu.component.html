@@ -368,7 +368,7 @@
           [(nzPageSize)]="_pagesize"
           [nzScroll]="{ y: '385px' }"
           (nzPageIndexChange)="currentPageDataChange()"
-          (nzPageSizeChange)="refreshStatus()"
+          (nzPageSizeChange)="currentPageSizeChange($event)"
         >
           <thead (nzSortChange)="sort($event)" nzSingleSort>
             <tr>
@@ -457,7 +457,7 @@
           [(nzPageSize)]="transferedPagesize"
           [nzScroll]="{ y: '385px' }"
           (nzPageIndexChange)="currentPageDataChange1()"
-          (nzPageSizeChange)="refreshStatus()"
+          (nzPageSizeChange)="currentPageSizeChange1($event)"
         >
           <thead (nzSortChange)="sortConfirm($event)" nzSingleSort>
             <tr>

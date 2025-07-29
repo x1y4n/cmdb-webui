@@ -1125,7 +1125,10 @@ export class CmdbTopMenuComponent implements OnInit {
     });
     this.currentPageDataChange();
   }
-
+  currentPageSizeChange(event: number) {
+    this._pagesize = event;
+    this.currentPageDataChange();
+  }
   // 待认领机器
   currentPageDataChange(): void {
     let tempList: any[] = [];
@@ -1167,6 +1170,11 @@ export class CmdbTopMenuComponent implements OnInit {
     );
     this.total1 = tempList1.length;
     this.transferedRefreshStatus();
+  }
+
+  currentPageSizeChange1(event: number) {
+    this.transferedPagesize = event;
+    this.currentPageDataChange1();
   }
 
   refreshStatus(): void {
