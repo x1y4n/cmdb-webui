@@ -41,6 +41,12 @@
                     </div>
                     <div class="input-out-div">
                         <span class="input-left2">
+                            <span style="visibility:hidden">*</span>老工号</span>
+                        <input type="text" class="form-control input-inline input-right2" maxLength="50" name="oldHireID" [(ngModel)]='newOrEditData.oldHireID'
+                        /> 
+                    </div>
+                    <div class="input-out-div">
+                        <span class="input-left2">
                             <span style="visibility:hidden">*</span> 性别</span>
                         <select class="form-control input-inline input-right2" [(ngModel)]='newOrEditData.sex' name="sex">
                             <option value="男">男</option>

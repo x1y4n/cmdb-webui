@@ -397,6 +397,14 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
     disabledSave: any = true
     initIdList: any = []
     changeObject:any = {}
+
+
+    // ci上下架 弹窗
+    upVisible: boolean = false;
+    upSwitchValue: boolean = false;
+    downVisible: boolean = false;
+    downSwitchValue: boolean = false;
+
     constructor(private router: Router, private CmdbService: CmdbService, private route: ActivatedRoute) {
         this.isOninit = 1
 
@@ -2583,9 +2591,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         } else if (ind == 4) {
             //上架
+            this.upVisible = false;
             this.loading = 1;
             this.loadingType = "上架";
-            let url = 'instance/overheadMachine.do?moduleID=' + this.tabInfos
+            let url = `instance/overheadMachine.do?moduleID=${this.tabInfos}&InvocationBastionService=${this.upSwitchValue}`
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 // this.loading = 1;
                 //$("#loadView").show();
@@ -2608,9 +2617,10 @@ export class CmdbModuleComponent implements OnInit, OnChanges {
 
         }else if (ind == 5) {
             //下架
+            this.downVisible = false;
             this.loading = 1;
             this.loadingType = "下架";
-            let url = 'instance/offMachine.do?moduleID=' + this.tabInfos
+            let url = `instance/offMachine.do?moduleID=${this.tabInfos}&InvocationBastionService=${this.downSwitchValue}`
             this.CmdbService.postFileByFullUrl(url, formData).subscribe(data => {
                 // this.loading = 1;
                 //$("#loadView").show();

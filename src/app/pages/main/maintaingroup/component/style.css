@@ -176,12 +176,17 @@ a[disabled] {
 
 .maintaingroup-main-add .ant-form-item-label {
   white-space: wrap;
-  line-height: normal;
+  /* line-height: normal; */
 }
+/* .maintaingroup-main-add .ant-form-item-label  label {
+ height: 32px !important;
+ line-height: 32px !important;
+} */
 .maintaingroup-main-add .ant-form-item {
   display: flex;
-  align-items: center;
+  /* align-items: center; */
 }
+
 .iptDisabled {
   background-color: #f5f5f5;
   opacity: 1;

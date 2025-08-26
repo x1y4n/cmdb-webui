@@ -185,7 +185,7 @@ export class MaintaingroupMainAddComponent implements OnInit {
             : [],
         });
 
-        if (this.validateForm.get("appSystem").value) {
+        if (this.validateForm.get("appSystem").value && this.userName !== 'cmdbadmin') {
           this.validateForm.get("appSystem").disable(); // 禁用输入框
         }
         // if (this.userName !== "cmdbadmin") {
