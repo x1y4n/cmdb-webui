@@ -203,17 +203,17 @@ export class MaintaingroupMainComponent implements OnInit {
     });
   }
 
-  // 下线
-  offlineMaintainGroup(e: any, row: any) {
+  // 下线 / 删除
+  offlineMaintainGroup(e: any, row: any,api:string) {
     e.stopPropagation();
     this.CmdbService.getDataByFullUrl(
-      `maintainGroup/offlineMaintainGroup.do?maintainGroupID=${row.maintainGroupID}`
+      `maintainGroup/${api}.do?maintainGroupID=${row.maintainGroupID}`
     ).subscribe(({ code, data, message }) => {
       if (code === "000000") {
-        toastr["success"](message);
+        toastr["success"](message||'操作成功');
         this.searchData();
       } else {
-        toastr["error"](message);
+        toastr["error"](message||'操作失败');
       }
     });
   }

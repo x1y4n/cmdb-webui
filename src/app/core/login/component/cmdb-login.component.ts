@@ -126,6 +126,9 @@ export class CmdbLoginComponent implements OnInit {
   }
 
   validationlogin() {
+
+    // let link = ["/main/home"];
+    // this.router.navigate(link);
     if (this.username == "") {
       this.error = "请输入用户名.";
       this.openAlert();
@@ -236,6 +239,7 @@ export class CmdbLoginComponent implements OnInit {
               //     this.router.navigate(link);
               // } else
               console.log(this.externalParams);
+              this.setChat()
               if (this.externalParams.todoFlag) {
                 this.toSearch();
               } else if (data.data["isAdmin"] == "5") {
@@ -302,5 +306,34 @@ export class CmdbLoginComponent implements OnInit {
       this.renderer.setElementStyle(password[0], "background-color", "");
       this.closeAlert();
     }
+  }
+   setChat() {
+    console.log(config.difyChatbotConfig)
+    if(!config.difyChatbotConfig.isShow) return
+    (window as any).difyChatbotConfig = {
+      dynamicScript: true,
+      token: config.difyChatbotConfig.token,
+      baseUrl: config.difyChatbotConfig.baseUrl,
+      systemVariables: {
+        user_id: this.username,
+        // user_id: 'YOU CAN DEFINE USER ID HERE',
+        // conversation_id: 'YOU CAN DEFINE CONVERSATION ID HERE, IT MUST BE A VALID UUID',
+      },
+      userVariables: {
+        // avatar_url: 'YOU CAN DEFINE USER AVATAR URL HERE',
+        // name: 'YOU CAN DEFINE USER NAME HERE',
+      },
+    }
+    this.addScript()
+  }
+  addScript() {
+    let script = document.createElement('script')
+    // let scriptSrc = 'https://udify.app/embed.min.js'
+    let scriptSrc = config.difyChatbotConfig.url
+    // let scriptSrc = 'resource/test.js'
+    console.log(this.renderer)
+    script.src = scriptSrc
+    script.id = config.difyChatbotConfig.token
+    document.head.appendChild(script)
   }
 }

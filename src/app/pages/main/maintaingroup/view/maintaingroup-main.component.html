@@ -170,13 +170,25 @@
                 else stateBlock
               "
               class="error"
-              (click)="offlineMaintainGroup($event, data)"
+              (click)="offlineMaintainGroup($event, data,'offlineMaintainGroup')"
               >下线
             </a>
             <ng-template #stateBlock>
               <a disabled class="error">下线 </a>
             </ng-template>
-          </td>
+            <a
+            *ngIf="
+              userName === 'cmdbadmin' && data.maintainState == '使用中';
+              else deleteBlock
+            "
+            class="error"
+            (click)="offlineMaintainGroup($event, data,'removeMaintainGroup')"
+            >删除
+          </a>
+          <ng-template #deleteBlock>
+            <a disabled class="error">删除 </a>
+          </ng-template>
+               </td>
         </tr>
       </tbody>
     </nz-table>
