@@ -15,7 +15,6 @@ declare var toastr: any;
 function requiredWhenDisabled(
   control: AbstractControl
 ): { [key: string]: any } | null {
-  console.log(control);
   const isDisabled = control.disabled;
   const isEmpty = !control.value;
 
@@ -128,7 +127,10 @@ export class MaintaingroupMainAddComponent implements OnInit {
       groupMemberIDs: [{ value: [], disabled: this.type == 2 }], // 备岗
       maintainGroupMember: [{ value: null, disabled: this.type == 2 }], // 备岗前端展示用
       groupManagerPerson: [{ value: null, disabled: this.type == 2 }], // 主岗前端展示用
-      groupManagerRole: [{ value: null, disabled: this.type == 2 },[Validators.required]],
+      groupManagerRole: [
+        { value: null, disabled: this.type == 2 },
+        [Validators.required],
+      ],
       isFormalEnv: [{ value: null, disabled: this.type == 2 }],
       competencyCenter: [{ value: null, disabled: this.type == 2 }],
     });
@@ -147,12 +149,16 @@ export class MaintaingroupMainAddComponent implements OnInit {
     }
   }
   compareFn = (o1: any, o2: any) => (o1 && o2 ? o1.ID === o2.ID : o1 === o2);
+
+  // 白名单
+  isInWhitelist = false;
   // 详情
   getMaintainGroupById(id: any) {
     this.CmdbService.getDataByFullUrl(
       `maintainGroup/getMaintainGroupById.do?maintainGroupID=${id}`
     ).subscribe(({ code, data }) => {
       if (code === "000000") {
+        this.isInWhitelist = data.isInWhitelist;
         // this.ModifyTime = new Date();
         this.ModifyTime = data.lastModifyTime;
         this.validateForm.patchValue({
@@ -168,7 +174,11 @@ export class MaintaingroupMainAddComponent implements OnInit {
           reviewer: data.reviewUserID
             ? data.reviewUserID.split(",").map((res: string | number) => +res)
             : [],
-          appSystem: data.appSystemID,
+          appSystem: !data.isInWhitelist
+            ? data.appSystemID
+            : data.appSystemID
+            ? data.appSystemID.split(",").map((res: string | number) => +res)
+            : [],
           // appSystemID: data.appSystemID,
           // label: data.label,
           appSystemLevel: data.appSystemLevel,
@@ -185,7 +195,10 @@ export class MaintaingroupMainAddComponent implements OnInit {
             : [],
         });
 
-        if (this.validateForm.get("appSystem").value && this.userName !== 'cmdbadmin') {
+        if (
+          this.validateForm.get("appSystem").value &&
+          this.userName !== "cmdbadmin"
+        ) {
           this.validateForm.get("appSystem").disable(); // 禁用输入框
         }
         // if (this.userName !== "cmdbadmin") {
@@ -231,6 +244,15 @@ export class MaintaingroupMainAddComponent implements OnInit {
   }
   // 选中系统清空
   changeAppSystem(value: any) {
+    if (this.isInWhitelist) {
+      this.validateForm.get("appSystem").setValidators([Validators.required]);
+      this.validateForm.get("appSystem").markAsDirty();
+      this.validateForm.get("appSystem").updateValueAndValidity();
+      this.validateForm.get("groupManagerRole").clearValidators();
+      this.validateForm.get("groupManagerRole").disable();
+      this.validateForm.get("groupManagerRole").markAsDirty();
+      this.validateForm.get("groupManagerRole").updateValueAndValidity();
+    }
     let list = [
       "appSystemLevel",
       "appSystemState",
@@ -239,20 +261,22 @@ export class MaintaingroupMainAddComponent implements OnInit {
       "isFormalEnv",
       // "competencyCenter",
     ];
-    if (value) {
-      // this.validateForm.get("groupName").disable();
-      list.forEach((key) => {
-        this.validateForm.get(key).setValidators([Validators.required]);
-        this.validateForm.get(key).markAsDirty();
-        this.validateForm.get(key).updateValueAndValidity();
-      });
-    } else {
-      // this.validateForm.get("groupName").enable();
-      list.forEach((key) => {
-        this.validateForm.get(key).clearValidators();
-        this.validateForm.get(key).markAsPristine();
-        this.validateForm.get(key).updateValueAndValidity();
-      });
+    if (!this.isInWhitelist) {
+      if (value) {
+        // this.validateForm.get("groupName").disable();
+        list.forEach((key) => {
+          this.validateForm.get(key).setValidators([Validators.required]);
+          this.validateForm.get(key).markAsDirty();
+          this.validateForm.get(key).updateValueAndValidity();
+        });
+      } else {
+        // this.validateForm.get("groupName").enable();
+        list.forEach((key) => {
+          this.validateForm.get(key).clearValidators();
+          this.validateForm.get(key).markAsPristine();
+          this.validateForm.get(key).updateValueAndValidity();
+        });
+      }
     }
 
     this.getSystemInformation();
@@ -266,8 +290,11 @@ export class MaintaingroupMainAddComponent implements OnInit {
     }
     setTimeout(() => {
       let appSystem = this.validateForm.get("appSystem").value;
-      let groupManagerRole = this.validateForm.get("groupManagerRole").value;
-      if (!appSystem || !groupManagerRole) {
+      let groupManagerRole = this.isInWhitelist
+        ? "运维"
+        : this.validateForm.get("groupManagerRole").value;
+
+      if ((!appSystem || !groupManagerRole) && !this.isInWhitelist) {
         this.validateForm.patchValue({
           appSystemLevel: null,
           appSystemState: null,
@@ -287,28 +314,36 @@ export class MaintaingroupMainAddComponent implements OnInit {
       ).subscribe(({ code, data }) => {
         if (code === "000000") {
           this.ModifyTime = new Date();
-          this.validateForm.patchValue({
-            appSystemLevel: data.appSystemLevel,
-            appSystemState: data.appSystemState,
-            // isFormalEnv: data.isFormalEnv,
-            groupManagerPerson: data.groupManagerPerson
-              ? data.groupManagerPerson
-              : [],
-            maintainGroupMember: data.maintainGroupMember
-              ? data.maintainGroupMember
-              : [],
-            groupManagerIDs: data.groupManagerPerson
-              ? data.groupManagerPerson.map((res: { id: any }) => res.id)
-              : [],
-            groupMemberIDs: data.maintainGroupMember
-              ? data.maintainGroupMember.map((res: { id: any }) => res.id)
-              : [],
-            competencyCenter: data.competencyCenter
-              ? data.competencyCenter.split(",")
-              : [],
-            organizationName: data.organizationName,
-            organizationID: data.organizationID,
-          });
+          if (this.isInWhitelist) {
+            this.validateForm.patchValue({
+              appSystemLevel: data.appSystemLevel,
+              appSystemState: data.appSystemState,
+            });
+          } else {
+            this.validateForm.patchValue({
+              appSystemLevel: data.appSystemLevel,
+              appSystemState: data.appSystemState,
+              // isFormalEnv: data.isFormalEnv,
+              groupManagerPerson: data.groupManagerPerson
+                ? data.groupManagerPerson
+                : [],
+              maintainGroupMember: data.maintainGroupMember
+                ? data.maintainGroupMember
+                : [],
+              groupManagerIDs: data.groupManagerPerson
+                ? data.groupManagerPerson.map((res: { id: any }) => res.id)
+                : [],
+              groupMemberIDs: data.maintainGroupMember
+                ? data.maintainGroupMember.map((res: { id: any }) => res.id)
+                : [],
+              competencyCenter: data.competencyCenter
+                ? data.competencyCenter.split(",")
+                : [],
+              organizationName: data.organizationName,
+              organizationID: data.organizationID,
+            });
+          }
+
           // this.setGroupName(data.organizationName, appSystem.Name);
         }
       });
@@ -338,13 +373,27 @@ export class MaintaingroupMainAddComponent implements OnInit {
     let isDefault = this.validateForm.get("isDefault").value;
     // find 找到系统最新名称
     let sysColumn = this.options["所属应用系统"];
-    let system = appSystem
-      ? sysColumn.dic.find((res: any) => res.ID == appSystem)
-      : null;
+    let appSystemID = "";
+    let label = "";
+    if (this.isInWhitelist) {
+      appSystem = appSystem;
+      sysColumn.dic.forEach((res: any) => {
+        if (appSystem.includes(res.ID)) {
+          appSystemID = `${appSystemID ? appSystemID + "," + res.ID : res.ID}`;
+          label = `${label ? label + "," + res.Name : res.Name}`;
+        }
+      });
+    } else {
+      let system = appSystem
+        ? sysColumn.dic.find((res: any) => res.ID == appSystem)
+        : null;
+      appSystemID = system ? system.ID : null;
+      label = system ? system.Name : null;
+    }
     params = {
       ...params,
-      appSystemID: system ? system.ID : null,
-      label: system ? system.Name : null,
+      appSystemID: appSystemID,
+      label: label,
       groupManagerIDs: params.groupManagerIDs
         ? params.groupManagerIDs.join()
         : null,
