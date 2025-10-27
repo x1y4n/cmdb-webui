@@ -71,6 +71,7 @@
       </ng-template>
       <div>
         <button
+          *ngIf="userName === 'cmdbadmin'"
           nz-button
           nzType="primary"
           (click)="addMaintenance($event, {}, 0)"
