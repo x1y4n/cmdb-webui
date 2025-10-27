@@ -449,16 +449,16 @@
         </nz-form-item>
         <nz-form-item>
           <nz-form-label [nzSpan]="9" nzFor="isFormalEnv" style="padding-bottom: 25px;">
-            <nz-tooltip
-              [nzTitle]="'正式环境指生产运行环境'"
-              [nzPlacement]="'top'"
-            >
-              <i
-                style="color: #000"
-                nz-tooltip
-                class="anticon anticon-question-circle-o"
-              ></i>
-            </nz-tooltip> 是否正式环境
+           是否正式环境  <nz-tooltip
+           [nzTitle]="'正式环境指生产运行环境'"
+           [nzPlacement]="'top'"
+         >
+           <i
+             style="color: #000"
+             nz-tooltip
+             class="anticon anticon-question-circle-o"
+           ></i>
+         </nz-tooltip>
              
           </nz-form-label>
           <nz-form-control [nzSpan]="15" nzHasFeedback>
@@ -678,7 +678,7 @@
           </nz-form-item>
           <nz-form-item>
             <nz-form-label [nzSpan]="9" nzFor="isFormalEnv" nzRequired  style="padding-bottom: 25px;">
-              <nz-tooltip
+              是否正式环境  <nz-tooltip
               [nzTitle]="'正式环境指生产运行环境'"
               [nzPlacement]="'top'"
             >
@@ -687,7 +687,7 @@
                 nz-tooltip
                 class="anticon anticon-question-circle-o"
               ></i>
-            </nz-tooltip> 是否正式环境
+            </nz-tooltip>
             </nz-form-label>
             <nz-form-control [nzSpan]="15" nzHasFeedback>
               <nz-radio-group
