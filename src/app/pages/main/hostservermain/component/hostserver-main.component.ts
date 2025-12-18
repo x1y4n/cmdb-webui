@@ -130,6 +130,12 @@ export class HostserverMainComponent implements OnInit {
     that.getTypeList("cluster");
     that.getTypeList("component");
   }
+
+  getTooltipTitle(groupID: number) {
+    let group = this.maintaingrouplist.find((item) => item.maintainGroupID === groupID);
+    return group ? group.groupName : "";
+  }
+  
   // 导出
   downLoad(): void {
     let url =

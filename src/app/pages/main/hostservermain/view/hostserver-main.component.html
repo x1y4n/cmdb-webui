@@ -16,6 +16,7 @@
             nzShowSearch
             [(ngModel)]="maintainGroupID"
             (ngModelChange)="maintainGroupChange()"
+            [title]="getTooltipTitle(maintainGroupID)"
           >
             <!-- [nzDropdownMatchSelectWidth]="false" -->
             <nz-option

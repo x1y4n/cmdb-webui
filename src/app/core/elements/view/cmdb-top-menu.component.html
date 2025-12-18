@@ -758,19 +758,19 @@
 <nz-modal
   [nzBodyStyle]="{ paddingTop: 0 }"
   [(nzVisible)]="isResetVisible1"
-  nzWidth="500"
+  nzWidth="1150"
   [nzTitle]="modalTitle5"
   [nzContent]="modalContent5"
   [nzFooter]="modalFooter5"
   (nzOnCancel)="handleResetCancel()"
 >
-  <ng-template #modalTitle5> 认领机器1 </ng-template>
+  <ng-template #modalTitle5> 认领机器 </ng-template>
   <ng-template #modalFooter5>
     <button
       nz-button
       nzType="default"
       [nzLoading]="isSaving"
-      (click)="handleResert(1, 'syncToBkCmdb')"
+      (click)="overrideClaimComponent(1, 'syncToBkCmdb')"
     >
       确认并同步到蓝鲸
     </button>
@@ -778,7 +778,7 @@
       nz-button
       nzType="primary"
       [nzLoading]="isSaving"
-      (click)="handleResert(1)"
+      (click)="overrideClaimComponent(1)"
     >
       确认
     </button>
@@ -787,9 +787,14 @@
     </button>
   </ng-template>
   <ng-template #modalContent5>
-    <p style="margin: 10px">机器列表:</p>
+    <p style="margin: 10px 0 10px 0">机器列表：已勾选资源（共{{selectedList.length}}个，
+      <span *ngFor="let item of claim.groupArr;let isLast = last">{{item.label}} {{item.count}}个
+        <span *ngIf="!isLast">，</span>
+      </span>
+      ）
+    </p>
     <nz-list
-      style="max-height: 100px; overflow-y: scroll"
+      style="max-height: 200px; overflow-y: scroll"
       [nzDataSource]="selectedList"
       nzBordered
       nzSize="small"
@@ -797,11 +802,127 @@
     >
       <ng-template #item let-item>
         <nz-list-item
-          [nzContent]="item['名称'] || item['hostName']"
+          [nzContent]="'【' + (item['设备类型'] || item['type']) + '】' + (item['名称'] || item['hostName']) + '（' + item['ip'] + '）' "
         ></nz-list-item>
       </ng-template>
     </nz-list>
-    <p style="margin: 20px 10px 10px 10px">认领给:</p>
+    <div class="flex justify-between item-center mt-12 mb-12">
+      <div class="flex-1 mr-16">
+        <div class="mb-10">选择维护组：</div>
+        <nz-select class="w-full" nzShowSearch nzAllowClear nzPlaceHolder="请选择维护组" [(ngModel)]="claim.maintainGroupID" (ngModelChange)="changeMaintainGroupID($event)">
+          <nz-option 
+            nzLabel="[{{item.maintainGroupID}}]{{item.groupName}}" 
+            nzValue="{{item.maintainGroupID}}" 
+            *ngFor="let item of claim.maintainGroupList">
+          </nz-option>
+        </nz-select>
+      </div>
+      <div class="flex-1">
+        <div class="mb-10">所属系统：</div>
+        <nz-select class="w-full" nzShowSearch nzAllowClear nzPlaceHolder="请选择所属系统" [(ngModel)]="claim.appSystemID">
+          <nz-option 
+            nzLabel="[{{item.ID}}]{{item.Name}}" 
+            nzValue="{{item.ID}}" 
+            *ngFor="let item of claim.systemList">
+          </nz-option>
+        </nz-select>
+      </div>
+    </div>
+    <div >
+      <div class="transfer-container">
+        <div class="move-left">
+          <nz-input-group [nzSuffix]="suffixIcon" style="width: 300px">
+            <input
+              type="text"
+              nz-input
+              placeholder="请勾选需要调整到的组件，支持单选或多选"
+              [(ngModel)]="claim.searchValue"
+            />
+          </nz-input-group>
+          <ng-template #suffixIcon>
+            <i class="anticon anticon-search"></i>
+          </ng-template>
+          <div class="tree-content">
+            <nz-tree
+              [(ngModel)]="claim.allNodes"
+              [nzSearchValue]="claim.searchValue"
+              [nzCheckStrictly]="true"
+              [nzMultiple]="false"
+              [nzDefaultExpandAll]="true"
+            >
+              <ng-template #nzTreeTemplate let-node>
+                <span class="custom-node">
+                  <label
+                    nz-checkbox
+                    *ngIf="node.origin.type === '组件'"
+                    [(ngModel)]="node.origin.checked"
+                    (ngModelChange)="checkboxChange(node, $event)"
+                  >
+                  </label>
+
+                  <i
+                    *ngIf="node.origin.type === '模块'"
+                    class="topo-node-icon"
+                    >模</i
+                  >
+                  <i
+                    *ngIf="node.origin.type === '节点'"
+                    class="topo-node-icon"
+                    >节</i
+                  >
+                  <i
+                    *ngIf="node.origin.type === '组件'"
+                    class="topo-node-icon"
+                    >组</i
+                  >
+                  <span
+                    class="node-title"
+                    [class]="node.isMatched ? 'high-light' : ''"
+                    [title]="node.origin.title"
+                  >
+                    {{ node.origin.title }}
+                  </span>
+                </span>
+              </ng-template>
+            </nz-tree>
+          </div>
+        </div>
+        <div class="move-right">
+          <div class="right-header" style="padding: 0 16px">
+            <span>已选择{{ claim.selectedList.length }}个组件</span>
+            <a style="float: right" (click)="removeAllSelect()">清空</a>
+          </div>
+          <div class="selected-list">
+            <ul style="list-style: none; padding: 16px">
+              <li
+                *ngFor="let data of claim.selectedList"
+                style="
+                  line-height: 20px;
+                  list-style-type: none;
+                  padding: 4px 0;
+                "
+              >
+                <div>
+                  <i class="topo-node-icon">组</i>
+                  <span>{{ data.title }}</span>
+                </div>
+                <div>
+                  <span style="color: #999; margin-left: 20px">
+                    {{ data.parentTitle }}
+                  </span>
+                  <i
+                    class="anticon anticon-close"
+                    style="float: right"
+                    (click)="removeSelect(data)"
+                  ></i>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <p style="margin: 20px 10px 10px 10px">认领给:</p>
     <div style="height: 200px; width: 100%; overflow-y: hidden">
       <input
         maxlength="14"
@@ -876,7 +997,7 @@
           </ul>
         </li>
       </ul>
-    </div>
+    </div> -->
   </ng-template>
 </nz-modal>
 

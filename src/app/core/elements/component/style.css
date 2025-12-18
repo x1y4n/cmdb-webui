@@ -165,3 +165,86 @@
     padding: 12px;
     color: #fff !important;
   }
+  .transfer-container {
+  width: 100%;
+  height: 520px;
+}
+.transfer-container .move-left {
+  width: 50%;
+  height: 100%;
+  border-right: 1px solid #ccc;
+  float: left;
+}
+.transfer-container .move-right {
+  width: calc(50% - 2px);
+  height: 100%;
+  float: right;
+}
+.tree-content {
+  height: calc(100% - 80px);
+  overflow: auto;
+}
+.selected-list {
+  height: calc(100% - 26px);
+  overflow: auto;
+}
+
+.topo-node-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+  font-size: 12px;
+  text-align: center;
+  color: #fff;
+  font-style: normal;
+  background: #c3cdd7;
+}
+.high-light {
+  background: #e2efff;
+  color: #498fe0;
+}
+::ng-deep ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: #d0d0d0;
+}
+
+::ng-deep ::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 8px;
+}
+
+::ng-deep ::-webkit-scrollbar-track {
+  background: transparent;
+  -webkit-box-shadow: inset 0 0 6px #d0d0d0;
+}
+
+.w-full {
+  width: 100%;
+}
+.mt-12 {
+  margin-top: 12px;
+}
+.mb-12 {
+  margin-bottom: 12px;
+}
+.flex {
+  display: flex;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.item-center {
+  align-items: center;
+}
+.flex-1 {
+  flex: 1;
+}
+.mr-16 {
+  margin-right: 16px;
+}
+.mb-10 {
+  margin-bottom: 10px;
+}

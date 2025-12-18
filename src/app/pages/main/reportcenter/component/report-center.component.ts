@@ -69,7 +69,7 @@ export class ReportCenterComponent implements OnInit {
   // 管理员、普通用户双重身份
   adminAndUserTrueNameList: Array<any> = ["王厦", "黄豁"];
   // 管理员用户
-  adminTrueNameList: Array<any> = ["配置管理员", "姜婷婷", "刘钊"];
+  adminTrueNameList: Array<any> = ["配置管理员", "姜婷婷"];
   // 领导用户
   leaderTrueNameList: Array<any> = [
     "曾宏祥",

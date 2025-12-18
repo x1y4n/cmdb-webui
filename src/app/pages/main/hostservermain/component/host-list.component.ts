@@ -662,6 +662,7 @@ export class HostListComponent implements OnChanges, OnInit {
     "IP",
     // "所属应用系统",
     "主机序列号",
+    "状态",
   ];
   /**
    * 获取所有下拉菜单数据数组 最终数据

@@ -18,6 +18,9 @@ import { CmdbService } from "../../service/cmdb-service.service";
 
 declare var config: any;
 import { Observable } from "rxjs/Observable";
+import { NzTreeNode } from "ng-zorro-antd";
+import { UUID } from "angular2-uuid";
+
 
 declare var cookie: any;
 declare var Base64: any;
@@ -143,6 +146,23 @@ export class CmdbTopMenuComponent implements OnInit {
   filtersOfStatus: Array<any> = [];
   filterDropdownVisible: Boolean = false;
 
+  // 认领移交部分
+  claim: Record<string, any> = {
+    maintainGroupID: "",
+    appSystemID: "",
+    topoSys: [],
+    instanceID: "",
+    maintainGroupList: [],
+    systemList: [],
+    searchValue: "",
+    allNodes: [],
+    selectedList: [],
+    selectedNode: {},
+    groupArr:[]
+  }
+
+  
+
   totalAll = 0; //铃铛总数
   total1All = 0; //铃铛总数
   constructor(
@@ -241,6 +261,252 @@ export class CmdbTopMenuComponent implements OnInit {
     // };
   }
 
+  //认领覆写组件
+  overrideClaimComponent(confirm: Boolean, type: string) {
+    let url = `warehouse/setMaintainGroup2.do`;
+    
+    let params = {
+     instanceID: this.selectedList.map((item:any) => {
+      return item.InstanceID || item.instanceID
+     }).join(","),
+     selectComponentIds: this.claim.selectedList.map((item:any) => {
+      return item.id
+     }),
+     maintainGroupID: this.claim.maintainGroupID,
+     appSystemID: this.claim.appSystemID,
+     
+    };
+
+    if(this.selectModalType === 1) {
+      url = `warehouse/handleTransferHost2.do`;
+      params["confirm"] = "true"
+    }
+    if (type && type == "syncToBkCmdb") {
+      params["syncToBkCmdb"] = true;
+    }
+    this.CmdbService.postDataByFullUrl(
+      url,
+      params,
+      "application/json"
+    ).subscribe((data) => {
+      if (data["code"] == "000000") {
+        if (confirm) {
+          swal("认领成功", "", "success");
+        } else {
+          swal("拒绝成功", "", "success");
+        }
+        this.getTable()
+        this.transferNotConfirm()
+         this.isResetVisible1 = false
+      } else {
+        swal("认领失败", data.message, "error");
+      }
+    });
+  }
+
+  groupAndCount(arr:any[], field:string) {
+    // 参数校验
+    if (!Array.isArray(arr)) {
+      console.warn('第一个参数必须是数组');
+      return {};
+    }
+    if (typeof field !== 'string' || field.trim() === '') {
+      console.warn('第二个参数必须是有效的字段名字符串');
+      return {};
+    }
+    // 分组统计逻辑
+    return arr.reduce((result, item) => {
+      // 获取当前元素的字段值
+      const fieldValue = item[field];
+      // 根据配置过滤不需要统计的情况
+      if ( (fieldValue === null || fieldValue === undefined)) {
+        return result;
+      }
+      if ( fieldValue === '') {
+        return result;
+      }
+      // 处理字段值为对象的情况（转为字符串避免键冲突）
+      const key = typeof fieldValue === 'object' && fieldValue !== null 
+        ? JSON.stringify(fieldValue) 
+        : fieldValue;
+      // 统计数量
+      result[key] = (result[key] || 0) + 1;
+      return result;
+    }, {});
+  }
+
+  getMaintainGroupAndTopo() {
+    console.log('this.selectedList',this.selectedList)
+    this.claim = {
+      maintainGroupID: "",
+      appSystemID: "",
+      topoSys: [],
+      instanceID: "",
+      maintainGroupList: [],
+      systemList: [],
+      searchValue: "",
+      allNodes: [],
+      selectedList: [],
+      selectedNode: {},
+      groupArr:[]
+    }
+    let groupObj = this.groupAndCount(this.selectedList, this.selectModalType === 1?"type":"设备类型")
+    for(let key in groupObj){
+      this.claim.groupArr.push({
+        label: key,
+        count: groupObj[key]
+      })
+    }
+    let InstanceID = this.selectedList.map((item:any) => {
+      return item.InstanceID || item.instanceID
+    }).join(",")
+
+    let url = 'maintainGroupMember/getMaintainGroupAndTopo.do'
+    if(this.selectModalType === 1) {
+      url += '?instanceID='+InstanceID
+    }
+    this.CmdbService.getHttpData(url).subscribe((data) => {
+      if (data["code"] == "000000") {
+        this.claim.maintainGroupList = data["data"]
+      } else {
+        this.claim.maintainGroupList = []
+      }
+    });
+  }
+
+  changeMaintainGroupID(val: any) {
+    let curMaintainGroup = this.claim.maintainGroupList.find((item:any) => {
+      return item.maintainGroupID == val
+    })
+    if(!curMaintainGroup) return
+    if(curMaintainGroup.systemList && curMaintainGroup.systemList.length !== 0) {
+      this.claim.appSystemID = curMaintainGroup.systemList[0].ID + ''
+      this.claim.systemList = curMaintainGroup.systemList || []
+      console.log('appSystemID', this.claim.appSystemID)
+    }
+    curMaintainGroup.topoList.unshift({
+      label: "未分派模块",
+      id: "",
+      type: "模块",
+      number: 0,
+      key: UUID.UUID(),
+      children: [{
+              label: "未分派",
+              id: "",
+              type: "组件",
+              number: 0,
+              key: UUID.UUID(),
+              isLeaf: true,
+      }],
+    })
+    this.claim.allNodes = [new NzTreeNode({title: curMaintainGroup.groupName, key: curMaintainGroup.maintainGroupID, children: this.deepChildren(curMaintainGroup.topoList)})]
+    this.claim.topoSys = curMaintainGroup.selectComponentIds;
+    this.getCheckedKey(this.claim.allNodes, this.claim.topoSys);
+  }
+
+  deepChildren(arr: any){
+    return arr.map((item: any) => {
+      return {
+        ...item,
+        title: item.label,
+        key: item.id,
+        isLeaf: item.children&&item.children.length ? false : true,
+        children: this.deepChildren(item.children || [])
+      }
+    })
+
+  }
+
+  checkboxChange(node: any, $event: any) {
+    let origin = node.origin;
+    // 如果当前已选择列表中有未分派 || 选择了未分派 清除当前所选
+    if (
+      (this.claim.selectedList.length && this.claim.selectedList[0].id === "") ||
+      (origin.id === "" && $event)
+    ) {
+      this.removeAllSelect();
+      origin.checked = $event;
+    }
+
+    this.changeCheckbox(node);
+  }
+
+  //移除当前组件信息
+  removeSelect(row: any) {
+    this.claim.selectedList = this.claim.selectedList.filter((el: any) => {
+      return el.key !== row.key;
+    });
+    this.clearSelectedNodes();
+  }
+  //移除所有已选中组件
+  removeAllSelect() {
+    this.claim.selectedList = [];
+    this.claim.selectedNode = {};
+    this.clearSelectedNodes();
+  }
+  //清除左侧树节点选中数据
+  clearSelectedNodes() {
+    this.getCheckedKey(this.claim.allNodes, [], true);
+  }
+
+  changeCheckbox(node: any) {
+    let origin = node.origin;
+    if (node.parentNode.parentNode.parentNode) {
+      // 四层
+      this.claim.selectedNode[origin.key] = {
+        ...origin,
+        parentTitle: `${node.parentNode.parentNode.parentNode.title}/${node.parentNode.parentNode.title}/${node.parentNode.title}`,
+      };
+    } else {
+      // 三层
+      this.claim.selectedNode[origin.key] = {
+        ...origin,
+        parentTitle: `${node.parentNode.parentNode.title}/${node.parentNode.title}`,
+      };
+    }
+
+    this.claim.selectedList = [];
+    Object.keys(this.claim.selectedNode).forEach((el) => {
+      if (this.claim.selectedNode[el].checked) {
+        this.claim.selectedList.push(this.claim.selectedNode[el]);
+      }
+    });
+  }
+
+  getCheckedKey(arr: any, topoSys: any, clear: boolean = false) {
+    arr.map(
+      (res: {
+        title: string;
+        origin: any;
+        checked: boolean;
+        id: any;
+        key: any;
+        children: string | any[];
+      }) => {
+        // 清除组件
+        if (clear) {
+          res.origin.checked = this.claim.selectedList.some((ele: any) => {
+            return ele.key === res.key;
+          });
+        } else {
+          // 默认带出所属拓扑 未分派需要单独校验
+          console.log('res',res)
+          console.log('topoSys',topoSys)
+          
+          if ( (topoSys.length && topoSys.includes(res.origin.id)) || (!topoSys.length && res.title === "未分派")) {
+            res.origin.checked = true;
+            this.checkboxChange(res, true);
+          }
+        }
+        return {
+          res,
+          children:
+            res.children && this.getCheckedKey(res.children, topoSys, clear),
+        };
+      }
+    );
+  }
+
   // 获取hash值参数
   getHashParameters() {
     let hashValue = (window.location.hash || "").split("?")[1];
@@ -274,7 +540,6 @@ export class CmdbTopMenuComponent implements OnInit {
       if (document.body) {
         let screenWidth = document.body.offsetWidth;
         _this.searchBoxWidth = screenWidth - 850 + "px";
-        console.log(screenWidth);
       }
     });
   }
@@ -534,6 +799,7 @@ export class CmdbTopMenuComponent implements OnInit {
     this.selectedList = final;
     if (index == 1 || index == 3) {
       this.isResetVisible1 = true;
+      this.getMaintainGroupAndTopo();
       // $('#shareModal').modal('show')
       // this.showChangeLabelDiv = index;
       let url2 = "maintainGroupMember/getMaintainGroup.do";
