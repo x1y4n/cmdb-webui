@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Observable } from "rxjs/Observable";
 import { registerLocaleData } from "@angular/common";
@@ -33,6 +33,7 @@ declare var layer: any;
 })
 export class HostserverMainComponent implements OnInit {
   @ViewChild("nzTree") nzTree: NzTreeComponent;
+  @ViewChild("treeContent") treeContent: ElementRef;
   constructor(
     private CmdbService: CmdbService,
     private fb: FormBuilder,
@@ -60,6 +61,8 @@ export class HostserverMainComponent implements OnInit {
   nodes: any = [];
 
   topoList: any = {};
+  copyFocusContext: any = null;
+  treeScrollTimer: any = null;
 
   dispatchBizList: any = []; // 业务组件信息
   // unDispatchList: any = [];
@@ -250,6 +253,7 @@ export class HostserverMainComponent implements OnInit {
    */
   maintainGroupChange() {
     this.nodeInfo = {};
+    this.copyFocusContext = null;
     this.findGroupName();
     this.keyword = "";
     this.isArch4LevelSync();
@@ -288,7 +292,10 @@ export class HostserverMainComponent implements OnInit {
    */
   getBusinessTopoBySystemID(isClearNodeInfo?: boolean) {
     this.treeLoading = true;
-    if (isClearNodeInfo) this.nodeInfo = {};
+    if (isClearNodeInfo) {
+      this.nodeInfo = {};
+      this.copyFocusContext = null;
+    }
     // let url = `businessTopo/getBusinessTopoBySystemID.do?bizId=${this.maintainGroupID}`;
     let url = `businessTopo/getBusiness4TopoBySystemID.do?bizId=${this.maintainGroupID}&moduleId=${this.module_id}`;
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
@@ -353,26 +360,10 @@ export class HostserverMainComponent implements OnInit {
     this.topoList["children"] = this.getChildren(data);
     // 添加未分派模块和未分派组件信息
     this.topoList["children"].unshift(undispatch);
+    this.restoreTreeFocus();
     this.nodes = [new NzTreeNode(this.topoList)];
-    let expandkey = "";
-    // this.nodes[0]["children"].forEach((cluster: any) => {
-    //   if (this.nodeInfo["id"] === cluster.origin.id) {
-    //     expandkey = cluster.parentNode.key;
-    //     this.nodeInfo = cluster.origin;
-    //   }
-    //   cluster.children.forEach((component: any) => {
-    //     if (this.nodeInfo["id"] === component.origin.id) {
-    //       expandkey = component.parentNode.key;
-    //       this.nodeInfo = component.origin;
-    //     }
-    //   });
-    // });
     this.dispatchBizList = JSON.parse(JSON.stringify(this.topoList));
-    if (this.nodeInfo["id"]) {
-      this.expandKeys.push(expandkey);
-    } else {
-      this.nodeInfo = this.topoList;
-    }
+    this.scheduleScrollToSelectedTreeNode();
   }
   // 处理节点和组件层级
   getChildren(list: any) {
@@ -442,6 +433,7 @@ export class HostserverMainComponent implements OnInit {
         }
 
         this.nodes = [new NzTreeNode(this.topoList)];
+        this.scheduleScrollToSelectedTreeNode();
       } else {
         toastr["warning"](data["message"]);
       }
@@ -743,6 +735,174 @@ export class HostserverMainComponent implements OnInit {
   getRandomNumber(min: number, max: number) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
+  normalizeNodeId(id: any) {
+    return id === undefined || id === null ? "" : `${id}`;
+  }
+  isSameTreeNode(node: any, id: any, objType?: string) {
+    if (!node) return false;
+    if (objType && node.objType !== objType) return false;
+    return this.normalizeNodeId(node.id) === this.normalizeNodeId(id);
+  }
+  findNodePath(
+    list: Array<any>,
+    matcher: (node: any) => boolean,
+    path: Array<any> = []
+  ): any {
+    if (!list || !list.length) return null;
+    for (let i = 0; i < list.length; i++) {
+      const node = list[i];
+      const currentPath = path.concat(node);
+      if (matcher(node)) {
+        return {
+          node,
+          path: currentPath,
+        };
+      }
+      const childResult: any = this.findNodePath(
+        node.children || [],
+        matcher,
+        currentPath
+      );
+      if (childResult) {
+        return childResult;
+      }
+    }
+    return null;
+  }
+  clearSelectedNode(list: Array<any> = []) {
+    list.forEach((node) => {
+      node.selected = false;
+      if (node.children && node.children.length) {
+        this.clearSelectedNode(node.children);
+      }
+    });
+  }
+  buildExpandKeys(path: Array<any>, includeTarget: boolean = false) {
+    const keys: Array<any> = [];
+    const endIndex = includeTarget ? path.length : path.length - 1;
+    for (let i = 0; i < endIndex; i++) {
+      if (path[i] && path[i].key && keys.indexOf(path[i].key) === -1) {
+        keys.push(path[i].key);
+      }
+    }
+    if (!keys.length && this.topoList.key) {
+      keys.push(this.topoList.key);
+    }
+    return keys;
+  }
+  createCopyFocusContext(node: any) {
+    const parentNode = node.getParentNode ? node.getParentNode() : null;
+    return {
+      sourceId: node.origin.id,
+      sourceObjType: node.origin.objType,
+      parentId: parentNode ? parentNode.origin.id : this.maintainGroupID,
+      parentObjType: parentNode ? parentNode.origin.objType : "biz",
+      siblingIds: parentNode
+        ? parentNode.children.map((child: any) => this.normalizeNodeId(child.origin.id))
+        : [],
+    };
+  }
+  findCopiedNode(parentNode: any, beforeSiblingIds: Array<any> = []) {
+    if (!parentNode || !parentNode.children) return null;
+    const siblingMap = {};
+    beforeSiblingIds.forEach((id) => {
+      siblingMap[id] = true;
+    });
+    const newChildren = parentNode.children.filter(
+      (child: any) => !siblingMap[this.normalizeNodeId(child.id)]
+    );
+    return newChildren.length === 1 ? newChildren[0] : null;
+  }
+  resolveTreeFocusTarget() {
+    if (this.copyFocusContext) {
+      const copyFocusContext = this.copyFocusContext;
+      const parentResult = this.findNodePath(
+        [this.topoList],
+        (node) =>
+          this.isSameTreeNode(
+            node,
+            copyFocusContext.parentId,
+            copyFocusContext.parentObjType
+          )
+      );
+      this.copyFocusContext = null;
+      if (parentResult) {
+        const copiedNode = this.findCopiedNode(
+          parentResult.node,
+          copyFocusContext.siblingIds
+        );
+        if (copiedNode) {
+          return {
+            node: copiedNode,
+            path: parentResult.path.concat(copiedNode),
+            includeTargetInExpand: false,
+          };
+        }
+        return {
+          node: parentResult.node,
+          path: parentResult.path,
+          includeTargetInExpand: true,
+        };
+      }
+    }
+    const currentResult =
+      this.nodeInfo && this.nodeInfo["id"] !== undefined
+        ? this.findNodePath(
+            [this.topoList],
+            (node) =>
+              this.isSameTreeNode(node, this.nodeInfo["id"], this.nodeInfo["objType"])
+          )
+        : null;
+    if (currentResult) {
+      return {
+        node: currentResult.node,
+        path: currentResult.path,
+        includeTargetInExpand: false,
+      };
+    }
+    return {
+      node: this.topoList,
+      path: [this.topoList],
+      includeTargetInExpand: true,
+    };
+  }
+  restoreTreeFocus() {
+    const focusTarget = this.resolveTreeFocusTarget();
+    this.clearSelectedNode([this.topoList]);
+    if (focusTarget && focusTarget.node) {
+      focusTarget.node.selected = true;
+      this.nodeInfo = focusTarget.node;
+      this.expandKeys = this.buildExpandKeys(
+        focusTarget.path,
+        focusTarget.includeTargetInExpand
+      );
+    } else {
+      this.nodeInfo = this.topoList;
+      this.expandKeys = [this.topoList.key];
+    }
+  }
+  scheduleScrollToSelectedTreeNode() {
+    if (this.treeScrollTimer) {
+      clearTimeout(this.treeScrollTimer);
+    }
+    this.treeScrollTimer = setTimeout(() => {
+      if (!this.treeContent || !this.treeContent.nativeElement) {
+        return;
+      }
+      const container = this.treeContent.nativeElement;
+      const selectedNode = container.querySelector(".highlight-sel");
+      if (!selectedNode) {
+        return;
+      }
+      const containerRect = container.getBoundingClientRect();
+      const nodeRect = selectedNode.getBoundingClientRect();
+      if (nodeRect.top < containerRect.top) {
+        container.scrollTop -= containerRect.top - nodeRect.top + 16;
+      } else if (nodeRect.bottom > containerRect.bottom) {
+        container.scrollTop += nodeRect.bottom - containerRect.bottom + 16;
+      }
+    }, 0);
+  }
   // 划分资源确认
   assignHostByComponentId() {
     let url = `businessTopo/assignHostByComponentId.do`;
@@ -852,6 +1012,28 @@ export class HostserverMainComponent implements OnInit {
    * @param node
    */
   copyNode(node: any) {
+    this.copyFocusContext = this.createCopyFocusContext(node);
+    if (this.isArch4Level && node.origin.objType === "node") {
+      let url = `businessTopo/copyVertex.do`;
+      let params = {
+        id: node.origin.id,
+        clusterId: node.origin.clusterId,
+      };
+      this.CmdbService.postDataByFullUrl(
+        url,
+        params,
+        "application/json"
+      ).subscribe((data) => {
+        if (data.code == "000000") {
+          toastr["success"]("复制成功");
+          this.getBusinessTopoBySystemID();
+        } else {
+          this.copyFocusContext = null;
+          toastr["error"](data.message);
+        }
+      });
+      return;
+    }
     let url = `businessTopo/copyCluster.do`;
     let params = {
       bizId: this.maintainGroupID,
@@ -868,6 +1050,7 @@ export class HostserverMainComponent implements OnInit {
         this.resetForms();
         this.getBusinessTopoBySystemID();
       } else {
+        this.copyFocusContext = null;
         toastr["error"](data.message);
       }
     });

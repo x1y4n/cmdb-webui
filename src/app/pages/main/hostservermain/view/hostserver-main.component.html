@@ -74,6 +74,7 @@
           <i class="anticon anticon-search"></i>
         </ng-template>
         <div
+          #treeContent
           class="tree-content"
           [ngStyle]="{
             height: isShowSync ? 'calc(100% - 135px)' : 'calc(100% - 96px)'
@@ -179,6 +180,21 @@
                       node.origin.objType !== 'biz' &&
                       node.origin.id &&
                       isArch4Level === false
+                    "
+                    (click)="copyNode(node); $event.stopPropagation()"
+                  >
+                    复制
+                  </button>
+                  <button
+                    nz-button
+                    nzType="primary"
+                    nzSize="small"
+                    *ngIf="
+                      node.isShow &&
+                      node.origin.objType === 'node' &&
+                      node.origin.id &&
+                      isArch4Level &&
+                      +node.origin.extendflag === 1
                     "
                     (click)="copyNode(node); $event.stopPropagation()"
                   >

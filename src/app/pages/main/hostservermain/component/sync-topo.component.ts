@@ -47,23 +47,19 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   inSync: boolean = false; //是否点击了同步
   inSyncLoading: boolean = false; //是否同步中
   difference: boolean = false; //是否存在差异
-  completion: boolean = false; //是否需要补全
   isone: boolean = true; //是否是新增
   percent: any = 0; //同步进度
   resultStatus: string = ""; //同步结果
-  // add\modify\del\occupied
+  // add\modify\del
   statusList: Array<any> = [
     { name: "新增", color: "#00A950" },
     { name: "删除", color: "#D81E06" },
     { name: "名称变更", color: "#0079FE" },
-    { name: "待补全", color: "#F6B836" },
   ];
   statusColor: any = {
     add: { name: "新增", color: "#00A950" },
     del: { name: "删除", color: "#D81E06" },
     modify: { name: "名称变更", color: "#0079FE" },
-    occupied: { name: "待补全", color: "#F6B836" },
-    addoccupied: { name: "待补全", color: "#F6B836" },
   };
   onlyViewDiff: boolean = false; //仅查看差异
   nodeArr: any = {};
@@ -146,13 +142,19 @@ export class SyncTopoComponent implements OnChanges, OnInit {
         const filteredChildren: any = node.children
           ? this.filterTree(node.children)
           : []; // 如果当前节点type!== undefined 或者有子节点type!== undefined 的，则保留这个节点
-        if (node.changes || filteredChildren.length > 0) {
+        if (this.hasVisibleChange(node.changes) || filteredChildren.length > 0) {
           return { ...node, children: filteredChildren };
         } // 否则这个节点不保留
         return null;
       })
       .filter((node: object) => node !== null); // TypeScript 需要类型守卫来处理 null
     return arr;
+  }
+  hasVisibleChange(change: string) {
+    return !!this.statusColor[change];
+  }
+  getNodeChangeColor(change: string) {
+    return this.hasVisibleChange(change) ? this.statusColor[change].color : "";
   }
   // 仅展示差异
   diffChange(value: boolean): void {
@@ -161,58 +163,6 @@ export class SyncTopoComponent implements OnChanges, OnInit {
     } else {
       this.nodes_right = [new NzTreeNode(this.nodeArr)];
     }
-  }
-  // 更新节点 名称 和 编辑状态
-  editNodeArrTitle(node: any, list: any) {
-    return list.map(
-      (res: {
-        id: any;
-        name: any;
-        items: any;
-        children: any;
-        title: any;
-        key: any;
-      }) => {
-        let data = {
-          ...res,
-          children: this.editNodeArrTitle(node, res.children || []),
-          items: this.editNodeArrTitle(node, res.items || []),
-        };
-        if (res.key === node.key) {
-          data.title = node.origin.name;
-          data.name = node.origin.name;
-          data["edit"] = node.origin.edit;
-        }
-        return data;
-      }
-    );
-  }
-  // 是否为空
-  isEmptyOrWhitespace(str: string) {
-    return !str || /^\s*$/.test(str);
-  }
-  // 保存后修改树中名字
-  onInputBlur(node: any): void {
-    if (this.isEmptyOrWhitespace(node.origin.name)) {
-      return toastr["error"]("名称不可以为空");
-    }
-    this.CmdbService.getDataByFullUrl(
-      `businessTopo/checkIsOccupiedByname.do?bizId=${this.maintainGroupID}&Id=${node.origin.id}&Name=${node.origin.name}`
-    ).subscribe((data) => {
-      if (data.code === "000000" && !data.data) {
-        node.origin.edit = false;
-        this.nodeArr.children = this.editNodeArrTitle(
-          node,
-          this.nodeArr.children
-        );
-      } else {
-        toastr["error"](data.message);
-      }
-    });
-  }
-  editTitle(node: any): void {
-    node.origin.edit = true;
-    this.nodeArr.children = this.editNodeArrTitle(node, this.nodeArr.children);
   }
   // 校验表单
   timer: any = null;
@@ -275,12 +225,14 @@ export class SyncTopoComponent implements OnChanges, OnInit {
             this.syncMsg = "当前拓扑结构与统一架构版本拓扑结构无差异!";
           }
         } else {
-          this.getBaetsList("getTopo4LevelBaetsList");
-          this.getBaetsList("getTopo4LevelAlarmList");
           this.resultStatus = "warning";
           this.difference = data.data[0].isdifference;
-          this.completion = data.data[0].isplaceholder;
           this.isone = data.data[0].isone;
+          this.onlyViewDiff = false;
+          if (this.difference) {
+            this.getBaetsList("getTopo4LevelBaetsList");
+            this.getBaetsList("getTopo4LevelAlarmList");
+          }
           this.nodeArr = {
             title: this.groupName,
             key: this.maintainGroupID,
@@ -329,35 +281,8 @@ export class SyncTopoComponent implements OnChanges, OnInit {
       }
     );
   }
-  // 校验待补全是否填写
-  complete = true;
-  checkTree(list: any[]) {
-    try {
-      list.forEach((res) => {
-        if (this.complete) {
-          if (
-            ((res.changes === "occupied" || res.changes === "addoccupied") &&
-              res.title === "") ||
-            res.edit
-          ) {
-            this.complete = false;
-          }
-          if (res.children.length) {
-            this.checkTree(res.children);
-          }
-        } else {
-          return;
-        }
-      });
-    } catch (e) {}
-  }
 
   handleOk(): void {
-    this.complete = true;
-    this.checkTree(this.nodeArr.children);
-    if (!this.complete) {
-      return toastr["warning"](`请确认已补全并保存`);
-    }
     this.save();
   }
   goBack() {

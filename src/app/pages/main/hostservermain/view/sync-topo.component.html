@@ -102,7 +102,9 @@
         <div *ngIf="resultStatus === 'info'">切勿关闭窗口，正在同步……</div>
         <div *ngIf="resultStatus === 'error'">出错了！</div>
         <div *ngIf="resultStatus === 'success'">同步成功！</div>
-        <div *ngIf="resultStatus === 'warning'">拓扑变更确认</div>
+        <div *ngIf="resultStatus === 'warning'">
+          {{ difference ? "拓扑变更确认" : "同步确认" }}
+        </div>
       </ng-template>
       <ng-template #description>
         <div *ngIf="resultStatus === 'error'">
@@ -118,36 +120,25 @@
         <div *ngIf="resultStatus === 'warning'">
           <ul>
             <li>
-              目标版本和当前版本的拓扑结构
+              {{ difference ? "目标版本和当前版本的拓扑结构" : "目标版本拓扑结构" }}
               <span [ngStyle]="{ color: difference ? '#f5222d' : '#52c41a' }">{{
                 difference ? "存在" : "不存在"
               }}</span>
               差异
             </li>
-            <li>
-              目标版本
-              <span [ngStyle]="{ color: completion ? '#f5222d' : '#52c41a' }">{{
-                completion ? "存在" : "不存在"
-              }}</span>
-              需要补全的拓扑
-            </li>
           </ul>
           <!-- tree -->
-          <header>
+          <p *ngIf="!difference" style="margin-bottom: 12px">
+            请确认同步预览结果，确认后将执行同步。
+          </p>
+          <header *ngIf="difference">
             <div class="status">
-              <span
-                *ngFor="let option of difference ? statusList : [statusList[3]]"
-                [ngStyle]="{ color: option.color }"
-              >
+              <span *ngFor="let option of statusList" [ngStyle]="{ color: option.color }">
                 <i class="anticon anticon-info-circle-o"></i>
                 {{ option.name }}
               </span>
             </div>
-            <label
-              nz-checkbox
-              [(ngModel)]="onlyViewDiff"
-              (ngModelChange)="diffChange($event)"
-            >
+            <label nz-checkbox [(ngModel)]="onlyViewDiff" (ngModelChange)="diffChange($event)">
               仅查看差异
             </label>
           </header>
@@ -180,56 +171,19 @@
               style="height: 300px; overflow: auto"
             >
               <nz-divider
-                *ngIf="difference"
                 style="margin: 0"
-                nzText="目标版本"
+                [nzText]="difference ? '目标版本' : '同步预览'"
                 nzOrientation="left"
               ></nz-divider>
               <nz-tree [(ngModel)]="nodes_right" [nzDefaultExpandAll]="true">
                 <ng-template #nzTreeTemplate let-node>
                   <div
                     class="node-item"
-                    [ngStyle]="{
-                      color: node.origin.changes
-                        ? statusColor[node.origin.changes].color
-                        : ''
-                    }"
+                    [ngStyle]="{ color: getNodeChangeColor(node.origin.changes) }"
                   >
-                    <span *ngIf="!node.origin.edit" style="margin-right: 4px">
+                    <span style="margin-right: 4px">
                       {{ node.origin.name || node.title || "--" }}
                     </span>
-                    <div
-                      style="display: flex; align-items: center"
-                      *ngIf="node.origin.edit"
-                    >
-                      <input
-                        style="width: calc(100% - 32px); margin-right: 8px"
-                        nz-input
-                        nzSize="small"
-                        placeholder="请输入名称"
-                        [(ngModel)]="node.origin.name"
-                      />
-
-                      <button
-                        (click)="onInputBlur(node)"
-                        nzSize="small"
-                        nz-button
-                        nzType="default"
-                      >
-                        <i class="anticon anticon-save"></i>
-                      </button>
-                    </div>
-                    <img
-                      class="icon"
-                      *ngIf="
-                        (node.origin.changes === 'occupied' ||
-                          node.origin.changes === 'addoccupied') &&
-                        !node.origin.edit
-                      "
-                      src="./image/bianji1.svg"
-                      alt=""
-                      (click)="editTitle(node)"
-                    />
                     <nz-popover
                       [nzPlacement]="'right'"
                       *ngIf="
@@ -305,7 +259,7 @@
           </div>
 
           <div>
-            <span class="link" (click)="handleOk()"> 已确认，已补全</span>
+            <span class="link" (click)="handleOk()"> 确认同步</span>
           </div>
         </div>
       </ng-template>
