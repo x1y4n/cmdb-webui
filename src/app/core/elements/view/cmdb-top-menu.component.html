@@ -762,6 +762,8 @@
   [nzTitle]="modalTitle5"
   [nzContent]="modalContent5"
   [nzFooter]="modalFooter5"
+  [nzMaskClosable]="!claimSubmitting"
+  [nzClosable]="!claimSubmitting"
   (nzOnCancel)="handleResetCancel()"
 >
   <ng-template #modalTitle5> 认领机器 </ng-template>
@@ -769,7 +771,8 @@
     <button
       nz-button
       nzType="default"
-      [nzLoading]="isSaving"
+      [nzLoading]="claimSubmitting && claimSubmitAction === 'sync'"
+      [disabled]="claimSubmitting"
       (click)="overrideClaimComponent(1, 'syncToBkCmdb')"
     >
       确认并同步到蓝鲸
@@ -777,16 +780,23 @@
     <button
       nz-button
       nzType="primary"
-      [nzLoading]="isSaving"
+      [nzLoading]="claimSubmitting && claimSubmitAction === 'claim'"
+      [disabled]="claimSubmitting"
       (click)="overrideClaimComponent(1)"
     >
       确认
     </button>
-    <button nz-button nzType="default" (click)="handleResetCancel()">
+    <button
+      nz-button
+      nzType="default"
+      [disabled]="claimSubmitting"
+      (click)="handleResetCancel()"
+    >
       取消
     </button>
   </ng-template>
   <ng-template #modalContent5>
+    <nz-spin [nzSpinning]="claimSubmitting" [nzTip]="claimSubmitTip">
     <p style="margin: 10px 0 10px 0">机器列表：已勾选资源（共{{selectedList.length}}个，
       <span *ngFor="let item of claim.groupArr;let isLast = last">{{item.label}} {{item.count}}个
         <span *ngIf="!isLast">，</span>
@@ -810,9 +820,9 @@
       <div class="flex-1 mr-16">
         <div class="mb-10">选择维护组：</div>
         <nz-select class="w-full" nzShowSearch nzAllowClear nzPlaceHolder="请选择维护组" [(ngModel)]="claim.maintainGroupID" (ngModelChange)="changeMaintainGroupID($event)">
-          <nz-option 
-            nzLabel="[{{item.maintainGroupID}}]{{item.groupName}}" 
-            nzValue="{{item.maintainGroupID}}" 
+          <nz-option
+            nzLabel="[{{item.maintainGroupID}}]{{item.groupName}}"
+            nzValue="{{item.maintainGroupID}}"
             *ngFor="let item of claim.maintainGroupList">
           </nz-option>
         </nz-select>
@@ -820,9 +830,9 @@
       <div class="flex-1">
         <div class="mb-10">所属系统：</div>
         <nz-select class="w-full" nzShowSearch nzAllowClear nzPlaceHolder="请选择所属系统" [(ngModel)]="claim.appSystemID">
-          <nz-option 
-            nzLabel="[{{item.ID}}]{{item.Name}}" 
-            nzValue="{{item.ID}}" 
+          <nz-option
+            nzLabel="[{{item.ID}}]{{item.Name}}"
+            nzValue="{{item.ID}}"
             *ngFor="let item of claim.systemList">
           </nz-option>
         </nz-select>
@@ -998,6 +1008,7 @@
         </li>
       </ul>
     </div> -->
+    </nz-spin>
   </ng-template>
 </nz-modal>
 

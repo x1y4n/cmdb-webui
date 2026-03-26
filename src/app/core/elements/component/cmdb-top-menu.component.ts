@@ -161,7 +161,11 @@ export class CmdbTopMenuComponent implements OnInit {
     groupArr:[]
   }
 
-  
+  claimSubmitting: boolean = false;
+  claimSubmitAction: string = "";
+  claimSubmitTip: string = "";
+
+
 
   totalAll = 0; //铃铛总数
   total1All = 0; //铃铛总数
@@ -263,8 +267,16 @@ export class CmdbTopMenuComponent implements OnInit {
 
   //认领覆写组件
   overrideClaimComponent(confirm: Boolean, type: string) {
+    if (this.claimSubmitting) {
+      return;
+    }
+    this.claimSubmitting = true;
+    this.claimSubmitAction = type === "syncToBkCmdb" ? "sync" : "claim";
+    this.claimSubmitTip =
+      this.claimSubmitAction === "sync"
+        ? "正在认领并同步到蓝鲸，请稍候..."
+        : "正在认领机器，请稍候...";
     let url = `warehouse/setMaintainGroup2.do`;
-    
     let params = {
      instanceID: this.selectedList.map((item:any) => {
       return item.InstanceID || item.instanceID
@@ -274,7 +286,6 @@ export class CmdbTopMenuComponent implements OnInit {
      }),
      maintainGroupID: this.claim.maintainGroupID,
      appSystemID: this.claim.appSystemID,
-     
     };
 
     if(this.selectModalType === 1) {
@@ -288,20 +299,34 @@ export class CmdbTopMenuComponent implements OnInit {
       url,
       params,
       "application/json"
-    ).subscribe((data) => {
-      if (data["code"] == "000000") {
-        if (confirm) {
-          swal("认领成功", "", "success");
+    ).subscribe(
+      (data) => {
+        if (data["code"] == "000000") {
+          if (confirm) {
+            swal("认领成功", "", "success");
+          } else {
+            swal("拒绝成功", "", "success");
+          }
+          this.getTable();
+          this.transferNotConfirm();
+          this.isResetVisible1 = false;
+          this.resetClaimSubmitState();
         } else {
-          swal("拒绝成功", "", "success");
+          swal("认领失败", data.message, "error");
+          this.resetClaimSubmitState();
         }
-        this.getTable()
-        this.transferNotConfirm()
-         this.isResetVisible1 = false
-      } else {
-        swal("认领失败", data.message, "error");
+      },
+      () => {
+        swal("认领失败", "请求超时或网络异常，请稍后重试", "error");
+        this.resetClaimSubmitState();
       }
-    });
+    );
+  }
+
+  resetClaimSubmitState() {
+    this.claimSubmitting = false;
+    this.claimSubmitAction = "";
+    this.claimSubmitTip = "";
   }
 
   groupAndCount(arr:any[], field:string) {
@@ -326,8 +351,8 @@ export class CmdbTopMenuComponent implements OnInit {
         return result;
       }
       // 处理字段值为对象的情况（转为字符串避免键冲突）
-      const key = typeof fieldValue === 'object' && fieldValue !== null 
-        ? JSON.stringify(fieldValue) 
+      const key = typeof fieldValue === 'object' && fieldValue !== null
+        ? JSON.stringify(fieldValue)
         : fieldValue;
       // 统计数量
       result[key] = (result[key] || 0) + 1;
@@ -492,7 +517,6 @@ export class CmdbTopMenuComponent implements OnInit {
           // 默认带出所属拓扑 未分派需要单独校验
           console.log('res',res)
           console.log('topoSys',topoSys)
-          
           if ( (topoSys.length && topoSys.includes(res.origin.id)) || (!topoSys.length && res.title === "未分派")) {
             res.origin.checked = true;
             this.checkboxChange(res, true);
@@ -798,6 +822,7 @@ export class CmdbTopMenuComponent implements OnInit {
     }
     this.selectedList = final;
     if (index == 1 || index == 3) {
+      this.resetClaimSubmitState();
       this.isResetVisible1 = true;
       this.getMaintainGroupAndTopo();
       // $('#shareModal').modal('show')
@@ -1367,12 +1392,16 @@ export class CmdbTopMenuComponent implements OnInit {
   }
 
   handleResetCancel(): void {
+    if (this.claimSubmitting) {
+      return;
+    }
     this.isResetVisible1 = false;
     this.isResetVisible2 = false;
     this.selMainID = "";
     this.selectedPerson = "";
     this.appSystemID = "";
     this.maintainKey = "";
+    this.resetClaimSubmitState();
   }
 
   keyword: string = "";
