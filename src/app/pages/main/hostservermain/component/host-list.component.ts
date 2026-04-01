@@ -696,12 +696,12 @@ export class HostListComponent implements OnChanges, OnInit {
     }
   }
   selectOptionList: any = {};
-  getInsRef(attr: any) {
+  getInsRef(attr: any, idStr?: string) {
     let url =
       "moduleAttributes/getAttributesReference.do?attributesID=" +
       attr.attributesID;
-    if (attr.attributesName === "所属应用系统") {
-      url = `/instance/getAppSystemAndMaintainGroupByUser.do`;
+    if (attr.attributesName === "所属应用系统" && idStr) {
+      url = `/instance/getAppSystemAndMaintainGroupByUser.do?id=${idStr}&moduleID=${this.module_id}`;
     }
 
     this.CmdbService.getDataByFullUrl(url).subscribe((data) => {
@@ -720,6 +720,7 @@ export class HostListComponent implements OnChanges, OnInit {
         this.selectOptionList[attr.attributesID] = result.slice(0, 20);
         this.insRefData[attr.attributesName] = result;
       } else {
+        toastr["warning"](data["message"]);
         this.insRefData[attr.instanceColumnName] = [];
         this.insRefData[attr.attributesName] = [];
       }
@@ -1577,6 +1578,7 @@ export class HostListComponent implements OnChanges, OnInit {
     if (this.selectedIDs.length === 0) {
       return toastr["warning"](`请选择主机`);
     }
+    this.getInsRef({attributesName:"所属应用系统"}, this.selectedIDs.join(','));
     this.appSystemId = null;
     this.openEditSys = true;
   }
