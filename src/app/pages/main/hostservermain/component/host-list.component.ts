@@ -100,6 +100,8 @@ export class HostListComponent implements OnChanges, OnInit {
   hostserverTitle: String = "";
   removerUserId: number = 0;
   layerIndex: number = -1;
+  assetAuthInfoList: Array<any> = [];
+  assetAuthLayerIndex: number = -1;
   // exportLoading: Boolean = false
   exportLoading: number = 0;
   checkRela: any = []; // 导出时多选关系
@@ -200,6 +202,7 @@ export class HostListComponent implements OnChanges, OnInit {
   timeout: any = null;
   ngOnChanges(changes: SimpleChanges) {
     let that = this;
+    that.activehost = +that.module_id === 83;
     // 防抖防止多次调用
     clearTimeout(that.timeout);
     that.timeout = setTimeout(() => {
@@ -211,8 +214,6 @@ export class HostListComponent implements OnChanges, OnInit {
         that.indeterminate1 = false;
         that.pageIndex = 1;
         that.selectedIDs.splice(0);
-
-        that.activehost = that.module_id === 83;
 
         that.resetFilters();
         that.getInstanceListByGroupID();
@@ -1257,6 +1258,99 @@ export class HostListComponent implements OnChanges, OnInit {
   /**
    * 变更记录
    */
+  showAssetAuthUserInfo(): void {
+    if (this.selectedIDs.length === 0) {
+      return toastr["warning"]("请选择一台主机");
+    }
+    if (this.selectedIDs.length > 1) {
+      return toastr["warning"]("仅支持单主机查询");
+    }
+    const hostInfo = this.modalList[0] || {};
+    const ip = hostInfo["IP"];
+    if (!ip) {
+      return toastr["warning"]("当前主机缺少IP信息");
+    }
+    this.wait = layer.open({
+      type: 3,
+      time: 10000,
+      zIndex: layer.zIndex,
+      success: function (layero: any) {
+        layer.setTop(layero);
+      },
+    });
+    const url = `instance/getAssetAuthUserInfoByIp.do?ip=${encodeURIComponent(
+      ip
+    )}`;
+    this.CmdbService.getDataByFullUrl(url).subscribe(
+      (data) => {
+        layer.close(this.wait);
+        if (data["code"] === "000000") {
+          this.assetAuthInfoList = (data.data || []).map((item: any) => {
+            return {
+              ...item,
+              authList: this.normalizeAssetAuthUsers(item.auths),
+            };
+          });
+          this.openAssetAuthLayer(ip);
+        } else {
+          toastr["warning"](data["message"] || "查询失败");
+        }
+      },
+      () => {
+        layer.close(this.wait);
+        toastr["error"]("查询堡垒机授权人员失败");
+      }
+    );
+  }
+
+  normalizeAssetAuthUsers(auths: any): Array<string> {
+    const authArray = Array.isArray(auths) ? auths : [auths];
+    const userList: Array<string> = [];
+    authArray.forEach((item: any) => {
+      if (item === null || item === undefined) {
+        return;
+      }
+      item
+        .toString()
+        .split(",")
+        .map((user: string) => user.trim())
+        .filter((user: string) => user.length > 0)
+        .forEach((user: string) => {
+          if (userList.indexOf(user) === -1) {
+            userList.push(user);
+          }
+        });
+    });
+    return userList;
+  }
+
+  openAssetAuthLayer(ip: string): void {
+    if (this.assetAuthLayerIndex !== -1) {
+      layer.close(this.assetAuthLayerIndex);
+    }
+    const title = "Asset Auth Users" + (ip ? ` - ${ip}` : "");
+    setTimeout(() => {
+      this.assetAuthLayerIndex = layer.open({
+        type: 1,
+        title: [title, "text-align: left;font-size: 18px;font-weight: 600"],
+        content: $(`#assetAuthInfo`),
+        area: ["920px", "620px"],
+        shade: 0,
+        maxmin: false,
+        moveOut: true,
+        offset: "auto",
+        zIndex: layer.zIndex,
+        success: function (layero: any) {
+          layer.setTop(layero);
+        },
+        end: () => {
+          this.assetAuthLayerIndex = -1;
+          $("#assetAuthInfo").css({ display: "none" });
+        },
+      });
+    }, 0);
+  }
+
   getRecord() {
     this.modifiedpageIndex = 1;
     let username = this.validateFormServer.value.username || "";

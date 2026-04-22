@@ -20,30 +20,12 @@
           <i class="anticon anticon-search" (click)="hostServerSearch()"></i>
         </ng-template>
       </div>
-      <div>
-        <button
-          nz-button
-          nzType="default"
-          nzValue="small"
-          (click)="toTransfer()"
-          [disabled]="!isSystemSome"
-        >
-          调整拓扑归属
-        </button>
-
-        <button
-          nz-button
-          nzType="default"
-          nzValue="small"
-          *ngIf="activehost"
-          (click)="editDetail()"
-        >
-          编辑
-        </button>
+      <div class="hostserver-main-actions">
         <button
           nz-button
           nzType="primary"
           nzValue="small"
+          class="hostserver-action-system"
           *ngIf="activehost"
           (click)="changeEditSys()"
         >
@@ -53,10 +35,31 @@
           nz-button
           nzType="primary"
           nzValue="small"
+          class="hostserver-action-transfer"
           *ngIf="![183, 185].includes(module_id)"
           (click)="transferHost()"
         >
           移交
+        </button>
+        <button
+          nz-button
+          nzType="default"
+          nzValue="small"
+          class="hostserver-action-topo"
+          (click)="toTransfer()"
+          [disabled]="!isSystemSome"
+        >
+          调整拓扑归属
+        </button>
+        <button
+          nz-button
+          nzType="default"
+          nzValue="small"
+          class="hostserver-action-edit"
+          *ngIf="activehost"
+          (click)="editDetail()"
+        >
+          编辑
         </button>
         <!-- <button
           nz-button
@@ -67,14 +70,25 @@
         >
           下架
         </button> -->
-        <button
-          nz-button
-          nzType="default"
-          nzValue="small"
-          (click)="showExport()"
+        <nz-dropdown
+          class="hostserver-action-more"
+          nzPlacement="bottomRight"
         >
-          导出当前设备类型
-        </button>
+          <button nz-button nzType="default" nzValue="small" nz-dropdown>
+            <span>更多</span>
+            <i class="anticon anticon-down"></i>
+          </button>
+          <ul nz-menu class="hostserver-more-menu">
+            <li nz-menu-item (click)="showExport()">导出当前设备类型</li>
+            <li
+              nz-menu-item
+              *ngIf="activehost"
+              (click)="showAssetAuthUserInfo()"
+            >
+              查询堡垒机授权人员
+            </li>
+          </ul>
+        </nz-dropdown>
       </div>
     </div>
     <nz-table
@@ -1734,4 +1748,62 @@
       </nz-select>
     </nz-row>
   </nz-modal>
+  <div
+    id="assetAuthInfo"
+    class="asset-auth-modal"
+    style="display: none; padding: 24px"
+  >
+    <div *ngIf="assetAuthInfoList.length; else assetAuthEmpty">
+      <div class="asset-auth-card" *ngFor="let item of assetAuthInfoList">
+        <div class="asset-auth-grid">
+          <div class="asset-auth-field">
+            <span class="asset-auth-label">IP</span>
+            <span class="asset-auth-value">{{ item.ip || "-" }}</span>
+          </div>
+          <div class="asset-auth-field">
+            <span class="asset-auth-label">名称</span>
+            <span class="asset-auth-value">{{ item.name || "-" }}</span>
+          </div>
+          <div class="asset-auth-field">
+            <span class="asset-auth-label">Owner</span>
+            <span class="asset-auth-value">{{ item.owner || "-" }}</span>
+          </div>
+          <div class="asset-auth-field">
+            <span class="asset-auth-label">所属系统</span>
+            <span class="asset-auth-value">{{ item.app_system || "-" }}</span>
+          </div>
+          <div class="asset-auth-field">
+            <span class="asset-auth-label">操作系统</span>
+            <span class="asset-auth-value">{{ item.opt_system || "-" }}</span>
+          </div>
+          <div class="asset-auth-field">
+            <span class="asset-auth-label">环境</span>
+            <span class="asset-auth-value">{{ item.env || "-" }}</span>
+          </div>
+          <div class="asset-auth-field">
+            <span class="asset-auth-label">状态</span>
+            <span class="asset-auth-value">{{ item.state || "-" }}</span>
+          </div>
+          <div class="asset-auth-field">
+            <span class="asset-auth-label">创建时间</span>
+            <span class="asset-auth-value">{{ item.create_time || "-" }}</span>
+          </div>
+        </div>
+        <div class="asset-auth-users">
+          <div class="asset-auth-label">授权人员</div>
+          <div class="asset-auth-user-list" *ngIf="item.authList.length; else authListEmpty">
+            <span class="asset-auth-user" *ngFor="let user of item.authList">
+              {{ user }}
+            </span>
+          </div>
+          <ng-template #authListEmpty>
+            <span class="asset-auth-empty-text">暂无授权人员</span>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+    <ng-template #assetAuthEmpty>
+      <div class="asset-auth-empty-text">暂无查询结果</div>
+    </ng-template>
+  </div>
 </div>

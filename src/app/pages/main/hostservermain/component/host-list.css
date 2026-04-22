@@ -22,10 +22,23 @@
 .hostserver-main-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 16px;
 }
-.hostserver-main-header button {
+.hostserver-main-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.hostserver-main-actions > button,
+.hostserver-main-actions > nz-dropdown {
   margin-left: 8px;
+}
+.hostserver-action-system {
+  margin-left: 0 !important;
+}
+.hostserver-action-topo {
+  margin-left: 18px !important;
 }
 .hostserver-main thead tr th {
   background: #f0f3f5;
@@ -104,6 +117,8 @@ td {
   width: 70px !important;
 }
 .custom-filter-dropdown {
+  width: 168px;
+  box-sizing: border-box;
   padding: 8px;
   border-radius: 6px;
   background: #fff;
@@ -169,11 +184,16 @@ td {
   text-indent: 0 !important;
 } */
 
-::ng-deep .ant-dropdown {
-  width: 168px !important;
-}
 ::ng-deep .ant-radio-inner {
   border-radius: 50% !important;
+}
+::ng-deep .hostserver-more-menu.ant-dropdown-menu {
+  min-width: 160px;
+  width: auto;
+}
+::ng-deep .hostserver-more-menu .ant-dropdown-menu-item,
+::ng-deep .hostserver-more-menu.ant-dropdown-menu > li {
+  white-space: nowrap;
 }
 
 .ellipsis {
@@ -240,4 +260,56 @@ td {
 ::ng-deep ::-webkit-scrollbar-track {
   background: transparent;
   -webkit-box-shadow: inset 0 0 6px #d0d0d0;
+}
+.asset-auth-modal {
+  background: #fff;
+  height: 100%;
+  overflow: auto;
+}
+.asset-auth-card {
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.asset-auth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 12px;
+}
+.asset-auth-field {
+  display: flex;
+  align-items: flex-start;
+}
+.asset-auth-label {
+  width: 88px;
+  color: #666;
+  flex-shrink: 0;
+}
+.asset-auth-value {
+  color: #222;
+  word-break: break-all;
+}
+.asset-auth-users {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+.asset-auth-user-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.asset-auth-user {
+  display: inline-block;
+  padding: 2px 10px;
+  line-height: 22px;
+  color: #2f54eb;
+  background: #f0f5ff;
+  border: 1px solid #d6e4ff;
+  border-radius: 12px;
+}
+.asset-auth-empty-text {
+  color: #999;
 }
