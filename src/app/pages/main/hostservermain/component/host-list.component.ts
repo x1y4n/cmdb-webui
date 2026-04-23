@@ -1278,9 +1278,7 @@ export class HostListComponent implements OnChanges, OnInit {
         layer.setTop(layero);
       },
     });
-    const url = `instance/getAssetAuthUserInfoByIp.do?ip=${encodeURIComponent(
-      ip
-    )}`;
+    const url = `instance/getAssetAuthUserInfoByIp.do?ip=${ip}`;
     this.CmdbService.getDataByFullUrl(url).subscribe(
       (data) => {
         layer.close(this.wait);
@@ -1328,13 +1326,13 @@ export class HostListComponent implements OnChanges, OnInit {
     if (this.assetAuthLayerIndex !== -1) {
       layer.close(this.assetAuthLayerIndex);
     }
-    const title = "Asset Auth Users" + (ip ? ` - ${ip}` : "");
+    const title = "堡垒机授权人员清单" + (ip ? ` - ${ip}` : "");
     setTimeout(() => {
       this.assetAuthLayerIndex = layer.open({
         type: 1,
         title: [title, "text-align: left;font-size: 18px;font-weight: 600"],
         content: $(`#assetAuthInfo`),
-        area: ["920px", "620px"],
+        area: ["1400px", "620px"],
         shade: 0,
         maxmin: false,
         moveOut: true,

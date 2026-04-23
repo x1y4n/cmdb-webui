@@ -1231,8 +1231,8 @@
                           </span>
                         </span>
                       </span>
-                      <!-- <input *ngIf="row.attributesType !== 'OPTION'" 
-                      class="attr-span-right form-control input-ins-right" 
+                      <!-- <input *ngIf="row.attributesType !== 'OPTION'"
+                      class="attr-span-right form-control input-ins-right"
                       [ngClass]="{'attr-span-right-item':row.attributesType == 'LONGSTRING'||row.attributesType == 'TEXT','attr-span-right':row.attributesType != 'LONGSTRING'&&row.attributesType != 'TEXT' }"
                       [(ngModel)]='editModuleIns[row.attributesName]' maxlength="1000"
                       type='text '
@@ -1754,53 +1754,62 @@
     style="display: none; padding: 24px"
   >
     <div *ngIf="assetAuthInfoList.length; else assetAuthEmpty">
-      <div class="asset-auth-card" *ngFor="let item of assetAuthInfoList">
-        <div class="asset-auth-grid">
-          <div class="asset-auth-field">
-            <span class="asset-auth-label">IP</span>
-            <span class="asset-auth-value">{{ item.ip || "-" }}</span>
-          </div>
-          <div class="asset-auth-field">
-            <span class="asset-auth-label">名称</span>
-            <span class="asset-auth-value">{{ item.name || "-" }}</span>
-          </div>
-          <div class="asset-auth-field">
-            <span class="asset-auth-label">Owner</span>
-            <span class="asset-auth-value">{{ item.owner || "-" }}</span>
-          </div>
-          <div class="asset-auth-field">
-            <span class="asset-auth-label">所属系统</span>
-            <span class="asset-auth-value">{{ item.app_system || "-" }}</span>
-          </div>
-          <div class="asset-auth-field">
-            <span class="asset-auth-label">操作系统</span>
-            <span class="asset-auth-value">{{ item.opt_system || "-" }}</span>
-          </div>
-          <div class="asset-auth-field">
-            <span class="asset-auth-label">环境</span>
-            <span class="asset-auth-value">{{ item.env || "-" }}</span>
-          </div>
-          <div class="asset-auth-field">
-            <span class="asset-auth-label">状态</span>
-            <span class="asset-auth-value">{{ item.state || "-" }}</span>
-          </div>
-          <div class="asset-auth-field">
-            <span class="asset-auth-label">创建时间</span>
-            <span class="asset-auth-value">{{ item.create_time || "-" }}</span>
-          </div>
-        </div>
-        <div class="asset-auth-users">
-          <div class="asset-auth-label">授权人员</div>
-          <div class="asset-auth-user-list" *ngIf="item.authList.length; else authListEmpty">
-            <span class="asset-auth-user" *ngFor="let user of item.authList">
-              {{ user }}
-            </span>
-          </div>
-          <ng-template #authListEmpty>
-            <span class="asset-auth-empty-text">暂无授权人员</span>
-          </ng-template>
-        </div>
-      </div>
+      <nz-table
+        #assetAuthTable
+        class="asset-auth-table"
+        nzBordered
+        nzSize="middle"
+        [nzShowPagination]="false"
+        [nzData]="assetAuthInfoList"
+        [nzScroll]="{ x: '1160px', y: '460px' }"
+      >
+        <thead>
+          <tr>
+            <th nzWidth="150px">IP</th>
+            <th nzWidth="160px">名称</th>
+            <th nzWidth="260px">授权人员</th>
+            <th nzWidth="120px">资产负责人</th>
+            <th nzWidth="160px">所属系统</th>
+            <th nzWidth="120px">操作系统</th>
+            <th nzWidth="100px">环境</th>
+            <th nzWidth="90px">状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of assetAuthTable.data">
+            <td><span class="asset-auth-cell-text">{{ item.ip || "-" }}</span></td>
+            <td><span class="asset-auth-cell-text">{{ item.name || "-" }}</span></td>
+            <td>
+              <div
+                class="asset-auth-user-list"
+                *ngIf="item.authList.length; else authListEmpty"
+              >
+                <span class="asset-auth-user" *ngFor="let user of item.authList">
+                  {{ user }}
+                </span>
+              </div>
+              <ng-template #authListEmpty>
+                <span class="asset-auth-empty-text">暂无授权人员</span>
+              </ng-template>
+            </td>
+            <td><span class="asset-auth-cell-text">{{ item.owner || "-" }}</span></td>
+            <td>
+              <span class="asset-auth-cell-text">{{
+                item.app_system || "-"
+              }}</span>
+            </td>
+            <td>
+              <span class="asset-auth-cell-text">{{
+                item.opt_system || "-"
+              }}</span>
+            </td>
+            <td><span class="asset-auth-cell-text">{{ item.env || "-" }}</span></td>
+            <td>
+              <span class="asset-auth-cell-text">{{ item.state || "-" }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
     </div>
     <ng-template #assetAuthEmpty>
       <div class="asset-auth-empty-text">暂无查询结果</div>

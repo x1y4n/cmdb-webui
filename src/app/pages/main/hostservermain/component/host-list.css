@@ -264,37 +264,29 @@ td {
 .asset-auth-modal {
   background: #fff;
   height: 100%;
-  overflow: auto;
+  overflow: hidden;
 }
-.asset-auth-card {
-  border: 1px solid #e8e8e8;
-  border-radius: 4px;
-  padding: 16px 20px;
-  margin-bottom: 16px;
+.asset-auth-table {
+  height: 100%;
 }
-.asset-auth-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 24px;
-  row-gap: 12px;
-}
-.asset-auth-field {
-  display: flex;
-  align-items: flex-start;
-}
-.asset-auth-label {
-  width: 88px;
-  color: #666;
-  flex-shrink: 0;
-}
-.asset-auth-value {
+.asset-auth-cell-text {
   color: #222;
   word-break: break-all;
+  white-space: normal;
 }
-.asset-auth-users {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid #f0f0f0;
+.asset-auth-table ::ng-deep .ant-table-wrapper,
+.asset-auth-table ::ng-deep .ant-spin-nested-loading,
+.asset-auth-table ::ng-deep .ant-spin-container,
+.asset-auth-table ::ng-deep .ant-table,
+.asset-auth-table ::ng-deep .ant-table-content {
+  height: 100%;
+}
+.asset-auth-table ::ng-deep .ant-table-body {
+  min-height: 460px;
+}
+.asset-auth-table ::ng-deep th,
+.asset-auth-table ::ng-deep td {
+  vertical-align: top;
 }
 .asset-auth-user-list {
   display: flex;
