@@ -115,8 +115,12 @@ export class SyncTopoComponent implements OnChanges, OnInit {
       `businessTopo/isArchSync5Level.do?bizId=${this.maintainGroupID}`
     ).subscribe((data) => {
       if (data.code == "000000") {
-        let { isArch5level, isOne5Topo } = data.data;
-        this.isSync5Level = isArch5level === "true" && isOne5Topo === "false";
+        let { isArch5level, isOne5Topo, is4LevelSync } = data.data;
+        // 只有支持 5 层且当前未发生过 4 层同步、也不是单套 5 层拓扑时，才展示“同步完整5层数据”
+        this.isSync5Level =
+          isArch5level === "true" &&
+          isOne5Topo !== "true" &&
+          is4LevelSync !== "true";
       } else {
         toastr["error"](data.message);
       }
