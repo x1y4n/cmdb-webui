@@ -333,6 +333,14 @@
       </button>
       <button
         nz-button
+        nzType="primary"
+        style="float: left; margin-left: 8px"
+        (click)="setMaintainGroupHost(3, true)"
+      >
+        认领(保留原有拓扑)
+      </button>
+      <button
+        nz-button
         nzType="default"
         style="float: left"
         (click)="setMaintainGroupHost(4)"
@@ -773,7 +781,7 @@
       nzType="default"
       [nzLoading]="claimSubmitting && claimSubmitAction === 'sync'"
       [disabled]="claimSubmitting"
-      (click)="overrideClaimComponent(1, 'syncToBkCmdb')"
+      (click)="overrideClaimComponent(1, 'syncToBkCmdb', keepOriginalTopology)"
     >
       确认并同步到蓝鲸
     </button>
@@ -782,7 +790,7 @@
       nzType="primary"
       [nzLoading]="claimSubmitting && claimSubmitAction === 'claim'"
       [disabled]="claimSubmitting"
-      (click)="overrideClaimComponent(1)"
+      (click)="overrideClaimComponent(1, '', keepOriginalTopology)"
     >
       确认
     </button>

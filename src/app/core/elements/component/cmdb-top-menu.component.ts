@@ -164,6 +164,8 @@ export class CmdbTopMenuComponent implements OnInit {
   claimSubmitting: boolean = false;
   claimSubmitAction: string = "";
   claimSubmitTip: string = "";
+  // 是否保留原有拓扑
+  keepOriginalTopology: boolean = false;
 
 
 
@@ -266,7 +268,7 @@ export class CmdbTopMenuComponent implements OnInit {
   }
 
   //认领覆写组件
-  overrideClaimComponent(confirm: Boolean, type: string) {
+  overrideClaimComponent(confirm: Boolean, type: string, onlyChangeOwner?: boolean) {
     if (this.claimSubmitting) {
       return;
     }
@@ -294,6 +296,10 @@ export class CmdbTopMenuComponent implements OnInit {
     }
     if (type && type == "syncToBkCmdb") {
       params["syncToBkCmdb"] = true;
+    }
+    // 保留原有拓扑
+    if (onlyChangeOwner) {
+      params["onlyChangeOwner"] = true;
     }
     this.CmdbService.postDataByFullUrl(
       url,
@@ -801,7 +807,9 @@ export class CmdbTopMenuComponent implements OnInit {
   allPersonList: any = [];
   allGroupList: any = [];
   //host点击认领
-  setMaintainGroupHost(index: number) {
+  setMaintainGroupHost(index: number, keepTopology?: boolean) {
+    // 设置是否保留原有拓扑标记
+    this.keepOriginalTopology = keepTopology || false;
     let final: any = [];
     if (index === 1 || index === 2) {
       this.listOfDisplayData.forEach((item: any) => {
@@ -1401,6 +1409,7 @@ export class CmdbTopMenuComponent implements OnInit {
     this.selectedPerson = "";
     this.appSystemID = "";
     this.maintainKey = "";
+    this.keepOriginalTopology = false;
     this.resetClaimSubmitState();
   }
 
