@@ -808,6 +808,10 @@ export class CmdbTopMenuComponent implements OnInit {
   allGroupList: any = [];
   //host点击认领
   setMaintainGroupHost(index: number, keepTopology?: boolean) {
+    // 认领接口提交中不再响应其它认领/拒绝操作，避免同一批资源并发提交。
+    if (this.claimSubmitting) {
+      return;
+    }
     // 设置是否保留原有拓扑标记
     this.keepOriginalTopology = keepTopology || false;
     let final: any = [];
@@ -829,6 +833,11 @@ export class CmdbTopMenuComponent implements OnInit {
       return;
     }
     this.selectedList = final;
+    if (index === 3 && this.keepOriginalTopology) {
+      // 移交待确认保留原有拓扑时不需要重新选择拓扑，直接调用认领接口。
+      this.claimTransferKeepOriginalTopology();
+      return;
+    }
     if (index == 1 || index == 3) {
       this.resetClaimSubmitState();
       this.isResetVisible1 = true;
@@ -864,6 +873,43 @@ export class CmdbTopMenuComponent implements OnInit {
       // 移交待确认  拒绝
       this.handleTransferHost(false, "");
     }
+  }
+  claimTransferKeepOriginalTopology() {
+    if (this.claimSubmitting) {
+      return;
+    }
+    this.claimSubmitting = true;
+    this.claimSubmitAction = "claim";
+    this.claimSubmitTip = "正在认领机器，请稍候...";
+
+    let params = {
+      confirm: "true",
+      instanceID: this.selectedList.map((item: any) => {
+        return item.InstanceID || item.instanceID;
+      }).join(","),
+      onlyChangeOwner: true,
+    };
+
+    this.CmdbService.postDataByFullUrl(
+      `warehouse/handleTransferHost2.do`,
+      params,
+      "application/json"
+    ).subscribe(
+      (data) => {
+        if (data["code"] == "000000") {
+          swal("认领成功", "", "success");
+          this.getTable();
+          this.transferNotConfirm();
+        } else {
+          swal("认领失败", data.message, "error");
+        }
+        this.resetClaimSubmitState();
+      },
+      () => {
+        swal("认领失败", "请求超时或网络异常，请稍后重试", "error");
+        this.resetClaimSubmitState();
+      }
+    );
   }
   handleTransferHost(confirm: Boolean, type: string) {
     let url = `warehouse/handleTransferHost.do`;

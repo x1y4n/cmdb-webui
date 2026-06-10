@@ -327,6 +327,7 @@
         nz-button
         nzType="primary"
         style="float: left"
+        [disabled]="claimSubmitting"
         (click)="setMaintainGroupHost(3)"
       >
         认领
@@ -335,6 +336,10 @@
         nz-button
         nzType="primary"
         style="float: left; margin-left: 8px"
+        [nzLoading]="
+          claimSubmitting && keepOriginalTopology && claimSubmitAction === 'claim'
+        "
+        [disabled]="claimSubmitting"
         (click)="setMaintainGroupHost(3, true)"
       >
         认领(保留原有拓扑)
@@ -343,6 +348,7 @@
         nz-button
         nzType="default"
         style="float: left"
+        [disabled]="claimSubmitting"
         (click)="setMaintainGroupHost(4)"
       >
         拒绝
