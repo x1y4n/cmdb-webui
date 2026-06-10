@@ -19,7 +19,7 @@
           id="version"
           formControlName="version"
           nzPlaceHolder="请选择版本"
-          [nzDisabled]="inSync"
+          [nzDisabled]="inSync || !canOperateTopo"
         >
           <nz-option
             *ngFor="let item of versionList"
@@ -41,7 +41,7 @@
             [ngStyle]="style"
             nzValue="5"
             [class.avtive]="validateForm.value.level === '5'"
-            [nzDisabled]="!isSync5Level || inSync"
+            [nzDisabled]="!isSync5Level || inSync || !canOperateTopo"
           >
             同步完整 <span style="color: var(--bule-style)">5层</span> 数据
             <br />
@@ -54,7 +54,7 @@
             [ngStyle]="style"
             nzValue="4"
             [class.avtive]="validateForm.value.level === '4'"
-            [nzDisabled]="inSync"
+            [nzDisabled]="inSync || !canOperateTopo"
           >
             同步<span style="color: var(--bule-style)">前4层</span> 数据
             <br />
@@ -68,7 +68,7 @@
           nzGhost
           [nzType]="'primary'"
           [nzLoading]="inSyncLoading"
-          [disabled]="inSync"
+          [disabled]="inSync || !canOperateTopo"
         >
           开始同步<i class="anticon anticon-caret-right"></i>
         </button>
@@ -110,7 +110,7 @@
         <div *ngIf="resultStatus === 'error'">
           <span style="white-space: pre-wrap"> {{ syncMsg }}</span>
           <div>
-            <span class="link" (click)="sync()"> 重新同步</span>
+            <span *ngIf="canOperateTopo" class="link" (click)="sync()"> 重新同步</span>
           </div>
         </div>
         <div *ngIf="resultStatus === 'success'">
@@ -259,7 +259,7 @@
           </div>
 
           <div>
-            <span class="link" (click)="handleOk()"> 确认同步</span>
+            <span *ngIf="canOperateTopo" class="link" (click)="handleOk()"> 确认同步</span>
           </div>
         </div>
       </ng-template>

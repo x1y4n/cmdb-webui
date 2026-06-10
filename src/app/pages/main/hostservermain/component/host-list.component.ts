@@ -32,6 +32,7 @@ export class HostListComponent implements OnChanges, OnInit {
   @Input() maintaingrouplist: Array<any> = [];
   @Input() nodeInfo: Object = {};
   @Input() dispatchBizList: any = [];
+  @Input() canOperateTopo: boolean = false;
   allNodes: any = [];
   searchValue: string = "";
   pageSizeOptions: Array<number> = [10, 15, 20, 30, 40, 50];
@@ -1478,6 +1479,9 @@ export class HostListComponent implements OnChanges, OnInit {
   // 操作前所属拓扑
   topoSys: Array<any> = [];
   toTransfer() {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     if (this.selectedIDs.length === 0) {
       return toastr["warning"]("请选择要转移的实例");
     }
@@ -1579,6 +1583,9 @@ export class HostListComponent implements OnChanges, OnInit {
   @Output() private getTopo = new EventEmitter<string>();
   // 调整拓扑归属
   adjustHostAssignment() {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     let arr: Array<any> = [];
     this.selectedList.forEach((ele) => {
       if (ele.id !== "") arr.push(ele.id);
@@ -1626,6 +1633,14 @@ export class HostListComponent implements OnChanges, OnInit {
         },
       });
     }, 500);
+  }
+
+  checkTopoOperationPermission() {
+    if (this.canOperateTopo) {
+      return true;
+    }
+    toastr["warning"]("自定义授权人员仅允许查看资源，不能执行拓扑操作");
+    return false;
   }
   /**
    * 移除当前组件信息

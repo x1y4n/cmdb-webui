@@ -4,8 +4,6 @@ import {
   EventEmitter,
   Input,
   OnChanges,
-  SimpleChange,
-  SimpleChanges,
   Output,
   ViewEncapsulation,
 } from "@angular/core";
@@ -39,6 +37,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   // @Input() maintainGroupID: Number = 0;
   @Input() groupName: String = "";
   @Input() dispatchBizList: any = [];
+  @Input() canOperateTopo: boolean = false;
   maintainGroupID: Number = 0;
   isVisible: Boolean = false;
   validateForm: FormGroup;
@@ -75,21 +74,53 @@ export class SyncTopoComponent implements OnChanges, OnInit {
       version: [null, [Validators.required]],
       level: ["4", [Validators.required]],
     });
+    if (this.isSyncTopoRoute()) {
+      this.updateTopoPermissionByRoute();
+      this.initSyncTopoRoute();
+    }
     // this.submitForm();
   }
-  ngOnChanges(changes: SimpleChanges) {
-    this.route.queryParams.subscribe((item: any) => {
-      let url = this.route.snapshot["_routerState"].url;
-      if (url.indexOf("/main/sync-topo") !== -1) {
-        this.isVisible = true;
-        if (this.maintainGroupID !== 0) {
-          this.isArchSync5Level();
-          this.getArchVersionList();
-        }
+  ngOnChanges() {
+    this.initSyncTopoRoute();
+  }
+  isSyncTopoRoute() {
+    let url = this.route.snapshot["_routerState"].url;
+    return url.indexOf("/main/sync-topo") !== -1;
+  }
+  initSyncTopoRoute() {
+    if (this.isSyncTopoRoute()) {
+      this.isVisible = true;
+      if (this.maintainGroupID !== 0) {
+        this.isArchSync5Level();
+        this.getArchVersionList();
       }
+    }
+  }
+  updateTopoPermissionByRoute() {
+    this.CmdbService.getDataByFullUrl(
+      "maintainGroupMember/getMaintainGroupByUser.do"
+    ).subscribe((data) => {
+      if (data.code !== "000000" || !data.data) {
+        this.canOperateTopo = false;
+        return;
+      }
+      const group = data.data.find(
+        (res: any) => +res.maintainGroupID === +this.maintainGroupID
+      );
+      if (!group) {
+        this.canOperateTopo = false;
+        return;
+      }
+      this.canOperateTopo = this.isTruthy(group.canOperateTopo);
     });
   }
+  isTruthy(value: any) {
+    return value === true || value === "true" || value === 1 || value === "1";
+  }
   save(): void {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     let add = "businessTopo/addArch4LevelTopo.do";
     let update = "businessTopo/updateArch4LevelTopo.do";
     let params: { [x: string]: number | any[]; bizId: any; level: number } = {
@@ -171,6 +202,9 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   // 校验表单
   timer: any = null;
   submitForm(): void {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     for (const i in this.validateForm.controls) {
       this.validateForm.controls[i].markAsDirty();
       this.validateForm.controls[i].updateValueAndValidity();
@@ -210,6 +244,9 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   // 同步
   syncMsg: string = "";
   sync() {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     this.syncMsg = "";
     this.resultStatus = "info";
     //     http://localhost:8080/webserver/businessTopo/getArch4LevelTopoList.do?bizI
@@ -289,11 +326,20 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   handleOk(): void {
     this.save();
   }
+  checkTopoOperationPermission() {
+    if (this.canOperateTopo) {
+      return true;
+    }
+   toastr["warning"]("自定义授权人员仅允许查看资源，不能执行拓扑操作");
+    return false;
+  }
   goBack() {
     this.router.navigate(["/main/hostserver-main", this.maintainGroupID]);
   }
   handleCancel(): void {
     if (this.resultStatus !== "warning") {
+      this.goBack();
+    } else if (!this.canOperateTopo) {
       this.goBack();
     } else {
       this.CmdbService.getDataByFullUrl(

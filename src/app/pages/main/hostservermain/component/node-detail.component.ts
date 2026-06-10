@@ -48,6 +48,7 @@ export class NodeDetailComponent implements OnChanges, OnInit {
   };
   // 是否是四层
   @Input() isArch4Level: boolean = false;
+  @Input() canOperateTopo: boolean = false;
   @Output() getTopo = new EventEmitter();
   @Output() editNode = new EventEmitter();
   @Output() getMember = new EventEmitter();
@@ -72,6 +73,9 @@ export class NodeDetailComponent implements OnChanges, OnInit {
    * 编辑节点
    */
   toEditNode() {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     this.editNode.emit(this.nodeInfo);
   }
   // 获取所有用户  管理员 成员
@@ -181,6 +185,9 @@ export class NodeDetailComponent implements OnChanges, OnInit {
    */
   isShowEditSystemNode = false;
   showEditSystemNode() {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     this.getAllUser("");
     this.getAllMaintainGroup();
     this.queryInstance();
@@ -190,12 +197,18 @@ export class NodeDetailComponent implements OnChanges, OnInit {
     this.isShowEditSystemNode = false;
   }
   handleOk() {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     this.saveValidateForm();
   }
   resetValidateForm(): void {
     this.validateForm.reset();
   }
   saveValidateForm(): void {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     // 修改维护组名称的时候 获取当前维护组详情 （所属应用系统id，名称  管理员id 名称）
     let url = `maintainGroup/newModifyMaintainGroup.do`;
     const { maintainGroupID, groupManagerID, groupMemberIDs, systemCode } =
@@ -219,6 +232,9 @@ export class NodeDetailComponent implements OnChanges, OnInit {
    * 删除节点
    */
   deleteNode() {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     console.log(this.nodeInfo);
     let url =
       this.nodeInfo["objType"] === "cluster"
@@ -231,5 +247,12 @@ export class NodeDetailComponent implements OnChanges, OnInit {
         toastr["error"](data.message);
       }
     });
+  }
+  checkTopoOperationPermission() {
+    if (this.canOperateTopo) {
+      return true;
+    }
+    toastr["warning"]("自定义授权人员仅允许查看资源，不能执行拓扑操作");
+    return false;
   }
 }

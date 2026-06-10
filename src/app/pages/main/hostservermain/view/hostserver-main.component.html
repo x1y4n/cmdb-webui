@@ -58,7 +58,7 @@
           nzType="primary"
           style="margin-top: 16px; width: 100%"
           (click)="openSyncTopo()"
-          *ngIf="isShowSync"
+          *ngIf="isShowSync && canOperateTopo"
         >
           从统一架构同步架构拓扑
         </button>
@@ -130,6 +130,7 @@
                     nzType="primary"
                     nzSize="small"
                     *ngIf="
+                      canOperateTopo &&
                       node.isShow &&
                       node.origin.objType === 'component' &&
                       isArch4Level
@@ -144,6 +145,7 @@
                     nzType="primary"
                     nzSize="small"
                     *ngIf="
+                      canOperateTopo &&
                       node.isShow &&
                       node.origin.objType === 'biz' &&
                       node.origin.id &&
@@ -160,6 +162,7 @@
                     nzType="primary"
                     nzSize="small"
                     *ngIf="
+                      canOperateTopo &&
                       node.isShow &&
                       node.origin.objType !== 'component' &&
                       node.origin.id &&
@@ -175,6 +178,7 @@
                     nzType="primary"
                     nzSize="small"
                     *ngIf="
+                      canOperateTopo &&
                       node.isShow &&
                       node.origin.objType !== 'component' &&
                       node.origin.objType !== 'biz' &&
@@ -190,6 +194,7 @@
                     nzType="primary"
                     nzSize="small"
                     *ngIf="
+                      canOperateTopo &&
                       node.isShow &&
                       node.origin.objType === 'node' &&
                       node.origin.id &&
@@ -229,12 +234,14 @@
               [maintaingrouplist]="maintaingrouplist"
               [nodeInfo]="nodeInfo"
               [dispatchBizList]="dispatchBizList"
+              [canOperateTopo]="canOperateTopo"
               (getTopo)="getBusinessTopoBySystemID()"
             ></host-list>
             <node-detail
               *ngIf="tab.moduleName === '节点详情'"
               [isArch4Level]="isArch4Level"
               [nodeInfo]="nodeInfo"
+              [canOperateTopo]="canOperateTopo"
               (getTopo)="getBusinessTopoBySystemID($event)"
               (editNode)="editNode($event)"
               (getMember)="getMaintainMember($event)"
@@ -261,6 +268,7 @@
   <sync-topo
     [groupName]="groupName"
     [dispatchBizList]="dispatchBizList"
+    [canOperateTopo]="canOperateTopo"
   ></sync-topo>
   <!-- 新建模块 -->
   <ng-container>
@@ -386,7 +394,7 @@
             <button
               nz-button
               nzType="primary"
-              [disabled]="!validateForm.valid"
+              [disabled]="!validateForm.valid || !canOperateTopo"
               (click)="submitForm($event)"
             >
               确认
@@ -595,6 +603,7 @@
             ></span>
             <i
               *ngIf="
+                canOperateTopo &&
                 !(
                   currentNode.origin.id === '' &&
                   currentNode.title === '未分派' &&
@@ -616,6 +625,7 @@
         nz-button
         nzType="primary"
         (click)="assignHostByComponentId()"
+        [disabled]="!canOperateTopo"
         [nzLoading]="isConfirmLoading"
       >
         确认

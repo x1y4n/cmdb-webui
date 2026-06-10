@@ -15,6 +15,7 @@
         nz-button
         nzType="primary"
         nzSize="small"
+        *ngIf="canOperateTopo"
         (click)="showEditSystemNode()"
       >
         编辑
@@ -36,12 +37,13 @@
           nz-button
           nzType="primary"
           nzSize="small"
+          *ngIf="canOperateTopo"
           (click)="toEditNode()"
         >
           编辑
         </button>
         <nz-popconfirm
-          *ngIf="!isArch4Level"
+          *ngIf="!isArch4Level && canOperateTopo"
           [nzTitle]="
             nodeInfo.objType === 'cluster'
               ? '是否确认删除当前模块'

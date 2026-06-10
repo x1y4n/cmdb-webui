@@ -73,6 +73,8 @@ export class HostserverMainComponent implements OnInit {
 
   // 同步
   isShowSync: boolean = false;
+  // 自定义授权人员只允许查看资源，不允许执行同步、拓扑树编辑、调整拓扑归属等写操作。
+  canOperateTopo: boolean = false;
   // 划分资源
   loading: boolean = false;
   divideResourcesVisible: boolean = false;
@@ -138,7 +140,7 @@ export class HostserverMainComponent implements OnInit {
     let group = this.maintaingrouplist.find((item) => item.maintainGroupID === groupID);
     return group ? group.groupName : "";
   }
-  
+
   // 导出
   downLoad(): void {
     let url =
@@ -194,6 +196,9 @@ export class HostserverMainComponent implements OnInit {
   }
   // 打开同步页面
   openSyncTopo() {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     // localStorage.setItem("maintainGroupID", this.maintainGroupID + "");
     window.open(`#/main/sync-topo/${this.maintainGroupID}`, "_blank");
   }
@@ -202,8 +207,30 @@ export class HostserverMainComponent implements OnInit {
     this.CmdbService.getDataByFullUrl(
       `/businessTopo/getArchSyncSeeting.do?bizId=${this.maintainGroupID}`
     ).subscribe((data) => {
-      this.isShowSync = data.data;
+      this.isShowSync = data.data && this.canOperateTopo;
     });
+  }
+  getCurrentMaintainGroup() {
+    return this.maintaingrouplist.find(
+      (res) => +res.maintainGroupID === +this.maintainGroupID
+    );
+  }
+  isTruthy(value: any) {
+    return value === true || value === "true" || value === 1 || value === "1";
+  }
+  updateTopoPermission() {
+    const group = this.getCurrentMaintainGroup();
+    this.canOperateTopo = !!group && this.isTruthy(group.canOperateTopo);
+    if (!this.canOperateTopo) {
+      this.isShowSync = false;
+    }
+  }
+  checkTopoOperationPermission() {
+    if (this.canOperateTopo) {
+      return true;
+    }
+    toastr["warning"]("自定义授权人员仅允许查看资源，不能执行拓扑操作");
+    return false;
   }
   // 获取groupName
   findGroupName() {
@@ -237,6 +264,7 @@ export class HostserverMainComponent implements OnInit {
             ? maintainGroupID
             : data.data[0].maintainGroupID;
           this.findGroupName();
+          this.updateTopoPermission();
           // 获取设备类型
           this.getModuleByGroupID();
           this.isArch4LevelSync();
@@ -255,6 +283,7 @@ export class HostserverMainComponent implements OnInit {
     this.nodeInfo = {};
     this.copyFocusContext = null;
     this.findGroupName();
+    this.updateTopoPermission();
     this.keyword = "";
     this.isArch4LevelSync();
     this.getBusinessTopoBySystemID();
@@ -608,6 +637,9 @@ export class HostserverMainComponent implements OnInit {
   }
   // 打开划分资源弹窗
   divideResources(node: any) {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     this.filter["moduleID"] = this.module_id;
     this.radioValue = this.module_id;
     this.currentNode = node;
@@ -905,6 +937,9 @@ export class HostserverMainComponent implements OnInit {
   }
   // 划分资源确认
   assignHostByComponentId() {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     let url = `businessTopo/assignHostByComponentId.do`;
     let params = {
       maintainGroupID: this.maintainGroupID,
@@ -938,6 +973,9 @@ export class HostserverMainComponent implements OnInit {
    * @param node
    */
   syncTopo(node: any) {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     const that = this;
     this.layerIndex = layer.open({
       type: 1,
@@ -987,6 +1025,9 @@ export class HostserverMainComponent implements OnInit {
   title: string = "";
   isEdit: boolean = false;
   addNode(node: any) {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     this.isEdit = false;
     if (node.origin.objType === "biz") {
       this.title = "新建模块";
@@ -1012,6 +1053,9 @@ export class HostserverMainComponent implements OnInit {
    * @param node
    */
   copyNode(node: any) {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     this.copyFocusContext = this.createCopyFocusContext(node);
     if (this.isArch4Level && node.origin.objType === "node") {
       let url = `businessTopo/copyVertex.do`;
@@ -1058,6 +1102,9 @@ export class HostserverMainComponent implements OnInit {
 
   // 编辑节点
   editNode(nodeInfo: any) {
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     this.isEdit = true;
     if (nodeInfo.objType === "cluster") {
       this.title = "编辑模块";
@@ -1123,7 +1170,7 @@ export class HostserverMainComponent implements OnInit {
    * @param node 当前节点
    */
   showAddButton(isShow: boolean, node: any) {
-    node.isShow = isShow;
+    node.isShow = this.canOperateTopo && isShow;
   }
 
   visible = false;
@@ -1200,6 +1247,9 @@ export class HostserverMainComponent implements OnInit {
   // 新建/编辑表单
   submitForm = ($event: any) => {
     $event.preventDefault();
+    if (!this.checkTopoOperationPermission()) {
+      return;
+    }
     if (this.isEdit) {
       if (this.nodeInfo["objType"] === "cluster") {
         // 模块

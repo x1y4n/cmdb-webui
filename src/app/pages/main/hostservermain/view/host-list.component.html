@@ -47,7 +47,7 @@
           nzValue="small"
           class="hostserver-action-topo"
           (click)="toTransfer()"
-          [disabled]="!isSystemSome"
+          [disabled]="!isSystemSome || !canOperateTopo"
         >
           调整拓扑归属
         </button>
@@ -1603,6 +1603,7 @@
                     <label
                       nz-checkbox
                       *ngIf="node.origin.objType === 'component'"
+                      [nzDisabled]="!canOperateTopo"
                       [(ngModel)]="node.origin.checked"
                       (ngModelChange)="checkboxChange(node, $event)"
                     >
@@ -1659,6 +1660,7 @@
                       {{ data.parentTitle }}
                     </span>
                     <i
+                      *ngIf="canOperateTopo"
                       class="anticon anticon-close"
                       style="float: right"
                       (click)="removeSelect(data)"
@@ -1671,7 +1673,12 @@
         </div>
         <div style="margin-top: 16px; text-align: right">
           <button nz-button (click)="cancelTransfer()">取消</button>
-          <button nz-button nzType="primary" (click)="adjustHostAssignment()">
+          <button
+            nz-button
+            nzType="primary"
+            [disabled]="!canOperateTopo"
+            (click)="adjustHostAssignment()"
+          >
             确认
           </button>
         </div>
