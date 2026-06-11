@@ -1,29 +1,76 @@
 .topo-container {
   height: 100%;
+  display: flex;
+  align-items: stretch;
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 12px;
   padding-bottom: 10px;
+  box-sizing: border-box;
 }
 .topo-aside {
-  width: 260px;
   background-color: #fff;
   height: 100%;
-  margin-right: 16px;
-  float: left;
   padding: 16px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-width: 0;
 }
 .hostserver-slider-select {
   width: 135px;
 }
+.topo-toolbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.topo-group-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+.topo-toolbar.has-action .topo-group-select {
+  margin-right: 8px;
+}
+.topo-action-dropdown {
+  display: block;
+  flex: 0 0 100px;
+}
+.topo-action-button {
+  width: 100%;
+}
 /* 主拓扑界面 */
 .topo-content {
-  width: calc(100% - 276px);
   height: 100%;
-  float: left;
+  flex: 1 1 auto;
+  min-width: 0;
   background: #fff;
   padding: 0 16px 24px;
+  box-sizing: border-box;
   overflow: hidden;
+}
+.topo-resizer {
+  width: 6px;
+  flex: 0 0 6px;
+  height: 100%;
+  cursor: col-resize;
+  position: relative;
+}
+.topo-resizer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 10px;
+  left: 2px;
+  width: 2px;
+  background: transparent;
+}
+.topo-resizer:hover::before,
+.topo-container.topo-resizing .topo-resizer::before {
+  background: #9ec8ff;
+}
+.topo-container.topo-resizing {
+  user-select: none;
 }
 .custom-node {
   width: calc(100% - 28px);

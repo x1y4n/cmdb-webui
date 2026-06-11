@@ -4,15 +4,16 @@
     [style.height.px]="pageHeight + 27"
     style="margin-left: 235px; overflow: hidden"
   >
-    <div class="topo-container">
-      <div class="topo-aside">
-        <div style="display: flex">
+    <div
+      #topoContainer
+      class="topo-container"
+      [class.topo-resizing]="isTopoAsideResizing"
+    >
+      <div class="topo-aside" [style.width.px]="topoAsideWidth">
+        <div class="topo-toolbar" [class.has-action]="isArch4Level">
           <nz-select
+            class="topo-group-select"
             ngSize="small"
-            [ngStyle]="{
-              marginRight: isArch4Level ? '8px' : '0px',
-              width: isArch4Level ? '135px' : '100%'
-            }"
             nzShowSearch
             [(ngModel)]="maintainGroupID"
             (ngModelChange)="maintainGroupChange()"
@@ -33,8 +34,8 @@
               </nz-tooltip>
             </nz-option>
           </nz-select>
-          <nz-dropdown *ngIf="isArch4Level">
-            <button nz-button nz-dropdown>
+          <nz-dropdown class="topo-action-dropdown" *ngIf="isArch4Level">
+            <button class="topo-action-button" nz-button nz-dropdown>
               <span>操作</span> <i class="anticon anticon-down"></i>
             </button>
             <ul nz-menu style="width: 120px">
@@ -211,6 +212,10 @@
           </nz-tree>
         </div>
       </div>
+      <div
+        class="topo-resizer"
+        (mousedown)="startResizeTopoAside($event)"
+      ></div>
       <div class="topo-content">
         <nz-tabset
           [(nzSelectedIndex)]="nzSelectedIndex"

@@ -1,4 +1,12 @@
-import { Component, ElementRef, OnInit, ViewChild } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Observable } from "rxjs/Observable";
 import { registerLocaleData } from "@angular/common";
@@ -31,9 +39,11 @@ declare var layer: any;
   templateUrl: "./../view/hostserver-main.component.html",
   styleUrls: ["./base-style.css", "./style.css"],
 })
-export class HostserverMainComponent implements OnInit {
+export class HostserverMainComponent
+  implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild("nzTree") nzTree: NzTreeComponent;
   @ViewChild("treeContent") treeContent: ElementRef;
+  @ViewChild("topoContainer") topoContainer: ElementRef;
   constructor(
     private CmdbService: CmdbService,
     private fb: FormBuilder,
@@ -70,6 +80,17 @@ export class HostserverMainComponent implements OnInit {
   //页面的高度自适应
   pageHeight: number;
   pageWeight: Number;
+  topoAsideWidth: number = 260;
+  topoAsideDefaultWidth: number = 260;
+  topoAsideMinWidth: number = 220;
+  topoAsideMaxWidth: number = 620;
+  topoContentMinWidth: number = 420;
+  topoResizerWidth: number = 6;
+  isTopoAsideResizing: boolean = false;
+  private topoResizeStartX: number = 0;
+  private topoResizeStartWidth: number = 260;
+  private bodyCursor: string = "";
+  private bodyUserSelect: string = "";
 
   // 同步
   isShowSync: boolean = false;
@@ -111,6 +132,7 @@ export class HostserverMainComponent implements OnInit {
         // 这里处理页面变化时的操作
         this.pageHeight = document.documentElement.clientHeight - 110;
         this.pageWeight = document.documentElement.clientWidth - 226;
+        this.topoAsideWidth = this.clampTopoAsideWidth(this.topoAsideWidth);
       });
     let that = this;
     // 初次进入调用两次问题接口不能及时响应
@@ -136,9 +158,114 @@ export class HostserverMainComponent implements OnInit {
     that.getTypeList("component");
   }
 
+  ngAfterViewInit() {
+    setTimeout(() => {
+      this.restoreTopoAsideWidth();
+    }, 0);
+  }
+
+  ngOnDestroy() {
+    if (this.isTopoAsideResizing) {
+      this.isTopoAsideResizing = false;
+      this.restoreBodyResizeStyle();
+    }
+  }
+
   getTooltipTitle(groupID: number) {
     let group = this.maintaingrouplist.find((item) => item.maintainGroupID === groupID);
     return group ? group.groupName : "";
+  }
+
+  getTopoAsideStorageKey() {
+    return `cmdb.hostserver.topoAsideWidth.${this.maintainGroupID || "default"}`;
+  }
+
+  getTopoContainerWidth() {
+    if (this.topoContainer && this.topoContainer.nativeElement) {
+      return this.topoContainer.nativeElement.clientWidth;
+    }
+    return document.documentElement.clientWidth - 235;
+  }
+
+  clampTopoAsideWidth(width: number) {
+    const containerWidth = this.getTopoContainerWidth();
+    let maxWidth = Math.min(
+      this.topoAsideMaxWidth,
+      containerWidth - this.topoContentMinWidth - this.topoResizerWidth
+    );
+    if (maxWidth < this.topoAsideMinWidth) {
+      maxWidth = this.topoAsideMinWidth;
+    }
+    if (!width || isNaN(width)) {
+      width = this.topoAsideDefaultWidth;
+    }
+    return Math.min(Math.max(width, this.topoAsideMinWidth), maxWidth);
+  }
+
+  restoreTopoAsideWidth() {
+    let width = this.topoAsideDefaultWidth;
+    try {
+      const savedWidth = localStorage.getItem(this.getTopoAsideStorageKey());
+      const parsedWidth = parseInt(savedWidth, 10);
+      if (!isNaN(parsedWidth)) {
+        width = parsedWidth;
+      }
+    } catch (error) {
+      width = this.topoAsideDefaultWidth;
+    }
+    this.topoAsideWidth = this.clampTopoAsideWidth(width);
+  }
+
+  saveTopoAsideWidth() {
+    if (!this.maintainGroupID) {
+      return;
+    }
+    try {
+      localStorage.setItem(
+        this.getTopoAsideStorageKey(),
+        `${this.topoAsideWidth}`
+      );
+    } catch (error) {}
+  }
+
+  startResizeTopoAside(event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    // 记录拖拽起点，后续移动时按鼠标偏移实时计算左侧拓扑树宽度
+    this.isTopoAsideResizing = true;
+    this.topoResizeStartX = event.clientX;
+    this.topoResizeStartWidth = this.topoAsideWidth;
+    this.bodyCursor = document.body.style.cursor;
+    this.bodyUserSelect = document.body.style["userSelect"];
+    document.body.style.cursor = "col-resize";
+    document.body.style["userSelect"] = "none";
+  }
+
+  restoreBodyResizeStyle() {
+    document.body.style.cursor = this.bodyCursor;
+    document.body.style["userSelect"] = this.bodyUserSelect;
+  }
+
+  @HostListener("document:mousemove", ["$event"])
+  onTopoResizeMove(event: MouseEvent) {
+    if (!this.isTopoAsideResizing) {
+      return;
+    }
+    const nextWidth =
+      this.topoResizeStartWidth + event.clientX - this.topoResizeStartX;
+    this.topoAsideWidth = this.clampTopoAsideWidth(nextWidth);
+  }
+
+  @HostListener("document:mouseup")
+  @HostListener("window:blur")
+  endResizeTopoAside() {
+    if (!this.isTopoAsideResizing) {
+      return;
+    }
+    // 鼠标松开后保存当前维护组宽度，下次进入同维护组时恢复
+    this.isTopoAsideResizing = false;
+    this.restoreBodyResizeStyle();
+    this.saveTopoAsideWidth();
   }
 
   // 导出
@@ -263,6 +390,7 @@ export class HostserverMainComponent implements OnInit {
           this.maintainGroupID = maintainGroupID
             ? maintainGroupID
             : data.data[0].maintainGroupID;
+          this.restoreTopoAsideWidth();
           this.findGroupName();
           this.updateTopoPermission();
           // 获取设备类型
@@ -282,6 +410,7 @@ export class HostserverMainComponent implements OnInit {
   maintainGroupChange() {
     this.nodeInfo = {};
     this.copyFocusContext = null;
+    this.restoreTopoAsideWidth();
     this.findGroupName();
     this.updateTopoPermission();
     this.keyword = "";
