@@ -310,6 +310,7 @@ export class CmdbTopMenuComponent implements OnInit {
         if (data["code"] == "000000") {
           if (confirm) {
             swal("认领成功", "", "success");
+            this.closeNoticeAfterSuccess();
           } else {
             swal("拒绝成功", "", "success");
           }
@@ -900,6 +901,7 @@ export class CmdbTopMenuComponent implements OnInit {
           swal("认领成功", "", "success");
           this.getTable();
           this.transferNotConfirm();
+          this.closeNoticeAfterSuccess();
         } else {
           swal("认领失败", data.message, "error");
         }
@@ -941,6 +943,7 @@ export class CmdbTopMenuComponent implements OnInit {
           this.isResetVisible1 = false;
           this.appSystemID = "";
           this.maintainKey = "";
+          this.closeNoticeAfterSuccess();
         } else {
           swal("拒绝成功", "", "success");
         }
@@ -976,6 +979,11 @@ export class CmdbTopMenuComponent implements OnInit {
     this.transferNotConfirm();
     // this.getFilterSource();
     // this.getHostChangeList();
+  }
+
+  closeNoticeAfterSuccess() {
+    // 认领或移交成功后，关闭小铃铛通知弹窗。
+    this.isTransferVisible = false;
   }
 
   //主机配置变更
@@ -1418,6 +1426,7 @@ export class CmdbTopMenuComponent implements OnInit {
           this.selectedPerson = "";
           this.getTable();
           this.transferNotConfirm();
+          this.closeNoticeAfterSuccess();
         } else {
           swal("获取支持人员失败", data.message, "error");
         }
