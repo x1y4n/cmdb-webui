@@ -243,6 +243,11 @@ export class SyncTopoComponent implements OnChanges, OnInit {
   }
   // 同步
   syncMsg: string = "";
+  getSyncWarning(message: string) {
+    return message && message !== "Nodifference" && message !== "ok"
+      ? `以下IP在CMDB中不在该维护组下，已跳过，仅同步两边都有的IP\n ${message}`
+      : "";
+  }
   sync() {
     if (!this.checkTopoOperationPermission()) {
       return;
@@ -260,6 +265,7 @@ export class SyncTopoComponent implements OnChanges, OnInit {
       clearInterval(this.timer);
       this.inSyncLoading = false;
       if (data.code == "000000") {
+        this.syncMsg = this.getSyncWarning(data.message);
         if (data.data === null) {
           this.resultStatus = "success";
           if (data.message === "Nodifference") {

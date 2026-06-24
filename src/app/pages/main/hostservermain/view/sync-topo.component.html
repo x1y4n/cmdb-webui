@@ -118,6 +118,7 @@
           <span class="link" (click)="handleCancel()"> 查看拓扑</span>
         </div>
         <div *ngIf="resultStatus === 'warning'">
+          <p *ngIf="syncMsg" style="white-space: pre-wrap; margin-bottom: 12px">{{ syncMsg }}</p>
           <ul>
             <li>
               {{ difference ? "目标版本和当前版本的拓扑结构" : "目标版本拓扑结构" }}
